@@ -1,26 +1,71 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/* Tailwind v4 theme tokens — makes CSS vars available to utilities */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --background: var(--background);
+  --foreground: var(--foreground);
+
+  --color-primary: var(--color-primary);
+  --color-secondary: var(--color-secondary);
+  --color-content: var(--color-content);
+
+  --color-border-1: var(--color-border-1);
+  --color-border-2: var(--color-border-2);
+  --color-cardBg: var(--color-cardBg);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Light mode (default) */
+html.light {
+  --background: rgba(255, 255, 255, 0.85);
+  --foreground: #171717;
+
+  --color-primary: rgb(62 79 234);
+  --color-secondary: rgb(240 244 248);
+  --color-content: rgba(52, 64, 84, 1);
+
+  --color-border-1: rgba(26, 39, 66, 0.059);
+  --color-border-2: rgb(234 236 240);
+
+  --color-cardBg: rgba(255, 255, 255, 1);
 }
 
+/* Dark mode */
+html.dark {
+  --background: #0c111d;
+  --foreground: rgba(255, 255, 255, 0.85);
+
+  --color-primary: rgb(62 79 234);
+  --color-secondary: rgb(12 17 29);
+  --color-content: rgba(255, 255, 255, 0.85);
+
+  --color-border-1: rgba(31, 36, 47);
+  --color-border-2: rgb(234 236 240);
+
+  --color-cardBg: rgba(21, 26, 42, 1);
+}
+
+/* Sunset theme */
+html.sunset {
+  --background: #fff7f1;
+  --foreground: #432818;
+
+  --color-primary: rgb(250 84 28);
+  --color-secondary: rgb(255 237 213);
+  --color-content: rgba(78, 42, 18, 1);
+
+  --color-border-1: rgba(255, 187, 150, 1);
+  --color-border-2: rgb(255 204 170);
+
+  --color-cardBg: rgba(255, 247, 241, 1);
+}
+
+/* Global base */
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+}
+
+* {
+  border-color: var(--color-border-1);
 }
