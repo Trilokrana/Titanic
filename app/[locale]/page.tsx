@@ -1,12 +1,15 @@
-"use client";
+"use client"
 
-import { Alert, Button, Card, Flex, Space, Tag, Typography, theme as antdTheme } from "antd";
-import ThemeSwitcher from "@/components/theme-switcher";
+import { Alert, Button, Card, Flex, Space, Tag, Typography, theme as antdTheme } from "antd"
+import ThemeSwitcher from "@/components/theme-switcher"
+import { useTranslations } from "next-intl"
+import { Link } from "@/i18n/routing"
 
-const { Title, Paragraph, Text } = Typography;
+const { Title, Paragraph, Text } = Typography
 
 export default function Home() {
-  const { token } = antdTheme.useToken();
+  const { token } = antdTheme.useToken()
+  const t = useTranslations("Home")
 
   return (
     <Flex
@@ -15,10 +18,9 @@ export default function Home() {
       align="center"
       style={{
         minHeight: "100vh",
-        background: token.colorBgLayout,
-        paddingInline: token.paddingXL,
-        paddingBlock: token.paddingXL
+        background: token.colorBgLayout
       }}>
+      <p className=""></p>
       <Card
         style={{
           width: "100%",
@@ -34,11 +36,9 @@ export default function Home() {
         <Flex justify="space-between" align="center" wrap gap="middle">
           <div>
             <Title level={3} style={{ marginBottom: token.marginXXS }}>
-              Customize Your Workspace
+              <Link href="/hello">{t("title")}</Link>
             </Title>
-            <Text type="secondary">
-              Switch between preset themes to preview how design tokens shape Ant Design components.
-            </Text>
+            <Text type="secondary">{t("subtitle")}</Text>
           </div>
           <ThemeSwitcher />
         </Flex>
@@ -47,16 +47,11 @@ export default function Home() {
           direction="vertical"
           size="large"
           style={{ marginTop: token.marginXL, width: "100%" }}>
-          <Alert
-            type="info"
-            message="Tip"
-            description="Use the controls below to see buttons and tags inherit the active theme tokens."
-            showIcon
-          />
+          <Alert type="info" message={t("tip.title")} description={t("tip.description")} showIcon />
 
           <Flex wrap gap="large" align="stretch">
             <Card
-              title="Actions"
+              title={t("actions.title")}
               variant="borderless"
               style={{ flex: 1, minWidth: 260 }}
               styles={{
@@ -66,19 +61,19 @@ export default function Home() {
               }}>
               <Space direction="vertical" size="middle" style={{ width: "100%" }}>
                 <Paragraph>
-                  Primary components adopt the active <Text code>colorPrimary</Text>, while outlines
-                  use <Text code>colorBorder</Text>.
+                  {t("actions.description")} <Text code>colorPrimary</Text>,{" "}
+                  {t("actions.description2")} <Text code>colorBorder</Text>.
                 </Paragraph>
                 <Space wrap>
-                  <Button type="primary">Primary Action</Button>
-                  <Button type="default">Secondary Action</Button>
-                  <Button type="dashed">Dashed Action</Button>
+                  <Button type="primary">{t("actions.primary")}</Button>
+                  <Button type="default">{t("actions.secondary")}</Button>
+                  <Button type="dashed">{t("actions.dashed")}</Button>
                 </Space>
               </Space>
             </Card>
 
             <Card
-              title="Status"
+              title={t("status.title")}
               variant="borderless"
               style={{ flex: 1, minWidth: 260 }}
               styles={{
@@ -87,15 +82,12 @@ export default function Home() {
                 }
               }}>
               <Space direction="vertical" size="middle" style={{ width: "100%" }}>
-                <Paragraph>
-                  Tags, backgrounds, and text adapt automatically to match the current theme
-                  palette.
-                </Paragraph>
+                <Paragraph>{t("status.description")}</Paragraph>
                 <Space wrap>
-                  <Tag color="processing">Processing</Tag>
-                  <Tag color="success">Success</Tag>
-                  <Tag color="warning">Warning</Tag>
-                  <Tag color="error">Error</Tag>
+                  <Tag color="processing">{t("status.processing")}</Tag>
+                  <Tag color="success">{t("status.success")}</Tag>
+                  <Tag color="warning">{t("status.warning")}</Tag>
+                  <Tag color="error">{t("status.error")}</Tag>
                 </Space>
               </Space>
             </Card>
@@ -103,5 +95,5 @@ export default function Home() {
         </Space>
       </Card>
     </Flex>
-  );
+  )
 }

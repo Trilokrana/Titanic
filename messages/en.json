@@ -1,0 +1,29 @@
+{
+  "Home": {
+    "title": "Customize Your Workspace",
+    "subtitle": "Switch between preset themes to preview how design tokens shape Ant Design components.",
+    "tip": {
+      "title": "Tip",
+      "description": "Use the controls below to see buttons and tags inherit the active theme tokens."
+    },
+    "actions": {
+      "title": "Actions",
+      "description": "Primary components adopt the active",
+      "description2": "while outlines use",
+      "primary": "Primary Action",
+      "secondary": "Secondary Action",
+      "dashed": "Dashed Action"
+    },
+    "status": {
+      "title": "Status",
+      "description": "Tags, backgrounds, and text adapt automatically to match the current theme palette.",
+      "processing": "Processing",
+      "success": "Success",
+      "warning": "Warning",
+      "error": "Error"
+    }
+  },
+  "Constants": {
+    "New": "New!"
+  }
+}

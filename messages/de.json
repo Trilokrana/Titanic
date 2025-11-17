@@ -1,0 +1,26 @@
+{
+  "Home": {
+    "title": "Arbeitsbereich anpassen",
+    "subtitle": "Wechseln Sie zwischen voreingestellten Designs, um zu sehen, wie Design-Tokens Ant Design-Komponenten formen.",
+    "tip": {
+      "title": "Tipp",
+      "description": "Verwenden Sie die Steuerelemente unten, um zu sehen, wie Schaltflächen und Tags die aktiven Design-Tokens erben."
+    },
+    "actions": {
+      "title": "Aktionen",
+      "description": "Primäre Komponenten übernehmen die aktive",
+      "description2": "während Umrisse verwenden",
+      "primary": "Primäre Aktion",
+      "secondary": "Sekundäre Aktion",
+      "dashed": "Gestrichelte Aktion"
+    },
+    "status": {
+      "title": "Status",
+      "description": "Tags, Hintergründe und Text passen sich automatisch an die aktuelle Design-Palette an.",
+      "processing": "Verarbeitung",
+      "success": "Erfolg",
+      "warning": "Warnung",
+      "error": "Fehler"
+    }
+  }
+}
