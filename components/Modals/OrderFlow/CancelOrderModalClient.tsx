@@ -1,0 +1,116 @@
+import { useShared } from "@/context/SharedContext";
+import { IOrderDetails } from "@/types/order";
+import Axios from "@/utils/axios";
+import { formatNumber } from "@/utils/functions";
+import { message, ModalProps } from "antd";
+import useTranslation from "next-translate/useTranslation";
+import { useEffect, useState } from "react";
+import Modal from "../../Customized/Modal";
+
+interface CancelOrderModalProps extends ModalProps {
+  order: IOrderDetails;
+  apiProps: any;
+  onCancelled: () => void;
+}
+
+export default function CancelOrderModalClient({
+  order,
+  onCancelled,
+  apiProps = {},
+  ...props
+}: CancelOrderModalProps) {
+  const { t, lang } = useTranslation("global");
+  const { customer, setCustomer } = useShared();
+  const [loading, setLoading] = useState(false);
+
+  const handleOk = () => setLoading(true);
+
+  const handleCancelOrder = async () => {
+    const { data, error } = await Axios.post("/api/v2/orders/cancel-order", {
+      order_id: order.ID,
+      ...apiProps,
+    }).then((res) => res.data);
+
+    if (!!error) {
+      message.error("SOMETHING_WRONG");
+      return console.log(error);
+    }
+
+    if (data?.length) {
+      setCustomer({ ...customer, BALANCE: data?.[0]?.NEW_BALANCE });
+      message.success("Order cancelled successfully!");
+      onCancelled();
+    }
+  };
+
+  useEffect(() => {
+    if (loading) {
+      handleCancelOrder();
+    }
+  }, [loading]);
+
+  return (
+    <Modal
+      {...props}
+      okType="primary"
+      cancelButtonProps={{
+        className: "bg-[#3646E7] text-white hover:!text-gray-300 border-0",
+      }}
+      okButtonProps={{
+        loading: loading,
+        className:
+          "bg-[#F1F4F9!important] hover:bg-[#F1F4F9CC!important] text-content hover:!text-gray-500",
+      }}
+      title={t("Cancel order")}
+      okText={t("Cancel order")}
+      cancelText={t("Back")}
+      onOk={handleOk}
+    >
+      <div className="mb-[20px] text-14 text-content">
+        {t("Are you sure you want to cancel this order?")}
+      </div>
+
+      <div className="bg-white border border-[#EEF0F3] rounded-[8px]">
+        <div className="h-[60px] px-[24px] border-b border-secondary flex items-center">
+          <span className="text-16 font-semibold">{t("Balance")}</span>
+        </div>
+
+        <div className="px-[24px] pb-[16px] text-content">
+          <div className="h-[44px] border-b border-[#EEF0F3] flex justify-between items-center">
+            <span className="text-14">{t("Current balance")}</span>
+            <span className="text-14 font-medium">
+              {formatNumber(customer.BALANCE, lang, true)} €
+            </span>
+          </div>
+          <div className="h-[44px] border-b border-[rgb(238,240,243)] flex justify-between items-center">
+            <span className="text-14">
+              {t("Refund from order")} #{order.ID}
+            </span>
+            <span className="text-14 font-medium">
+              + {formatNumber(order.PRICE + order.EXTRAS_PRICE, lang, true)} €
+            </span>
+          </div>
+          <div className="min-h-[44px] mt-[10px] flex justify-between items-center">
+            <span className="text-14 font-semibold">
+              {t("New credit balance")}
+            </span>
+            <span className="text-20 font-semibold">
+              {formatNumber(
+                order.PRICE + order.EXTRAS_PRICE + customer.BALANCE,
+                lang,
+                true
+              )}{" "}
+              €
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div className="mt-[20px] text-14 text-content">
+        {t(
+          "After cancellation you can withdraw your balance at any time to your bank account!"
+        )}
+      </div>
+    </Modal>
+  );
+}

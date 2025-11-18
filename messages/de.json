@@ -22,5 +22,21 @@
       "warning": "Warnung",
       "error": "Fehler"
     }
+
+  },
+  "SignIn":{
+   "Login": "Login",
+  "Nice to see you again!": "Schön, dich wiederzusehen!",
+  "E-Mail Address": "E-Mail Adresse",
+  "Work E-Mail Address": "Berufliche E-Mail-Adresse",
+  "Password": "Passwort",
+  "Forgot Password?": "Passwort vergessen?",
+  "Don't have an account yet?": "Du hast noch keinen Account?",
+  "Register now!": "Jetzt registrieren!",
+    "This field is mandatory": "Dieses Feld ist ein Pflichtfeld"
+  },
+  "ResetPassword": {
+     "Reset password": "Passwort zurücksetzen",
+  "Reset password description": "Tippe bitte deine E-Mail um dein Passwort dauerhaft zurückzusetzen."
   }
 }

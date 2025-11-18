@@ -1,0 +1,109 @@
+import { IOrder } from "@/types/order";
+import Axios from "@/utils/axios";
+import { message } from "antd";
+import clsx from "clsx";
+import { Modal, ModalProps } from "flowbite-react";
+import { useEffect, useState } from "react";
+import FormButton from "../../Customized/FormButton";
+import PopupModal from "../Others/PopupModal";
+
+interface MarkWithdrawalPaidProps extends ModalProps {
+  order: IOrder;
+  onDone: (order: IOrder) => void;
+}
+export default function MarkWithdrawalPaid({
+  order,
+  onDone,
+  ...props
+}: MarkWithdrawalPaidProps) {
+  const [submitting, setSubmitting] = useState(false);
+
+  const handleProceed = async () => {
+    let { error } = await (
+      await Axios.post("/api/admin/order/proceed", {
+        orderId: order.ID,
+        detailId: order.DETAIL_ID,
+      })
+    ).data;
+
+    if (!!error) {
+      console.log(error);
+      return message.error(error.message);
+    }
+
+    message.success("Order Proceeded successfully!");
+
+    if (!order.IS_FORENLINK) {
+      let asanaTaskRes = await Axios.post("/api/asana/update-task", {
+        FULFILLMENT_ID: order.DETAIL_ID,
+        STATUS: "PROCEEDING",
+        TYPE: order.IS_LINK_PACKAGE ? "LINKPAKETE" : "CONTENTLINKS",
+      });
+
+      if (!!asanaTaskRes.data?.gid) {
+        message.success("Synced with Asana successfully!");
+      }
+    }
+
+    setSubmitting(false);
+    // @ts-ignore
+    props?.onClose();
+    onDone({ ...order, STATUS: "PROCEEDING" });
+  };
+
+  useEffect(() => {
+    if (submitting) {
+      handleProceed();
+    }
+  }, [submitting]);
+
+  return (
+    <PopupModal
+      open={props?.show}
+      onClose={props.onClose}
+      className="max-w-[400px!important]"
+      noDivider
+      header={
+        <div className={clsx("text-18 font-semibold ")}>Proceed Order</div>
+      }
+    >
+      <div className="mt-5 text-14 text-gray-600">
+        Are you sure you want to proceed order? Only proceed order if Publisher
+        accepted order!
+      </div>
+
+      <div className="mt-8 grid grid-cols-2 gap-4">
+        <button
+          type="button"
+          onClick={props.onClose}
+          className="h-[45px] text-16 w-full font-semibold rounded-lg flex justify-center items-center bg-white text-gray-700 border border-[#D0D5DD] shadow-[0_1px_2px_rgba(16,24,40,0.05)]"
+        >
+          Close
+        </button>
+        <FormButton
+          type="submit"
+          className="h-[45px] text-16 w-full font-semibold rounded-lg flex justify-center items-center bg-primary text-white "
+          loading={submitting}
+          onClick={() => setSubmitting(true)}
+        >
+          Proceed order!
+        </FormButton>
+      </div>
+    </PopupModal>
+  );
+
+  return (
+    <Modal
+      {...props}
+      theme={{
+        content: {
+          base: clsx("w-full max-w-[400px]"),
+        },
+      }}
+    >
+      <Modal.Header className="pb-0 pt-5 px-5 border-b-0"></Modal.Header>
+
+      <Modal.Body className="pt-5 px-5"> </Modal.Body>
+    </Modal>
+  );
+}

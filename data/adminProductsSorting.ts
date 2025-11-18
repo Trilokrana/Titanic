@@ -1,0 +1,17 @@
+export const sortColumns = [
+  { value: "DR", label: "DR" },
+  { value: "DA", label: "DA" },
+  { value: "RD", label: "RD" },
+  { value: "LD", label: "LD" },
+  { value: "SS", label: "SS" },
+  { value: "SI", label: "SI" },
+  { value: "RL_RATIO", label: "R/L Ratio" },
+  { value: "PRICE", label: "Price" },
+  { value: "BUYING_PRICE", label: "Buying Price" },
+  { value: "TRAFFIC", label: "Traffic" },
+  { value: "DOMAIN", label: "Domain" },
+  { value: "CREATED_AT", label: "Added On" },
+  { value: "PROFIT", label: "Profit" },
+  { value: "PROFIT_PERCENTAGE", label: "Profit %" },
+  { value: "ORDERS_COUNT", label: "Orders" },
+];

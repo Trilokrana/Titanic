@@ -1,0 +1,21 @@
+<svg width="51" height="50" viewBox="0 0 51 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="12" width="40" height="40" rx="8" transform="rotate(15 12 0)" fill="#7575E5"/>
+<g filter="url(#filter0_b_1233_183806)">
+<rect y="10" width="40" height="40" rx="8" fill="white" fill-opacity="0.6"/>
+<g clip-path="url(#clip0_1233_183806)">
+<path d="M11.666 21.668H12.7545C12.9595 21.668 13.062 21.668 13.1445 21.7057C13.2172 21.7389 13.2788 21.7923 13.322 21.8596C13.371 21.9359 13.3855 22.0374 13.4145 22.2404L13.8089 25.0013M13.8089 25.0013L14.6854 31.4441C14.7967 32.2617 14.8523 32.6705 15.0478 32.9783C15.22 33.2494 15.4669 33.465 15.7588 33.5991C16.0901 33.7513 16.5026 33.7513 17.3278 33.7513H24.4593C25.2448 33.7513 25.6375 33.7513 25.9585 33.61C26.2415 33.4854 26.4842 33.2845 26.6596 33.0298C26.8585 32.741 26.9319 32.3552 27.0789 31.5836L28.1819 25.7927C28.2337 25.5211 28.2595 25.3854 28.222 25.2792C28.1892 25.1861 28.1243 25.1077 28.039 25.058C27.9417 25.0013 27.8035 25.0013 27.527 25.0013H13.8089ZM18.3327 37.5013C18.3327 37.9615 17.9596 38.3346 17.4993 38.3346C17.0391 38.3346 16.666 37.9615 16.666 37.5013C16.666 37.0411 17.0391 36.668 17.4993 36.668C17.9596 36.668 18.3327 37.0411 18.3327 37.5013ZM24.9993 37.5013C24.9993 37.9615 24.6263 38.3346 24.166 38.3346C23.7058 38.3346 23.3327 37.9615 23.3327 37.5013C23.3327 37.0411 23.7058 36.668 24.166 36.668C24.6263 36.668 24.9993 37.0411 24.9993 37.5013Z" stroke="#4C4CC3" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+</g>
+<rect x="0.5" y="10.5" width="39" height="39" rx="7.5" stroke="white" stroke-opacity="0.6"/>
+</g>
+<defs>
+<filter id="filter0_b_1233_183806" x="-16" y="-6" width="72" height="72" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feGaussianBlur in="BackgroundImageFix" stdDeviation="8"/>
+<feComposite in2="SourceAlpha" operator="in" result="effect1_backgroundBlur_1233_183806"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_backgroundBlur_1233_183806" result="shape"/>
+</filter>
+<clipPath id="clip0_1233_183806">
+<rect width="20" height="20" fill="white" transform="translate(10 20)"/>
+</clipPath>
+</defs>
+</svg>

@@ -25,5 +25,22 @@
   },
   "Constants": {
     "New": "New!"
+  },
+
+ "SignIn": {
+    "Login": "Login",
+  "Nice to see you again!": "Nice to see you again!",
+  "E-Mail Address": "E-Mail Address",
+  "Work E-Mail Address": "Work E-Mail Address",
+  "Password": "Password",
+  "Forgot Password?": "Forgot Password?",
+  "Don't have an account yet?": "Don't have an account yet?",
+  "Register now!": "Register now!",
+  "This field is mandatory": "This field is mandatory"
+  },
+  "ResetPassword":{
+    "Reset password": "Reset password",
+   "Reset password description": "Please enter your email to reset your password permanently."
   }
+
 }
