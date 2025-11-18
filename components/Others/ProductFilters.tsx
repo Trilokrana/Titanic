@@ -1,32 +1,27 @@
-import {
-  FilterIcon,
-  HeartAddIcon,
-  SearchIcon,
-  TrashIcon,
-} from "@/components/Icons";
-import Categories from "@/data/categories";
-import { CountriesFilters } from "@/data/countries";
-import { LanguagesFilter } from "@/data/languages";
-import Tlds from "@/data/tlds";
-import { IFilter, IFilterOpts, IPriceRange } from "@/types/filter";
-import { resetFilter } from "@/utils/functions";
-import { Collapse, InputNumber, Space } from "antd";
-import useTranslation from "next-translate/useTranslation";
-import { useRouter } from "next/router";
-import React, { useEffect, useState } from "react";
-import styled from "styled-components";
-import Button from "../Customized/Button";
-import FilterDropdown from "../Customized/FilterDropdown";
-import Input from "../Customized/Input";
-import MultilLevelFilterDropdown from "../Customized/MultilLevelFilterDropdown";
-import PriceFilterDropdown from "../Customized/PriceFilterDropdown";
-import { HeartAddButton, TrashButton } from "./CustomHovers";
+import { FilterIcon, HeartAddIcon, SearchIcon, TrashIcon } from "@/components/Icons"
+import Categories from "@/data/categories"
+import { CountriesFilters } from "@/data/countries"
+import { LanguagesFilter } from "@/data/languages"
+import Tlds from "@/data/tlds"
+import { IFilter, IFilterOpts, IPriceRange } from "@/types/filter"
+import { resetFilter } from "@/utils/functions"
+import { Collapse, InputNumber, Space } from "antd"
+import useTranslation from "next-translate/useTranslation"
+import { useRouter } from "@/i18n/routing"
+import React, { useEffect, useState } from "react"
+import styled from "styled-components"
+import Button from "../Customized/Button"
+import FilterDropdown from "../Customized/FilterDropdown"
+import Input from "../Customized/Input"
+import MultilLevelFilterDropdown from "../Customized/MultilLevelFilterDropdown"
+import PriceFilterDropdown from "../Customized/PriceFilterDropdown"
+import { HeartAddButton, TrashButton } from "./CustomHovers"
 
 type IStateRange = {
-  key: string;
-  min: number;
-  max: number;
-};
+  key: string
+  min: number
+  max: number
+}
 
 const CustomCollapse = styled(Collapse)`
   & .ant-collapse-header {
@@ -35,7 +30,7 @@ const CustomCollapse = styled(Collapse)`
   & .ant-collapse-content-box {
     padding: 0 !important;
   }
-`;
+`
 
 const JointInput = styled(Space.Compact)`
   & .ant-input-number {
@@ -50,7 +45,7 @@ const JointInput = styled(Space.Compact)`
   & input {
     text-align: center !important;
   }
-`;
+`
 
 const StatFilters = [
   { key: "DR", min: 0, max: 100 },
@@ -58,18 +53,18 @@ const StatFilters = [
   { key: "SI", min: 0, max: 200 },
   { key: "RD", min: 0, max: 1000000 },
   { key: "TRAFFIC", min: 0, max: 300000000 },
-  { key: "LD", min: 0, max: 7000000 },
-];
+  { key: "LD", min: 0, max: 7000000 }
+]
 
 interface ProductFiltersProps {
-  search: string;
-  onSearch: (val: string) => void;
-  onCategoriesChange: (val: string[]) => void;
-  onFiltersChange: (filters: IFilter[]) => void;
-  onStatFavorites: (filters: IStateRange[]) => void;
-  onPriceFilter: (range: IPriceRange) => void;
-  onShowFavorites: (showFavs: boolean) => void;
-  onReset: () => void;
+  search: string
+  onSearch: (val: string) => void
+  onCategoriesChange: (val: string[]) => void
+  onFiltersChange: (filters: IFilter[]) => void
+  onStatFavorites: (filters: IStateRange[]) => void
+  onPriceFilter: (range: IPriceRange) => void
+  onShowFavorites: (showFavs: boolean) => void
+  onReset: () => void
 }
 
 export default function ProductFilters({
@@ -80,86 +75,83 @@ export default function ProductFilters({
   onFiltersChange,
   onShowFavorites,
   onStatFavorites,
-  onReset,
+  onReset
 }: ProductFiltersProps) {
-  const { t } = useTranslation("global");
-  const router = useRouter();
+  const { t } = useTranslation("global")
+  const router = useRouter()
 
-  const [filtersLoading, setFiltersLoading] = useState(true);
+  const [filtersLoading, setFiltersLoading] = useState(true)
 
-  const [searchVal, setSearchVal] = useState("");
-  const [tldFilters, setTldFilters] = useState<IFilterOpts[]>([]);
-  const [langFilters, setLangFilters] = useState<IFilterOpts[]>([]);
-  const [countryFilters, setCountryFilters] = useState<IFilterOpts[]>([]);
-  const [categoryFilters, setCategoryFilters] = useState<IFilterOpts[]>([]);
+  const [searchVal, setSearchVal] = useState("")
+  const [tldFilters, setTldFilters] = useState<IFilterOpts[]>([])
+  const [langFilters, setLangFilters] = useState<IFilterOpts[]>([])
+  const [countryFilters, setCountryFilters] = useState<IFilterOpts[]>([])
+  const [categoryFilters, setCategoryFilters] = useState<IFilterOpts[]>([])
   const [priceFilters, setPriceFilters] = useState<{
-    min: number;
-    max: number;
-  }>({ min: 0, max: 99999 });
-  const [statFilters, setStatFilters] = useState<IStateRange[]>([
-    ...StatFilters,
-  ]);
-  const [showFavorites, setShowFavorites] = useState(false);
+    min: number
+    max: number
+  }>({ min: 0, max: 99999 })
+  const [statFilters, setStatFilters] = useState<IStateRange[]>([...StatFilters])
+  const [showFavorites, setShowFavorites] = useState(false)
 
-  const [showStatFilters, setShowStatFilters] = useState(false);
+  const [showStatFilters, setShowStatFilters] = useState(false)
 
-  const toggleShowFavorites = () => setShowFavorites(!showFavorites);
+  const toggleShowFavorites = () => setShowFavorites(!showFavorites)
 
-  const toggleShowStatFilters = () => setShowStatFilters(!showStatFilters);
+  const toggleShowStatFilters = () => setShowStatFilters(!showStatFilters)
 
   const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    onSearch(e.target.value);
-    setSearchVal(e.target.value);
-  };
+    onSearch(e.target.value)
+    setSearchVal(e.target.value)
+  }
 
   const handleReset = () => {
-    resetFilter(setTldFilters);
-    resetFilter(setLangFilters);
-    resetFilter(setCountryFilters);
-    resetFilter(setCategoryFilters);
-    setPriceFilters({ min: 0, max: 99999 });
-    setSearchVal("");
-    setShowStatFilters(false);
-    setShowFavorites(false);
-    onReset();
+    resetFilter(setTldFilters)
+    resetFilter(setLangFilters)
+    resetFilter(setCountryFilters)
+    resetFilter(setCategoryFilters)
+    setPriceFilters({ min: 0, max: 99999 })
+    setSearchVal("")
+    setShowStatFilters(false)
+    setShowFavorites(false)
+    onReset()
     setStatFilters([
       { key: "DR", min: 0, max: 100 },
       { key: "DA", min: 0, max: 100 },
       { key: "SI", min: 0, max: 200 },
       { key: "RD", min: 0, max: 1000000 },
       { key: "TRAFFIC", min: 0, max: 300000000 },
-      { key: "LD", min: 0, max: 7000000 },
-    ]);
-  };
+      { key: "LD", min: 0, max: 7000000 }
+    ])
+  }
 
-  const handleStatInputChange =
-    (index: number, type: "min" | "max") => (value: any) => {
-      if (type === "min" && value > statFilters[index].max) return;
-      if (type === "max" && value < statFilters[index].min) return;
+  const handleStatInputChange = (index: number, type: "min" | "max") => (value: any) => {
+    if (type === "min" && value > statFilters[index].max) return
+    if (type === "max" && value < statFilters[index].min) return
 
-      setStatFilters((curr) => {
-        curr[index][type] = Number(value);
-        return [...curr];
-      });
+    setStatFilters((curr) => {
+      curr[index][type] = Number(value)
+      return [...curr]
+    })
 
-      setTimeout(() => {
-        handleStatAfterChange();
-      }, 1500);
-    };
+    setTimeout(() => {
+      handleStatAfterChange()
+    }, 1500)
+  }
 
   const handleStatSliderChange =
     (index: number) =>
     ([min, max]: any) => {
       setStatFilters((curr) => {
-        curr[index].min = min;
-        curr[index].max = max;
-        return [...curr];
-      });
-    };
+        curr[index].min = min
+        curr[index].max = max
+        return [...curr]
+      })
+    }
 
   const handleStatAfterChange = () => {
-    onStatFavorites(statFilters);
-  };
+    onStatFavorites(statFilters)
+  }
 
   const getFilters: () => any[] = () =>
     // Ignore TypeScript errors since the type of the state arrays is unknown
@@ -168,117 +160,107 @@ export default function ProductFilters({
       // Define an array of filter objects with the column name and the state array
       { col: "TLD", state: tldFilters },
       { col: "LANGUAGE", state: langFilters },
-      { col: "COUNTRY", state: countryFilters },
+      { col: "COUNTRY", state: countryFilters }
       // Ignore TypeScript errors since the type of the state arrays is unknown
       // @ts-ignore
     ].reduce((result, { col, state }) => {
       // Filter the state array to get only the items that are checked
-      const checkedArr = state.filter(({ checked }) => checked);
+      const checkedArr = state.filter(({ checked }) => checked)
       // If there are checked items, add them to the result array
       return checkedArr.length
         ? [
             ...result,
             {
               col,
-              search: checkedArr.map(({ value }) => `'${value}'`).join(" | "),
-            },
+              search: checkedArr.map(({ value }) => `'${value}'`).join(" | ")
+            }
           ]
         : // If there are no checked items, return the original result array
-          result;
-    }, []);
+          result
+    }, [])
 
   const fetchFilters = async () => {
-    let jsonString = sessionStorage.getItem("product_filters") ?? "";
+    let jsonString = sessionStorage.getItem("product_filters") ?? ""
 
-    let data;
+    let data
 
     if (jsonString?.length) {
-      data = JSON.parse(jsonString);
+      data = JSON.parse(jsonString)
     }
 
     if (data?.tldFilters?.length) {
-      setTldFilters(data.tldFilters);
+      setTldFilters(data.tldFilters)
     } else {
-      const tldFilters = [
-        ...Tlds.map((i: any) => ({ value: i, checked: false })),
-      ];
-      setTldFilters(tldFilters);
+      const tldFilters = [...Tlds.map((i: any) => ({ value: i, checked: false }))]
+      setTldFilters(tldFilters)
     }
 
     if (data?.langFilters?.length) {
-      setLangFilters(data.langFilters);
+      setLangFilters(data.langFilters)
     } else {
-      const langFilters = [
-        ...LanguagesFilter.map((i: any) => ({ value: i, checked: false })),
-      ];
-      setLangFilters(langFilters);
+      const langFilters = [...LanguagesFilter.map((i: any) => ({ value: i, checked: false }))]
+      setLangFilters(langFilters)
     }
 
     if (data?.countryFilters?.length) {
-      setCountryFilters(data.countryFilters);
+      setCountryFilters(data.countryFilters)
     } else {
-      const countryFilters = [
-        ...CountriesFilters.map((i: any) => ({ value: i, checked: false })),
-      ];
-      setCountryFilters(countryFilters);
+      const countryFilters = [...CountriesFilters.map((i: any) => ({ value: i, checked: false }))]
+      setCountryFilters(countryFilters)
     }
 
     if (data?.categoryFilters?.length) {
-      setCategoryFilters(data.categoryFilters);
+      setCategoryFilters(data.categoryFilters)
     } else {
-      const categoryFilters = [
-        ...Categories.map((i) => ({ value: i.CATEGORY, checked: false })),
-      ];
-      setCategoryFilters(categoryFilters);
+      const categoryFilters = [...Categories.map((i) => ({ value: i.CATEGORY, checked: false }))]
+      setCategoryFilters(categoryFilters)
     }
 
     if (data?.priceFilters !== undefined) {
-      setPriceFilters(data.priceFilters);
+      setPriceFilters(data.priceFilters)
     }
     if (data?.showFavorites !== undefined) {
-      setShowFavorites(data.showFavorites);
+      setShowFavorites(data.showFavorites)
     }
 
     // Get TLDs from API and set TLD filter options
 
     // Set filters loading to false
-    setFiltersLoading(false);
-  };
+    setFiltersLoading(false)
+  }
 
   useEffect(() => {
-    let { search }: any = router.query;
+    let { search }: any = router.query
 
     if (!!search) {
-      onSearch(search);
-      setSearchVal(search);
+      onSearch(search)
+      setSearchVal(search)
       // router.replace(router.pathname);
     }
-  }, [router.query]);
+  }, [router.query])
 
   useEffect(() => {
     if (!filtersLoading) {
-      onFiltersChange(getFilters());
+      onFiltersChange(getFilters())
     }
-  }, [tldFilters, langFilters, countryFilters]);
+  }, [tldFilters, langFilters, countryFilters])
 
   useEffect(() => {
-    onCategoriesChange(
-      categoryFilters.filter((c) => c.checked)?.map((c) => c.value)
-    );
-  }, [categoryFilters]);
+    onCategoriesChange(categoryFilters.filter((c) => c.checked)?.map((c) => c.value))
+  }, [categoryFilters])
 
   useEffect(() => {
     if (!filtersLoading) {
-      onPriceFilter(priceFilters);
+      onPriceFilter(priceFilters)
     }
-  }, [priceFilters]);
+  }, [priceFilters])
 
   useEffect(() => {
-    onShowFavorites(showFavorites);
-  }, [showFavorites]);
+    onShowFavorites(showFavorites)
+  }, [showFavorites])
 
   useEffect(() => {
-    if (filtersLoading) return;
+    if (filtersLoading) return
 
     let obj = {
       tldFilters,
@@ -286,10 +268,10 @@ export default function ProductFilters({
       countryFilters,
       categoryFilters,
       priceFilters,
-      showFavorites,
-    };
+      showFavorites
+    }
 
-    sessionStorage.setItem("product_filters", JSON.stringify(obj));
+    sessionStorage.setItem("product_filters", JSON.stringify(obj))
   }, [
     filtersLoading,
     tldFilters,
@@ -297,24 +279,24 @@ export default function ProductFilters({
     countryFilters,
     categoryFilters,
     priceFilters,
-    showFavorites,
-  ]);
+    showFavorites
+  ])
 
   useEffect(() => {
     if (search !== undefined && search !== searchVal) {
-      setSearchVal(search);
+      setSearchVal(search)
     }
-  }, [search]);
+  }, [search])
 
   useEffect(() => {
     if (filtersLoading) {
-      fetchFilters();
+      fetchFilters()
     }
-  }, []);
+  }, [])
 
   return (
     <div>
-      <div className="text-[#6b7280] font-medium flex justify-between">
+      <div className="flex justify-between font-medium text-[#6b7280]">
         <div className="flex flex-wrap gap-[8px]">
           <Input
             allowClear
@@ -339,11 +321,7 @@ export default function ProductFilters({
             enableTranslate={false}
           />
 
-          <FilterDropdown
-            label="Lang"
-            options={langFilters}
-            onOptionsChange={setLangFilters}
-          />
+          <FilterDropdown label="Lang" options={langFilters} onOptionsChange={setLangFilters} />
 
           <FilterDropdown
             label="Country"
@@ -365,7 +343,7 @@ export default function ProductFilters({
             icon={
               <HeartAddIcon
                 stroke={showFavorites ? "#4BC34B" : "#475467"}
-                className="h-[22px] w-[22px] text-content"
+                className="text-content h-[22px] w-[22px]"
               />
             }
           />
@@ -386,50 +364,50 @@ export default function ProductFilters({
 
       <CustomCollapse ghost activeKey={showStatFilters + ""}>
         <Collapse.Panel key="true" header={false}>
-          <div className="mt-[22px] grid grid-cols-3 gap-x-[40px] gap-y-[30px] px-[28px] py-[24px] rounded-[8px] border border-outline-2">
+          <div className="border-outline-2 mt-[22px] grid grid-cols-3 gap-x-[40px] gap-y-[30px] rounded-[8px] border px-[28px] py-[24px]">
             {[
               {
                 key: "DR",
                 label: "Domain Rating",
                 min: 0,
                 max: 100,
-                step: 5,
+                step: 5
               },
               {
                 key: "DA",
                 label: "Domain Authority",
                 min: 0,
                 max: 100,
-                step: 5,
+                step: 5
               },
               {
                 key: "SI",
                 label: t("Visibility index"),
                 min: 0,
                 max: 200,
-                step: 5,
+                step: 5
               },
               {
                 key: "RD",
                 label: "Referring Domains",
                 min: 0,
                 max: 1000000,
-                step: 10000,
+                step: 10000
               },
               {
                 key: "TRAFFIC",
                 label: "Traffic",
                 min: 0,
                 max: 300000000,
-                step: 50000,
+                step: 50000
               },
               {
                 key: "LD",
                 label: "Linked Domains",
                 min: 0,
                 max: 7000000,
-                step: 15000,
-              },
+                step: 15000
+              }
             ].map((item, index) => (
               <div key={index}>
                 <div className="pb-[10px]">
@@ -458,5 +436,5 @@ export default function ProductFilters({
         </Collapse.Panel>
       </CustomCollapse>
     </div>
-  );
+  )
 }

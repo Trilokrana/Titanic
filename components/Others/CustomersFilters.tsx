@@ -1,27 +1,27 @@
-import { IFilter, IFilterOpts } from "@/types/filter";
-import { resetFilter } from "@/utils/functions";
-import { TrashIcon } from "@heroicons/react/24/outline";
-import { useRouter } from "next/router";
-import React, { useEffect, useState } from "react";
-import FilterDropdown from "../Customized/FilterDropdown";
-import { TrashButton } from "./CustomHovers";
-import Axios from "@/utils/axios";
-import Button from "../Customized/Button";
-import { CloudDownloadIcon, SearchIcon } from "../Icons";
-import { DatePicker, Input, Select } from "antd";
-import dayjs, { Dayjs } from "dayjs";
-import Show from "./Show";
-import { useShared } from "@/context/SharedContext";
-const { RangePicker } = DatePicker;
-const { Option } = Select;
+import { IFilter, IFilterOpts } from "@/types/filter"
+import { resetFilter } from "@/utils/functions"
+import { TrashIcon } from "@heroicons/react/24/outline"
+import { useRouter } from "@/i18n/routing"
+import React, { useEffect, useState } from "react"
+import FilterDropdown from "../Customized/FilterDropdown"
+import { TrashButton } from "./CustomHovers"
+import Axios from "@/utils/axios"
+import Button from "../Customized/Button"
+import { CloudDownloadIcon, SearchIcon } from "../Icons"
+import { DatePicker, Input, Select } from "antd"
+import dayjs, { Dayjs } from "dayjs"
+import Show from "./Show"
+import { useShared } from "@/context/SharedContext"
+const { RangePicker } = DatePicker
+const { Option } = Select
 
 interface CustomersFiltersProps {
   // filtersApplied: boolean;
-  onSearch: (val: string) => void;
-  onFiltersChange: (filters: IFilter[]) => void;
-  onColFilterChange: (val: string[]) => void;
-  onDaysRangeChange: (startDate: string, endDate: string) => void;
-  onReset: () => void;
+  onSearch: (val: string) => void
+  onFiltersChange: (filters: IFilter[]) => void
+  onColFilterChange: (val: string[]) => void
+  onDaysRangeChange: (startDate: string, endDate: string) => void
+  onReset: () => void
 }
 
 export default function CustomersFilters({
@@ -29,31 +29,31 @@ export default function CustomersFilters({
   onReset,
   onFiltersChange,
   onDaysRangeChange,
-  onColFilterChange,
+  onColFilterChange
 }: CustomersFiltersProps) {
-  const router = useRouter();
+  const router = useRouter()
 
-  const { internalUser } = useShared();
+  const { internalUser } = useShared()
 
-  const [isExporting, setIsExporting] = useState(false);
-  const [searchVal, setSearchVal] = useState("");
-  const [daysRange, setDaysRange] = useState("");
-  const [startDate, setStartDate] = useState("");
-  const [endDate, setEndDate] = useState("");
+  const [isExporting, setIsExporting] = useState(false)
+  const [searchVal, setSearchVal] = useState("")
+  const [daysRange, setDaysRange] = useState("")
+  const [startDate, setStartDate] = useState("")
+  const [endDate, setEndDate] = useState("")
   const [statusFilters, setStatusFilters] = useState<IFilterOpts[]>([
     {
       value: "REGISTERED",
-      checked: false,
+      checked: false
     },
     {
       value: "CUSTOMER",
-      checked: false,
+      checked: false
     },
     {
       value: "DEACTIVATED",
-      checked: false,
-    },
-  ]);
+      checked: false
+    }
+  ])
   const [colFilters, setColFilters] = useState<IFilterOpts[]>([
     { label: "DATE", value: "CREATED_AT", checked: true },
     { label: "ID", value: "ID", checked: true },
@@ -90,63 +90,63 @@ export default function CustomersFilters({
     { label: "VERIFICATION", value: "VERIFICATION", checked: true },
     { label: "STATUS", value: "STATUS", checked: true },
     { label: "ACTIONS", value: "ACTIONS", checked: true },
-    { label: "SOURCE", value: "SOURCE", checked: true },
-  ] as unknown as IFilterOpts[]);
+    { label: "SOURCE", value: "SOURCE", checked: true }
+  ] as unknown as IFilterOpts[])
 
   const setStartDateEndDate = (days: string) => {
-    const currentDate = new Date();
-    const pastDate = new Date();
-    pastDate.setDate(currentDate.getDate() - Number(days));
+    const currentDate = new Date()
+    const pastDate = new Date()
+    pastDate.setDate(currentDate.getDate() - Number(days))
 
-    const endDate = currentDate.toISOString().split("T")[0];
-    const startDate = pastDate.toISOString().split("T")[0];
-    setStartDate(startDate);
-    setEndDate(endDate);
-  };
+    const endDate = currentDate.toISOString().split("T")[0]
+    const startDate = pastDate.toISOString().split("T")[0]
+    setStartDate(startDate)
+    setEndDate(endDate)
+  }
 
   // Disable future dates
   const disabledDate = (current: Dayjs | null): boolean => {
-    return !!current && current > dayjs().endOf("day");
-  };
+    return !!current && current > dayjs().endOf("day")
+  }
 
   const handleDaysChange = (days: string) => {
     if (days == "") {
-      setDaysRange("");
-      setStartDate("");
-      setEndDate("");
+      setDaysRange("")
+      setStartDate("")
+      setEndDate("")
     } else {
-      setDaysRange(days);
-      setStartDateEndDate(days);
+      setDaysRange(days)
+      setStartDateEndDate(days)
     }
-  };
+  }
 
   const handleDateRangeChange = (dates: any, dateStrings: [string, string]) => {
     if (!dateStrings[0] && !dateStrings[1]) {
-      setDaysRange("");
+      setDaysRange("")
     } else {
-      setDaysRange("Custom");
+      setDaysRange("Custom")
     }
-    setStartDate(dateStrings[0]);
-    setEndDate(dateStrings[1]);
-  };
+    setStartDate(dateStrings[0])
+    setEndDate(dateStrings[1])
+  }
 
   const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    onSearch(e.target.value);
-    setSearchVal(e.target.value);
-  };
+    onSearch(e.target.value)
+    setSearchVal(e.target.value)
+  }
 
   const handleReset = () => {
-    resetFilter(setStatusFilters);
-    setDaysRange("");
-    setSearchVal("");
-    setStartDate("");
-    setEndDate("");
-    onReset();
-  };
+    resetFilter(setStatusFilters)
+    setDaysRange("")
+    setSearchVal("")
+    setStartDate("")
+    setEndDate("")
+    onReset()
+  }
 
   const handleDownload = async () => {
     try {
-      setIsExporting(true);
+      setIsExporting(true)
       const response = await Axios.post(
         "/api/admin/customer/get-customers",
         {
@@ -154,101 +154,97 @@ export default function CustomersFilters({
           endDate,
           filters: getFilters(),
           search: searchVal,
-          download: true, // Set the download flag
+          download: true // Set the download flag
         },
         {
-          responseType: "blob",
+          responseType: "blob"
         }
-      );
+      )
 
-      const blob = await response.data;
-      const url = window.URL.createObjectURL(blob);
+      const blob = await response.data
+      const url = window.URL.createObjectURL(blob)
 
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `customers_${new Date().toISOString()}.csv`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      window.URL.revokeObjectURL(url);
+      const a = document.createElement("a")
+      a.href = url
+      a.download = `customers_${new Date().toISOString()}.csv`
+      document.body.appendChild(a)
+      a.click()
+      document.body.removeChild(a)
+      window.URL.revokeObjectURL(url)
     } catch (error) {
-      console.error("Error downloading the file:", error);
+      console.error("Error downloading the file:", error)
     } finally {
-      setIsExporting(false);
+      setIsExporting(false)
     }
-  };
+  }
 
   const getFilters: () => any[] = () =>
     // @ts-ignore
     [
       // Define an array of filter objects with the column name and the state array
-      { col: "STATUS", state: statusFilters },
+      { col: "STATUS", state: statusFilters }
       // @ts-ignore
     ].reduce((result, { col, state }) => {
       // Filter the state array to get only the items that are checked
-      const checkedArr = state.filter(({ checked }) => checked);
+      const checkedArr = state.filter(({ checked }) => checked)
       // If there are checked items, add them to the result array
       return checkedArr.length
         ? [
             ...result,
             {
               col,
-              search: checkedArr.map(({ value }) => `'${value}'`).join(" | "),
-            },
+              search: checkedArr.map(({ value }) => `'${value}'`).join(" | ")
+            }
           ]
         : // If there are no checked items, return the original result array
-          result;
-    }, []);
+          result
+    }, [])
 
   // Retrieve colFilters from localStorage on mount
   useEffect(() => {
-    const storedCols = localStorage.getItem("customers_col_filters");
+    const storedCols = localStorage.getItem("customers_col_filters")
     if (storedCols) {
       try {
-        const parsed = JSON.parse(storedCols);
+        const parsed = JSON.parse(storedCols)
         if (Array.isArray(parsed)) {
-          setColFilters(parsed);
+          setColFilters(parsed)
         }
       } catch (e: any) {
-        console.log(e.message);
+        console.log(e.message)
       }
     }
-  }, []);
+  }, [])
 
   useEffect(() => {
-    const cols = colFilters
-      ?.filter((item) => item.checked)
-      ?.map((item) => item.value);
-    onColFilterChange(cols);
+    const cols = colFilters?.filter((item) => item.checked)?.map((item) => item.value)
+    onColFilterChange(cols)
     // Store colFilters in localStorage
-    localStorage.setItem("customers_col_filters", JSON.stringify(colFilters));
-  }, [colFilters]);
+    localStorage.setItem("customers_col_filters", JSON.stringify(colFilters))
+  }, [colFilters])
 
   useEffect(() => {
-    onFiltersChange(getFilters());
-  }, [statusFilters]);
+    onFiltersChange(getFilters())
+  }, [statusFilters])
 
   useEffect(() => {
-    const cols = colFilters
-      ?.filter((item) => item.checked)
-      ?.map((item) => item.value);
-    onColFilterChange(cols);
-  }, [colFilters]);
+    const cols = colFilters?.filter((item) => item.checked)?.map((item) => item.value)
+    onColFilterChange(cols)
+  }, [colFilters])
 
   useEffect(() => {
-    onDaysRangeChange(startDate, endDate);
-  }, [startDate, endDate]);
+    onDaysRangeChange(startDate, endDate)
+  }, [startDate, endDate])
 
   useEffect(() => {
     if (!!router.query.search) {
-      let { search }: any = router.query;
-      setSearchVal(search);
-      onSearch(search);
+      let { search }: any = router.query
+      setSearchVal(search)
+      onSearch(search)
     }
-  }, [router.query]);
+  }, [router.query])
 
   return (
-    <div className="text-[#6b7280] font-medium px-6 pb-6 gap-3 flex justify-between items-center">
+    <div className="flex items-center justify-between gap-3 px-6 pb-6 font-medium text-[#6b7280]">
       <div className="flex items-center gap-3">
         <Input
           placeholder="Search"
@@ -257,18 +253,13 @@ export default function CustomersFilters({
           prefix={<SearchIcon />}
           className="h-[40px] w-[240px]"
         />
-        <FilterDropdown
-          label="Status"
-          options={statusFilters}
-          onOptionsChange={setStatusFilters}
-        />
+        <FilterDropdown label="Status" options={statusFilters} onOptionsChange={setStatusFilters} />
         <Select
           onChange={handleDaysChange}
           value={daysRange}
           dropdownRender={(menu) => <div>{menu}</div>}
           placeholder="Select Days Range"
-          className="h-[40px] w-[140px]"
-        >
+          className="h-[40px] w-[140px]">
           <Option value="">All</Option>
           <Option value="30">Last 30 Days</Option>
           <Option value="60">Last 60 Days</Option>
@@ -281,19 +272,11 @@ export default function CustomersFilters({
         <RangePicker
           onChange={handleDateRangeChange}
           className="h-[40px] w-[260px]"
-          value={
-            startDate && endDate
-              ? [dayjs(startDate), dayjs(endDate)]
-              : [null, null]
-          }
+          value={startDate && endDate ? [dayjs(startDate), dayjs(endDate)] : [null, null]}
           disabledDate={disabledDate}
         />
         <Show IF={internalUser.PERMISSIONS?.includes("CUSTOMERS-ALL-view")}>
-          <FilterDropdown
-            label="Show"
-            options={colFilters}
-            onOptionsChange={setColFilters}
-          />
+          <FilterDropdown label="Show" options={colFilters} onOptionsChange={setColFilters} />
         </Show>
       </div>
 
@@ -305,18 +288,16 @@ export default function CustomersFilters({
             className="h-[40px]"
             loading={isExporting}
             onClick={handleDownload}
-            icon={<CloudDownloadIcon />}
-          >
+            icon={<CloudDownloadIcon />}>
             Export
           </Button>
 
           <TrashButton
             onClick={handleReset}
             className="h-[40px] !w-[40px]"
-            icon={<TrashIcon className="!h-4 !w-4" />}
-          ></TrashButton>
+            icon={<TrashIcon className="!h-4 !w-4" />}></TrashButton>
         </div>
       </Show>
     </div>
-  );
+  )
 }

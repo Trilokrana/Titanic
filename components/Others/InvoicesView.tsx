@@ -1,72 +1,72 @@
-import Axios from "@/utils/axios";
-import { Spinner } from "flowbite-react";
-import { useEffect, useState } from "react";
-import InvoicesTable from "../Tables/InvoicesTable";
-import Pagination from "../Customized/Pagination";
-import { formatCommas } from "@/utils/functions";
-import useTranslation from "next-translate/useTranslation";
-import Input from "../Customized/Input";
-import { SearchIcon } from "../Icons";
-import Button from "../Customized/Button";
-import { message } from "antd";
-import DownloadInvoiceModal from "../Modals/Customer/DownloadInvoiceModal";
+import Axios from "@/utils/axios"
+import { Spinner } from "flowbite-react"
+import { useEffect, useState } from "react"
+import InvoicesTable from "../Tables/InvoicesTable"
+import Pagination from "../Customized/Pagination"
+import { formatCommas } from "@/utils/functions"
+import useTranslation from "next-translate/useTranslation"
+import Input from "../Customized/Input"
+import { SearchIcon } from "../Icons"
+import Button from "../Customized/Button"
+import { message } from "antd"
+import DownloadInvoiceModal from "../Modals/Customer/DownloadInvoiceModal"
 
 export default function InvoicesView() {
-  const { t } = useTranslation("global");
+  const t = useTranslations("")
 
-  const [loading, setLoading] = useState(true);
-  const [search, setSearch] = useState("");
-  const [debouncedSearch, setDebouncedSearch] = useState("");
-  const [invoices, setInvoices] = useState([]);
-  const [selectedInvoices, setSelectedInvoices] = useState([]);
-  const [downloading, setDownLoading] = useState(false);
-  const [modalOpen, setModalOpen] = useState(false);
+  const [loading, setLoading] = useState(true)
+  const [search, setSearch] = useState("")
+  const [debouncedSearch, setDebouncedSearch] = useState("")
+  const [invoices, setInvoices] = useState([])
+  const [selectedInvoices, setSelectedInvoices] = useState([])
+  const [downloading, setDownLoading] = useState(false)
+  const [modalOpen, setModalOpen] = useState(false)
 
   // pagination
-  const [pageSize] = useState(10);
-  const [page, setPage] = useState(1);
-  const [pageCount, setPageCount] = useState(0);
-  const [count, setCount] = useState(0);
+  const [pageSize] = useState(10)
+  const [page, setPage] = useState(1)
+  const [pageCount, setPageCount] = useState(0)
+  const [count, setCount] = useState(0)
 
   const fetchInvoices = async () => {
     try {
-      setLoading(true);
+      setLoading(true)
       const res = await Axios.post("/api/v2/customer/get-invoices", {
         page,
         pageSize,
-        search: debouncedSearch,
-      });
+        search: debouncedSearch
+      })
       const data = res.data.data?.map((invoice: any) => {
         return {
           ...invoice,
-          PRODUCT: invoice.PRODUCT?.join(", "),
-        };
-      });
-      console.log(data);
-      setInvoices(data);
-      setCount(res.data.count ?? 0);
-      setPageCount(Math.ceil((res.data.count ?? 0) / pageSize) ?? 0);
+          PRODUCT: invoice.PRODUCT?.join(", ")
+        }
+      })
+      console.log(data)
+      setInvoices(data)
+      setCount(res.data.count ?? 0)
+      setPageCount(Math.ceil((res.data.count ?? 0) / pageSize) ?? 0)
     } catch (error) {
-      console.log(error);
+      console.log(error)
     } finally {
-      setLoading(false);
-      setSelectedInvoices([]);
+      setLoading(false)
+      setSelectedInvoices([])
     }
-  };
+  }
 
   const handleSearchChange = (e: any) => {
-    setSearch(e.target.value);
-    setPage(1);
-  };
+    setSearch(e.target.value)
+    setPage(1)
+  }
 
   const handleBulkDownload = async () => {
     if (selectedInvoices.length === 0) {
-      message.warning(t("Please select at least one invoice to download"));
-      return;
+      message.warning(t("Please select at least one invoice to download"))
+      return
     }
 
     try {
-      setDownLoading(true);
+      setDownLoading(true)
 
       await Promise.all(
         selectedInvoices.map(async (sessionId, index) => {
@@ -75,61 +75,55 @@ export default function InvoicesView() {
               const response = await Axios.get(
                 `/api/v2/orders/get-invoice-by-session-id?sessionId=${sessionId}&download=true`,
                 {
-                  responseType: "blob",
+                  responseType: "blob"
                 }
-              );
+              )
 
               const blob = new Blob([response.data], {
-                type: "application/pdf",
-              });
-              const url = window.URL.createObjectURL(blob);
+                type: "application/pdf"
+              })
+              const url = window.URL.createObjectURL(blob)
 
-              const a = document.createElement("a");
-              a.href = url;
-              a.download = `invoice-${sessionId}.pdf`;
-              document.body.appendChild(a);
-              a.click();
-              document.body.removeChild(a);
+              const a = document.createElement("a")
+              a.href = url
+              a.download = `invoice-${sessionId}.pdf`
+              document.body.appendChild(a)
+              a.click()
+              document.body.removeChild(a)
 
-              window.URL.revokeObjectURL(url);
+              window.URL.revokeObjectURL(url)
             } catch (error) {
-              console.error(
-                `Error downloading invoice for session ${sessionId}:`,
-                error
-              );
+              console.error(`Error downloading invoice for session ${sessionId}:`, error)
             }
           }
         })
-      );
+      )
     } finally {
-      setDownLoading(false);
+      setDownLoading(false)
     }
-  };
+  }
 
   useEffect(() => {
-    fetchInvoices();
-  }, [page, debouncedSearch]);
+    fetchInvoices()
+  }, [page, debouncedSearch])
 
   useEffect(() => {
     const handler = setTimeout(() => {
-      setDebouncedSearch(search);
-    }, 500);
+      setDebouncedSearch(search)
+    }, 500)
 
-    return () => clearTimeout(handler);
-  }, [search]);
+    return () => clearTimeout(handler)
+  }, [search])
 
   useEffect(() => {
-    console.log(selectedInvoices);
-  }, [selectedInvoices]);
+    console.log(selectedInvoices)
+  }, [selectedInvoices])
 
   return (
     <div>
-      <DownloadInvoiceModal
-        open={modalOpen}
-        onCancel={() => setModalOpen(false)}
-      />
-      <div className="h-[65px] px-[24px] flex justify-between items-center">
-        <div className="font-semibold text-16">{t("Invoices")}</div>
+      <DownloadInvoiceModal open={modalOpen} onCancel={() => setModalOpen(false)} />
+      <div className="flex h-[65px] items-center justify-between px-[24px]">
+        <div className="text-16 font-semibold">{t("Invoices")}</div>
         <div className="flex items-center gap-4">
           <Input
             allowClear
@@ -144,32 +138,30 @@ export default function InvoicesView() {
             className="h-[40px]"
             loading={downloading}
             disabled={downloading}
-            onClick={() => setModalOpen(true)}
-          >
+            onClick={() => setModalOpen(true)}>
             {t("Download by date")}
           </Button>
           <Button
             className="h-[40px]"
             loading={downloading}
             disabled={downloading}
-            onClick={handleBulkDownload}
-          >
+            onClick={handleBulkDownload}>
             {t("Bulk Download")}
           </Button>
         </div>
       </div>
       <div>
         {loading ? (
-          <div className="h-[200px] flex justify-center items-center">
+          <div className="flex h-[200px] items-center justify-center">
             <Spinner />
           </div>
         ) : (
           <div className="relative">
-            <div className="absolute w-full z-[2] top-0">
-              <hr className="w-full absolute -top-[1px] border-outline-2" />
-              <hr className="w-full absolute top-[48px] border-outline-2" />
+            <div className="absolute top-0 z-[2] w-full">
+              <hr className="border-outline-2 absolute -top-[1px] w-full" />
+              <hr className="border-outline-2 absolute top-[48px] w-full" />
             </div>
-            <div className="overflow-x-hidden w-full max-w-[1380px]">
+            <div className="w-full max-w-[1380px] overflow-x-hidden">
               <InvoicesTable
                 pageSize={pageSize}
                 invoices={invoices}
@@ -182,19 +174,15 @@ export default function InvoicesView() {
 
         <hr />
       </div>
-      <div className="px-7 py-6 flex justify-between items-center">
+      <div className="flex items-center justify-between px-7 py-6">
         <span>
           {count < pageSize ? count : pageSize} {t("of")} {formatCommas(count)}
         </span>
 
-        <div className="flex justify-end items-center">
-          <Pagination
-            activePage={page}
-            maxPages={pageCount}
-            onPageChange={setPage}
-          />
+        <div className="flex items-center justify-end">
+          <Pagination activePage={page} maxPages={pageCount} onPageChange={setPage} />
         </div>
       </div>
     </div>
-  );
+  )
 }

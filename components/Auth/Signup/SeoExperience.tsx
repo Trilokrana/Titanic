@@ -1,119 +1,111 @@
-import Axios from "@/utils/axios";
-import { AcademicCapIcon, BanknotesIcon } from "@heroicons/react/24/outline";
-import { message, Radio } from "antd";
-import clsx from "clsx";
-import {useTranslations} from "next-intl";
-import { useRouter } from "next/router";
-import { useEffect, useState } from "react";
-import FormButton from "../../Customized/FormButton";
-import { useShared } from "@/context/SharedContext";
+import Axios from "@/utils/axios"
+import { AcademicCapIcon, BanknotesIcon } from "@heroicons/react/24/outline"
+import { message, Radio } from "antd"
+import clsx from "clsx"
+import { useTranslations } from "next-intl"
+import { useRouter } from "@/i18n/routing"
+import { useEffect, useState } from "react"
+import FormButton from "../../Customized/FormButton"
+import { useShared } from "@/context/SharedContext"
 
 const knowledgeLevels = [
   { label: "Very low knowledge", value: "LOW" },
   { label: "Basic knowledge", value: "BASIC" },
   { label: "Advanced knowledge", value: "ADVANCED" },
-  { label: "Expert knowledge", value: "EXPERT" },
-];
+  { label: "Expert knowledge", value: "EXPERT" }
+]
 
 const seoToolOptions = [
   {
     label: "Free SEO tools (e.g., Google Analytics, Google Search Console)",
-    value: "FREE_TOOLS",
+    value: "FREE_TOOLS"
   },
   {
     label: "Paid SEO tools (e.g., Ahrefs, SEMrush, Moz, Screaming Frog)",
-    value: "PAID_TOOLS",
+    value: "PAID_TOOLS"
   },
   {
     label: "I don’t use any SEO tools",
-    value: "NONE",
-  },
-];
+    value: "NONE"
+  }
+]
 
 export default function SeoExperience() {
-  const { t } = useTranslation("global");
-  const { customer, setCustomer } = useShared();
-  const router = useRouter();
+  const { t } = useTranslation("global")
+  const { customer, setCustomer } = useShared()
+  const router = useRouter()
 
-  const [knowledgeLevel, setKnowledgeLevel] = useState<string>("");
-  const [toolsUsed, setToolsUsed] = useState<string>("");
-  const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
+  const [knowledgeLevel, setKnowledgeLevel] = useState<string>("")
+  const [toolsUsed, setToolsUsed] = useState<string>("")
+  const [isSubmitting, setIsSubmitting] = useState<boolean>(false)
 
   const handleSubmitClick = () => {
     if (!knowledgeLevel || !toolsUsed) {
-      return message.info(
-        "Please answer both SEO questions before continuing."
-      );
+      return message.info("Please answer both SEO questions before continuing.")
     }
-    setIsSubmitting(true);
-  };
+    setIsSubmitting(true)
+  }
 
   const handleSubmit = async () => {
     let res = await Axios.post("/api/auth/set-experience", {
       SEO_KNOWLEDGE: knowledgeLevel,
-      SEO_TOOLS_USED: toolsUsed,
-    }).then((res) => res.data);
+      SEO_TOOLS_USED: toolsUsed
+    }).then((res) => res.data)
 
     if (!!res.error) {
-      message.error(`${t(res.error.message)}`);
+      message.error(`${t(res.error.message)}`)
     } else {
       setCustomer({
         ...customer,
         SEO_KNOWLEDGE: knowledgeLevel,
-        SEO_TOOLS_USED: toolsUsed,
-      });
-      router.push("/products-interest");
+        SEO_TOOLS_USED: toolsUsed
+      })
+      router.push("/products-interest")
     }
-  };
+  }
 
   useEffect(() => {
     if (isSubmitting) {
-      handleSubmit();
+      handleSubmit()
     }
-  }, [isSubmitting]);
+  }, [isSubmitting])
 
   return (
-    <div className="max-w-[655px] text-center flex flex-col items-center justify-center">
-      <div className="h-[56px] w-[56px] bg-secondary rounded-lg flex items-center justify-center">
+    <div className="flex max-w-[655px] flex-col items-center justify-center text-center">
+      <div className="bg-secondary flex h-[56px] w-[56px] items-center justify-center rounded-lg">
         <AcademicCapIcon className="h-[28px] w-[28px]" />
       </div>
 
-      <div className="mt-8 text-[30px] leading-[38px] font-semibold text-content">
+      <div className="text-content mt-8 text-[30px] leading-[38px] font-semibold">
         {t("SEO Experience")}
       </div>
-      <div className="mt-3 mb-8 text-16 leading-24 text-content">
+      <div className="text-16 text-content mt-3 mb-8 leading-24">
         {t("Help us understand your SEO experience")}
       </div>
 
-      <div className="w-full py-6 px-6 text-left border rounded-lg shadow-sm">
+      <div className="w-full rounded-lg border px-6 py-6 text-left shadow-sm">
         {/* SEO Knowledge */}
         <div className="mb-12">
-          <div className="font-semibold text-18">
-            {t("SEO and Marketing Knowledge")}
-          </div>
-          <div className="font-normal text-16 mt-1 mb-5">
+          <div className="text-18 font-semibold">{t("SEO and Marketing Knowledge")}</div>
+          <div className="text-16 mt-1 mb-5 font-normal">
             {t("How would you rate your SEO and marketing knowledge?")}
           </div>
 
           <Radio.Group
             onChange={(e) => setKnowledgeLevel(e.target.value)}
             value={knowledgeLevel}
-            className="w-full"
-          >
-            <div className="w-full grid grid-cols-2 gap-[18px] items-center">
+            className="w-full">
+            <div className="grid w-full grid-cols-2 items-center gap-[18px]">
               {knowledgeLevels.map(({ label, value }) => (
                 <div
                   key={value}
-                  className="w-full px-[12px] py-[12px] rounded-lg border border-gray-200 flex items-center cursor-pointer"
-                  onClick={() => setKnowledgeLevel(value)}
-                >
+                  className="flex w-full cursor-pointer items-center rounded-lg border border-gray-200 px-[12px] py-[12px]"
+                  onClick={() => setKnowledgeLevel(value)}>
                   <div className="mr-1">
                     <Radio value={value} />
                   </div>
                   <div>
-                    <div className="text-14 text-gray-700 font-medium">
-                      {t(label)}
-                    </div>
+                    <div className="text-14 font-medium text-gray-700">{t(label)}</div>
                   </div>
                 </div>
               ))}
@@ -123,29 +115,23 @@ export default function SeoExperience() {
 
         {/* SEO Tools */}
         <div>
-          <div className="font-semibold text-18">{t("SEO Tool Usage")}</div>
-          <div className="font-normal text-16 mt-1 mb-5">
+          <div className="text-18 font-semibold">{t("SEO Tool Usage")}</div>
+          <div className="text-16 mt-1 mb-5 font-normal">
             {t("Which SEO tools do you currently use?")}
           </div>
 
-          <Radio.Group
-            onChange={(e) => setToolsUsed(e.target.value)}
-            value={toolsUsed}
-          >
-            <div className="flex flex-col gap-[18px] items-center">
+          <Radio.Group onChange={(e) => setToolsUsed(e.target.value)} value={toolsUsed}>
+            <div className="flex flex-col items-center gap-[18px]">
               {seoToolOptions.map(({ label, value }) => (
                 <div
                   key={value}
-                  className="w-full px-[12px] py-[12px] rounded-lg border border-gray-200 flex items-center cursor-pointer"
-                  onClick={() => setToolsUsed(value)}
-                >
+                  className="flex w-full cursor-pointer items-center rounded-lg border border-gray-200 px-[12px] py-[12px]"
+                  onClick={() => setToolsUsed(value)}>
                   <div className="mr-1">
                     <Radio value={value} />
                   </div>
                   <div>
-                    <div className="text-14 text-gray-700 font-medium">
-                      {t(label)}
-                    </div>
+                    <div className="text-14 font-medium text-gray-700">{t(label)}</div>
                   </div>
                 </div>
               ))}
@@ -158,11 +144,10 @@ export default function SeoExperience() {
         loading={isSubmitting}
         onClick={handleSubmitClick}
         className={clsx(
-          "mt-12 text-14 h-[40px] w-full max-w-[360px] font-semibold rounded-lg flex justify-center items-center bg-primary text-white"
-        )}
-      >
+          "text-14 bg-primary mt-12 flex h-[40px] w-full max-w-[360px] items-center justify-center rounded-lg font-semibold text-white"
+        )}>
         {t("Continue")}
       </FormButton>
     </div>
-  );
+  )
 }

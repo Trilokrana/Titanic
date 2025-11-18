@@ -1,45 +1,35 @@
-"use client";
-import Button from "@/components/Customized/Button";
-import Input from "@/components/Customized/Input";
-import InputSelect from "@/components/Customized/InputSelect";
-import Modal from "@/components/Customized/Modal";
-import { AdminCreateIntAccSchema } from "@/schema/admin";
-import { message, ModalProps, Select, Steps, Tree, Spin } from "antd";
-import { ErrorMessage, Field, Form, Formik } from "formik";
-import useTranslation from "next-translate/useTranslation";
-import generatePassword from "generate-password";
-import Axios from "@/utils/axios";
-import { useEffect, useState } from "react";
-import { SuccessIllutstration } from "@/components/Customized/Illustrations";
-import { CopyTwoTone } from "@ant-design/icons";
-import copy from "copy-to-clipboard";
+"use client"
+import Button from "@/components/Customized/Button"
+import Input from "@/components/Customized/Input"
+import InputSelect from "@/components/Customized/InputSelect"
+import Modal from "@/components/Customized/Modal"
+import { AdminCreateIntAccSchema } from "@/schema/admin"
+import { message, ModalProps, Select, Steps, Tree, Spin } from "antd"
+import { ErrorMessage, Field, Form, Formik } from "formik"
+import useTranslation from "next-translate/useTranslation"
+import generatePassword from "generate-password"
+import Axios from "@/utils/axios"
+import { useEffect, useState } from "react"
+import { SuccessIllutstration } from "@/components/Customized/Illustrations"
+import { CopyTwoTone } from "@ant-design/icons"
+import copy from "copy-to-clipboard"
 
-const departments = [
-  "General",
-  "Fulfillment",
-  "Development",
-  "Sales",
-  "Marketing",
-  "Others",
-];
+const departments = ["General", "Fulfillment", "Development", "Sales", "Marketing", "Others"]
 
-const accountTypes = ["INTERNAL", "EXTERNAL", "GUEST"];
+const accountTypes = ["INTERNAL", "EXTERNAL", "GUEST"]
 
 interface CreateIntAccModalProps extends ModalProps {
-  onCreate: () => void;
+  onCreate: () => void
 }
 
-export default function CreateIntAccModal({
-  onCreate,
-  ...props
-}: CreateIntAccModalProps) {
-  const { t } = useTranslation("global");
-  const [step, setStep] = useState<1 | 2>(1);
-  const [permissionsTree, setPermissionsTree] = useState<any[]>([]);
-  const [loadingPerms, setLoadingPerms] = useState(false);
-  const [created, setCreated] = useState(false);
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+export default function CreateIntAccModal({ onCreate, ...props }: CreateIntAccModalProps) {
+  const t = useTranslations("")
+  const [step, setStep] = useState<1 | 2>(1)
+  const [permissionsTree, setPermissionsTree] = useState<any[]>([])
+  const [loadingPerms, setLoadingPerms] = useState(false)
+  const [created, setCreated] = useState(false)
+  const [email, setEmail] = useState("")
+  const [password, setPassword] = useState("")
 
   // --- Normalize labels ---
   const normalizeLabel = (text: string) =>
@@ -48,29 +38,29 @@ export default function CreateIntAccModal({
           .replace(/_/g, " ")
           .toLowerCase()
           .replace(/\b\w/g, (c) => c.toUpperCase())
-      : "";
+      : ""
 
   // --- Fetch permissions when entering step 2 ---
   useEffect(() => {
     if (step === 2) {
-      setLoadingPerms(true);
+      setLoadingPerms(true)
       Axios.get("/api/super-admin/get-permissions")
         .then((res) => {
-          const rows = res.data?.data || [];
+          const rows = res.data?.data || []
           const grouped = rows.reduce((acc: any, row: any) => {
-            const module = row.MODULE;
-            const submodule = row.SUBMODULE;
-            const action = row.ACTION;
-            if (!acc[module]) acc[module] = {};
+            const module = row.MODULE
+            const submodule = row.SUBMODULE
+            const action = row.ACTION
+            if (!acc[module]) acc[module] = {}
             if (submodule) {
-              if (!acc[module][submodule]) acc[module][submodule] = [];
-              acc[module][submodule].push(action);
+              if (!acc[module][submodule]) acc[module][submodule] = []
+              acc[module][submodule].push(action)
             } else {
-              if (!acc[module]["__root__"]) acc[module]["__root__"] = [];
-              acc[module]["__root__"].push(action);
+              if (!acc[module]["__root__"]) acc[module]["__root__"] = []
+              acc[module]["__root__"].push(action)
             }
-            return acc;
-          }, {});
+            return acc
+          }, {})
 
           const treeData = Object.keys(grouped).map((module) => ({
             title: normalizeLabel(module),
@@ -83,44 +73,41 @@ export default function CreateIntAccModal({
               children: grouped[module][sub].map((a: string) => ({
                 title: normalizeLabel(a),
                 key: `${module}-${sub}-${a}`,
-                value: `${module}-${sub}-${a}`,
-              })),
-            })),
-          }));
+                value: `${module}-${sub}-${a}`
+              }))
+            }))
+          }))
 
-          setPermissionsTree(treeData);
+          setPermissionsTree(treeData)
         })
         .catch(() => message.error("Error fetching permissions"))
-        .finally(() => setLoadingPerms(false));
+        .finally(() => setLoadingPerms(false))
     }
-  }, [step]);
+  }, [step])
 
   // --- Create user ---
   const handleSubmit = async (values: any) => {
-    let resp = await Axios.post(
-      "/api/super-admin/create-internal-account",
-      values
-    );
+    let resp = await Axios.post("/api/super-admin/create-internal-account", values)
     if (resp.data?.error) {
-      return message.error(resp.data?.error ?? resp.data?.message);
+      return message.error(resp.data?.error ?? resp.data?.message)
     }
-    setCreated(true);
-    setEmail(values.EMAIL);
-    setPassword(values.PASSWORD);
-    onCreate();
-  };
+    setCreated(true)
+    setEmail(values.EMAIL)
+    setPassword(values.PASSWORD)
+    onCreate()
+  }
 
   return (
     <Modal
       {...props}
       footer={false}
       onCancel={() => {
-        setStep(1);
-        setCreated(false);
-        setEmail("");
-        setPassword("");
+        setStep(1)
+        setCreated(false)
+        setEmail("")
+        setPassword("")
         // @ts-ignore
-        props?.onCancel?.();
+        props?.onCancel?.()
       }}
       closeIcon={
         <svg width={24} height={24} viewBox="0 0 24 24" fill="none">
@@ -132,13 +119,10 @@ export default function CreateIntAccModal({
             strokeLinejoin="round"
           />
         </svg>
-      }
-    >
+      }>
       <div className="text-[#475467]">
-        <div className="text-18 leading-[28px] font-semibold">
-          {t("Create Internal Account")}
-        </div>
-        <div className="mt-[4px] text-14 text-[#718096] leading-[20px] font-normal">
+        <div className="text-18 leading-[28px] font-semibold">{t("Create Internal Account")}</div>
+        <div className="text-14 mt-[4px] leading-[20px] font-normal text-[#718096]">
           {t("Setup a new internal account through below")}
         </div>
       </div>
@@ -155,23 +139,22 @@ export default function CreateIntAccModal({
 
       {/* ✅ Success View */}
       {created ? (
-        <div className="py-10 flex flex-col items-center text-center">
+        <div className="flex flex-col items-center py-10 text-center">
           <SuccessIllutstration />
-          <div className="mt-3 mb-2 text-18 font-semibold">Account Created</div>
+          <div className="text-18 mt-3 mb-2 font-semibold">Account Created</div>
           <div className="w-4/5 text-gray-600">
-            Share these credentials with the user. The password cannot be viewed
-            later.
+            Share these credentials with the user. The password cannot be viewed later.
           </div>
 
-          <div className="w-[260px] px-5 py-3 mt-5 text-16 font-medium rounded-lg border text-left">
+          <div className="text-16 mt-5 w-[260px] rounded-lg border px-5 py-3 text-left font-medium">
             <div className="mb-3 flex items-center gap-[8px]">
               <div className="flex-1">Email:</div>
               <div>{email}</div>
               <CopyTwoTone
                 className="cursor-pointer"
                 onClick={() => {
-                  copy(email);
-                  message.success("Copied Email!");
+                  copy(email)
+                  message.success("Copied Email!")
                 }}
               />
             </div>
@@ -181,8 +164,8 @@ export default function CreateIntAccModal({
               <CopyTwoTone
                 className="cursor-pointer"
                 onClick={() => {
-                  copy(password);
-                  message.success("Copied Password!");
+                  copy(password)
+                  message.success("Copied Password!")
                 }}
               />
             </div>
@@ -197,44 +180,38 @@ export default function CreateIntAccModal({
             LNAME: "",
             DEPARTMENT: "",
             TYPE: "",
-            PERMISSIONS: [],
+            PERMISSIONS: []
           }}
           validationSchema={step === 1 ? AdminCreateIntAccSchema : undefined}
           onSubmit={async (values, { setSubmitting }) => {
             if (step === 1) {
-              setStep(2);
-              setSubmitting(false);
+              setStep(2)
+              setSubmitting(false)
             } else {
-              await handleSubmit(values);
-              setSubmitting(false);
+              await handleSubmit(values)
+              setSubmitting(false)
             }
-          }}
-        >
+          }}>
           {({ values, setFieldValue, isSubmitting }) => (
             <Form>
               {/* Step 1 */}
               {step === 1 && (
                 <>
-                  <div className="grid grid-cols-2 gap-[12px] mt-[24px]">
+                  <div className="mt-[24px] grid grid-cols-2 gap-[12px]">
                     <div className="col-span-2">
-                      <label className="mb-1.5 block text-14 text-gray-700 font-semibold">
+                      <label className="text-14 mb-1.5 block font-semibold text-gray-700">
                         Email
                       </label>
-                      <Field
-                        as={Input}
-                        name="EMAIL"
-                        placeholder="Email"
-                        variant="outlined"
-                      />
+                      <Field as={Input} name="EMAIL" placeholder="Email" variant="outlined" />
                       <ErrorMessage
                         name="EMAIL"
                         component="div"
-                        className="text-red-500 text-14 p-1"
+                        className="text-14 p-1 text-red-500"
                       />
                     </div>
 
                     <div className="col-span-2">
-                      <label className="mb-1.5 block text-14 text-gray-700 font-semibold">
+                      <label className="text-14 mb-1.5 block font-semibold text-gray-700">
                         Password
                       </label>
                       <div className="flex gap-[8px]">
@@ -257,68 +234,54 @@ export default function CreateIntAccModal({
                                 uppercase: true,
                                 lowercase: true,
                                 symbols: true,
-                                strict: true,
+                                strict: true
                               })
                             )
-                          }
-                        >
+                          }>
                           Generate
                         </Button>
                       </div>
                       <ErrorMessage
                         name="PASSWORD"
                         component="div"
-                        className="text-red-500 text-14 p-1"
+                        className="text-14 p-1 text-red-500"
                       />
                     </div>
 
                     <div>
-                      <label className="mb-1.5 block text-14 text-gray-700 font-semibold">
+                      <label className="text-14 mb-1.5 block font-semibold text-gray-700">
                         First Name
                       </label>
-                      <Field
-                        as={Input}
-                        name="FNAME"
-                        placeholder="First Name"
-                        variant="outlined"
-                      />
+                      <Field as={Input} name="FNAME" placeholder="First Name" variant="outlined" />
                       <ErrorMessage
                         name="FNAME"
                         component="div"
-                        className="text-red-500 text-14 p-1"
+                        className="text-14 p-1 text-red-500"
                       />
                     </div>
 
                     <div>
-                      <label className="mb-1.5 block text-14 text-gray-700 font-semibold">
+                      <label className="text-14 mb-1.5 block font-semibold text-gray-700">
                         Last Name
                       </label>
-                      <Field
-                        as={Input}
-                        name="LNAME"
-                        placeholder="Last Name"
-                        variant="outlined"
-                      />
+                      <Field as={Input} name="LNAME" placeholder="Last Name" variant="outlined" />
                       <ErrorMessage
                         name="LNAME"
                         component="div"
-                        className="text-red-500 text-14 p-1"
+                        className="text-14 p-1 text-red-500"
                       />
                     </div>
 
                     <div className="col-span-2">
-                      <label className="mb-1.5 block text-14 text-gray-700 font-semibold">
+                      <label className="text-14 mb-1.5 block font-semibold text-gray-700">
                         Department / Team
                       </label>
                       <Field
                         as={InputSelect}
                         name="DEPARTMENT"
-                        className="border border-[#eaecf0] rounded-[8px]"
+                        className="rounded-[8px] border border-[#eaecf0]"
                         placeholder="Select Department"
-                        onChange={(val: any) =>
-                          setFieldValue("DEPARTMENT", val)
-                        }
-                      >
+                        onChange={(val: any) => setFieldValue("DEPARTMENT", val)}>
                         {departments.map((d) => (
                           <Select.Option key={d} value={d}>
                             {d}
@@ -328,21 +291,20 @@ export default function CreateIntAccModal({
                       <ErrorMessage
                         name="DEPARTMENT"
                         component="div"
-                        className="text-red-500 text-14 p-1"
+                        className="text-14 p-1 text-red-500"
                       />
                     </div>
 
                     <div className="col-span-2">
-                      <label className="mb-1.5 block text-14 text-gray-700 font-semibold">
+                      <label className="text-14 mb-1.5 block font-semibold text-gray-700">
                         Account Type
                       </label>
                       <Field
                         as={InputSelect}
                         name="TYPE"
-                        className="border border-[#eaecf0] rounded-[8px]"
+                        className="rounded-[8px] border border-[#eaecf0]"
                         placeholder="Select Account Type"
-                        onChange={(val: any) => setFieldValue("TYPE", val)}
-                      >
+                        onChange={(val: any) => setFieldValue("TYPE", val)}>
                         {accountTypes.map((t) => (
                           <Select.Option key={t} value={t}>
                             {t}
@@ -352,7 +314,7 @@ export default function CreateIntAccModal({
                       <ErrorMessage
                         name="TYPE"
                         component="div"
-                        className="text-red-500 text-14 p-1"
+                        className="text-14 p-1 text-red-500"
                       />
                     </div>
                   </div>
@@ -361,18 +323,16 @@ export default function CreateIntAccModal({
                     <Button
                       $color="#F5F8FA"
                       type="primary"
-                      className="flex-1 h-[48px] !text-[#475467]"
+                      className="h-[48px] flex-1 !text-[#475467]"
                       // @ts-ignore
-                      onClick={() => props?.onCancel?.()}
-                    >
+                      onClick={() => props?.onCancel?.()}>
                       {t("Cancel")}
                     </Button>
                     <Button
                       htmlType="submit"
                       $color="#1A73E8"
                       type="primary"
-                      className="flex-1 h-[48px]"
-                    >
+                      className="h-[48px] flex-1">
                       Next
                     </Button>
                   </div>
@@ -383,9 +343,9 @@ export default function CreateIntAccModal({
               {step === 2 && (
                 <>
                   {loadingPerms ? (
-                    <Spin className="flex justify-center my-8" />
+                    <Spin className="my-8 flex justify-center" />
                   ) : (
-                    <div className="max-h-[400px] overflow-y-auto border border-gray-200 rounded-lg p-3 bg-[#FAFBFC]">
+                    <div className="max-h-[400px] overflow-y-auto rounded-lg border border-gray-200 bg-[#FAFBFC] p-3">
                       <Tree
                         checkable
                         showLine={{ showLeafIcon: false }}
@@ -403,9 +363,8 @@ export default function CreateIntAccModal({
                     <Button
                       $color="#F5F8FA"
                       type="primary"
-                      className="flex-1 h-[48px] text-gray-700"
-                      onClick={() => setStep(1)}
-                    >
+                      className="h-[48px] flex-1 text-gray-700"
+                      onClick={() => setStep(1)}>
                       Back
                     </Button>
                     <Button
@@ -413,8 +372,7 @@ export default function CreateIntAccModal({
                       loading={isSubmitting}
                       $color="#1A73E8"
                       type="primary"
-                      className="flex-1 h-[48px]"
-                    >
+                      className="h-[48px] flex-1">
                       Create Account
                     </Button>
                   </div>
@@ -425,5 +383,5 @@ export default function CreateIntAccModal({
         </Formik>
       )}
     </Modal>
-  );
+  )
 }

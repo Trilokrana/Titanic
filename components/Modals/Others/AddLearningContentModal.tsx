@@ -1,25 +1,25 @@
-import { CheckMarkIcon, CloudDownloadIcon } from "@/components/Icons";
-import { message, Radio, Select, Spin, Upload } from "antd";
-import { useEffect, useState } from "react";
-import Modal from "../../Customized/Modal";
-import Axios from "@/utils/axios";
-import Input from "@/components/Customized/Input";
-import { useFormik } from "formik";
-import useTranslation from "next-translate/useTranslation";
-import Button from "@/components/Customized/Button";
-import styled from "styled-components";
-import supabase from "@/utils/supabase";
-import { DeleteOutlined, LoadingOutlined } from "@ant-design/icons";
-const { TextArea } = Input;
+import { CheckMarkIcon, CloudDownloadIcon } from "@/components/Icons"
+import { message, Radio, Select, Spin, Upload } from "antd"
+import { useEffect, useState } from "react"
+import Modal from "../../Customized/Modal"
+import Axios from "@/utils/axios"
+import Input from "@/components/Customized/Input"
+import { useFormik } from "formik"
+import useTranslation from "next-translate/useTranslation"
+import Button from "@/components/Customized/Button"
+import styled from "styled-components"
+import supabase from "@/utils/supabase"
+import { DeleteOutlined, LoadingOutlined } from "@ant-design/icons"
+const { TextArea } = Input
 // @ts-ignore
-import { v4 as uuidv4 } from "uuid";
-import { AdminAddLearningContentSchema } from "@/schema/admin";
+import { v4 as uuidv4 } from "uuid"
+import { AdminAddLearningContentSchema } from "@/schema/admin"
 
 type ICustomRequest = {
-  file: File;
-  onSuccess: (response: any, file: File) => void;
-  onError: (error: any) => void;
-};
+  file: File
+  onSuccess: (response: any, file: File) => void
+  onError: (error: any) => void
+}
 
 const StyledUpload = styled(Upload)`
   width: 100%;
@@ -28,14 +28,12 @@ const StyledUpload = styled(Upload)`
     width: 100% !important;
     height: 100px !important;
   }
-`;
+`
 
 export default function AddLearningContentModal({ ...props }) {
-  const { t } = useTranslation("global");
-  const [isUploading, setIsUploading] = useState(false);
-  const [thumbnailPublicUrl, setThumbnailPublicUrl] = useState<string | null>(
-    null
-  );
+  const t = useTranslations("")
+  const [isUploading, setIsUploading] = useState(false)
+  const [thumbnailPublicUrl, setThumbnailPublicUrl] = useState<string | null>(null)
 
   const formik = useFormik({
     initialValues: {
@@ -45,77 +43,66 @@ export default function AddLearningContentModal({ ...props }) {
       TITLE: props.contentToEdit?.TITLE ?? "",
       DESCRIPTION: props.contentToEdit?.DESCRIPTION ?? "",
       CATEGORY: props.contentToEdit?.CATEGORY ?? "",
-      IS_ACTIVE: props.contentToEdit?.IS_ACTIVE ?? undefined,
+      IS_ACTIVE: props.contentToEdit?.IS_ACTIVE ?? undefined
     },
     enableReinitialize: true,
     validationSchema: AdminAddLearningContentSchema,
     onSubmit: async (values, { resetForm }) => {
       try {
-        const res = await Axios.post(
-          "/api/admin/learninghub/add-update-content",
-          values
-        );
-        message.success(t("Content saved successfully"));
-        resetForm();
-        setThumbnailPublicUrl(null);
-        props.onAddContent(res.data?.data[0]);
+        const res = await Axios.post("/api/admin/learninghub/add-update-content", values)
+        message.success(t("Content saved successfully"))
+        resetForm()
+        setThumbnailPublicUrl(null)
+        props.onAddContent(res.data?.data[0])
       } catch (error: any) {
-        message.error(error.response?.data?.message || error.message);
+        message.error(error.response?.data?.message || error.message)
       } finally {
         // @ts-ignore
-        props.onCancel();
+        props.onCancel()
       }
-    },
-  });
+    }
+  })
 
   const beforeUpload = (file: any) => {
-    const isJpgOrPng = file.type === "image/jpeg" || file.type === "image/png";
+    const isJpgOrPng = file.type === "image/jpeg" || file.type === "image/png"
     if (!isJpgOrPng) {
-      message.error("You can only upload JPG/PNG file!");
-      return false;
+      message.error("You can only upload JPG/PNG file!")
+      return false
     }
-    const isLt2M = file.size / 1024 / 1024 < 2;
+    const isLt2M = file.size / 1024 / 1024 < 2
     if (!isLt2M) {
-      message.error("Image must smaller than 2MB!");
-      return false;
+      message.error("Image must smaller than 2MB!")
+      return false
     }
-    return true;
-  };
+    return true
+  }
 
-  const customRequest = async ({
-    file,
-    onSuccess,
-    onError,
-  }: ICustomRequest) => {
-    setThumbnailPublicUrl(null);
-    formik.setFieldValue("THUMBNAIL_URL", "");
+  const customRequest = async ({ file, onSuccess, onError }: ICustomRequest) => {
+    setThumbnailPublicUrl(null)
+    formik.setFieldValue("THUMBNAIL_URL", "")
 
     try {
-      setIsUploading(true);
-      const extension = file.name.split(".").pop();
-      const fileName = `${uuidv4()}.${extension}`;
-      const filePath = `thumbnails/${fileName}`;
+      setIsUploading(true)
+      const extension = file.name.split(".").pop()
+      const fileName = `${uuidv4()}.${extension}`
+      const filePath = `thumbnails/${fileName}`
 
-      const { data, error } = await supabase.storage
-        .from("learninghub")
-        .upload(filePath, file);
+      const { data, error } = await supabase.storage.from("learninghub").upload(filePath, file)
 
-      if (error) throw error;
+      if (error) throw error
 
-      const publicUrlData = supabase.storage
-        .from("learninghub")
-        .getPublicUrl(data.path);
+      const publicUrlData = supabase.storage.from("learninghub").getPublicUrl(data.path)
 
-      formik.setFieldValue("THUMBNAIL_URL", fileName);
-      setThumbnailPublicUrl(publicUrlData?.data?.publicUrl);
-      onSuccess(null, file);
+      formik.setFieldValue("THUMBNAIL_URL", fileName)
+      setThumbnailPublicUrl(publicUrlData?.data?.publicUrl)
+      onSuccess(null, file)
     } catch (error) {
-      onError(error);
-      message.error("Upload failed!");
+      onError(error)
+      message.error("Upload failed!")
     } finally {
-      setIsUploading(false);
+      setIsUploading(false)
     }
-  };
+  }
 
   return (
     <Modal {...props} title="Add content" footer={null}>
@@ -130,8 +117,7 @@ export default function AddLearningContentModal({ ...props }) {
               beforeUpload={beforeUpload}
               // @ts-ignore
               customRequest={customRequest}
-              disabled={isUploading}
-            >
+              disabled={isUploading}>
               <div className="flex flex-col gap-1">
                 {isUploading ? (
                   <div className="space-y-2">
@@ -142,7 +128,7 @@ export default function AddLearningContentModal({ ...props }) {
                   </div>
                 ) : (
                   <>
-                    <p className="ant-upload-drag-icon flex justify-center items-center">
+                    <p className="ant-upload-drag-icon flex items-center justify-center">
                       <CloudDownloadIcon />
                     </p>
                     <p className="ant-upload-text">
@@ -156,8 +142,8 @@ export default function AddLearningContentModal({ ...props }) {
               </div>
             </StyledUpload>
             {thumbnailPublicUrl ? (
-              <div className="flex justify-between items-center">
-                <div className="text-sm max-w-[300px] text-blue-500 truncate">
+              <div className="flex items-center justify-between">
+                <div className="max-w-[300px] truncate text-sm text-blue-500">
                   <a href={thumbnailPublicUrl} target="_blank">
                     {thumbnailPublicUrl}
                   </a>
@@ -168,8 +154,8 @@ export default function AddLearningContentModal({ ...props }) {
                     size="small"
                     type="text"
                     onClick={() => {
-                      setThumbnailPublicUrl(null);
-                      formik.setFieldValue("THUMBNAIL_URL", "");
+                      setThumbnailPublicUrl(null)
+                      formik.setFieldValue("THUMBNAIL_URL", "")
                     }}
                   />
                 </div>
@@ -178,10 +164,8 @@ export default function AddLearningContentModal({ ...props }) {
               <></>
             )}
             {formik.touched.THUMBNAIL_URL && formik.errors.THUMBNAIL_URL ? (
-              <div className="text-red-600 text-xs mt-1">
-                {typeof formik.errors.THUMBNAIL_URL === "string"
-                  ? formik.errors.THUMBNAIL_URL
-                  : ""}
+              <div className="mt-1 text-xs text-red-600">
+                {typeof formik.errors.THUMBNAIL_URL === "string" ? formik.errors.THUMBNAIL_URL : ""}
               </div>
             ) : null}
           </div>
@@ -197,10 +181,8 @@ export default function AddLearningContentModal({ ...props }) {
                 value={formik.values.VIDEO_URL}
               />
               {formik.touched.VIDEO_URL && formik.errors.VIDEO_URL ? (
-                <div className="text-red-600 text-xs mt-1">
-                  {typeof formik.errors.VIDEO_URL === "string"
-                    ? formik.errors.VIDEO_URL
-                    : ""}
+                <div className="mt-1 text-xs text-red-600">
+                  {typeof formik.errors.VIDEO_URL === "string" ? formik.errors.VIDEO_URL : ""}
                 </div>
               ) : null}
             </div>
@@ -214,10 +196,8 @@ export default function AddLearningContentModal({ ...props }) {
                 value={formik.values.TITLE}
               />
               {formik.touched.TITLE && formik.errors.TITLE ? (
-                <div className="text-red-600 text-xs mt-1">
-                  {typeof formik.errors.TITLE === "string"
-                    ? formik.errors.TITLE
-                    : ""}
+                <div className="mt-1 text-xs text-red-600">
+                  {typeof formik.errors.TITLE === "string" ? formik.errors.TITLE : ""}
                 </div>
               ) : null}
             </div>
@@ -232,10 +212,8 @@ export default function AddLearningContentModal({ ...props }) {
                 value={formik.values.DESCRIPTION}
               />
               {formik.touched.DESCRIPTION && formik.errors.DESCRIPTION ? (
-                <div className="text-red-600 text-xs mt-1">
-                  {typeof formik.errors.DESCRIPTION === "string"
-                    ? formik.errors.DESCRIPTION
-                    : ""}
+                <div className="mt-1 text-xs text-red-600">
+                  {typeof formik.errors.DESCRIPTION === "string" ? formik.errors.DESCRIPTION : ""}
                 </div>
               ) : null}
             </div>
@@ -251,26 +229,23 @@ export default function AddLearningContentModal({ ...props }) {
                 options={["Platform", "Link building", "Guide"].map((c) => {
                   return {
                     label: c,
-                    value: c,
-                  };
+                    value: c
+                  }
                 })}
               />
 
               {formik.touched.CATEGORY && formik.errors.CATEGORY ? (
-                <div className="text-red-600 text-xs mt-1">
-                  {typeof formik.errors.CATEGORY === "string"
-                    ? formik.errors.CATEGORY
-                    : ""}
+                <div className="mt-1 text-xs text-red-600">
+                  {typeof formik.errors.CATEGORY === "string" ? formik.errors.CATEGORY : ""}
                 </div>
               ) : null}
             </div>
             <div>
               <Radio.Group
                 onChange={(e) => {
-                  formik.setFieldValue("IS_ACTIVE", e.target.value);
+                  formik.setFieldValue("IS_ACTIVE", e.target.value)
                 }}
-                value={formik.values.IS_ACTIVE}
-              >
+                value={formik.values.IS_ACTIVE}>
                 <Radio value={true}>Active</Radio>
                 <Radio value={false}>Deactive</Radio>
               </Radio.Group>
@@ -280,13 +255,12 @@ export default function AddLearningContentModal({ ...props }) {
               size="large"
               htmlType="submit"
               loading={formik.isSubmitting}
-              className="w-full"
-            >
+              className="w-full">
               {t("Submit")}
             </Button>
           </div>
         </form>
       )}
     </Modal>
-  );
+  )
 }

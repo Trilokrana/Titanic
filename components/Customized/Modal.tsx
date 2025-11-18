@@ -1,6 +1,6 @@
-import { Modal as AntModal, ModalProps } from "antd";
-import {useTranslations} from "next-intl";
-import styled from "styled-components";
+import { Modal as AntModal, ModalProps } from "antd"
+import { useTranslations } from "next-intl"
+import styled from "styled-components"
 
 const CustomModal = styled(AntModal)`
   & .ant-modal-close {
@@ -40,8 +40,7 @@ const CustomModal = styled(AntModal)`
     padding: ${(props) => (props.footer === false ? "0px !important" : "30px")};
     display: flex;
     gap: 28px;
-    border-top: ${(props) =>
-      props.footer === false ? "none" : "1px solid #eef0f3"};
+    border-top: ${(props) => (props.footer === false ? "none" : "1px solid #eef0f3")};
 
     button {
       flex: 1;
@@ -51,23 +50,22 @@ const CustomModal = styled(AntModal)`
       margin: 0px !important;
     }
   }
-`;
+`
 
 export default function Modal(props: ModalProps) {
-  const { t } = useTranslation("global");
+  const t = useTranslations("")
 
   return (
     <CustomModal
       cancelText={t("Cancel")}
       closeIcon={
-        <div className="h-[32px] w-[32px] min-w-[32px] rounded-[8px] bg-secondary flex items-center justify-center">
+        <div className="bg-secondary flex h-[32px] w-[32px] min-w-[32px] items-center justify-center rounded-[8px]">
           <svg
             xmlns="http://www.w3.org/2000/svg"
             width={14}
             height={14}
             viewBox="0 0 14 14"
-            fill="none"
-          >
+            fill="none">
             <path
               d="M10.5 3.5L3.5 10.5M3.5 3.5L10.5 10.5"
               stroke="#354252"
@@ -80,5 +78,5 @@ export default function Modal(props: ModalProps) {
       }
       {...props}
     />
-  );
+  )
 }

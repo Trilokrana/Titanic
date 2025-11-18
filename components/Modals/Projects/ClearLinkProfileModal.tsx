@@ -1,101 +1,93 @@
-import { OrdersColorfulIcon, XIcon } from "@/components/Icons";
-import Axios from "@/utils/axios";
-import { message } from "antd";
-import { ModalProps } from "flowbite-react";
-import useTranslation from "next-translate/useTranslation";
-import { useSearchParams } from "next/navigation";
-import { useEffect, useState } from "react";
-import FormButton from "../../Customized/FormButton";
-import DrawerModal from "../Others/DrawerModal";
+import { OrdersColorfulIcon, XIcon } from "@/components/Icons"
+import Axios from "@/utils/axios"
+import { message } from "antd"
+import { ModalProps } from "flowbite-react"
+import useTranslation from "next-translate/useTranslation"
+import { useSearchParams } from "next/navigation"
+import { useEffect, useState } from "react"
+import FormButton from "../../Customized/FormButton"
+import DrawerModal from "../Others/DrawerModal"
 
 interface ClearLinkProfileModalProps extends ModalProps {
-  onSuccess: () => void;
+  onSuccess: () => void
 }
 
-export default function ClearLinkProfileModal({
-  onSuccess,
-  ...props
-}: ClearLinkProfileModalProps) {
-  const { t } = useTranslation("global");
-  const { get } = useSearchParams();
+export default function ClearLinkProfileModal({ onSuccess, ...props }: ClearLinkProfileModalProps) {
+  const t = useTranslations("")
+  const { get } = useSearchParams()
 
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(false)
 
   const clearProfile = async () => {
     let { error } = await (
       await Axios.post("/api/projects/clear-linkprofiles", {
-        PROJECT: get("project"),
+        PROJECT: get("project")
       })
-    ).data;
+    ).data
 
     if (!!error) {
-      console.log(error);
-      return message.error(error.message);
+      console.log(error)
+      return message.error(error.message)
     }
 
-    message.success(`${t("LINKPROFILE_CLEARED")}`);
-    setLoading(false);
-    onSuccess();
+    message.success(`${t("LINKPROFILE_CLEARED")}`)
+    setLoading(false)
+    onSuccess()
     // @ts-ignore
-    props?.onClose();
-  };
+    props?.onClose()
+  }
 
   useEffect(() => {
     if (loading) {
-      clearProfile();
+      clearProfile()
     }
-  }, [loading]);
+  }, [loading])
 
   return (
     <DrawerModal open={props.show} onClose={props.onClose}>
-      <article className="py-8 px-10 bg-white rounded-md relative w-full max-w-[695px] pb-10 flex flex-col overflow-y-auto h-full">
+      <article className="relative flex h-full w-full max-w-[695px] flex-col overflow-y-auto rounded-md bg-white px-10 py-8 pb-10">
         <header className="flex items-center">
           <OrdersColorfulIcon className="h-[40px] w-[40px]" />
 
-          <div className="flex-1 ml-5 font-semibold text-content">
-            <div className="text-20 leading-[30px]">
-              {t("Delete link profile")}
-            </div>
+          <div className="text-content ml-5 flex-1 font-semibold">
+            <div className="text-20 leading-[30px]">{t("Delete link profile")}</div>
           </div>
 
           <button
             onClick={props.onClose}
-            className="h-[32px] w-[32px] rounded-md flex justify-center items-center text-content text-16 font-medium bg-secondary hover:opacity-70"
-          >
-            <XIcon className="h-[16px] w-[16px] text-primary" />
+            className="text-content text-16 bg-secondary flex h-[32px] w-[32px] items-center justify-center rounded-md font-medium hover:opacity-70">
+            <XIcon className="text-primary h-[16px] w-[16px]" />
           </button>
         </header>
 
-        <hr className="h-[1px] mt-6 border-secondary" />
+        <hr className="border-secondary mt-6 h-[1px]" />
 
-        <div className="text-[15px] leading-20 mt-5 text-gray-700 font-normal">
+        <div className="mt-5 text-[15px] leading-20 font-normal text-gray-700">
           {t(
             "Are you sure you want to delete the whole link profile? This action cannot be undone!"
           )}
         </div>
 
-        <hr className="h-[1px] mt-5 mb-10 border-secondary" />
+        <hr className="border-secondary mt-5 mb-10 h-[1px]" />
 
-        <div className="w-full grid grid-cols-2 gap-3">
+        <div className="grid w-full grid-cols-2 gap-3">
           <button
             type="button"
             // disabled={isSubmitting}
             onClick={props.onClose}
-            className="text-[15px] w-full min-h-[40px] h-[40px] flex-1 bg-secondary text-[#667085] font-normal rounded-md hover:opacity-70"
-          >
+            className="bg-secondary h-[40px] min-h-[40px] w-full flex-1 rounded-md text-[15px] font-normal text-[#667085] hover:opacity-70">
             {t("Cancel")}
           </button>
 
           <FormButton
             type="submit"
-            className="text-[15px] w-full min-h-[40px] h-[40px] flex-1 bg-[#B42318] font-semibold rounded-md text-white hover:opacity-70"
+            className="h-[40px] min-h-[40px] w-full flex-1 rounded-md bg-[#B42318] text-[15px] font-semibold text-white hover:opacity-70"
             loading={loading}
-            onClick={() => setLoading(true)}
-          >
+            onClick={() => setLoading(true)}>
             {t("Yes, remove backlink!")}
           </FormButton>
         </div>
       </article>
     </DrawerModal>
-  );
+  )
 }

@@ -1,19 +1,17 @@
-import CustomModal from "@/components/Customized/CustomModal";
-import { SaveIcon } from "@/components/Icons";
-import CollapseWrapper from "@/components/Others/CollapseWrapper";
-import SortableCheckboxGroup, {
-  IEditColumn,
-} from "@/components/Others/SortableCheckboxGroup";
-import { useShared } from "@/context/SharedContext";
-import Categories from "@/data/categories";
-import { LanguagesFilter } from "@/data/languages";
-import Tlds from "@/data/tlds";
-import { Trends } from "@/data/trends";
-import { IStateRange } from "@/types/filter";
-import { IProductTablePreset } from "@/types/presets";
-import Axios from "@/utils/axios";
-import { CloseOutlined, DownloadOutlined } from "@ant-design/icons";
-import { ChevronDownIcon } from "@heroicons/react/20/solid";
+import CustomModal from "@/components/Customized/CustomModal"
+import { SaveIcon } from "@/components/Icons"
+import CollapseWrapper from "@/components/Others/CollapseWrapper"
+import SortableCheckboxGroup, { IEditColumn } from "@/components/Others/SortableCheckboxGroup"
+import { useShared } from "@/context/SharedContext"
+import Categories from "@/data/categories"
+import { LanguagesFilter } from "@/data/languages"
+import Tlds from "@/data/tlds"
+import { Trends } from "@/data/trends"
+import { IStateRange } from "@/types/filter"
+import { IProductTablePreset } from "@/types/presets"
+import Axios from "@/utils/axios"
+import { CloseOutlined, DownloadOutlined } from "@ant-design/icons"
+import { ChevronDownIcon } from "@heroicons/react/20/solid"
 import {
   Button,
   Divider,
@@ -27,15 +25,15 @@ import {
   Space,
   Spin,
   Tabs,
-  message,
-} from "antd";
-import clsx from "clsx";
-import moment from "moment";
-import useTranslation from "next-translate/useTranslation";
-import { useEffect, useState } from "react";
-import styled from "styled-components";
-import parse from "html-react-parser";
-import { CountriesFilters } from "@/data/countries";
+  message
+} from "antd"
+import clsx from "clsx"
+import moment from "moment"
+import useTranslation from "next-translate/useTranslation"
+import { useEffect, useState } from "react"
+import styled from "styled-components"
+import parse from "html-react-parser"
+import { CountriesFilters } from "@/data/countries"
 
 const StatFiltersConfigs = [
   {
@@ -43,58 +41,58 @@ const StatFiltersConfigs = [
     label: "Domain Rating",
     min: 0,
     max: 100,
-    step: 5,
+    step: 5
   },
   {
     key: "DA",
     label: "Domain Authority",
     min: 0,
     max: 100,
-    step: 5,
+    step: 5
   },
   {
     key: "SI",
     label: "Visibility index",
     min: 0,
     max: 200,
-    step: 5,
+    step: 5
   },
   {
     key: "RD",
     label: "Referring Domains",
     min: 0,
     max: 1000000,
-    step: 10000,
+    step: 10000
   },
   {
     key: "TRAFFIC",
     label: "Traffic",
     min: 0,
     max: 300000000,
-    step: 50000,
+    step: 50000
   },
   {
     key: "LD",
     label: "Linked Domains",
     min: 0,
     max: 7000000,
-    step: 15000,
+    step: 15000
   },
   {
     key: "SS",
     label: "Spam Score",
     min: 0,
     max: 100,
-    step: 5,
+    step: 5
   },
   {
     key: "RL_RATIO",
     label: "R/L Ratio",
     min: 0,
     max: 100000,
-    step: 10000,
-  },
-];
+    step: 10000
+  }
+]
 
 const StatFilters = [
   { key: "DR", min: null, max: null },
@@ -104,8 +102,8 @@ const StatFilters = [
   { key: "TRAFFIC", min: null, max: null },
   { key: "LD", min: null, max: null },
   { key: "SS", min: null, max: null },
-  { key: "RL_RATIO", min: null, max: null },
-];
+  { key: "RL_RATIO", min: null, max: null }
+]
 
 const JointInput = styled(Space.Compact)`
   & .ant-input-number {
@@ -126,7 +124,7 @@ const JointInput = styled(Space.Compact)`
     padding-left: 0 !important;
     padding-right: 0 !important;
   }
-`;
+`
 
 const CustomButton = styled(Button)`
   background: #f5f8fa;
@@ -155,7 +153,7 @@ const CustomButton = styled(Button)`
       }
     }
   }
-`;
+`
 
 const SearchInput = styled(Input)`
   padding-left: 16px;
@@ -169,7 +167,7 @@ const SearchInput = styled(Input)`
   .ant-input-prefix {
     margin-right: 8px;
   }
-`;
+`
 
 const CustomSelect = styled(Select)`
   width: 100%;
@@ -181,9 +179,9 @@ const CustomSelect = styled(Select)`
     background: #f5f8fa;
     /* border: none !important; */
   }
-  &.ant-select-filled:not(.ant-select-disabled):not(
-      .ant-select-customize-input
-    ):not(.ant-pagination-size-changer):hover
+  &.ant-select-filled:not(.ant-select-disabled):not(.ant-select-customize-input):not(
+      .ant-pagination-size-changer
+    ):hover
     .ant-select-selector {
     background: #f1f4f6;
   }
@@ -195,93 +193,91 @@ const CustomSelect = styled(Select)`
     box-shadow: none !important;
     font-size: 12px;
   }
-`;
+`
 
 interface PresetModal extends ModalProps {
   data: {
-    project: string | null;
+    project: string | null
     filters: {
-      CATEGORY: string[];
-      LANGUAGE: string[];
-      COUNTRY: string[];
-      TREND: string[];
-      TLD: string[];
-    };
-    statFilters: IStateRange[];
-    columns: IEditColumn[];
-    sortColumn: string;
-    sortOrder: string | null;
-    priceRange: { min: number | null; max: number | null };
-  };
-  onLoad: (preset: IProductTablePreset) => void;
+      CATEGORY: string[]
+      LANGUAGE: string[]
+      COUNTRY: string[]
+      TREND: string[]
+      TLD: string[]
+    }
+    statFilters: IStateRange[]
+    columns: IEditColumn[]
+    sortColumn: string
+    sortOrder: string | null
+    priceRange: { min: number | null; max: number | null }
+  }
+  onLoad: (preset: IProductTablePreset) => void
 }
 
 export default function PresetModal({ data, onLoad, ...props }: PresetModal) {
-  const { t } = useTranslation("global");
-  const { customer } = useShared();
+  const t = useTranslations("")
+  const { customer } = useShared()
 
-  const [tab, setTab] = useState("FILTERS");
-  const [loading, setLoading] = useState(true);
-  const [loadingPresets, setLoadingPresets] = useState(true);
-  const [saving, setSaving] = useState(false);
+  const [tab, setTab] = useState("FILTERS")
+  const [loading, setLoading] = useState(true)
+  const [loadingPresets, setLoadingPresets] = useState(true)
+  const [saving, setSaving] = useState(false)
 
-  const [presets, setPresets] = useState([] as IProductTablePreset[]);
+  const [presets, setPresets] = useState([] as IProductTablePreset[])
 
   // Preset states
-  const [selectedCols, setSelectedCols] = useState<IEditColumn[]>(data.columns);
-  const [project, setProject] = useState<string | null>(null);
-  const [filters, setFilters] = useState(data.filters);
-  const [statFilters, setStatFilters] = useState(data.statFilters);
-  const [priceRange, setPriceRange] = useState(data.priceRange);
-  const [sortColumn, setSortColumn] = useState(data.sortColumn);
-  const [sortOrder, setSortOrder] = useState(data.sortOrder);
+  const [selectedCols, setSelectedCols] = useState<IEditColumn[]>(data.columns)
+  const [project, setProject] = useState<string | null>(null)
+  const [filters, setFilters] = useState(data.filters)
+  const [statFilters, setStatFilters] = useState(data.statFilters)
+  const [priceRange, setPriceRange] = useState(data.priceRange)
+  const [sortColumn, setSortColumn] = useState(data.sortColumn)
+  const [sortOrder, setSortOrder] = useState(data.sortOrder)
 
-  const [presetName, setPresetName] = useState("");
-  const [showPresetOptions, setShowPresetOptions] = useState(false);
+  const [presetName, setPresetName] = useState("")
+  const [showPresetOptions, setShowPresetOptions] = useState(false)
 
   // ---------------------------------------------------------------------
   // ---------------------------------------------------------------------
   // ---------------------------------------------------------------------
 
   const handleFiltersChange = (field: string) => (values: any) => {
-    let _newFilters = { ...filters };
+    let _newFilters = { ...filters }
     // @ts-ignore
-    _newFilters[field] = values;
-    setFilters(_newFilters);
-  };
+    _newFilters[field] = values
+    setFilters(_newFilters)
+  }
 
   const handlePriceFilterChange = (type: "min" | "max") => (value: any) => {
-    let range = { ...priceRange };
-    range[type] = value === "" || Number.isNaN(+value) ? null : +value;
+    let range = { ...priceRange }
+    range[type] = value === "" || Number.isNaN(+value) ? null : +value
 
     if (range.min !== priceRange.min || range.max !== priceRange.max) {
-      setPriceRange(range);
+      setPriceRange(range)
     }
-  };
+  }
 
-  const handleStatInputChange =
-    (index: number, type: "min" | "max") => (value: any) => {
-      if (+value === statFilters[index][type] || (value !== "" && isNaN(value)))
-        return;
-      if (
-        ((type === "min" && value > StatFiltersConfigs[index].max) ||
-          (type === "max" && value < StatFiltersConfigs[index].min)) &&
-        value !== ""
-      )
-        return;
+  const handleStatInputChange = (index: number, type: "min" | "max") => (value: any) => {
+    if (+value === statFilters[index][type] || (value !== "" && isNaN(value))) return
+    if (
+      ((type === "min" && value > StatFiltersConfigs[index].max) ||
+        (type === "max" && value < StatFiltersConfigs[index].min)) &&
+      value !== ""
+    )
+      return
 
-      let _statFilters: IStateRange[] = [];
+    let _statFilters: IStateRange[] = []
 
-      setStatFilters((curr) => {
-        curr[index][type] = value !== "" ? Number(value) : null;
-        _statFilters = [...curr];
-        return [...curr];
-      });
-    };
+    setStatFilters((curr) => {
+      curr[index][type] = value !== "" ? Number(value) : null
+      _statFilters = [...curr]
+      return [...curr]
+    })
+  }
 
   const handleProjectSelect = (value: any) => {
-    setProject(value);
-  };
+    setProject(value)
+  }
 
   // ---------------------------------------------------------------------
   // ---------------------------------------------------------------------
@@ -293,15 +289,15 @@ export default function PresetModal({ data, onLoad, ...props }: PresetModal) {
       content: t("Confirm delete preset", { preset: preset.NAME }),
       okText: t("Delete"),
       okButtonProps: {
-        className: "bg-[#C34B4B!important] hover:bg-[#C34B4BCC!important]",
+        className: "bg-[#C34B4B!important] hover:bg-[#C34B4BCC!important]"
       },
       onOk: () => {
-        message.success("Preset deleted successfully!");
-        setPresets((curr) => [...curr.filter((p) => p.ID !== preset?.ID)]);
-        Axios.post("/api/v2/backlinks/delete-preset", { ID: preset.ID });
-      },
-    });
-  };
+        message.success("Preset deleted successfully!")
+        setPresets((curr) => [...curr.filter((p) => p.ID !== preset?.ID)])
+        Axios.post("/api/v2/backlinks/delete-preset", { ID: preset.ID })
+      }
+    })
+  }
 
   const handleLoadPreset = (preset: IProductTablePreset) => {
     Modal.info({
@@ -310,18 +306,18 @@ export default function PresetModal({ data, onLoad, ...props }: PresetModal) {
       content: parse(t("Confirm load preset", { preset: preset.NAME })),
       okText: t("Load"),
       okButtonProps: {
-        className: "bg-[#369F17!important] hover:bg-[#369F17CC!important]",
+        className: "bg-[#369F17!important] hover:bg-[#369F17CC!important]"
       },
       onOk: () => {
-        setPresetName("");
-        setShowPresetOptions(false);
-        onLoad(preset);
-      },
-    });
-  };
+        setPresetName("")
+        setShowPresetOptions(false)
+        onLoad(preset)
+      }
+    })
+  }
 
   const handleSavePreset = async () => {
-    if (!presetName?.length) return;
+    if (!presetName?.length) return
 
     let resp = await Axios.post("/api/v2/backlinks/create-preset", {
       name: presetName,
@@ -331,27 +327,27 @@ export default function PresetModal({ data, onLoad, ...props }: PresetModal) {
       statFilters,
       selectedCols,
       sortColumn,
-      sortOrder,
-    });
+      sortOrder
+    })
 
     if (resp?.data?.error === null) {
-      fetchPresets();
-      message.success("Preset created successfully!");
-      setPresetName("");
-      setShowPresetOptions(false);
+      fetchPresets()
+      message.success("Preset created successfully!")
+      setPresetName("")
+      setShowPresetOptions(false)
       // @ts-ignore
-      props?.onCancel();
+      props?.onCancel()
     }
-    setSaving(false);
-  };
+    setSaving(false)
+  }
 
   const fetchPresets = async () => {
-    let resp = await Axios.get("/api/v2/backlinks/get-presets");
+    let resp = await Axios.get("/api/v2/backlinks/get-presets")
     if (resp?.data?.data?.length) {
-      setPresets(resp.data.data);
+      setPresets(resp.data.data)
     }
-    setLoadingPresets(false);
-  };
+    setLoadingPresets(false)
+  }
 
   // ---------------------------------------------------------------------
   // ---------------------------------------------------------------------
@@ -359,33 +355,33 @@ export default function PresetModal({ data, onLoad, ...props }: PresetModal) {
 
   useEffect(() => {
     if (loadingPresets) {
-      fetchPresets();
+      fetchPresets()
     }
-  }, [loadingPresets]);
+  }, [loadingPresets])
 
   useEffect(() => {
-    setLoading(true);
+    setLoading(true)
 
     const timeoutId = setTimeout(() => {
-      setLoading(false);
-    }, 100);
+      setLoading(false)
+    }, 100)
 
-    return () => clearTimeout(timeoutId); // Clean up timeout
-  }, []);
+    return () => clearTimeout(timeoutId) // Clean up timeout
+  }, [])
 
   useEffect(() => {
     if (presetName?.length) {
-      setShowPresetOptions(true);
+      setShowPresetOptions(true)
     } else {
-      setShowPresetOptions(false);
+      setShowPresetOptions(false)
     }
-  }, [presetName]);
+  }, [presetName])
 
   useEffect(() => {
     if (saving) {
-      handleSavePreset();
+      handleSavePreset()
     }
-  }, [saving]);
+  }, [saving])
 
   // ---------------------------------------------------------------------
   // ---------------------------------------------------------------------
@@ -394,82 +390,78 @@ export default function PresetModal({ data, onLoad, ...props }: PresetModal) {
   // Only update priceRange when data.priceRange changes
   useEffect(() => {
     if (!loading && data.priceRange !== priceRange) {
-      setPriceRange(data.priceRange);
+      setPriceRange(data.priceRange)
     }
-  }, [data.priceRange, loading]);
+  }, [data.priceRange, loading])
 
   // Only update selectedCols when data.columns changes
   useEffect(() => {
     if (!loading && data.columns !== selectedCols) {
-      setSelectedCols(data.columns);
+      setSelectedCols(data.columns)
     }
-  }, [data.columns, loading]);
+  }, [data.columns, loading])
 
   // Only update project when data.project changes
   useEffect(() => {
     if (!loading && data.project !== project) {
-      setProject(data.project);
+      setProject(data.project)
     }
-  }, [data.project, loading]);
+  }, [data.project, loading])
 
   // Only update statFilters when data.statFilters changes
   useEffect(() => {
     if (!loading && data.statFilters !== statFilters) {
-      setStatFilters(data.statFilters);
+      setStatFilters(data.statFilters)
     }
-  }, [data.statFilters, loading]);
+  }, [data.statFilters, loading])
 
   // Update filters independently based on the specific change
   useEffect(() => {
     if (!loading && data.filters.CATEGORY !== filters.CATEGORY) {
-      setFilters((prev) => ({ ...prev, CATEGORY: data.filters.CATEGORY }));
+      setFilters((prev) => ({ ...prev, CATEGORY: data.filters.CATEGORY }))
     }
-  }, [data.filters.CATEGORY, loading]);
+  }, [data.filters.CATEGORY, loading])
 
   useEffect(() => {
     if (!loading && data.filters.TLD !== filters.TLD) {
-      setFilters((prev) => ({ ...prev, TLD: data.filters.TLD }));
+      setFilters((prev) => ({ ...prev, TLD: data.filters.TLD }))
     }
-  }, [data.filters.TLD, loading]);
+  }, [data.filters.TLD, loading])
 
   useEffect(() => {
     if (!loading && data.filters.TREND !== filters.TREND) {
-      setFilters((prev) => ({ ...prev, TREND: data.filters.TREND }));
+      setFilters((prev) => ({ ...prev, TREND: data.filters.TREND }))
     }
-  }, [data.filters.TREND, loading]);
+  }, [data.filters.TREND, loading])
 
   useEffect(() => {
     if (!loading && data.filters.LANGUAGE !== filters.LANGUAGE) {
-      setFilters((prev) => ({ ...prev, LANGUAGE: data.filters.LANGUAGE }));
+      setFilters((prev) => ({ ...prev, LANGUAGE: data.filters.LANGUAGE }))
     }
-  }, [data.filters.LANGUAGE, loading]);
+  }, [data.filters.LANGUAGE, loading])
 
   // Only update sortColumn when data.sortColumn changes
   useEffect(() => {
     if (!loading && data.sortColumn !== sortColumn) {
-      setSortColumn(data.sortColumn);
+      setSortColumn(data.sortColumn)
     }
-  }, [data.sortColumn, loading]);
+  }, [data.sortColumn, loading])
 
   // Only update sortOrder when data.sortOrder changes
   useEffect(() => {
     if (!loading && data.sortOrder !== sortOrder) {
       setSortOrder(
-        data.sortOrder === "ascend"
-          ? "ASC"
-          : data.sortOrder === "descend"
-          ? "DESC"
-          : null
-      );
+        data.sortOrder === "ascend" ? "ASC" : data.sortOrder === "descend" ? "DESC" : null
+      )
     }
-  }, [data.sortOrder, loading]);
+  }, [data.sortOrder, loading])
 
   // ---------------------------------------------------------------------
   // ---------------------------------------------------------------------
   // ---------------------------------------------------------------------
 
   if (loading) {
-    return <></>;
+    return <></>
   }
 
   return (
@@ -481,21 +473,20 @@ export default function PresetModal({ data, onLoad, ...props }: PresetModal) {
       okButtonProps={{ disabled: !presetName?.length, loading: saving }}
       onOk={() => {
         if (presetName?.length) {
-          setSaving(true);
+          setSaving(true)
         }
       }}
       onCancel={() => {
-        setPresetName("");
-        setShowPresetOptions(false);
+        setPresetName("")
+        setShowPresetOptions(false)
         // @ts-ignore
-        props?.onCancel();
-      }}
-    >
-      <div className="text-[#475467] text-18 font-semibold leading-[28px]">
+        props?.onCancel()
+      }}>
+      <div className="text-18 leading-[28px] font-semibold text-[#475467]">
         {t("Load / Save Preset")}
       </div>
 
-      <div className="mt-[14px] text-[#475467] text-14 leading-20">
+      <div className="text-14 mt-[14px] leading-20 text-[#475467]">
         {parse(
           t(
             "Presets let you quickly apply saved filters, column adjustments, and sorting. Choose from your saved presets or save the current setup for future use."
@@ -505,7 +496,7 @@ export default function PresetModal({ data, onLoad, ...props }: PresetModal) {
 
       <Divider style={{ borderBlockColor: "#E4E7EC" }} />
 
-      <div className="font-semibold text-[16px]">{t("Load")}</div>
+      <div className="text-[16px] font-semibold">{t("Load")}</div>
 
       <CollapseWrapper show={!showPresetOptions}>
         {!loadingPresets ? (
@@ -515,43 +506,30 @@ export default function PresetModal({ data, onLoad, ...props }: PresetModal) {
                 {presets.map((p) => (
                   <div
                     key={p.ID}
-                    className="mt-[12px] flex items-center jsutify-between border rounded-[4px] px-[12px] py-[8px]"
-                  >
+                    className="jsutify-between mt-[12px] flex items-center rounded-[4px] border px-[12px] py-[8px]">
                     <div className="flex-1">
                       <div className="text-12 font-semibold">{p.NAME}</div>
-                      <div className="text-12">
-                        {moment(p.CREATED_AT).format("DD.MM.YYYY")}
-                      </div>
+                      <div className="text-12">{moment(p.CREATED_AT).format("DD.MM.YYYY")}</div>
                     </div>
 
-                    <Button
-                      type="text"
-                      className="px-[8px]"
-                      onClick={() => handleLoadPreset(p)}
-                    >
+                    <Button type="text" className="px-[8px]" onClick={() => handleLoadPreset(p)}>
                       {t("Load")}
                     </Button>
-                    <Button
-                      type="text"
-                      className="px-[8px]"
-                      onClick={() => handleDeletePreset(p)}
-                    >
+                    <Button type="text" className="px-[8px]" onClick={() => handleDeletePreset(p)}>
                       {t("Delete")}
                     </Button>
                   </div>
                 ))}
               </div>
 
-              <Divider style={{ borderBlockColor: "#E4E7EC" }}>
-                {t("Save")}
-              </Divider>
+              <Divider style={{ borderBlockColor: "#E4E7EC" }}>{t("Save")}</Divider>
             </>
           ) : (
             <></>
           )
         ) : (
           <>
-            <div className="h-[80px] flex items-center justify-center">
+            <div className="flex h-[80px] items-center justify-center">
               <Spin />
             </div>
             <Divider style={{ borderBlockColor: "#E4E7EC" }}>OR</Divider>
@@ -562,7 +540,7 @@ export default function PresetModal({ data, onLoad, ...props }: PresetModal) {
       <SearchInput
         allowClear
         placeholder={t("Preset Name")}
-        className="h-[40px] mb-[16px]"
+        className="mb-[16px] h-[40px]"
         value={presetName}
         onChange={(e) => setPresetName(e.target.value)}
         prefix={<SaveIcon className="stroke-[#475467] stroke-1" />}
@@ -570,7 +548,7 @@ export default function PresetModal({ data, onLoad, ...props }: PresetModal) {
 
       <CollapseWrapper show={showPresetOptions}>
         <div>
-          <div className="w-full flex justify-center">
+          <div className="flex w-full justify-center">
             <Segmented
               value={tab}
               onChange={setTab}
@@ -578,7 +556,7 @@ export default function PresetModal({ data, onLoad, ...props }: PresetModal) {
                 { value: "FILTERS", label: "Filters" },
                 { value: "METRICS", label: "Metrics" },
                 { value: "SORTING", label: "Sorting" },
-                { value: "COLUMNS", label: "Columns" },
+                { value: "COLUMNS", label: "Columns" }
               ]}
             />
           </div>
@@ -588,10 +566,9 @@ export default function PresetModal({ data, onLoad, ...props }: PresetModal) {
             onChange={setTab}
             tabBarStyle={{ display: "none" }}
             destroyInactiveTabPane
-            centered
-          >
+            centered>
             <Tabs.TabPane tab="Filters" key="FILTERS">
-              <div className="grid grid-cols-2 gap-[12px] my-[30px]">
+              <div className="my-[30px] grid grid-cols-2 gap-[12px]">
                 {/* <div>
                   <div className="text-12 text-[#475467] mb-[5px] ml-[3px]">
                     Project
@@ -616,9 +593,7 @@ export default function PresetModal({ data, onLoad, ...props }: PresetModal) {
                 </div> */}
 
                 <div>
-                  <div className="text-12 text-[#475467] mb-[5px] ml-[3px]">
-                    Category
-                  </div>
+                  <div className="text-12 mb-[5px] ml-[3px] text-[#475467]">Category</div>
                   <Select
                     allowClear
                     mode="multiple"
@@ -627,11 +602,9 @@ export default function PresetModal({ data, onLoad, ...props }: PresetModal) {
                     style={{ height: 40, width: "100%" }}
                     options={Categories.map((c) => ({
                       value: c.CATEGORY,
-                      label: t(c.CATEGORY),
+                      label: t(c.CATEGORY)
                     }))}
-                    suffixIcon={
-                      <ChevronDownIcon className="w-[20px] fill-[#667085]" />
-                    }
+                    suffixIcon={<ChevronDownIcon className="w-[20px] fill-[#667085]" />}
                     maxTagCount="responsive"
                     value={filters.CATEGORY}
                     onChange={handleFiltersChange("CATEGORY")}
@@ -641,10 +614,8 @@ export default function PresetModal({ data, onLoad, ...props }: PresetModal) {
                     // )}
                     filterOption={(input, option) => {
                       if (typeof option?.label == "string") {
-                        return option?.label
-                          .toLowerCase()
-                          .includes(input.toLowerCase());
-                      } else return true;
+                        return option?.label.toLowerCase().includes(input.toLowerCase())
+                      } else return true
                     }}
                     filterSort={(optionA, optionB) =>
                       (optionA?.label ?? "")
@@ -655,9 +626,7 @@ export default function PresetModal({ data, onLoad, ...props }: PresetModal) {
                 </div>
 
                 <div>
-                  <div className="text-12 text-[#475467] mb-[5px] ml-[3px]">
-                    Trend
-                  </div>
+                  <div className="text-12 mb-[5px] ml-[3px] text-[#475467]">Trend</div>
                   <CustomSelect
                     allowClear
                     mode="multiple"
@@ -665,9 +634,7 @@ export default function PresetModal({ data, onLoad, ...props }: PresetModal) {
                     placeholder="Trend"
                     style={{ height: 40, width: "100%" }}
                     options={Trends.map((l) => ({ value: l, label: t(l) }))}
-                    suffixIcon={
-                      <ChevronDownIcon className="w-[20px] fill-[#667085]" />
-                    }
+                    suffixIcon={<ChevronDownIcon className="w-[20px] fill-[#667085]" />}
                     maxTagCount="responsive"
                     value={filters.TREND}
                     onChange={handleFiltersChange("TREND")}
@@ -683,9 +650,7 @@ export default function PresetModal({ data, onLoad, ...props }: PresetModal) {
                 </div>
 
                 <div>
-                  <div className="text-12 text-[#475467] mb-[5px] ml-[3px]">
-                    Language
-                  </div>
+                  <div className="text-12 mb-[5px] ml-[3px] text-[#475467]">Language</div>
                   <Select
                     allowClear
                     mode="multiple"
@@ -694,20 +659,16 @@ export default function PresetModal({ data, onLoad, ...props }: PresetModal) {
                     style={{ height: 40, width: "100%" }}
                     options={LanguagesFilter.map((l) => ({
                       value: l,
-                      label: t(l),
+                      label: t(l)
                     }))}
-                    suffixIcon={
-                      <ChevronDownIcon className="w-[20px] fill-[#667085]" />
-                    }
+                    suffixIcon={<ChevronDownIcon className="w-[20px] fill-[#667085]" />}
                     maxTagCount="responsive"
                     value={filters.LANGUAGE}
                     onChange={handleFiltersChange("LANGUAGE")}
                     filterOption={(input, option) => {
                       if (typeof option?.label == "string") {
-                        return option?.label
-                          .toLowerCase()
-                          .includes(input.toLowerCase());
-                      } else return true;
+                        return option?.label.toLowerCase().includes(input.toLowerCase())
+                      } else return true
                     }}
                     filterSort={(optionA, optionB) =>
                       (optionA?.label ?? "")
@@ -718,9 +679,7 @@ export default function PresetModal({ data, onLoad, ...props }: PresetModal) {
                 </div>
 
                 <div>
-                  <div className="text-12 text-[#475467] mb-[5px] ml-[3px]">
-                    Country
-                  </div>
+                  <div className="text-12 mb-[5px] ml-[3px] text-[#475467]">Country</div>
                   <Select
                     allowClear
                     mode="multiple"
@@ -729,11 +688,9 @@ export default function PresetModal({ data, onLoad, ...props }: PresetModal) {
                     style={{ height: 40, width: "100%" }}
                     options={CountriesFilters.map((c) => ({
                       value: c,
-                      label: t(c),
+                      label: t(c)
                     }))}
-                    suffixIcon={
-                      <ChevronDownIcon className="w-[20px] fill-[#667085]" />
-                    }
+                    suffixIcon={<ChevronDownIcon className="w-[20px] fill-[#667085]" />}
                     maxTagCount="responsive"
                     value={filters.COUNTRY}
                     onChange={handleFiltersChange("COUNTRY")}
@@ -749,9 +706,7 @@ export default function PresetModal({ data, onLoad, ...props }: PresetModal) {
                 </div>
 
                 <div>
-                  <div className="text-12 text-[#475467] mb-[5px] ml-[3px]">
-                    TLD
-                  </div>
+                  <div className="text-12 mb-[5px] ml-[3px] text-[#475467]">TLD</div>
                   <Select
                     allowClear
                     mode="multiple"
@@ -759,9 +714,7 @@ export default function PresetModal({ data, onLoad, ...props }: PresetModal) {
                     placeholder="TLD"
                     style={{ height: 40, width: "100%" }}
                     options={Tlds.map((t) => ({ value: t, label: t }))}
-                    suffixIcon={
-                      <ChevronDownIcon className="w-[20px] fill-[#667085]" />
-                    }
+                    suffixIcon={<ChevronDownIcon className="w-[20px] fill-[#667085]" />}
                     value={filters.TLD}
                     onChange={handleFiltersChange("TLD")}
                     maxTagCount="responsive"
@@ -778,9 +731,7 @@ export default function PresetModal({ data, onLoad, ...props }: PresetModal) {
                 </div>
 
                 <div>
-                  <div className="text-12 text-[#475467] mb-[5px] ml-[3px]">
-                    Price
-                  </div>
+                  <div className="text-12 mb-[5px] ml-[3px] text-[#475467]">Price</div>
                   <Popover
                     placement="bottom"
                     arrow={false}
@@ -794,16 +745,12 @@ export default function PresetModal({ data, onLoad, ...props }: PresetModal) {
                           placeholder={t("Min")}
                           type="number"
                           onBlur={(e) => {
-                            handlePriceFilterChange("min")(
-                              e.currentTarget.value
-                            );
+                            handlePriceFilterChange("min")(e.currentTarget.value)
                           }}
                           onKeyDown={(e) => {
                             if (e.key === "Enter") {
-                              e?.preventDefault();
-                              handlePriceFilterChange("min")(
-                                e.currentTarget.value
-                              );
+                              e?.preventDefault()
+                              handlePriceFilterChange("min")(e.currentTarget.value)
                             }
                           }}
                         />
@@ -812,55 +759,44 @@ export default function PresetModal({ data, onLoad, ...props }: PresetModal) {
                           placeholder={t("Max")}
                           type="number"
                           onBlur={(e) => {
-                            handlePriceFilterChange("max")(
-                              e.currentTarget.value
-                            );
+                            handlePriceFilterChange("max")(e.currentTarget.value)
                           }}
                           onKeyDown={(e) => {
                             if (e.key === "Enter") {
-                              e?.preventDefault();
-                              handlePriceFilterChange("max")(
-                                e.currentTarget.value
-                              );
+                              e?.preventDefault()
+                              handlePriceFilterChange("max")(e.currentTarget.value)
                             }
                           }}
                         />
                       </div>
-                    }
-                  >
+                    }>
                     <CustomButton
                       block
                       iconPosition="end"
-                      icon={
-                        <ChevronDownIcon className="w-[20px] fill-[#667085]" />
-                      }
+                      icon={<ChevronDownIcon className="w-[20px] fill-[#667085]" />}
                       style={{ height: 40, minWidth: 85, border: "none" }}
                       className={clsx("justify-between", {
-                        "!pl-[3px]": !!priceRange.min || !!priceRange.max,
-                      })}
-                    >
+                        "!pl-[3px]": !!priceRange.min || !!priceRange.max
+                      })}>
                       <div
                         className={clsx({
-                          "bg-white border border-[rgba(5,5,5,0.06)] ps-[8px] pe-[4px] rounded-[4px] flex items-center gap-[5px]":
-                            !!priceRange.min || !!priceRange.max,
-                        })}
-                      >
+                          "flex items-center gap-[5px] rounded-[4px] border border-[rgba(5,5,5,0.06)] bg-white ps-[8px] pe-[4px]":
+                            !!priceRange.min || !!priceRange.max
+                        })}>
                         <div>
                           {!!priceRange.min && !!priceRange.max
                             ? `${priceRange.min} - ${priceRange.max}`
                             : !!priceRange?.min
-                            ? `Min: ${priceRange?.min}`
-                            : !!priceRange?.max
-                            ? `Max: ${priceRange?.max}`
-                            : "Price"}
+                              ? `Min: ${priceRange?.min}`
+                              : !!priceRange?.max
+                                ? `Max: ${priceRange?.max}`
+                                : "Price"}
                         </div>
 
                         {(!!priceRange.min || !!priceRange.max) && (
                           <CloseOutlined
                             className="h-[10px] w-[10px] cursor-pointer hover:opacity-80"
-                            onClick={() =>
-                              setPriceRange({ min: null, max: null })
-                            }
+                            onClick={() => setPriceRange({ min: null, max: null })}
                           />
                         )}
                       </div>
@@ -870,13 +806,11 @@ export default function PresetModal({ data, onLoad, ...props }: PresetModal) {
               </div>
             </Tabs.TabPane>
             <Tabs.TabPane tab="Metrics" key="METRICS">
-              <div className="grid grid-cols-2 gap-[12px] my-[30px]">
+              <div className="my-[30px] grid grid-cols-2 gap-[12px]">
                 {StatFiltersConfigs.map((item, index) => (
                   <div key={index}>
                     <div className="pb-[10px]">
-                      <div className="text-content text-12 text-[#475467]">
-                        {item.label}
-                      </div>
+                      <div className="text-content text-12 text-[#475467]">{item.label}</div>
                     </div>
 
                     <JointInput>
@@ -887,18 +821,12 @@ export default function PresetModal({ data, onLoad, ...props }: PresetModal) {
                         placeholder={t("Min")}
                         value={statFilters[index]?.min}
                         onBlur={(e) => {
-                          handleStatInputChange(
-                            index,
-                            "min"
-                          )(e.currentTarget.value);
+                          handleStatInputChange(index, "min")(e.currentTarget.value)
                         }}
                         onKeyDown={(e) => {
                           if (e.key === "Enter") {
-                            e?.preventDefault();
-                            handleStatInputChange(
-                              index,
-                              "min"
-                            )(e.currentTarget.value);
+                            e?.preventDefault()
+                            handleStatInputChange(index, "min")(e.currentTarget.value)
                           }
                         }}
                       />
@@ -909,18 +837,12 @@ export default function PresetModal({ data, onLoad, ...props }: PresetModal) {
                         placeholder={t("Max")}
                         value={statFilters[index]?.max}
                         onBlur={(e) => {
-                          handleStatInputChange(
-                            index,
-                            "max"
-                          )(e.currentTarget.value);
+                          handleStatInputChange(index, "max")(e.currentTarget.value)
                         }}
                         onKeyDown={(e) => {
                           if (e.key === "Enter") {
-                            e?.preventDefault();
-                            handleStatInputChange(
-                              index,
-                              "max"
-                            )(e.currentTarget.value);
+                            e?.preventDefault()
+                            handleStatInputChange(index, "max")(e.currentTarget.value)
                           }
                         }}
                       />
@@ -930,11 +852,9 @@ export default function PresetModal({ data, onLoad, ...props }: PresetModal) {
               </div>
             </Tabs.TabPane>
             <Tabs.TabPane tab="Sorting" key="SORTING">
-              <div className="grid grid-cols-2 gap-[12px] my-[30px]">
+              <div className="my-[30px] grid grid-cols-2 gap-[12px]">
                 <div>
-                  <div className="text-12 text-[#475467] mb-[5px] ml-[3px]">
-                    Sort By
-                  </div>
+                  <div className="text-12 mb-[5px] ml-[3px] text-[#475467]">Sort By</div>
                   <Select
                     allowClear
                     variant="outlined"
@@ -947,20 +867,16 @@ export default function PresetModal({ data, onLoad, ...props }: PresetModal) {
                       { value: "DA", label: "DA" },
                       { value: "SS", label: "SPS" },
                       { value: "RL_RATIO", label: "R/L Ratio" },
-                      { value: "PRICE", label: "Price" },
+                      { value: "PRICE", label: "Price" }
                     ]}
                     value={sortColumn}
                     onChange={(v) => setSortColumn(v as string)}
-                    suffixIcon={
-                      <ChevronDownIcon className="w-[20px] fill-[#667085]" />
-                    }
+                    suffixIcon={<ChevronDownIcon className="w-[20px] fill-[#667085]" />}
                   />
                 </div>
 
                 <div>
-                  <div className="text-12 text-[#475467] mb-[5px] ml-[3px]">
-                    Sort Order
-                  </div>
+                  <div className="text-12 mb-[5px] ml-[3px] text-[#475467]">Sort Order</div>
                   <Select
                     allowClear
                     variant="outlined"
@@ -968,28 +884,23 @@ export default function PresetModal({ data, onLoad, ...props }: PresetModal) {
                     style={{ height: 40, width: "100%" }}
                     options={[
                       { value: "ASC", label: "Ascending (low to high)" },
-                      { value: "DESC", label: "Ascending (high to low)" },
+                      { value: "DESC", label: "Ascending (high to low)" }
                     ]}
                     value={sortOrder}
                     onChange={(v) => setSortOrder(v as string)}
-                    suffixIcon={
-                      <ChevronDownIcon className="w-[20px] fill-[#667085]" />
-                    }
+                    suffixIcon={<ChevronDownIcon className="w-[20px] fill-[#667085]" />}
                   />
                 </div>
               </div>
             </Tabs.TabPane>
             <Tabs.TabPane tab="Columns" key="COLUMNS">
               <div className="my-[30px]">
-                <SortableCheckboxGroup
-                  items={selectedCols}
-                  onChange={setSelectedCols}
-                />
+                <SortableCheckboxGroup items={selectedCols} onChange={setSelectedCols} />
               </div>
             </Tabs.TabPane>
           </Tabs>
         </div>
       </CollapseWrapper>
     </CustomModal>
-  );
+  )
 }

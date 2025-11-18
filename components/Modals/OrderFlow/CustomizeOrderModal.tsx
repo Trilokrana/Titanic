@@ -5,81 +5,72 @@ import {
   OrdersColorfulIcon,
   QuestionMarkCircleIcon,
   StarsIcon2,
-  XIcon,
-} from "@/components/Icons";
-import { CustomizeOrderSchema } from "@/schema/order";
-import { IOrderDetails } from "@/types/order";
-import Axios from "@/utils/axios";
-import supabase from "@/utils/supabase";
-import clsx from "clsx";
-import { Checkbox, ModalProps } from "flowbite-react";
-import { ErrorMessage, Field, Form, Formik } from "formik";
-import useTranslation from "next-translate/useTranslation";
-import { useState } from "react";
-import Datepicker from "react-tailwindcss-datepicker";
-import styled from "styled-components";
-import FormButton from "../../Customized/FormButton";
+  XIcon
+} from "@/components/Icons"
+import { CustomizeOrderSchema } from "@/schema/order"
+import { IOrderDetails } from "@/types/order"
+import Axios from "@/utils/axios"
+import supabase from "@/utils/supabase"
+import clsx from "clsx"
+import { Checkbox, ModalProps } from "flowbite-react"
+import { ErrorMessage, Field, Form, Formik } from "formik"
+import useTranslation from "next-translate/useTranslation"
+import { useState } from "react"
+import Datepicker from "react-tailwindcss-datepicker"
+import styled from "styled-components"
+import FormButton from "../../Customized/FormButton"
 
-import {
-  Popover,
-  Spin,
-  Tag,
-  Tooltip,
-  Upload,
-  UploadFile,
-  UploadProps,
-  message,
-} from "antd";
-import { endOfWeek, startOfWeek } from "date-fns";
-import moment from "moment";
-import DrawerModal from "../Others/DrawerModal";
-import Show from "@/components/Others/Show";
-import { ArrowRightCircleIcon } from "@heroicons/react/20/solid";
-import { LoadingOutlined } from "@ant-design/icons";
-import Button from "@/components/Customized/Button";
-const { Dragger } = Upload;
+import { Popover, Spin, Tag, Tooltip, Upload, UploadFile, UploadProps, message } from "antd"
+import { endOfWeek, startOfWeek } from "date-fns"
+import moment from "moment"
+import DrawerModal from "../Others/DrawerModal"
+import Show from "@/components/Others/Show"
+import { ArrowRightCircleIcon } from "@heroicons/react/20/solid"
+import { LoadingOutlined } from "@ant-design/icons"
+import Button from "@/components/Customized/Button"
+const { Dragger } = Upload
 
 const CustomDragger = styled(Dragger)`
   & .ant-upload {
     border: none !important;
     background: none !important;
   }
-`;
+`
 
 interface CustomizeOrderModalProps extends ModalProps {
-  order: IOrderDetails;
-  onCustomizeComplete: (updatedOrder: IOrderDetails) => void;
+  order: IOrderDetails
+  onCustomizeComplete: (updatedOrder: IOrderDetails) => void
 }
 
-const defaultValue = new Date();
+const defaultValue = new Date()
 
 const TOPIC_CONTENT = () => {
-  const { t, lang } = useTranslation("global");
+  const { t, lang } = useTranslation("global")
 
   const topics = [
     {
       title: t("co_topic_1_title"),
-      description: t("co_topic_1_description"),
+      description: t("co_topic_1_description")
     },
     {
       title: t("co_topic_2_title"),
-      description: t("co_topic_2_description"),
+      description: t("co_topic_2_description")
     },
     {
       title: t("co_topic_3_title"),
-      description: t("co_topic_3_description"),
+      description: t("co_topic_3_description")
     },
     {
       title: t("co_topic_4_title"),
-      description: t("co_topic_4_description"),
+      description: t("co_topic_4_description")
     },
     {
       title: t("co_topic_5_title"),
-      description: t("co_topic_5_description"),
-    },
-  ];
+      description: t("co_topic_5_description")
+    }
+  ]
   return (
-    <div className="space-y-3 max-w-[320px]">
+    <div className="max-w-[320px] space-y-3">
       {topics.map((item, index) => (
         <div key={index}>
           <div className="font-medium text-gray-900">
@@ -89,73 +80,73 @@ const TOPIC_CONTENT = () => {
         </div>
       ))}
     </div>
-  );
-};
+  )
+}
 
 const ANCHOR_TEXT_CONTENT = () => {
-  const { t } = useTranslation("global");
+  const t = useTranslations("")
 
   const tips = [
     {
       label: t("co_anchor_naturalness_label"),
-      text: t("co_anchor_naturalness_text"),
+      text: t("co_anchor_naturalness_text")
     },
     {
       label: t("co_anchor_context_label"),
-      text: t("co_anchor_context_text"),
+      text: t("co_anchor_context_text")
     },
     {
       label: t("co_anchor_relevance_label"),
-      text: t("co_anchor_relevance_text"),
+      text: t("co_anchor_relevance_text")
     },
     {
       label: t("co_anchor_variation_label"),
-      text: t("co_anchor_variation_text"),
+      text: t("co_anchor_variation_text")
     },
     {
       label: t("co_anchor_balance_label"),
-      text: t("co_anchor_balance_text"),
+      text: t("co_anchor_balance_text")
     },
     {
       label: t("co_anchor_brand_mentions_label"),
-      text: t("co_anchor_brand_mentions_text"),
-    },
-  ];
+      text: t("co_anchor_brand_mentions_text")
+    }
+  ]
 
   return (
-    <div className="space-y-3 max-w-[320px]">
+    <div className="max-w-[320px] space-y-3">
       {tips.map((tip, index) => (
         <div key={index}>
           <div className="text-sm text-gray-800">
-            <span className="font-semibold mr-1">{index + 1}.</span>
+            <span className="mr-1 font-semibold">{index + 1}.</span>
             <strong>{tip.label}</strong> {tip.text}
           </div>
         </div>
       ))}
     </div>
-  );
-};
+  )
+}
 
 export default function CustomizeOrderModal({
   order,
   onCustomizeComplete,
   ...props
 }: CustomizeOrderModalProps) {
-  const { t, lang } = useTranslation("global");
-  const [autoAnchorText, setAutoAnchorText] = useState(false);
-  const [previousAnkerVal, setPreviousAnkerVal] = useState("");
-  const [uploadTextContent, setUploadTextContent] = useState(false);
-  const [chooseDueOn, setChooseDueOn] = useState(false);
-  const [files, setFiles] = useState<UploadFile[]>([] as UploadFile[]);
-  const [value, setValue] = useState<any>(null);
-  const [isGeneratingTopic, setIsGeneratingTopic] = useState(false);
-  const [isGeneratingAnchorText, setIsGeneratingAnchorText] = useState(false);
-  const [isActiveAiTopicInput, setIsActiveAiTopicInput] = useState(false);
-  const [isActiveAiAnchorInput, setIsActiveAiAnchorInput] = useState(false);
-  const [aiTopics, setAiTopics] = useState([]);
-  const [aiAnchorTexts, setAiAnchorTexts] = useState([]);
-  const [aiTopicKeyword, setAiTopicKeyword] = useState("");
-  const [aiAnchorKeyword, setAiAnchorKeyword] = useState("");
+  const { t, lang } = useTranslation("global")
+  const [autoAnchorText, setAutoAnchorText] = useState(false)
+  const [previousAnkerVal, setPreviousAnkerVal] = useState("")
+  const [uploadTextContent, setUploadTextContent] = useState(false)
+  const [chooseDueOn, setChooseDueOn] = useState(false)
+  const [files, setFiles] = useState<UploadFile[]>([] as UploadFile[])
+  const [value, setValue] = useState<any>(null)
+  const [isGeneratingTopic, setIsGeneratingTopic] = useState(false)
+  const [isGeneratingAnchorText, setIsGeneratingAnchorText] = useState(false)
+  const [isActiveAiTopicInput, setIsActiveAiTopicInput] = useState(false)
+  const [isActiveAiAnchorInput, setIsActiveAiAnchorInput] = useState(false)
+  const [aiTopics, setAiTopics] = useState([])
+  const [aiAnchorTexts, setAiAnchorTexts] = useState([])
+  const [aiTopicKeyword, setAiTopicKeyword] = useState("")
+  const [aiAnchorKeyword, setAiAnchorKeyword] = useState("")
 
   const UploadInputProps = (callback: (v: any) => void) => {
     let props: UploadProps = {
@@ -165,158 +156,140 @@ export default function CustomizeOrderModal({
       // @ts-ignore
       customRequest: ({ onSuccess }) => onSuccess("ok"),
       onChange(info) {
-        const { status } = info.file;
+        const { status } = info.file
         if (status === "done") {
           // @ts-ignore
-          setFiles(info.fileList);
-          callback(info.fileList);
+          setFiles(info.fileList)
+          callback(info.fileList)
         }
       },
       onDrop(e) {
         // @ts-ignore
-        setFiles(e.dataTransfer.files);
-        callback(e.dataTransfer.files);
+        setFiles(e.dataTransfer.files)
+        callback(e.dataTransfer.files)
       },
       onRemove(e) {
         setFiles((curr) => {
-          curr = curr.filter((i) => i.uid !== e.uid);
-          callback(curr.length ? curr : null);
-          return [...curr];
-        });
-      },
-    };
-    return props;
-  };
+          curr = curr.filter((i) => i.uid !== e.uid)
+          callback(curr.length ? curr : null)
+          return [...curr]
+        })
+      }
+    }
+    return props
+  }
 
   // AI Topic Generation
   const generateTopic = async (target: string) => {
-    const publisher = order?.PRODUCT;
-    const orderId = order?.ID;
+    const publisher = order?.PRODUCT
+    const orderId = order?.ID
 
     if (!!!publisher || !!!target || !!!aiTopicKeyword) {
-      return message.error(t("Please enter Target link & Keyword first!"));
+      return message.error(t("Please enter Target link & Keyword first!"))
     }
 
     try {
-      setIsGeneratingTopic(true);
+      setIsGeneratingTopic(true)
       const { data } = await Axios.post(`/api/ai/generate-anchor-topic`, {
         publisher,
         target,
         keyword: aiTopicKeyword,
         type: "topic",
-        orderId,
-      });
-      setAiTopics(data?.data);
+        orderId
+      })
+      setAiTopics(data?.data)
     } catch (error) {
-      message.error(t("AI is unable to generate the topics!"));
+      message.error(t("AI is unable to generate the topics!"))
     } finally {
-      setIsGeneratingTopic(false);
-      setIsActiveAiTopicInput(false);
+      setIsGeneratingTopic(false)
+      setIsActiveAiTopicInput(false)
     }
-  };
+  }
 
   const generateAnchor = async (target: string) => {
-    const publisher = order?.PRODUCT;
-    const orderId = order?.ID;
+    const publisher = order?.PRODUCT
+    const orderId = order?.ID
 
     if (!!!publisher || !!!target || !!!aiAnchorKeyword) {
-      return message.error(t("Please enter Target link & Keyword first!"));
+      return message.error(t("Please enter Target link & Keyword first!"))
     }
 
     try {
-      setIsGeneratingAnchorText(true);
+      setIsGeneratingAnchorText(true)
       const { data } = await Axios.post(`/api/ai/generate-anchor-topic`, {
         publisher,
         target,
         keyword: aiAnchorKeyword,
         type: "anchor",
-        orderId,
-      });
-      setAiAnchorTexts(data?.data);
+        orderId
+      })
+      setAiAnchorTexts(data?.data)
     } catch (error) {
-      message.error(t("AI is unable to generate the anchor text!"));
+      message.error(t("AI is unable to generate the anchor text!"))
     } finally {
-      setIsGeneratingAnchorText(false);
-      setIsActiveAiAnchorInput(false);
+      setIsGeneratingAnchorText(false)
+      setIsActiveAiAnchorInput(false)
     }
-  };
+  }
 
   const handleValueChange = (newValue: any, callback: (v: string) => void) => {
-    let localDate = new Date(newValue.startDate);
-    const startDate = startOfWeek(localDate, { weekStartsOn: 0 });
-    const endDate = endOfWeek(localDate, { weekStartsOn: 0 });
+    let localDate = new Date(newValue.startDate)
+    const startDate = startOfWeek(localDate, { weekStartsOn: 0 })
+    const endDate = endOfWeek(localDate, { weekStartsOn: 0 })
 
     // Format the date properly
-    const formattedStartDate = `${new Date(startDate)
-      .getDate()
-      .toString()
-      .padStart(2, "0")}`;
-    const formattedEndDate = `${new Date(endDate)
-      .getDate()
-      .toString()
-      .padStart(2, "0")}`;
-    const formattedMonth = (new Date(endDate).getMonth() + 1)
-      .toString()
-      .padStart(2, "0"); // Adding +1 here
-    const formattedYear = new Date(endDate).getFullYear().toString();
+    const formattedStartDate = `${new Date(startDate).getDate().toString().padStart(2, "0")}`
+    const formattedEndDate = `${new Date(endDate).getDate().toString().padStart(2, "0")}`
+    const formattedMonth = (new Date(endDate).getMonth() + 1).toString().padStart(2, "0") // Adding +1 here
+    const formattedYear = new Date(endDate).getFullYear().toString()
 
     // Pass the properly formatted string to the callback
-    callback(
-      `${formattedStartDate}.-${formattedEndDate}.${formattedMonth}.${formattedYear}`
-    );
+    callback(`${formattedStartDate}.-${formattedEndDate}.${formattedMonth}.${formattedYear}`)
 
-    setValue({ startDate, endDate });
-  };
+    setValue({ startDate, endDate })
+  }
 
   const handleUploadFiles = async () => {
-    let publicUrls: string[] = [];
+    let publicUrls: string[] = []
 
     if (files.length) {
       for (let i = 0; i < files.length; i++) {
-        const file = files[i]?.originFileObj;
+        const file = files[i]?.originFileObj
 
         if (!!file) {
-          let extenstion = file.name.split(".").reverse()[0];
+          let extenstion = file.name.split(".").reverse()[0]
 
           const { data, error } = await supabase.storage
             .from("orders")
             // @ts-ignore
             .upload(`contents/${order.ID}-${i + 1}.${extenstion}`, file, {
               cacheControl: "3600",
-              upsert: true,
-            });
+              upsert: true
+            })
 
           if (!!error) {
-            console.log(error);
-            message.error(`${t("UPLOAD_FAILED")}`);
-            break;
+            console.log(error)
+            message.error(`${t("UPLOAD_FAILED")}`)
+            break
           }
 
-          let publicUrl = supabase.storage
-            .from("orders")
-            .getPublicUrl(data.path);
+          let publicUrl = supabase.storage.from("orders").getPublicUrl(data.path)
 
-          publicUrls.push(publicUrl.data.publicUrl);
+          publicUrls.push(publicUrl.data.publicUrl)
         }
       }
 
-      message.success(`${t("FILES_UPLOADED")}`);
+      message.success(`${t("FILES_UPLOADED")}`)
     }
 
-    return publicUrls;
-  };
+    return publicUrls
+  }
 
   const handleSubmit = async (
-    {
-      A_DDITIONAL_INFORMATION,
-      ANCHOR_TEXT,
-      UPLOAD_FILE,
-      TARGET_LINK,
-      ...values
-    }: any,
+    { A_DDITIONAL_INFORMATION, ANCHOR_TEXT, UPLOAD_FILE, TARGET_LINK, ...values }: any,
     { resetForm }: any
   ) => {
-    let FILES = await handleUploadFiles();
+    let FILES = await handleUploadFiles()
 
     let dataToSend = {
       lang,
@@ -324,53 +297,49 @@ export default function CustomizeOrderModal({
       ...values,
       TARGET_LINK: TARGET_LINK?.trim(),
       STATUS: "CUSTOMIZED",
-      FILES,
-    };
+      FILES
+    }
 
     if (ANCHOR_TEXT !== t("Let linkbroker choose anchor text")) {
-      dataToSend.ANCHOR_TEXT = ANCHOR_TEXT;
+      dataToSend.ANCHOR_TEXT = ANCHOR_TEXT
     }
 
     if (A_DDITIONAL_INFORMATION?.length) {
-      dataToSend.ADDITIONAL_INFORMATION = A_DDITIONAL_INFORMATION;
+      dataToSend.ADDITIONAL_INFORMATION = A_DDITIONAL_INFORMATION
     }
 
-    let respOrder = await Axios.post(
-      "/api/v2/orders/customize",
-      dataToSend
-    ).then((res) => res.data);
+    let respOrder = await Axios.post("/api/v2/orders/customize", dataToSend).then((res) => res.data)
 
     if (!!!respOrder?.ID) {
-      return message.error(t("SOMETHING_WRONG"));
+      return message.error(t("SOMETHING_WRONG"))
     } else {
-      resetForm();
-      onCustomizeComplete(respOrder);
-      message.success(`${t("ORDER_CUSTOMIZED")}`);
-      setValue(null);
-      setUploadTextContent(false);
-      setChooseDueOn(true);
+      resetForm()
+      onCustomizeComplete(respOrder)
+      message.success(`${t("ORDER_CUSTOMIZED")}`)
+      setValue(null)
+      setUploadTextContent(false)
+      setChooseDueOn(true)
     }
-  };
+  }
 
   return (
     <DrawerModal open={props.show} onClose={props.onClose}>
-      <article className="py-8 px-10 bg-white rounded-md relative w-full max-w-[695px] pb-10 flex flex-col overflow-y-auto h-full">
+      <article className="relative flex h-full w-full max-w-[695px] flex-col overflow-y-auto rounded-md bg-white px-10 py-8 pb-10">
         <header className="flex items-center">
           <OrdersColorfulIcon className="h-[40px] w-[40px]" />
 
-          <div className="flex-1 ml-5 font-semibold text-content">
+          <div className="text-content ml-5 flex-1 font-semibold">
             <div className="text-20 leading-[30px]">{t("Customize Order")}</div>
           </div>
 
           <button
             onClick={props.onClose}
-            className="h-[32px] w-[32px] rounded-md flex justify-center items-center text-content text-16 font-medium bg-secondary hover:opacity-70"
-          >
-            <XIcon className="h-[16px] w-[16px] text-primary" />
+            className="text-content text-16 bg-secondary flex h-[32px] w-[32px] items-center justify-center rounded-md font-medium hover:opacity-70">
+            <XIcon className="text-primary h-[16px] w-[16px]" />
           </button>
         </header>
 
-        <hr className="h-[1px] mt-6 border-outline-2" />
+        <hr className="border-outline-2 mt-6 h-[1px]" />
 
         <Formik
           initialValues={{
@@ -380,35 +349,32 @@ export default function CustomizeOrderModal({
             DUE_ON: "today",
             A_DDITIONAL_INFORMATION: "",
             UPLOAD_FILE: false,
-            FILES: null,
+            FILES: null
           }}
           validationSchema={CustomizeOrderSchema}
           onSubmit={handleSubmit}
           validateOnBlur={false}
-          validateOnChange={false}
-        >
+          validateOnChange={false}>
           {({ values, isSubmitting, setFieldValue }) => (
             <Form>
               <div>
-                <div className="text-14 leading-20 mt-5 text-gray-700 font-medium">
+                <div className="text-14 mt-5 leading-20 font-medium text-gray-700">
                   {t("Text creation")}
                 </div>
 
                 <div className="mt-3 grid grid-cols-2 gap-5">
                   <div
                     onClick={() => {
-                      setUploadTextContent(false);
-                      setFieldValue("UPLOAD_FILE", false);
+                      setUploadTextContent(false)
+                      setFieldValue("UPLOAD_FILE", false)
                     }}
                     className={clsx(
-                      "h-[44px] cursor-pointer flex justify-between items-center border border-gray-200 rounded-md text-[13px] px-[16px] text-[#667085] transition-all",
+                      "flex h-[44px] cursor-pointer items-center justify-between rounded-md border border-gray-200 px-[16px] text-[13px] text-[#667085] transition-all",
                       {
                         "opacity-60": uploadTextContent,
-                        "col-span-2 border-0 bg-secondary":
-                          order.EXTENDED_CONTENT,
+                        "bg-secondary col-span-2 border-0": order.EXTENDED_CONTENT
                       }
-                    )}
-                  >
+                    )}>
                     <span>
                       {t(
                         order.EXTENDED_CONTENT
@@ -422,36 +388,33 @@ export default function CustomizeOrderModal({
                       className="bg-white"
                       theme={{
                         root: {
-                          base: "h-[14px] w-[14px] rounded border border-gray-300 bg-gray-100 focus:ring-0 focus:ring-offset-0 text-primary",
-                        },
+                          base: "h-[14px] w-[14px] rounded border border-gray-300 bg-gray-100 focus:ring-0 focus:ring-offset-0 text-primary"
+                        }
                       }}
                     />
                   </div>
                   {order.EXTENDED_CONTENT !== true && (
                     <div
                       onClick={() => {
-                        setUploadTextContent(true);
-                        setFieldValue("UPLOAD_FILE", true);
+                        setUploadTextContent(true)
+                        setFieldValue("UPLOAD_FILE", true)
                       }}
                       className={clsx(
-                        "h-[44px] cursor-pointer flex justify-between items-center border border-gray-200 rounded-md text-[13px] px-[16px] text-[#667085] transition-all",
+                        "flex h-[44px] cursor-pointer items-center justify-between rounded-md border border-gray-200 px-[16px] text-[13px] text-[#667085] transition-all",
                         {
-                          "opacity-60": !uploadTextContent,
+                          "opacity-60": !uploadTextContent
                         }
-                      )}
-                    >
+                      )}>
                       <span>{t("Upload your own content")}</span>
                       <Checkbox
                         name="UPLOAD_FILE"
                         checked={uploadTextContent}
-                        onChange={(e) =>
-                          setFieldValue("UPLOAD_FILE", e.target.checked)
-                        }
+                        onChange={(e) => setFieldValue("UPLOAD_FILE", e.target.checked)}
                         className="bg-white"
                         theme={{
                           root: {
-                            base: "h-[14px] w-[14px] rounded border border-gray-300 bg-gray-100 focus:ring-0 focus:ring-offset-0 text-primary",
-                          },
+                            base: "h-[14px] w-[14px] rounded border border-gray-300 bg-gray-100 focus:ring-0 focus:ring-offset-0 text-primary"
+                          }
                         }}
                       />
                     </div>
@@ -463,24 +426,17 @@ export default function CustomizeOrderModal({
                     <CustomDragger
                       {...UploadInputProps((v) => setFieldValue("FILES", v))}
                       name="FILES"
-                      className="mt-5 py-[16px] px-[24px] min-h-[125px] flex flex-col justify-center items-center border border-gray-200 rounded-lg"
-                    >
+                      className="mt-5 flex min-h-[125px] flex-col items-center justify-center rounded-lg border border-gray-200 px-[24px] py-[16px]">
                       <>
                         <div className="text-14 text-content">
-                          <span className="text-primary font-medium">
-                            {t("Select document")}
-                          </span>{" "}
+                          <span className="text-primary font-medium">{t("Select document")}</span>{" "}
                           {t("or drop here")}
                         </div>
-                        <div className="text-14 text-content">
-                          DOC, DOCX, PDF, PAGES
-                        </div>
+                        <div className="text-14 text-content">DOC, DOCX, PDF, PAGES</div>
                       </>
                     </CustomDragger>
                     <ErrorMessage
-                      render={(m) => (
-                        <div className="text-14 p-1 text-red-500">{t(m)}</div>
-                      )}
+                      render={(m) => <div className="text-14 p-1 text-red-500">{t(m)}</div>}
                       name="FILES"
                       component="div"
                       className="text-14 p-1 text-red-500"
@@ -493,8 +449,7 @@ export default function CustomizeOrderModal({
                 <div className="mb-1.5 block">
                   <label
                     htmlFor="TARGET_LINK"
-                    className="text-14 leading-20 text-gray-700 font-medium"
-                  >
+                    className="text-14 leading-20 font-medium text-gray-700">
                     {t("Link target")}*
                   </label>
                 </div>
@@ -503,12 +458,10 @@ export default function CustomizeOrderModal({
                   id="TARGET_LINK"
                   name="TARGET_LINK"
                   placeholder={t("Which URL should be linked?")}
-                  className="h-[44px] px-[14px] w-full rounded-lg border border-1 border-outline-2 text-[15px] text-gray-500 focus:border-gray-500"
+                  className="border-outline-2 h-[44px] w-full rounded-lg border border-1 px-[14px] text-[15px] text-gray-500 focus:border-gray-500"
                 />
                 <ErrorMessage
-                  render={(m) => (
-                    <div className="text-14 p-1 text-red-500">{t(m)}</div>
-                  )}
+                  render={(m) => <div className="text-14 p-1 text-red-500">{t(m)}</div>}
                   name="TARGET_LINK"
                   component="div"
                   className="text-14 p-1 text-red-500"
@@ -521,15 +474,13 @@ export default function CustomizeOrderModal({
                     <div className="mb-1.5 flex space-x-1">
                       <label
                         htmlFor="ARTICLE_HEADLINE"
-                        className="text-14 leading-20 text-gray-700 font-medium"
-                      >
+                        className="text-14 leading-20 font-medium text-gray-700">
                         {t("Topic")}*
                       </label>
                       <Popover
                         content={<TOPIC_CONTENT />}
-                        title={t("Topic Optimization: The Most Important Tips")}
-                      >
-                        <QuestionMarkCircleIcon className="w-[16px] mt-[1px]" />
+                        title={t("Topic Optimization: The Most Important Tips")}>
+                        <QuestionMarkCircleIcon className="mt-[1px] w-[16px]" />
                       </Popover>
                     </div>
                     <div className="flex gap-3">
@@ -539,7 +490,7 @@ export default function CustomizeOrderModal({
                           id="ARTICLE_HEADLINE"
                           name="ARTICLE_HEADLINE"
                           placeholder={t("What topic should the text cover?")}
-                          className="h-[44px] px-[14px] w-full rounded-lg border border-1 border-outline-2 text-[15px] text-gray-500 focus:border-gray-500"
+                          className="border-outline-2 h-[44px] w-full rounded-lg border border-1 px-[14px] text-[15px] text-gray-500 focus:border-gray-500"
                         />
                       </Show>
                       <Show IF={isActiveAiTopicInput}>
@@ -550,35 +501,27 @@ export default function CustomizeOrderModal({
                             value={aiTopicKeyword}
                             className="aiTopicInput"
                             onChange={(e) => {
-                              setAiTopicKeyword(e.target.value);
+                              setAiTopicKeyword(e.target.value)
                             }}
                             onKeyDown={(e) => {
                               if (e.key === "Enter") {
-                                e.preventDefault();
-                                generateTopic(values?.TARGET_LINK);
+                                e.preventDefault()
+                                generateTopic(values?.TARGET_LINK)
                               }
                             }}
                           />
                           <button
                             type="button"
-                            className="absolute right-[6px] top-[8px] z-10 w-[32px] flex justify-center items-center"
-                            onClick={() => generateTopic(values?.TARGET_LINK)}
-                          >
+                            className="absolute top-[8px] right-[6px] z-10 flex w-[32px] items-center justify-center"
+                            onClick={() => generateTopic(values?.TARGET_LINK)}>
                             <Show IF={isGeneratingTopic}>
                               <Spin
-                                className="!w-[28px] mt-[4px]"
-                                indicator={
-                                  <LoadingOutlined
-                                    spin
-                                    className="fill-[#3D50EA]"
-                                  />
-                                }
+                                className="mt-[4px] !w-[28px]"
+                                indicator={<LoadingOutlined spin className="fill-[#3D50EA]" />}
                               />
                             </Show>
-                            <Show
-                              IF={!isGeneratingTopic && !!aiTopicKeyword.trim()}
-                            >
-                              <ArrowSquareRightIcon className="w-[28px] h-[28px] fill-[#3D50EA] " />
+                            <Show IF={!isGeneratingTopic && !!aiTopicKeyword.trim()}>
+                              <ArrowSquareRightIcon className="h-[28px] w-[28px] fill-[#3D50EA]" />
                             </Show>
                           </button>
                         </div>
@@ -589,43 +532,33 @@ export default function CustomizeOrderModal({
                           htmlType="button"
                           disabled={!!aiTopics?.length}
                           onClick={() => {
-                            setAiTopicKeyword("");
+                            setAiTopicKeyword("")
                             !!!aiTopics?.length
                               ? setIsActiveAiTopicInput(!isActiveAiTopicInput)
-                              : setIsActiveAiTopicInput(false);
-                          }}
-                        >
-                          <AiGenerateIcon
-                            className={clsx("h-[18px] mr-3 stroke-[#3D50EA]")}
-                          />
-                          <AiBadgeIcon className="absolute right-[6px] top-[6px]" />
+                              : setIsActiveAiTopicInput(false)
+                          }}>
+                          <AiGenerateIcon className={clsx("mr-3 h-[18px] stroke-[#3D50EA]")} />
+                          <AiBadgeIcon className="absolute top-[6px] right-[6px]" />
                         </Button>
                       </Tooltip>
                     </div>
-                    <div className="flex flex-wrap gap-y-2 mt-3">
+                    <div className="mt-3 flex flex-wrap gap-y-2">
                       {aiTopics?.map((item) => (
                         <Tag.CheckableTag
                           key={item}
                           checked={values?.ARTICLE_HEADLINE === item}
-                          onChange={() =>
-                            setFieldValue("ARTICLE_HEADLINE", item)
-                          }
+                          onChange={() => setFieldValue("ARTICLE_HEADLINE", item)}
                           className={clsx(
                             values?.ARTICLE_HEADLINE !== item &&
-                              "bg-[#E9F4FE] text-[#0F48BA] font-medium"
+                              "bg-[#E9F4FE] font-medium text-[#0F48BA]"
                           )}
-                          onClick={() =>
-                            setFieldValue("ARTICLE_HEADLINE", item)
-                          }
-                        >
+                          onClick={() => setFieldValue("ARTICLE_HEADLINE", item)}>
                           {item}
                         </Tag.CheckableTag>
                       ))}
                     </div>
                     <ErrorMessage
-                      render={(m) => (
-                        <div className="text-14 p-1 text-red-500">{t(m)}</div>
-                      )}
+                      render={(m) => <div className="text-14 p-1 text-red-500">{t(m)}</div>}
                       name="ARTICLE_HEADLINE"
                       component="div"
                       className="text-14 p-1 text-red-500"
@@ -638,17 +571,13 @@ export default function CustomizeOrderModal({
                 <div className="mb-1.5 flex space-x-1">
                   <label
                     htmlFor="ANCHOR_TEXT"
-                    className="text-14 leading-20 text-gray-700 font-medium"
-                  >
+                    className="text-14 leading-20 font-medium text-gray-700">
                     {t("Anchor text")}*
                   </label>
                   <Popover
                     content={<ANCHOR_TEXT_CONTENT />}
-                    title={t(
-                      "Anchor Text Optimization: The Most Important Tips"
-                    )}
-                  >
-                    <QuestionMarkCircleIcon className="w-[16px] mt-[1px]" />
+                    title={t("Anchor Text Optimization: The Most Important Tips")}>
+                    <QuestionMarkCircleIcon className="mt-[1px] w-[16px]" />
                   </Popover>
                 </div>
                 <div className="flex gap-3">
@@ -660,9 +589,9 @@ export default function CustomizeOrderModal({
                       disabled={autoAnchorText}
                       placeholder={t("Which anchor text should be used?")}
                       className={clsx(
-                        "h-[44px] px-[14px] w-full rounded-lg border border-1 border-outline-2 text-[15px] text-gray-500 focus:border-gray-500 transition-all",
+                        "border-outline-2 h-[44px] w-full rounded-lg border border-1 px-[14px] text-[15px] text-gray-500 transition-all focus:border-gray-500",
                         {
-                          "opacity-60": autoAnchorText,
+                          "opacity-60": autoAnchorText
                         }
                       )}
                     />
@@ -678,33 +607,23 @@ export default function CustomizeOrderModal({
                         onChange={(e) => setAiAnchorKeyword(e.target.value)}
                         onKeyDown={(e) => {
                           if (e.key === "Enter") {
-                            e.preventDefault();
-                            generateAnchor(values?.TARGET_LINK);
+                            e.preventDefault()
+                            generateAnchor(values?.TARGET_LINK)
                           }
                         }}
                       />
                       <button
                         type="button"
-                        className="absolute right-[6px] top-[8px] z-10 w-[32px] flex justify-center items-center"
-                        onClick={() => generateAnchor(values?.TARGET_LINK)}
-                      >
+                        className="absolute top-[8px] right-[6px] z-10 flex w-[32px] items-center justify-center"
+                        onClick={() => generateAnchor(values?.TARGET_LINK)}>
                         <Show IF={isGeneratingAnchorText}>
                           <Spin
-                            className="!w-[28px] mt-[4px]"
-                            indicator={
-                              <LoadingOutlined
-                                spin
-                                className="fill-[#3D50EA]"
-                              />
-                            }
+                            className="mt-[4px] !w-[28px]"
+                            indicator={<LoadingOutlined spin className="fill-[#3D50EA]" />}
                           />
                         </Show>
-                        <Show
-                          IF={
-                            !isGeneratingAnchorText && !!aiAnchorKeyword.trim()
-                          }
-                        >
-                          <ArrowSquareRightIcon className="w-[28px] h-[28px] fill-[#3D50EA] " />
+                        <Show IF={!isGeneratingAnchorText && !!aiAnchorKeyword.trim()}>
+                          <ArrowSquareRightIcon className="h-[28px] w-[28px] fill-[#3D50EA]" />
                         </Show>
                       </button>
                     </div>
@@ -717,40 +636,33 @@ export default function CustomizeOrderModal({
                         htmlType="button"
                         disabled={!!aiAnchorTexts?.length}
                         onClick={() => {
-                          setAiAnchorKeyword("");
+                          setAiAnchorKeyword("")
                           !!!aiAnchorTexts?.length
                             ? setIsActiveAiAnchorInput(!isActiveAiAnchorInput)
-                            : setIsActiveAiAnchorInput(false);
-                        }}
-                      >
-                        <AiGenerateIcon
-                          className={clsx("h-[18px] mr-3 stroke-[#3D50EA]")}
-                        />
-                        <AiBadgeIcon className="absolute right-[6px] top-[6px]" />
+                            : setIsActiveAiAnchorInput(false)
+                        }}>
+                        <AiGenerateIcon className={clsx("mr-3 h-[18px] stroke-[#3D50EA]")} />
+                        <AiBadgeIcon className="absolute top-[6px] right-[6px]" />
                       </Button>
                     </Tooltip>
                   </Show>
                 </div>
-                <div className="flex flex-wrap gap-y-2 mt-3">
+                <div className="mt-3 flex flex-wrap gap-y-2">
                   {aiAnchorTexts?.map((item) => (
                     <Tag.CheckableTag
                       key={item}
                       checked={values?.ANCHOR_TEXT === item}
                       onChange={() => setFieldValue("ANCHOR_TEXT", item)}
                       className={clsx(
-                        values?.ANCHOR_TEXT !== item &&
-                          "bg-[#E9F4FE] text-[#0F48BA] font-medium"
+                        values?.ANCHOR_TEXT !== item && "bg-[#E9F4FE] font-medium text-[#0F48BA]"
                       )}
-                      onClick={() => setFieldValue("ANCHOR_TEXT", item)}
-                    >
+                      onClick={() => setFieldValue("ANCHOR_TEXT", item)}>
                       {item}
                     </Tag.CheckableTag>
                   ))}
                 </div>
                 <ErrorMessage
-                  render={(m) => (
-                    <div className="text-14 p-1 text-red-500">{t(m)}</div>
-                  )}
+                  render={(m) => <div className="text-14 p-1 text-red-500">{t(m)}</div>}
                   name="ANCHOR_TEXT"
                   component="div"
                   className="text-14 p-1 text-red-500"
@@ -758,27 +670,23 @@ export default function CustomizeOrderModal({
 
                 <div
                   onClick={() => {
-                    setAutoAnchorText(!autoAnchorText);
+                    setAutoAnchorText(!autoAnchorText)
                     if (!autoAnchorText) {
-                      setPreviousAnkerVal(values.ANCHOR_TEXT);
-                      setFieldValue(
-                        "ANCHOR_TEXT",
-                        t("Let linkbroker choose anchor text")
-                      );
+                      setPreviousAnkerVal(values.ANCHOR_TEXT)
+                      setFieldValue("ANCHOR_TEXT", t("Let linkbroker choose anchor text"))
                     } else {
-                      setFieldValue("ANCHOR_TEXT", previousAnkerVal);
+                      setFieldValue("ANCHOR_TEXT", previousAnkerVal)
                     }
                   }}
-                  className="mt-3 pl-1.5 flex items-center gap-3 max-w-max"
-                >
+                  className="mt-3 flex max-w-max items-center gap-3 pl-1.5">
                   <Checkbox
                     name="AUTO_CONTENT"
                     checked={autoAnchorText}
                     className="bg-white"
                     theme={{
                       root: {
-                        base: "h-[16px] w-[16px] rounded border border-gray-300 bg-gray-100 focus:ring-0 focus:ring-offset-0 text-primary",
-                      },
+                        base: "h-[16px] w-[16px] rounded border border-gray-300 bg-gray-100 focus:ring-0 focus:ring-offset-0 text-primary"
+                      }
                     }}
                   />
 
@@ -789,58 +697,55 @@ export default function CustomizeOrderModal({
               </div>
 
               <div>
-                <div className="text-14 leading-20 mt-5 text-gray-700 font-medium">
+                <div className="text-14 mt-5 leading-20 font-medium text-gray-700">
                   {t("Publication")}*
                 </div>
 
                 <div className="mt-3 grid grid-cols-2 gap-5">
                   <div
                     onClick={() => {
-                      setValue(null);
-                      setChooseDueOn(false);
-                      setFieldValue("DUE_ON", "today");
+                      setValue(null)
+                      setChooseDueOn(false)
+                      setFieldValue("DUE_ON", "today")
                     }}
                     className={clsx(
-                      "h-[44px] cursor-pointer flex justify-between items-center border border-gray-200 rounded-md text-[13px] px-[16px] text-[#667085] transition-all",
+                      "flex h-[44px] cursor-pointer items-center justify-between rounded-md border border-gray-200 px-[16px] text-[13px] text-[#667085] transition-all",
                       {
-                        "opacity-60": chooseDueOn,
+                        "opacity-60": chooseDueOn
                       }
-                    )}
-                  >
+                    )}>
                     <span>{t("As soon as possible")}</span>
                     <Checkbox
                       checked={!chooseDueOn}
                       className="bg-white"
                       theme={{
                         root: {
-                          base: "h-[14px] w-[14px] rounded border border-gray-300 bg-gray-100 focus:ring-0 focus:ring-offset-0 text-primary",
-                        },
+                          base: "h-[14px] w-[14px] rounded border border-gray-300 bg-gray-100 focus:ring-0 focus:ring-offset-0 text-primary"
+                        }
                       }}
                     />
                   </div>
                   <div>
                     <div
                       onClick={() => {
-                        setChooseDueOn(true);
+                        setChooseDueOn(true)
                         if (values.DUE_ON === "today") {
-                          setFieldValue("DUE_ON", "");
+                          setFieldValue("DUE_ON", "")
                         }
 
                         document
                           .getElementsByClassName("picker-toggle")[0]
                           // @ts-ignore
-                          .click();
+                          .click()
                       }}
                       className={clsx(
-                        "h-[44px] cursor-pointer flex justify-between items-center border border-gray-200 rounded-md text-[13px] px-[16px] text-[#667085] transition-all"
-                      )}
-                    >
+                        "flex h-[44px] cursor-pointer items-center justify-between rounded-md border border-gray-200 px-[16px] text-[13px] text-[#667085] transition-all"
+                      )}>
                       <div
                         onClick={(e) => {
-                          e.stopPropagation();
-                          setChooseDueOn(true);
-                        }}
-                      >
+                          e.stopPropagation()
+                          setChooseDueOn(true)
+                        }}>
                         <Datepicker
                           useRange={false}
                           value={value || defaultValue}
@@ -850,16 +755,16 @@ export default function CustomizeOrderModal({
                           onChange={(val: any, e) => {
                             if (val && val.startDate) {
                               handleValueChange(val, (v) => {
-                                setFieldValue("DUE_ON", v);
-                                setChooseDueOn(true);
-                              });
+                                setFieldValue("DUE_ON", v)
+                                setChooseDueOn(true)
+                              })
                             }
                           }}
                           placeholder={t("Schedule publication")}
                           inputClassName={clsx(
                             "border-transparent focus:border-transparent focus:ring-0 flex-1 border-0 p-0 w-[180px] text-14 focus:outline-none outline-none border-none",
                             {
-                              "opacity-60": !chooseDueOn,
+                              "opacity-60": !chooseDueOn
                             }
                           )}
                           containerClassName="relative w-full text-gray-700 picker-container"
@@ -877,7 +782,7 @@ export default function CustomizeOrderModal({
                               ? startOfWeek(new Date(), {
                                   weekStartsOn: 0,
                                   // @ts-ignore
-                                  next: true,
+                                  next: true
                                 }) // Set minDate to start of next week
                               : new Date() // Otherwise, today is valid
                           }
@@ -888,15 +793,13 @@ export default function CustomizeOrderModal({
                         className="bg-white"
                         theme={{
                           root: {
-                            base: "h-[14px] w-[14px] rounded border border-gray-300 bg-gray-100 focus:ring-0 focus:ring-offset-0 text-primary",
-                          },
+                            base: "h-[14px] w-[14px] rounded border border-gray-300 bg-gray-100 focus:ring-0 focus:ring-offset-0 text-primary"
+                          }
                         }}
                       />
                     </div>
                     <ErrorMessage
-                      render={(m) => (
-                        <div className="text-14 p-1 text-red-500">{t(m)}</div>
-                      )}
+                      render={(m) => <div className="text-14 p-1 text-red-500">{t(m)}</div>}
                       name="DUE_ON"
                       component="div"
                       className="text-14 p-1 text-red-500"
@@ -909,8 +812,7 @@ export default function CustomizeOrderModal({
                 <div className="mb-1.5 block">
                   <label
                     htmlFor="A_DDITIONAL_INFORMATION"
-                    className="text-14 leading-20 text-gray-700 font-medium"
-                  >
+                    className="text-14 leading-20 font-medium text-gray-700">
                     {t("Comments")}
                   </label>
                 </div>
@@ -920,33 +822,29 @@ export default function CustomizeOrderModal({
                   id="A_DDITIONAL_INFORMATION"
                   name="A_DDITIONAL_INFORMATION"
                   placeholder={t("Do you have any wishes or comments to add?")}
-                  className="min-h-[44px] px-[14px] w-full rounded-lg border border-1 border-outline-2 text-[15px] text-gray-500 focus:border-gray-500"
+                  className="border-outline-2 min-h-[44px] w-full rounded-lg border border-1 px-[14px] text-[15px] text-gray-500 focus:border-gray-500"
                 />
                 <ErrorMessage
-                  render={(m) => (
-                    <div className="text-14 p-1 text-red-500">{t(m)}</div>
-                  )}
+                  render={(m) => <div className="text-14 p-1 text-red-500">{t(m)}</div>}
                   name="A_DDITIONAL_INFORMATION"
                   component="div"
                   className="text-14 p-1 text-red-500"
                 />
               </div>
 
-              <div className="mt-5 w-full grid grid-cols-2 gap-3">
+              <div className="mt-5 grid w-full grid-cols-2 gap-3">
                 <button
                   type="button"
                   disabled={isSubmitting}
                   onClick={props.onClose}
-                  className="text-[15px] w-full min-h-[40px] h-[40px] flex-1 bg-secondary text-[#667085] font-normal rounded-md hover:opacity-70"
-                >
+                  className="bg-secondary h-[40px] min-h-[40px] w-full flex-1 rounded-md text-[15px] font-normal text-[#667085] hover:opacity-70">
                   {t("Cancel")}
                 </button>
 
                 <FormButton
                   type="submit"
-                  className="text-[15px] w-full min-h-[40px] h-[40px] flex-1 bg-[#4BC34B] font-semibold rounded-md text-white hover:opacity-70"
-                  loading={isSubmitting}
-                >
+                  className="h-[40px] min-h-[40px] w-full flex-1 rounded-md bg-[#4BC34B] text-[15px] font-semibold text-white hover:opacity-70"
+                  loading={isSubmitting}>
                   {t("Send now!")}
                 </FormButton>
               </div>
@@ -955,5 +853,5 @@ export default function CustomizeOrderModal({
         </Formik>
       </article>
     </DrawerModal>
-  );
+  )
 }

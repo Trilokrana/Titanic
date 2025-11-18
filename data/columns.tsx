@@ -1,55 +1,45 @@
-import {useTranslations} from "next-intl";
+import { useTranslations } from "next-intl"
 
-const ColumnTooltip = ({
-  title,
-  content,
-}: {
-  title: string;
-  content: string;
-}) => {
-  const { t } = useTranslation("global");
+const ColumnTooltip = ({ title, content }: { title: string; content: string }) => {
+  const t = useTranslations("")
 
   return (
-    <div className="w-[300px] text-12 leading-18 normal-case">
+    <div className="text-12 w-[300px] leading-18 normal-case">
       <div className="font-bold">{t(title)}</div>
-      <div className="font-normal mt-0.5">{t(content)}</div>
+      <div className="mt-0.5 font-normal">{t(content)}</div>
     </div>
-  );
-};
+  )
+}
 
 export const ProductsTableColumns = [
   {
     name: "DOMAIN",
     key: "DOMAIN",
-    width: "60%",
+    width: "60%"
   },
   {
     name: "",
     key: "Language",
-    width: "2.5%",
+    width: "2.5%"
   },
   {
     name: "",
     key: "Rating",
-    width: "2.5%",
+    width: "2.5%"
   },
   {
     name: "DR",
     key: "DR",
     allow_sort: true,
     width: "10%",
-    tooltip: (
-      <ColumnTooltip title="Domain Rating(DR)" content="DR Description" />
-    ),
+    tooltip: <ColumnTooltip title="Domain Rating(DR)" content="DR Description" />
   },
   {
     name: "DA",
     key: "DA",
     allow_sort: true,
     width: "10%",
-    tooltip: (
-      <ColumnTooltip title="Domain Authority (DA)" content="DA Description" />
-    ),
+    tooltip: <ColumnTooltip title="Domain Authority (DA)" content="DA Description" />
   },
 
   {
@@ -57,73 +47,65 @@ export const ProductsTableColumns = [
     key: "SI",
     allow_sort: true,
     width: "10%",
-    tooltip: (
-      <ColumnTooltip title="Visibility index" content="SI Description" />
-    ),
+    tooltip: <ColumnTooltip title="Visibility index" content="SI Description" />
   },
   {
     name: "RD",
     key: "RD",
     allow_sort: true,
     width: "10%",
-    tooltip: (
-      <ColumnTooltip title="Referring Domain (RD)" content="RD Description" />
-    ),
+    tooltip: <ColumnTooltip title="Referring Domain (RD)" content="RD Description" />
   },
   {
     name: "TRAFFIC",
     key: "TRAFFIC",
     allow_sort: true,
     width: "10%",
-    tooltip: <ColumnTooltip title="Traffic" content="TRAFFIC Description" />,
+    tooltip: <ColumnTooltip title="Traffic" content="TRAFFIC Description" />
   },
   {
     name: "PRICE",
     key: "PRICE",
     allow_sort: true,
-    width: "10%",
+    width: "10%"
   },
   {
     name: "action",
     key: null,
-    width: "200px",
-  },
-];
+    width: "200px"
+  }
+]
 
 export const AdminProductsTableColumns = [
   {
     name: "DOMAIN",
     key: "DOMAIN",
     width: "60%",
-    allow_sort: true,
+    allow_sort: true
   },
   {
     name: "",
     key: "Language",
-    width: "2.5%",
+    width: "2.5%"
   },
   {
     name: "",
     key: "Rating",
-    width: "2.5%",
+    width: "2.5%"
   },
   {
     name: "DR",
     key: "DR",
     allow_sort: true,
     width: "10%",
-    tooltip: (
-      <ColumnTooltip title="Domain Rating(DR)" content="DR Description" />
-    ),
+    tooltip: <ColumnTooltip title="Domain Rating(DR)" content="DR Description" />
   },
   {
     name: "DA",
     key: "DA",
     allow_sort: true,
     width: "10%",
-    tooltip: (
-      <ColumnTooltip title="Domain Authority (DA)" content="DA Description" />
-    ),
+    tooltip: <ColumnTooltip title="Domain Authority (DA)" content="DA Description" />
   },
 
   {
@@ -131,190 +113,183 @@ export const AdminProductsTableColumns = [
     key: "SI",
     allow_sort: true,
     width: "10%",
-    tooltip: (
-      <ColumnTooltip title="Visibility index" content="SI Description" />
-    ),
+    tooltip: <ColumnTooltip title="Visibility index" content="SI Description" />
   },
   {
     name: "RD",
     key: "RD",
     allow_sort: true,
     width: "10%",
-    tooltip: (
-      <ColumnTooltip title="Referring Domain (RD)" content="RD Description" />
-    ),
+    tooltip: <ColumnTooltip title="Referring Domain (RD)" content="RD Description" />
   },
   {
     name: "TRAFFIC",
     key: "TRAFFIC",
     allow_sort: true,
     width: "10%",
-    tooltip: <ColumnTooltip title="Traffic" content="TRAFFIC Description" />,
+    tooltip: <ColumnTooltip title="Traffic" content="TRAFFIC Description" />
   },
   {
     name: "COMPETITORS",
     key: "COMPETITORS",
     width: "10%",
     tooltip: (
-      <ColumnTooltip
-        title="Competitors"
-        content="Competitors prices. Please hover to see."
-      />
-    ),
+      <ColumnTooltip title="Competitors" content="Competitors prices. Please hover to see." />
+    )
   },
   {
     name: "PRICE",
     key: "PRICE",
     allow_sort: true,
-    width: "10%",
+    width: "10%"
   },
   {
     name: "EXPLICIT PRICE",
     key: "EXPLICIT_PRICE",
     allow_sort: true,
-    width: "10%",
+    width: "10%"
   },
   {
     name: "EK",
     key: "EK",
-    width: "10%",
+    width: "10%"
   },
   {
     name: "MARGIN (€)",
     key: "MARGIN",
-    width: "15%",
+    width: "15%"
   },
   {
     name: "MARGIN (%)",
     key: "MARGIN",
-    width: "15%",
+    width: "15%"
   },
   {
     name: "ADDED ON",
     key: "CREATED_AT",
-    width: "15%",
+    width: "15%"
   },
   {
     name: "PUBLISHER",
     key: "PUBLISHER",
-    width: "10%",
+    width: "10%"
   },
   {
     name: "LAST EDIT DATE",
     key: "LAST_EDIT_DATE",
-    width: "10%",
+    width: "10%"
   },
   {
     name: "LAST EDIT COLUMN",
     key: "LAST_EDIT_COLUMN",
-    width: "10%",
+    width: "10%"
   },
   {
     name: "PREVIOUS VALUE",
     key: "PREVIOUS_VALUE",
-    width: "10%",
+    width: "10%"
   },
   {
     name: "NEW VALUE",
     key: "NEW_VALUE",
-    width: "10%",
+    width: "10%"
   },
   {
     name: "BATCH UPLOAD",
     key: "BATCH_UPLOAD",
-    width: "10%",
+    width: "10%"
   },
   {
     name: "TOTAL ORDERS",
     key: "TOTAL_ORDERS",
-    width: "10%",
+    width: "10%"
   },
   {
     name: "SALE (%)",
     key: "SALE",
-    width: "10%",
+    width: "10%"
   },
   {
     name: "EXPLICIT SALE (%)",
     key: "EXPLICIT_SALE",
-    width: "10%",
+    width: "10%"
   },
   {
     name: "action",
     key: null,
-    width: "200px",
-  },
-];
+    width: "200px"
+  }
+]
 
 export const BatchProductsTableColumns = [
   {
     name: "DOMAIN",
-    width: "100%",
+    width: "100%"
   },
   {
     name: "Complete Data",
-    center: true,
+    center: true
   },
   {
     name: "Cost / Guarantee",
-    center: true,
+    center: true
   },
 
   {
-    name: "Discounts",
+    name: "Discounts"
   },
   {
-    name: "Labelling",
+    name: "Labelling"
   },
   {
-    name: "Linktype",
+    name: "Linktype"
   },
   {
-    name: "Notes",
+    name: "Notes"
   },
   {
-    name: "Publisher Email",
+    name: "Publisher Email"
   },
   {
-    name: "Contact Fname",
+    name: "Contact Fname"
   },
   {
-    name: "Contact Lname",
+    name: "Contact Lname"
   },
   {
-    name: "Company",
+    name: "Company"
   },
   {
-    name: "Language",
+    name: "Language"
   },
   {
     name: "Delivery Days",
-    center: true,
+    center: true
   },
   {
-    name: "Explicit Content (e.c.)",
+    name: "Explicit Content (e.c.)"
   },
   {
-    name: "Explicit Subjects",
+    name: "Explicit Subjects"
   },
   {
-    name: "E.c. Surcharge",
+    name: "E.c. Surcharge"
   },
   {
     name: "Owner",
-    center: true,
+    center: true
   },
 
   {
     name: "",
-    center: true,
-  },
-];
+    center: true
+  }
+]
 
 export const BatchPricingProductsTableColumns = [
   {
     name: "DOMAIN",
-    width: "100%",
+    width: "100%"
   },
   {
     name: (
@@ -324,7 +299,7 @@ export const BatchPricingProductsTableColumns = [
         Cost / Guarantee
       </span>
     ),
-    center: true,
+    center: true
   },
   {
     name: (
@@ -334,7 +309,7 @@ export const BatchPricingProductsTableColumns = [
         Cost / Guarantee
       </span>
     ),
-    center: true,
+    center: true
   },
 
   {
@@ -345,7 +320,7 @@ export const BatchPricingProductsTableColumns = [
         Selling Price / Margin
       </span>
     ),
-    center: true,
+    center: true
   },
 
   {
@@ -356,7 +331,7 @@ export const BatchPricingProductsTableColumns = [
         Selling Price / Margin
       </span>
     ),
-    center: true,
+    center: true
   },
   {
     name: (
@@ -366,55 +341,55 @@ export const BatchPricingProductsTableColumns = [
         Selling Price / Margin
       </span>
     ),
-    center: true,
+    center: true
   },
   {
     name: "Competitors Price",
-    center: true,
+    center: true
   },
   {
     name: "Sales Count",
-    center: true,
+    center: true
   },
   {
     name: "Owner",
-    center: true,
+    center: true
   },
   {
-    name: "Explicit Content (e.c.)",
+    name: "Explicit Content (e.c.)"
   },
   {
-    name: "E.c. Subjects",
+    name: "E.c. Subjects"
   },
   {
-    name: "E.c. Surcharge",
+    name: "E.c. Surcharge"
   },
   {
     name: "Traffic",
-    right: true,
+    right: true
   },
   {
     name: "DA",
-    right: true,
+    right: true
   },
   {
     name: "DR",
-    right: true,
+    right: true
   },
   {
     name: "SI",
-    right: true,
+    right: true
   },
   {
     name: "",
-    center: true,
-  },
-];
+    center: true
+  }
+]
 
 export const BatchExplicitProductsTableColumns = [
   {
     name: "DOMAIN",
-    width: "100%",
+    width: "100%"
   },
   {
     name: (
@@ -424,7 +399,7 @@ export const BatchExplicitProductsTableColumns = [
         Cost / Guarantee
       </span>
     ),
-    center: true,
+    center: true
   },
   {
     name: (
@@ -434,7 +409,7 @@ export const BatchExplicitProductsTableColumns = [
         Cost / Guarantee
       </span>
     ),
-    center: true,
+    center: true
   },
 
   {
@@ -445,7 +420,7 @@ export const BatchExplicitProductsTableColumns = [
         Selling Price / Margin
       </span>
     ),
-    center: true,
+    center: true
   },
 
   {
@@ -456,7 +431,7 @@ export const BatchExplicitProductsTableColumns = [
         Selling Price / Margin
       </span>
     ),
-    center: true,
+    center: true
   },
   {
     name: (
@@ -466,7 +441,7 @@ export const BatchExplicitProductsTableColumns = [
         Selling Price / Margin
       </span>
     ),
-    center: true,
+    center: true
   },
   {
     name: (
@@ -476,28 +451,28 @@ export const BatchExplicitProductsTableColumns = [
         Selling Price / Margin
       </span>
     ),
-    center: true,
+    center: true
   },
   {
-    name: "Explicit Content (e.c.)",
+    name: "Explicit Content (e.c.)"
   },
   {
-    name: "E.c. Subjects",
+    name: "E.c. Subjects"
   },
   {
     name: "",
-    center: true,
-  },
-];
+    center: true
+  }
+]
 
 export const BatchReviewProductsTableColumns = [
   {
     name: "DOMAIN",
-    width: "100%",
+    width: "100%"
   },
   {
     name: "Cost",
-    center: true,
+    center: true
   },
   {
     name: (
@@ -507,57 +482,57 @@ export const BatchReviewProductsTableColumns = [
         Margin, Profit
       </span>
     ),
-    center: true,
+    center: true
   },
   {
-    name: "Publisher Email",
+    name: "Publisher Email"
   },
   {
     name: "Owner",
-    center: true,
+    center: true
   },
   {
     name: "Prime",
-    center: true,
+    center: true
   },
   {
     name: "Categories",
-    center: true,
+    center: true
   },
   {
     name: "Tags",
-    center: true,
+    center: true
   },
   {
     name: "Traffic",
-    right: true,
+    right: true
   },
   {
     name: "DA",
-    right: true,
+    right: true
   },
   {
     name: "DR",
-    right: true,
+    right: true
   },
   {
     name: "SI",
-    right: true,
+    right: true
   },
   {
     name: "",
-    center: true,
-  },
-];
+    center: true
+  }
+]
 
 export const BatchUploadProductsTableColumns = [
   {
     name: "DOMAIN",
-    width: "100%",
+    width: "100%"
   },
   {
     name: "Cost",
-    right: true,
+    right: true
   },
   {
     name: (
@@ -567,78 +542,74 @@ export const BatchUploadProductsTableColumns = [
         Margin, Profit
       </span>
     ),
-    right: true,
+    right: true
   },
   {
-    name: "Publisher Email",
+    name: "Publisher Email"
   },
   {
     name: "Owner",
-    center: true,
+    center: true
   },
   {
     name: "Prime",
-    center: true,
+    center: true
   },
   {
     name: "Categories",
-    center: true,
+    center: true
   },
   {
     name: "Tags",
-    center: true,
+    center: true
   },
   {
     name: "Traffic",
-    right: true,
+    right: true
   },
   {
     name: "DA",
-    right: true,
+    right: true
   },
   {
     name: "DR",
-    right: true,
+    right: true
   },
   {
     name: "SI",
-    right: true,
-  },
-];
+    right: true
+  }
+]
 
 export const DailyDealsTableColumn = [
   {
     name: "DOMAIN",
     key: "DOMAIN",
-    width: "60%",
+    width: "60%"
   },
   {
     name: "",
     key: "Language",
-    width: "2.5%",
+    width: "2.5%"
   },
   {
     name: "",
     key: "Rating",
-    width: "2.5%",
+    width: "2.5%"
   },
   {
     name: "DR",
     key: "DR",
     allow_sort: true,
     width: "10%",
-    tooltip: (
-      <ColumnTooltip title="Domain Rating(DR)" content="DR Description" />
-    ),
+    tooltip: <ColumnTooltip title="Domain Rating(DR)" content="DR Description" />
   },
   {
     name: "DA",
     key: "DA",
     allow_sort: true,
     width: "10%",
-    tooltip: (
-      <ColumnTooltip title="Domain Authority (DA)" content="DA Description" />
-    ),
+    tooltip: <ColumnTooltip title="Domain Authority (DA)" content="DA Description" />
   },
 
   {
@@ -646,41 +617,37 @@ export const DailyDealsTableColumn = [
     key: "SI",
     allow_sort: true,
     width: "10%",
-    tooltip: (
-      <ColumnTooltip title="Visibility index" content="SI Description" />
-    ),
+    tooltip: <ColumnTooltip title="Visibility index" content="SI Description" />
   },
   {
     name: "RD",
     key: "RD",
     allow_sort: true,
     width: "10%",
-    tooltip: (
-      <ColumnTooltip title="Referring Domain (RD)" content="RD Description" />
-    ),
+    tooltip: <ColumnTooltip title="Referring Domain (RD)" content="RD Description" />
   },
   {
     name: "TRAFFIC",
     key: "TRAFFIC",
     allow_sort: true,
     width: "10%",
-    tooltip: <ColumnTooltip title="Traffic" content="TRAFFIC Description" />,
+    tooltip: <ColumnTooltip title="Traffic" content="TRAFFIC Description" />
   },
   {
     name: "PRICE",
     key: "PRICE",
     allow_sort: true,
-    width: "10%",
+    width: "10%"
   },
   {
     name: "DEAL",
     key: "DEAL",
     allow_sort: true,
-    width: "10%",
+    width: "10%"
   },
   {
     name: "action",
     key: null,
-    width: "200px",
-  },
-];
+    width: "200px"
+  }
+]

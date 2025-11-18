@@ -3,26 +3,26 @@ import {
   FilterIcon,
   HeartAddIcon,
   StarIconRounded,
-  TrashIcon,
-} from "@/components/Icons";
-import { IFilter, IFilterOpts, IPriceRange } from "@/types/filter";
-import { getCategories, getTlds } from "@/utils/apis";
-import { filterize, resetFilter } from "@/utils/functions";
-import { InputNumber, Popover, Slider } from "antd";
-import clsx from "clsx";
-import useTranslation from "next-translate/useTranslation";
-import { useRouter } from "next/router";
-import React, { useEffect, useState } from "react";
-import FilterDropdown from "../Customized/FilterDropdown";
-import SearchInput from "../Customized/SearchInput";
-import { HeartAddButton, TrashButton } from "./CustomHovers";
-import Button from "../Customized/Button";
+  TrashIcon
+} from "@/components/Icons"
+import { IFilter, IFilterOpts, IPriceRange } from "@/types/filter"
+import { getCategories, getTlds } from "@/utils/apis"
+import { filterize, resetFilter } from "@/utils/functions"
+import { InputNumber, Popover, Slider } from "antd"
+import clsx from "clsx"
+import useTranslation from "next-translate/useTranslation"
+import { useRouter } from "@/i18n/routing"
+import React, { useEffect, useState } from "react"
+import FilterDropdown from "../Customized/FilterDropdown"
+import SearchInput from "../Customized/SearchInput"
+import { HeartAddButton, TrashButton } from "./CustomHovers"
+import Button from "../Customized/Button"
 
 type IStateRange = {
-  key: string;
-  min: number;
-  max: number;
-};
+  key: string
+  min: number
+  max: number
+}
 
 const StatFilters = [
   { key: "DR", min: 0, max: 100 },
@@ -30,18 +30,18 @@ const StatFilters = [
   { key: "SI", min: 0, max: 300 },
   { key: "TF", min: 0, max: 100 },
   { key: "TRAFFIC", min: 0, max: 100000000 },
-  { key: "RD", min: 0, max: 500000 },
-];
+  { key: "RD", min: 0, max: 500000 }
+]
 
 interface AdminProductFiltersProps {
-  filtersApplied: boolean;
-  onSearch: (val: string) => void;
-  onFiltersChange: (filters: IFilter[]) => void;
-  onStatFavorites: (filters: IStateRange[]) => void;
-  onPriceFilter: (range: IPriceRange) => void;
-  onShowFavorites: (showFavs: boolean) => void;
-  onReset: () => void;
-  onToggleShowLowTrafficProducts: () => void;
+  filtersApplied: boolean
+  onSearch: (val: string) => void
+  onFiltersChange: (filters: IFilter[]) => void
+  onStatFavorites: (filters: IStateRange[]) => void
+  onPriceFilter: (range: IPriceRange) => void
+  onShowFavorites: (showFavs: boolean) => void
+  onReset: () => void
+  onToggleShowLowTrafficProducts: () => void
 }
 
 export default function AdminProductFilters({
@@ -52,90 +52,87 @@ export default function AdminProductFilters({
   onShowFavorites,
   onStatFavorites,
   onReset,
-  onToggleShowLowTrafficProducts,
+  onToggleShowLowTrafficProducts
 }: AdminProductFiltersProps) {
-  const { t } = useTranslation("global");
-  const router = useRouter();
+  const { t } = useTranslation("global")
+  const router = useRouter()
 
-  const [filtersLoading, setFiltersLoading] = useState(true);
+  const [filtersLoading, setFiltersLoading] = useState(true)
 
-  const [searchVal, setSearchVal] = useState("");
-  const [tldFilters, setTldFilters] = useState<IFilterOpts[]>([]);
-  const [linkTypeFilters, setLinkTypeFilters] = useState<IFilterOpts[]>([]);
-  const [categoryFilters, setCategoryFilters] = useState<IFilterOpts[]>([]);
-  const [statFilters, setStatFilters] = useState<IStateRange[]>([
-    ...StatFilters,
-  ]);
-  const [minPrice, setMinPrice] = useState<number | null>(null);
-  const [maxPrice, setMaxPrice] = useState<number | null>(null);
-  const [showFavorites, setShowFavorites] = useState(false);
+  const [searchVal, setSearchVal] = useState("")
+  const [tldFilters, setTldFilters] = useState<IFilterOpts[]>([])
+  const [linkTypeFilters, setLinkTypeFilters] = useState<IFilterOpts[]>([])
+  const [categoryFilters, setCategoryFilters] = useState<IFilterOpts[]>([])
+  const [statFilters, setStatFilters] = useState<IStateRange[]>([...StatFilters])
+  const [minPrice, setMinPrice] = useState<number | null>(null)
+  const [maxPrice, setMaxPrice] = useState<number | null>(null)
+  const [showFavorites, setShowFavorites] = useState(false)
 
-  const [showStatFilters, setShowStatFilters] = useState(false);
+  const [showStatFilters, setShowStatFilters] = useState(false)
 
-  const [showLowTrafficProducts, setShowLowTrafficProducts] = useState(false);
+  const [showLowTrafficProducts, setShowLowTrafficProducts] = useState(false)
 
   const toggleShowLowTrafficProducts = () => {
-    setShowLowTrafficProducts(!showLowTrafficProducts);
-    onToggleShowLowTrafficProducts();
-  };
+    setShowLowTrafficProducts(!showLowTrafficProducts)
+    onToggleShowLowTrafficProducts()
+  }
 
-  const toggleShowFavorites = () => setShowFavorites(!showFavorites);
+  const toggleShowFavorites = () => setShowFavorites(!showFavorites)
 
-  const toggleShowStatFilters = () => setShowStatFilters(!showStatFilters);
+  const toggleShowStatFilters = () => setShowStatFilters(!showStatFilters)
 
   const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    onSearch(e.target.value);
-    setSearchVal(e.target.value);
-  };
+    onSearch(e.target.value)
+    setSearchVal(e.target.value)
+  }
 
   const handleReset = () => {
-    resetFilter(setTldFilters);
-    resetFilter(setLinkTypeFilters);
-    resetFilter(setCategoryFilters);
-    setMinPrice(null);
-    setMaxPrice(null);
-    setSearchVal("");
-    setShowStatFilters(false);
-    setShowFavorites(false);
-    onReset();
+    resetFilter(setTldFilters)
+    resetFilter(setLinkTypeFilters)
+    resetFilter(setCategoryFilters)
+    setMinPrice(null)
+    setMaxPrice(null)
+    setSearchVal("")
+    setShowStatFilters(false)
+    setShowFavorites(false)
+    onReset()
     setStatFilters([
       { key: "DR", min: 0, max: 100 },
       { key: "DA", min: 0, max: 100 },
       { key: "SI", min: 0, max: 300 },
       { key: "TF", min: 0, max: 100 },
       { key: "TRAFFIC", min: 0, max: 100000000 },
-      { key: "RD", min: 0, max: 500000 },
-    ]);
-  };
+      { key: "RD", min: 0, max: 500000 }
+    ])
+  }
 
-  const handleStatInputChange =
-    (index: number, type: "min" | "max") => (e: any) => {
-      if (type === "min" && +e.target.value > statFilters[index].max) return;
-      if (type === "max" && +e.target.value < statFilters[index].min) return;
+  const handleStatInputChange = (index: number, type: "min" | "max") => (e: any) => {
+    if (type === "min" && +e.target.value > statFilters[index].max) return
+    if (type === "max" && +e.target.value < statFilters[index].min) return
 
-      setStatFilters((curr) => {
-        curr[index][type] = e.target.value;
-        return [...curr];
-      });
+    setStatFilters((curr) => {
+      curr[index][type] = e.target.value
+      return [...curr]
+    })
 
-      setTimeout(() => {
-        handleStatAfterChange();
-      }, 1500);
-    };
+    setTimeout(() => {
+      handleStatAfterChange()
+    }, 1500)
+  }
 
   const handleStatSliderChange =
     (index: number) =>
     ([min, max]: any) => {
       setStatFilters((curr) => {
-        curr[index].min = min;
-        curr[index].max = max;
-        return [...curr];
-      });
-    };
+        curr[index].min = min
+        curr[index].max = max
+        return [...curr]
+      })
+    }
 
   const handleStatAfterChange = () => {
-    onStatFavorites(statFilters);
-  };
+    onStatFavorites(statFilters)
+  }
 
   const getFilters: () => any[] = () =>
     // Ignore TypeScript errors since the type of the state arrays is unknown
@@ -144,91 +141,87 @@ export default function AdminProductFilters({
       // Define an array of filter objects with the column name and the state array
       { col: "CATEGORY", state: categoryFilters },
       { col: "TLD", state: tldFilters },
-      { col: "LINK_TYPE", state: linkTypeFilters },
+      { col: "LINK_TYPE", state: linkTypeFilters }
       // Ignore TypeScript errors since the type of the state arrays is unknown
       // @ts-ignore
     ].reduce((result, { col, state }) => {
       // Filter the state array to get only the items that are checked
-      const checkedArr = state.filter(({ checked }) => checked);
+      const checkedArr = state.filter(({ checked }) => checked)
       // If there are checked items, add them to the result array
       return checkedArr.length
         ? [
             ...result,
             {
               col,
-              search: checkedArr.map(({ value }) => `'${value}'`).join(" | "),
-            },
+              search: checkedArr.map(({ value }) => `'${value}'`).join(" | ")
+            }
           ]
         : // If there are no checked items, return the original result array
-          result;
-    }, []);
+          result
+    }, [])
 
   const fetchFilters = async () => {
     // Get TLDs from API and set TLD filter options
-    const tldsRes = await getTlds();
+    const tldsRes = await getTlds()
     if (tldsRes) {
-      const tldFilters = filterize(tldsRes, "TLD");
-      setTldFilters(tldFilters);
+      const tldFilters = filterize(tldsRes, "TLD")
+      setTldFilters(tldFilters)
     }
 
     // Get categories from API and set category filter options
-    const categoriesRes = await getCategories();
+    const categoriesRes = await getCategories()
     if (categoriesRes) {
-      const categoryFilters = filterize(categoriesRes, "CATEGORY_NAME");
-      console.log(categoryFilters);
-      setCategoryFilters(categoryFilters);
+      const categoryFilters = filterize(categoriesRes, "CATEGORY_NAME")
+      console.log(categoryFilters)
+      setCategoryFilters(categoryFilters)
     }
 
     setLinkTypeFilters([
       {
         value: "DOFOLLOW",
-        checked: false,
+        checked: false
       },
       {
         value: "NOFOLLOW",
-        checked: false,
-      },
-    ]);
+        checked: false
+      }
+    ])
 
     // Set filters loading to false
-    setFiltersLoading(false);
-  };
+    setFiltersLoading(false)
+  }
 
   useEffect(() => {
-    let { search }: any = router.query;
+    let { search }: any = router.query
 
     if (!!search) {
-      onSearch(search);
-      setSearchVal(search);
+      onSearch(search)
+      setSearchVal(search)
       // router.replace(router.pathname);
     }
-  }, [router.query]);
+  }, [router.query])
 
   useEffect(() => {
     if (!filtersLoading) {
-      onFiltersChange(getFilters());
+      onFiltersChange(getFilters())
     }
-  }, [tldFilters, categoryFilters, linkTypeFilters]);
+  }, [tldFilters, categoryFilters, linkTypeFilters])
 
   useEffect(() => {
-    onShowFavorites(showFavorites);
-  }, [showFavorites]);
+    onShowFavorites(showFavorites)
+  }, [showFavorites])
 
   useEffect(() => {
     if (filtersLoading) {
-      fetchFilters();
+      fetchFilters()
     }
-  }, []);
+  }, [])
 
   return (
     <div>
-      <div className="text-[#6b7280] font-medium px-6 pb-6 flex justify-between items-center">
+      <div className="flex items-center justify-between px-6 pb-6 font-medium text-[#6b7280]">
         <div className="flex items-center gap-3">
-          <SearchInput
-            placeholder={t("Search")}
-            value={searchVal}
-            onChange={handleSearchChange}
-          />
+          <SearchInput placeholder={t("Search")} value={searchVal} onChange={handleSearchChange} />
 
           {/* <FilterDropdown
           label="Language"
@@ -260,7 +253,7 @@ export default function AdminProductFilters({
           <Popover
             content={
               <div style={{ width: 200 }}>
-                <label className="block text-sm mb-2">Min Price</label>
+                <label className="mb-2 block text-sm">Min Price</label>
                 <InputNumber
                   style={{ width: "100%" }}
                   min={0}
@@ -269,7 +262,7 @@ export default function AdminProductFilters({
                   placeholder="Enter min price"
                   size="large"
                 />
-                <label className="block text-sm mt-2 mb-2">Max Price</label>
+                <label className="mt-2 mb-2 block text-sm">Max Price</label>
                 <InputNumber
                   style={{ width: "100%" }}
                   min={0}
@@ -283,26 +276,23 @@ export default function AdminProductFilters({
                   block
                   onClick={() => {
                     if (minPrice !== null && maxPrice !== null) {
-                      onPriceFilter({ min: minPrice, max: maxPrice });
+                      onPriceFilter({ min: minPrice, max: maxPrice })
                     }
                   }}
-                  className="mt-3"
-                >
+                  className="mt-3">
                   Apply Filter
                 </Button>
               </div>
             }
             title=""
-            placement="bottom"
-          >
+            placement="bottom">
             <button
               className={clsx(
-                "h-[40px] w-[80px] border rounded-md flex justify-center items-center text-content font-normal text-[14px]",
+                "text-content flex h-[40px] w-[80px] items-center justify-center rounded-md border text-[14px] font-normal",
                 {
-                  "border-blue-500": minPrice || maxPrice,
+                  "border-blue-500": minPrice || maxPrice
                 }
-              )}
-            >
+              )}>
               Price
             </button>
           </Popover>
@@ -310,50 +300,45 @@ export default function AdminProductFilters({
           <button
             onClick={toggleShowLowTrafficProducts}
             className={clsx(
-              "h-[40px] w-[120px] border rounded-md flex justify-center items-center text-content font-normal text-[14px]",
+              "text-content flex h-[40px] w-[120px] items-center justify-center rounded-md border text-[14px] font-normal",
               {
-                "bg-secondary font-semibold": showLowTrafficProducts,
+                "bg-secondary font-semibold": showLowTrafficProducts
               }
-            )}
-          >
+            )}>
             Low Traffic
           </button>
         </div>
 
         <div className="flex items-center justify-end gap-3">
           <HeartAddButton
-            className="rounded-md h-[40px] w-[40px] flex justify-center items-center text-content text-16 font-medium bg-secondary"
-            onClick={toggleShowFavorites}
-          >
+            className="text-content text-16 bg-secondary flex h-[40px] w-[40px] items-center justify-center rounded-md font-medium"
+            onClick={toggleShowFavorites}>
             <HeartAddIcon
               stroke={showFavorites ? "#4BC34B" : "#475467"}
-              className="h-[22px] w-[22px] min-w-[22px] text-content"
+              className="text-content h-[22px] w-[22px] min-w-[22px]"
             />
           </HeartAddButton>
 
           <button
             onClick={toggleShowStatFilters}
-            className="h-[40px] w-[40px] rounded-md flex justify-center items-center text-content text-16 font-medium bg-secondary hover:bg-[#DDF]"
-          >
+            className="text-content text-16 bg-secondary flex h-[40px] w-[40px] items-center justify-center rounded-md font-medium hover:bg-[#DDF]">
             <FilterIcon className="h-[22px] w-[22px]" />
           </button>
 
           <TrashButton
             onClick={handleReset}
-            className="h-[40px] w-[40px] rounded-md flex justify-center items-center text-content text-16 font-medium bg-secondary hover:text-[#C34B4B]"
-          >
+            className="text-content text-16 bg-secondary flex h-[40px] w-[40px] items-center justify-center rounded-md font-medium hover:text-[#C34B4B]">
             <TrashIcon className="h-[22px] w-[22px] min-w-[22px]" />
           </TrashButton>
         </div>
       </div>
 
       <div
-        className={clsx("px-6 pb-6 overflow-hidden transition-all", {
+        className={clsx("overflow-hidden px-6 pb-6 transition-all", {
           "h-[400px]": showStatFilters,
-          "h-0 max-h-0 p-[0px!important]": !showStatFilters,
-        })}
-      >
-        <div className="grid grid-cols-3 gap-x-14 gap-y-6 p-8 pb-6 bg-secondary rounded-lg">
+          "h-0 max-h-0 p-[0px!important]": !showStatFilters
+        })}>
+        <div className="bg-secondary grid grid-cols-3 gap-x-14 gap-y-6 rounded-lg p-8 pb-6">
           {[
             {
               key: "DR",
@@ -361,7 +346,7 @@ export default function AdminProductFilters({
               icon: <AIconRounded />,
               min: 0,
               max: 100,
-              step: 5,
+              step: 5
             },
             {
               key: "DA",
@@ -369,7 +354,7 @@ export default function AdminProductFilters({
               icon: <StarIconRounded />,
               min: 0,
               max: 100,
-              step: 5,
+              step: 5
             },
             {
               key: "SI",
@@ -377,7 +362,7 @@ export default function AdminProductFilters({
               icon: <StarIconRounded />,
               min: 0,
               max: 300,
-              step: 1,
+              step: 1
             },
             {
               key: "TF",
@@ -385,7 +370,7 @@ export default function AdminProductFilters({
               icon: <StarIconRounded />,
               min: 0,
               max: 100,
-              step: 5,
+              step: 5
             },
             {
               key: "TRAFFIC",
@@ -393,7 +378,7 @@ export default function AdminProductFilters({
               icon: <AIconRounded />,
               min: 0,
               max: 100000000,
-              step: 100000,
+              step: 100000
             },
             {
               key: "RD",
@@ -401,15 +386,13 @@ export default function AdminProductFilters({
               icon: <StarIconRounded />,
               min: 0,
               max: 500000,
-              step: 1000,
-            },
+              step: 1000
+            }
           ].map((item, index) => (
             <div key={index}>
               <div className="flex items-center gap-3 pb-5">
                 <span>{item.icon}</span>
-                <div className="text-content text-14 font-medium">
-                  {item.label}
-                </div>
+                <div className="text-content text-14 font-medium">{item.label}</div>
               </div>
 
               <div className="grid grid-cols-2 gap-2 pb-3">
@@ -417,13 +400,13 @@ export default function AdminProductFilters({
                   type="text"
                   value={statFilters[index]?.min}
                   onChange={handleStatInputChange(index, "min")}
-                  className="text-content text-14 border-none rounded shadow-[0px_1px_2px_0px_#EDEBF0]"
+                  className="text-content text-14 rounded border-none shadow-[0px_1px_2px_0px_#EDEBF0]"
                 />
                 <input
                   type="text"
                   value={statFilters[index]?.max}
                   onChange={handleStatInputChange(index, "max")}
-                  className="text-content text-14 border-none rounded shadow-[0px_1px_2px_0px_#EDEBF0]"
+                  className="text-content text-14 rounded border-none shadow-[0px_1px_2px_0px_#EDEBF0]"
                 />
               </div>
               <Slider
@@ -440,5 +423,5 @@ export default function AdminProductFilters({
         </div>
       </div>
     </div>
-  );
+  )
 }
