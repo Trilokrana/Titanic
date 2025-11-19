@@ -1,5 +1,5 @@
 import { Divider, Modal, ModalProps } from "antd";
-import clsx from "clsx";
+import { cn } from "@/utils/cn";
 import styled from "styled-components";
 
 interface PopupModalProps extends ModalProps {
@@ -36,7 +36,7 @@ export default function PopupModal({
       centered={centered}
       open={open}
       closable={closable}
-      className={clsx(
+      className={cn(
         "w-full max-w-[500px] shadow-[0_20px_24px_-4px_rgba(16,24,40,0.08),0_8px_8px_-4px_rgba(16,24,40,0.03)] rounded-lg",
         className
       )}

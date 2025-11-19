@@ -2,7 +2,7 @@ import { SettingsIcon } from "@/components/Icons";
 import Axios from "@/utils/axios";
 import { LanguageIcon } from "@heroicons/react/24/outline";
 import { Select } from "antd";
-import clsx from "clsx";
+import { cn } from "@/utils/cn";
 import { ModalProps } from "flowbite-react";
 import setLanguage from "next-translate/setLanguage";
 import useTranslation from "next-translate/useTranslation";
@@ -34,7 +34,7 @@ export default function LanguageModal({ ...props }: LanguageModalProps) {
             <SettingsIcon className="h-[24px] w-[24px] stroke-content" />
           </div>
           <div>
-            <div className={clsx("text-18 font-semibold text-content")}>
+            <div className={cn("text-18 font-semibold text-content")}>
               {t("Language")}
             </div>
           </div>

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { ModalProps } from "flowbite-react";
-import clsx from "clsx";
+import { cn } from "@/utils/cn";
 import { ICustomerAdmin as ICustomer } from "@/types/customer";
 import { EuroCircleIcon } from "@/components/Icons";
 import { message } from "antd";
@@ -153,7 +153,7 @@ export default function CustomerBalanceManagementModal({
             <EuroCircleIcon />
           </div>
           <div>
-            <div className={clsx("text-18 font-semibold text-gray-900")}>
+            <div className={cn("text-18 font-semibold text-gray-900")}>
               Balance Management
             </div>
             <div className="text-14 text-gray-600 whitespace-nowrap">

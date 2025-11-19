@@ -1,7 +1,7 @@
 import { ICustomer } from "@/types/customer";
 import Axios from "@/utils/axios";
 import { message } from "antd";
-import clsx from "clsx";
+import { cn } from "@/utils/cn";
 import { ModalProps } from "flowbite-react";
 import { Inter } from "next/font/google";
 import { useEffect, useState } from "react";
@@ -52,7 +52,7 @@ export default function DeleteCustomerModal({
       className="max-w-[400px!important]"
       noDivider
       header={
-        <div className={clsx("text-18 font-semibold ")}>Delete Customer</div>
+        <div className={cn("text-18 font-semibold ")}>Delete Customer</div>
       }
     >
       <div className="mt-5 text-14 text-gray-600">

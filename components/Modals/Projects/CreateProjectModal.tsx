@@ -1,7 +1,7 @@
 import Axios from "@/utils/axios"
 import { DOMAIN_REGEX } from "@/utils/regex"
 import { ModalProps, message } from "antd"
-import clsx from "clsx"
+import { cn } from "@/utils/cn";
 import useTranslation from "next-translate/useTranslation"
 import { useEffect, useState } from "react"
 import Input from "../../Customized/Input"
@@ -77,7 +77,7 @@ export default function CreateProjectModal({ onCreate, ...props }: CreateProject
       }}
       okType="primary"
       cancelButtonProps={{
-        className: clsx("bg-[#F0F4F8] border-0", {
+        className: cn("bg-[#F0F4F8] border-0", {
           // "max-w-[270px] mx-auto": created,
         })
       }}
@@ -164,7 +164,7 @@ export default function CreateProjectModal({ onCreate, ...props }: CreateProject
           }
         />
         <div
-          className={clsx("pt-1.5 pl-3 text-xs text-red-500", {
+          className={cn("pt-1.5 pl-3 text-xs text-red-500", {
             hidden: error?.length < 1
           })}>
           {t(error)}

@@ -6,7 +6,6 @@ import { getLink } from "@/utils/functions";
 import supabase from "@/utils/supabase";
 import config from "@/utils/config";
 import { Divider, message } from "antd";
-import clsx from "clsx";
 import { Field, Form, Formik } from "formik";
 import {useLocale, useTranslations} from "next-intl";
 import Link from "next/link";
@@ -14,9 +13,10 @@ import { useRouter, usePathname, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import Button from "../../Customized/Button";
 import FormButton from "../../Customized/FormButton";
+import { cn } from "@/utils/cn";
 
 export default function Register() {
-  const t = useTranslations("global");
+  const t = useTranslations("Register");
   const lang = useLocale(); 
   const router = useRouter();
   const pathname = usePathname();
@@ -80,11 +80,11 @@ export default function Register() {
         <UserIcon2 className="h-[28px] w-[28px]" />
       </div>
 
-      <div className="mt-8 text-[30px] leading-[38px] font-semibold text-content">
+      <div className="mt-8 text-[30px] leading-[5px] font-semibold text-content">
         {t("Register")}
       </div>
-      <div className="mt-3 text-16 leading-24 text-content">
-        {t("Create your account with Linkbroker now.")}
+      <div className="mt-8 text-16 leading-5 text-content">
+        {t("Create your account with Linkbroker now")}
       </div>
 
       <Formik
@@ -94,7 +94,7 @@ export default function Register() {
       >
         {({ isSubmitting, errors, handleChange }) => (
           <Form>
-            <div className="min-h-[24px] text-center mt-3 leading-24 text-red-500">
+            <div className="min-h-[24px] text-center mt-3 leading-5 text-red-500">
               {t(
                 errors.email?.length
                   ? errors.email
@@ -109,21 +109,24 @@ export default function Register() {
                 type="email"
                 name="email"
                 placeholder={t("Work E-Mail Address")}
-                className="w-full rounded-lg pl-4 text-14 border-gray-300 focus:border-gray-500 shadow-none"
+                className={cn(
+                  "w-full h-[40px] rounded-lg pl-4 text-14 border-gray-300 focus:border-gray-500 shadow-none"
+                )}
                 onChange={(e: any) => {
                   setShowWorkEmailError(false);
                   handleChange(e);
                 }}
               />
             </div>
+            
 
-            <div className="my-6 mb-8 flex">
+            <div className="my-6 mb-8 flex items-start">
               <input
                 type="checkbox"
-                className="border-gray-300 rounded mt-1"
+                className="border-gray-300 rounded !mt-1"
                 onChange={(e) => setEnableSubmit(e.target.checked)}
               />
-              <span className="text-12 leading-20 font-medium pl-3 text-content">
+              <span className="text-12 leading-5 font-medium pl-3 text-content">
                 {/*<Trans
 
                   ns="global"
@@ -131,11 +134,11 @@ export default function Register() {
                   components={[
                     <a
                       href={getLink("TC", lang)}
-                      className="text-primary underline underline-offset-4"
+                      className="!text-primary underline underline-offset-4"
                     />,
-                    <a
+                    <aborder-gray-300 rounded items-start
                       href={getLink("Privacy", lang)}
-                      className="text-primary underline underline-offset-4"
+                      className="!text-primary underline underline-offset-4"
                     />,
                   ]}
                 /> */}
@@ -143,7 +146,7 @@ export default function Register() {
                   a: (chunks) => (
                     <a
                       href={getLink("TC", lang)}
-                      className="text-primary underline underline-offset-4"
+                      className={cn("!text-primary !underline underline-offset-4")}
                     >
                       {chunks}
                     </a>
@@ -151,7 +154,7 @@ export default function Register() {
                   b: (chunks) => (
                     <a
                       href={getLink("Privacy", lang)}
-                      className="text-primary underline underline-offset-4"
+                      className="!text-primary !underline underline-offset-4"
                     >
                       {chunks}
                     </a>
@@ -164,8 +167,8 @@ export default function Register() {
               loading={isSubmitting}
               type="submit"
               disabled={!enableSubmit}
-              className={clsx(
-                "text-14 h-[40px] w-full font-semibold rounded-lg flex justify-center items-center bg-primary text-white",
+              className={cn(
+                "text-14 h-[40px] w-full font-semibold rounded-lg flex justify-center items-center bg-primary !text-white",
                 {
                   "opacity-70": !enableSubmit,
                 }
@@ -179,7 +182,7 @@ export default function Register() {
             <Button
               icon={<GoogleIcon />}
               block
-              className="h-[40px]"
+              size="large"
               onClick={handleGoogleSignUp}
             >
               Sign up with Google
@@ -187,7 +190,7 @@ export default function Register() {
 
             <div className="text-14 text-content mt-8 text-center">
               {t("Already have an account?")}{" "}
-              <Link href="sign-in" className="text-primary">
+              <Link href="sign-in" className={cn("!text-primary")}>
                 {t("Log in!")}
               </Link>
             </div>

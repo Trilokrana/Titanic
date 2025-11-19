@@ -5,15 +5,17 @@ import Axios from "@/utils/axios"
 import { generateUniqueCode } from "@/utils/functions"
 import supabase from "@/utils/supabase"
 import { message } from "antd"
-import clsx from "clsx"
+import { cn } from "@/utils/cn";
 import { ErrorMessage, Field, Form, Formik } from "formik"
-import { useTranslations } from "next-intl"
+import { useLocale, useTranslations } from "next-intl"
 import { useRouter } from "@/i18n/routing"
 import { useState } from "react"
 import FormButton from "../../Customized/FormButton"
 
 export default function ChoosePassword() {
-  const { t, lang } = useTranslation("global")
+  const  t = useTranslations("Register")
+  const lang = useLocale()
+
   const { user } = useShared()
   const router = useRouter()
   const [minCharsCheck, setMinCharsCheck] = useState(false)
@@ -80,7 +82,7 @@ export default function ChoosePassword() {
       <div className="text-content mt-8 text-[30px] leading-[38px] font-semibold">
         {t("Choose a password")}
       </div>
-      <div className="text-16 text-content mt-3 mb-8 leading-24">
+      <div className="text-16 text-content mt-3 mb-8 leading-5">
         {t("Choose a secure password for your login")}
       </div>
 
@@ -102,7 +104,7 @@ export default function ChoosePassword() {
                 name="password"
                 autoComplete="new-password"
                 placeholder="••••••••"
-                className="text-14 w-[360px] rounded-lg border-gray-300 pl-4 shadow-none focus:border-gray-500"
+                className="text-14 w-[360px] h-[40px] rounded-lg border-gray-300 pl-4 shadow-none focus:border-gray-500"
                 onChange={(e: any) => {
                   setFieldValue("password", e.target.value)
                   checks(e.target.value)
@@ -128,7 +130,7 @@ export default function ChoosePassword() {
                 placeholder="••••••••"
                 name="cpassword"
                 autoComplete="new-password"
-                className="text-14 w-[360px] rounded-lg border-gray-300 pl-4 shadow-none focus:border-gray-500"
+                className="text-14 w-[360px] h-[40px] rounded-lg border-gray-300 pl-4 shadow-none focus:border-gray-500"
               />
               <ErrorMessage
                 render={(m) => <div className="text-14 p-1 text-red-500">{t(m)}</div>}
@@ -153,16 +155,16 @@ export default function ChoosePassword() {
               </div>
             </div>
 
-            <div className="mt-8 mb-6 flex">
+            <div className="mt-8 mb-6 flex items-start">
               <input
                 type="checkbox"
-                className="mt-1 ml-0.5 rounded border-gray-300"
+                className="!mt-1 ml-0.5 rounded border-gray-300"
                 checked={emailConsent}
                 onChange={(e) => setEmailConsent(e.target.checked)}
               />
-              <span className="text-12 text-content w-[360px] pl-3 leading-20 font-medium whitespace-pre-wrap">
+              <span className="text-12 text-content w-[360px] pl-3 leading-5 font-medium whitespace-pre-wrap">
                 {t(
-                  "I would like to subscribe to the newsletter and receive regular discounts, insights, and updates."
+                  "I would like to subscribe to the newsletter and receive regular discounts, insights, and updates"
                 )}
               </span>
             </div>
@@ -171,8 +173,8 @@ export default function ChoosePassword() {
               loading={isSubmitting}
               type="submit"
               disabled={!specialCharCheck || !minCharsCheck}
-              className={clsx(
-                "text-14 bg-primary mt-4 flex h-[40px] w-full items-center justify-center rounded-lg font-semibold text-white",
+              className={cn(
+                "text-14 !bg-primary mt-4 flex h-[40px] w-full items-center justify-center rounded-lg font-semibold text-white",
                 {
                   "opacity-70": !specialCharCheck || !minCharsCheck
                 }

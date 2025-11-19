@@ -10,7 +10,7 @@ import {
 } from "@ant-design/icons"
 import { ChevronUpIcon, CloudArrowUpIcon, DocumentArrowUpIcon } from "@heroicons/react/24/outline"
 import { Divider } from "antd"
-import clsx from "clsx"
+import { cn } from "@/utils/cn";
 import useTranslation from "next-translate/useTranslation"
 import Link from "next/link"
 import { useRouter } from "@/i18n/routing"
@@ -34,7 +34,7 @@ const SidebarLink: React.FC<SidebarLinkProps> = React.memo(
     const { t } = useTranslation("global")
     const linkContent = (
       <div
-        className={clsx(
+        className={cn(
           "hover:bg-opacity-80 flex min-h-[40px] items-center gap-3 overflow-hidden rounded-[6px] px-[12px] transition-all hover:bg-[#ffffff80] dark:hover:bg-[#1E2844]",
           {
             "bg-white": active && !darkMode,
@@ -53,7 +53,7 @@ const SidebarLink: React.FC<SidebarLinkProps> = React.memo(
         />
 
         <div
-          className={clsx(
+          className={cn(
             "relative text-[14px] font-medium text-[#FFFFFFD9] transition-all duration-20",
             {
               hidden: collapsed,
@@ -107,13 +107,13 @@ const SidebarCollapsePanel: React.FC<SidebarCollapsePanelProps> = React.memo(
       <div className="w-full">
         {/* Always render header/icon with fixed height */}
         <div
-          className={clsx(
+          className={cn(
             "hover:bg-opacity-80 flex h-[40px] min-h-[40px] cursor-pointer items-center justify-center rounded-[6px] select-none hover:bg-[#ffffff80] dark:hover:bg-[#1E2844]",
             { dark: darkMode }
           )}
           onClick={handleHeaderClick}>
           <div
-            className={clsx("admin-arrow-icon flex w-full items-center gap-3 px-[12px]", {
+            className={cn("admin-arrow-icon flex w-full items-center gap-3 px-[12px]", {
               "justify-center": collapsed
             })}>
             <Icon
@@ -133,7 +133,7 @@ const SidebarCollapsePanel: React.FC<SidebarCollapsePanelProps> = React.memo(
             {/* Expand/collapse icon */}
             {!collapsed && (
               <ChevronUpIcon
-                className={clsx("ml-auto h-5 w-5 transition-all", {
+                className={cn("ml-auto h-5 w-5 transition-all", {
                   "rotate-0": isOpen,
                   "rotate-180": !isOpen
                 })}
@@ -147,7 +147,7 @@ const SidebarCollapsePanel: React.FC<SidebarCollapsePanelProps> = React.memo(
             {items.map(({ href, label: itemLabel, active, hidden, icon: ItemIcon }) => (
               <Link href={href} key={href} onClick={onClick}>
                 <div
-                  className={clsx(
+                  className={cn(
                     "hover:bg-opacity-80 flex min-h-[40px] items-center gap-3 rounded-[6px] px-[12px] pl-[24px] transition-all hover:bg-[#ffffff80] dark:hover:bg-[#1E2844]",
                     {
                       "bg-white": active && !darkMode,
@@ -167,7 +167,7 @@ const SidebarCollapsePanel: React.FC<SidebarCollapsePanelProps> = React.memo(
                     />
                   )}
                   <span
-                    className={clsx(
+                    className={cn(
                       "transition-common relative text-[14px] font-medium whitespace-nowrap text-[#FFFFFFD9]",
                       {
                         "!text-[#E1FF00]": active
@@ -220,19 +220,19 @@ const Sidebar = () => {
   return (
     <div className="dark">
       <div
-        className={clsx(
+        className={cn(
           collapsed ? "w-[74px]" : "w-[256px] shadow-lg",
           "border-outline-1 scrollbar-hidden fixed z-50 flex h-screen flex-col overflow-y-auto border-r bg-[#0C111D] transition-all duration-200"
         )}
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}>
         <div
-          className={clsx(
+          className={cn(
             "border-outline-1 flex min-h-[74px] items-center overflow-hidden border-b"
           )}>
           {/* Logo */}
           <Link href="/dashboard">
-            <div className={clsx("flex min-h-[40px] items-center gap-2 rounded-[6px]")}>
+            <div className={cn("flex min-h-[40px] items-center gap-2 rounded-[6px]")}>
               <img
                 src={
                   darkMode
@@ -240,12 +240,12 @@ const Sidebar = () => {
                     : "/assets/svg/Linkbroker-Icon-Blue.svg"
                 }
                 alt=""
-                className={clsx("ml-[28px] h-[22px] w-[22px] stroke-[1.5]")}
+                className={cn("ml-[28px] h-[22px] w-[22px] stroke-[1.5]")}
               />
               <img
                 src={darkMode ? "/assets/svg/logo-text-dark.svg" : "/assets/svg/logo-text-blue.svg"}
                 alt=""
-                className={clsx("ml-[3px] h-[20px]", { hidden: collapsed })}
+                className={cn("ml-[3px] h-[20px]", { hidden: collapsed })}
               />
             </div>
           </Link>
@@ -302,7 +302,7 @@ const Sidebar = () => {
           <div className="xxl:py-[24px] grid gap-[4px] overflow-hidden px-[16px] py-[8px]">
             <Link href={"/admin/switch-account"}>
               <div
-                className={clsx(
+                className={cn(
                   "hover:bg-opacity-80 flex min-h-[40px] items-center gap-3 overflow-hidden rounded-[6px] px-[12px] transition-all hover:bg-[#ffffff80] dark:hover:bg-[#1E2844]",
                   {
                     "bg-white": isActive("/admin/switch-account") && !darkMode,
@@ -320,7 +320,7 @@ const Sidebar = () => {
                 />
 
                 <div
-                  className={clsx(
+                  className={cn(
                     "relative text-[14px] font-medium text-[#FFFFFFD9] transition-all duration-20",
                     {
                       hidden: collapsed,
@@ -333,17 +333,17 @@ const Sidebar = () => {
             </Link>
             <Link href={"/sign-out"}>
               <div
-                className={clsx(
+                className={cn(
                   "hover:bg-opacity-80 mt-[8px] flex min-h-[48px] items-center gap-3 rounded-[6px] px-[10px] transition-all hover:bg-[#ffffff80] dark:hover:bg-[#1E2844]"
                 )}>
                 <SignoutIcon
-                  className={clsx(
+                  className={cn(
                     "transition-common h-[20px] w-[20px] stroke-[#FFFFFFD9] stroke-[1.5]"
                   )}
                 />
                 <Link
                   href="/settings"
-                  className={clsx(
+                  className={cn(
                     "text-14 transition-common relative leading-20 text-[#515D6A] dark:text-[#8A8D95]",
                     {
                       hidden: collapsed

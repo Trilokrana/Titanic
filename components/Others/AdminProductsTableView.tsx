@@ -33,7 +33,7 @@ import {
   Switch,
   Tooltip,
 } from "antd";
-import clsx from "clsx";
+import { cn } from "@/utils/cn";
 import { Spinner } from "flowbite-react";
 import useTranslation from "next-translate/useTranslation";
 import React, { useEffect, useRef, useState } from "react";
@@ -996,7 +996,7 @@ const AdminProductsTableView = ({ section = "ALL" }) => {
                 iconPosition="end"
                 icon={<ChevronDownIcon className="w-[20px] fill-[#667085]" />}
                 style={{ height: 40, minWidth: 90 }}
-                className={clsx(
+                className={cn(
                   "!bg-[#F5F8FA] !text-[#00000040] border border-[#F5F8FA] focus:!border focus:!border-[#1677ff] focus:!shadow-none",
                   {
                     "!pl-[3px]":
@@ -1006,7 +1006,7 @@ const AdminProductsTableView = ({ section = "ALL" }) => {
                 )}
               >
                 <div
-                  className={clsx({
+                  className={cn({
                     "bg-white border border-[rgba(5,5,5,0.06)] ps-[8px] pe-[4px] rounded-[4px] flex items-center gap-[5px]":
                       !!marginPercentageRange.min ||
                       !!marginPercentageRange.max,
@@ -1110,7 +1110,7 @@ const AdminProductsTableView = ({ section = "ALL" }) => {
         </div>
         {/* Filters */}
         <div
-          className={clsx(
+          className={cn(
             "!font-medium flex items-center gap-x-[8px] gap-y-[12px] flex-wrap"
           )}
         >
@@ -1304,7 +1304,7 @@ const AdminProductsTableView = ({ section = "ALL" }) => {
               iconPosition="end"
               icon={<ChevronDownIcon className="w-[20px] fill-[#667085]" />}
               style={{ height: 40, minWidth: 90 }}
-              className={clsx(
+              className={cn(
                 "!bg-[#F5F8FA] !text-[#00000040] border border-[#F5F8FA] focus:!border focus:!border-[#1677ff] focus:!shadow-none",
                 {
                   "!pl-[3px]": !!priceRange.min || !!priceRange.max,
@@ -1312,7 +1312,7 @@ const AdminProductsTableView = ({ section = "ALL" }) => {
               )}
             >
               <div
-                className={clsx({
+                className={cn({
                   "bg-white border border-[rgba(5,5,5,0.06)] ps-[8px] pe-[4px] rounded-[4px] flex items-center gap-[5px]":
                     !!priceRange.min || !!priceRange.max,
                 })}
@@ -1533,7 +1533,7 @@ const AdminProductsTableView = ({ section = "ALL" }) => {
               <div className="flex justify-end col-span-4">
                 <Button
                   variant="filled"
-                  className={clsx(
+                  className={cn(
                     "group border h-[40px] w-[130px] text-14 border-[#3D50EA] text-[#3D50EA] hover:!bg-[#3D50EA] hover:!text-white"
                   )}
                   onClick={() => {

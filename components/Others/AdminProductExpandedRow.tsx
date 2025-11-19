@@ -14,7 +14,7 @@ import {
   SistrixIcon2,
   TimerIcon,
 } from "../Icons";
-import clsx from "clsx";
+import { cn } from "@/utils/cn";
 import Show from "./Show";
 import useTranslation from "next-translate/useTranslation";
 import { formatNumber } from "@/utils/functions";
@@ -210,7 +210,7 @@ const AdminProductExpandedRow = ({
               <div className="text-14 font-medium">{t("Link Type")}</div>
             </div>
             <div
-              className={clsx("text-14 font-bold lowercase text-[#369F17]", {
+              className={cn("text-14 font-bold lowercase text-[#369F17]", {
                 "!text-[#B54708]":
                   section.startsWith("PR_") ||
                   record.PRODUCT_LINK_TYPE == "NOFOLLOW",

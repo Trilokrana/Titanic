@@ -12,7 +12,7 @@ import { message, Modal, Popover } from "antd";
 import { Spinner } from "flowbite-react";
 import Button from "../Customized/Button";
 import Axios from "@/utils/axios";
-import clsx from "clsx";
+import { cn } from "@/utils/cn";
 import Link from "next/link";
 import IUProtected from "./IUProtected";
 
@@ -212,7 +212,7 @@ const AdminPublisherDomainListsView = ({
                       : "-"}{" "}
                   </td>
                   <td
-                    className={clsx("px-6 py-4 text-right whitespace-nowrap", {
+                    className={cn("px-6 py-4 text-right whitespace-nowrap", {
                       "text-[#34A853]":
                         item.TOTAL_PROFIT && +item.TOTAL_PROFIT > 0,
                       "text-[#EA4335]":

@@ -1,7 +1,7 @@
 import { OrdersColorfulIcon, XIcon } from "@/components/Icons";
 import Axios from "@/utils/axios";
 import supabase from "@/utils/supabase";
-import clsx from "clsx";
+import { cn } from "@/utils/cn";
 import { Checkbox, ModalProps } from "flowbite-react";
 import { ErrorMessage, Field, Form, Formik } from "formik";
 import useTranslation from "next-translate/useTranslation";
@@ -186,7 +186,7 @@ export default function CustomizeDisavowOrderModal({
                       setUploadTextContent(false);
                       setFieldValue("UPLOAD_FILE", false);
                     }}
-                    className={clsx(
+                    className={cn(
                       "h-[44px] cursor-pointer flex justify-between items-center border border-gray-200 rounded-md text-[13px] px-[16px] text-[#667085] transition-all",
                       {
                         "opacity-60": uploadTextContent,
@@ -209,7 +209,7 @@ export default function CustomizeDisavowOrderModal({
                       setUploadTextContent(true);
                       setFieldValue("UPLOAD_FILE", true);
                     }}
-                    className={clsx(
+                    className={cn(
                       "h-[44px] cursor-pointer flex justify-between items-center border border-gray-200 rounded-md text-[13px] px-[16px] text-[#667085] transition-all",
                       {
                         "opacity-60": !uploadTextContent,

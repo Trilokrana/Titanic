@@ -6,7 +6,7 @@ import { contains } from "@/utils/functions"
 import supabase from "@/utils/supabase"
 import { EyeInvisibleOutlined, EyeTwoTone, GlobalOutlined } from "@ant-design/icons"
 import { Divider, Input, message, Dropdown, MenuProps } from "antd"
-import clsx from "clsx"
+import { cn } from "@/utils/cn";
 import { ErrorMessage, Field, Form, Formik } from "formik"
 import { Locale, useTranslations } from "next-intl"
 import Link from "next/link"
@@ -156,7 +156,7 @@ export default function SignIn() {
                       iconRender={(visible) =>
                         visible ? <EyeTwoTone /> : <EyeInvisibleOutlined />
                       }
-                      className={clsx(inputClasses, "mb-4")}
+                      className={cn(inputClasses, "mb-4")}
                       style={{ backgroundColor: "#F0F4F8" }}
                     />
                   )}
@@ -173,7 +173,7 @@ export default function SignIn() {
             <FormButton
               loading={isSubmitting}
               type="submit"
-              className={clsx(
+              className={cn(
                 "text-14 bg-primary mt-8 flex h-[40px] w-full items-center justify-center rounded-lg font-semibold text-white shadow-md shadow-blue-500/20 transition-opacity hover:opacity-90"
               )}>
               <span className="text-white">Login</span>
@@ -194,7 +194,6 @@ export default function SignIn() {
               <Link href="/register" className="text-primary font-semibold hover:underline">
                 {t("Register now!")}
               </Link>
-              <div className="mt-6">Imprint | Privacy | T&C</div>
             </div>
           </Form>
         )}

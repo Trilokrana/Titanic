@@ -12,7 +12,7 @@ import {
   XIcon,
 } from "@/components/Icons";
 import Axios from "@/utils/axios";
-import clsx from "clsx";
+import { cn } from "@/utils/cn";
 import { Input, message } from "antd";
 import { generateArr } from "@/utils/functions";
 import DrawerModal from "../Others/DrawerModal";
@@ -173,7 +173,7 @@ export default function ForumlinksOrderModal({
                 </div>
 
                 <div
-                  className={clsx(
+                  className={cn(
                     "mt-5 w-full grid grid-cols-2 gap-3 absolute bottom-10 left-0 right-0 px-10"
                   )}
                 >

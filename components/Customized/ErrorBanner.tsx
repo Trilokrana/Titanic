@@ -1,7 +1,7 @@
 "use client"
 import Axios from "@/utils/axios"
 import { Alert } from "antd"
-import clsx from "clsx"
+import { cn } from "@/utils/cn";
 import { useTranslations } from "next-intl"
 import { Inter } from "next/font/google"
 import { useEffect, useState } from "react"
@@ -67,7 +67,7 @@ export default function ErrorBanner({ containerProps = {} }: { containerProps?: 
             </defs>
           </svg>
         }
-        className={clsx("bg-[#FFFCF5]", inter.className)}
+        className={cn("bg-[#FFFCF5]", inter.className)}
         message={
           window?.innerWidth < 800 ? (
             <Marquee pauseOnHover gradient={false}>

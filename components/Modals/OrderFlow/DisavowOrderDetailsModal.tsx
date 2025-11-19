@@ -1,5 +1,5 @@
 import { truncate } from "@/utils/functions";
-import clsx from "clsx";
+import { cn } from "@/utils/cn";
 import { ModalProps } from "flowbite-react";
 import { Inter } from "next/font/google";
 import CopyInput from "../../Customized/CopyInput";
@@ -26,7 +26,7 @@ export default function DisavowOrderDetailsModal({
       open={props?.show}
       onClose={props.onClose}
       header={
-        <div className={clsx("text-18 font-semibold ")}>Order Details</div>
+        <div className={cn("text-18 font-semibold ")}>Order Details</div>
       }
     >
       <div className="grid grid-cols-1 gap-5">

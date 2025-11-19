@@ -8,7 +8,7 @@ import { useLocale, useTranslations } from "next-intl"
 import Link from "next/link"
 
 export default function SignInPage() {
-  const t = useTranslations("SignIn")
+  const t = useTranslations("ResetPassword")
   const lang = useLocale()
 
   return (

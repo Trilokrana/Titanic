@@ -1,7 +1,7 @@
 import { formatNumber } from "@/utils/functions";
 import { ArrowLeftIcon, ArrowRightIcon } from "@heroicons/react/20/solid";
 import { InputNumber } from "antd";
-import clsx from "clsx";
+import { cn } from "@/utils/cn";
 import {useTranslations} from "next-intl";
 import { useState } from "react";
 
@@ -35,7 +35,7 @@ export default function Pagination({
       return (
         <button
           key={page}
-          className={clsx(
+          className={cn(
             `h-10 min-w-[2.5rem] px-[10px] mr-3 rounded-[8px] hover:text-gray-600 hover:bg-secondary hover:font-semibold`,
             {
               "text-gray-600 bg-secondary font-medium": page === activePage,

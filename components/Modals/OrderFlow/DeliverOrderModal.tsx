@@ -18,7 +18,7 @@ import {
   Tag,
   Tooltip,
 } from "antd";
-import clsx from "clsx";
+import { cn } from "@/utils/cn";
 import { ErrorMessage, Field, Form, Formik } from "formik";
 import { useRef, useState } from "react";
 import Input from "../../Customized/Input";
@@ -558,7 +558,7 @@ export default function DeliverOrderModal({
                       <span>Margin:</span>
                     </Tooltip>
                     <span
-                      className={clsx("font-semibold ml-2", {
+                      className={cn("font-semibold ml-2", {
                         "text-red-500": Number(margin) < 0,
                         "text-green-500": Number(margin) > 0,
                       })}
@@ -569,7 +569,7 @@ export default function DeliverOrderModal({
                   <div>
                     <span>Margin (%):</span>
                     <span
-                      className={clsx("font-semibold ml-2", {
+                      className={cn("font-semibold ml-2", {
                         "text-red-500": Number(marginPercentage) < 0,
                         "text-green-500": Number(marginPercentage) > 0,
                       })}
@@ -756,7 +756,7 @@ export default function DeliverOrderModal({
                               <div className="text-sm text-gray-500">
                                 <span>New Margin: </span>
                                 <span
-                                  className={clsx({
+                                  className={cn({
                                     "text-red-500": Number(newMargin) < 0,
                                     "text-green-500": Number(newMargin) > 0,
                                   })}
@@ -769,7 +769,7 @@ export default function DeliverOrderModal({
                               <div className="text-sm text-gray-500">
                                 <span>New Margin (%): </span>
                                 <span
-                                  className={clsx({
+                                  className={cn({
                                     "text-red-500":
                                       Number(newMarginPercent) < 0,
                                     "text-green-500":

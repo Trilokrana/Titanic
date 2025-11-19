@@ -25,7 +25,7 @@ import { ITrafficData } from "@/types/product";
 import Axios from "@/utils/axios";
 import { formatNumber } from "@/utils/functions";
 import { message, ModalProps, Spin, Tooltip } from "antd";
-import clsx from "clsx";
+import { cn } from "@/utils/cn";
 import copy from "copy-to-clipboard";
 import useTranslation from "next-translate/useTranslation";
 import dynamic from "next/dynamic";
@@ -78,12 +78,12 @@ const AdminSuggestedProductInfoModal = ({
       title={
         <div className="flex items-center gap-4">
           <div>{product?.DOMAIN}</div>
-          <div className={clsx("flex items-center gap-2")}>
+          <div className={cn("flex items-center gap-2")}>
             <CustomButton
               icon={
                 <CopyIcon2 className="stroke-[#475467BF] h-[18px] w-[18px] " />
               }
-              className={clsx(
+              className={cn(
                 "hover-icon-75 border-0 !h-[38px] !w-[38px] !p-0 !bg-white hover:!bg-[#F4F7FA]"
               )}
               onClick={(e) => {
@@ -98,7 +98,7 @@ const AdminSuggestedProductInfoModal = ({
               }
               target="_blank"
               href={`https://${product?.DOMAIN}`}
-              className={clsx(
+              className={cn(
                 "hover-icon-75 border-0 !h-[38px] !w-[38px] !p-0  !bg-white hover:!bg-[#F4F7FA]"
               )}
               onClick={(e) => {
@@ -126,7 +126,7 @@ const AdminSuggestedProductInfoModal = ({
                   }}
                 >
                   <DiceIcon
-                    className={clsx({
+                    className={cn({
                       "stroke-[#C5CBD4]":
                         !!!EXPLICIT_SUBJECTS?.includes("Gambling/Casino"),
                     })}
@@ -143,7 +143,7 @@ const AdminSuggestedProductInfoModal = ({
                   }}
                 >
                   <CbdIcon
-                    className={clsx({
+                    className={cn({
                       "stroke-[#C5CBD4]":
                         !!!EXPLICIT_SUBJECTS?.includes("CBD/Cannabis"),
                     })}
@@ -160,7 +160,7 @@ const AdminSuggestedProductInfoModal = ({
                   }}
                 >
                   <TobaccoIcon
-                    className={clsx({
+                    className={cn({
                       "stroke-[#C5CBD4]":
                         !!!EXPLICIT_SUBJECTS?.includes("Tobacco/Vape"),
                     })}
@@ -177,7 +177,7 @@ const AdminSuggestedProductInfoModal = ({
                   }}
                 >
                   <BtcIcon
-                    className={clsx({
+                    className={cn({
                       "stroke-[#C5CBD4]":
                         !!!EXPLICIT_SUBJECTS?.includes("Crypto/Forex"),
                     })}
@@ -362,7 +362,7 @@ const AdminSuggestedProductInfoModal = ({
                   <div className="text-14 font-medium">{t("Link Type")}</div>
                 </div>
                 <div
-                  className={clsx(
+                  className={cn(
                     "text-14 font-bold lowercase text-[#369F17]",
                     {
                       "!text-[#B54708]":

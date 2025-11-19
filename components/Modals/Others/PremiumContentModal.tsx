@@ -11,7 +11,7 @@ import {
 import Axios from "@/utils/axios"
 import { loadStripe } from "@stripe/stripe-js"
 import { Checkbox, Divider, message, ModalProps } from "antd"
-import clsx from "clsx"
+import { cn } from "@/utils/cn";
 import useTranslation from "next-translate/useTranslation"
 import { useEffect, useState } from "react"
 
@@ -133,7 +133,7 @@ export default function PremiumContentModal({ selectedPlan, ...props }: PremiumC
       </div>
 
       <div
-        className={clsx(
+        className={cn(
           "relative mt-[20px] cursor-pointer rounded-[12px] border border-[#E4E7EC] p-[16px] pr-[46px] transition-[border] select-none",
           {
             "!border-2 !border-[#1A73E8]": cmsUpload
@@ -171,7 +171,7 @@ export default function PremiumContentModal({ selectedPlan, ...props }: PremiumC
 
       {/* Remporarily disabled inforgraphic add-on */}
       {/* <div
-        className={clsx(
+        className={cn(
           "relative mt-[20px] p-[16px] pr-[46px] border border-[#E4E7EC] transition-[border]  rounded-[12px] cursor-pointer select-none",
           {
             "!border-2 !border-[#1A73E8]": infographicCreation,

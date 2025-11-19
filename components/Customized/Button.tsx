@@ -17,7 +17,7 @@ const Button = styled(AntButton)<{
     justify-content: center;
   }
   &.ant-btn-lg {
-    height: 44px !important;
+    height: 40px !important;
   }
 
   ${(props) =>

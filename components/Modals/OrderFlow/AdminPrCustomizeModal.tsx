@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { ModalProps } from "flowbite-react";
 import { Inter } from "next/font/google";
-import clsx from "clsx";
+import { cn } from "@/utils/cn";
 import { ICustomerAdmin as ICustomer } from "@/types/customer";
 import { UsersCheckedIcon, UsersPlainIcon } from "@/components/Icons";
 import { message, Select } from "antd";
@@ -49,7 +49,7 @@ export default function AdminPrCustomizeModal({
       header={
         <div className="flex items-center gap-5">
           <div>
-            <div className={clsx("text-18 font-semibold text-gray-900")}>
+            <div className={cn("text-18 font-semibold text-gray-900")}>
               Customize Order
             </div>
             <div className="text-14 text-gray-600 whitespace-nowrap">

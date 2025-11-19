@@ -3,7 +3,7 @@ import { DatePicker, Popover } from "antd";
 import { RangePickerProps } from "antd/es/date-picker";
 import {useTranslations} from "next-intl";
 import Button from "./Button";
-import clsx from "clsx";
+import { cn } from "@/utils/cn";
 
 const { RangePicker } = DatePicker;
 
@@ -27,7 +27,7 @@ export default function DateDropdown({
       }
     >
       <Button
-        className={clsx(
+        className={cn(
           "overflow-hidden h-[40px] text-14 bg-white px-[14px] rounded-[8px] flex justify-between items-center relative",
           className
         )}

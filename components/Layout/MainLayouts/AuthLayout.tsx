@@ -1,7 +1,7 @@
 import { MailIcon } from "@/components/Icons";
 import { getLink } from "@/utils/functions";
 import { Button, message, Progress } from "antd";
-import clsx from "clsx";
+import { cn } from "@/utils/cn";
 import {useLocale, useTranslations} from "next-intl";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -9,7 +9,6 @@ import React, { useEffect } from "react";
 import styled from "styled-components";
 import LanguageSelect from "../../Modals/Customer/LanguageSelect";
 import { useShared } from "@/context/SharedContext";
-import Axios from "@/utils/axios";
 import { UserSwitchOutlined } from "@ant-design/icons";
 import Show from "@/components/Others/Show";
 const CustomProgress = styled(Progress)`
@@ -41,7 +40,7 @@ export default function AuthLayout({
 }: AuthLayoutProps) {
   const pathname = usePathname();
   const { customer, switchIntAccMode } = useShared();
-  const  t = useTranslations("global");
+  const  t = useTranslations("ResetPassword");
   const lang = useLocale()
 
   console.log(
@@ -75,14 +74,14 @@ export default function AuthLayout({
           {steps.map((step, index, arr) => (
             <div
               key={index}
-              className={clsx("transition-all", {
+              className={cn("transition-all", {
                 "opacity-60": stepIndex !== index,
                 "opacity-100": stepIndex === index,
               })}
             >
               <div key={index} className="flex items-center gap-[16px]">
                 <div
-                  className={clsx(
+                  className={cn(
                     "h-[48px] w-[48px] flex justify-center items-center rounded-lg transition-all",
                     {
                       "bg-[#E1FF00]": stepIndex >= index,
@@ -93,15 +92,15 @@ export default function AuthLayout({
                   {step.icon}
                 </div>
                 <div
-                  className={clsx("transition-all", {
+                  className={cn("transition-all", {
                     "text-white": stepIndex >= index,
                     "text-[#9CA2AF]": stepIndex < index,
                   })}
                 >
-                  <div className="text-16 leading-24 font-semibold">
+                  <div className="text-16 leading-5 font-semibold">
                     {t(step.title)}
                   </div>
-                  <div className="text-16 leading-24 font-normal">
+                  <div className="text-16 leading-5 font-normal">
                     {t(step.subTitle)}
                   </div>
                 </div>
@@ -109,7 +108,7 @@ export default function AuthLayout({
               {index < arr.length - 1 && (
                 <div className="h-[48px] w-[48px] flex justify-center items-center">
                   <div
-                    className={clsx("w-[2px] h-[26px] rounded transition-all", {
+                    className={cn("w-[2px] h-[26px] rounded transition-all", {
                       "bg-[#E1FF00]": stepIndex >= index,
                       "bg-[#A3A9B3]": stepIndex < index,
                     })}
@@ -155,7 +154,7 @@ export default function AuthLayout({
           </a>
 
           <div
-            className={clsx("text-center text-14 md:text-16", {
+            className={cn("text-center text-14 md:text-16", {
               "md:hidden": pathname.endsWith("/choose-industry"),
             })}
           >

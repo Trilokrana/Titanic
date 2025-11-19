@@ -1,7 +1,7 @@
 import { IFulfillment } from "@/types/order";
 import Axios from "@/utils/axios";
 import { message } from "antd";
-import clsx from "clsx";
+import { cn } from "@/utils/cn";
 import { ModalProps } from "flowbite-react";
 import { useEffect, useState } from "react";
 import FormButton from "../../Customized/FormButton";
@@ -64,7 +64,7 @@ export default function ProceedOrderModal({
       className="max-w-[400px!important]"
       noDivider
       header={
-        <div className={clsx("text-18 font-semibold ")}>Proceed Order</div>
+        <div className={cn("text-18 font-semibold ")}>Proceed Order</div>
       }
     >
       <div className="mt-5 text-14 text-gray-600">
@@ -83,7 +83,7 @@ export default function ProceedOrderModal({
         <FormButton
           type="submit"
           disabled={order.TEXT_APPROVAL && !order.TEXT_APPROVED}
-          className={clsx(
+          className={cn(
             "h-[45px] text-16 w-full font-semibold rounded-lg flex justify-center items-center bg-primary text-white",
             {
               "opacity-60": order.TEXT_APPROVAL && !order.TEXT_APPROVED,

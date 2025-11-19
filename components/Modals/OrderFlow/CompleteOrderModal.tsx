@@ -1,6 +1,6 @@
 import { IFulfillment } from "@/types/order";
 import { truncate } from "@/utils/functions";
-import clsx from "clsx";
+import { cn } from "@/utils/cn";
 import { ModalProps } from "flowbite-react";
 import { Inter } from "next/font/google";
 import CopyInput from "../../Customized/CopyInput";
@@ -27,7 +27,7 @@ export default function CompleteOrderModal({
       open={props?.show}
       onClose={props.onClose}
       header={
-        <div className={clsx("text-18 font-semibold ")}>Order Details</div>
+        <div className={cn("text-18 font-semibold ")}>Order Details</div>
       }
     >
       <div className="grid grid-cols-1 gap-x-5">
@@ -77,7 +77,7 @@ export default function CompleteOrderModal({
         )}
 
         <div
-          className={clsx({
+          className={cn({
             "mb-5": order.IS_FORENLINK,
           })}
         >
@@ -98,7 +98,7 @@ export default function CompleteOrderModal({
         </div>
 
         <div
-          className={clsx("mt-5", {
+          className={cn("mt-5", {
             hidden: order.IS_FORENLINK,
           })}
         >
@@ -119,7 +119,7 @@ export default function CompleteOrderModal({
         </div>
 
         <div
-          className={clsx("mt-5", {
+          className={cn("mt-5", {
             hidden: order.IS_FORENLINK || order.IS_LINK_PACKAGE,
           })}
         >
@@ -140,7 +140,7 @@ export default function CompleteOrderModal({
         </div>
 
         <div
-          className={clsx("mt-5", {
+          className={cn("mt-5", {
             hidden: order.IS_FORENLINK,
           })}
         >

@@ -14,7 +14,7 @@ import { IOrderDetails } from "@/types/order";
 import Axios from "@/utils/axios";
 import { generateArr } from "@/utils/functions";
 import { Button, Collapse, Input, message, Spin, Tag, Tooltip } from "antd";
-import clsx from "clsx";
+import { cn } from "@/utils/cn";
 import { Checkbox, ModalProps, Spinner } from "flowbite-react";
 import { ErrorMessage, Field, FieldArray, Form, Formik } from "formik";
 import useTranslation from "next-translate/useTranslation";
@@ -354,7 +354,7 @@ export default function ForumlinksOrderModal({
                                           <InfoCircleIcon />
                                         </CustomTooltip>
                                       }
-                                      className={clsx(
+                                      className={cn(
                                         "h-[44px] px-[14px] w-full rounded-lg border border-1 border-outline-2 text-[15px] text-gray-500 focus:border-gray-500 transition-all",
                                         {
                                           "opacity-60":
@@ -462,7 +462,7 @@ export default function ForumlinksOrderModal({
                                       }}
                                     >
                                       <AiGenerateIcon
-                                        className={clsx(
+                                        className={cn(
                                           "h-[18px] mr-3 stroke-[#3D50EA]"
                                         )}
                                       />
@@ -486,7 +486,7 @@ export default function ForumlinksOrderModal({
                                             item
                                           )
                                         }
-                                        className={clsx(
+                                        className={cn(
                                           values.FULFILLMENTS[index]
                                             ?.ANCHOR_TEXT !== item &&
                                             "bg-[#E9F4FE] text-[#0F48BA] font-medium"
@@ -587,7 +587,7 @@ export default function ForumlinksOrderModal({
                                           "today"
                                         );
                                       }}
-                                      className={clsx(
+                                      className={cn(
                                         "h-[44px] cursor-pointer flex justify-between items-center border border-gray-200 rounded-md text-[13px] px-[16px] text-[#667085] transition-all",
                                         {
                                           "opacity-60": chooseDueOnArr[index],
@@ -629,7 +629,7 @@ export default function ForumlinksOrderModal({
                                             [index] // @ts-ignore
                                             .click();
                                         }}
-                                        className={clsx(
+                                        className={cn(
                                           "h-[44px] cursor-pointer flex justify-between items-center border border-gray-200 rounded-md text-[13px] px-[16px] text-[#667085] transition-all"
                                         )}
                                       >
@@ -667,7 +667,7 @@ export default function ForumlinksOrderModal({
                                             placeholder={t(
                                               "Schedule publication"
                                             )}
-                                            inputClassName={clsx(
+                                            inputClassName={cn(
                                               "border-transparent focus:border-transparent focus:ring-0 flex-1 border-0 p-0 w-[180px] text-14 focus:outline-none outline-none border-none",
                                               {
                                                 "opacity-60":
@@ -711,7 +711,7 @@ export default function ForumlinksOrderModal({
                   </div>
 
                   <div
-                    className={clsx(
+                    className={cn(
                       "mt-5 w-full grid grid-cols-2 gap-3 absolute bottom-10 left-0 right-0 px-10"
                     )}
                   >

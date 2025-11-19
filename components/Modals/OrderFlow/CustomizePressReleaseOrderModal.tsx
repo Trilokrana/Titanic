@@ -12,7 +12,7 @@ import { Countries } from "@/data/countries"
 import { CustomizePressReleaseOrderSchema } from "@/schema/order"
 import { IPressReleaseOrder } from "@/types/press-release"
 import { Button, Checkbox, Select, Steps, Upload, UploadFile, UploadProps, message } from "antd"
-import clsx from "clsx"
+import { cn } from "@/utils/cn";
 import styled from "styled-components"
 import DrawerModal from "../Others/DrawerModal"
 import { PR_LANGUAGE, PR_TOPICS, PR_TYPES } from "@/data/press-release"
@@ -249,7 +249,7 @@ export default function CustomizePressReleaseOrderModal({
           onSubmit={handleSubmit}>
           {({ values, errors, isSubmitting, setFieldValue }) => (
             <Form>
-              <div className={clsx({ hidden: step != 1 })}>
+              <div className={cn({ hidden: step != 1 })}>
                 <NormalField name="LINK_TARGET" label={t("Link target")} />
                 <NormalField name="ANCHOR_TEXT" label={t("Anchor text")} />
                 <NormalField
@@ -313,7 +313,7 @@ export default function CustomizePressReleaseOrderModal({
                   />
                 </div>
               </div>
-              <div className={clsx({ hidden: step != 2 })}>
+              <div className={cn({ hidden: step != 2 })}>
                 <NormalField name="COMPANY_NAME" label={t("Company")} />
                 <div className="grid grid-cols-2 gap-5">
                   <NormalField name="COMPANY_FNAME" label={t("First name")} />
@@ -370,7 +370,7 @@ export default function CustomizePressReleaseOrderModal({
                   label={t("Company Description")}
                 />
               </div>
-              <div className={clsx({ hidden: step != 3 })}>
+              <div className={cn({ hidden: step != 3 })}>
                 <Checkbox
                   className="mt-3"
                   checked={sameAsCompany}

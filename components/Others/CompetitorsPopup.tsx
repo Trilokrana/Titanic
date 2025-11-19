@@ -1,7 +1,7 @@
 import { ICompetitorData } from "@/types/portfolio";
 import Axios from "@/utils/axios";
 import { message, Popover, PopoverProps, Spin } from "antd";
-import clsx from "clsx";
+import { cn } from "@/utils/cn";
 import { Inter } from "next/font/google";
 import { useCallback, useEffect, useState } from "react";
 
@@ -72,7 +72,7 @@ export default function CompetitorsPopup({
             {compData.COMPETITOR_PRICES?.map((cp: any, i: any) => (
               <div
                 key={i}
-                className={clsx("flex justify-between gap-[25px]", {
+                className={cn("flex justify-between gap-[25px]", {
                   "font-bold":
                     i === 0 || compData.COMPETITOR_PRICES.length - 1 === i,
                 })}

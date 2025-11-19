@@ -9,7 +9,7 @@ import { IFilter, IFilterOpts, IPriceRange } from "@/types/filter"
 import { getCategories, getTlds } from "@/utils/apis"
 import { filterize, resetFilter } from "@/utils/functions"
 import { InputNumber, Popover, Slider } from "antd"
-import clsx from "clsx"
+import { cn } from "@/utils/cn";
 import useTranslation from "next-translate/useTranslation"
 import { useRouter } from "@/i18n/routing"
 import React, { useEffect, useState } from "react"
@@ -287,7 +287,7 @@ export default function AdminProductFilters({
             title=""
             placement="bottom">
             <button
-              className={clsx(
+              className={cn(
                 "text-content flex h-[40px] w-[80px] items-center justify-center rounded-md border text-[14px] font-normal",
                 {
                   "border-blue-500": minPrice || maxPrice
@@ -299,7 +299,7 @@ export default function AdminProductFilters({
 
           <button
             onClick={toggleShowLowTrafficProducts}
-            className={clsx(
+            className={cn(
               "text-content flex h-[40px] w-[120px] items-center justify-center rounded-md border text-[14px] font-normal",
               {
                 "bg-secondary font-semibold": showLowTrafficProducts
@@ -334,7 +334,7 @@ export default function AdminProductFilters({
       </div>
 
       <div
-        className={clsx("overflow-hidden px-6 pb-6 transition-all", {
+        className={cn("overflow-hidden px-6 pb-6 transition-all", {
           "h-[400px]": showStatFilters,
           "h-0 max-h-0 p-[0px!important]": !showStatFilters
         })}>

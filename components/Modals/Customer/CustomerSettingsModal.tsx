@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { ModalProps } from "flowbite-react";
 import { Inter } from "next/font/google";
-import clsx from "clsx";
+import { cn } from "@/utils/cn";
 import { ICustomerAdmin as ICustomer } from "@/types/customer";
 import {
   CheckVerifiedIcon,
@@ -93,7 +93,7 @@ export default function CustomerSettingsModal({
             <UsersCheckedIcon />
           </div>
           <div>
-            <div className={clsx("text-18 font-semibold text-gray-900")}>
+            <div className={cn("text-18 font-semibold text-gray-900")}>
               Customer Settings
             </div>
             <div className="text-14 text-gray-600 whitespace-nowrap">

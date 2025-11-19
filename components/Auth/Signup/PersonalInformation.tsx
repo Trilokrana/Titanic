@@ -2,7 +2,7 @@ import { PersonalInformationSchema } from "@/schema/auth"
 import { useRouter } from "@/i18n/routing"
 import { useEffect, useState } from "react"
 
-import clsx from "clsx"
+import { cn } from "@/utils/cn";
 import FormButton from "../../Customized/FormButton"
 
 import { StarsIcon } from "@/components/Icons"
@@ -40,7 +40,7 @@ const CustomPhoneInput = styled(Input)`
 `
 
 export default function PersonalInformation() {
-  const t = useTranslations("global")
+  const t = useTranslations("PersonalInformation")
   const router = useRouter()
   const [vatId, setVatId] = useState("")
   const [vatIdChecking, setVatIdChecking] = useState(false)
@@ -152,7 +152,7 @@ export default function PersonalInformation() {
                   type="text"
                   name="FNAME"
                   placeholder={t("First name")}
-                  className="text-14 w-[315px] rounded-lg border-gray-300 pl-4 shadow-none focus:border-gray-500"
+                  className="text-14 w-[315px] h-[40px] rounded-lg border-gray-300 pl-4 shadow-none focus:border-gray-500"
                 />
                 <ErrorMessage
                   render={(m) => <div className="text-14 p-1 text-red-500">{t(m)}</div>}
@@ -173,7 +173,7 @@ export default function PersonalInformation() {
                   type="text"
                   name="LNAME"
                   placeholder={t("Last name")}
-                  className="text-14 w-[315px] rounded-lg border-gray-300 pl-4 shadow-none focus:border-gray-500"
+                  className="text-14 w-[315px] h-[40px] rounded-lg border-gray-300 pl-4 shadow-none focus:border-gray-500"
                 />
                 <ErrorMessage
                   render={(m) => <div className="text-14 p-1 text-red-500">{t(m)}</div>}
@@ -194,7 +194,7 @@ export default function PersonalInformation() {
                   type="text"
                   name="COMPANY"
                   placeholder={t("Company")}
-                  className="text-14 w-[315px] rounded-lg border-gray-300 pl-4 shadow-none focus:border-gray-500"
+                  className="text-14 w-[315px] h-[40px] rounded-lg border-gray-300 pl-4 shadow-none focus:border-gray-500"
                 />
                 <ErrorMessage
                   render={(m) => <div className="text-14 p-1 text-red-500">{t(m)}</div>}
@@ -224,7 +224,7 @@ export default function PersonalInformation() {
                   type="text"
                   name="COUNTRY"
                   placeholder={t("Country")}
-                  className="text-14 w-[315px] rounded-lg border-gray-300 pl-4 shadow-none focus:border-gray-500"
+                  className="text-14 w-[315px] h-[40px] rounded-lg border-gray-300 pl-4 shadow-none focus:border-gray-500"
                   onChange={(val: any) => {
                     setFieldValue("COUNTRY", val)
                     const countryObj = Countries.find((c) => c.country_name === val)
@@ -257,17 +257,19 @@ export default function PersonalInformation() {
                   id="phone"
                   type="tel"
                   name="phone"
+                  size="large"
                   autoComplete="tel"
                   placeholder={t("Phone")}
                   onChange={(e: any) => {
                     setFieldValue("phone", e.target.value)
                   }}
+    
                   addonBefore={
                     <Select
                       showSearch
                       value={values.dial_code}
                       id="dial_code"
-                      className="w-[80px]"
+                      className="w-[80px] "
                       onChange={(val: any) => {
                         setFieldValue("dial_code", val)
                       }}>
@@ -299,7 +301,7 @@ export default function PersonalInformation() {
                 </div>
 
                 <div
-                  className={clsx(
+                  className={cn(
                     "text-14 flex w-[315px] items-center justify-between rounded-lg border border-gray-300 pr-3 pl-4 shadow-none focus:border-gray-500",
                     {
                       "opacity-70": vatIdChecking
@@ -309,6 +311,7 @@ export default function PersonalInformation() {
                     id="VAT_ID"
                     type="text"
                     name="VAT_ID"
+                    size="large"
                     placeholder={t("VAT ID")}
                     disabled={vatIdChecking}
                     onBlur={(e: any) => {
@@ -316,7 +319,7 @@ export default function PersonalInformation() {
                       validateVatId()
                     }}
                     className={
-                      "text-14 border-none border-transparent pl-0 shadow-none focus:border-none focus:border-transparent focus:ring-0"
+                      "text-14  h-[40px] border-none border-transparent pl-0 shadow-none focus:border-none focus:border-transparent focus:ring-0"
                     }
                     onChange={(e: any) => {
                       // if (e.target.value?.trim()?.length > 11) return;
@@ -364,7 +367,7 @@ export default function PersonalInformation() {
                   type="text"
                   name="A_DDRESS"
                   placeholder={t("Street and number")}
-                  className="text-14 w-[315px] rounded-lg border-gray-300 pl-4 shadow-none focus:border-gray-500"
+                  className="text-14 w-[315px] h-[40px] rounded-lg border-gray-300 pl-4 shadow-none focus:border-gray-500"
                 />
                 <ErrorMessage
                   render={(m) => <div className="text-14 p-1 text-red-500">{t(m)}</div>}
@@ -385,7 +388,7 @@ export default function PersonalInformation() {
                   type="text"
                   name="CITY"
                   placeholder={t("City")}
-                  className="text-14 w-[315px] rounded-lg border-gray-300 pl-4 shadow-none focus:border-gray-500"
+                  className="text-14 w-[315px] h-[40px] rounded-lg border-gray-300 pl-4 shadow-none focus:border-gray-500"
                 />
                 <ErrorMessage
                   render={(m) => <div className="text-14 p-1 text-red-500">{t(m)}</div>}
@@ -406,7 +409,7 @@ export default function PersonalInformation() {
                   type="text"
                   name="POSTAL_CODE"
                   placeholder={t("Postal code")}
-                  className="text-14 w-[315px] rounded-lg border-gray-300 pl-4 shadow-none focus:border-gray-500"
+                  className="text-14 w-[315px] h-[40px] rounded-lg border-gray-300 pl-4 shadow-none focus:border-gray-500"
                 />
                 <ErrorMessage
                   render={(m) => <div className="text-14 p-1 text-red-500">{t(m)}</div>}
@@ -421,7 +424,7 @@ export default function PersonalInformation() {
               <FormButton
                 loading={isSubmitting}
                 type="submit"
-                className={clsx(
+                className={cn(
                   "text-14 bg-primary mt-8 flex h-[40px] w-[315px] items-center justify-center rounded-lg font-semibold text-white"
                 )}>
                 {t("Continue")}

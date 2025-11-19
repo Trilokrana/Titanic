@@ -27,7 +27,7 @@ import {
   Tabs,
   message
 } from "antd"
-import clsx from "clsx"
+import { cn } from "@/utils/cn";
 import moment from "moment"
 import useTranslation from "next-translate/useTranslation"
 import { useEffect, useState } from "react"
@@ -775,11 +775,11 @@ export default function PresetModal({ data, onLoad, ...props }: PresetModal) {
                       iconPosition="end"
                       icon={<ChevronDownIcon className="w-[20px] fill-[#667085]" />}
                       style={{ height: 40, minWidth: 85, border: "none" }}
-                      className={clsx("justify-between", {
+                      className={cn("justify-between", {
                         "!pl-[3px]": !!priceRange.min || !!priceRange.max
                       })}>
                       <div
-                        className={clsx({
+                        className={cn({
                           "flex items-center gap-[5px] rounded-[4px] border border-[rgba(5,5,5,0.06)] bg-white ps-[8px] pe-[4px]":
                             !!priceRange.min || !!priceRange.max
                         })}>

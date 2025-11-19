@@ -1,6 +1,6 @@
 import Axios from "@/utils/axios";
 import { message } from "antd";
-import clsx from "clsx";
+import { cn } from "@/utils/cn";
 import { ModalProps } from "flowbite-react";
 import { useEffect, useState } from "react";
 import FormButton from "../../Customized/FormButton";
@@ -63,7 +63,7 @@ export default function PressReleaseApproveContentModal({
       className="max-w-[400px!important]"
       noDivider
       header={
-        <div className={clsx("text-18 font-semibold ")}>Content Approval</div>
+        <div className={cn("text-18 font-semibold ")}>Content Approval</div>
       }
     >
       <>
@@ -92,7 +92,7 @@ export default function PressReleaseApproveContentModal({
         <FormButton
           type="submit"
           disabled={!canProceed}
-          className={clsx(
+          className={cn(
             "h-[45px] text-16 w-full font-semibold rounded-lg flex justify-center items-center bg-primary text-white",
             {
               "opacity-60": !canProceed,

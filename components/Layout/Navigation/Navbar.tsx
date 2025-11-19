@@ -11,7 +11,7 @@ import { ICartItem } from "@/types/cart"
 import { addCurrency, containsAny, formatNumber, getCartProductName } from "@/utils/functions"
 import { ArrowLeftIcon } from "@heroicons/react/24/outline"
 import { Popover } from "antd"
-import clsx from "clsx"
+import { cn } from "@/utils/cn";
 import useTranslation from "next-translate/useTranslation"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
@@ -123,7 +123,7 @@ export default function Navbar({ glassmorphism = false }) {
               <div key={item.ID}>
                 <div className="text-dark1">
                   <div
-                    className={clsx("text-14 flex justify-between leading-22", {
+                    className={cn("text-14 flex justify-between leading-22", {
                       "pb-[10px]": item.DISCOUNT_VALUE < 1 && item.EXTRAS_PRICE === 0
                     })}>
                     <span>{getCartProductName(item)}</span>
@@ -209,7 +209,7 @@ export default function Navbar({ glassmorphism = false }) {
 
   return (
     <NavbarWrapper
-      className={clsx(
+      className={cn(
         "text-content border-outline-1 absolute top-0 right-0 left-0 z-20 flex h-[74px] w-full items-center justify-center border-b bg-[#f0f4f8] px-[40px] dark:bg-[#0c111ded]",
         {
           glassmorphism: glassmorphism && !darkMode
@@ -284,7 +284,7 @@ export default function Navbar({ glassmorphism = false }) {
             </Link>
             {cart.ITEMS?.length ? (
               <span
-                className={clsx(
+                className={cn(
                   "text-10 absolute -top-[6px] -right-[6px] flex h-[16px] items-center justify-center rounded-full bg-[#369F17] font-extrabold text-white",
                   {
                     "w-[16px]": cart.ITEMS?.length <= 9,

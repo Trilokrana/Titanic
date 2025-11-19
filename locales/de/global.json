@@ -20,16 +20,15 @@
   "PAYMENT_INCOMPLETE": "Die Zahlung ist unvollständig. Bitte kontaktieren Sie den Support.",
   "INVALID_SESSION": "Sitzung ist ungültig.",
   "ORDER_EXISTS": "Bestellung existiert bereits!",
-  "REGISTER_WENT_WRONG": "Etwas ist schief gelaufen, bitte versuchen Sie, sich erneut zu registrieren!",
+
   "PAYMENT_CANCEL": "Bei der Zahlung ist etwas schief gelaufen!",
   "UPLOAD_FAILED": "Datei-Upload fehlgeschlagen!",
-  "INVALID_PASSWORD": "Ungültiges Passwort!",
-  "INVALID_EMAIL": "Ungültige E-Mail Adresse!",
+
   "INVALID_DOMAIN": "Bitte geben Sie eine gültige Domain ein!",
   "INVALID_CSV_UPLOAD": "Bitte überprüfen Sie das Format der CSV-Datei. Überprüfen Sie die Anweisungen für die CSV-Datei.",
   "RESENDING_MAIL": "Erneutes Senden der E-Mail...",
   "ADDING_ITEM": "In den Warenkorb legen....",
-  "EMAIL_SENT": "E-Mail erfolgreich versendet!",
+
   "COPIED": "In die Zwischenablage kopiert!",
   "FILES_UPLOADED": "Dateien erfolgreich hochgeladen!",
   "LINK_PROFILE_ADDED": "Link Profil erfolgreich hinzugefügt!",
@@ -347,59 +346,37 @@
   "T&C": "AGB",
   "Continue": "weiter",
   "Linkbroker is a service of JustScale GmbH": "Linkbroker ist ein Service der JustScale GmbH",
-  "Reset password": "Passwort zurücksetzen",
-  "Reset password description": "Tippe bitte deine E-Mail um dein Passwort dauerhaft zurückzusetzen.",
-  "Enter your mail": "Tippe deine E-Mail ein",
-  "Confirm email": "E-Mail bestätigen",
-  "Click on the link in the email": "Klicke auf den Link in der E-Mail",
-  "Choose new password": "Neues Passwort wählen",
-  "Choose a secure password": "Wähle ein sicheres Passwort",
-  "Register": "Registrieren",
-  "Create an account": "Erstelle einen Account",
+
+
   "Choose password": "Passwort wählen",
   "Choose a strong password": "Wähle ein starkes Passwort",
   "Personal information": "Persönliche Informationen",
   "Information": "Informationen",
-  "Please complete the information": "Ergänze bitte die Angaben",
+
   "Select industry": "Branche wählen",
   "Choose what applies to you": "Wähle was auf dich zutrifft",
-  "Choose a secure password for your login": "Wähle ein sicheres Passwort für deinen Login.",
+
   "Confirm password": "Passwort wiederholen",
   "Repeat password": "Passwort wiederholen",
   "Password must have at least 8 characters": "Das Passwort muss mind. 8 Zeichen haben",
-  "Use at least one special character": "Verwende mind. ein Sonderzeichen",
+
   "Check your inbox": "Überprüfe deinen Posteingang",
-  "We have sent you an email Open this email and click on the link to set a new password": "Wir haben dir eine E-Mail gesendet. Öffne diese E-Mail und klicke auf den Link, um ein neues Passwort zu vergeben.",
-  "One step back": "Einen Schritt zurück",
-  "Open Gmail": "Google Mail öffnen",
-  "Open Outlook Mail": "Outlook Mail öffnen",
-  "Open Apple Mail": "Apple Mail öffnen",
-  "Didn't receive an email?": "Keine E-Mail erhalten?",
-  "Send it again!": "Erneut senden!",
-  "Create your account with Linkbroker now.": "Erstelle jetzt deinen kostenlosen Account!",
-  "Accept register terms and conditions": "Ich habe die <0>Allgemeinen Geschäftsbedingungen</0> sowie die <1>Datenschutzerklärung</1> gelesen und akzeptiere diese. Außerdem bestätige ich, dass ich Geschäftkunde bin.",
-  "Let's go!": "Los geht's!",
-  "Already have an account?": "Du hast bereits einen Account?",
-  "Log in!": "Jetzt einloggen!",
-  "Confirm your email now!": "Bestätige jetzt deine E-Mail!",
-  "Sent email, please confirm": "Wir haben dir eine E-Mail gesendet. Öffne diese E-Mail und klicke auf den Link um sie zu bestätigen.",
-  "Choose a password": "Wähle ein Passwort",
-  "Please complete company details": "Bitte ergänze deine Firmenangaben. Diese werden auch zur Rechnungsstellung genutzt.",
-  "First name": "Vorname",
-  "Last name": "Nachname",
-  "Company": "Firma",
-  "Country": "Land",
-  "Choose country": "Land wählen",
-  "VAT ID": "Ust. ID (VAT)",
-  "Street and number": "Straße und Hausnummer",
-  "City": "Ort",
-  "Postal code": "Postleitzahl",
-  "Invalid URL": "Ungültige URL",
-  "The passwords do not match": "Die Passwörter stimmen nicht überein",
-  "This field is mandatory": "Dieses Feld ist ein Pflichtfeld",
+  "Confirm your email now!": "Confirm your email now!",
+  "Sent email, please confirm": "We have sent you an email. Open this email and click on the link to confirm it.",
+ 
+  
+
+
+
+
+
+
+
+
+
   "Please use a work email": "Bitte verwenden Sie eine berufliche E-Mail",
   "Please enter a valid email": "Bitte geben Sie eine gültige E-Mail ein",
-  "The password must consist of at least 6 characters": "Das Passwort muss aus mindestens 6 Zeichen bestehen",
+
   "Please enter a valid VAT Address": "Please enter a valid VAT Address",
   "Please select what most closely applies to you:": "Bitte wähle, was am ehesten auf dich zutrifft:",
   "SEO Agency Freelancer": "SEO Agentur/Freelancer",
@@ -410,7 +387,7 @@
   "You build links for your website/shop": "Du baust Links für deine Website/deinen Shop auf",
   "Site operator publisher": "Seitenbetreiber/Publisher",
   "You run e.g. affiliate websites, blogs etc.": "Du betreibst z.B. Affiliate Websites, Blogs usw.",
-  "Complete registration!": "Registrierung abschließen!",
+
   "Your account will be activated shortly!": "Dein Account wird in Kürze freigeschaltet!",
   "Our team will check your activation request": "Unser Team prüft in den nächsten Stunden deine Angaben. Du wirst per E-Mail informiert, sobald dein Account freigeschaltet wurde. Normalerweise <0>dauert dieser Vorgang ca. 1 Stunde,</0> in seltenen Fällen brauchen wir etwas länger, z.B. am Wochenende.",
   "This did not work": "Das hat nicht geklappt :(",
@@ -418,9 +395,8 @@
   "Start Live Chat!": "Live Chat starten!",
   "This page does not exist!": "Diese Seite existiert nicht!",
   "The page no longer exists": "Die Seite, die du suchst, existiert leider nicht mehr.",
-  "Your password has been reset successfully!": "Dein Passwort wurde erfolgreich zurückgesetzt!",
-  "You can now log in with your new password": "Du kannst dich jetzt mit deinem neuen Passwort anmelden.",
-  "Log in now!": "Jetzt einloggen!",
+
+
   "Personal data": "Persönliche Daten",
   "Balance Account": "Guthabenkonto",
   "Personal Information": "Persönliche Informationen",
@@ -2510,25 +2486,11 @@
   "Linkfinder AI is finding most relevant backlinks you should buy...": "Linkfinder AI findet die relevantesten Backlinks, die du kaufen solltest...",
   "We'll find keywords, competitors, and backlink suggestions tailored to you.": "Wir finden Keywords, Wettbewerber und Backlink-Vorschläge, die auf dich zugeschnitten sind.",
   "Linkfinder AI has found keywords that match your website. Pick up to 5 keywords that are most relevant for your audience. You can also add your own keywords if something is missing.": "Linkfinder AI hat Keywords gefunden, die zu deiner Website passen. Wähle bis zu 5 Keywords aus, die für dein Publikum am relevantesten sind. Du kannst auch eigene Keywords hinzufügen, falls etwas fehlt.",
-  "Your Interests": "Deine Interessen",
-  "Which of our services are you interested in?": "Welche unserer Dienstleistungen interessieren dich?",
-  "Backlinks": "Backlinks",
-  "Local SEO": "Lokale SEO",
-  "SEO Content": "SEO-Texte",
-  "Digital PR": "Digitale PR",
-  "Custom SEO Support": "Individuelle SEO-Betreuung",
-  "SEO Analysis": "SEO-Analyse",
-  "GEO": "GEO",
-  "I am unsure / I don’t know": "Ich bin mir unsicher / Ich weiß es nicht ",
-  "How would you rate your SEO and marketing knowledge?": "Wie schätzt du dein SEO- und Marketing-Wissen ein?",
-  "Very low knowledge": "Sehr niedriges Wissen",
-  "Basic knowledge": "Basiswissen",
-  "Advanced knowledge": "Fortgeschrittene Kenntnisse",
-  "Expert knowledge": "Expertenwissen",
-  "Which SEO tools do you currently use?": "Welche SEO-Tools nutzt du aktuell? ",
-  "Free SEO tools (e.g., Google Analytics, Google Search Console)": "Kostenlose SEO-Tools (z. B. Google Analytics, Google Search Console)",
-  "Paid SEO tools (e.g., Ahrefs, SEMrush, Moz, Screaming Frog)": "Kostenpflichtige SEO-Tools (z. B. Ahrefs, SEMrush, Moz, Screaming Frog)",
-  "I don’t use any SEO tools": "Ich benutze keine SEO-Tools",
+  
+
+  
+
+ 
   "Monthly Marketing Budget": "Monatliches Marketingbudget",
   "How much do you invest in marketing and advertising monthly (including SEO, social media, ads, etc.)?": "Wie viel investierst du monatlich in Marketing und Werbung (einschließlich SEO, Social Media, Werbung etc.)?",
   "Up to €1,000": "Bis 1.000 €",
@@ -2540,34 +2502,12 @@
   "More than €100,000": "Mehr als 100.000 €",
   "Company Type": "Unternehmenstyp",
   "Please select the company type that best fits your business:": "Bitte wähle den Unternehmenstyp, der am besten zu deinem Business passt:",
-  "E-Commerce": "E-Commerce ",
-  "SaaS": "SaaS",
-  "Agency/Freelancer": "Agentur/Freelancer",
-  "Local Business": "Lokales Unternehmen",
-  "Publisher/Media Company": "Publisher/Medienunternehmen",
-  "Other": "Sonstige",
-  "Online retail store or marketplace": "Online-Einzelhandelsgeschäft oder -Marktplatz",
-  "Software-as-a-Service provider": "Software-as-a-Service-Anbieter",
-  "Marketing agency or independent freelancer": "Marketing-Agentur oder unabhängiger Freiberufler",
-  "Brick-and-mortar shop or local service provider": "Ladengeschäft oder lokaler Dienstleister",
-  "Content publisher, blog network, or media outlet": "Herausgeber von Inhalten, Blog-Netzwerke oder Medien",
-  "Any other type of business or organization": "Jede andere Art von Unternehmen oder Organisation",
-  "How did you find us?": "Woher kennst du uns?",
-  "We'd love to know where you first heard about us.": "Wir würden uns freuen zu erfahren, wo Sie zum ersten Mal von uns gehört haben.",
-  "Google": "Google",
-  "LinkedIn": "LinkedIn",
-  "Instagram": "Instagram",
-  "Facebook": "Facebook",
-  "TikTok": "TikTok",
-  "AI chatbots": "KI-Chatbots",
-  "YouTube": "YouTube",
-  "Referral / Word of mouth": "Empfehlung / Mundpropaganda",
-  "Other (please specify)": "Sonstiges (bitte angeben)",
-  "SEO Tool Usage": "SEO-Tool-Nutzung",
+ 
+
+
   "SEO and Marketing Knowledge": "SEO- und Marketing-Details",
   "Please specify": "Bitte angeben",
-  "SEO Experience": "SEO-Erfahrung",
-  "Help us understand your SEO experience": "Helfen Sie uns, Ihre SEO-Erfahrung zu verstehen",
+ 
   "Company information": "Unternehmensinformationen",
   "Your SEO expertise": "Ihre SEO-Erfahrung",
   "Interests": "Interessen",
@@ -2683,7 +2623,7 @@
   "Those who buy links for their clients or offer SEO services": "Für alle, die Links für ihre Kund:innen einkaufen oder SEO-Leistungen anbieten",
 
   "Scheduled maintenance: Linkbroker APP will be temporarily unavailable from Friday 8:00 PM to Sunday 12:00 PM (CET).": "Wartung geplant: Die Linkbroker APP ist von Freitag, 20:00 Uhr bis Sonntag, 12:00 Uhr (CET) vorübergehend nicht erreichbar.",
-  "I would like to subscribe to the newsletter and receive regular discounts, insights, and updates.": "Ich möchte den Newsletter abonnieren und regelmäßig Rabattaktionen, Wissen & Updates erhalten.",
+ 
 
   "Ascending": "Aufsteigend",
   "Descending": "Absteigend",

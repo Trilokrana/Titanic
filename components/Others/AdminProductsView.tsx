@@ -9,7 +9,7 @@ import { IFilter, IStateRange } from "@/types/filter"
 import { ISort } from "@/types/sort"
 import Axios from "@/utils/axios"
 import { formatCommas } from "@/utils/functions"
-import clsx from "clsx"
+import { cn } from "@/utils/cn";
 import AdminProductsTable from "../Tables/AdminProductsTable"
 import AdminProductFilters from "./AdminProductFilters"
 
@@ -161,7 +161,7 @@ export default function AdminProductsView({
       <div>
         {loading ? (
           <div
-            className={clsx("-full flex h-[80vh] items-center justify-center", {
+            className={cn("-full flex h-[80vh] items-center justify-center", {
               "h-[80vh]": true,
               "h-[calc(100vh-350px)!important]": false
             })}>

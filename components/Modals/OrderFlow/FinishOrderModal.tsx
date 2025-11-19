@@ -2,7 +2,7 @@ import { FinishOrderSchema } from "@/schema/order"
 import { IOrder } from "@/types/order"
 import Axios from "@/utils/axios"
 import { message } from "antd"
-import clsx from "clsx"
+import { cn } from "@/utils/cn";
 import { ModalProps } from "flowbite-react"
 import { ErrorMessage, Field, Form, Formik } from "formik"
 import useTranslation from "next-translate/useTranslation"
@@ -57,7 +57,7 @@ export default function FinishOrderModal({ order, onDone, ...props }: FinishOrde
       onClose={props.onClose}
       className="max-w-[400px!important]"
       noDivider
-      header={<div className={clsx("text-18 font-semibold")}>Finish Order</div>}>
+      header={<div className={cn("text-18 font-semibold")}>Finish Order</div>}>
       <div className="text-14 mt-5 text-gray-600">
         Are you sure you want to finish this order? Customer gets notified after finishing this
         order.

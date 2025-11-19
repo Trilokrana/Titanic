@@ -1,4 +1,4 @@
-import clsx from "clsx";
+import { cn } from "@/utils/cn";
 import { Spin } from 'antd';
 import React from "react";
 
@@ -19,7 +19,7 @@ export default function FormButton({
     <button
       {...props}
       disabled={loading ? loading : props.disabled ?? loading}
-      className={clsx("cursor-pointer inline-flex items-center justify-center gap-2", props.className, {
+      className={cn("cursor-pointer inline-flex items-center justify-center gap-2", props.className, {
         "opacity-60": loading,
       })}
     >

@@ -1,7 +1,7 @@
 import Axios from "@/utils/axios"
 import { MegaphoneIcon, UserGroupIcon } from "@heroicons/react/24/outline"
 import { message } from "antd"
-import clsx from "clsx"
+import { cn } from "@/utils/cn";
 import { useTranslations } from "next-intl"
 import { useRouter } from "@/i18n/routing"
 import { useEffect, useState } from "react"
@@ -10,22 +10,21 @@ import Input from "@/components/Customized/Input"
 import { useShared } from "@/context/SharedContext"
 
 const referralOptions = [
-  { label: "E-mail", value: "EMAIL" },
-  { label: "Google", value: "GOOGLE" },
-  { label: "LinkedIn", value: "LINKEDIN" },
-  { label: "Instagram", value: "INSTAGRAM" },
-  { label: "Facebook", value: "FACEBOOK" },
-  { label: "TikTok", value: "TIKTOK" },
-  { label: "AI chatbots", value: "AI_CHATBOTS" },
-  { label: "YouTube", value: "YOUTUBE" },
-  { label: "Referral / Word of mouth", value: "REFERRAL" },
-  { label: "Other (please specify)", value: "OTHER" }
+  { label: "email", value: "EMAIL" },
+  { label: "google", value: "GOOGLE" },
+  { label: "linkedin", value: "LINKEDIN" },
+  { label: "instagram", value: "INSTAGRAM" },
+  { label: "facebook", value: "FACEBOOK" },
+  { label: "tiktok", value: "TIKTOK" },
+  { label: "ai_chatbots", value: "AI_CHATBOTS" },
+  { label: "youtube", value: "YOUTUBE" },
+  { label: "referral", value: "REFERRAL" },
+  { label: "other", value: "OTHER" }
 ]
 
 export default function ReferralSource() {
-  const { t } = useTranslation("global")
+  const t = useTranslations("ReferralSource")
   const { customer, setCustomer } = useShared()
-
   const router = useRouter()
 
   const [sources, setSources] = useState<string[]>([])
@@ -86,25 +85,29 @@ export default function ReferralSource() {
       </div>
 
       <div className="text-content mt-8 text-[30px] leading-[38px] font-semibold">
-        {t("How did you find us?")}
+        {t("how_did_you_find_us")}
       </div>
-      <div className="text-16 text-content mt-3 mb-8 leading-24">
-        {t("We'd love to know where you first heard about us.")}
+      
+
+      <div className="text-16 text-content mt-3 mb-8 leading-5">
+        {t("subtitle")}
       </div>
 
-      <div className="w-full px-4">
+
+      <div className="w-full px-4 mb-12">
         <div className="flex flex-wrap justify-center gap-3">
           {referralOptions.map(({ label, value }) => (
             <button
               key={value}
               type="button"
               onClick={() => toggleSelection(value)}
-              className={clsx(
+              className={cn(
                 "cursor-pointer rounded-full border px-4 py-2 transition duration-200",
                 sources.includes(value)
                   ? "border-primary bg-primary bg-opacity-5 shadow-sm"
                   : "border-gray-300 hover:shadow-sm"
-              )}>
+              )}
+            >
               <span className="text-14">{t(label)}</span>
             </button>
           ))}
@@ -123,9 +126,10 @@ export default function ReferralSource() {
 
       <FormButton
         loading={isSubmitting}
-        onClick={handleSubmitClick}
-        className="text-14 bg-primary mt-12 flex h-[40px] w-full max-w-[360px] items-center justify-center rounded-lg font-semibold text-white">
-        {t("Complete registration!")}
+        onClick={handleSubmit}
+        className="text-14 bg-primary mt-12 flex h-[40px] w-full max-w-[360px] items-center justify-center rounded-lg font-semibold !text-white"
+      >
+        {t("complete_registration")}
       </FormButton>
     </div>
   )

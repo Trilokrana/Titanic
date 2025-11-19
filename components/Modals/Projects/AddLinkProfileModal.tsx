@@ -2,7 +2,7 @@ import { OrdersColorfulIcon, UploadIcon, XIcon } from "@/components/Icons"
 import Axios from "@/utils/axios"
 import { papaPromise } from "@/utils/functions"
 import { Input, Upload, UploadProps, message } from "antd"
-import clsx from "clsx"
+import { cn } from "@/utils/cn";
 import { ModalProps } from "flowbite-react"
 import useTranslation from "next-translate/useTranslation"
 import { useSearchParams } from "next/navigation"
@@ -148,7 +148,7 @@ export default function AddLinkProfileModal({ onSuccess, ...props }: AddLinkProf
             {...UploadInputProps((v) => {})}
             disabled={activeOption === 2}
             name="FILES"
-            className={clsx(
+            className={cn(
               "mt-5 flex min-h-[125px] flex-col items-center justify-center rounded-lg border border-gray-200 px-[24px] py-[16px]",
               {
                 "bg-secondary opacity-80": activeOption === 2

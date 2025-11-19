@@ -2,7 +2,7 @@ import { IFulfillment, IOrder } from "@/types/order";
 import { AutoComplete, ModalProps, message } from "antd";
 import React, { useEffect, useState } from "react";
 import PopupModal from "../Others/PopupModal";
-import clsx from "clsx";
+import { cn } from "@/utils/cn";
 import FormButton from "@/components/Customized/FormButton";
 import { IRecommendedProduct } from "@/types/search";
 import Axios from "@/utils/axios";
@@ -61,7 +61,7 @@ export default function SendNotRespondingMailModalVisible({
       label: (
         <div className="h-[34px] flex items-center gap-[8px]">
           <div
-            className={clsx(
+            className={cn(
               "text-16 font-medium flex flex-1 justify-between dark:text-[#fff]"
             )}
           >
@@ -129,7 +129,7 @@ export default function SendNotRespondingMailModalVisible({
       noDivider
       header={
         <div>
-          <div className={clsx("text-18 font-semibold ")}>
+          <div className={cn("text-18 font-semibold ")}>
             Suggest Alternative
           </div>
           <div className="mt-1 font-normal text-14 text-gray-600">
@@ -171,7 +171,7 @@ export default function SendNotRespondingMailModalVisible({
         </button>
         <FormButton
           type="submit"
-          className={clsx(
+          className={cn(
             "h-[45px] text-16 w-full font-medium rounded-lg flex justify-center items-center bg-[#4BC34B] text-white",
             { "opacity-60": !selectedAlternative?.DOMAIN?.length }
           )}

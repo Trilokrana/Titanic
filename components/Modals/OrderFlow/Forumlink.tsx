@@ -11,7 +11,7 @@ import { IOrderDetails } from "@/types/order";
 import Axios from "@/utils/axios";
 import { generateArr } from "@/utils/functions";
 import { Collapse, Input, message } from "antd";
-import clsx from "clsx";
+import { cn } from "@/utils/cn";
 import { Checkbox, ModalProps, Spinner } from "flowbite-react";
 import { ErrorMessage, Field, FieldArray, Form, Formik } from "formik";
 import useTranslation from "next-translate/useTranslation";
@@ -245,7 +245,7 @@ export default function LinkPackageOrderModal({
                                     <InfoCircleIcon />
                                   </CustomTooltip>
                                 }
-                                className={clsx(
+                                className={cn(
                                   "h-[44px] px-[14px] w-full rounded-lg border border-1 border-outline-2 text-[15px] text-gray-500 focus:border-gray-500 transition-all",
                                   {
                                     "opacity-60":
@@ -331,7 +331,7 @@ export default function LinkPackageOrderModal({
                 />
 
                 <div
-                  className={clsx(
+                  className={cn(
                     "mt-5 w-full grid grid-cols-2 gap-3 absolute bottom-10 left-0 right-0 px-10"
                   )}
                 >

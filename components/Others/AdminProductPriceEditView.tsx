@@ -10,7 +10,7 @@ import styled from "styled-components";
 import { IProduct } from "@/types/product";
 import { formatNumber } from "@/utils/functions";
 import Show from "./Show";
-import clsx from "clsx";
+import { cn } from "@/utils/cn";
 import Link from "next/link";
 import Button from "../Customized/Button";
 
@@ -339,7 +339,7 @@ const AdminProductPriceEditView: React.FC<{
 
                             {/* Profit (Read-only) */}
                             <td
-                              className={clsx("px-6 py-2 whitespace-nowrap", {
+                              className={cn("px-6 py-2 whitespace-nowrap", {
                                 "text-[#34A853]": item.PROFIT > 0,
                                 "text-[#EF4444]": item.PROFIT < 0,
                               })}
@@ -351,7 +351,7 @@ const AdminProductPriceEditView: React.FC<{
 
                             {/* Explicit Profit (Read-only) */}
                             <td
-                              className={clsx("px-6 py-2 whitespace-nowrap", {
+                              className={cn("px-6 py-2 whitespace-nowrap", {
                                 "text-[#34A853]": item.EXPLICIT_PROFIT > 0,
                                 "text-[#EF4444]": item.EXPLICIT_PROFIT < 0,
                               })}

@@ -5,7 +5,7 @@ import FeatureRequestModal from "@/components/Modals/Others/FeatureRequestModal"
 import { useShared } from "@/context/SharedContext"
 import Axios from "@/utils/axios"
 import { Alert, message } from "antd"
-import clsx from "clsx"
+import { cn } from "@/utils/cn";
 import useTranslation from "next-translate/useTranslation"
 import { usePathname } from "next/navigation"
 import { useRouter } from "@/i18n/routing"
@@ -301,7 +301,7 @@ export default function NewPageLayout({ hideMenu, ...props }: NewPageLayoutProps
         <div className="flex w-full">
           <Sidebar />
           <div
-            className={clsx(
+            className={cn(
               "relative flex h-[inherit] flex-1 flex-col transition-all duration-200",
               {
                 "ml-[74px]": !extendedSidebar,
@@ -324,7 +324,7 @@ export default function NewPageLayout({ hideMenu, ...props }: NewPageLayoutProps
                   closable
                 /> */}
                 <div
-                  className={clsx("min-h-[calc(100vh-100px)] w-full pt-[25px]", {
+                  className={cn("min-h-[calc(100vh-100px)] w-full pt-[25px]", {
                     // "!pt-0": darkMode,
                   })}>
                   {!loading ? props.children : <></>}

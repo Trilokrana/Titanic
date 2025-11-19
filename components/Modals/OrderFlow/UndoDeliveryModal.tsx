@@ -1,7 +1,7 @@
 import { IFulfillment } from "@/types/order";
 import Axios from "@/utils/axios";
 import { message } from "antd";
-import clsx from "clsx";
+import { cn } from "@/utils/cn";
 import { Modal, ModalProps } from "flowbite-react";
 import { useEffect, useState } from "react";
 import FormButton from "../../Customized/FormButton";
@@ -71,7 +71,7 @@ export default function UndoDeliveryModal({
       className="max-w-[400px!important]"
       noDivider
       header={
-        <div className={clsx("text-18 font-semibold ")}>Undo Delivery</div>
+        <div className={cn("text-18 font-semibold ")}>Undo Delivery</div>
       }
     >
       <div className="mt-5 text-14 text-gray-600">
@@ -104,7 +104,7 @@ export default function UndoDeliveryModal({
       {...props}
       theme={{
         content: {
-          base: clsx("w-full max-w-[400px]"),
+          base: cn("w-full max-w-[400px]"),
         },
       }}
     >

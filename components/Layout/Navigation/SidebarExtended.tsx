@@ -1,6 +1,6 @@
 import LanguageModal from "@/components/Modals/Customer/LanguageModal"
 import { useShared } from "@/context/SharedContext"
-import clsx from "clsx"
+import { cn } from "@/utils/cn";
 import useTranslation from "next-translate/useTranslation"
 import Link from "next/link"
 import { useRouter } from "@/i18n/routing"
@@ -41,7 +41,7 @@ const SidebarExtended = ({ collapsed }: { collapsed: boolean }) => {
   return (
     <div
       ref={sidebarRef}
-      className={clsx(
+      className={cn(
         "bg-secondary border-outline-1 scrollbar-hidden fixed left-[74px] z-30 flex h-screen flex-col overflow-y-auto transition-all duration-200",
         {
           "w-[0px]": !!!extendedSidebar,
@@ -49,11 +49,11 @@ const SidebarExtended = ({ collapsed }: { collapsed: boolean }) => {
         }
       )}>
       <div
-        className={clsx(
+        className={cn(
           "border-outline-1 flex min-h-[74px] items-center overflow-hidden border-b"
         )}>
         <div className="max-h-960:py-[12px] grid gap-[4px] overflow-hidden px-[16px] py-[24px]">
-          <span className={clsx("text-content text-sm font-semibold", {})}>{t("Settings")}</span>
+          <span className={cn("text-content text-sm font-semibold", {})}>{t("Settings")}</span>
         </div>
       </div>
       {}
@@ -64,7 +64,7 @@ const SidebarExtended = ({ collapsed }: { collapsed: boolean }) => {
             <div className="grid space-y-[12px] text-sm font-medium">
               <Link href={"/settings"}>
                 <div
-                  className={clsx("whitespace-nowrap text-[#515D6A]", {
+                  className={cn("whitespace-nowrap text-[#515D6A]", {
                     "font-bold": isActive("/settings")
                   })}>
                   {t("Personal information")}
@@ -72,7 +72,7 @@ const SidebarExtended = ({ collapsed }: { collapsed: boolean }) => {
               </Link>
               <Link href={"/billing"}>
                 <div
-                  className={clsx("whitespace-nowrap text-[#515D6A]", {
+                  className={cn("whitespace-nowrap text-[#515D6A]", {
                     "font-bold": isActive("/billing")
                   })}>
                   {t("Billing")}
@@ -80,7 +80,7 @@ const SidebarExtended = ({ collapsed }: { collapsed: boolean }) => {
               </Link>
               <Link href={"/balance"}>
                 <div
-                  className={clsx("whitespace-nowrap text-[#515D6A]", {
+                  className={cn("whitespace-nowrap text-[#515D6A]", {
                     "font-bold": isActive("/balance")
                   })}>
                   {t("Balance")}
@@ -91,7 +91,7 @@ const SidebarExtended = ({ collapsed }: { collapsed: boolean }) => {
               </div>
               <Link href={"/notifications"}>
                 <div
-                  className={clsx("whitespace-nowrap text-[#515D6A]", {
+                  className={cn("whitespace-nowrap text-[#515D6A]", {
                     "font-bold": isActive("/notifications")
                   })}>
                   {t("Notifications")}
@@ -106,7 +106,7 @@ const SidebarExtended = ({ collapsed }: { collapsed: boolean }) => {
             <div className="grid space-y-[12px] text-sm font-medium">
               <Link href={"/support"}>
                 <div
-                  className={clsx("whitespace-nowrap text-[#515D6A]", {
+                  className={cn("whitespace-nowrap text-[#515D6A]", {
                     "font-bold": isActive("/support")
                   })}>
                   {t("FAQs")}
@@ -114,7 +114,7 @@ const SidebarExtended = ({ collapsed }: { collapsed: boolean }) => {
               </Link>
 
               <div
-                className={clsx("cursor-pointer whitespace-nowrap", {})}
+                className={cn("cursor-pointer whitespace-nowrap", {})}
                 onClick={() => setAppFeedbackModelOpen(true)}>
                 {t("App Feedback")}
               </div>

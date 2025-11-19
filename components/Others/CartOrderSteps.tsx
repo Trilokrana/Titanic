@@ -1,6 +1,6 @@
 import { ChevronUpIcon } from "@heroicons/react/24/outline";
 import { Collapse, Steps } from "antd";
-import clsx from "clsx";
+import { cn } from "@/utils/cn";
 import useTranslation from "next-translate/useTranslation";
 import React, { useState } from "react";
 import styled from "styled-components";
@@ -104,7 +104,7 @@ const CartOrderSteps = () => {
             <Button
               icon={
                 <ChevronUpIcon
-                  className={clsx("h-[16px] w-[16px] transition-all rotate-0", {
+                  className={cn("h-[16px] w-[16px] transition-all rotate-0", {
                     "!rotate-180": !collapseOpen,
                   })}
                 />

@@ -1,6 +1,6 @@
 import { createAndOpenLink, formatNumber, truncate } from "@/utils/functions";
 import { Form, Input, Popover, Rate, Select, Space } from "antd";
-import clsx from "clsx";
+import { cn } from "@/utils/cn";
 import {
   DetailedHTMLProps,
   InputHTMLAttributes,
@@ -139,7 +139,7 @@ const EditableText = ({
             startEditing();
           }
         }}
-        className={clsx({
+        className={cn({
           "flex justify-center": type === "custom_select",
         })}
       >
@@ -182,7 +182,7 @@ const EditableText = ({
         placeholder=" -"
         suffixIcon={null}
         value={value}
-        rootClassName={clsx(className, {
+        rootClassName={cn(className, {
           "no-border": !editing,
         })}
         onChange={(v) => {
@@ -215,7 +215,7 @@ const EditableText = ({
         suffixIcon={null}
         // @ts-ignore
         value={value !== "" ? value : null}
-        rootClassName={clsx(className, {
+        rootClassName={cn(className, {
           "no-border": true,
         })}
         onChange={(v) => {
@@ -249,7 +249,7 @@ const EditableText = ({
         suffixIcon={null}
         // @ts-ignore
         value={value !== "" ? value : null}
-        rootClassName={clsx(className, {
+        rootClassName={cn(className, {
           "no-border": true,
         })}
         onChange={(v) => {
@@ -292,7 +292,7 @@ const EditableText = ({
         open={editing && !readOnly}
         onOpenChange={setEditing}
       >
-        <div className={clsx(className, "break-words")}>
+        <div className={cn(className, "break-words")}>
           {truncate(value, truncateSize ?? 60)}
         </div>
       </Popover>
@@ -324,7 +324,7 @@ const EditableText = ({
         open={editing && !readOnly}
         onOpenChange={setEditing}
       >
-        <div className={clsx(className)}>{truncate(value, 40)}</div>
+        <div className={cn(className)}>{truncate(value, 40)}</div>
       </Popover>
     );
   }
@@ -399,7 +399,7 @@ const EditableText = ({
               setEditing(true);
             }
           }}
-          className={clsx("border-0 w-fit p-0 m-0 no-arrows", className)}
+          className={cn("border-0 w-fit p-0 m-0 no-arrows", className)}
           onBlur={stopEditing}
           value={
             !editing && htmlType === "number"

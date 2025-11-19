@@ -7,14 +7,15 @@ import {
 import Axios from "@/utils/axios";
 import { ArrowLeftIcon } from "@heroicons/react/24/outline";
 import { message } from "antd";
-import {useTranslations} from "next-intl";
+import {useLocale, useTranslations} from "next-intl";
 import Link from "next/link";
 import Router from "next/router";
 
 interface EmailVerifyProps {}
 
 export default function EmailVerify({}: EmailVerifyProps) {
-  const { t, lang } = useTranslation("global");
+  const t = useTranslations("Register");
+  const lang = useLocale()
 
   const MailClients = [
     {
@@ -64,7 +65,7 @@ export default function EmailVerify({}: EmailVerifyProps) {
       <div className="text-center mt-8 text-[30px] leading-[38px] font-semibold text-content">
         {t("Confirm your email now!")}
       </div>
-      <div className="text-center mt-3 md:mb-2 text-16 max-w-[410] leading-24 text-content">
+      <div className="text-center mt-3 md:mb-2 text-16 max-w-[410] leading-5 text-content">
         {t("Sent email, please confirm")}
       </div>
 

@@ -6,7 +6,7 @@ import Pagination from "../Customized/Pagination";
 import { TPublisherOrder } from "@/types/publisher";
 import { format, parseISO } from "date-fns";
 import { Spinner } from "flowbite-react";
-import clsx from "clsx";
+import { cn } from "@/utils/cn";
 import Link from "next/link";
 
 const AdminPublisherOrderHistoryView = ({
@@ -148,7 +148,7 @@ const AdminPublisherOrderHistoryView = ({
                     {item.EK ? item.EK + " €" : "-"}
                   </td>
                   <td
-                    className={clsx("px-6 py-4 text-right", {
+                    className={cn("px-6 py-4 text-right", {
                       "text-green-500":
                         item.EXTRAS_PRICE && +item.EXTRAS_PRICE > 0,
                     })}
@@ -156,7 +156,7 @@ const AdminPublisherOrderHistoryView = ({
                     {item.EXTRAS_PRICE ? item.EXTRAS_PRICE + " €" : "-"}
                   </td>
                   <td
-                    className={clsx("px-6 py-4 text-right", {
+                    className={cn("px-6 py-4 text-right", {
                       "text-red-500": item.PROFIT && +item.PROFIT < 0,
                       "text-green-500": item.PROFIT && +item.PROFIT > 0,
                     })}
@@ -164,7 +164,7 @@ const AdminPublisherOrderHistoryView = ({
                     {item.PROFIT ? item.PROFIT + " €" : "-"}
                   </td>
                   <td
-                    className={clsx("px-6 py-4 text-right", {
+                    className={cn("px-6 py-4 text-right", {
                       "text-red-500": item.PROFIT && +item.PROFIT < 0,
                       "text-green-500": item.PROFIT && +item.PROFIT > 0,
                     })}

@@ -1,7 +1,7 @@
 import Axios from "@/utils/axios"
 import { AcademicCapIcon, BanknotesIcon } from "@heroicons/react/24/outline"
 import { message, Radio } from "antd"
-import clsx from "clsx"
+import { cn } from "@/utils/cn";
 import { useTranslations } from "next-intl"
 import { useRouter } from "@/i18n/routing"
 import { useEffect, useState } from "react"
@@ -17,21 +17,21 @@ const knowledgeLevels = [
 
 const seoToolOptions = [
   {
-    label: "Free SEO tools (e.g., Google Analytics, Google Search Console)",
+    label: "free_seo_tools", 
     value: "FREE_TOOLS"
   },
   {
-    label: "Paid SEO tools (e.g., Ahrefs, SEMrush, Moz, Screaming Frog)",
+    label: "paid_seo_tools",
     value: "PAID_TOOLS"
   },
   {
-    label: "I don’t use any SEO tools",
+    label: "no_seo_tools", 
     value: "NONE"
   }
 ]
 
 export default function SeoExperience() {
-  const { t } = useTranslation("global")
+  const t = useTranslations("SEO")
   const { customer, setCustomer } = useShared()
   const router = useRouter()
 
@@ -79,11 +79,11 @@ export default function SeoExperience() {
       <div className="text-content mt-8 text-[30px] leading-[38px] font-semibold">
         {t("SEO Experience")}
       </div>
-      <div className="text-16 text-content mt-3 mb-8 leading-24">
+      <div className="text-16 text-content mt-3 mb-8 leading-5">
         {t("Help us understand your SEO experience")}
       </div>
 
-      <div className="w-full rounded-lg border px-6 py-6 text-left shadow-sm">
+      <div className="w-full rounded-lg border px-6 py-6 text-left shadow-sm mb-10">
         {/* SEO Knowledge */}
         <div className="mb-12">
           <div className="text-18 font-semibold">{t("SEO and Marketing Knowledge")}</div>
@@ -143,7 +143,7 @@ export default function SeoExperience() {
       <FormButton
         loading={isSubmitting}
         onClick={handleSubmitClick}
-        className={clsx(
+        className={cn(
           "text-14 bg-primary mt-12 flex h-[40px] w-full max-w-[360px] items-center justify-center rounded-lg font-semibold text-white"
         )}>
         {t("Continue")}

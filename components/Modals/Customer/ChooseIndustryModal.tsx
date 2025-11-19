@@ -2,7 +2,7 @@ import { useShared } from "@/context/SharedContext"
 import { Industries } from "@/data/industries"
 import Axios from "@/utils/axios"
 import { Radio, RadioChangeEvent, message } from "antd"
-import clsx from "clsx"
+import { cn } from "@/utils/cn";
 import { ModalProps } from "flowbite-react"
 import useTranslation from "next-translate/useTranslation"
 import { useEffect, useState } from "react"
@@ -66,7 +66,7 @@ export default function ChooseIndustryModal({}: ChooseIndustryModalProps) {
       className="max-w-[520px!important]"
       noDivider
       header={
-        <div className={clsx("text-20 font-semibold")}>
+        <div className={cn("text-20 font-semibold")}>
           {t("A quick question and we will continue immediately")}
         </div>
       }>
@@ -97,7 +97,7 @@ export default function ChooseIndustryModal({}: ChooseIndustryModalProps) {
         loading={isSubmitting}
         disabled={!selectedIndustry?.length}
         onClick={handleSubmitClick}
-        className={clsx(
+        className={cn(
           "text-14 bg-primary mt-6 flex h-[40px] w-full max-w-[520px] items-center justify-center rounded-lg font-semibold text-white",
           {
             "opacity-70": !selectedIndustry?.length

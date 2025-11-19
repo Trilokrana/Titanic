@@ -2,7 +2,7 @@ import { SearchIconWIthBars } from "@/components/Icons"
 import { New_Industries } from "@/data/industries"
 import Axios from "@/utils/axios"
 import { message, Radio, RadioChangeEvent } from "antd"
-import clsx from "clsx"
+import { cn } from "@/utils/cn";
 import { useTranslations } from "next-intl"
 import { useRouter } from "@/i18n/routing"
 import { useEffect, useState } from "react"
@@ -10,7 +10,7 @@ import FormButton from "../../Customized/FormButton"
 import { useShared } from "@/context/SharedContext"
 
 export default function ChooseIndustry() {
-  const { t } = useTranslation("global")
+  const  t  = useTranslations("ChooseIndustry")
   const { customer, setCustomer } = useShared()
 
   const router = useRouter()
@@ -67,13 +67,13 @@ export default function ChooseIndustry() {
         {/* {t("Select industry")} */}
         Company Type
       </div>
-      <div className="text-16 text-content mt-3 mb-8 leading-24">
+      <div className="text-16 text-content mt-3 mb-8 leading-5">
         {/* {t("Please select what most closely applies to you:")} */}
         Please select the company type that best fits your business:
       </div>
 
       <Radio.Group onChange={onIndustryChange} value={selectedIndustry}>
-        <div className="flex flex-col items-center gap-[18px]">
+        <div className="flex flex-col items-center gap-[18px] mb-5">
           {New_Industries.map((item, index) => (
             <div
               key={index}
@@ -95,7 +95,7 @@ export default function ChooseIndustry() {
         loading={isSubmitting}
         disabled={!selectedIndustry?.length}
         onClick={handleSubmitClick}
-        className={clsx(
+        className={cn(
           "text-14 bg-primary mt-6 flex h-[40px] w-full max-w-[360px] items-center justify-center rounded-lg font-semibold text-white",
           {
             "opacity-70": !selectedIndustry?.length

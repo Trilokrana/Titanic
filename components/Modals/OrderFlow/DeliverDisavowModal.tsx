@@ -1,7 +1,7 @@
 import { DeliverDisavowOrderSchema, FinishOrderSchema } from "@/schema/order"
 import Axios from "@/utils/axios"
 import { message, ModalProps, Upload, UploadFile, UploadProps } from "antd"
-import clsx from "clsx"
+import { cn } from "@/utils/cn";
 import { ErrorMessage, Field, Form, Formik } from "formik"
 import useTranslation from "next-translate/useTranslation"
 import FormButton from "../../Customized/FormButton"
@@ -127,7 +127,7 @@ export default function DeliverDisavowModal({ order, onDone, ...props }: Deliver
       onCancel={props.onCancel}
       className="max-w-[600px!important]"
       noDivider
-      header={<div className={clsx("text-18 font-semibold")}>Deliver Order</div>}>
+      header={<div className={cn("text-18 font-semibold")}>Deliver Order</div>}>
       <div className="text-14 mt-5 text-gray-600">
         Are you sure you want to finish this order? Customer gets notified after finishing this
         order.

@@ -1,5 +1,5 @@
 import { Checkbox, CheckboxProps } from "antd";
-import clsx from "clsx";
+import { cn } from "@/utils/cn";
 import { Spin } from 'antd';
 import React, { useEffect, useState } from "react";
 import styled from "styled-components";
@@ -48,7 +48,7 @@ export default function CheckButton({
     <div
       // @ts-ignore
       onClick={handleClick}
-      className={clsx(
+      className={cn(
         "py-[12px] px-[16px] flex items-center justify-between rounded-[12px] cursor-pointer transition-all",
         {
           "border border-[#E9EBEF] dark:border-white dark:border-opacity-20": !(
@@ -59,7 +59,7 @@ export default function CheckButton({
       )}
     >
       <div
-        className={clsx("flex", {
+        className={cn("flex", {
           "gap-[22px]": size === "default",
           "gap-[12px]": size === "small",
           "items-start": alignTop,
@@ -79,7 +79,7 @@ export default function CheckButton({
       </div>
 
       <div
-        className={clsx("h-full flex", {
+        className={cn("h-full flex", {
           "items-start leading-[22px]": alignTop,
           "items-center": !alignTop,
         })}

@@ -1,4 +1,4 @@
-import clsx from "clsx";
+import { cn } from "@/utils/cn";
 import { useState } from "react";
 import styled from "styled-components";
 
@@ -62,7 +62,7 @@ export default function Ratings({
         key={index}
         viewBox="0 0 10 10"
         xmlns="http://www.w3.org/2000/svg"
-        className={clsx(
+        className={cn(
           "h-[28px] w-[28px] mr-3 cursor-pointer",
           starClasses,
           {

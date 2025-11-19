@@ -1,7 +1,7 @@
 import { IFulfillment } from "@/types/order"
 import Axios from "@/utils/axios"
 import { message, Select, Input } from "antd"
-import clsx from "clsx"
+import { cn } from "@/utils/cn";
 import { ModalProps } from "flowbite-react"
 import useTranslation from "next-translate/useTranslation"
 import PopupModal from "../Others/PopupModal"
@@ -69,7 +69,7 @@ export default function CancelOrderModal({ order, onDone, ...props }: CancelOrde
       onClose={handleModalClose}
       className="max-w-[460px!important]"
       noDivider
-      header={<div className={clsx("text-18 font-semibold text-[#2B456B]")}>Cancel order</div>}>
+      header={<div className={cn("text-18 font-semibold text-[#2B456B]")}>Cancel order</div>}>
       <div className="mt-6 text-xs text-[#2B456B]">
         <div className="text-[18px] font-semibold">Enter cancellation reason</div>
         <div className="mt-2.5 flex gap-1">
@@ -181,7 +181,7 @@ export default function CancelOrderModal({ order, onDone, ...props }: CancelOrde
                   type="submit"
                   loading={isSubmitting} // Display loading state during submission
                   disabled={isSubmitting} // Disable button during submission
-                  className={clsx(
+                  className={cn(
                     "text-16 mt-4 flex h-[45px] w-full items-center justify-center rounded-lg font-semibold",
                     isSubmitting ? "cursor-not-allowed bg-gray-400" : "bg-[#D63429] text-white"
                   )}>

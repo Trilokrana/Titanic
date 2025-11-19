@@ -7,7 +7,7 @@ import {
   EllipsisVerticalIcon,
 } from "@heroicons/react/24/outline";
 import { Button, Checkbox, Popover } from "antd";
-import clsx from "clsx";
+import { cn } from "@/utils/cn";
 import moment from "moment";
 import { Inter } from "next/font/google";
 import Link from "next/link";
@@ -51,7 +51,7 @@ export default function ClassyTable({ portfolio }: ClassyTableProps) {
       {competitionPrices.map((c, i) => (
         <div
           key={i}
-          className={clsx(
+          className={cn(
             "text-[11px] leading-18 text-content flex justify-between items-center",
             {
               "font-semibold": c.highlight,
@@ -84,7 +84,7 @@ export default function ClassyTable({ portfolio }: ClassyTableProps) {
           {portfolio?.map((data, index) => (
             <tr
               key={index}
-              className={clsx("border-b border-gray-200 whitespace-nowrap", {
+              className={cn("border-b border-gray-200 whitespace-nowrap", {
                 "bg-gray-50": index % 2 === 0,
               })}
             >

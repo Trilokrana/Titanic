@@ -4,7 +4,7 @@ import { IProduct } from "@/types/product";
 import Axios from "@/utils/axios";
 import { createAndOpenLink } from "@/utils/functions";
 import { InputNumber, message, ModalProps, Popover, Skeleton } from "antd";
-import clsx from "clsx";
+import { cn } from "@/utils/cn";
 import copy from "copy-to-clipboard";
 import React, { useEffect, useState } from "react";
 import Show from "@/components/Others/Show";
@@ -105,7 +105,7 @@ const ProductPublishersModal = ({
             ? publishers.map((publisher, index) => (
                 <div
                   key={publisher?.ID}
-                  className={clsx("border mb-3 rounded-lg p-3")}
+                  className={cn("border mb-3 rounded-lg p-3")}
                 >
                   <div className="flex items-center gap-3 justify-between">
                     <div className="flex-1 flex justify-between gap-2 items-center text-xl font-semibold leading-7 text-gray-900">

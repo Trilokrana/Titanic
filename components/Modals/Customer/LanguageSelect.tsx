@@ -1,29 +1,32 @@
 "use client"
 
-import React, { startTransition } from "react"
+import React  from "react"
 import { LanguageIcon } from "@heroicons/react/24/outline"
 import { Select } from "antd"
-import { useLocale } from "next-intl"
-import { usePathname, useRouter } from "next/navigation"
+import { Locale, useLocale } from "next-intl"
+import { useSearchParams } from "next/navigation"
 import Axios from "@/utils/axios"
+import { usePathname, useRouter } from "@/i18n/routing"
 
 export default function LanguageSelect() {
+  const [isPending, startTransition] = React.useTransition()
   const locale = useLocale()
   const router = useRouter()
   const pathname = usePathname()
+  const params = useSearchParams()
 
   const handleLanguageChange = async (newLang: string) => {
-    const nextLocale = locale === "en" ? "de" : "en"
     // await Axios.post("/api/settings/change-language", {
     //   LANGUAGE: newLang
     // }).catch((err) => console.error(err))
+    console.log(newLang)
     startTransition(() => {
       router.replace(
         // @ts-expect-error -- TypeScript will validate that only known `params`
         // are used in combination with a given `pathname`. Since the two will
         // always match for the current route, we can skip runtime checks.
         { pathname, params },
-        { locale: newLang }
+        { locale: newLang as Locale }
       )
     })
   }
@@ -35,6 +38,7 @@ export default function LanguageSelect() {
       size={"large"}
       suffixIcon={<LanguageIcon className="h-[24px] w-[24px]" />}
       className="min-w-[120px]" // Optional: ensures width for text
+      disabled={isPending}
     >
       <Select.Option value="de">
         <span className="mr-3">Deutsch</span>

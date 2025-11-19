@@ -17,7 +17,7 @@ import moment from "moment";
 import Link from "next/link";
 import CreatePublisherOfferModal from "../Modals/Portfolio/CreatePublisherOfferModal";
 import Show from "./Show";
-import clsx from "clsx";
+import { cn } from "@/utils/cn";
 import AddPublisherModal from "../Modals/Portfolio/AddPublisherModalNew";
 import IUProtected from "./IUProtected";
 
@@ -262,7 +262,7 @@ const AdminProductAvailibilityView: React.FC<Props> = ({
                           : "-"}
                       </td>
                       <td
-                        className={clsx("px-6 py-4 whitespace-nowrap", {
+                        className={cn("px-6 py-4 whitespace-nowrap", {
                           "text-[#34A853]":
                             publisher.PROFIT && +publisher.PROFIT > 0,
                           "text-[#EA4335]":

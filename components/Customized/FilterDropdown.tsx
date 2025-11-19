@@ -1,7 +1,7 @@
 import { MagnifyingGlassIcon } from "@heroicons/react/20/solid";
 import { ChevronDownIcon } from "@heroicons/react/24/outline";
 import { Button, Checkbox, Popover } from "antd";
-import clsx from "clsx";
+import { cn } from "@/utils/cn";
 import { Input } from 'antd';
 import {useTranslations} from "next-intl";
 import React, { useEffect, useState } from "react";
@@ -129,7 +129,7 @@ export default function FilterDropdown({
       }
     >
       <Button
-        className={clsx(
+        className={cn(
           "overflow-hidden h-[40px] text-14 bg-white px-[14px] rounded-[8px] flex justify-between items-center",
           className
         )}

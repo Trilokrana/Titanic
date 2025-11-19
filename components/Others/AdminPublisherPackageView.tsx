@@ -4,7 +4,7 @@ import { SearchIcon, SettingsIcon } from "../Icons";
 import Pagination from "../Customized/Pagination";
 import { format, parseISO } from "date-fns";
 import { Spinner } from "flowbite-react";
-import clsx from "clsx";
+import { cn } from "@/utils/cn";
 import Link from "next/link";
 import { TPublisherPackage } from "@/types/publisher-package";
 import Show from "./Show";
@@ -146,7 +146,7 @@ const AdminPublisherPackageView = ({
                     {item.QUANTITY ?? "-"}
                   </td>
                   <td
-                    className={clsx("px-6 py-4 text-left", {
+                    className={cn("px-6 py-4 text-left", {
                       "text-red-500": item.IS_ACTIVE === false,
                       "text-green-500": item.IS_ACTIVE === true,
                     })}

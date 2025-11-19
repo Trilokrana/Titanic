@@ -6,7 +6,7 @@ import { Empty, message } from "antd";
 import { Spinner } from "flowbite-react";
 import moment from "moment";
 import { formatMinutesDuration } from "@/utils/functions";
-import clsx from "clsx";
+import { cn } from "@/utils/cn";
 
 interface Props {
   domain: string;
@@ -184,7 +184,7 @@ const AdminProductOrderHistoryView: React.FC<Props> = ({ domain }) => {
                         : "-"}{" "}
                     </td>
                     <td
-                      className={clsx(
+                      className={cn(
                         "px-6 py-4  font-medium whitespace-nowrap",
                         {
                           "text-red-600":

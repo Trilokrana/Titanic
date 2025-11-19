@@ -7,7 +7,7 @@ import Select from "@/components/Customized/Select";
 const inter = Inter({ subsets: ["latin"] });
 const { TextArea } = Input;
 import { Checkbox, message, ModalProps, Tooltip } from "antd";
-import clsx from "clsx";
+import { cn } from "@/utils/cn";
 import Button from "@/components/Customized/Button";
 import { useFormik } from "formik";
 import Axios from "@/utils/axios";
@@ -144,7 +144,7 @@ export default function AddSiteModal({
     <Modal
       {...props}
       width={800}
-      className={clsx("!px-0", inter.className)}
+      className={cn("!px-0", inter.className)}
       okText="Submit"
       title={<>Add Site</>}
       okButtonProps={{

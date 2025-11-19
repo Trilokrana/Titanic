@@ -1,6 +1,6 @@
 import { LogoutIcon } from "@/components/Icons";
 import { useShared } from "@/context/SharedContext";
-import clsx from "clsx";
+import { cn } from "@/utils/cn";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import styled from "styled-components";
@@ -28,7 +28,7 @@ export default function AdminNavbar({ hideMenu }: NavbarProps) {
   return (
     <nav className="h-[65px] top-0 z-20 w-screen bg-[#1A2742] text-white py-5 flex justify-center">
       <div
-        className={clsx("w-[95vw] max-w-[1900px] flex items-center", {
+        className={cn("w-[95vw] max-w-[1900px] flex items-center", {
           "justify-center": hideMenu,
           "justify-between": !hideMenu,
         })}
@@ -45,7 +45,7 @@ export default function AdminNavbar({ hideMenu }: NavbarProps) {
 
         {!hideMenu && (
           <div
-            className={clsx("flex items-center", {
+            className={cn("flex items-center", {
               hidden: hideMenu,
             })}
           >
@@ -55,7 +55,7 @@ export default function AdminNavbar({ hideMenu }: NavbarProps) {
                 href={menu.path}
                 // active={menu.path === path}
                 style={{ transition: "all .2s" }}
-                className={clsx(
+                className={cn(
                   "text-14 ml-3 px-4 py-2 rounded-md hover:bg-[#E1FF00] hover:text-[#1A2742]",
                   {
                     "bg-[#141b31] text-white font-medium": menu.path !== path,

@@ -8,7 +8,7 @@ import Select from "@/components/Customized/Select";
 const inter = Inter({ subsets: ["latin"] });
 const { TextArea } = Input;
 import { message, Modal } from "antd";
-import clsx from "clsx";
+import { cn } from "@/utils/cn";
 import { TPublisherDomainData } from "@/types/publisher";
 import Show from "@/components/Others/Show";
 import { Spinner } from "flowbite-react";
@@ -103,7 +103,7 @@ export default function EditSiteModal({
     <StyledModal
       {...props}
       width={800}
-      className={clsx("!px-0", inter.className)}
+      className={cn("!px-0", inter.className)}
       okText="Submit"
       footer={null}
       closeIcon={false}
@@ -119,7 +119,7 @@ export default function EditSiteModal({
               <div className="flex flex-col whitespace-nowrap">
                 <div className="flex gap-2 items-center text-2xl font-semibold leading-7 text-gray-900">
                   <div
-                    className={clsx(
+                    className={cn(
                       "shrink-0 self-stretch my-auto w-2 h-2 rounded-full",
                       {
                         "bg-green-500": domainInfo?.AVAILABLE,

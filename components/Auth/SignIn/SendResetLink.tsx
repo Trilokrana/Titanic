@@ -2,11 +2,12 @@ import { PasswordIcon } from "@/components/Icons";
 import { CreateAccountSchema } from "@/schema/auth";
 import Axios from "@/utils/axios";
 import { message } from "antd";
-import clsx from "clsx";
+import { cn } from "@/utils/cn";
 import { ErrorMessage, Field, Form, Formik } from "formik";
 import {useTranslations} from "next-intl";
 import { useRouter } from "next/navigation";
 import FormButton from "../../Customized/FormButton";
+import Input from "antd/es/input/Input";
 
 export default function SendResetLink() {
   const router = useRouter();
@@ -27,6 +28,8 @@ export default function SendResetLink() {
       message.error(`${t(res.data?.message)}`);
     }
   };
+
+
 
   return (
     <div className="flex flex-col items-center justify-center max-w-[360px]">
@@ -58,31 +61,46 @@ export default function SendResetLink() {
                 </label>
               </div>
 
-              <Field
+              {/* <Field
                 id="email"
                 type="email"
                 name="email"
                 placeholder="max@mustermann.de"
                 className="w-[360px] rounded-lg pl-4 text-14 border-gray-300 focus:border-gray-500 shadow-none"
-              />
+              /> */}
+                <div className="mb-5 block">
+                   <Field name="email">
+                                {({ field }: any) => (
+                                  <Input
+                                    {...field}
+                                    id="email"
+                                    size="large"
+                                    autoComplete="email"
+                                    placeholder="max@mustermann.de"
+                                  className="w-[360px] rounded-lg pl-4 text-14 border-gray-300 focus:border-gray-500 shadow-none"
+                                  />
+                                )}
+                              </Field>
+
               <ErrorMessage
                 render={(m) => (
-                  <div className="text-14 p-1 text-red-500">{t(m)}</div>
+                  <div className="text-14 p-2 text-red-500 mb-2">{t(m)}</div>
                 )}
                 name="email"
                 component="div"
-                className="text-14 p-1 text-red-500"
+                className="text-14 p-1 text-red-500 "
               />
+              </div>
             </div>
 
             <FormButton
               loading={isSubmitting}
               type="submit"
-              className={clsx(
+              className={cn(
                 "mt-6 text-14 h-[40px] w-full font-semibold rounded-lg flex justify-center items-center bg-primary text-white"
               )}
             >
-              {t("Continue")}
+             <span className="text-white"> {t("Continue")}</span>
             </FormButton>
           </Form>
         )}

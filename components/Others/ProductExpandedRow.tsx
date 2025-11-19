@@ -25,7 +25,7 @@ import { IProduct, ITrafficData } from "@/types/product";
 import Axios from "@/utils/axios";
 import dynamic from "next/dynamic";
 import styled from "styled-components";
-import clsx from "clsx";
+import { cn } from "@/utils/cn";
 import OnClickLoading from "./OnClickLoading";
 import { CustomButton } from "@/styles/ProductTableStyles";
 import Button from "../Customized/Button";
@@ -299,7 +299,7 @@ export default function ProductExpandedRow({
                   <div className="text-14 font-medium">{t("Link Type")}</div>
                 </div>
                 <div
-                  className={clsx(
+                  className={cn(
                     "text-14 font-bold lowercase text-[#369F17]",
                     {
                       "!text-[#B54708]":
@@ -569,7 +569,7 @@ export default function ProductExpandedRow({
                                 render={(isFav) => (
                                   <CustomButton
                                     iconPosition="end"
-                                    className={clsx(
+                                    className={cn(
                                       "border-0 h-[38px] min-w-[38px] text-[#475467] relative group rounded-md",
                                       {
                                         "!bg-[#369F1719]": isFav,

@@ -4,7 +4,7 @@ import { useShared } from "@/context/SharedContext"
 import { TwoFactorAuthSchema } from "@/schema/auth"
 import supabase from "@/utils/supabase"
 import { Checkbox, Input, message, Modal, QRCode, Select, Tooltip } from "antd"
-import clsx from "clsx"
+import { cn } from "@/utils/cn";
 import { ErrorMessage, Field, Form, Formik } from "formik"
 import { useTranslations } from "next-intl"
 import { useRouter } from "@/i18n/routing"
@@ -217,7 +217,7 @@ export default function TwoFactorAuth() {
             <FormButton
               loading={isSubmitting}
               type="submit"
-              className={clsx(
+              className={cn(
                 "text-14 mt-3 flex h-[40px] w-full items-center justify-center rounded-lg bg-[#0C111D] font-semibold text-white"
               )}>
               Verify

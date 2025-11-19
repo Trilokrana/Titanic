@@ -1,7 +1,8 @@
+
 import Axios from "@/utils/axios"
 import { AdjustmentsHorizontalIcon, BanknotesIcon } from "@heroicons/react/24/outline"
 import { message } from "antd"
-import clsx from "clsx"
+import { cn } from "@/utils/cn";
 import { useTranslations } from "next-intl"
 import { useRouter } from "@/i18n/routing"
 import { useEffect, useState } from "react"
@@ -21,7 +22,7 @@ const interestOptions = [
 ]
 
 export default function ChooseInterests() {
-  const { t } = useTranslation("global")
+  const  t  = useTranslations("ProductInterset")
   const { customer, setCustomer } = useShared()
 
   const router = useRouter()
@@ -72,18 +73,18 @@ export default function ChooseInterests() {
       <div className="text-content mt-8 text-[30px] leading-[38px] font-semibold">
         {t("Your Interests")}
       </div>
-      <div className="text-16 text-content mt-3 mb-8 leading-24">
+      <div className="text-16 text-content mt-3 mb-8 leading-5">
         {t("Which of our services are you interested in?")}
       </div>
 
-      <div className="w-full px-4">
+      <div className="w-full px-4 mb-12">
         <div className="flex flex-wrap justify-center gap-3">
           {interestOptions.map(({ label, value }) => (
             <button
               key={value}
               type="button"
               onClick={() => toggleSelection(value)}
-              className={clsx(
+              className={cn(
                 "cursor-pointer rounded-full border px-4 py-2 text-left transition duration-200",
                 interests.includes(value)
                   ? "border-primary bg-primary bg-opacity-5 shadow-sm"

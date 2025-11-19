@@ -7,13 +7,15 @@ import {
 import Axios from "@/utils/axios";
 import { ArrowLeftIcon } from "@heroicons/react/24/outline";
 import { message } from "antd";
-import {useTranslations} from "next-intl";
+import {useLocale, useTranslations} from "next-intl";
 import Link from "next/link";
-import Router from "next/router";
+import { useRouter } from "@/i18n/routing"
 import { useEffect } from "react";
 
 export default function EmailPasswordVerify() {
-  const { t, lang } = useTranslation("global");
+  const t = useTranslations("ResetPasswordSent");
+  const lang = useLocale();
+  const Router = useRouter();
 
   const MailClients = [
     {
@@ -53,9 +55,9 @@ export default function EmailPasswordVerify() {
   useEffect(() => {
     let user_email = localStorage.getItem("user_email");
 
-    if (!!!user_email) {
-      Router.push("/register");
-    }
+    // if (!!!user_email) {
+    //   Router.push("/register");
+    // }
   }, []);
 
   return (
@@ -67,7 +69,7 @@ export default function EmailPasswordVerify() {
       <div className="mt-8 text-[30px] leading-[38px] font-semibold text-content">
         {t("Check your inbox")}
       </div>
-      <div className="text-center mt-3 mb-2 text-16 leading-24 text-content">
+      <div className="text-center mt-3 mb-2 text-16 leading-5 text-content">
         {t(
           "We have sent you an email Open this email and click on the link to set a new password"
         )}

@@ -3,7 +3,7 @@ import { BulkActionOrderSchema } from "@/schema/order";
 import { IFulfillment } from "@/types/order";
 import Axios from "@/utils/axios";
 import { Input, message } from "antd";
-import clsx from "clsx";
+import { cn } from "@/utils/cn";
 import { ModalProps } from "flowbite-react";
 import { ErrorMessage, Field, FieldArray, Form, Formik } from "formik";
 import FormButton from "../../Customized/FormButton";
@@ -140,7 +140,7 @@ export default function BulkActionModal({
                 </div>
 
                 <div
-                  className={clsx(
+                  className={cn(
                     "mt-5 w-full grid grid-cols-2 gap-3 absolute bottom-10 left-0 right-0 px-10"
                   )}
                 >

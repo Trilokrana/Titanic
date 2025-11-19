@@ -11,7 +11,7 @@ import { CustomizeOrderSchema } from "@/schema/order"
 import { IOrderDetails } from "@/types/order"
 import Axios from "@/utils/axios"
 import supabase from "@/utils/supabase"
-import clsx from "clsx"
+import { cn } from "@/utils/cn";
 import { Checkbox, ModalProps } from "flowbite-react"
 import { ErrorMessage, Field, Form, Formik } from "formik"
 import useTranslation from "next-translate/useTranslation"
@@ -368,7 +368,7 @@ export default function CustomizeOrderModal({
                       setUploadTextContent(false)
                       setFieldValue("UPLOAD_FILE", false)
                     }}
-                    className={clsx(
+                    className={cn(
                       "flex h-[44px] cursor-pointer items-center justify-between rounded-md border border-gray-200 px-[16px] text-[13px] text-[#667085] transition-all",
                       {
                         "opacity-60": uploadTextContent,
@@ -399,7 +399,7 @@ export default function CustomizeOrderModal({
                         setUploadTextContent(true)
                         setFieldValue("UPLOAD_FILE", true)
                       }}
-                      className={clsx(
+                      className={cn(
                         "flex h-[44px] cursor-pointer items-center justify-between rounded-md border border-gray-200 px-[16px] text-[13px] text-[#667085] transition-all",
                         {
                           "opacity-60": !uploadTextContent
@@ -537,7 +537,7 @@ export default function CustomizeOrderModal({
                               ? setIsActiveAiTopicInput(!isActiveAiTopicInput)
                               : setIsActiveAiTopicInput(false)
                           }}>
-                          <AiGenerateIcon className={clsx("mr-3 h-[18px] stroke-[#3D50EA]")} />
+                          <AiGenerateIcon className={cn("mr-3 h-[18px] stroke-[#3D50EA]")} />
                           <AiBadgeIcon className="absolute top-[6px] right-[6px]" />
                         </Button>
                       </Tooltip>
@@ -548,7 +548,7 @@ export default function CustomizeOrderModal({
                           key={item}
                           checked={values?.ARTICLE_HEADLINE === item}
                           onChange={() => setFieldValue("ARTICLE_HEADLINE", item)}
-                          className={clsx(
+                          className={cn(
                             values?.ARTICLE_HEADLINE !== item &&
                               "bg-[#E9F4FE] font-medium text-[#0F48BA]"
                           )}
@@ -588,7 +588,7 @@ export default function CustomizeOrderModal({
                       name="ANCHOR_TEXT"
                       disabled={autoAnchorText}
                       placeholder={t("Which anchor text should be used?")}
-                      className={clsx(
+                      className={cn(
                         "border-outline-2 h-[44px] w-full rounded-lg border border-1 px-[14px] text-[15px] text-gray-500 transition-all focus:border-gray-500",
                         {
                           "opacity-60": autoAnchorText
@@ -641,7 +641,7 @@ export default function CustomizeOrderModal({
                             ? setIsActiveAiAnchorInput(!isActiveAiAnchorInput)
                             : setIsActiveAiAnchorInput(false)
                         }}>
-                        <AiGenerateIcon className={clsx("mr-3 h-[18px] stroke-[#3D50EA]")} />
+                        <AiGenerateIcon className={cn("mr-3 h-[18px] stroke-[#3D50EA]")} />
                         <AiBadgeIcon className="absolute top-[6px] right-[6px]" />
                       </Button>
                     </Tooltip>
@@ -653,7 +653,7 @@ export default function CustomizeOrderModal({
                       key={item}
                       checked={values?.ANCHOR_TEXT === item}
                       onChange={() => setFieldValue("ANCHOR_TEXT", item)}
-                      className={clsx(
+                      className={cn(
                         values?.ANCHOR_TEXT !== item && "bg-[#E9F4FE] font-medium text-[#0F48BA]"
                       )}
                       onClick={() => setFieldValue("ANCHOR_TEXT", item)}>
@@ -708,7 +708,7 @@ export default function CustomizeOrderModal({
                       setChooseDueOn(false)
                       setFieldValue("DUE_ON", "today")
                     }}
-                    className={clsx(
+                    className={cn(
                       "flex h-[44px] cursor-pointer items-center justify-between rounded-md border border-gray-200 px-[16px] text-[13px] text-[#667085] transition-all",
                       {
                         "opacity-60": chooseDueOn
@@ -738,7 +738,7 @@ export default function CustomizeOrderModal({
                           // @ts-ignore
                           .click()
                       }}
-                      className={clsx(
+                      className={cn(
                         "flex h-[44px] cursor-pointer items-center justify-between rounded-md border border-gray-200 px-[16px] text-[13px] text-[#667085] transition-all"
                       )}>
                       <div
@@ -761,7 +761,7 @@ export default function CustomizeOrderModal({
                             }
                           }}
                           placeholder={t("Schedule publication")}
-                          inputClassName={clsx(
+                          inputClassName={cn(
                             "border-transparent focus:border-transparent focus:ring-0 flex-1 border-0 p-0 w-[180px] text-14 focus:outline-none outline-none border-none",
                             {
                               "opacity-60": !chooseDueOn

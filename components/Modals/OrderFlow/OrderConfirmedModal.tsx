@@ -1,5 +1,5 @@
 import { CartColorfulIcon, XIcon } from "@/components/Icons"
-import clsx from "clsx"
+import { cn } from "@/utils/cn";
 import { ModalProps } from "flowbite-react"
 import useTranslation from "next-translate/useTranslation"
 import { useRouter } from "@/i18n/routing"
@@ -90,7 +90,7 @@ export default function OrderConfirmedModal({ savingOrder, ...props }: OrderConf
             <div className="mt-10 grid w-full grid-cols-4 gap-3">
               <button
                 onClick={props.onClose}
-                className={clsx(
+                className={cn(
                   "bg-secondary col-span-2 h-[40px] min-h-[40px] w-full flex-1 rounded-md text-[15px] font-normal text-[#10182880] hover:opacity-70",
                   { "col-offset-1": true }
                 )}>

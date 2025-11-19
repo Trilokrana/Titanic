@@ -5,7 +5,7 @@ import { ICustomerAdmin as ICustomer } from "@/types/customer";
 import Axios from "@/utils/axios";
 import { CheckCircleIcon, XCircleIcon } from "@heroicons/react/24/outline";
 import { Modal as AntModal, Divider, ModalProps, Select, message } from "antd";
-import clsx from "clsx";
+import { cn } from "@/utils/cn";
 import { Spinner } from "flowbite-react";
 import { ErrorMessage, Field, Form, Formik } from "formik";
 import { useEffect, useState } from "react";
@@ -200,7 +200,7 @@ export default function EditCustomerModal({
       okType="primary"
       footer={false}
       cancelButtonProps={{
-        className: clsx("bg-[#F0F4F8] border-0", {
+        className: cn("bg-[#F0F4F8] border-0", {
           // "max-w-[270px] mx-auto": created,
         }),
       }}
@@ -391,7 +391,7 @@ export default function EditCustomerModal({
                   </div>
 
                   <div
-                    className={clsx(
+                    className={cn(
                       "w-full rounded-lg pl-4 pr-3 text-14 border border-gray-300 focus:border-gray-500 shadow-none flex items-center justify-between",
                       {
                         "opacity-70": vatIdChecking,

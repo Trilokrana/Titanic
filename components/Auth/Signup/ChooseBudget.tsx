@@ -1,8 +1,8 @@
 import Axios from "@/utils/axios"
 import { BanknotesIcon } from "@heroicons/react/24/outline"
 import { message, Slider } from "antd"
-import clsx from "clsx"
-import { useTranslations } from "next-intl"
+import { cn } from "@/utils/cn";
+import { useTranslations,useLocale } from "next-intl"
 import { useRouter } from "@/i18n/routing"
 import { useEffect, useState } from "react"
 import styled from "styled-components"
@@ -43,7 +43,8 @@ const budgetOptions = [
 ]
 
 export default function ChooseBudget() {
-  const { t, lang } = useTranslation("global")
+  const  t = useTranslations("ChooseIndustry")
+  const lang = useLocale()
   const { customer, setCustomer } = useShared()
 
   const router = useRouter()
@@ -96,20 +97,20 @@ export default function ChooseBudget() {
         {/* {t("Monthly Linkbuilding Budget")} */}
         Monthly Marketing Budget
       </div>
-      <div className="text-16 text-content mt-3 mb-8 leading-24">
+      <div className="text-16 text-content mt-3 mb-8 leading-5">
         {/* {t("Please select what most closely applies to you:")} */}
         How much do you invest in marketing and advertising monthly (including SEO, social media,
         ads, etc.)?
       </div>
 
-      <div className="w-full px-4">
+      <div className="w-full px-4 mb-15">
         <div className="flex flex-wrap justify-center gap-3">
           {budgetOptions.map((opt) => (
             <button
               key={opt.value}
               type="button"
               onClick={() => handleSelect(opt.value)}
-              className={clsx(
+              className={cn(
                 "cursor-pointer rounded-full border px-4 py-2 transition duration-200",
                 budgetVal === opt.value
                   ? "border-primary bg-primary bg-opacity-5 shadow-sm"
@@ -124,7 +125,7 @@ export default function ChooseBudget() {
       <FormButton
         loading={isSubmitting}
         onClick={handleSubmitClick}
-        className={clsx(
+        className={cn(
           "text-14 bg-primary mt-12 flex h-[40px] w-full max-w-[360px] items-center justify-center rounded-lg font-semibold text-white"
         )}>
         {t("Continue")}
