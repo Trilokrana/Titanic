@@ -322,5 +322,89 @@
   "other": "Other (please specify)",
   
   "complete_registration": "Complete registration!"
+},
+"Dashboard": {
+  "Media offers": "Media offers",
+  "Search": "Search",
+  "Quality Filter": "Quality Filter",
+  "QUALITY_FILTER": "Toggle to see only high-quality backlinks.",
+  "Example": "Example",
+  "Need Help?": "Need Help?",
+  "Favorites Filter": "Favorites Filter",
+  "Reset all filters": "Reset all filters",
+  "Project": "Project",
+  "Categories": "Categories",
+  "Explicit Topics": "Explicit Topics",
+  "Language": "Language",
+  "Min": "Min",
+  "Max": "Max",
+  "Price": "Price",
+  "Apply Filters": "Apply Filters",
+  "No Products Found": "No Products Found",
+  "Previous Page": "Previous Page",
+  "Next Page": "Next Page",
+  "Publisher": "Publisher",
+  "The following projects already have a": "The following projects already have a",
+  "backlink from this publisher:": "backlink from this publisher:",
+
+  "Country": "Country",
+  "COUNTRY_TOOLTIP": "Country where the website has the most traffic from",
+
+  "Traffic": "Traffic",
+  "ORGANIC_TRAFFIC_TOOLTIP": "The amount of traffic a website generates monthly from Google searches. Higher traffic for a publisher means better for you",
+
+  "DR": "DR",
+  "Domain Rating": "Domain Rating",
+  "DOMAIN_RATING_TOOLTIP": "Indicates the authority of a publisher based on the quality and quantity of incoming links. The higher the Domain Rating, the better it is for you",
+
+  "SI": "SI",
+  "Visibility index": "Visibility index",
+  "VISIBILITY_INDEX_TOOLTIP": "Shows how visible the publisher is in search engine results. A higher Visibility Index is better for you",
+
+  "DA": "DA",
+  "Domain Authority": "Domain Authority",
+  "DOMAIN_AUTHORITY_TOOLTIP": "Reflects the authority of a publisher based on the quality and quantity of incoming links. The higher the Domain Authority, the better it is for you",
+
+  "R/L": "R/L",
+  "R/L Ratio": "R/L Ratio",
+  "RL_RATIO_TOOLTIP": "The ratio of referring domains to linked domains for a publisher. The higher this ratio, the better it is for you",
+
+  "SPS": "SPS",
+  "Spam Score": "Spam Score",
+  "SPAM_SCORE_TOOLTIP": "Moz Spam Score percentage.",
+
+  "LD": "LD",
+  "Linked Domains": "Linked Domains",
+  "LINKED_DOMAINS_TOOLTIP": "Number of domains linked from this site.",
+
+  "RD": "RD",
+  "Referring Domains": "Referring Domains",
+  "REFERRING_DOMAINS_TOOLTIP": "Number of unique domains linking to this site.",
+
+  "Keywords": "Keywords",
+  "ORGANIC_KEYWORDS_TOOLTIP": "Number of organic keywords the domain ranks for.",
+
+  "EXPLICIT_SUBJECTS_TOOLTIP": "Specific sensitive topics covered by this domain.",
+  "Gambling/Casino": "Gambling/Casino",
+  "CBD/Cannabis": "CBD/Cannabis",
+  "Tobacco/Vape": "Tobacco/Vape",
+  "Crypto/Forex": "Crypto/Forex",
+  "Adult/Dating": "Adult/Dating",
+
+  "Linktype": "Linktype",
+  "LINKTYPE_TOOLTIP": "The type of link (e.g., DoFollow, NoFollow).",
+
+  "Online": "Online",
+  "ONLINE_TOOLTIP": "How long the article is guaranteed to stay online.",
+  "1 year": "1 year",
+
+  "Article Sample": "Article Sample",
+  "EXAMPLE_TOOLTIP": "View an example article from this publisher.",
+  "View": "View",
+
+  "Deals": "Deals",
+    "Deal": "Deal",
+    "Try it now!": "Try it now!",
+    "Special Topic Deals": "Special Topic Deals"
 }
 }

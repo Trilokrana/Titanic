@@ -1,5 +1,5 @@
 import Axios from "@/utils/axios";
-import useTranslation from "next-translate/useTranslation";
+import { useLocale, useTranslations }  from "next-intl";
 import { useEffect, useState } from "react";
 import { TrustpilotStarIcon } from "../Icons";
 

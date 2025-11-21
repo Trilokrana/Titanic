@@ -5,7 +5,7 @@ import { Select } from "antd";
 import { cn } from "@/utils/cn";
 import { ModalProps } from "flowbite-react";
 import setLanguage from "next-translate/setLanguage";
-import useTranslation from "next-translate/useTranslation";
+import { useLocale, useTranslations }  from "next-intl";
 import PopupModal from "../Others/PopupModal";
 
 interface LanguageModalProps extends ModalProps {}

@@ -35,7 +35,7 @@ import {
 } from "antd";
 import { cn } from "@/utils/cn";
 import { Spinner } from "flowbite-react";
-import useTranslation from "next-translate/useTranslation";
+import { useLocale, useTranslations }  from "next-intl";
 import React, { useEffect, useRef, useState } from "react";
 
 const StatFiltersConfigs = [

@@ -3,7 +3,7 @@ import { formatNumber, getProductName } from "@/utils/functions";
 import { cn } from "@/utils/cn";
 import { Table } from "flowbite-react";
 import moment from "moment";
-import useTranslation from "next-translate/useTranslation";
+import { useLocale, useTranslations }  from "next-intl";
 import { useRouter } from "next/router";
 import {
   HeadCell,

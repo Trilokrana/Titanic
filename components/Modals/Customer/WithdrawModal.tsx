@@ -3,7 +3,7 @@ import { useShared } from "@/context/SharedContext";
 import Axios from "@/utils/axios";
 import { formatNumber } from "@/utils/functions";
 import { message, ModalProps } from "antd";
-import useTranslation from "next-translate/useTranslation";
+import { useLocale, useTranslations }  from "next-intl";
 import { useEffect, useState } from "react";
 import Modal from "../../Customized/Modal";
 

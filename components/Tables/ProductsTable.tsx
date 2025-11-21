@@ -54,7 +54,7 @@ import { SorterResult, TablePaginationConfig } from "antd/es/table/interface";
 import { cn } from "@/utils/cn";
 import copy from "copy-to-clipboard";
 import moment from "moment";
-import useTranslation from "next-translate/useTranslation";
+import {  useLocale, useTranslations }  from "next-intl";
 import { Inter } from "next/font/google";
 import { ReactNode, useCallback, useEffect, useRef, useState } from "react";
 import EditColumnsModal from "../Modals/Portfolio/EditColumnsModal";
@@ -176,13 +176,13 @@ export const TablePopover: React.FC<{
   child: ReactNode;
   content: string;
 }> = ({ child, content }) => {
-  const { t } = useTranslation("global");
+  const  t  = useTranslations("Dashboard");
   return (
     <Popover
       placement="bottom"
       arrow
       content={
-        <div className="max-w-[300px] text-12 leading-18 normal-case">
+        <div className="max-w-[300px] text-12 leading-5 normal-case">
           <div className="font-normal mt-0.5">{t(content)} </div>
         </div>
       }
@@ -251,7 +251,8 @@ export default function ProductsTable({
 
   const [initialLoad, setInitialLoad] = useState(true);
 
-  const { t, lang } = useTranslation("global");
+  const t = useTranslations("Dashboard");
+  const lang = useLocale();
   const { customer, updateCart, cart, setCustomer } = useShared();
 
   const [loading, setLoading] = useState(true);
@@ -1565,7 +1566,7 @@ export default function ProductsTable({
                 title: (
                   <Tooltip
                     title={
-                      <div className="text-12 leading-18">
+                      <div className="text-12 leading-5">
                         {t("COUNTRY_TOOLTIP")}
                       </div>
                     }
@@ -1601,7 +1602,7 @@ export default function ProductsTable({
                 title: (
                   <Tooltip
                     title={
-                      <div className="text-12 leading-18">
+                      <div className="text-12 leading-5">
                         {t("ORGANIC_TRAFFIC_TOOLTIP")}
                       </div>
                     }
@@ -1643,7 +1644,7 @@ export default function ProductsTable({
                 title: (
                   <Tooltip
                     title={
-                      <div className="text-12 leading-18">
+                      <div className="text-12 leading-5">
                         {t("DOMAIN_RATING_TOOLTIP")}
                       </div>
                     }
@@ -1677,7 +1678,7 @@ export default function ProductsTable({
                 title: (
                   <Tooltip
                     title={
-                      <div className="text-12 leading-18">
+                      <div className="text-12 leading-5">
                         {t("VISIBILITY_INDEX_TOOLTIP")}
                       </div>
                     }
@@ -1711,7 +1712,7 @@ export default function ProductsTable({
                 title: (
                   <Tooltip
                     title={
-                      <div className="text-12 leading-18">
+                      <div className="text-12 leading-5">
                         {t("DOMAIN_AUTHORITY_TOOLTIP")}
                       </div>
                     }
@@ -1745,7 +1746,7 @@ export default function ProductsTable({
                 title: (
                   <Tooltip
                     title={
-                      <div className="text-12 leading-18">
+                      <div className="text-12 leading-5">
                         {t("SPAM_SCORE_TOOLTIP")}
                       </div>
                     }
@@ -1781,7 +1782,7 @@ export default function ProductsTable({
                 title: (
                   <Tooltip
                     title={
-                      <div className="text-12 leading-18">
+                      <div className="text-12 leading-5">
                         {t("LINKED_DOMAINS_TOOLTIP")}
                       </div>
                     }
@@ -1817,7 +1818,7 @@ export default function ProductsTable({
                 title: (
                   <Tooltip
                     title={
-                      <div className="text-12 leading-18">
+                      <div className="text-12 leading-5">
                         {t("REFERRING_DOMAINS_TOOLTIP")}
                       </div>
                     }
@@ -1853,7 +1854,7 @@ export default function ProductsTable({
                 title: (
                   <Tooltip
                     title={
-                      <div className="text-12 leading-18">
+                      <div className="text-12 leading-5">
                         {t("ORGANIC_KEYWORDS_TOOLTIP")}
                       </div>
                     }
@@ -1890,7 +1891,7 @@ export default function ProductsTable({
                 title: (
                   <Tooltip
                     title={
-                      <div className="text-12 leading-18">
+                      <div className="text-12 leading-5">
                         {t("EXPLICIT_SUBJECTS_TOOLTIP")}
                       </div>
                     }
@@ -2024,7 +2025,7 @@ export default function ProductsTable({
                 title: (
                   <Tooltip
                     title={
-                      <div className="text-12 leading-18">
+                      <div className="text-12 leading-5">
                         {t("RL_RATIO_TOOLTIP")}
                       </div>
                     }
@@ -2061,7 +2062,7 @@ export default function ProductsTable({
                 title: (
                   <Tooltip
                     title={
-                      <div className="text-12 leading-18">
+                      <div className="text-12 leading-5">
                         {t("LINKTYPE_TOOLTIP")}
                       </div>
                     }
@@ -2094,7 +2095,7 @@ export default function ProductsTable({
                 title: (
                   <Tooltip
                     title={
-                      <div className="text-12 leading-18">
+                      <div className="text-12 leading-5">
                         {t("ONLINE_TOOLTIP")}
                       </div>
                     }
@@ -2131,7 +2132,7 @@ export default function ProductsTable({
                 title: (
                   <Tooltip
                     title={
-                      <div className="text-12 leading-18">
+                      <div className="text-12 leading-5">
                         {t("EXAMPLE_TOOLTIP")}
                       </div>
                     }

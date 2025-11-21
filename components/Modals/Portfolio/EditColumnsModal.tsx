@@ -1,7 +1,7 @@
 import CustomModal from "@/components/Customized/CustomModal"
 import SortableCheckboxGroup, { IEditColumn } from "@/components/Others/SortableCheckboxGroup"
 import { Divider, ModalProps } from "antd"
-import useTranslation from "next-translate/useTranslation"
+import {useTranslations} from "next-intl"
 import React, { useEffect, useState } from "react"
 
 interface EditColumnsModal extends ModalProps {

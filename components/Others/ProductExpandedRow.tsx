@@ -1,5 +1,5 @@
 import { Collapse, message, Spin, Tag, Tooltip } from "antd";
-import useTranslation from "next-translate/useTranslation";
+import { useLocale, useTranslations }  from "next-intl";
 import React, { useEffect, useState } from "react";
 import {
   AhrefIcon2,
@@ -60,7 +60,8 @@ export default function ProductExpandedRow({
     project: any;
   };
 }) {
-  const { t, lang } = useTranslation("global");
+  const  t = useTranslations("global");
+  const lang = useLocale();
   const { customer, updateCart, cart, setCustomer } = useShared();
 
   const [open, setOpen] = useState(expanded);

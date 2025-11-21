@@ -320,5 +320,89 @@
   "other": "Overig (graag specificeren)",
 
   "complete_registration": "Registratie voltooien!"
+},
+"Dashboard": {
+  "Media offers": "Medienangebote",
+  "Search": "Suche",
+  "Quality Filter": "Qualitätsfilter",
+  "QUALITY_FILTER": "Umschalten, um nur hochwertige Backlinks zu sehen.",
+  "Example": "Beispiel",
+  "Need Help?": "Hilfe benötigt?",
+  "Favorites Filter": "Favoritenfilter",
+  "Reset all filters": "Alle Filter zurücksetzen",
+  "Project": "Projekt",
+  "Categories": "Kategorien",
+  "Explicit Topics": "Explizite Themen",
+  "Language": "Sprache",
+  "Min": "Min",
+  "Max": "Max",
+  "Price": "Preis",
+  "Apply Filters": "Filter anwenden",
+  "No Products Found": "Keine Produkte gefunden",
+  "Previous Page": "Vorherige Seite",
+  "Next Page": "Nächste Seite",
+  "Publisher": "Publisher",
+  "The following projects already have a": "Die folgenden Projekte haben bereits einen",
+  "backlink from this publisher:": "Backlink von diesem Publisher:",
+
+  "Country": "Land",
+  "COUNTRY_TOOLTIP": "Land, aus dem die Website den meisten Traffic bezieht",
+
+  "Traffic": "Traffic",
+  "ORGANIC_TRAFFIC_TOOLTIP": "Die Menge an Traffic, die eine Website monatlich über Google-Suchen generiert. Höherer Traffic bei einem Publisher ist besser für Sie",
+
+  "DR": "DR",
+  "Domain Rating": "Domain Rating",
+  "DOMAIN_RATING_TOOLTIP": "Zeigt die Autorität eines Publishers basierend auf der Qualität und Quantität eingehender Links an. Je höher das Domain Rating, desto besser für Sie",
+
+  "SI": "SI",
+  "Visibility index": "Sichtbarkeitsindex",
+  "VISIBILITY_INDEX_TOOLTIP": "Zeigt, wie sichtbar der Publisher in Suchmaschinenergebnissen ist. Ein höherer Sichtbarkeitsindex ist besser für Sie",
+
+  "DA": "DA",
+  "Domain Authority": "Domain Authority",
+  "DOMAIN_AUTHORITY_TOOLTIP": "Spiegelt die Autorität eines Publishers basierend auf der Qualität und Quantität eingehender Links wider. Je höher die Domain Authority, desto besser für Sie",
+
+  "R/L": "R/L",
+  "R/L Ratio": "R/L Verhältnis",
+  "RL_RATIO_TOOLTIP": "Das Verhältnis von verweisenden Domains zu verlinkten Domains bei einem Publisher. Je höher dieses Verhältnis, desto besser für Sie",
+
+  "SPS": "SPS",
+  "Spam Score": "Spam Score",
+  "SPAM_SCORE_TOOLTIP": "Moz Spam Score Prozentsatz.",
+
+  "LD": "LD",
+  "Linked Domains": "Verlinkte Domains",
+  "LINKED_DOMAINS_TOOLTIP": "Anzahl der von dieser Seite verlinkten Domains.",
+
+  "RD": "RD",
+  "Referring Domains": "Verweisende Domains",
+  "REFERRING_DOMAINS_TOOLTIP": "Anzahl der einzigartigen Domains, die auf diese Seite verlinken.",
+
+  "Keywords": "Keywords",
+  "ORGANIC_KEYWORDS_TOOLTIP": "Anzahl der organischen Keywords, für die die Domain rankt.",
+
+  "EXPLICIT_SUBJECTS_TOOLTIP": "Spezifische sensible Themen, die von dieser Domain abgedeckt werden.",
+  "Gambling/Casino": "Glücksspiel/Casino",
+  "CBD/Cannabis": "CBD/Cannabis",
+  "Tobacco/Vape": "Tabak/Vape",
+  "Crypto/Forex": "Krypto/Forex",
+  "Adult/Dating": "Erwachsene/Dating",
+
+  "Linktype": "Linkart",
+  "LINKTYPE_TOOLTIP": "Die Art des Links (z.B. DoFollow, NoFollow).",
+
+  "Online": "Online",
+  "ONLINE_TOOLTIP": "Wie lange der Artikel garantiert online bleibt.",
+  "1 year": "1 Jahr",
+
+  "Article Sample": "Artikelbeispiel",
+  "EXAMPLE_TOOLTIP": "Beispielartikel dieses Publishers ansehen.",
+  "View": "Ansehen",
+
+  "Deals": "Angebot",
+    "Deal": "Angebot",
+    "Try it now!": "Jetzt ausprobieren!",
+     "Special Topic Deals": "Angebote zu speziellen Themen"
 }
 }

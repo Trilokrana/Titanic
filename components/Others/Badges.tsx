@@ -1,8 +1,9 @@
-import useTranslation from "next-translate/useTranslation";
+import { useLocale, useTranslations } from "next-intl";
 import React from "react";
 
 export default function Badges({ badge = "" }) {
-  const { t, lang } = useTranslation("global");
+  const t = useTranslations("global");
+  const lang = useLocale();
 
   switch (badge) {
     case "SALE":

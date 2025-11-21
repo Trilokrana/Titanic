@@ -17,7 +17,7 @@ import { Collapse, Input, message, Spin } from "antd";
 import { cn } from "@/utils/cn";
 import { Checkbox, ModalProps, Spinner } from "flowbite-react";
 import { ErrorMessage, Field, FieldArray, Form, Formik } from "formik";
-import useTranslation from "next-translate/useTranslation";
+import { useLocale, useTranslations }  from "next-intl";
 import { useEffect, useState } from "react";
 import { Button, Tag, Tooltip } from "antd";
 import Show from "@/components/Others/Show";

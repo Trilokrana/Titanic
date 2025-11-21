@@ -16,7 +16,7 @@ import { cn } from "@/utils/cn";
 import { Input, message } from "antd";
 import { generateArr } from "@/utils/functions";
 import DrawerModal from "../Others/DrawerModal";
-import useTranslation from "next-translate/useTranslation";
+import { useLocale, useTranslations }  from "next-intl";
 
 interface ForumlinksOrderModalProps extends ModalProps {
   order: IOrder;

@@ -6,7 +6,7 @@ import { message, ModalProps } from "antd";
 import Axios from "@/utils/axios";
 import { cn } from "@/utils/cn";
 import { ErrorMessage, Field, Form, Formik } from "formik";
-import useTranslation from "next-translate/useTranslation";
+import { useLocale, useTranslations }  from "next-intl";
 import React, { useEffect, useRef, useState } from "react";
 import Input from "../../Customized/Input";
 import Modal from "../../Customized/Modal";

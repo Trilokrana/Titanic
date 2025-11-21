@@ -5,7 +5,7 @@ import { ArrowUturnLeftIcon } from "@heroicons/react/24/outline";
 import { Modal, message } from "antd";
 import { Table } from "flowbite-react";
 import moment from "moment";
-import useTranslation from "next-translate/useTranslation";
+import { useLocale, useTranslations }  from "next-intl";
 import Link from "next/link";
 import {
   HeadCell,

@@ -27,7 +27,7 @@ import { formatNumber } from "@/utils/functions";
 import { message, ModalProps, Spin, Tooltip } from "antd";
 import { cn } from "@/utils/cn";
 import copy from "copy-to-clipboard";
-import useTranslation from "next-translate/useTranslation";
+import  {useLocale, useTranslations } from "next-intl";
 import dynamic from "next/dynamic";
 import React, { useEffect, useState } from "react";
 
@@ -45,7 +45,8 @@ const SuggestedProductInfoModal = ({
   section,
   ...props
 }: SuggestedProductInfoModalProps) => {
-  const { t, lang } = useTranslation("global");
+  const t = useTranslations("global");
+  const lang = useLocale();
 
   const [trafficData, setTrafficData] = useState<ITrafficData[]>([]);
   const [trafficLoading, setTrafficLoading] = useState(false);

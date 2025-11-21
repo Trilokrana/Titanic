@@ -1,7 +1,7 @@
 import { ChevronUpIcon } from "@heroicons/react/24/outline";
 import { Collapse, Steps } from "antd";
 import { cn } from "@/utils/cn";
-import useTranslation from "next-translate/useTranslation";
+import { useLocale, useTranslations }  from "next-intl";
 import React, { useState } from "react";
 import styled from "styled-components";
 import Button from "../Customized/Button";

@@ -5,7 +5,7 @@ import { SafetyCertificateTwoTone } from "@ant-design/icons";
 import { Popover, Tooltip, Tree } from "antd";
 import { Table } from "flowbite-react";
 import moment from "moment";
-import useTranslation from "next-translate/useTranslation";
+import { useLocale, useTranslations }  from "next-intl";
 import {
   HeadCell,
   TableBody,

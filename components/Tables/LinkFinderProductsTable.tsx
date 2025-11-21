@@ -5,7 +5,7 @@ import { ChevronDownIcon, ChevronUpIcon } from "@heroicons/react/24/outline";
 import { Popover } from "antd";
 import { cn } from "@/utils/cn";
 import { Spinner } from "flowbite-react";
-import useTranslation from "next-translate/useTranslation";
+import { useLocale, useTranslations }  from "next-intl";
 import React from "react";
 import styled from "styled-components";
 import Show from "../Others/Show";

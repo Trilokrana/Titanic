@@ -5,7 +5,7 @@ import { formatNumber } from "@/utils/functions";
 import { HeartIcon } from "@heroicons/react/24/outline";
 import { cn } from "@/utils/cn";
 import { Spinner } from "flowbite-react";
-import useTranslation from "next-translate/useTranslation";
+import { useLocale, useTranslations }  from "next-intl";
 import { Inter } from "next/font/google";
 import Link from "next/link";
 import { useEffect, useState } from "react";

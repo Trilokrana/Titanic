@@ -1,5 +1,5 @@
 import { getLink } from "@/utils/functions";
-import useTranslation from "next-translate/useTranslation";
+import { useLocale, useTranslations }  from "next-intl";
 
 export default function LayoutFooter() {
   const { t, lang } = useTranslation("global");

@@ -16,7 +16,7 @@ import {
 } from "../Icons";
 import { cn } from "@/utils/cn";
 import Show from "./Show";
-import useTranslation from "next-translate/useTranslation";
+import { useLocale, useTranslations }  from "next-intl";
 import { formatNumber } from "@/utils/functions";
 import { ITrafficData } from "@/types/product";
 import Axios from "@/utils/axios";

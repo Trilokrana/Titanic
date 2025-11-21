@@ -4,7 +4,7 @@ import supabase from "@/utils/supabase";
 import { cn } from "@/utils/cn";
 import { Checkbox, ModalProps } from "flowbite-react";
 import { ErrorMessage, Field, Form, Formik } from "formik";
-import useTranslation from "next-translate/useTranslation";
+import { useLocale, useTranslations }  from "next-intl";
 import { useEffect, useState } from "react";
 import styled from "styled-components";
 import FormButton from "../../Customized/FormButton";

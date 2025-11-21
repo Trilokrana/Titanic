@@ -4,10 +4,11 @@ import {
   CalendarOutlined,
   QuestionCircleOutlined,
 } from "@ant-design/icons";
-import useTranslation from "next-translate/useTranslation";
+import { useLocale, useTranslations }  from "next-intl";
 
 const NeedHelpPopoverContent = () => {
-  const { t, lang } = useTranslation("global");
+  const  t = useTranslations("global");
+  const lang = useLocale();
   const data = [
     {
       id: "launch-chat",
