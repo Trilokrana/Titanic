@@ -22,7 +22,7 @@ import {
   Checkbox
 } from "antd"
 import { useFormik } from "formik"
-import useTranslation from "next-translate/useTranslation"
+import  { useTranslations } from "next-intl"
 import React, { useEffect, useState } from "react"
 import styled from "styled-components"
 // @ts-ignore

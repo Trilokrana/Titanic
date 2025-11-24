@@ -29,7 +29,7 @@ import {
 } from "antd"
 import { cn } from "@/utils/cn";
 import moment from "moment"
-import {useTranslations} from "next-intl"
+import { useTranslations } from "next-intl"
 import { useEffect, useState } from "react"
 import styled from "styled-components"
 import parse from "html-react-parser"
@@ -215,7 +215,7 @@ interface PresetModal extends ModalProps {
 }
 
 export default function PresetModal({ data, onLoad, ...props }: PresetModal) {
-  const t = useTranslations("")
+  const t = useTranslations("Dashboard")
   const { customer } = useShared()
 
   const [tab, setTab] = useState("FILTERS")
@@ -286,7 +286,7 @@ export default function PresetModal({ data, onLoad, ...props }: PresetModal) {
   const handleDeletePreset = (preset: IProductTablePreset) => {
     Modal.confirm({
       title: "Confirm Deletion",
-      content: t("Confirm delete preset", { preset: preset.NAME }),
+      content: t("Confirm delete preset", { preset: preset.NAME || "Unnamed" }),
       okText: t("Delete"),
       okButtonProps: {
         className: "bg-[#C34B4B!important] hover:bg-[#C34B4BCC!important]"
@@ -303,7 +303,7 @@ export default function PresetModal({ data, onLoad, ...props }: PresetModal) {
     Modal.info({
       closable: true,
       title: t("Confirm Load"),
-      content: parse(t("Confirm load preset", { preset: preset.NAME })),
+      content: parse(t("Confirm load preset", { preset: preset.NAME || "Unnamed" })),
       okText: t("Load"),
       okButtonProps: {
         className: "bg-[#369F17!important] hover:bg-[#369F17CC!important]"
@@ -488,9 +488,7 @@ export default function PresetModal({ data, onLoad, ...props }: PresetModal) {
 
       <div className="text-14 mt-[14px] leading-20 text-[#475467]">
         {parse(
-          t(
-            "Presets let you quickly apply saved filters, column adjustments, and sorting. Choose from your saved presets or save the current setup for future use."
-          )
+          t("presets_desc")
         )}
       </div>
 
@@ -639,13 +637,13 @@ export default function PresetModal({ data, onLoad, ...props }: PresetModal) {
                     value={filters.TREND}
                     onChange={handleFiltersChange("TREND")}
                     filterOption={(input, option) =>
-                      option?.label.toLowerCase().includes(input.toLowerCase())
+                      option?.label ? option.label.toLowerCase().includes(input.toLowerCase()) : false
                     }
-                    // filterSort={(optionA, optionB) =>
-                    //   (optionA?.label ?? "")
-                    //     .toLowerCase()
-                    //     .localeCompare((optionB?.label ?? "").toLowerCase())
-                    // }
+                  // filterSort={(optionA, optionB) =>
+                  //   (optionA?.label ?? "")
+                  //     .toLowerCase()
+                  //     .localeCompare((optionB?.label ?? "").toLowerCase())
+                  // }
                   />
                 </div>
 
@@ -695,7 +693,7 @@ export default function PresetModal({ data, onLoad, ...props }: PresetModal) {
                     value={filters.COUNTRY}
                     onChange={handleFiltersChange("COUNTRY")}
                     filterOption={(input, option) =>
-                      option?.label.toLowerCase().includes(input.toLowerCase())
+                      option?.label?.toLowerCase().includes(input.toLowerCase()) ?? false
                     }
                     filterSort={(optionA, optionB) =>
                       (optionA?.label ?? "")

@@ -12,10 +12,9 @@ import { addCurrency, containsAny, formatNumber, getCartProductName } from "@/ut
 import { ArrowLeftIcon } from "@heroicons/react/24/outline"
 import { Popover } from "antd"
 import { cn } from "@/utils/cn";
-import useTranslation from "next-translate/useTranslation"
+import { useLocale, useTranslations } from "next-intl"
 import Link from "next/link"
-import { usePathname } from "next/navigation"
-import { useRouter } from "@/i18n/routing"
+import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 import React, { useEffect, useState } from "react"
 import styled from "styled-components"
 import Button from "../../Customized/Button"
@@ -25,7 +24,7 @@ interface NavButtonProps extends React.HTMLAttributes<HTMLAnchorElement> {
   active?: boolean
 }
 
-export const NavButton = styled(Link)<NavButtonProps>`
+export const NavButton = styled(Link) <NavButtonProps>`
   position: relative;
   overflow: hidden;
   background: #141b31;
@@ -69,11 +68,13 @@ const NavbarWrapper = styled.div`
 `
 
 export default function Navbar({ glassmorphism = false }) {
-  const pathname = usePathname()
   const router = useRouter()
+  const pathname = usePathname()
   const { customer, darkMode, activities, setDarkMode } = useShared()
-  const { t, lang } = useTranslation("global")
+  const t = useTranslations("global")
+  const lang = useLocale()
   const { cart, updateCart, setCartOpen } = useShared()
+  const searchParams = useSearchParams()
 
   const [pageName, setPageName] = useState("")
   const [showBack, setShowBack] = useState(false)
@@ -81,15 +82,15 @@ export default function Navbar({ glassmorphism = false }) {
   const handleBack = () => {
     let backPath = ""
 
-    if (!!router.query?.backUrl) {
-      backPath = router.query?.backUrl as string
+    if (!!searchParams.get('backUrl')) {
+      backPath = searchParams.get('backUrl') as string
     } else {
-      let pathname = router.pathname?.split("/")
-      pathname.pop()
-      if (containsAny(router.pathname, ["orders/press-release", "orders/disavow"])) {
-        pathname.pop()
+      let pathnameParts = pathname?.split("/")
+      pathnameParts.pop()
+      if (containsAny(pathname, ["orders/press-release", "orders/disavow"])) {
+        pathnameParts.pop()
       }
-      backPath = pathname.join("/")
+      backPath = pathnameParts.join("/")
     }
 
     router.push(backPath)
@@ -168,44 +169,38 @@ export default function Navbar({ glassmorphism = false }) {
   )
 
   useEffect(() => {
-    if (router.isReady) {
-      if (router.pathname.startsWith("/linkfinder-ai/[searchId]")) {
-        return setShowBack(true)
-      } else if (router.pathname.startsWith("/linkfinder-ai")) {
-        setShowBack(false)
-        return setPageName("Linkfinder Ai")
-      } else if (router.pathname.startsWith("/premium-content")) {
-        setShowBack(false)
-        return setPageName("Premium Content")
-      } else if (
-        router.pathname.startsWith("/backlinks") &&
-        !router.pathname.startsWith("/backlinks/[")
-      ) {
-        setShowBack(false)
-        return setPageName("Contentlinks")
-      } else if (router.pathname.startsWith("/support")) {
-        setShowBack(false)
-        return setPageName("FAQs")
-      } else if (router.pathname.startsWith("/advertorial")) {
-        setShowBack(false)
-        return setPageName("Digital PR")
-      } else if (router.pathname.startsWith("/press-release")) {
-        setShowBack(false)
-        return setPageName("Press Release")
-      }
+    if (!pathname) return
 
-      let newPageName = pathname?.slice(1).split("/")?.reverse()?.[0]
-
-      if (!router.pathname.includes("[")) {
-        newPageName = newPageName.charAt(0)?.toUpperCase() + newPageName.slice(1)
-        setShowBack(false)
-      } else {
-        setShowBack(true)
-      }
-
-      setPageName(newPageName)
+    const set = (name: string, back = false) => {
+      setPageName(name)
+      setShowBack(back)
     }
-  }, [router.isReady, pathname])
+
+    // Specific named sections
+    if (pathname === '/linkfinder-ai') return set('Linkfinder Ai')
+    if (pathname.startsWith('/linkfinder-ai/') && pathname !== '/linkfinder-ai')
+      return set('Linkfinder Ai', true)
+
+    if (pathname === '/premium-content') return set('Premium Content')
+    if (pathname === '/backlinks') return set('Contentlinks')
+    if (pathname === '/support') return set('FAQs')
+    if (pathname === '/advertorial') return set('Digital PR')
+    if (pathname === '/press-release') return set('Press Release')
+
+    // Generic fallback
+    const last = pathname.slice(1).split('/').pop()
+    if (!last) return
+
+    const isDynamic = last.startsWith('[') && last.endsWith(']')
+    if (isDynamic) {
+      setShowBack(true)
+      setPageName(last.replace(/\[|\]/g, ''))
+      return
+    }
+
+    setShowBack(false)
+    setPageName(last.charAt(0).toUpperCase() + last.slice(1))
+  }, [pathname])
 
   return (
     <NavbarWrapper

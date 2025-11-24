@@ -11,7 +11,7 @@ import {
 import { ChevronUpIcon, CloudArrowUpIcon, DocumentArrowUpIcon } from "@heroicons/react/24/outline"
 import { Divider } from "antd"
 import { cn } from "@/utils/cn";
-import useTranslation from "next-translate/useTranslation"
+import  { useTranslations } from "next-intl"
 import Link from "next/link"
 import { useRouter } from "@/i18n/routing"
 import React, { useCallback, useRef, useState } from "react"

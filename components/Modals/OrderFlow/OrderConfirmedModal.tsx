@@ -1,7 +1,7 @@
 import { CartColorfulIcon, XIcon } from "@/components/Icons"
 import { cn } from "@/utils/cn";
 import { ModalProps } from "flowbite-react"
-import useTranslation from "next-translate/useTranslation"
+import  { useTranslations } from "next-intl"
 import { useRouter } from "@/i18n/routing"
 import { SuccessIllutstration } from "../../Customized/Illustrations"
 import DrawerModal from "../Others/DrawerModal"
@@ -21,7 +21,7 @@ type TOrder = {
 }
 
 export default function OrderConfirmedModal({ savingOrder, ...props }: OrderConfirmedModalProps) {
-  const { t } = useTranslation("global")
+  const t = useTranslations("global")
   const router = useRouter()
 
   const [latestOrder, setLatestOrder] = useState<TOrder | null>(null)

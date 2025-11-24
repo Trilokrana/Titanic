@@ -6,8 +6,8 @@ import { useShared } from "@/context/SharedContext"
 import Axios from "@/utils/axios"
 import { Alert, message } from "antd"
 import { cn } from "@/utils/cn";
-import useTranslation from "next-translate/useTranslation"
-import { usePathname } from "next/navigation"
+import { useLocale, useTranslations } from "next-intl"
+import { usePathname, useSearchParams } from "next/navigation"
 import { useRouter } from "@/i18n/routing"
 import React, { useEffect, useState } from "react"
 import styled from "styled-components"
@@ -16,6 +16,12 @@ import OrderConfirmedModal from "../../Modals/OrderFlow/OrderConfirmedModal"
 import LayoutFooter from "../Navigation/LayoutFooter"
 import Navbar from "../Navigation/Navbar"
 import Sidebar from "../Navigation/Sidebar"
+
+declare global {
+  interface Window {
+    Intercom: (command: string, options?: any) => void;
+  }
+}
 
 const NewPageLayoutWrapper = styled.div`
   display: flex;
@@ -45,10 +51,14 @@ interface NewPageLayoutProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 export default function NewPageLayout({ hideMenu, ...props }: NewPageLayoutProps) {
-  const { t, lang } = useTranslation("global")
+  const t = useTranslations("global")
+  const lang = useLocale()
+
 
   const router = useRouter()
   const pathname = usePathname()
+  const searchParams = useSearchParams()
+  const query = Object.fromEntries(searchParams.entries())
 
   const {
     customer,
@@ -97,7 +107,7 @@ export default function NewPageLayout({ hideMenu, ...props }: NewPageLayoutProps
       is_premium_content,
       is_alternative_payment,
       newyear_bonus
-    } = router.query
+    } = query
 
     let pd_id = customer?.PIPEDRIVE_ID
     let apiUri
@@ -122,7 +132,7 @@ export default function NewPageLayout({ hideMenu, ...props }: NewPageLayoutProps
     }
 
     await Axios.post(apiUri, {
-      ...router.query,
+      ...query,
       country: customer.COUNTRY,
       pd_id,
       lang
@@ -180,8 +190,7 @@ export default function NewPageLayout({ hideMenu, ...props }: NewPageLayoutProps
 
   useEffect(() => {
     // Extract the "payment" and "pid" query parameters from the router object
-    const { payment, session_id } = router.query
-
+    const { payment, session_id } = query
     if (!!!customer || !!!payment) return
 
     // Use a switch statement to handle different payment statuses
@@ -201,7 +210,7 @@ export default function NewPageLayout({ hideMenu, ...props }: NewPageLayoutProps
           setOrderConfirmedModalVisible(true)
         }
         let _pathname = pathname
-        if (router.query?.is_premium_content == "true") {
+        if (query?.is_premium_content == "true") {
           _pathname += "#CONTENT_SUBSCRIPTIONS"
         }
         router.replace(_pathname)
@@ -210,7 +219,7 @@ export default function NewPageLayout({ hideMenu, ...props }: NewPageLayoutProps
       default:
         break
     }
-  }, [router.query, customer])
+  }, [query, customer])
 
   useEffect(() => {
     if (savingOrder && orderConfirmedModalVisible) {
@@ -233,7 +242,7 @@ export default function NewPageLayout({ hideMenu, ...props }: NewPageLayoutProps
     setShowFooter(!pathname?.startsWith("/linkfinder-ai"))
 
     if (pathname?.startsWith("/linkfinder-ai")) {
-      Intercom("update", {
+      window.Intercom("update", {
         hide_default_launcher: true
       })
     }
@@ -278,8 +287,8 @@ export default function NewPageLayout({ hideMenu, ...props }: NewPageLayoutProps
         <ChooseIndustryModal />
         <OrderConfirmedModal
           savingOrder={savingOrder}
-          show={orderConfirmedModalVisible}
-          onClose={handleOrderConfirmedClose}
+          // show={orderConfirmedModalVisible}
+          // onClose={handleOrderConfirmedClose}
         />
         <AppFeedbackModal
           open={appFeedbackModelOpen}

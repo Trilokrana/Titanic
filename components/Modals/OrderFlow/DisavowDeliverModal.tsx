@@ -4,7 +4,7 @@ import { message } from "antd"
 import { cn } from "@/utils/cn";
 import { ModalProps } from "flowbite-react"
 import { ErrorMessage, Field, Form, Formik } from "formik"
-import useTranslation from "next-translate/useTranslation"
+import  { useTranslations } from "next-intl"
 import FormButton from "../../Customized/FormButton"
 import PopupModal from "../Others/PopupModal"
 import { IDisavowOrder } from "@/types/disavow"

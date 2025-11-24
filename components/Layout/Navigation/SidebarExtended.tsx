@@ -1,16 +1,19 @@
 import LanguageModal from "@/components/Modals/Customer/LanguageModal"
 import { useShared } from "@/context/SharedContext"
 import { cn } from "@/utils/cn";
-import useTranslation from "next-translate/useTranslation"
+import  { useTranslations } from "next-intl"
+import { usePathname } from "next/navigation"
 import Link from "next/link"
 import { useRouter } from "@/i18n/routing"
 import { useState } from "react"
 import { useDetectClickOutside } from "react-detect-click-outside"
 
 const SidebarExtended = ({ collapsed }: { collapsed: boolean }) => {
-  const { t, lang } = useTranslation("global")
+  const t = useTranslations("global")
+
   const [showLanguageModal, setshowLanguageModal] = useState(false)
   const router = useRouter()
+  const pathname = usePathname()
   const excludedRoutes = ["/balance", "/billing", "/settings", "/support", "/notifications"]
   const {
     extendedSidebar,
@@ -24,14 +27,14 @@ const SidebarExtended = ({ collapsed }: { collapsed: boolean }) => {
 
   const sidebarRef = useDetectClickOutside({
     onTriggered: () => {
-      if (!!extendedSidebar && !excludedRoutes.includes(router.pathname)) {
+      if (!!extendedSidebar && !excludedRoutes.includes(pathname)) {
         setExtendedSidebar(null)
       }
     }
   })
 
   const isActive = (path: string) => {
-    return router.pathname.startsWith(path)
+    return pathname.startsWith(path)
   }
 
   const toggleLanguageModal = () => {
@@ -134,7 +137,9 @@ const SidebarExtended = ({ collapsed }: { collapsed: boolean }) => {
         )}
       </div>
 
-      <LanguageModal show={showLanguageModal} onClose={toggleLanguageModal} />
+      <LanguageModal
+       show={showLanguageModal}
+       onClose={toggleLanguageModal} />
     </div>
   )
 }

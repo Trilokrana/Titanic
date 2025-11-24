@@ -4,7 +4,7 @@ import { papaPromise } from "@/utils/functions"
 import { Input, Upload, UploadProps, message } from "antd"
 import { cn } from "@/utils/cn";
 import { ModalProps } from "flowbite-react"
-import useTranslation from "next-translate/useTranslation"
+import  { useTranslations } from "next-intl"
 import { useSearchParams } from "next/navigation"
 import { useEffect, useState } from "react"
 import styled from "styled-components"

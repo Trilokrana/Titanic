@@ -11,7 +11,7 @@ import PopupModal from "../Others/PopupModal";
 interface LanguageModalProps extends ModalProps {}
 
 export default function LanguageModal({ ...props }: LanguageModalProps) {
-  const { t, lang } = useTranslation("global");
+  const t = useTranslations("global");
 
   const handleLanguageChange = async (newLang: string) => {
     setLanguage(newLang);

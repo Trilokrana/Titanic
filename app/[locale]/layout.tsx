@@ -1,5 +1,5 @@
 import { hasLocale, NextIntlClientProvider } from "next-intl"
-import { getMessages, setRequestLocale } from "next-intl/server"
+import { getMessages } from "next-intl/server"
 import { notFound } from "next/navigation"
 import { routing } from "@/i18n/routing"
 import ThemeProvider from "@/components/theme-provider"
@@ -10,6 +10,7 @@ import { euclidCircular } from "../fonts/euclid-circular-b"
 import "../globals.css"
 import "@ant-design/v5-patch-for-react-19"
 import "antd/dist/reset.css"
+import { App } from "antd" 
 
 export default async function LocaleLayout({
   children,
@@ -54,7 +55,10 @@ export default async function LocaleLayout({
         <AntdRegistry>
           <ThemeProvider _defaultThemeKey={themeKey}>
             <NextIntlClientProvider messages={messages} locale={locale}>
-              {children}
+              {/* 2. Wrap children with App to enable hooks like useApp() */}
+              <App>
+                {children}
+              </App>
             </NextIntlClientProvider>
           </ThemeProvider>
         </AntdRegistry>

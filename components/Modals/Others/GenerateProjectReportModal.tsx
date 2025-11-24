@@ -2,7 +2,7 @@ import CustomModal from "@/components/Customized/CustomModal"
 import GenerateReportSortGrid from "@/components/Others/GenerateReportSortGrid"
 import { IEditColumn } from "@/components/Others/SortableCheckboxGroup"
 import { Divider, message, ModalProps } from "antd"
-import useTranslation from "next-translate/useTranslation"
+import  { useTranslations } from "next-intl"
 import { useEffect, useMemo, useState } from "react"
 
 import DateDropdown from "@/components/Customized/DateDropdown"

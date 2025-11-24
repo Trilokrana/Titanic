@@ -10,7 +10,7 @@ import { IFilter, IStateRange } from "@/types/filter"
 import { ISort } from "@/types/sort"
 import Axios from "@/utils/axios"
 import { formatCommas } from "@/utils/functions"
-import useTranslation from "next-translate/useTranslation"
+import  { useTranslations } from "next-intl"
 import { usePathname } from "next/navigation"
 import OldProductsTable from "../Tables/OldProductsTable"
 

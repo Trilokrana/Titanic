@@ -62,7 +62,7 @@ const StyledSegmented = styled(Segmented)`
 `;
 
 export default function dashboard() {
-  const  t = useTranslations("Dashboard");
+  const t = useTranslations("Dashboard");
   const lang = useLocale();
 
   const [tab, setTab] = useState("DEALS");
@@ -156,14 +156,14 @@ export default function dashboard() {
               </HeadingText>
 
               <div className="w-[500px] mt-[30px] text-14 leading-5 text-[#E6E8EA]">
-                {t(
-                  "Get backlink recommendations within a few seconds that sustainably promote your Google rankings to TOP positions. All you need is a keyword and your domain."
-                )}
-                {t("Unsere")}{" "}
+                {t("hero_text")}
+                <br /><br /> 
+
+                {t("our")}{" "}
                 <span className="font-bold">
                   <span className="text-[#E1FF00]">Link</span>finder Ai
                 </span>{" "}
-                {t("Our Linkfinder Ai will handle the rest for you—fully automated")}
+                {t("automated_text")}
               </div>
 
               <div className="mt-[38px] flex items-center gap-[24px]">
@@ -267,34 +267,34 @@ export default function dashboard() {
               {t("Deals")}
             </div>
             <hr className="w-full border-gray-100" />
-            <Tabs 
-  activeKey={tab} 
-  tabBarStyle={{ display: "none" }} 
-  items={[
-    {
-      key: "DEALS",
-      label: "Deals", // label is required but hidden by your style
-      children: (
-        <ProductsTable
-          section="DEALS"
-          hideFilters={true}
-          hidePagination={false}
-        />
-      ),
-    },
-    {
-      key: "EXPLICIT_DEALS",
-      label: "Explicit Deals",
-      children: (
-        <ProductsTable
-          section="EXPLICIT_DEALS"
-          hideFilters={true}
-          hidePagination={false}
-        />
-      ),
-    },
-  ]}
-/>
+            <Tabs
+              activeKey={tab}
+              tabBarStyle={{ display: "none" }}
+              items={[
+                {
+                  key: "DEALS",
+                  label: "Deals", // label is required but hidden by your style
+                  children: (
+                    <ProductsTable
+                      section="DEALS"
+                      hideFilters={true}
+                      hidePagination={false}
+                    />
+                  ),
+                },
+                {
+                  key: "EXPLICIT_DEALS",
+                  label: "Explicit Deals",
+                  children: (
+                    <ProductsTable
+                      section="EXPLICIT_DEALS"
+                      hideFilters={true}
+                      hidePagination={false}
+                    />
+                  ),
+                },
+              ]}
+            />
           </div>
         </div>
       </ConfigProvider>

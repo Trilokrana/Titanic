@@ -17,9 +17,8 @@ import Axios from "@/utils/axios"
 import { ExclamationCircleIcon, InformationCircleIcon } from "@heroicons/react/24/outline"
 
 export default function TwoFactorAuth() {
-  const { t } = useTranslation("global")
+  const t  = useTranslations("global")
   const router = useRouter()
-  Axios
   const { user, internalUser, setInternalUser } = useShared()
 
   const [qrCode, setQrCode] = useState("")

@@ -358,9 +358,9 @@ const AdminProductPriceEditView: React.FC<{
                             >
                               {item.EXPLICIT_PROFIT
                                 ? `${formatNumber(
-                                    item.EXPLICIT_PROFIT,
-                                    "en"
-                                  )} €`
+                                  item.EXPLICIT_PROFIT,
+                                  "en"
+                                )} €`
                                 : "-"}
                             </td>
 

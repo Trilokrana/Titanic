@@ -12,7 +12,7 @@ import Axios from "@/utils/axios"
 import { loadStripe } from "@stripe/stripe-js"
 import { Checkbox, Divider, message, ModalProps } from "antd"
 import { cn } from "@/utils/cn";
-import useTranslation from "next-translate/useTranslation"
+import  { useTranslations } from "next-intl"
 import { useEffect, useState } from "react"
 
 interface PremiumContentModalProps extends ModalProps {

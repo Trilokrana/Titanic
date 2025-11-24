@@ -4,7 +4,7 @@ import supabase from "@/utils/supabase"
 import { message, ModalProps, Upload, UploadFile, UploadProps } from "antd"
 import { cn } from "@/utils/cn";
 import { ErrorMessage, Form, Formik } from "formik"
-import useTranslation from "next-translate/useTranslation"
+import  { useTranslations } from "next-intl"
 import { useState } from "react"
 import styled from "styled-components"
 import FormButton from "../../Customized/FormButton"

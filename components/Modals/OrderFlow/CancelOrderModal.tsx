@@ -3,7 +3,7 @@ import Axios from "@/utils/axios"
 import { message, Select, Input } from "antd"
 import { cn } from "@/utils/cn";
 import { ModalProps } from "flowbite-react"
-import useTranslation from "next-translate/useTranslation"
+import  { useTranslations } from "next-intl"
 import PopupModal from "../Others/PopupModal"
 import { Formik, Form, Field } from "formik"
 import * as Yup from "yup"

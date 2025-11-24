@@ -3,7 +3,7 @@ import { message, ModalProps, Input, DatePicker } from "antd"
 import React, { useEffect, useState } from "react"
 import Modal from "../../Customized/Modal"
 import moment from "moment"
-import useTranslation from "next-translate/useTranslation"
+import  { useTranslations } from "next-intl"
 
 const { RangePicker } = DatePicker
 

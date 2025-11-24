@@ -28,9 +28,10 @@ import {
 } from "@heroicons/react/24/outline"
 import { Badge, Divider } from "antd"
 import { cn } from "@/utils/cn";
-import useTranslation from "next-translate/useTranslation"
+import { useLocale, useTranslations } from "next-intl"
 import Link from "next/link"
 import { useRouter } from "@/i18n/routing"
+import { usePathname } from "next/navigation"
 import React, { useMemo, useCallback, useRef, useState } from "react"
 import styled from "styled-components"
 import SidebarExtended from "./SidebarExtended"
@@ -51,7 +52,7 @@ interface SidebarLinkProps {
 }
 const SidebarLink: React.FC<SidebarLinkProps> = React.memo(
   ({ href, icon: Icon, label, active, collapsed, darkMode, onClick, badge, hidden }) => {
-    const { t } = useTranslation("global")
+    const t = useTranslations("global")
     const linkContent = (
       <div
         className={cn(
@@ -193,16 +194,18 @@ const SidebarCollapsePanel: React.FC<SidebarCollapsePanelProps> = React.memo(
 
 const Sidebar = () => {
   const { customer, darkMode, switchIntAccMode } = useShared()
-  const { t, lang } = useTranslation("global")
+  const t = useTranslations("global")
+  const lang = useLocale()
   const router = useRouter()
+  const pathname = usePathname()
   const [collapsed, setCollapsed] = useState(true) // Sidebar collapsed by default
   const [activePanel, setActivePanel] = useState<string>("Linkbuilding") // Only one panel open at a time
   const { extendedSidebar, setExtendedSidebar, setBecomePublisherModelOpen } = useShared()
   const collapseTimeoutRef = useRef<NodeJS.Timeout | null>(null)
 
   const isActive = useCallback(
-    (path: string) => router.pathname.startsWith(path),
-    [router.pathname]
+    (path: string) => pathname.startsWith(path),
+    [pathname]
   )
 
   const handleMouseEnter = useCallback(() => {

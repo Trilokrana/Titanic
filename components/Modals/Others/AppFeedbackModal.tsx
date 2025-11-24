@@ -8,7 +8,7 @@ import Axios from "@/utils/axios"
 import { ModalProps, Input, Radio, message, Popconfirm } from "antd"
 import { setWeek } from "date-fns"
 import { useFormik } from "formik"
-import useTranslation from "next-translate/useTranslation"
+import  { useTranslations } from "next-intl"
 import React, { useState } from "react"
 import styled from "styled-components"
 

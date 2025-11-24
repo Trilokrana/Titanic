@@ -2,7 +2,7 @@ import Axios from "@/utils/axios"
 import { DOMAIN_REGEX } from "@/utils/regex"
 import { ModalProps, message } from "antd"
 import { cn } from "@/utils/cn";
-import useTranslation from "next-translate/useTranslation"
+import  { useTranslations } from "next-intl"
 import { useEffect, useState } from "react"
 import Input from "../../Customized/Input"
 import Modal from "../../Customized/Modal"

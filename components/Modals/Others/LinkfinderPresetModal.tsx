@@ -21,7 +21,7 @@ import {
   message
 } from "antd"
 import moment from "moment"
-import useTranslation from "next-translate/useTranslation"
+import  { useTranslations } from "next-intl"
 import { useEffect, useState } from "react"
 import styled from "styled-components"
 import parse from "html-react-parser"

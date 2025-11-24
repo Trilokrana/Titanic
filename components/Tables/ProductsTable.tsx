@@ -48,13 +48,12 @@ import {
   Popover,
   Tag,
   Tooltip,
-  message,
 } from "antd";
 import { SorterResult, TablePaginationConfig } from "antd/es/table/interface";
 import { cn } from "@/utils/cn";
 import copy from "copy-to-clipboard";
 import moment from "moment";
-import {  useLocale, useTranslations }  from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Inter } from "next/font/google";
 import { ReactNode, useCallback, useEffect, useRef, useState } from "react";
 import EditColumnsModal from "../Modals/Portfolio/EditColumnsModal";
@@ -87,8 +86,12 @@ import Switch from "../Customized/Switch";
 import NeedHelpPopoverContent from "../Others/NeedHelpPopoverContent";
 import { LinkTypes } from "@/data/link-types";
 import { usePathname } from "next/navigation";
+import {
+  App,
+} from "antd";
 
 const inter = Inter({ subsets: ["latin"] });
+
 
 const StatFiltersConfigs = [
   {
@@ -176,7 +179,7 @@ export const TablePopover: React.FC<{
   child: ReactNode;
   content: string;
 }> = ({ child, content }) => {
-  const  t  = useTranslations("Dashboard");
+  const t = useTranslations("Dashboard");
   return (
     <Popover
       placement="bottom"
@@ -197,6 +200,7 @@ export default function ProductsTable({
   hideFilters = false,
   hidePagination = false,
 }) {
+  const { message } = App.useApp();
   const path = usePathname();
   let Columns = [
     { label: "Domain", value: "DOMAIN", checked: true },
@@ -220,22 +224,22 @@ export default function ProductsTable({
     { label: "R/L", value: "RL_RATIO", checked: !section.startsWith("PR_") },
     ...(path.includes("adv") // if advertorial page table
       ? [
-          {
-            label: "Linktype",
-            value: "PR_LINKTYPE",
-            checked: section.startsWith("PR_"),
-          },
-          {
-            label: "Online",
-            value: "PR_ONLINE_FOR",
-            checked: section.startsWith("PR_"),
-          },
-          {
-            label: "Example",
-            value: "PR_EXAMPLE",
-            checked: section.startsWith("PR_"),
-          },
-        ]
+        {
+          label: "Linktype",
+          value: "PR_LINKTYPE",
+          checked: section.startsWith("PR_"),
+        },
+        {
+          label: "Online",
+          value: "PR_ONLINE_FOR",
+          checked: section.startsWith("PR_"),
+        },
+        {
+          label: "Example",
+          value: "PR_EXAMPLE",
+          checked: section.startsWith("PR_"),
+        },
+      ]
       : []),
     { label: "Price", value: "PRICE", checked: true },
   ];
@@ -697,7 +701,7 @@ export default function ProductsTable({
     } else {
       setColumns(Columns);
     }
-  }, [sessionStorage.getItem("products_columns")]);
+  }, []);
 
   useEffect(() => {
     page.current = 1;
@@ -811,9 +815,11 @@ export default function ProductsTable({
               <Tooltip
                 title={t("QUALITY_FILTER")}
                 color="#475467"
-                overlayInnerStyle={{
-                  padding: "8px 12px",
-                  color: "#FFFFFF",
+                styles={{
+                  body: {
+                    padding: "8px 12px",
+                    color: "#FFFFFF",
+                  }
                 }}
               >
                 <div className="flex gap-[2px]">
@@ -886,10 +892,7 @@ export default function ProductsTable({
             <Tooltip
               title={t("Favorites Filter")}
               color="#475467"
-              overlayInnerStyle={{
-                padding: "8px 12px",
-                color: "#FFFFFF",
-              }}
+              styles={{ body: { padding: "8px 12px", color: "#FFFFFF" } }}
             >
               <CustomButton
                 iconPosition="end"
@@ -1161,10 +1164,10 @@ export default function ProductsTable({
                     {!!priceRange.min && !!priceRange.max
                       ? `${priceRange.min} - ${priceRange.max}`
                       : !!priceRange?.min
-                      ? `Min: ${priceRange?.min}`
-                      : !!priceRange?.max
-                      ? `Max: ${priceRange?.max}`
-                      : t("Price")}
+                        ? `Min: ${priceRange?.min}`
+                        : !!priceRange?.max
+                          ? `Max: ${priceRange?.max}`
+                          : t("Price")}
                   </div>
 
                   {(!!priceRange.min || !!priceRange.max) && (
@@ -1180,138 +1183,147 @@ export default function ProductsTable({
           </div>
         </div>
 
-        <CustomCollapse ghost activeKey={showStatFilters + ""}>
-          <Collapse.Panel key="true" header={false}>
-            <div className="mt-[22px] grid grid-cols-4 gap-x-[40px] gap-y-[30px] px-[28px] py-[24px] rounded-[4px] border border-outline-2">
-              {StatFiltersConfigs.map((item, index) => (
-                <div key={index}>
-                  <div className="pb-[10px]">
-                    <div className="text-content text-12 text-[#475467]">
-                      {t(item.label)}
+        <CustomCollapse
+          ghost
+          activeKey={showStatFilters ? ["true"] : []}
+          items={[
+            {
+              key: "true",
+              label: null,
+              showArrow: false,
+              children: (
+                <div className="mt-[22px] grid grid-cols-4 gap-x-[40px] gap-y-[30px] px-[28px] py-[24px] rounded-[4px] border border-outline-2">
+                  {StatFiltersConfigs.map((item, index) => (
+                    <div key={index}>
+                      <div className="pb-[10px]">
+                        <div className="text-content text-12 text-[#475467]">
+                          {t(item.label)}
+                        </div>
+                      </div>
+
+                      <JointInput>
+                        <Input
+                          placeholder={t("Min")}
+                          value={statFilters[index]?.displayMinVal ?? ""}
+                          onKeyDown={(e) => {
+                            const allowedKeys = [
+                              "Backspace",
+                              "Delete",
+                              "ArrowLeft",
+                              "ArrowRight",
+                              "Tab",
+                              ".",
+                              ",", // allow dot and comma
+                            ];
+
+                            const isNumber = /^[0-9]$/.test(e.key);
+
+                            if (!isNumber && !allowedKeys.includes(e.key)) {
+                              e.preventDefault(); // block all other keys
+                            }
+
+                            // Prevent multiple commas or dots
+                            const current = e.currentTarget.value;
+                            if (
+                              (e.key === "." &&
+                                (current.includes(".") || current.includes(","))) ||
+                              (e.key === "," &&
+                                (current.includes(",") || current.includes(".")))
+                            ) {
+                              e.preventDefault();
+                            }
+                          }}
+                          onChange={(e: any) => {
+                            const raw = e.target.value;
+                            handleSetDisplayMinValue(index, raw);
+
+                            // Allow only digits, . or ,
+                            const allowed = /^(\d+)?([.,]\d*)?$/;
+                            if (!allowed.test(raw) && raw !== "") return;
+
+                            const cleaned = raw.trim();
+                            const parsed = Number(cleaned.replace(",", "."));
+
+                            if (cleaned === "" || isNaN(parsed)) {
+                              handleStatInputChange(index, "min")(null);
+                            } else {
+                              handleStatInputChange(index, "min")(parsed);
+                            }
+                          }}
+                        />
+
+                        <Input
+                          placeholder={t("Max")}
+                          value={statFilters[index]?.displayMaxVal ?? undefined}
+                          onKeyDown={(e) => {
+                            const allowedKeys = [
+                              "Backspace",
+                              "Delete",
+                              "ArrowLeft",
+                              "ArrowRight",
+                              "Tab",
+                              ".",
+                              ",", // allow dot and comma
+                            ];
+
+                            const isNumber = /^[0-9]$/.test(e.key);
+
+                            if (!isNumber && !allowedKeys.includes(e.key)) {
+                              e.preventDefault(); // block all other keys
+                            }
+
+                            // Prevent multiple commas or dots
+                            const current = e.currentTarget.value;
+                            if (
+                              (e.key === "." &&
+                                (current.includes(".") || current.includes(","))) ||
+                              (e.key === "," &&
+                                (current.includes(",") || current.includes(".")))
+                            ) {
+                              e.preventDefault();
+                            }
+                          }}
+                          onChange={(e: any) => {
+                            const raw = e.target.value;
+                            handleSetDisplayMaxValue(index, raw);
+
+                            // Allow only digits, . or ,
+                            const allowed = /^(\d+)?([.,]\d*)?$/;
+                            if (!allowed.test(raw) && raw !== "") return;
+
+                            const cleaned = raw.trim();
+                            const parsed = Number(cleaned.replace(",", "."));
+
+                            if (cleaned === "" || isNaN(parsed)) {
+                              handleStatInputChange(index, "max")(null);
+                            } else {
+                              handleStatInputChange(index, "max")(parsed);
+                            }
+                          }}
+                        />
+                      </JointInput>
                     </div>
+                  ))}
+
+                  <div className="flex justify-end col-span-4">
+                    <Button
+                      variant="filled"
+                      className={cn(
+                        "group border h-[40px] w-[130px] text-14 border-[#3D50EA] text-[#3D50EA] hover:!bg-[#3D50EA] hover:!text-white"
+                      )}
+                      onClick={() => {
+                        page.current = 1;
+                        fetchProducts();
+                      }}
+                    >
+                      {t("Apply Filters")}
+                    </Button>
                   </div>
-
-                  <JointInput>
-                    <Input
-                      placeholder={t("Min")}
-                      value={statFilters[index]?.displayMinVal ?? ""}
-                      onKeyDown={(e) => {
-                        const allowedKeys = [
-                          "Backspace",
-                          "Delete",
-                          "ArrowLeft",
-                          "ArrowRight",
-                          "Tab",
-                          ".",
-                          ",", // allow dot and comma
-                        ];
-
-                        const isNumber = /^[0-9]$/.test(e.key);
-
-                        if (!isNumber && !allowedKeys.includes(e.key)) {
-                          e.preventDefault(); // block all other keys
-                        }
-
-                        // Prevent multiple commas or dots
-                        const current = e.currentTarget.value;
-                        if (
-                          (e.key === "." &&
-                            (current.includes(".") || current.includes(","))) ||
-                          (e.key === "," &&
-                            (current.includes(",") || current.includes(".")))
-                        ) {
-                          e.preventDefault();
-                        }
-                      }}
-                      onChange={(e: any) => {
-                        const raw = e.target.value;
-                        handleSetDisplayMinValue(index, raw);
-
-                        // Allow only digits, . or ,
-                        const allowed = /^(\d+)?([.,]\d*)?$/;
-                        if (!allowed.test(raw) && raw !== "") return;
-
-                        const cleaned = raw.trim();
-                        const parsed = Number(cleaned.replace(",", "."));
-
-                        if (cleaned === "" || isNaN(parsed)) {
-                          handleStatInputChange(index, "min")(null);
-                        } else {
-                          handleStatInputChange(index, "min")(parsed);
-                        }
-                      }}
-                    />
-
-                    <Input
-                      placeholder={t("Max")}
-                      value={statFilters[index]?.displayMaxVal ?? undefined}
-                      onKeyDown={(e) => {
-                        const allowedKeys = [
-                          "Backspace",
-                          "Delete",
-                          "ArrowLeft",
-                          "ArrowRight",
-                          "Tab",
-                          ".",
-                          ",", // allow dot and comma
-                        ];
-
-                        const isNumber = /^[0-9]$/.test(e.key);
-
-                        if (!isNumber && !allowedKeys.includes(e.key)) {
-                          e.preventDefault(); // block all other keys
-                        }
-
-                        // Prevent multiple commas or dots
-                        const current = e.currentTarget.value;
-                        if (
-                          (e.key === "." &&
-                            (current.includes(".") || current.includes(","))) ||
-                          (e.key === "," &&
-                            (current.includes(",") || current.includes(".")))
-                        ) {
-                          e.preventDefault();
-                        }
-                      }}
-                      onChange={(e: any) => {
-                        const raw = e.target.value;
-                        handleSetDisplayMaxValue(index, raw);
-
-                        // Allow only digits, . or ,
-                        const allowed = /^(\d+)?([.,]\d*)?$/;
-                        if (!allowed.test(raw) && raw !== "") return;
-
-                        const cleaned = raw.trim();
-                        const parsed = Number(cleaned.replace(",", "."));
-
-                        if (cleaned === "" || isNaN(parsed)) {
-                          handleStatInputChange(index, "max")(null);
-                        } else {
-                          handleStatInputChange(index, "max")(parsed);
-                        }
-                      }}
-                    />
-                  </JointInput>
                 </div>
-              ))}
-
-              <div className="flex justify-end col-span-4">
-                <Button
-                  variant="filled"
-                  className={cn(
-                    "group border h-[40px] w-[130px] text-14 border-[#3D50EA] text-[#3D50EA] hover:!bg-[#3D50EA] hover:!text-white"
-                  )}
-                  onClick={() => {
-                    page.current = 1;
-                    fetchProducts();
-                  }}
-                >
-                  {t("Apply Filters")}
-                </Button>
-              </div>
-            </div>
-          </Collapse.Panel>
-        </CustomCollapse>
+              )
+            }
+          ]}
+        />
       </div>
       {/* Filters end */}
 
@@ -1362,31 +1374,31 @@ export default function ProductsTable({
             hidePagination
               ? false
               : {
-                  position: ["bottomCenter"],
-                  pageSize: pageSize,
-                  onChange: (page) => handlePageChange(page),
-                  total: count,
-                  current: page.current,
-                  showQuickJumper: false,
-                  showSizeChanger: false,
-                  prevIcon: () => (
-                    <CustomButton
-                      className="border-0"
-                      icon={<ArrowLeftIcon className="h-[18px] w-[18px]" />}
-                    >
-                      {t("Previous Page")}
-                    </CustomButton>
-                  ),
-                  nextIcon: () => (
-                    <CustomButton
-                      className="border-0"
-                      iconPosition="end"
-                      icon={<ArrowRightIcon className="h-[18px] w-[18px]" />}
-                    >
-                      {t("Next Page")}
-                    </CustomButton>
-                  ),
-                }
+                position: ["bottomCenter"],
+                pageSize: pageSize,
+                onChange: (page) => handlePageChange(page),
+                total: count,
+                current: page.current,
+                showQuickJumper: false,
+                showSizeChanger: false,
+                prevIcon: () => (
+                  <CustomButton
+                    className="border-0"
+                    icon={<ArrowLeftIcon className="h-[18px] w-[18px]" />}
+                  >
+                    {t("Previous Page")}
+                  </CustomButton>
+                ),
+                nextIcon: () => (
+                  <CustomButton
+                    className="border-0"
+                    iconPosition="end"
+                    icon={<ArrowRightIcon className="h-[18px] w-[18px]" />}
+                  >
+                    {t("Next Page")}
+                  </CustomButton>
+                ),
+              }
           }
           // @ts-ignore
           onChange={handleTableChange}
@@ -1407,7 +1419,7 @@ export default function ProductsTable({
                       onMouseEnter={() => {
                         section.startsWith("PR_")
                           ? // @ts-ignore
-                            setHoveredDomain(record?.PR_ID)
+                          setHoveredDomain(record?.PR_ID)
                           : setHoveredDomain(val);
                       }}
                       onMouseLeave={() => setHoveredDomain("")}
@@ -1506,9 +1518,11 @@ export default function ProductsTable({
                             <Tooltip
                               title={record.NEW_TAGS}
                               color="#475467"
-                              overlayInnerStyle={{
-                                padding: "8px 12px",
-                                color: "#FFFFFF",
+                              styles={{
+                                body: {
+                                  padding: "8px 12px",
+                                  color: "#FFFFFF",
+                                }
                               }}
                             >
                               <Tag
@@ -1572,9 +1586,11 @@ export default function ProductsTable({
                     }
                     placement="bottom"
                     color="#475467"
-                    overlayInnerStyle={{
-                      padding: "8px 12px",
-                      color: "#FFFFFF",
+                    styles={{
+                      body: {
+                        padding: "8px 12px",
+                        color: "#FFFFFF",
+                      }
                     }}
                   >
                     <div className="px-5 py-4 flex items-center justify-start">
@@ -1608,9 +1624,11 @@ export default function ProductsTable({
                     }
                     placement="bottom"
                     color="#475467"
-                    overlayInnerStyle={{
-                      padding: "8px 12px",
-                      color: "#FFFFFF",
+                    styles={{
+                      body: {
+                        padding: "8px 12px",
+                        color: "#FFFFFF",
+                      }
                     }}
                   >
                     <div className="px-5 py-4 flex items-center justify-end">
@@ -1626,7 +1644,7 @@ export default function ProductsTable({
                 width: 120,
                 hidden: isHidden("TRAFFIC"),
                 sortOrder: getSortOrder("TRAFFIC"),
-                sortIcon: () => {},
+                sortIcon: () => { },
                 showSorterTooltip: false,
                 render: (val: any, record: IProduct) =>
                   val ? (
@@ -1650,9 +1668,12 @@ export default function ProductsTable({
                     }
                     placement="bottom"
                     color="#475467"
-                    overlayInnerStyle={{
-                      padding: "8px 12px",
-                      color: "#FFFFFF",
+                    styles={{
+                      body: {
+                        padding: "8px 12px",
+                        color: "#FFFFFF",
+                      }
+
                     }}
                   >
                     <div className="px-5 py-4 flex items-center justify-end">
@@ -1668,7 +1689,7 @@ export default function ProductsTable({
                 width: 85,
                 hidden: isHidden("DR"),
                 sortOrder: getSortOrder("DR"),
-                sortIcon: () => {},
+                sortIcon: () => { },
                 showSorterTooltip: false,
                 render: (val: any) => (
                   <div className="text-[15px]">{val ?? " -"}</div>
@@ -1684,9 +1705,12 @@ export default function ProductsTable({
                     }
                     placement="bottom"
                     color="#475467"
-                    overlayInnerStyle={{
-                      padding: "8px 12px",
-                      color: "#FFFFFF",
+                    styles={{
+                      body: {
+                        padding: "8px 12px",
+                        color: "#FFFFFF",
+                      }
+
                     }}
                   >
                     <div className="px-5 py-4 flex items-center justify-end">
@@ -1702,7 +1726,7 @@ export default function ProductsTable({
                 width: 90,
                 hidden: isHidden("SI"),
                 sortOrder: getSortOrder("SI"),
-                sortIcon: () => {},
+                sortIcon: () => { },
                 showSorterTooltip: false,
                 render: (val: any) => (
                   <div className="text-[15px]">{val?.toFixed(2) ?? " -"}</div>
@@ -1718,9 +1742,12 @@ export default function ProductsTable({
                     }
                     placement="bottom"
                     color="#475467"
-                    overlayInnerStyle={{
-                      padding: "8px 12px",
-                      color: "#FFFFFF",
+                    styles={{
+                      body: {
+                        padding: "8px 12px",
+                        color: "#FFFFFF",
+                      }
+
                     }}
                   >
                     <div className="px-5 py-4 flex items-center justify-end">
@@ -1736,7 +1763,7 @@ export default function ProductsTable({
                 width: 90,
                 hidden: isHidden("DA"),
                 sortOrder: getSortOrder("DA"),
-                sortIcon: () => {},
+                sortIcon: () => { },
                 showSorterTooltip: false,
                 render: (val: any) => (
                   <div className="text-[15px]">{val ?? " -"}</div>
@@ -1752,9 +1779,11 @@ export default function ProductsTable({
                     }
                     placement="bottom"
                     color="#475467"
-                    overlayInnerStyle={{
-                      padding: "8px 12px",
-                      color: "#FFFFFF",
+                    styles={{
+                      body: {
+                        padding: "8px 12px",
+                        color: "#FFFFFF",
+                      }
                     }}
                   >
                     <div className="px-4 py-4 flex items-center justify-end">
@@ -1770,7 +1799,7 @@ export default function ProductsTable({
                 width: 85,
                 hidden: isHidden("SS") || section === "DEALS",
                 sortOrder: getSortOrder("SS"),
-                sortIcon: () => {},
+                sortIcon: () => { },
                 showSorterTooltip: false,
                 render: (val: any) => (
                   <div className="text-[15px]">
@@ -1788,9 +1817,12 @@ export default function ProductsTable({
                     }
                     placement="bottom"
                     color="#475467"
-                    overlayInnerStyle={{
-                      padding: "8px 12px",
-                      color: "#FFFFFF",
+                    styles={{
+                      body: {
+                        padding: "8px 12px",
+                        color: "#FFFFFF",
+                      }
+
                     }}
                   >
                     <div className="px-5 py-4 flex items-center justify-end">
@@ -1806,7 +1838,7 @@ export default function ProductsTable({
                 width: 110,
                 hidden: isHidden("LD"),
                 sortOrder: getSortOrder("LD"),
-                sortIcon: () => {},
+                sortIcon: () => { },
                 showSorterTooltip: false,
                 render: (val: any) => (
                   <div className="text-[15px]">
@@ -1824,9 +1856,11 @@ export default function ProductsTable({
                     }
                     placement="bottom"
                     color="#475467"
-                    overlayInnerStyle={{
-                      padding: "8px 12px",
-                      color: "#FFFFFF",
+                    styles={{
+                      body: {
+                        padding: "8px 12px",
+                        color: "#FFFFFF",
+                      }
                     }}
                   >
                     <div className="px-5 py-4 flex items-center justify-end">
@@ -1842,7 +1876,7 @@ export default function ProductsTable({
                 width: 120,
                 hidden: isHidden("RD"),
                 sortOrder: getSortOrder("RD"),
-                sortIcon: () => {},
+                sortIcon: () => { },
                 showSorterTooltip: false,
                 render: (val: any) => (
                   <div className="text-[15px]">
@@ -1860,9 +1894,12 @@ export default function ProductsTable({
                     }
                     placement="bottom"
                     color="#475467"
-                    overlayInnerStyle={{
-                      padding: "8px 12px",
-                      color: "#FFFFFF",
+                    styles={{
+                      body: {
+                        padding: "8px 12px",
+                        color: "#FFFFFF",
+                      }
+
                     }}
                   >
                     <div className="px-5 py-4 flex items-center justify-end">
@@ -1878,7 +1915,7 @@ export default function ProductsTable({
                 width: 115,
                 hidden: isHidden("KEYWORDS") || section.startsWith("PR_"),
                 sortOrder: getSortOrder("KEYWORDS"),
-                sortIcon: () => {},
+                sortIcon: () => { },
                 showSorterTooltip: false,
                 render: (val: any) => (
                   <div className="text-[15px]">
@@ -1897,9 +1934,12 @@ export default function ProductsTable({
                     }
                     placement="bottom"
                     color="#475467"
-                    overlayInnerStyle={{
-                      padding: "8px 12px",
-                      color: "#FFFFFF",
+                    styles={{
+                      body: {
+                        padding: "8px 12px",
+                        color: "#FFFFFF",
+                      }
+
                     }}
                   >
                     <div className="px-4 py-4 flex items-center justify-center">
@@ -1924,9 +1964,12 @@ export default function ProductsTable({
                         placement="top"
                         title={t("Gambling/Casino")}
                         color="#475467"
-                        overlayInnerStyle={{
-                          padding: "8px 12px",
-                          color: "#FFFFFF",
+                        styles={{
+                          body: {
+                            padding: "8px 12px",
+                            color: "#FFFFFF",
+                          }
+
                         }}
                       >
                         <DiceIcon
@@ -1941,9 +1984,12 @@ export default function ProductsTable({
                         placement="top"
                         title={t("CBD/Cannabis")}
                         color="#475467"
-                        overlayInnerStyle={{
-                          padding: "8px 12px",
-                          color: "#FFFFFF",
+                        styles={{
+                          body: {
+                            padding: "8px 12px",
+                            color: "#FFFFFF",
+                          }
+
                         }}
                       >
                         <CbdIcon
@@ -1958,9 +2004,12 @@ export default function ProductsTable({
                         placement="top"
                         title={t("Tobacco/Vape")}
                         color="#475467"
-                        overlayInnerStyle={{
-                          padding: "8px 12px",
-                          color: "#FFFFFF",
+                        styles={{
+                          body: {
+                            padding: "8px 12px",
+                            color: "#FFFFFF",
+                          }
+
                         }}
                       >
                         <TobaccoIcon
@@ -1975,9 +2024,11 @@ export default function ProductsTable({
                         placement="top"
                         title={t("Crypto/Forex")}
                         color="#475467"
-                        overlayInnerStyle={{
-                          padding: "8px 12px",
-                          color: "#FFFFFF",
+                        styles={{
+                          body: {
+                            padding: "8px 12px",
+                            color: "#FFFFFF",
+                          }
                         }}
                       >
                         <BtcIcon
@@ -1992,9 +2043,12 @@ export default function ProductsTable({
                         placement="top"
                         title={t("Adult/Dating")}
                         color="#475467"
-                        overlayInnerStyle={{
-                          padding: "8px 12px",
-                          color: "#FFFFFF",
+                        styles={{
+                          body: {
+                            padding: "8px 12px",
+                            color: "#FFFFFF",
+                          }
+
                         }}
                       >
                         <div>
@@ -2031,9 +2085,11 @@ export default function ProductsTable({
                     }
                     placement="bottom"
                     color="#475467"
-                    overlayInnerStyle={{
-                      padding: "8px 12px",
-                      color: "#FFFFFF",
+                    styles={{
+                      body: {
+                        padding: "8px 12px",
+                        color: "#FFFFFF",
+                      }
                     }}
                   >
                     <div className="px-4 py-4 flex items-center justify-end">
@@ -2049,7 +2105,7 @@ export default function ProductsTable({
                 width: 90,
                 hidden: isHidden("RL_RATIO"),
                 sortOrder: getSortOrder("RL_RATIO"),
-                sortIcon: () => {},
+                sortIcon: () => { },
                 showSorterTooltip: false,
                 render: (val: any) => (
                   <div className="text-[15px]">
@@ -2068,9 +2124,11 @@ export default function ProductsTable({
                     }
                     placement="bottom"
                     color="#475467"
-                    overlayInnerStyle={{
-                      padding: "8px 12px",
-                      color: "#FFFFFF",
+                    styles={{
+                      body: {
+                        padding: "8px 12px",
+                        color: "#FFFFFF",
+                      }
                     }}
                   >
                     <div className="px-4 py-4 flex items-center justify-end">
@@ -2086,7 +2144,7 @@ export default function ProductsTable({
                 width: 90,
                 hidden: isHidden("PR_LINKTYPE") || !section.startsWith("PR_"),
                 sortOrder: getSortOrder("RL_RATIO"),
-                sortIcon: () => {},
+                sortIcon: () => { },
                 showSorterTooltip: false,
                 render: (val: any) => <div className="text-[15px]">{val}</div>,
               },
@@ -2101,9 +2159,11 @@ export default function ProductsTable({
                     }
                     placement="bottom"
                     color="#475467"
-                    overlayInnerStyle={{
-                      padding: "8px 12px",
-                      color: "#FFFFFF",
+                    styles={{
+                      body: {
+                        padding: "8px 12px",
+                        color: "#FFFFFF",
+                      }
                     }}
                   >
                     <div className="px-4 py-4 flex items-center justify-end">
@@ -2119,7 +2179,7 @@ export default function ProductsTable({
                 width: 90,
                 hidden: isHidden("PR_ONLINE_FOR") || !section.startsWith("PR_"),
                 // sortOrder: getSortOrder("RL_RATIO"),
-                sortIcon: () => {},
+                sortIcon: () => { },
                 showSorterTooltip: false,
                 render: (val: any) => (
                   <div className="text-[15px] whitespace-nowrap">
@@ -2138,9 +2198,11 @@ export default function ProductsTable({
                     }
                     placement="bottom"
                     color="#475467"
-                    overlayInnerStyle={{
-                      padding: "8px 12px",
-                      color: "#FFFFFF",
+                    styles={{
+                      body: {
+                        padding: "8px 12px",
+                        color: "#FFFFFF",
+                      }
                     }}
                   >
                     <div className="px-4 py-4 flex items-center justify-center">
@@ -2158,7 +2220,7 @@ export default function ProductsTable({
                 width: 90,
                 hidden: isHidden("PR_EXAMPLE") || !section.startsWith("PR_"),
                 // sortOrder: getSortOrder("RL_RATIO"),
-                sortIcon: () => {},
+                sortIcon: () => { },
                 showSorterTooltip: false,
                 render: (val: any) => (
                   <div
@@ -2190,7 +2252,7 @@ export default function ProductsTable({
                 width: 115,
                 hidden: isHidden("PRICE"),
                 sortOrder: getSortOrder("PRICE"),
-                sortIcon: () => {},
+                sortIcon: () => { },
                 showSorterTooltip: false,
                 render: (val: any, record: IProduct) => (
                   <div className="flex flex-col">
@@ -2224,7 +2286,7 @@ export default function ProductsTable({
                 width: 115,
                 hidden: section !== "DEALS" && section !== "EXPLICIT_DEALS",
                 sortOrder: getSortOrder("SALE"),
-                sortIcon: () => {},
+                sortIcon: () => { },
                 showSorterTooltip: false,
                 render: (val: any, record: IProduct) => (
                   <div className="flex flex-col">
@@ -2358,14 +2420,14 @@ export default function ProductsTable({
                             e?.stopPropagation();
                             section.startsWith("PR_")
                               ? updateCart("REMOVE", [
-                                  {
-                                    PRODUCT: record.DOMAIN,
-                                    PR_PRODUCT_ID: record.PR_ID,
-                                  },
-                                ])
+                                {
+                                  PRODUCT: record.DOMAIN,
+                                  PR_PRODUCT_ID: record.PR_ID,
+                                },
+                              ])
                               : updateCart("REMOVE", [
-                                  { PRODUCT: record.DOMAIN },
-                                ]);
+                                { PRODUCT: record.DOMAIN },
+                              ]);
                           }}
                         />
                       </OnClickLoading>

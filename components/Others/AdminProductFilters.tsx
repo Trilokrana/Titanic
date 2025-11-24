@@ -10,7 +10,7 @@ import { getCategories, getTlds } from "@/utils/apis"
 import { filterize, resetFilter } from "@/utils/functions"
 import { InputNumber, Popover, Slider } from "antd"
 import { cn } from "@/utils/cn";
-import useTranslation from "next-translate/useTranslation"
+import  { useTranslations } from "next-intl"
 import { useRouter } from "@/i18n/routing"
 import React, { useEffect, useState } from "react"
 import FilterDropdown from "../Customized/FilterDropdown"

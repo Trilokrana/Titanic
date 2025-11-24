@@ -7,7 +7,7 @@ import { DomainRequestSchema } from "@/schema/others"
 import Axios from "@/utils/axios"
 import { message, ModalProps, Radio, Space } from "antd"
 import { useFormik } from "formik"
-import useTranslation from "next-translate/useTranslation"
+import  { useTranslations } from "next-intl"
 import React, { useState } from "react"
 import styled from "styled-components"
 

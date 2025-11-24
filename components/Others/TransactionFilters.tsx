@@ -1,5 +1,5 @@
 import { EuroCircleIcon, SearchIcon } from "@/components/Icons"
-import useTranslation from "next-translate/useTranslation"
+import  { useTranslations } from "next-intl"
 import Input from "../Customized/Input"
 import Button from "../Customized/Button"
 import { useShared } from "@/context/SharedContext"

@@ -1,7 +1,7 @@
 import CustomModal from "@/components/Customized/CustomModal"
 import SortableCheckboxGroup, { IEditColumn } from "@/components/Others/SortableCheckboxGroup"
 import { Divider, ModalProps } from "antd"
-import {useTranslations} from "next-intl"
+import { useTranslations } from "next-intl"
 import React, { useEffect, useState } from "react"
 
 interface EditColumnsModal extends ModalProps {
@@ -10,7 +10,7 @@ interface EditColumnsModal extends ModalProps {
 }
 
 export default function EditColumnsModal({ columns, onSave, ...props }: EditColumnsModal) {
-  const t = useTranslations("")
+  const t = useTranslations("Dashboard")
 
   const [selectedCols, setSelectedCols] = useState<IEditColumn[]>([])
   const [loading, setLoading] = useState(true)
@@ -40,9 +40,7 @@ export default function EditColumnsModal({ columns, onSave, ...props }: EditColu
       </div>
 
       <div className="text-14 mt-[14px] leading-20 text-[#475467]">
-        {t(
-          "You can rearrange, show, or hide columns by checking/unchecking them. Drag to reorder columns, adjust visibility, and customize the table view to suit your needs."
-        )}
+        {t("table_customization_desc")}
       </div>
 
       <Divider style={{ borderBlockColor: "#E4E7EC" }} />

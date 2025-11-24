@@ -2,7 +2,8 @@ import { getLink } from "@/utils/functions";
 import { useLocale, useTranslations }  from "next-intl";
 
 export default function LayoutFooter() {
-  const { t, lang } = useTranslation("global");
+  const t = useTranslations("global");
+  const lang = useLocale();
 
   return (
     <div className="flex items-center justify-between">

@@ -3,7 +3,7 @@ import Axios from "@/utils/axios"
 import supabase from "@/utils/supabase"
 import { ModalProps } from "flowbite-react"
 import { ErrorMessage, Field, Form, Formik } from "formik"
-import useTranslation from "next-translate/useTranslation"
+import  { useTranslations } from "next-intl"
 import { useEffect, useRef, useState } from "react"
 import FormButton from "../../Customized/FormButton"
 

@@ -3,7 +3,7 @@ import React from "react";
 import { Inter } from "next/font/google";
 import styled from "styled-components";
 import { XIcon } from "../Icons";
-import {useTranslations} from "next-intl";
+import { useTranslations } from "next-intl";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -41,7 +41,7 @@ const AntModal = styled(Modal)`
 `;
 
 export default function CustomModal(props: ModalProps) {
-  const t = useTranslations("global");
+  const t = useTranslations("Dashboard");
 
   return (
     <ConfigProvider
