@@ -1,4 +1,3 @@
-import { Spinner } from "flowbite-react";
 
 export default function LoadingScreen() {
   return (
@@ -8,7 +7,7 @@ export default function LoadingScreen() {
         className="h-[25px] mb-5"
         alt="JustScale Logo"
       />
-      <Spinner className="!fill-[#7575E5]" />
+      {/* <Loader className="!fill-[#7575E5]" /> */}
     </div>
   );
 }

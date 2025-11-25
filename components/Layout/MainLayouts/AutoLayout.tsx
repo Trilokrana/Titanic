@@ -1,13 +1,15 @@
+"use client"
+
 import { routes } from "@/utils/routes";
 import NewPageLayout from "./NewPageLayout";
+import { usePathname } from "next/navigation";
 
 export default function AutoLayout({
   children,
-  pathname,
 }: {
   children: any;
-  pathname: string;
 }) {
+  const pathname = usePathname();
   if (routes.dashboard.includes(pathname)) {
     return <NewPageLayout>{children}</NewPageLayout>;
   } else return children;

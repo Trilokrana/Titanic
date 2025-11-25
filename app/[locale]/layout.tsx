@@ -11,6 +11,9 @@ import "../globals.css"
 import "@ant-design/v5-patch-for-react-19"
 import "antd/dist/reset.css"
 import { App } from "antd" 
+import StyledComponentsRegistry from "@/utils/registry"
+import AppWrapper from "@/components/AppWrapper"
+import Script from "next/script"
 
 export default async function LocaleLayout({
   children,
@@ -50,18 +53,86 @@ export default async function LocaleLayout({
             `
           }}
         />
+        {/* Meta tags from _document.tsx */}
+        <meta
+          property="og:title"
+          content="Linkbroker: Das ultimative Backlink-Tool"
+        />
+        <meta property="og:type" content="website" />
+        <meta
+          property="og:image"
+          content="/assets/png/LinkBroker-app-cover-image.png"
+        />
+        <meta
+          property="og:description"
+          content="Entdecke tausende Publisher und buche Backlinks zu unschlagbaren Konditionen"
+        />
       </head>
       <body className={`${euclidCircular.className} antialiased`}>
-        <AntdRegistry>
-          <ThemeProvider _defaultThemeKey={themeKey}>
-            <NextIntlClientProvider messages={messages} locale={locale}>
-              {/* 2. Wrap children with App to enable hooks like useApp() */}
-              <App>
-                {children}
-              </App>
-            </NextIntlClientProvider>
-          </ThemeProvider>
-        </AntdRegistry>
+        {/* GTM noscript */}
+        <noscript>
+          <iframe
+            src="https://www.googletagmanager.com/ns.html?id=GTM-NQHZMT5"
+            height="0"
+            width="0"
+            style={{ display: "none", visibility: "hidden" }}
+          />
+        </noscript>
+        
+        <StyledComponentsRegistry>
+          <AntdRegistry>
+            <ThemeProvider _defaultThemeKey={themeKey}>
+              <NextIntlClientProvider messages={messages} locale={locale}>
+                <App>
+                  <AppWrapper>{children}</AppWrapper>
+                </App>
+              </NextIntlClientProvider>
+            </ThemeProvider>
+          </AntdRegistry>
+        </StyledComponentsRegistry>
+
+        {/* Scripts from _document.tsx */}
+        <Script
+          id="gtm-script"
+          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+              new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+              j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+              'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+              })(window,document,'script','dataLayer','GTM-NQHZMT5');
+            `,
+          }}
+        />
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-14PT68J2LE"
+          strategy="afterInteractive"
+        />
+        <Script
+          id="gtag-script"
+          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){window.dataLayer.push(arguments);}
+              gtag('js', new Date());
+              gtag('config', 'G-14PT68J2LE')
+            `,
+          }}
+        />
+        <Script
+          src="https://sos-de-fra-1.exo.io/cdn-adv/MOJAsIKXmlZZKSnJInRDGODyBCI2viOKDcun-adv.js"
+          data-cutrid="MOJAsIKXmlZZKSnJInRDGODyBCI2viOKDcun"
+          data-acccurrency="EUR"
+          data-acctimezone="Europe/Berlin"
+          id="adv-script"
+          strategy="afterInteractive"
+        />
+        <Script
+          src="/static/script.js"
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   )
