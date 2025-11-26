@@ -25,18 +25,8 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation"
 import { useEffect, useState } from "react"
 import { getFirstAccessiblePage } from "@/hooks/admin-sidebar"
 import config from "@/utils/config"
-// Optional dependencies - install if needed:
-// npm install next-nprogress-bar @vercel/analytics next-password-protect
-import dynamic from "next/dynamic"
+import NextTopLoader from "nextjs-toploader"
 
-// Dynamically import optional components with error handling
-// const ProgressBar = dynamic(
-//   () =>
-//     import("next-nprogress-bar")
-//       .then((mod) => mod.PagesProgressBar)
-//       .catch(() => () => null),
-//   { ssr: false }
-// )
 
 // const Analytics = dynamic(
 //   () =>
@@ -654,7 +644,12 @@ function AppWrapper({ children }: { children: React.ReactNode }) {
 
   return (
     <>
-      {/* <ProgressBar options={{ showSpinner: false }} color={"#4C4CC3"} /> */}
+      <NextTopLoader
+              color="#4C4CC3"
+              showSpinner={false}
+              height={2}
+              shadow="none"
+            /> 
       <ConfigProvider
         theme={
           darkMode
@@ -720,11 +715,11 @@ function AppWrapper({ children }: { children: React.ReactNode }) {
             setExtendedSidebar,
           }}
         >
-          {loading ? (
+          {/* {loading ? (
             <LoadingScreen />
-          ) : (
+          ) : ( */}
             <AutoLayout>{children}</AutoLayout>
-          )}
+          {/* )} */}
         </SharedContext.Provider>
       </ConfigProvider>
       {/* <Analytics /> */}

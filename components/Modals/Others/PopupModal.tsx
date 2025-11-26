@@ -10,6 +10,7 @@ interface PopupModalProps extends ModalProps {
   className?: string;
   centered?: boolean;
   closable?: boolean;
+  onClose?: () => void;
 }
 
 const CustomModal = styled(Modal)`

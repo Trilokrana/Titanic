@@ -3,25 +3,39 @@ import Axios from "@/utils/axios";
 import { LanguageIcon } from "@heroicons/react/24/outline";
 import { Select } from "antd";
 import { cn } from "@/utils/cn";
-import { ModalProps } from "flowbite-react";
-import setLanguage from "next-translate/setLanguage";
-import { useLocale, useTranslations }  from "next-intl";
+import { Locale, useLocale, useTranslations }  from "next-intl";
 import PopupModal from "../Others/PopupModal";
+import { usePathname, useRouter } from "@/i18n/routing";
+import { useTransition } from "react";
+import { useSearchParams } from "next/navigation";
 
-interface LanguageModalProps extends ModalProps {}
+interface LanguageModalProps {
+  show: boolean;
+  onClose: () => void;
+}
 
 export default function LanguageModal({ ...props }: LanguageModalProps) {
   const t = useTranslations("global");
+  const [isPending, startTransition] = useTransition();
+  const router = useRouter();
+  const pathname = usePathname();
+  const params = useSearchParams();
+  const locale = useLocale();
 
   const handleLanguageChange = async (newLang: string) => {
-    setLanguage(newLang);
-    localStorage.setItem("NEXT_LOCALE", newLang);
-    // @ts-ignore
-    props?.onClose();
+    startTransition(() => {
+      router.replace(
+        // @ts-expect-error -- TypeScript will validate that only known `params`
+        // are used in combination with a given `pathname`. Since the two will
+        // always match for the current route, we can skip runtime checks.
+        { pathname, params },
+        { locale: newLang as Locale }
+      )
+    })
 
-    await Axios.post("/api/settings/change-language", {
-      LANGUAGE: newLang,
-    });
+    // await Axios.post("/api/settings/change-language", {
+    //   LANGUAGE: newLang,
+    // });
   };
 
   return (
@@ -50,7 +64,7 @@ export default function LanguageModal({ ...props }: LanguageModalProps) {
             id="countries"
             size="large"
             bordered={false}
-            value={lang}
+            value={locale}
             onChange={(val: any) => handleLanguageChange(val)}
             className="border-0 bg-transparent text-gray-900 text-16 leading-24 font-medium rounded-lg outline-none shadow-none focus:border-0 focus:outline-none block w-full"
             style={{ border: "none" }}

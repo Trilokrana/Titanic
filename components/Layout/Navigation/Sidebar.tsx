@@ -169,7 +169,7 @@ const SidebarCollapsePanel: React.FC<SidebarCollapsePanelProps> = React.memo(
                   {ItemIcon && (
                     <ItemIcon
                       className={cn("stroke-content transition-common h-[20px] w-[20px]", {
-                        "!stroke-primary": active
+                        "stroke-primary": active
                       })}
                     />
                   )}
