@@ -34,7 +34,7 @@ const reasons = [
 ]
 
 export default function CancelOrderModal({ order, onDone, ...props }: CancelOrderModalProps) {
-  const t = useTranslations("")
+  const t = useTranslations("Dashboard")
   const [showFinalSubmit, setShowFinalSubmit] = useState(false)
 
   // Formik reference to access resetForm

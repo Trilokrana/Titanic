@@ -9,7 +9,7 @@ import { getOrdinal } from "@/utils/functions";
 import { Tooltip } from "antd";
 import clsx from "clsx";
 import moment from "moment";
-import { useTranslations,useLocale } from "next-intl";
+import { useTranslations, useLocale } from "next-intl";
 import Button from "../Customized/Button";
 
 type ILogs = {
@@ -37,7 +37,8 @@ export default function OrderStatusActivity({
   activities: IActivityLog[];
   isPrProduct: boolean;
 }) {
-  const { t, lang } = useTranslation("global");
+  const t = useTranslations("global");
+  const lang = useLocale();
 
   const _ActivityConfigs = {
     ...ActivityConfigs,
@@ -47,13 +48,13 @@ export default function OrderStatusActivity({
     },
     CONTACTING_PUBLISHER_ACTION_REQUIRED_PUBLISHER_REJECTED: {
       ...ActivityConfigs[
-        "CONTACTING_PUBLISHER_ACTION_REQUIRED_PUBLISHER_REJECTED"
+      "CONTACTING_PUBLISHER_ACTION_REQUIRED_PUBLISHER_REJECTED"
       ],
       onClick: onAction,
     },
     CONTACTING_PUBLISHER_ACTION_REQUIRED_PUBLISHER_NOT_RESPONDING: {
       ...ActivityConfigs[
-        "CONTACTING_PUBLISHER_ACTION_REQUIRED_PUBLISHER_NOT_RESPONDING"
+      "CONTACTING_PUBLISHER_ACTION_REQUIRED_PUBLISHER_NOT_RESPONDING"
       ],
       onClick: onAction,
     },
@@ -210,7 +211,7 @@ export default function OrderStatusActivity({
 
       {order?.COMMON_STATUS === "FINISHED" &&
         moment().diff(order?.FULFILLMENTS?.[0].FULFILLED_AT, "minutes") >
-          15 && (
+        15 && (
           <Button
             id="launch-chat"
             $color="#F5F8FA"

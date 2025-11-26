@@ -45,7 +45,7 @@ const SuggestedProductInfoModal = ({
   section,
   ...props
 }: SuggestedProductInfoModalProps) => {
-  const t = useTranslations("global");
+  const t = useTranslations("Dashboard");
   const lang = useLocale();
 
   const [trafficData, setTrafficData] = useState<ITrafficData[]>([]);

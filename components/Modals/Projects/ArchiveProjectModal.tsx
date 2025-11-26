@@ -12,7 +12,7 @@ import DrawerModal from "../Others/DrawerModal"
 interface ArchiveProjectModalProps extends ModalProps {}
 
 export default function ArchiveProjectModal({ ...props }: ArchiveProjectModalProps) {
-  const t = useTranslations("")
+  const t = useTranslations("Dashboard")
   const { get } = useSearchParams()
 
   const [loading, setLoading] = useState(false)

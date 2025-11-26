@@ -23,7 +23,7 @@ const StyledModal = styled(Modal)`
 `
 
 const DomainRequestModal = (props: ModalProps) => {
-  const t = useTranslations("")
+  const t = useTranslations("Dashboard")
   const [displayWarning, setDisplayWarning] = useState(false)
 
   const formik = useFormik({
@@ -73,16 +73,16 @@ const DomainRequestModal = (props: ModalProps) => {
         <div className="text-[#2B456B]">
           <div className="flex flex-col gap-[20px] border-b px-[48px] pb-[20px]">
             <div className="font-bold">
-              {t("We want to ensure you find the perfect domains for your backlink strategy.")}
+              {t("We want to ensure you find the perfect domains for your backlink strategy")}
             </div>
             <div>
               {t(
-                "Is there a domain missing from our selection? Send us your request, and we'll do our best to acquire it for you."
+                "Is there a domain missing from our selection? Send us your request, and we'll do our best to acquire it for you"
               )}
             </div>
             <div>
               {t(
-                "Please fill out the following fields so we can process your request quickly and accurately. Thank you!"
+                "Please fill out the following fields so we can process your request quickly and accurately Thank you!"
               )}
             </div>
           </div>
@@ -138,7 +138,7 @@ const DomainRequestModal = (props: ModalProps) => {
           </div>
           <div className="mt-[32px]">
             <div className="font-bold">{t("Are you sure you want to close this window?")}</div>
-            <div>{t("Any entires might be lost.")}</div>
+            <div>{t("Any entries might be lost")}</div>
           </div>
 
           <div className="mt-[32px] flex gap-[32px]">

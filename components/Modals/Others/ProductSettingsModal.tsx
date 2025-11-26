@@ -27,7 +27,7 @@ export default function ProductSettingsModal({
   onUpdate,
   ...props
 }: ProductSettingsModalProps) {
-  const t = useTranslations("")
+  const t = useTranslations("Dashboard")
   const { user } = useShared()
   const { get } = useSearchParams()
 

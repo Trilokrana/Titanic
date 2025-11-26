@@ -27,7 +27,7 @@ export default function FilterDropdown({
   enableTranslate = true,
   className = "",
 }: FilterDropdownProps) {
-  const t = useTranslations("global");
+  const t = useTranslations("Dashboard");
   const [search, setSearch] = useState("");
   const [optionsOriginal, setOptionsOriginal] = useState<IOption[]>([]);
   const [dropdownOptions, setDropdownOptions] = useState<IOption[]>([]);

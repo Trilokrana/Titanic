@@ -5,7 +5,7 @@ import { Input, type InputProps } from "antd";
 import { useTranslations } from "next-intl";
 
 export default function SearchInput({ className, ...props }: InputProps) {
-  const t = useTranslations("");
+  const t = useTranslations("Dashboard");
 
   return (
     <Input

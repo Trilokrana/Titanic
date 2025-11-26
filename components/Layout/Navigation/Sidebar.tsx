@@ -50,9 +50,10 @@ interface SidebarLinkProps {
   badge?: string
   hidden?: boolean
 }
+
 const SidebarLink: React.FC<SidebarLinkProps> = React.memo(
   ({ href, icon: Icon, label, active, collapsed, darkMode, onClick, badge, hidden }) => {
-    const t = useTranslations("global")
+    const t = useTranslations("Sidebar")
     const linkContent = (
       <div
         className={cn(
@@ -194,7 +195,7 @@ const SidebarCollapsePanel: React.FC<SidebarCollapsePanelProps> = React.memo(
 
 const Sidebar = () => {
   const { customer, darkMode, switchIntAccMode } = useShared()
-  const t = useTranslations("global")
+  const t = useTranslations("Sidebar")
   const lang = useLocale()
   const router = useRouter()
   const pathname = usePathname()
@@ -229,33 +230,32 @@ const Sidebar = () => {
       {
         href: "/dashboard",
         icon: Home2Icon,
-        label: t("Dashboard"),
+        label: "Dashboard",
         active: isActive("/dashboard")
       },
       {
         href: "/projects",
         icon: FoldersIcon,
-        label: t("Projects"),
+        label: "Projects",
         active: isActive("/projects")
       },
       {
         href: "/orders",
         icon: TaskSquareIcon,
-        label: t("Orders"),
+        label: "Orders",
         active: isActive("/orders")
       },
       {
         href: "/linkfinder-ai",
         icon: StarsIcon2,
-        label: t("Linkfinder"),
+        label: "Linkfinder",
         active: isActive("/linkfinder-ai"),
         badge: "New"
       }
     ],
-    [t, isActive]
+    [isActive]
   )
 
-  // Collapse panels data
   const linkbuildingItems = useMemo(
     () => [
       {
@@ -411,7 +411,7 @@ const Sidebar = () => {
               <SidebarLink
                 href="/learninghub"
                 icon={RocketIcon}
-                label={t("Learninghub")}
+                label="Learninghub"
                 active={isActive("/learninghub")}
                 collapsed={collapsed}
                 darkMode={darkMode}
@@ -535,29 +535,29 @@ const Sidebar = () => {
               </div>
             </Show>
 
-            <Link href={"/sign-out"}>
-              <div
-                className={cn(
-                  "hover:bg-opacity-80 mt-[8px] flex min-h-[48px] items-center gap-3 rounded-[6px] px-[12px] transition-all hover:bg-[#ffffff80] dark:hover:bg-[#1E2844]"
-                )}>
+            <div
+              className={cn(
+                "hover:bg-opacity-80 mt-2 flex min-h-12 items-center gap-3 rounded-md px-3 transition-all hover:bg-[#ffffff80] dark:hover:bg-[#1E2844]"
+              )}>
+              <Link href={"/sign-out"}>
                 <SignoutIcon
                   className={cn(
                     "stroke-content transition-common h-[22px] w-[22px] stroke-[1.5]"
                   )}
                 />
-                <Link
-                  href="/settings"
-                  className={cn(
-                    "text-14 transition-common relative leading-20 text-[#515D6A] dark:text-[#8A8D95]",
-                    {
-                      hidden: collapsed
-                    }
-                  )}>
-                  <div className="font-semibold">{customer?.FNAME + " " + customer?.LNAME}</div>
-                  <div className="font-medium">{customer?.EMAIL}</div>
-                </Link>
-              </div>
-            </Link>
+              </Link>
+              <Link
+                href="/settings"
+                className={cn(
+                  "text-14 transition-common relative leading-20 text-[#515D6A] dark:text-[#8A8D95]",
+                  {
+                    hidden: collapsed
+                  }
+                )}>
+                <div className="font-semibold">{customer?.FNAME + " " + customer?.LNAME}</div>
+                <div className="font-medium">{customer?.EMAIL}</div>
+              </Link>
+            </div>
           </div>
         </div>
       </div>

@@ -51,7 +51,7 @@ interface NewPageLayoutProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 export default function NewPageLayout({ hideMenu, ...props }: NewPageLayoutProps) {
-  const t = useTranslations("global")
+  const t = useTranslations("Dashboard")
   const lang = useLocale()
 
 

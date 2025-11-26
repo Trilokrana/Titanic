@@ -31,7 +31,7 @@ const StyledUpload = styled(Upload)`
 `
 
 export default function AddLearningContentModal({ ...props }) {
-  const t = useTranslations("")
+  const t = useTranslations("Dashboard")
   const [isUploading, setIsUploading] = useState(false)
   const [thumbnailPublicUrl, setThumbnailPublicUrl] = useState<string | null>(null)
 

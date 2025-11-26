@@ -15,7 +15,7 @@ export default function WithdrawBalanceModal({
   onDone,
   ...props
 }: WithdrawBalanceModalProps) {
-  const t = useTranslations("global");
+  const t = useTranslations("Dashboard");
   const lang = useLocale();
   const { customer, setCustomer } = useShared();
 

@@ -11,7 +11,7 @@ export default function DateDropdown({
   className,
   ...props
 }: RangePickerProps) {
-  const t = useTranslations("global");
+  const t = useTranslations("Dashboard");
 
   return (
     <Popover

@@ -2,7 +2,7 @@ import { useLocale, useTranslations } from "next-intl";
 import React from "react";
 
 export default function Badges({ badge = "" }) {
-  const t = useTranslations("global");
+  const t = useTranslations("Dashboard");
   const lang = useLocale();
 
   switch (badge) {

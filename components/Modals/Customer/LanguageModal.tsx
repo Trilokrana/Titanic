@@ -15,7 +15,7 @@ interface LanguageModalProps {
 }
 
 export default function LanguageModal({ ...props }: LanguageModalProps) {
-  const t = useTranslations("global");
+  const t = useTranslations("Dashboard");
   const [isPending, startTransition] = useTransition();
   const router = useRouter();
   const pathname = usePathname();

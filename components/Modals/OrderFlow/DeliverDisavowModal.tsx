@@ -24,7 +24,7 @@ interface DeliverDisavowModalProps extends ModalProps {
   onDone: (order: IDisavowOrder) => void
 }
 export default function DeliverDisavowModal({ order, onDone, ...props }: DeliverDisavowModalProps) {
-  const t = useTranslations("")
+  const t = useTranslations("Dashboard")
   const [files, setFiles] = useState<UploadFile[]>([] as UploadFile[])
 
   const UploadInputProps = (callback: (v: any) => void) => {

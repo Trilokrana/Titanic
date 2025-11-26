@@ -23,7 +23,7 @@ interface CreateIntAccModalProps extends ModalProps {
 }
 
 export default function CreateIntAccModal({ onCreate, ...props }: CreateIntAccModalProps) {
-  const t = useTranslations("")
+  const t = useTranslations("Dashboard")
   const [step, setStep] = useState<1 | 2>(1)
   const [permissionsTree, setPermissionsTree] = useState<any[]>([])
   const [loadingPerms, setLoadingPerms] = useState(false)

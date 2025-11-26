@@ -26,7 +26,7 @@ interface AddLinkProfileModalProps extends ModalProps {
 }
 
 export default function AddLinkProfileModal({ onSuccess, ...props }: AddLinkProfileModalProps) {
-  const t = useTranslations("")
+  const t = useTranslations("Dashboard")
   const { get } = useSearchParams()
 
   const [submitting, setSubmitting] = useState(false)

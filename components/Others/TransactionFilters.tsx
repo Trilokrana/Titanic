@@ -17,7 +17,7 @@ export default function TransactionFilters({
   adminView,
   onManageBalanceClick
 }: TransactionFiltersProps) {
-  const t = useTranslations("")
+  const t = useTranslations("Dashboard")
   const { user, internalUser } = useShared()
 
   return (

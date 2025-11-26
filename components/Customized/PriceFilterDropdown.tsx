@@ -19,7 +19,7 @@ export default function PriceFilterDropdown({
   options,
   onOptionsChange
 }: PriceFilterDropdownProps) {
-  const t = useTranslations("")
+  const t = useTranslations("Dashboard")
 
   const [inputVal, setInputVal] = useState(options)
 

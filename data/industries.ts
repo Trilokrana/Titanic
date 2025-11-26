@@ -17,7 +17,7 @@ export const Industries = [
   },
   {
     industry: "Site operator publisher",
-    description: "You run e.g. affiliate websites, blogs etc.",
+    description: "You run affiliate websites, blogs etc",
   },
 ];
 

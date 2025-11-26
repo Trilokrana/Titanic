@@ -9,7 +9,7 @@ interface CopyInputProps extends React.InputHTMLAttributes<HTMLInputElement> {
 }
 
 export default function CopyInput({ tag = "input", ...props }: CopyInputProps) {
-  const t = useTranslations("")
+  const t = useTranslations("Dashboard")
   const handleCopy = () => {
     if (!!props?.value) {
       copy(props.value + "")

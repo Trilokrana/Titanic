@@ -21,7 +21,7 @@ export default function ReviewOrderModal({
   onFeedbackComplete,
   ...props
 }: ReviewOrderModalProps) {
-  const t = useTranslations("")
+  const t = useTranslations("Dashboard")
   const [rating, setRating] = useState(0)
 
   const handleSubmit = async ({ ...values }: any, { resetForm }: any) => {

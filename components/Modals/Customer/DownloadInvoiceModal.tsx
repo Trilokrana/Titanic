@@ -8,7 +8,7 @@ import  { useTranslations } from "next-intl"
 const { RangePicker } = DatePicker
 
 export default function DownloadInvoiceModal({ ...props }: ModalProps) {
-  const t = useTranslations("")
+  const t = useTranslations("Dashboard")
   const [fetching, setFetching] = useState(false)
   const [dateRange, setDateRange] = useState<[string, string] | null>(null)
 

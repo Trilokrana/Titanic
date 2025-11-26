@@ -9,7 +9,7 @@ import { useState } from "react"
 import { useDetectClickOutside } from "react-detect-click-outside"
 
 const SidebarExtended = ({ collapsed }: { collapsed: boolean }) => {
-  const t = useTranslations("global")
+  const t = useTranslations("Sidebar")
 
   const [showLanguageModal, setshowLanguageModal] = useState(false)
   const router = useRouter()

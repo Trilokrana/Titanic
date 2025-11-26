@@ -8,7 +8,7 @@ export default function DrawerModal({ ...props }) {
       width={695}
       closable={false}
       title={false}
-      bodyStyle={{ padding: "24px 35px", background: "#F0F4F8" }}
+     styles={{ body: { padding: "24px 35px", background: "#F0F4F8" } }}
       {...props}
     />
   );

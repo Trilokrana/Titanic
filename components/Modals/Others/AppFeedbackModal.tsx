@@ -60,7 +60,7 @@ const feedbackQuestions = [
 ]
 
 const AppFeedbackModal = (props: ModalProps) => {
-  const t = useTranslations("")
+  const t = useTranslations("Dashboard")
   const { setFeatureRequestModelOpen, setAppFeedbackModelOpen } = useShared()
   const [displayWarning, setDisplayWarning] = useState(false)
 
@@ -124,12 +124,12 @@ const AppFeedbackModal = (props: ModalProps) => {
             <div className="space-y-[20px] leading-20">
               <div className="font-bold">
                 {t(
-                  "At Linkbroker, we are always striving to improve our marketplace to better meet your needs."
+                  "At Linkbroker, we are always striving to improve our marketplace to better meet your needs"
                 )}
               </div>
               <div>
                 {t(
-                  "Please take a few minutes to share your feedback. Your responses help us optimise our platform according to your preferences."
+                  "Please take a few minutes to share your feedback, Your responses help us optimise our platform according to your preferences"
                 )}
               </div>
               <div>{t("Thank you for your support!")}</div>
@@ -209,7 +209,7 @@ const AppFeedbackModal = (props: ModalProps) => {
           </div>
           <div className="mt-[32px]">
             <div className="font-bold">{t("Are you sure you want to close this window?")}</div>
-            <div>{t("Any entires might be lost.")}</div>
+            <div>{t("Any entries might be lost")}</div>
           </div>
 
           <div className="mt-[32px] flex gap-[32px]">

@@ -41,7 +41,7 @@ export default function PopupModal({
         "w-full max-w-[500px] shadow-[0_20px_24px_-4px_rgba(16,24,40,0.08),0_8px_8px_-4px_rgba(16,24,40,0.03)] rounded-lg",
         className
       )}
-      bodyStyle={{ padding: 0 }}
+      styles={{ body: { padding: 0 } }}
       style={{ padding: 0 }}
       title={<div className="px-6">{header}</div>}
       footer={footer ? <div className="px-6">{footer}</div> : false}

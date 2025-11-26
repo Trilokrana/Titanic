@@ -4,7 +4,7 @@ import { useTranslations, useLocale } from "next-intl";
 
 
 export default function AccountActivation() {
-  const t = useTranslations("global");
+  const t = useTranslations("Dashboard");
 const locale = useLocale();
   return (
     <div className="flex flex-col items-center justify-center">

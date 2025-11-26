@@ -21,7 +21,7 @@ type TOrder = {
 }
 
 export default function OrderConfirmedModal({ savingOrder, ...props }: OrderConfirmedModalProps) {
-  const t = useTranslations("global")
+  const t = useTranslations("Dashboard")
   const router = useRouter()
 
   const [latestOrder, setLatestOrder] = useState<TOrder | null>(null)

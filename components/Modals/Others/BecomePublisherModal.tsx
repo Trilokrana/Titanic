@@ -22,7 +22,7 @@ import {
   Checkbox
 } from "antd"
 import { useFormik } from "formik"
-import  { useTranslations } from "next-intl"
+import { useLocale, useLocale, useTranslations } from "next-intl"
 import React, { useEffect, useState } from "react"
 import styled from "styled-components"
 // @ts-ignore
@@ -131,7 +131,7 @@ const feedbackQuestions = [
 ]
 
 const BecomePublisherModal = (props: ModalProps) => {
-  const t = useTranslations("")
+  const t = useTranslations("Dashboard")
   const [currentStep, setCurrentStep] = useState(1)
   const [formData, setFormData] = useState({})
   const [isFormSubmitting, setFormSubmitting] = useState(false)
@@ -207,7 +207,7 @@ const BecomePublisherModal = (props: ModalProps) => {
           </div>
           <div className="mt-[32px]">
             <div className="font-bold">{t("Are you sure you want to close this window?")}</div>
-            <div>{t("Any entires might be lost.")}</div>
+            <div>{t("Any entries might be lost")}</div>
           </div>
 
           <div className="mt-[32px] flex gap-[32px]">
@@ -242,7 +242,9 @@ export default BecomePublisherModal
 
 // Component - Step 1 **
 const Step1 = (props: IStep1Props) => {
-  const { t, lang } = useTranslation("global")
+  const t = useTranslations("global")
+  const lang = useLocale()
+
 
   const [fileList, setFileList] = useState<UploadFile<any>[]>([])
 
@@ -304,7 +306,7 @@ const Step1 = (props: IStep1Props) => {
       }
       return true
     },
-    onRemove: () => {}
+    onRemove: () => { }
   }
 
   return (
@@ -392,7 +394,8 @@ const Step1 = (props: IStep1Props) => {
 
 // Component - Step 2 **
 const Step2 = (props: IStep2Props) => {
-  const { t, lang } = useTranslation("global")
+  const t = useTranslations("global")
+  const lang = useLocale()
 
   const EXPLICIT_OPTIONS = [
     { label: "CBD/Cannabis", value: "CBD/Cannabis" },
@@ -905,7 +908,7 @@ const Step2 = (props: IStep2Props) => {
 
 // Component - Step 3 **
 const Step3 = React.memo((props: IStep3Props) => {
-  const t = useTranslations("")
+  const t = useTranslations("Dashboard")
   const formik = useFormik({
     initialValues: {
       FNAME: "",

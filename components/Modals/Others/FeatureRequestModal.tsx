@@ -25,7 +25,7 @@ const StyledModal = styled(Modal)`
 `
 
 const FeatureRequestModal = (props: ModalProps) => {
-  const t = useTranslations("")
+  const t = useTranslations("Dashboard")
   const [displayWarning, setDisplayWarning] = useState(false)
 
   const formik = useFormik({
@@ -77,11 +77,11 @@ const FeatureRequestModal = (props: ModalProps) => {
           <div className="flex flex-col gap-[20px] border-b px-[48px] pb-[22px] leading-20">
             <div className="font-bold">{t("What features would you like to see?")}</div>
             <div>
-              {t("We're always improving our platform and want to tailor it to your needs.")}
+              {t("We're always improving our platform and want to tailor it to your needs")}
             </div>
             <div>
               {t(
-                "Share your ideas and suggestions for new features or improvements, and we'll do our best to make them happen. Thank you for your support!"
+                "Share your ideas and suggestions for new features or improvements, and we'll do our best to make them happen, Thank you for your support!"
               )}
             </div>
           </div>
@@ -155,7 +155,7 @@ const FeatureRequestModal = (props: ModalProps) => {
           </div>
           <div className="mt-[32px]">
             <div className="font-bold">{t("Are you sure you want to close this window?")}</div>
-            <div>{t("Any entires might be lost.")}</div>
+            <div>{t("Any entries might be lost")}</div>
           </div>
 
           <div className="mt-[32px] flex gap-[32px]">

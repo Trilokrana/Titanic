@@ -499,7 +499,7 @@ const NormalField = ({
   options,
   setFieldValue
 }: any) => {
-  const t = useTranslations("")
+  const t = useTranslations("Dashboard")
 
   if (isSelect && options?.length) {
     return (

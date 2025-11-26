@@ -2,7 +2,7 @@ import { getLink } from "@/utils/functions";
 import { useLocale, useTranslations }  from "next-intl";
 
 export default function LayoutFooter() {
-  const t = useTranslations("global");
+  const t = useTranslations("Dashboard");
   const lang = useLocale();
 
   return (
@@ -29,7 +29,7 @@ export default function LayoutFooter() {
         {" | "}
         <a
           target="_blank"
-          href={getLink("TC", lang)}
+          href={getLink("T&C", lang)}
           className="hover:text-[#4C4CC3]"
         >
           {t("T&C")}

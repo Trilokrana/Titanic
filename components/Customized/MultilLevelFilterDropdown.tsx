@@ -58,7 +58,7 @@ export default function MultilLevelFilterDropdown({
   onOptionsChange
 }: MultilLevelFilterDropdownProps) {
   const treeSelectRef = useRef<BaseSelectRef>(null)
-  const t = useTranslations("")
+  const t = useTranslations("Dashboard")
   const [search, setSearch] = useState("")
   const [optionsOriginal, setOptionsOriginal] = useState<IOption[]>([])
   const [dropdownOptions, setDropdownOptions] = useState<IOption[]>([])

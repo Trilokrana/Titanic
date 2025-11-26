@@ -12,7 +12,7 @@ interface CreateProjectModalProps extends ModalProps {
 }
 
 export default function CreateProjectModal({ onCreate, ...props }: CreateProjectModalProps) {
-  const t = useTranslations("")
+  const t = useTranslations("Dashboard")
 
   const [inputValue, setInputValue] = useState("")
   const [error, setError] = useState("")

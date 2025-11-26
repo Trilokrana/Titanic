@@ -64,7 +64,7 @@ export default function GenerateProjectReportModal({
   onDateFilter,
   ...props
 }: GenerateProjectReportModalProps) {
-  const t = useTranslations("")
+  const t = useTranslations("Dashboard")
 
   const translatedItems = useMemo<IEditColumn[]>(
     () =>

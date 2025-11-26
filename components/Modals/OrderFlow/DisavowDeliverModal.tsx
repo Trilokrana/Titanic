@@ -14,7 +14,7 @@ interface FinishOrderModalProps extends ModalProps {
   onDone: (order: IDisavowOrder) => void
 }
 export default function FinishOrderModal({ order, onDone, ...props }: FinishOrderModalProps) {
-  const t = useTranslations("")
+  const t = useTranslations("Dashboard")
 
   const handleSubmit = async (values: any, { resetForm }: any) => {
     let { error } = await (

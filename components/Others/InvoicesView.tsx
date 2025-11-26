@@ -12,7 +12,7 @@ import { message } from "antd"
 import DownloadInvoiceModal from "../Modals/Customer/DownloadInvoiceModal"
 
 export default function InvoicesView() {
-  const t = useTranslations("")
+  const t = useTranslations("Dashboard")
 
   const [loading, setLoading] = useState(true)
   const [search, setSearch] = useState("")

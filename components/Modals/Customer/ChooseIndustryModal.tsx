@@ -1,5 +1,5 @@
 import { useShared } from "@/context/SharedContext"
-import { Industries } from "@/data/industries"
+import { Industries, New_Industries } from "@/data/industries"
 import Axios from "@/utils/axios"
 import { Radio, RadioChangeEvent, message } from "antd"
 import { cn } from "@/utils/cn";
@@ -12,7 +12,7 @@ import PopupModal from "../Others/PopupModal"
 interface ChooseIndustryModalProps extends ModalProps {}
 
 export default function ChooseIndustryModal({}: ChooseIndustryModalProps) {
-  const t = useTranslations("")
+  const t = useTranslations("ChooseIndustry")
   const { customer, setCustomer } = useShared()
   const [open, setOpen] = useState(false)
   const [selectedIndustry, setSelectedIndustry] = useState<string>("")

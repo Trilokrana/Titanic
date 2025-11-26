@@ -10,7 +10,7 @@ import Marquee from "react-fast-marquee"
 const inter = Inter({ subsets: ["latin"] })
 
 export default function ErrorBanner({ containerProps = {} }: { containerProps?: any }) {
-  const t = useTranslations("global")
+  const t = useTranslations("Dashboard")
   const [loading, setLoading] = useState(true)
   const [showError, setShowError] = useState(false)
 

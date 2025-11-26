@@ -19,7 +19,7 @@ export default function DeleteLinkProfileModal({
   onSuccess,
   ...props
 }: DeleteLinkProfileModalProps) {
-  const t = useTranslations("")
+  const t = useTranslations("Dashboard")
   const { get } = useSearchParams()
 
   const [loading, setLoading] = useState(false)

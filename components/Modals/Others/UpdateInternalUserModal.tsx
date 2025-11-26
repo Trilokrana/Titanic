@@ -28,7 +28,7 @@ export default function UpdateInternalUserModal({
   onClose,
   onUpdated
 }: UpdateInternalUserModalProps) {
-  const t = useTranslations("")
+  const t = useTranslations("Dashboard")
   const [resetting, setResetting] = useState(false)
   const [resettingMFA, setResettingMFA] = useState(false)
   const [password, setPassword] = useState("")

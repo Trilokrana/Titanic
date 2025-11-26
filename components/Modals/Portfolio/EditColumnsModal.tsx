@@ -39,7 +39,7 @@ export default function EditColumnsModal({ columns, onSave, ...props }: EditColu
         {t("Customize Table")}
       </div>
 
-      <div className="text-14 mt-[14px] leading-20 text-[#475467]">
+      <div className="text-14 mt-[14px] leading-5 text-[#475467]">
         {t("table_customization_desc")}
       </div>
 

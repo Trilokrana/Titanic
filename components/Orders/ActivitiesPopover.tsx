@@ -14,14 +14,15 @@ import {
   notification,
 } from "antd";
 import clsx from "clsx";
-import { useTranslations,useLocale } from "next-intl";
+import { useTranslations } from "next-intl";
 import { Inter } from "next/font/google";
-import { useRouter } from "next/router";
+
 import { useEffect, useState } from "react";
 import Button from "../Customized/Button";
 import Input from "../Customized/Input";
 import styled from "styled-components";
 import { EnvelopeOpenIcon } from "@heroicons/react/24/outline";
+import { useRouter } from "@/i18n/routing";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -29,17 +30,17 @@ interface CustomInputProps extends InputProps {
   darkMode?: boolean;
 }
 
-const CustomInput = styled(Input)<CustomInputProps>`
+const CustomInput = styled(Input) <CustomInputProps>`
   & input {
     background-color: transparent !important;
     &::placeholder {
       color: ${({ darkMode }) =>
-        darkMode ? "#cecfd280 !important" : "#34405480 !important"};
+    darkMode ? "#cecfd280 !important" : "#34405480 !important"};
     }
   }
   & .ant-select-selection-placeholder {
     color: ${({ darkMode }) =>
-      darkMode ? "#cecfd280 !important" : "#34405480 !important"};
+    darkMode ? "#cecfd280 !important" : "#34405480 !important"};
   }
 `;
 
@@ -47,7 +48,8 @@ export default function ActivitiesPopover(props: PopoverProps) {
   const [api, contextHolder] = notification.useNotification();
 
   const router = useRouter();
-  const { t, lang } = useTranslation("global");
+  const t = useTranslations("NavBar");
+
   const { customer, activities, setActivities, darkMode } = useShared();
 
   const [open, setOpen] = useState(false);
@@ -236,7 +238,7 @@ export default function ActivitiesPopover(props: PopoverProps) {
       <Popover
         open={open}
         onOpenChange={(_open) => setOpen(_open)}
-        overlayInnerStyle={{ padding: 0 }}
+        styles={{ body: { padding: 0 } }}
         placement="bottomRight"
         className="relative"
         content={
@@ -371,7 +373,7 @@ export default function ActivitiesPopover(props: PopoverProps) {
             ) : (
               <div className="h-[100px] pb-[30px] px-[16px] flex items-center justify-center">
                 <span className="text-14 text-content">
-                  {t("No activities so far.")}
+                  {t("No activities so far")}
                 </span>
               </div>
             )}
@@ -396,7 +398,7 @@ export default function ActivitiesPopover(props: PopoverProps) {
         ) : (
           <></>
         )}
-      </Popover>
+      </Popover >
     </>
   );
 }

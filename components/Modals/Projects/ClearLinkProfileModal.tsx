@@ -13,7 +13,7 @@ interface ClearLinkProfileModalProps extends ModalProps {
 }
 
 export default function ClearLinkProfileModal({ onSuccess, ...props }: ClearLinkProfileModalProps) {
-  const t = useTranslations("")
+  const t = useTranslations("Dashboard")
   const { get } = useSearchParams()
 
   const [loading, setLoading] = useState(false)

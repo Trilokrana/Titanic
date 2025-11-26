@@ -1,5 +1,5 @@
 import Axios from "@/utils/axios";
-import { useLocale, useTranslations }  from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { TrustpilotStarIcon } from "../Icons";
 
@@ -11,7 +11,8 @@ interface TrustpilotWidgetProps {
 const TrustpilotWidget: React.FC<TrustpilotWidgetProps> = ({
   compact = false,
 }) => {
-  const { t, lang } = useTranslation("global");
+  const t = useTranslations("Dashboard");
+  const lang = useLocale();
   const [rating, setRating] = useState(null);
 
   useEffect(() => {

@@ -84,7 +84,7 @@ const TOPIC_CONTENT = () => {
 }
 
 const ANCHOR_TEXT_CONTENT = () => {
-  const t = useTranslations("")
+  const t = useTranslations("Dashboard")
 
   const tips = [
     {

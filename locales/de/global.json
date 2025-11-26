@@ -151,8 +151,8 @@
   "Send now!": "Jetzt senden!",
   "Confirming payment": "Zahlung wird bestätigt",
   "Please do not close the window": "Fenster bitte nicht schließen",
-  "Your order was successful!": "Deine Buchung war erfolgreich!",
-  "We have sent you the invoice": "Die dazugehörige Rechnung haben wir dir bereits per E-Mail gesendet. Im nächsten Schritt, kannst du deine Buchung unter dem Reiter “Buchungen” personalisieren, damit wir sofort mit der Bearbeitung beginnen können.",
+
+
   "Open Orders!": "Buchungen aufrufen!",
   "Give Feedback": "Bewertung abgeben",
   "Description": "Beschreibung",
@@ -1646,7 +1646,7 @@
   "Copyright Infringement": "Urheberrechtsverletzung",
   "Illegal Drugs & Paraphernalia": "Illegale Drogen & Zubehör",
   "Deceptive / Phishing": "Täuschung / Phishing",
-  "A quick question and we will continue immediately": "Eine kurze Frage, es geht sofort weiter!",
+ 
   "Please choose which one best applies to you": "Bitte wähle, was am ehesten auf dich zutrifft:",
 
   "Content has been approved": "Inhalt wurde freigegeben",
@@ -1796,7 +1796,7 @@
 
   "Click here to request a feature": "Klicke hier, um eine Funktion zu wünschen",
   "At Linkbroker, we are always striving to improve our marketplace to better meet your needs.": "Wir bei Linkbroker sind ständig bestrebt, unseren Martplatz zu verbessern und an Ihre Bedürfnisse anzupassen.",
-  "Please take a few minutes to share your feedback. Your responses help us optimise our platform according to your preferences.": "Bitte nehmen dir ein paar Minuten Zeit, um uns dein Feedback zu geben. Deine Antworten helfen uns, unsere Plattform weiterzuentwickeln und nach deinen Wünschen zu optimieren.",
+  "Please take a few minutes to share your feedback. Your responses help us optimise our platform according to your preferences": "Bitte nehmen dir ein paar Minuten Zeit, um uns dein Feedback zu geben. Deine Antworten helfen uns, unsere Plattform weiterzuentwickeln und nach deinen Wünschen zu optimieren.",
   "Thank you for your support!": "Vielen Dank für deine Unterstützung!",
   "Would you recommend Linkbroker to your clients/acquaintances?": "Würdest du Linkbroker deinen Kunden/Bekannten empfehlen?",
   "No!": "Nein!",
@@ -1811,16 +1811,13 @@
   "Submit": "Absenden",
   "Feature Request": "Funktion wünschen",
   "What features would you like to see?": "Welche Funktionen wünschst du dir?",
-  "We're always improving our platform and want to tailor it to your needs.": "Wir entwickeln unsere Plattform stetig weiter und möchten sie an deine Bedürfnisse anpassen.",
-  "Share your ideas and suggestions for new features or improvements, and we'll do our best to make them happen. Thank you for your support!": "Teile uns deine Ideen und Vorschläge für neue Funktionen oder Verbesserungen mit, und wir bemühen uns, diese umzusetzen. Vielen Dank für deine Unterstützung!",
-  "What feature would you like to request?": "Welche Funktion wünschst du dir?",
-  "Description of the feature": "Beschreibung der Funktion",
-  "Why is this feature helpful?": "Warum ist diese Funktion hilfreich?",
-  "Does this feature already exist? If yes, where did you see it?": "Gibt's es das schon? Falls ja, wo hast du es gesehen?",
-  "Provide a link/inspiration": "Link/Inspiration nennen",
-  "We want to ensure you find the perfect domains for your backlink strategy.": "Wir möchten sicherstellen, dass du die perfekten Domains für deine Backlink-Strategie findest.",
-  "Is there a domain missing from our selection? Send us your request, and we'll do our best to acquire it for you.": "Fehlt eine Domain in unserem Sortiment? Sende uns deine Anfrage und wir versuchen, sie für dich zu besorgen.",
-  "Please fill out the following fields so we can process your request quickly and accurately. Thank you!": "Fülle bitte die folgenden Felder aus, damit wir deine Anfrage schnell und präzise bearbeiten können. Vielen Dank!",
+
+
+
+
+
+
+ 
   "Please notify me once available": "Bitte benachrichtigen, sobald verfügbar",
   "Yes": "Ja, bitte!",
   "Become publisher": "Publisher werden",
@@ -2259,7 +2256,7 @@
   "Invalid email format": "Ungültiges E-Mail-Format",
   "This field is required": "Dieses Feld ist erforderlich",
   "App Feedback": "Feedback Geben",
-  "Request a Domain": "Wunschdomain anfragen",
+
   "Request a Feature": "Funktion anfordern",
   "Verify You're Human": "Verifiziere, dass du ein Mensch bist",
   "Are you sure you want to close this window?": "Bist du sicher, dass du dieses Fenster schließen möchtest?",
@@ -2280,7 +2277,7 @@
   "cart_side_info_2": "Die Lieferung deines Backlinks folgt i.d.R. <strong> innerhalb von 6 Tagen </strong>",
   "Are you new to the process? Simply book a tour of our marketplace. We will show exactly how to find and book the best backlinks for your niche.": "Du bist neu dabei? Buche einfach eine Tour durch unseren Marktplatz. Wir zeigen dir exakt wie du die besten Backlinks für deine Nische findest und buchst.",
   "Contact us via live chat or by phone - we will be happy to help you find the best backlinks for your project!": "Kontaktiere uns gerne via Live-Chat oder telefonisch - wir helfen dir gerne dabei, die besten Backlinks für dein Projekt zu finden!",
-  "Customise order!": "Bestellung personalisieren!",
+
   "Top-Up": "Aufladung",
   "New Year's Bonus:": "Neujahrsbonus:",
   "NEW_YEAR_BONUS_ORDER_TEXT": "Wir haben Ihre Bestellung erhalten und Ihr Guthaben wird <span className='font-bold'> innerhalb von 12 Stunden </span> aktualisiert.",

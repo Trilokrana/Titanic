@@ -1,7 +1,7 @@
 import { useTranslations } from "next-intl"
 
 const ColumnTooltip = ({ title, content }: { title: string; content: string }) => {
-  const t = useTranslations("")
+  const t = useTranslations("Dashboard")
 
   return (
     <div className="text-12 w-[300px] leading-18 normal-case">

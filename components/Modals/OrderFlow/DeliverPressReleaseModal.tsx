@@ -28,7 +28,7 @@ export default function DeliverPressReleaseModal({
   onDone,
   ...props
 }: DeliverPressReleaseModalProps) {
-  const t = useTranslations("")
+  const t = useTranslations("Dashboard")
   const [files, setFiles] = useState<UploadFile[]>([] as UploadFile[])
 
   const UploadInputProps = (callback: (v: any) => void) => {

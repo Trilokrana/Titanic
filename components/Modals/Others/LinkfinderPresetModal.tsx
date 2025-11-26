@@ -174,7 +174,7 @@ interface LinkfinderPresetModal extends ModalProps {
 }
 
 export default function LinkfinderPresetModal({ data, onLoad, ...props }: LinkfinderPresetModal) {
-  const t = useTranslations("")
+  const t = useTranslations("Dashboard")
   const { darkMode } = useShared()
 
   const [tab, setTab] = useState("FILTERS")

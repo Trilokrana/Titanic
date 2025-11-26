@@ -20,7 +20,7 @@ interface PremiumContentModalProps extends ModalProps {
 }
 
 export default function PremiumContentModal({ selectedPlan, ...props }: PremiumContentModalProps) {
-  const t = useTranslations("")
+  const t = useTranslations("Dashboard")
   const [cmsUpload, setCmsUpload] = useState(false)
   const [infographicCreation, setInfographicCreation] = useState(false)
   const [stripeLoading, setStripeLoading] = useState(false)
