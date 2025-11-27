@@ -233,7 +233,7 @@ export default function Navbar({ glassmorphism = false }) {
               </Button>
             )
           ) : (
-            <div className="text-20 font-semibold">{t(pageName)}</div>
+            <div className="text-20 font-semibold">{pageName}</div>
           )}
         </div>
 
@@ -255,7 +255,7 @@ export default function Navbar({ glassmorphism = false }) {
             <span className="transition-common dark:text-content text-[11px] text-[#515D6A]">
               {t("Balance")}
             </span>
-            <span className="text-14 font-bold">
+            <span className="!text-14 font-bold text-foreground">
               {addCurrency(formatNumber(customer?.BALANCE ?? 0, lang, true), lang)}
             </span>
           </Link>
