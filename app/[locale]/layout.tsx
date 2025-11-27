@@ -84,7 +84,7 @@ export default async function LocaleLayout({
             <ThemeProvider _defaultThemeKey={themeKey}>
               <NextIntlClientProvider messages={messages} locale={locale}>
                 <App>
-                  <AppWrapper>{children}</AppWrapper>
+                 {children}
                 </App>
               </NextIntlClientProvider>
             </ThemeProvider>

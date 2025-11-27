@@ -47,20 +47,25 @@ export default function SeoExperience() {
   }
 
   const handleSubmit = async () => {
-    let res = await Axios.post("/api/auth/set-experience", {
-      SEO_KNOWLEDGE: knowledgeLevel,
-      SEO_TOOLS_USED: toolsUsed
-    }).then((res) => res.data)
-
-    if (!!res.error) {
-      message.error(`${t(res.error.message)}`)
-    } else {
-      setCustomer({
-        ...customer,
+    try {
+      let res = await Axios.post("/api/v1/customer/auth/set-experience", {
         SEO_KNOWLEDGE: knowledgeLevel,
         SEO_TOOLS_USED: toolsUsed
       })
-      router.push("/products-interest")
+
+      if (res.data?.success) {
+        setCustomer({
+          ...customer,
+          SEO_KNOWLEDGE: knowledgeLevel,
+          SEO_TOOLS_USED: toolsUsed
+        })
+        router.push("/products-interest")
+      } else {
+        message.error(res.data?.message || "Failed to update SEO experience")
+      }
+    } catch (error: any) {
+      message.error(error.response?.data?.message || "An error occurred")
+      setIsSubmitting(false)
     }
   }
 

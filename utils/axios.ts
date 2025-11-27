@@ -3,16 +3,30 @@ import _axios from "axios"
 import supabase from "./supabase"
 import { toQueryString } from "./functions"
 
-const Axios = _axios.create()
+const Axios = _axios.create({
+  baseURL: process.env.NEXT_PUBLIC_BACKEND_URL || "", // Backend API base URL
+  withCredentials: true, // Enable cookies for backend authentication
+})
 
 // Request Interceptor
 Axios.interceptors.request.use(
   async (config) => {
-    const session = await supabase.auth.getSession()
-
-    if (session) {
-      config.headers.Authorization = `Bearer ${session.data.session?.access_token}`
-    }
+    console.log("config", config)
+    // For backend API calls (/api/...), use cookies (handled by withCredentials)
+    // For Supabase API calls, use Bearer token
+    const isBackendApi = config.url?.startsWith("/api/")
+    
+    if (isBackendApi) {
+      // Backend uses cookies, no need to set Authorization header
+      // Cookies are automatically sent with withCredentials: true
+    } 
+    // else {
+    //   // For Supabase or other external APIs, use Bearer token
+    //   const session = await supabase.auth.getSession()
+    //   if (session?.data?.session?.access_token) {
+    //     config.headers.Authorization = `Bearer ${session.data.session.access_token}`
+    //   }
+    // }
 
     return config
   },

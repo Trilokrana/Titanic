@@ -42,19 +42,23 @@ export default function ChooseInterests() {
   }
 
   const handleSubmit = async () => {
-    const res = await Axios.post("/api/auth/set-interests", {
-      INTERESTS: interests
-    }).then((res) => res.data)
-
-    if (!!res.error) {
-      console.log(res.error)
-      message.error(`${t(res.error.message)}`)
-    } else {
-      setCustomer({
-        ...customer,
+    try {
+      const res = await Axios.post("/api/v1/customer/auth/set-interests", {
         INTERESTS: interests
       })
-      router.push("/referral-source")
+
+      if (res.data?.success) {
+        setCustomer({
+          ...customer,
+          INTERESTS: interests
+        })
+        router.push("/referral-source")
+      } else {
+        message.error(res.data?.message || "Failed to update interests")
+      }
+    } catch (error: any) {
+      message.error(error.response?.data?.message || "An error occurred")
+      setIsSubmitting(false)
     }
   }
 

@@ -362,10 +362,10 @@ function AppWrapper({ children }: { children: React.ReactNode }) {
 
   const fetchCustomer = async (_user: User) => {
     try {
-      let res = await Axios.post("/api/customers/get")
+      let res = await Axios.get("/api/v1/customer/auth/get")
 
-      if (res.data?.ID) {
-        return res?.data
+      if (res.data?.success && res.data?.data?.ID) {
+        return res.data.data
       }
     } catch (error) {
       return null

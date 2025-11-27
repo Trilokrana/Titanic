@@ -32,22 +32,27 @@ export default function ChooseIndustry() {
   }
 
   const handleSubmit = async () => {
-    let res = await Axios.post("/api/auth/set-company-type", {
-      COMPANY_TYPE: selectedIndustry
-    }).then((res) => res.data)
-
-    if (!!res.error) {
-      message.error(`${t(res.error.message)}`)
-    } else {
-      setCustomer({
-        ...customer,
+    try {
+      let res = await Axios.post("/api/v1/customer/auth/set-company-type", {
         COMPANY_TYPE: selectedIndustry
       })
-      if (selectedIndustry?.includes("PUBLISHER/MEDIA_COMPANY")) {
-        router.push("/dashboard")
+
+      if (res.data?.success) {
+        setCustomer({
+          ...customer,
+          COMPANY_TYPE: selectedIndustry
+        })
+        if (selectedIndustry?.includes("PUBLISHER/MEDIA_COMPANY")) {
+          router.push("/dashboard")
+        } else {
+          router.push("/choose-budget")
+        }
       } else {
-        router.push("/choose-budget")
+        message.error(res.data?.message || "Failed to update company type")
       }
+    } catch (error: any) {
+      message.error(error.response?.data?.message || "An error occurred")
+      setIsSubmitting(false)
     }
   }
 
