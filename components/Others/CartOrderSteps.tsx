@@ -1,10 +1,12 @@
-import { ChevronUpIcon } from "@heroicons/react/24/outline";
-import { Collapse, Steps } from "antd";
-import { cn } from "@/utils/cn";
-import { useLocale, useTranslations }  from "next-intl";
-import React, { useState } from "react";
-import styled from "styled-components";
-import Button from "../Customized/Button";
+'use client'
+
+import { ChevronUpIcon } from "@heroicons/react/24/outline"
+import { Collapse, Steps } from "antd"
+import { cn } from "@/utils/cn"
+import { useTranslations } from "next-intl"
+import { useState } from "react"
+import styled from "styled-components"
+import Button from "../Customized/Button"
 
 const CustomCollapse = styled(Collapse)`
   background-color: white;
@@ -48,44 +50,43 @@ const StyledSteps = styled(Steps)`
 `;
 
 const CartOrderSteps = () => {
-  const { t, lang } = useTranslation("global");
-  const [collapseOpen, setCollapseOpen] = useState(false);
+  const t = useTranslations("Cart")
+  const [collapseOpen, setCollapseOpen] = useState(false)
 
   const handleCollapseChange = (key: any) => {
-    console.log(key);
-    setCollapseOpen(key.length > 0);
-  };
+    setCollapseOpen(key.length > 0)
+  }
 
   const STEPS = [
     {
-      title: t("Add a backlink to the shopping basket"),
+      title: t("stepAddBacklink"),
       status: "process",
       description: (
         <div
           dangerouslySetInnerHTML={{
-            __html: t("cart_steps_description_1"),
+            __html: t("stepsDescription1"),
           }}
         ></div>
       ),
     },
     {
-      title: t("Payment & customisation"),
+      title: t("stepPayment"),
       status: "process",
       description: (
         <div
           dangerouslySetInnerHTML={{
-            __html: t("cart_steps_description_2"),
+            __html: t("stepsDescription2"),
           }}
         ></div>
       ),
     },
     {
-      title: t("Order fulfilment"),
+      title: t("stepFulfillment"),
       status: "process",
       description: (
         <div
           dangerouslySetInnerHTML={{
-            __html: t("cart_steps_description_3"),
+            __html: t("stepsDescription3"),
           }}
         ></div>
       ),
@@ -104,9 +105,10 @@ const CartOrderSteps = () => {
             <Button
               icon={
                 <ChevronUpIcon
-                  className={cn("h-[16px] w-[16px] transition-all rotate-0", {
-                    "!rotate-180": !collapseOpen,
-                  })}
+                  className={cn(
+                    "h-[16px] w-[16px] transition-all",
+                    collapseOpen ? "rotate-0" : "rotate-180!"
+                  )}
                 />
               }
               className="h-[40px] w-[40px] min-w-[40px]"
@@ -117,7 +119,7 @@ const CartOrderSteps = () => {
             <div className="flex gap-[16px]">
               <div className="flex-1">
                 <p className="text-[16px] leading-22 text-gray-700 font-semibold">
-                  {t("Ordering Process Details")}
+                  {t("stepsDetailsTitle")}
                 </p>
               </div>
             </div>
@@ -125,18 +127,16 @@ const CartOrderSteps = () => {
         >
           <div className="text-[#354252]">
             <div className="font-semibold text-24 leading-[38px] mb-[10px]">
-              {t("Backlink order steps")}
+              {t("stepsTitle")}
             </div>
             {/* @ts-ignore */}
             <StyledSteps direction="vertical" size="small" items={STEPS} />
             <div>
               <div className="font-semibold text-[24px] leading-[38px]">
-                {t("Do you have any questions?")}
+                {t("questionsTitle")}
               </div>
               <div className="leading-[22px] text-14 mt-2">
-                {t(
-                  "Feel free to contact us via live chat or by phone - we will be happy to help you find the best backlinks for your project!"
-                )}
+                {t("stepsContact")}
               </div>
               <div className="flex gap-[16px] mt-4">
                 <a href="tel:+49022237960039" className="w-full">

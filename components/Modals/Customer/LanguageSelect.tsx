@@ -16,9 +16,9 @@ export default function LanguageSelect() {
   const params = useSearchParams()
 
   const handleLanguageChange = async (newLang: string) => {
-    // await Axios.post("/api/settings/change-language", {
-    //   LANGUAGE: newLang
-    // }).catch((err) => console.error(err))
+    await Axios.post("/api/settings/change-language", {
+      LANGUAGE: newLang
+    }).catch((err) => console.error(err))
     console.log(newLang)
     startTransition(() => {
       router.replace(
@@ -33,12 +33,10 @@ export default function LanguageSelect() {
 
   return (
     <Select
-      value={locale} // ✅ Pass the string 'en' or 'de' here
+      value={locale}
       onChange={handleLanguageChange}
       size={"large"}
       suffixIcon={<LanguageIcon className="h-[24px] w-[24px]" />}
-      className="min-w-[120px]" // Optional: ensures width for text
-      disabled={isPending}
     >
       <Select.Option value="de">
         <span className="mr-3">Deutsch</span>

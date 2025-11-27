@@ -41,7 +41,7 @@ export default function EmailPasswordVerify() {
     let user_email = localStorage.getItem("user_email");
 
     try {
-      let res = await Axios.post("/api/v1/customer/auth/forgot-password", {
+      let res = await Axios.post("/api/auth/forgot-password", {
         email: user_email,
       });
 
@@ -58,9 +58,9 @@ export default function EmailPasswordVerify() {
   useEffect(() => {
     let user_email = localStorage.getItem("user_email");
 
-    // if (!!!user_email) {
-    //   Router.push("/register");
-    // }
+    if (!!!user_email) {
+      Router.push("/register");
+    }
   }, []);
 
   return (

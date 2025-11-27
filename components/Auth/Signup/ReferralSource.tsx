@@ -56,7 +56,7 @@ export default function ReferralSource() {
         OTHER_SOURCE: sources.includes("OTHER") ? otherText : null
       }
 
-      const res = await Axios.post("/api/v1/customer/auth/set-referral-source", payload)
+      const res = await Axios.post("/api/auth/set-referral-source", payload)
 
       if (res.data?.success) {
         setCustomer({

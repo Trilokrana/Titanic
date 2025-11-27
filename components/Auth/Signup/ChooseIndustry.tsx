@@ -33,7 +33,7 @@ export default function ChooseIndustry() {
 
   const handleSubmit = async () => {
     try {
-      let res = await Axios.post("/api/v1/customer/auth/set-company-type", {
+      let res = await Axios.post("/api/auth/set-company-type", {
         COMPANY_TYPE: selectedIndustry
       })
 

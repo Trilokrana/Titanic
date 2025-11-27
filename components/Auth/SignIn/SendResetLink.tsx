@@ -16,7 +16,7 @@ export default function SendResetLink() {
 
   const handleSubmit = async (values: any, { resetForm }: any) => {
     try {
-      let res = await Axios.post("/api/v1/customer/auth/forgot-password", {
+      let res = await Axios.post("/api/auth/forgot-password", {
         email: values.email,
       });
 

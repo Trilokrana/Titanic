@@ -362,7 +362,7 @@ function AppWrapper({ children }: { children: React.ReactNode }) {
 
   const fetchCustomer = async (_user: User) => {
     try {
-      let res = await Axios.get("/api/v1/customer/auth/get")
+      let res = await Axios.get("/api/auth/get")
 
       if (res.data?.success && res.data?.data?.ID) {
         return res.data.data
@@ -385,7 +385,7 @@ function AppWrapper({ children }: { children: React.ReactNode }) {
   }
 
   const fetchCart = async () => {
-    let res = await Axios.post("/api/v2/cart/get")
+    let res = await Axios.get("/api/v2/cart/get")
 
     if (res.data?.ID) {
       setCart(res.data)
@@ -393,7 +393,7 @@ function AppWrapper({ children }: { children: React.ReactNode }) {
   }
 
   const refreshCart = async () => {
-    let res = await Axios.post("/api/v2/cart/get")
+    let res = await Axios.get("/api/v2/cart/get")
 
     if (res.data?.ID) {
       setCart(res.data)
@@ -715,11 +715,11 @@ function AppWrapper({ children }: { children: React.ReactNode }) {
             setExtendedSidebar,
           }}
         >
-          {/* {loading ? (
+          {loading ? (
             <LoadingScreen />
-          ) : ( */}
+          ) : (
             <AutoLayout>{children}</AutoLayout>
-          {/* )} */}
+          )}
         </SharedContext.Provider>
       </ConfigProvider>
       {/* <Analytics /> */}

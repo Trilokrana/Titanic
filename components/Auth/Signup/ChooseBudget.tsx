@@ -67,7 +67,7 @@ export default function ChooseBudget() {
 
   const handleSubmit = async () => {
     try {
-      let res = await Axios.post("/api/v1/customer/auth/set-budget", {
+      let res = await Axios.post("/api/auth/set-budget", {
         BUDGET: budgetVal
       })
 

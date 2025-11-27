@@ -42,7 +42,7 @@ export default function EmailVerify({}: EmailVerifyProps) {
 
     if (!!user_email) {
       try {
-        await Axios.post("/api/v1/customer/auth/resend-email", {
+        await Axios.post("/api/auth/resend-email", {
           email: user_email,
         });
         message.success(`${t("EMAIL_SENT")}`);

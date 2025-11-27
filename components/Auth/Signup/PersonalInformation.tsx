@@ -48,7 +48,7 @@ export default function PersonalInformation() {
 
   const SaveCustomer = async (values: any) => {
     try {
-      let res = await Axios.post("/api/v1/customer/auth/set-information", {
+      let res = await Axios.post("/api/auth/set-information", {
         ...values
       })
 

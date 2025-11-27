@@ -29,7 +29,7 @@ export default function ContentSubFilters({
   onDateFilter,
 }: ContentSubFiltersProps) {
   const { customer } = useShared();
-  const { t } = useTranslation("global");
+  const t = useTranslations("global");
   const router = useRouter();
 
   const [loading, setLoading] = useState(true);

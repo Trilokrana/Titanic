@@ -288,12 +288,18 @@ export default function ProductsTable({
   const [statFilters, setStatFilters] = useState<IStateRange[]>(
     getInitialStatFilters()
   );
+  const normalizeTypeFilter = (value: any) => {
+    if (Array.isArray(value)) {
+      return value[0] ?? ""
+    }
+    return typeof value === "string" ? value : ""
+  }
   const [filters, setFilters] = useState({
     CATEGORY: [] as string[],
     LANGUAGE: [] as string[],
     COUNTRY: [] as string[],
     TREND: [] as string[],
-    TYPE: [] as string[],
+    TYPE: "",
     TLD: [] as string[],
     EXPLICIT_CATEGORY: [] as string[],
   });
@@ -420,7 +426,7 @@ export default function ProductsTable({
       countries: preset.COUNTRY ?? [],
       tlds: preset.TLD ?? [],
       trends: preset.TREND ?? [],
-      types: preset.TYPE ?? [],
+      types: normalizeTypeFilter(preset.TYPE ?? ""),
       priceRange: {
         max: preset.PRICE_MAX ?? null,
         min: preset.PRICE_MIN ?? null,
@@ -487,7 +493,10 @@ export default function ProductsTable({
   };
 
   const handleFiltersChange = (field: string) => (values: any) => {
-    const _newFilters = { ...filters, [field]: values };
+    const _newFilters = {
+      ...filters,
+      [field]: field === "TYPE" ? normalizeTypeFilter(values) : values,
+    };
     page.current = 1;
     setFilters(_newFilters);
   };
@@ -529,7 +538,7 @@ export default function ProductsTable({
       COUNTRY: [],
       TLD: [],
       TREND: [],
-      TYPE: [],
+      TYPE: "",
       EXPLICIT_CATEGORY: [],
     });
   };
@@ -611,7 +620,7 @@ export default function ProductsTable({
         countries: filters.COUNTRY,
         languages: filters.LANGUAGE,
         trends: filters.TREND,
-        types: filters.TYPE,
+        types: normalizeTypeFilter(filters.TYPE),
         tlds: filters.TLD,
         statFilters,
         priceRange,
@@ -624,7 +633,7 @@ export default function ProductsTable({
 
       const response = await Axios.post("/api/v2/backlinks/get", dataToSend);
       const { data, error, count } = response.data;
-
+console.log({response})
       if (error) {
         throw new Error(
           error.message || "An error occurred while fetching data."

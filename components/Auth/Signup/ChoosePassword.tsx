@@ -44,7 +44,7 @@ export default function ChoosePassword() {
     }
 
     try {
-      let res = await Axios.post("/api/v1/customer/auth/set-password", values)
+      let res = await Axios.post("/api/auth/set-password", values)
 
       if (res.data?.success) {
         // Continue with password update

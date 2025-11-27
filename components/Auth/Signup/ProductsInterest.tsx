@@ -43,7 +43,7 @@ export default function ChooseInterests() {
 
   const handleSubmit = async () => {
     try {
-      const res = await Axios.post("/api/v1/customer/auth/set-interests", {
+      const res = await Axios.post("/api/auth/set-interests", {
         INTERESTS: interests
       })
 

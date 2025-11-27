@@ -48,7 +48,7 @@ export default function SignIn() {
     }
 
     try {
-      const response = await Axios.post("/api/v1/customer/auth/login", values)
+      const response = await Axios.post("/api/auth/login", values)
 
       if (!response.data?.success || !response.data?.data) {
         return message.error(response.data?.message ?? "Invalid credentials")

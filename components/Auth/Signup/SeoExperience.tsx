@@ -48,7 +48,7 @@ export default function SeoExperience() {
 
   const handleSubmit = async () => {
     try {
-      let res = await Axios.post("/api/v1/customer/auth/set-experience", {
+      let res = await Axios.post("/api/auth/set-experience", {
         SEO_KNOWLEDGE: knowledgeLevel,
         SEO_TOOLS_USED: toolsUsed
       })

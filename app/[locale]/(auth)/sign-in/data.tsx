@@ -13,45 +13,48 @@ export default function SignInPage() {
 
   return (
     <div>
-      <BasicMeta title="Einloggen bei Linkbroker" url="/sign-in" />
+    <BasicMeta title="Einloggen bei Linkbroker" url="/sign-in" />
 
-      <Link href={lang === "de" ? "https://linkbroker.de" : "https://linkbroker.io"}>
-        <div className="flex h-[60px] items-center justify-center bg-[#1A2742] md:h-[95px]">
-          <img src="/assets/svg/logo-text.svg" alt="" className="h-[20px]" />
-        </div>
-      </Link>
+    <Link
+      href={lang === "de" ? "https://linkbroker.de" : "https://linkbroker.io"}
+    >
+      <div className="h-[60px] md:h-[95px] bg-[#1A2742] flex justify-center items-center">
+        <img src="/assets/svg/logo-text.svg" alt="" className="h-[20px]" />
+      </div>
+    </Link>
 
-      <ErrorBanner />
+    <ErrorBanner />
 
-      <div className="relative flex h-[calc(100vh-95px)] min-h-[800px] w-screen flex-col items-center justify-center pb-[40px]">
-        <SignIn />
+    <div className="h-[calc(100vh-95px)] min-h-[800px] pb-[40px] w-screen flex flex-col justify-center items-center relative">
+      <SignIn />
 
-        <div className="mt-[40px] flex items-center gap-3 md:absolute md:top-10 md:right-10 md:mt-0">
-          <LanguageSelect />
-        </div>
-        <div className="mt-[20px] mb-[15px] flex w-full flex-col justify-center whitespace-nowrap md:absolute md:bottom-[20px] md:left-[50%] md:mb-0 md:translate-x-[-50%]">
-          <a
-            href="mailto:support@linkbroker.de"
-            className="text-14 mb-[10px] flex h-[20px] items-center justify-center gap-2 text-[#4C4CC3] hover:opacity-80 md:hidden">
-            <MailIcon className="h-[16px] w-[16px] stroke-[#4C4CC3]" />
-            <span>support@linkbroker.de</span>
+      <div className="md:absolute mt-[40px] md:mt-0 md:top-10 md:right-10 gap-3 flex items-center">
+        <LanguageSelect />
+      </div>
+      <div className="w-full mb-[15px] md:mb-0 mt-[20px] whitespace-nowrap md:absolute md:bottom-[20px] md:left-[50%] md:translate-x-[-50%] flex flex-col justify-center">
+        <a
+          href="mailto:support@linkbroker.de"
+          className="md:hidden mb-[10px] h-[20px] text-14 text-[#4C4CC3] flex justify-center items-center gap-2 hover:opacity-80"
+        >
+          <MailIcon className="h-[16px] w-[16px] stroke-[#4C4CC3]" />
+          <span>support@linkbroker.de</span>
+        </a>
+
+        <div className="text-center text-14 md:text-16">
+          <a href={getLink("Imprint", lang)} className="hover:text-[#4C4CC3]">
+            {t("Imprint")}
           </a>
-
-          <div className="text-14 md:text-16 text-center">
-            <a href={getLink("Imprint", lang)} className="hover:text-[#4C4CC3]">
-              {t("Imprint")}
-            </a>
-            {" | "}
-            <a href={getLink("Privacy", lang)} className="hover:text-[#4C4CC3]">
-              {t("Privacy")}
-            </a>
-            {" | "}
-            <a href={getLink("TC", lang)} className="hover:text-[#4C4CC3]">
-              {t("T&C")}
-            </a>
-          </div>
+          {" | "}
+          <a href={getLink("Privacy", lang)} className="hover:text-[#4C4CC3]">
+            {t("Privacy")}
+          </a>
+          {" | "}
+          <a href={getLink("TC", lang)} className="hover:text-[#4C4CC3]">
+            {t("T&C")}
+          </a>
         </div>
       </div>
     </div>
+  </div>
   )
 }
