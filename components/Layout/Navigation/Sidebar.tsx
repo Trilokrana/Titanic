@@ -89,11 +89,17 @@ const SidebarLink: React.FC<SidebarLinkProps> = React.memo(
         </div>
       </div>
     )
-    return (
+    return badge ? (
+      <Badge.Ribbon text={badge}>
+        <Link href={href} onClick={onClick}>
+          {linkContent}
+        </Link>
+      </Badge.Ribbon>
+    ) : (
       <Link href={href} onClick={onClick}>
-        {badge ? <Badge.Ribbon text={badge}>{linkContent}</Badge.Ribbon> : linkContent}
+        {linkContent}
       </Link>
-    )
+    );
   }
 )
 
