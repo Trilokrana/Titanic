@@ -33,7 +33,7 @@ export default async function LocaleLayout({
   const themeKey = (cookieStore.get("linkbroker-theme")?.value ?? "light") as ThemeKey
 
   return (
-    <html lang={locale} className={themeKey} suppressHydrationWarning>
+    <html lang={locale} className={`${themeKey} ${euclidCircular.variable}`} suppressHydrationWarning>
       <head>
         <script
           dangerouslySetInnerHTML={{

@@ -59,23 +59,27 @@ export default function ThemeProvider({
     setAntdThemeConfig(getThemeFromCSS(themeKey))
   }, [themeKey, isMounted])
 
-  const mergedAntdTheme = useMemo(
-    () => ({ ...antdThemeConfig, hashed: false, cssVar: true }),
-    [antdThemeConfig]
-  )
+  const mergedAntdTheme = useMemo(() => {
+    // Merge theme config with component overrides
+    // cssVar: true enables CSS variable support for Ant Design
+    // hashed: false prevents class name hashing for better debugging
+    return {
+      ...antdThemeConfig,
+      hashed: false,
+      cssVar: true,
+      components: {
+        Button: {
+          boxShadow: "none",
+          defaultShadow: "none"
+        },
+        ...antdThemeConfig.components
+      }
+    }
+  }, [antdThemeConfig])
 
   return (
     <ThemeContext.Provider value={{ themeKey, setThemeKey, options: THEME_OPTIONS }}>
-      <ConfigProvider
-        theme={{
-          components: {
-            Button: {
-              boxShadow: "none",
-              defaultShadow: "none"
-            }
-          },
-          ...mergedAntdTheme
-        }}>
+      <ConfigProvider theme={mergedAntdTheme}>
         {children}
       </ConfigProvider>
     </ThemeContext.Provider>

@@ -22,10 +22,9 @@ import {
   Checkbox
 } from "antd"
 import { useFormik } from "formik"
-import { useLocale, useLocale, useTranslations } from "next-intl"
+import { useLocale,  useTranslations } from "next-intl"
 import React, { useEffect, useState } from "react"
 import styled from "styled-components"
-// @ts-ignore
 import { v4 as uuidv4 } from "uuid"
 import * as Yup from "yup"
 
