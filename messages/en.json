@@ -827,7 +827,12 @@
     "Excellent": "Excellent",
     "Linkbuilding": "Linkbuilding",
     "Digital PR": "Digital PR",
-    "Other services": "Other services"
+    "Other services": "Other services",
+    "Personal information": "Personal information",
+    "Billing": "Billing",
+    "Balance": "Balance",
+    "Language": "Language",
+    "Notifications": "Notifications"
   },
   "NavBar": {
     "Dashbaord": "Dashboard",
@@ -856,7 +861,11 @@
     "Password": "Password",
     "Confirm Password": "Confirm Password",
     "Company": "Company",
-    "Address": "Address"
+    "Address": "Address",
+    "This field is mandatory": "This field is mandatory",
+    "Please enter a valid email": "Please enter a valid email",
+    "Emails do not match": "Emails do not match",
+    "The passwords do not match": "The passwords do not match"
   },
   "billing": {
     "Billing": "Billing",

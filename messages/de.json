@@ -864,7 +864,11 @@
     "Confirm Password": "Passwort bestätigen",
     "Password": "Passwort",
     "Company": "Firma",
-    "Address": "Adresse"
+    "Address": "Adresse",
+    "This field is mandatory": "Dieses Feld ist Pflicht",
+    "Please enter a valid email": "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
+    "Emails do not match": "E-Mails stimmen nicht überein",
+    "The passwords do not match": "Die Passwörter stimmen nicht überein"
   },
   "billing": {
     "Billing": "Abrechnung",

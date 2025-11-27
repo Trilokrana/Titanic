@@ -45,7 +45,7 @@ export default function Balance() {
           </div>
 
           <div className="p-[24px]">
-            <div className="h-[40px] rounded-[8px] border border-[#EEF0F3] flex items-center">
+            <div className="h-[40px] rounded-[8px] border border-[#EEF0F3] flex items-center mb-4">
               <div className="px-[12px] h-full w-[95px] border-r border-[#EEF0F3] text-14 text-content font-semibold flex items-center">
                 {t("Amount")}
               </div>

@@ -23,7 +23,7 @@ export const AdminAddLearningContentSchema = Yup.object().shape({
 
 export const AdminCreateIntAccSchema = Yup.object({
   EMAIL: Yup.string()
-    .email("Please enter a valid email.")
+    .email("Please enter a valid email")
     .required("This field is mandatory"),
   FNAME: Yup.string().required("This field is mandatory"),
   PASSWORD: Yup.string()

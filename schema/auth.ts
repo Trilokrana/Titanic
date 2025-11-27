@@ -3,7 +3,7 @@ import * as Yup from "yup";
 
 export const CreateAccountSchema = Yup.object({
   email: Yup.string()
-    .email("Please enter a valid email.")
+    .email("Please enter a valid email")
     .required("This field is mandatory")
     .test({
       message:
@@ -17,7 +17,7 @@ export const CreateAccountSchema = Yup.object({
 
 export const ChangeEmailSchema = Yup.object({
   new_email: Yup.string()
-    .email("Please enter a valid email.")
+    .email("Please enter a valid email")
     .required("This field is mandatory"),
   repeat_new_email: Yup.string()
     .required("This field is mandatory")
@@ -44,7 +44,7 @@ export const CompleteRegistrationSchema = Yup.object({
 
 export const SignInSchema = Yup.object({
   email: Yup.string()
-    .email("Please enter a valid email.")
+    .email("Please enter a valid email")
     .required("This field is mandatory"),
   password: Yup.string().required("This field is mandatory"),
 });

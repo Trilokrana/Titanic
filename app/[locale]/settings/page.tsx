@@ -130,7 +130,7 @@ export default function Settings() {
             {t("Personal Information")}
           </div>
 
-          {initialData?.ID && (
+          {!initialData?.ID && (
             <Formik
               initialValues={initialData}
               onSubmit={handlePersonalDetailsSubmit}
