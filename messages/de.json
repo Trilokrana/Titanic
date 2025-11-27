@@ -405,4 +405,105 @@
     "Try it now!": "Jetzt ausprobieren!",
      "Special Topic Deals": "Angebote zu speziellen Themen"
 }
+,
+"settings":{
+
+  "Personal information": "Persönliche Informationen",
+  "Personal Information": "Persönliche Informationen",
+  "Personal data": "Persönliche Daten",
+  "Account": "Konto",
+  "Change email address": "E-Mail Adresse ändern",
+  "Change password": "Passwort ändern",
+  "New e-mail address": "Neue E-Mail Adresse",
+  "Save": "Speichern",
+   "Repeat new e-mail address": "Neue E-Mail Adresse wiederholen",
+  "Current password": "Aktuelles Passwort",
+  "New password": "Neues Passwort",
+  "Confirm Password": "Passwort bestätigen",
+  "Password": "Passwort",
+  "Company": "Firma",
+  "Address": "Adresse"
+ 
+
+
+},
+"billing":{
+  "Billing": "Abrechnung",
+  "Invalid email address": "Ungültige E-Mail-Adresse",
+  "Invoice email": "Rechnungs-E-Mail",
+  "Save": "Speichern",
+  "Information": "Informationen",
+  "Invoices": "Rechnungen",
+  "Search by order ID": "Suche nach Bestell-ID",
+  "Download by date": "Nach Datum herunterladen",
+  "Bulk Download": "Massendownload",
+  "of": "von",
+  "Use the search function to quickly find the right invoice": "Verwenden Sie die Suchfunktion, um die richtige Rechnung schnell zu finden",
+  "Download individual invoices or multiple at once via bulk download": "Laden Sie einzelne Rechnungen oder mehrere auf einmal über den Massendownload herunter",
+  "Add an additional email address to automatically forward invoices to your accounting team": "Fügen Sie eine zusätzliche E-Mail-Adresse hinzu, um Rechnungen automatisch an Ihre Buchhaltung weiterzuleiten",
+  "Download Invoices": "Rechnungen herunterladen",
+  "Close": "Schließen",
+  "No invoices found": "Keine Rechnungen gefunden",
+  "Select date range": "Datumsbereich auswählen",
+  "Download": "Herunterladen",
+  "download_description": "Wählen Sie einen Datumsbereich, um die Rechnungen herunterzuladen. Zahlungen in diesem Zeitraum werden heruntergeladen!",
+  "Cancel": "Abbrechen"
+
+},
+"invoice_table": {
+  "Date": "Datum",
+  "Items": "Artikel",
+  "Product": "Produkt",
+  "Amount": "Betrag",
+  "Invoice": "Rechnung",
+  "Download": "Herunterladen",
+  "Invoice ID": "Rechnungs-ID",
+  "Related Orders": "Zugehörige Bestellungen",
+  "Related Products": "Zugehörige Produkte",
+  "Digital PR": "Digital PR",
+  "Link Package": "Linkpaket",
+  "Forumlink": "Forenlink"
+},
+"pagination": {
+  "Previous Page": "Vorherige Seite",
+  "Next Page": "Nächste Seite"
+},
+"balance": {
+  "Balance": "Guthaben",
+  "Balance Account": "Guthabenkonto",
+  "Amount": "Betrag",
+  "Withdraw balance": "Guthaben auszahlen",
+  "Information": "Informationen",
+  "info_withdraw_anytime": "Du kannst dein Guthaben jederzeit auszahlen lassen, ab einem Euro",
+  "info_payout_speed": "Die Auszahlung wird sofort ausgelöst, das Geld ist in 24 Stunden bei dir",
+  "info_stripe_secure": "Sichere und zuverlässige Zahlungsabwicklung durch den Marktführer Stripe",
+  "info_net_amounts": "Alle angezeigten Beträge sind Nettobeträge.",
+  "Withdrawal": "Auszahlung",
+  "Withdraw": "Auszahlen",
+  "Close": "Schließen",
+  "Open balance sheet": "Bilanz öffnen",
+  "Current balance": "Aktuelles Guthaben",
+  "withdraw_success": "Auszahlung erfolgreich!",
+  "confirm_withdraw_question": "Möchten Sie Ihr Guthaben wirklich auszahlen lassen?",
+  "withdraw_warning": "Es kann bis zu 48 Stunden dauern, bis die Zahlung eintrifft!",
+  "SOMETHING_WRONG": "Etwas ist schief gelaufen",
+  "Search": "Suche"
+},
+"transaction_table": {
+  "Date": "Datum",
+  "Type": "Typ",
+  "Amount": "Betrag",
+  "Status": "Status",
+  "Reference": "Referenz",
+  "Completed": "Abgeschlossen",
+  "Pending": "Ausstehend",
+  "Withdrawn": "Ausgezahlt",
+  "Deposit": "Einzahlung",
+  "Withdrawal": "Auszahlung",
+  "No transactions found": "Keine Transaktionen gefunden",
+  "Related Order": "Zugehörige Bestellung",
+  "Transaction": "Transaktion",
+  "Notes": "Notizen",
+  "New balance": "Neues Guthaben"
+}
 }

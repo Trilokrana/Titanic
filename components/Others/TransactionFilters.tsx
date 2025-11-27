@@ -1,8 +1,9 @@
 import { EuroCircleIcon, SearchIcon } from "@/components/Icons"
-import useTranslation from "next-translate/useTranslation"
+//import useTranslation from "next-translate/useTranslation"
 import Input from "../Customized/Input"
 import Button from "../Customized/Button"
 import { useShared } from "@/context/SharedContext"
+import { useTranslations } from "next-intl"
 
 interface TransactionFiltersProps {
   searchKeyword: string
@@ -17,7 +18,7 @@ export default function TransactionFilters({
   adminView,
   onManageBalanceClick
 }: TransactionFiltersProps) {
-  const t = useTranslations("")
+  const t = useTranslations("balance")
   const { user, internalUser } = useShared()
 
   return (

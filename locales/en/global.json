@@ -284,7 +284,7 @@
   "Nice to see you again!": "Nice to see you again!",
   "E-Mail Address": "E-Mail Address",
   "Work E-Mail Address": "Work E-Mail Address",
-  "Password": "Password",
+  
   "Forgot Password?": "Forgot Password?",
   "Don't have an account yet?": "Don't have an account yet?",
   "Register now!": "Register now!",
@@ -297,10 +297,10 @@
   "Create an account": "Create an account",
   "Choose password": "Choose password",
   "Choose a strong password": "Choose a strong password",
-  "Personal information": "Personal information",
+  
   "Select industry": "Select industry",
   "Choose what applies to you": "Choose what applies to you",
-  "Confirm password": "Confirm password",
+  
   "Repeat password": "Repeat password",
   "Password must have at least 8 characters": "Password must have at least 8 characters",
 
@@ -343,18 +343,12 @@
   "Your password has been reset successfully!": "Your password has been reset successfully!",
   "You can now log in with your new password": "You can now log in with your new password.",
   "Log in now!": "Log in now!",
-  "Personal data": "Personal data",
+ 
   "Balance Account": "Balance Account",
-  "Personal Information": "Personal Information",
-  "Save": "Save",
-  "Change email address": "Change email address",
-  "New e-mail address": "New e-mail address",
-  "Repeat new e-mail address": "Repeat new e-mail address",
-  "Change password": "Change password",
-  "Current password": "Current password",
-  "New password": "New password",
+  
+  
 
-  "Address": "Address",
+  
   "Technical problems reported": "Technical problems reported:",
   "The user experience may be affected at the moment We are on it": "The user experience may be affected at the moment. We are on it!",
   "General": "General",

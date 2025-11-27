@@ -119,7 +119,8 @@ const GetProductType: React.FC<{ orders: Order[] }> = ({ orders }) => {
 
 const GetProduct: React.FC<{ order: Order }> = ({ order }) => {
   let name;
-  const { t, lang } = useTranslation("global");
+  //const { t, lang } = useTranslations("global");
+  const t = useTranslations("invoice_table");
 
   if (order?.IS_PR_PRODUCT) {
     name = `${order.PRODUCT} - ${t("Digital PR")}`;
@@ -146,7 +147,9 @@ export default function InvoicesTable({
   selectedInvoices,
   setSelectedInvoices,
 }: InvoicesTableProps) {
-  const { t, lang } = useTranslation("global");
+  //const { t, lang } = useTranslation("global");
+  const t = useTranslations("invoice_table");
+  const lang = useLocale();
 
   const [expandedIndex, setExpandedIndex] = useState<number>(-1);
   const [invoiceId, setInvoiceId] = useState<string | null>(null);

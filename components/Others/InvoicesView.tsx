@@ -1,10 +1,11 @@
 import Axios from "@/utils/axios"
-import { Spinner } from "flowbite-react"
+//import { Spinner } from "flowbite-react"
+import { Spin } from "antd"
 import { useEffect, useState } from "react"
 import InvoicesTable from "../Tables/InvoicesTable"
 import Pagination from "../Customized/Pagination"
 import { formatCommas } from "@/utils/functions"
-import useTranslation from "next-translate/useTranslation"
+import { useTranslations } from "next-intl"
 import Input from "../Customized/Input"
 import { SearchIcon } from "../Icons"
 import Button from "../Customized/Button"
@@ -12,7 +13,7 @@ import { message } from "antd"
 import DownloadInvoiceModal from "../Modals/Customer/DownloadInvoiceModal"
 
 export default function InvoicesView() {
-  const t = useTranslations("")
+  const t = useTranslations("billing")
 
   const [loading, setLoading] = useState(true)
   const [search, setSearch] = useState("")
@@ -153,7 +154,7 @@ export default function InvoicesView() {
       <div>
         {loading ? (
           <div className="flex h-[200px] items-center justify-center">
-            <Spinner />
+            <Spin />
           </div>
         ) : (
           <div className="relative">

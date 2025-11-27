@@ -2,7 +2,7 @@ import { formatNumber } from "@/utils/functions";
 import { ArrowLeftIcon, ArrowRightIcon } from "@heroicons/react/20/solid";
 import { InputNumber } from "antd";
 import { cn } from "@/utils/cn";
-import {useTranslations} from "next-intl";
+import { useTranslations, useLocale } from "next-intl";
 import { useState } from "react";
 
 interface PaginationProps {
@@ -18,7 +18,8 @@ export default function Pagination({
   onPageChange,
   showJumper = false,
 }: PaginationProps) {
-  const { t, lang } = useTranslation("global");
+  const t = useTranslations("pagination");
+  const lang = useLocale();
 
   const [jumpToPage, setJumpToPage] = useState<null | number>(null);
 
