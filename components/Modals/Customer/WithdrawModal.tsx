@@ -15,7 +15,7 @@ export default function WithdrawBalanceModal({
   onDone,
   ...props
 }: WithdrawBalanceModalProps) {
-  const t = useTranslations("Dashboard");
+  const t = useTranslations("balance");
   const lang = useLocale();
   const { customer, setCustomer } = useShared();
 
@@ -91,7 +91,7 @@ export default function WithdrawBalanceModal({
       onOk={handleOk}
     >
       <div className="mb-[20px] text-14 text-content">
-        {t("Are you sure you want to withdraw your balance?")}
+        {t("confirm_withdraw_question")}
       </div>
 
       <div className="bg-white border border-[#EEF0F3] rounded-[8px]">
@@ -116,7 +116,7 @@ export default function WithdrawBalanceModal({
       </div>
 
       <div className="mt-[20px] text-14 text-[#B42318]">
-        {t("It can take up to 48 hours, until the payment arrives!")}
+        {t("withdraw_warning")}
       </div>
     </Modal>
   );

@@ -350,7 +350,7 @@
 
   "Choose password": "Passwort wählen",
   "Choose a strong password": "Wähle ein starkes Passwort",
-  "Personal information": "Persönliche Informationen",
+  
   "Information": "Informationen",
 
   "Select industry": "Branche wählen",
@@ -397,18 +397,11 @@
   "The page no longer exists": "Die Seite, die du suchst, existiert leider nicht mehr.",
 
 
-  "Personal data": "Persönliche Daten",
+  
   "Balance Account": "Guthabenkonto",
-  "Personal Information": "Persönliche Informationen",
-  "Save": "Speichern",
-  "Change email address": "E-Mail Adresse ändern",
-  "New e-mail address": "Neue E-Mail Adresse",
-  "Repeat new e-mail address": "Neue E-Mail Adresse wiederholen",
-  "Change password": "Passwort ändern",
-  "Current password": "Aktuelles Passwort",
-  "New password": "Neues Passwort",
-  "Confirm Password": "Passwort bestätigen",
-  "Address": "Adresse",
+  
+  
+  
   "Technical problems reported": " Technische Probleme gemeldet:",
   "The user experience may be affected at the moment We are on it": "Das Nutzererlebnis kann momentan beeinflusst sein. Wir sind dran!",
 
@@ -2428,7 +2421,7 @@
   "Order Status Notifications": "Bestellstatus-Benachrichtigungen",
   "Content & Publisher Notifications": "Inhalt & Publisher-Benachrichtigungen",
   "Subscription & General Updates": "Abo & Sonstige Updates",
-  "Billing": "Abrechnung",
+  
   "Invoice email": "Abrechnungs-E-Mails",
   "Search by order ID": "Suche nach Bestell-ID",
   "Bulk Download": "Auswahl herunterladen",

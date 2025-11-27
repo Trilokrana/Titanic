@@ -1,9 +1,10 @@
 import { IBalanceTransaction } from "@/types/balance";
 import Axios from "@/utils/axios";
-import { Spinner } from "flowbite-react";
+//import { Spinner } from "flowbite-react";
 import { useEffect, useState } from "react";
 import TransactionTable from "../Tables/TransactionTable";
 import TransactionFilters from "./TransactionFilters";
+import { Spin } from "antd";
 
 interface TransactionsViewProps {}
 
@@ -59,9 +60,9 @@ export default function TransactionsView({}: TransactionsViewProps) {
       </div>
 
       <div>
-        {loading ? (
+        {!loading ? (
           <div className="h-[200px] flex justify-center items-center">
-            <Spinner />
+            <Spin />
           </div>
         ) : (
           <div className="relative">

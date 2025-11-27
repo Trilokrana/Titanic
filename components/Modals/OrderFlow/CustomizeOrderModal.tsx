@@ -1,3 +1,6 @@
+
+
+
 import {
   AiBadgeIcon,
   AiGenerateIcon,
@@ -14,7 +17,7 @@ import supabase from "@/utils/supabase"
 import { cn } from "@/utils/cn";
 import { Checkbox, ModalProps } from "flowbite-react"
 import { ErrorMessage, Field, Form, Formik } from "formik"
-import  { useTranslations } from "next-intl"
+import { useLocale, useTranslations } from "next-intl"
 import { useState } from "react"
 import Datepicker from "react-tailwindcss-datepicker"
 import styled from "styled-components"
@@ -45,7 +48,9 @@ interface CustomizeOrderModalProps extends ModalProps {
 const defaultValue = new Date()
 
 const TOPIC_CONTENT = () => {
-  const { t, lang } = useTranslation("global")
+  const t = useTranslations("global")
+  const lang = useLocale()
+
 
   const topics = [
     {
@@ -132,7 +137,9 @@ export default function CustomizeOrderModal({
   onCustomizeComplete,
   ...props
 }: CustomizeOrderModalProps) {
-  const { t, lang } = useTranslation("global")
+  const t = useTranslations("global")
+  const lang = useLocale()
+
   const [autoAnchorText, setAutoAnchorText] = useState(false)
   const [previousAnkerVal, setPreviousAnkerVal] = useState("")
   const [uploadTextContent, setUploadTextContent] = useState(false)
@@ -409,7 +416,7 @@ export default function CustomizeOrderModal({
                       <Checkbox
                         name="UPLOAD_FILE"
                         checked={uploadTextContent}
-                        onChange={(e) => setFieldValue("UPLOAD_FILE", e.target.checked)}
+                        onChange={(e :any) => setFieldValue("UPLOAD_FILE", e.target.checked)}
                         className="bg-white"
                         theme={{
                           root: {
@@ -550,7 +557,7 @@ export default function CustomizeOrderModal({
                           onChange={() => setFieldValue("ARTICLE_HEADLINE", item)}
                           className={cn(
                             values?.ARTICLE_HEADLINE !== item &&
-                              "bg-[#E9F4FE] font-medium text-[#0F48BA]"
+                            "bg-[#E9F4FE] font-medium text-[#0F48BA]"
                           )}
                           onClick={() => setFieldValue("ARTICLE_HEADLINE", item)}>
                           {item}
@@ -771,19 +778,18 @@ export default function CustomizeOrderModal({
                           toggleIcon={() => <></>}
                           displayFormat={`${moment(value?.startDate).format(
                             "DD"
-                          )}.-${moment(value?.endDate).format("DD")}..${
-                            moment(value?.startDate).format("MM") ===
+                          )}.-${moment(value?.endDate).format("DD")}..${moment(value?.startDate).format("MM") ===
                             moment(value?.endDate).format("MM")
-                              ? moment(value?.endDate).format("MM") // Same month, just show the month once
-                              : moment(value?.endDate).format("MM") // Different months, show only the end month with double dots
-                          }.${moment(value?.endDate).format("YYYY")}`}
+                            ? moment(value?.endDate).format("MM") // Same month, just show the month once
+                            : moment(value?.endDate).format("MM") // Different months, show only the end month with double dots
+                            }.${moment(value?.endDate).format("YYYY")}`}
                           minDate={
                             new Date().getDay() > 2 // Check if the day is after Tuesday (Tuesday = 2)
                               ? startOfWeek(new Date(), {
-                                  weekStartsOn: 0,
-                                  // @ts-ignore
-                                  next: true
-                                }) // Set minDate to start of next week
+                                weekStartsOn: 0,
+                                // @ts-ignore
+                                next: true
+                              }) // Set minDate to start of next week
                               : new Date() // Otherwise, today is valid
                           }
                         />

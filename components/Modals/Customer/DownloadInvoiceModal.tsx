@@ -3,12 +3,12 @@ import { message, ModalProps, Input, DatePicker } from "antd"
 import React, { useEffect, useState } from "react"
 import Modal from "../../Customized/Modal"
 import moment from "moment"
-import  { useTranslations } from "next-intl"
+import { useTranslations } from "next-intl"
 
 const { RangePicker } = DatePicker
 
 export default function DownloadInvoiceModal({ ...props }: ModalProps) {
-  const t = useTranslations("Dashboard")
+  const t = useTranslations("billing")
   const [fetching, setFetching] = useState(false)
   const [dateRange, setDateRange] = useState<[string, string] | null>(null)
 
@@ -86,8 +86,7 @@ export default function DownloadInvoiceModal({ ...props }: ModalProps) {
       okText={t("Download")}
       cancelText={t("Cancel")}>
       <div className="mb-[20px]">
-        {t(
-          "Select a date range to download the invoices. The payments which are done withing this date range will be downloaded!"
+        {t("download_description"
         )}
       </div>
       <RangePicker
