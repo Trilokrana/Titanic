@@ -53,7 +53,7 @@ const CustomModal = styled(AntModal)`
 `
 
 export default function Modal(props: ModalProps) {
-  const t = useTranslations("Dashboard")
+  const t = useTranslations("billing")
 
   return (
     <CustomModal
