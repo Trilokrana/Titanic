@@ -12,7 +12,7 @@ import Axios from "@/utils/axios"
 import { loadStripe } from "@stripe/stripe-js"
 import { Checkbox, Divider, message, ModalProps } from "antd"
 import { cn } from "@/utils/cn";
-import  { useTranslations } from "next-intl"
+import { useTranslations } from "next-intl"
 import { useEffect, useState } from "react"
 
 interface PremiumContentModalProps extends ModalProps {
@@ -20,7 +20,7 @@ interface PremiumContentModalProps extends ModalProps {
 }
 
 export default function PremiumContentModal({ selectedPlan, ...props }: PremiumContentModalProps) {
-  const t = useTranslations("Dashboard")
+  const t = useTranslations("premium_content")
   const [cmsUpload, setCmsUpload] = useState(false)
   const [infographicCreation, setInfographicCreation] = useState(false)
   const [stripeLoading, setStripeLoading] = useState(false)
@@ -142,18 +142,17 @@ export default function PremiumContentModal({ selectedPlan, ...props }: PremiumC
         onClick={() => setCmsUpload(!cmsUpload)}>
         <div className="text-14 leading-20">
           <span className="font-semibold">
-            {t("incl.")} {t("Text Integration")}
+            {t("incl")} {t("Text Integration")}
           </span>{" "}
           <span className="">
             {t("only")} {/* <span className="line-through">39€</span> */}
-            39€ {t("per Text")} (+{getCmsUploadPrice()}€{t("/mo.")})
+            39€ {t("per Text")} (+{getCmsUploadPrice()}€{t("mo")})
           </span>
         </div>
 
         <div className="mt-[10px] text-[13px] font-light text-[#718096]">
           {t(
-            "You can sit back and relax - we'll write your texts and upload them directly to your CMS. Additionally, all newly created pages will be optimised for search engines."
-          )}{" "}
+            "cms_upload_desc")}{" "}
           <br />
           <br />
           <span className="italic">
@@ -185,7 +184,7 @@ export default function PremiumContentModal({ selectedPlan, ...props }: PremiumC
           </span>{" "}
           <span className="">
             {t("only")} {/* <span className="line-through">59€</span> */}
-      {/* 59€ {t("per Text")} (+{getInfographicCreationPrice()}€{t("/mo.")})
+      {/* 59€ {t("per Text")} (+{getInfographicCreationPrice()}€{t("mo")})
           </span>
         </div>
 
@@ -247,10 +246,10 @@ export default function PremiumContentModal({ selectedPlan, ...props }: PremiumC
 
           <div className="flex flex-col items-end gap-[4px]">
             <div>
-              {getTotal()} €{t("/mo.")}
+              {getTotal()} €{t("mo")}
             </div>
             {/* <div className="line-through">
-              {getTotalOg()}€{t("/mo.")}
+              {getTotalOg()}€{t("mo")}
             </div> */}
           </div>
         </div>

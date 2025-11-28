@@ -20,15 +20,12 @@
   "PAYMENT_INCOMPLETE": "Die Zahlung ist unvollständig. Bitte kontaktieren Sie den Support.",
   "INVALID_SESSION": "Sitzung ist ungültig.",
   "ORDER_EXISTS": "Bestellung existiert bereits!",
-
   "PAYMENT_CANCEL": "Bei der Zahlung ist etwas schief gelaufen!",
   "UPLOAD_FAILED": "Datei-Upload fehlgeschlagen!",
-
   "INVALID_DOMAIN": "Bitte geben Sie eine gültige Domain ein!",
   "INVALID_CSV_UPLOAD": "Bitte überprüfen Sie das Format der CSV-Datei. Überprüfen Sie die Anweisungen für die CSV-Datei.",
   "RESENDING_MAIL": "Erneutes Senden der E-Mail...",
   "ADDING_ITEM": "In den Warenkorb legen....",
-
   "COPIED": "In die Zwischenablage kopiert!",
   "FILES_UPLOADED": "Dateien erfolgreich hochgeladen!",
   "LINK_PROFILE_ADDED": "Link Profil erfolgreich hinzugefügt!",
@@ -151,8 +148,6 @@
   "Send now!": "Jetzt senden!",
   "Confirming payment": "Zahlung wird bestätigt",
   "Please do not close the window": "Fenster bitte nicht schließen",
-
-
   "Open Orders!": "Buchungen aufrufen!",
   "Give Feedback": "Bewertung abgeben",
   "Description": "Beschreibung",
@@ -340,43 +335,24 @@
   "A7": "Natürlich - dafür steht dir unser Linkbuilding-Team täglich von 10.00-17.00 Uhr per Live-Chat, Telefon oder E-Mail zur Verfügung. Solltest du Interesse an unserem Managed-Service haben, können wir den Linkaufbau ganzheitlich auf monatlicher Basis für dich übernehmen.",
   "Q8": "Sind eure Preise verhandelbar?",
   "A8": "Grundsätzlich sind unsere Preise auf dem Marktplatz nicht verhandelbar. Ab einem gewissen Abnahme-Volumen sind wir jedoch gerne bereit, über Sonderkonditionen zu sprechen. Melde dich einfach bei unserem Support-Team - wir sind gerne für dich da!",
- 
   "Imprint": "Impressum",
   "Privacy": "Datenschutz",
   "T&C": "AGB",
   "Continue": "weiter",
   "Linkbroker is a service of JustScale GmbH": "Linkbroker ist ein Service der JustScale GmbH",
-
-
   "Choose password": "Passwort wählen",
   "Choose a strong password": "Wähle ein starkes Passwort",
-  
   "Information": "Informationen",
-
   "Select industry": "Branche wählen",
   "Choose what applies to you": "Wähle was auf dich zutrifft",
-
   "Confirm password": "Passwort wiederholen",
   "Repeat password": "Passwort wiederholen",
   "Password must have at least 8 characters": "Das Passwort muss mind. 8 Zeichen haben",
-
   "Check your inbox": "Überprüfe deinen Posteingang",
   "Confirm your email now!": "Confirm your email now!",
   "Sent email, please confirm": "We have sent you an email. Open this email and click on the link to confirm it.",
- 
-  
-
-
-
-
-
-
-
-
-
   "Please use a work email": "Bitte verwenden Sie eine berufliche E-Mail",
   "Please enter a valid email": "Bitte geben Sie eine gültige E-Mail ein",
-
   "Please enter a valid VAT Address": "Please enter a valid VAT Address",
   "Please select what most closely applies to you:": "Bitte wähle, was am ehesten auf dich zutrifft:",
   "SEO Agency Freelancer": "SEO Agentur/Freelancer",
@@ -387,7 +363,6 @@
   "You build links for your website/shop": "Du baust Links für deine Website/deinen Shop auf",
   "Site operator publisher": "Seitenbetreiber/Publisher",
   "You run e.g. affiliate websites, blogs etc.": "Du betreibst z.B. Affiliate Websites, Blogs usw.",
-
   "Your account will be activated shortly!": "Dein Account wird in Kürze freigeschaltet!",
   "Our team will check your activation request": "Unser Team prüft in den nächsten Stunden deine Angaben. Du wirst per E-Mail informiert, sobald dein Account freigeschaltet wurde. Normalerweise <0>dauert dieser Vorgang ca. 1 Stunde,</0> in seltenen Fällen brauchen wir etwas länger, z.B. am Wochenende.",
   "This did not work": "Das hat nicht geklappt :(",
@@ -395,16 +370,9 @@
   "Start Live Chat!": "Live Chat starten!",
   "This page does not exist!": "Diese Seite existiert nicht!",
   "The page no longer exists": "Die Seite, die du suchst, existiert leider nicht mehr.",
-
-
-  
   "Balance Account": "Guthabenkonto",
-  
-  
-  
   "Technical problems reported": " Technische Probleme gemeldet:",
   "The user experience may be affected at the moment We are on it": "Das Nutzererlebnis kann momentan beeinflusst sein. Wir sind dran!",
-
   "Business News": "Wirtschaftsnachrichten",
   "Sports News": "Sportnachrichten",
   "Politics": "Politik",
@@ -1639,9 +1607,7 @@
   "Copyright Infringement": "Urheberrechtsverletzung",
   "Illegal Drugs & Paraphernalia": "Illegale Drogen & Zubehör",
   "Deceptive / Phishing": "Täuschung / Phishing",
- 
   "Please choose which one best applies to you": "Bitte wähle, was am ehesten auf dich zutrifft:",
-
   "Content has been approved": "Inhalt wurde freigegeben",
   "Text awaiting your approval": "Text liegt zur deiner Freigabe vor",
   "Thank you for your feedback We will continue with your order": "Danke für deine Rückmeldung. Wir fahren mit deiner Bestellung fort",
@@ -1651,7 +1617,6 @@
   "Once you are satisfied with the text confirm the approval so we can proceed with your order": "Sobald du mit dem Text zufrieden bist Bestätige die Freigabe, damit wir mit deiner Bestellung fortfahren können.",
   "To the Google Docs": "Zum Google Doc",
   "Approve content": "Text freigeben",
-
   "The sum of": "Der Betrag von",
   "have been added to your credit balance.": "wird deinem Guthabenkonto gutgeschrieben.",
   "We wish you a lot of fun browsing.": "ir wünschen dir viel Spaß beim Stöbern.",
@@ -1686,7 +1651,6 @@
   "Send": "Senden",
   "Thank you very much for your review! It's great that you took the time to provide feedback.": "Herzlichen Dank für deine Bewertung! Es ist großartig, dass du dir die Zeit für ein Feedback genommen hast.",
   "If you have any more suggestions or questions, don't hesitate to contact us": "Falls du noch weitere Anregungen oder Fragen hast, zögere nicht, uns zu kontaktieren.",
-
   "Personalization": "Personalisierung",
   "Customize order": "Buchung Personalisieren",
   "Content creation": "Inhaltserstellung",
@@ -1700,7 +1664,6 @@
   "Publisher: no response": "Publisher: keine Antwort",
   "Publication": "Veröffentlicht",
   "Quality control": "Qualitätskontrolle",
-
   "Activities": "Aktivitäten",
   "Your inquiry has been received.": "Deine Anfrage ist bei uns eingegangen.",
   "Customize your order so we can begin with the assignment.": "Passen deine Bestellung an, damit wir mit dem Auftrag beginnen können.",
@@ -1786,7 +1749,6 @@
   "30th": "30.",
   "1st": "1.",
   "Subtotal (net)": "Zwischensumme (netto)",
-
   "Click here to request a feature": "Klicke hier, um eine Funktion zu wünschen",
   "At Linkbroker, we are always striving to improve our marketplace to better meet your needs.": "Wir bei Linkbroker sind ständig bestrebt, unseren Martplatz zu verbessern und an Ihre Bedürfnisse anzupassen.",
   "Please take a few minutes to share your feedback. Your responses help us optimise our platform according to your preferences": "Bitte nehmen dir ein paar Minuten Zeit, um uns dein Feedback zu geben. Deine Antworten helfen uns, unsere Plattform weiterzuentwickeln und nach deinen Wünschen zu optimieren.",
@@ -1804,13 +1766,6 @@
   "Submit": "Absenden",
   "Feature Request": "Funktion wünschen",
   "What features would you like to see?": "Welche Funktionen wünschst du dir?",
-
-
-
-
-
-
- 
   "Please notify me once available": "Bitte benachrichtigen, sobald verfügbar",
   "Yes": "Ja, bitte!",
   "Become publisher": "Publisher werden",
@@ -1864,7 +1819,6 @@
   "All Videos": "Alle Videos",
   "Platform": "Plattform",
   "Link Building": "Linkaufbau",
-
   "All Products": "Alle Produkte",
   "New Products": "Neue Produkte",
   "Delivery Time": "Lieferzeit",
@@ -1872,7 +1826,6 @@
   "Link Type": "Verlinkung",
   "Duration": "Zeitraum",
   "Acceptance Rate": "Annahmequote",
-
   "Customize Table": "Tabelle anpassen",
   "You can rearrange, show, or hide columns by checking/unchecking them. Drag to reorder columns, adjust visibility, and customize the table view to suit your needs.": "Sie können Spalten neu anordnen, ein- oder ausblenden, indem Sie sie aktivieren/deaktivieren. Ziehen Sie, um Spalten neu anzuordnen, die Sichtbarkeit einzustellen und die Tabellenansicht an Ihre Bedürfnisse anzupassen.",
   "Presets let you quickly apply saved filters, column adjustments, and sorting. Choose from your saved presets or save the current setup for future use.": "Mit Voreinstellungen können Sie gespeicherte Filter, Spaltenanpassungen und Sortierungen schnell anwenden. <br/> Wähle aus gespeicherten Voreinstellungen oder speicher die aktuelle Einstellung zur späteren Verwendung.",
@@ -1901,7 +1854,6 @@
   "Enter your desired domain": "Wunschsite eingeben",
   "Share the URL of the website you'd like to see in our selection with Dalia, our Portfolio Manager. She'll do her best to make it available for you. Once it's available, we'll notify you by email.": "Teile Dalia, unserer Portfolio Managerin die URL der Website mit, die du gerne in unserem Sortiment sehen möchtest. Sie wird ihr Bestes tun, um sie für dich verfügbar zu machen. Sobald sie verfügbar ist, benachrichtigen wir dich per E-Mail.",
   "New Publisher": "Neue Publisher",
-
   "DOMAIN_RATING_TOOLTIP": "Gibt die Autorität eines Publishers an, basierend auf der Qualität und Quantität eingehender Links. Je höher das Domain Rating, desto besser für dich",
   "VISIBILITY_INDEX_TOOLTIP": "Zeigt an, wie sichtbar der Publisher in den Suchmaschinenergebnissen ist. Je höher der Sichtbarkeitsindex, desto besser für dich",
   "REFERRING_DOMAINS_TOOLTIP": "Die Anzahl der einzigartigen Domains, die auf einen Publisher verlinken. Je mehr Referring Domains, desto besser für dich",
@@ -1916,21 +1868,17 @@
   "ONLINE_TOOLTIP": "Wie lange der Inhalt veröffentlicht bleibt (z. B. 1 Jahr, unbegrenzt)",
   "EXAMPLE_TOOLTIP": "Sieh dir ein Muster des Artikelinhalts an",
   "EXPLICIT_SUBJECTS_TOOLTIP": "Themen der Seiten, auf die der Backlink verweisen kann. Bewege den Mauszeiger über das Symbol, um die Kategorie einzusehen",
-
   "Confirm Load": "Laden bestätigen",
   "Load / Save Preset": "Voreinstellung laden/speichern",
   "Preset Name": "Voreinstellung Name",
   "Payment Fee": "zzgl. Transaktionsgebühr",
   "Choose the keyword for which you would like to improve your Google ranking:": "Gib das Keyword ein, dessen Position du bei Google verbessern möchtest:",
-
   "Special Topics": "Sonderthemen",
   "Tobacco/Vape": "Tabak/Vape",
   "Gambling/Casino": "Glücksspiel/Casino",
   "Adult/Dating": "Erwachsenen/Dating",
   "Crypto/Forex": "Krypto/Forex",
-
   "You can publish explicit subject now!": "Ab jetzt explizite Themen veröffentlichen",
-
   "ExNew:": "Jetzt neu:",
   "Publish special topics!": "Sonderthemen veröffentlichen!",
   "Smoking & Vape": "Tabak & Vape",
@@ -1949,7 +1897,6 @@
   "Our Linkfinder is currently undergoing maintenance. We're working to have it back up and running soon. Thank you for your understanding and patience!": "Unser Linkfinder ist aktuell wegen Wartungsarbeiten nicht verfügbar. Wir arbeiten daran, ihn bald wieder einsatzbereit zu machen. Vielen Dank für Ihr Verständnis und Ihre Geduld!",
   "Publish special topics": "Sonderthemen Veröffentlichen",
   "Law, Government, & Politics": "Gesetz, Regierung, & Politik",
-
   "With forum links, you can ignite the SEO turbo for your projects!": "Mit Forenlinks zündest du den SEO-Turbo <0></0> für deine Projekte!",
   "Forum links are created from user-generated content in forums or question-and-answer portals. Although their value from an SEO perspective is initially considered lower than that of content links, if used correctly they can significantly strengthen your online presence and improve your ranking.": "Forenlinks entstehen aus von Nutzern generierten Inhalten in Foren oder Frage-Antwort-Portalen. Obwohl ihr Wert aus SEO-Sicht zunächst niedriger eingeschätzt wird als der von Contentlinks, können sie, richtig eingesetzt, deine Online-Präsenz erheblich stärken und dein Ranking verbessern.",
   "Please note that we do not accept forum link requests for content related to e-cigarettes, tobacco, gambling, cannabis, CBD, illegal substances or adult sites due to our publishers' guidelines.": "Bitte beachte, dass wir aufgrund der Vorgaben unserer Publisher keine Forenlink-Anfragen für Inhalte in Verbindung mit E-Zigaretten, Tabak, Glücksspiel, Cannabis, CBD, illegalen Substanzen oder Erotikseiten akzeptieren.",
@@ -2045,7 +1992,6 @@
   "Impressions": "Impressionen",
   "million": "Millionen",
   "last month": "letzter Monat",
-
   "What are the differences between the various advertorial products?": "Was sind die Unterschiede zwischen den verschiedenen Advertorial-Produkten?",
   "We offer two main product groups: Standard advertorials and Homepage features. Both product groups can be expanded with additional traffic packages to maximise your visibility.": "Wir bieten zwei Hauptproduktgruppen an: Standard-Advertorials und Homepage-Features. Beide Produktgruppen können mit zusätzlichen Traffic-Paketen erweitert werden, um deine Sichtbarkeit zu maximieren.",
   "What homepage features and reach options do the PR products offer?": "Welche Startseiten-Features und Reichweitenoptionen bieten die PR-Produkte?",
@@ -2064,10 +2010,8 @@
   "For campaigns with traffic, we offer detailed reports that include important metrics such as views, clicks and dwell time. The reports are also available as a white label version.": "Bei Kampagnen mit Traffic bieten wir detaillierte Reportings, die wichtige Metriken wie Aufrufe, Klicks und Verweildauer beinhalten. Die Reportings sind auch als Whitelabel-Version verfügbar.",
   "Can I take part in the text creation?": "Kann ich an der Texterstellung mitwirken?",
   "You can actively participate in the creation of the text to ensure that the content is exactly what you want. After the first draft, you have the opportunity to make corrections and additions. We will work closely with you to create the perfect PR text.": "Du kannst aktiv an der Texterstellung mitwirken, um sicherzustellen, dass der Inhalt genau deinen Vorstellungen entspricht. Nach dem ersten Entwurf hast du die Möglichkeit, Korrekturen und Ergänzungen vorzunehmen. Wir stimmen uns eng mit dir ab, um gemeinsam den perfekten PR-Text zu gestalten.",
-
   "How does the homepage feature work?": "Wie funktioniert das Homepage-Feature?",
   "The homepage feature allows you to place your advertorial on the homepage of a publisher for 24 hours. After that, it will be moved to the subpages. You will also receive a detailed performance report.": "Das Homepage-Feature bietet dir die Möglichkeit, dein Advertorial für 24 Stunden auf der Startseite eines Verlages zu platzieren. Anschließend wird es auf die Unterseiten verschoben. Du erhältst zudem ein detailliertes Reporting.",
-
   "For campaigns with traffic, we provide detailed reports that include key metrics such as views, clicks, and dwell time. The reports are also available in a whitelabel version.": "Bei Kampagnen mit Traffic bieten wir detaillierte Reportings, die wichtige Metriken wie Aufrufe, Klicks und Verweildauer beinhalten. Die Reportings sind auch als Whitelabel-Version verfügbar.",
   "Can I change the content of my advertorial afterwards?": "Kann ich den Inhalt meines Advertorials nachträglich ändern?",
   "Yes, a revision round for text and graphics is included in the price. Additional changes can be made for an extra fee, if necessary.": "Ja, eine Korrekturschleife für Text und Grafik sind im Preis inbegriffen. Weitere Änderungen können gegen Aufpreis vorgenommen werden, falls erforderlich.",
@@ -2079,7 +2023,6 @@
   "Media Offers": "Medienangebote",
   "Homepage Featured": "Startseiten Featured",
   "Gambling & Casino, Smoking & Vape, Dating & Adult, CBD & Cannabis, Crypto & Forex": "(Gambling & Casino, Tabak & Vape, Dating & Erotik, CBD & Cannabis, Kryptowährungen & Forex)",
-
   "Premium content for maximum Visibility on Google": "<1>Premium Content</1> für maximale <0></0>Sichtbarkeit bei Google",
   "SEO texts are more than just words on a website - they are the key to boosting your brand's visibility on Google and other search engines. By using the right mix of keywords and a smart structure, you ensure that your content is found exactly when potential customers are searching for your topics.": "SEO-Texte sind mehr als nur Worte auf einer Webseite - sie sind der Schlüssel, um deine Marke bei Google & Co. <0>ganz nach vorne zu bringen.</0> Mit der richtigen Mischung aus Keywords und einer cleveren Struktur sorgst du dafür, dass dein Content genau dann gefunden wird, wenn potenzielle Kunden nach deinen Themen suchen.",
   "Why is this important? Because well-crafted SEO texts attract more visitors, who can then be converted into leads. The result? More revenue and greater brand awareness.": "<0>Warum das Ganze?</0> Weil gut gemachte SEO-Texte dir mehr Besucher bringen, aus denen sich Leads generieren lassen. <0>Das Ergebnis?</0> Mehr Umsatz und ein wachsendes Bewusstsein für deine Marke.",
@@ -2187,7 +2130,7 @@
   "What happens if I don't like the texts?": "Was passiert wenn mir die Texte nicht gefallen?",
   "If you're not satisfied with the quality of our texts, you can cancel within 7 days after receiving the first text and get a full refund!": "Sollte dir die Qualität unserer Texte nicht zusagen, kannst du innerhalb von 7 Tagen nach Erhalt des ersten Textes kündigen und bekommst dein gesamtes Geld zurück!t",
   "Do you have specific content requests?": "Du hast individuelle Content-Wünsche?",
-  "Book a free consultation for our Premium Content.": "Buche dir einen kostenlosen Beratungstermin zu unserem Premium Content.",
+  "Book a free consultation for our Premium Content": "Buche dir einen kostenlosen Beratungstermin zu unserem Premium Content.",
   "Book a consultation!": "Termin buchen!",
   "Goal definition & Analysis": "Zieldefinition & Analyse",
   "In the first step of your PR campaign, we will work together to establish your goals. During a personal kick-off conversation, we will get to know you and your company or agency better. This will allow us to clarify the essential conditions and define the campaign objectives, ensuring that we can meet your expectations as best as possible.": "Im ersten Schritt deiner PR-Kampagne legen wir gemeinsam die Ziele fest. In einem persönlichen Kick-Off-Gespräch lernen wir dich und dein Unternehmen oder deine Agentur besser kennen. Wir klären die wesentlichen Rahmenbedingungen und definieren die Kampagnenziele, damit wir deine Erwartungen bestmöglich erfüllen können.",
@@ -2249,12 +2192,10 @@
   "Invalid email format": "Ungültiges E-Mail-Format",
   "This field is required": "Dieses Feld ist erforderlich",
   "App Feedback": "Feedback Geben",
-
   "Request a Feature": "Funktion anfordern",
   "Verify You're Human": "Verifiziere, dass du ein Mensch bist",
   "Are you sure you want to close this window?": "Bist du sicher, dass du dieses Fenster schließen möchtest?",
   "Any entires might be lost.": "Deine Eingaben könnten verloren gehen.",
-
   "Add a backlink to the shopping basket": "Backlink in den Warenkorb legen",
   "Payment & customisation": "Zahlung & Personalisierung",
   "Order fulfilment": "Bestellabwicklung",
@@ -2270,7 +2211,6 @@
   "cart_side_info_2": "Die Lieferung deines Backlinks folgt i.d.R. <strong> innerhalb von 6 Tagen </strong>",
   "Are you new to the process? Simply book a tour of our marketplace. We will show exactly how to find and book the best backlinks for your niche.": "Du bist neu dabei? Buche einfach eine Tour durch unseren Marktplatz. Wir zeigen dir exakt wie du die besten Backlinks für deine Nische findest und buchst.",
   "Contact us via live chat or by phone - we will be happy to help you find the best backlinks for your project!": "Kontaktiere uns gerne via Live-Chat oder telefonisch - wir helfen dir gerne dabei, die besten Backlinks für dein Projekt zu finden!",
-
   "Top-Up": "Aufladung",
   "New Year's Bonus:": "Neujahrsbonus:",
   "NEW_YEAR_BONUS_ORDER_TEXT": "Wir haben Ihre Bestellung erhalten und Ihr Guthaben wird <span className='font-bold'> innerhalb von 12 Stunden </span> aktualisiert.",
@@ -2333,7 +2273,6 @@
   "Disavow & instructions": "Entwertung & Anleitung",
   "We create a disavow file that you just need to upload to Google Search Console - done! How exactly? You can find out in our detailed instructions after booking.": "Wir erstellen ein Disavow-File, das du nur noch in der Google Search Console hochladen musst - fertig! Wie genau? Das erfährst du nach der Buchung in unserer detaillierten Anleitung.",
   "See here": "Anleitung hier",
-
   "(select categories of your domain)": "(Wählen Sie die Kategorien Ihrer Domain aus.)",
   "(select tags)": "(Wählen Sie Tags aus.)",
   "(select site's language)": "(Wählen Sie die Sprache der Website aus.)",
@@ -2345,8 +2284,6 @@
   "At least one tag is required": "Mindestens ein Tag ist erforderlich.",
   "Language is required": "Die Sprache ist erforderlich.",
   "Invalid option": "Ungültige Option.",
-
-
   "Power Up Your Brand": "Verbreite deine Botschaft",
   "with a Press Release": "mit einer Pressemitteilung",
   "Grab the attention of online media with our tailor-made PR service! Our experienced writers craft a customized press release that puts your business in the perfect spotlight.": "Zieh die Aufmerksamkeit der Online-Medien auf dich - mit unserem maßgeschneiderten PR-Service! Unsere erfahrenen Autoren erstellen eine individuelle Pressemitteilung, die dein Unternehmen ins perfekte Licht rückt.",
@@ -2421,7 +2358,6 @@
   "Order Status Notifications": "Bestellstatus-Benachrichtigungen",
   "Content & Publisher Notifications": "Inhalt & Publisher-Benachrichtigungen",
   "Subscription & General Updates": "Abo & Sonstige Updates",
-  
   "Invoice email": "Abrechnungs-E-Mails",
   "Search by order ID": "Suche nach Bestell-ID",
   "Bulk Download": "Auswahl herunterladen",
@@ -2476,11 +2412,6 @@
   "Linkfinder AI is finding most relevant backlinks you should buy...": "Linkfinder AI findet die relevantesten Backlinks, die du kaufen solltest...",
   "We'll find keywords, competitors, and backlink suggestions tailored to you.": "Wir finden Keywords, Wettbewerber und Backlink-Vorschläge, die auf dich zugeschnitten sind.",
   "Linkfinder AI has found keywords that match your website. Pick up to 5 keywords that are most relevant for your audience. You can also add your own keywords if something is missing.": "Linkfinder AI hat Keywords gefunden, die zu deiner Website passen. Wähle bis zu 5 Keywords aus, die für dein Publikum am relevantesten sind. Du kannst auch eigene Keywords hinzufügen, falls etwas fehlt.",
-  
-
-  
-
- 
   "Monthly Marketing Budget": "Monatliches Marketingbudget",
   "How much do you invest in marketing and advertising monthly (including SEO, social media, ads, etc.)?": "Wie viel investierst du monatlich in Marketing und Werbung (einschließlich SEO, Social Media, Werbung etc.)?",
   "Up to €1,000": "Bis 1.000 €",
@@ -2492,12 +2423,8 @@
   "More than €100,000": "Mehr als 100.000 €",
   "Company Type": "Unternehmenstyp",
   "Please select the company type that best fits your business:": "Bitte wähle den Unternehmenstyp, der am besten zu deinem Business passt:",
- 
-
-
   "SEO and Marketing Knowledge": "SEO- und Marketing-Details",
   "Please specify": "Bitte angeben",
- 
   "Company information": "Unternehmensinformationen",
   "Your SEO expertise": "Ihre SEO-Erfahrung",
   "Interests": "Interessen",
@@ -2505,25 +2432,18 @@
   "Done": "Erledigt",
   "Registration is now complete": "Registrierung abgeschlossen",
   "QUALITY_FILTER": "Filtert Links mit Domain Rating unter 10 und weniger als 100 monatlichen Besuchern heraus.",
-
   "co_topic_1_title": "Relevanz schlägt Reichweite.",
   "co_topic_1_description": "Wähle ein Thema, das inhaltlich zur Zielseite passt - so wirkt der Link natürlich und relevant. Lieber spezifisch und relevant als breit und generisch.",
-
   "co_topic_2_title": "Frage dich: Passt der Link natürlich ins Thema?",
   "co_topic_2_description": "Ein thematisch passender Beitrag hilft Suchmaschinen, deinen Link besser einzuordnen.",
-
   "co_topic_3_title": "Suchmaschinen lieben Semantik",
   "co_topic_3_description": "Relevante Inhalte überzeugen Leser und stärken die Sichtbarkeit deiner Seite langfristig.",
-
   "co_topic_4_title": "Hilfreich ≠ werblich.",
   "co_topic_4_description": "Je näher Thema und Zielseite beieinander liegen, desto höher ist die Linkqualität.",
-
   "co_topic_5_title": "Denke wie ein Publisher.",
   "co_topic_5_description": "Wähle Themen, die auch auf einem Fachportal sinnvoll erscheinen würden – das steigert die Glaubwürdigkeit.",
-
   "co_anchor_naturalness_label": "Natürlichkeit:",
   "co_anchor_naturalness_text": "Schreibe Anchor-Texte natürlich und fließend - keine „reingedrückten“ Keywords.",
-
   "co_anchor_context_label": "Kontext:",
   "co_anchor_context_text": "Ankertexte sollten so formuliert sein, dass sie sich sinnvoll in einen Satz einfügen lassen.",
   "co_anchor_relevance_label": "Relevanz:",
@@ -2534,7 +2454,6 @@
   "co_anchor_balance_text": "Setze nicht immer das gleiche Keyword ein, eine gute Mischung wirkt natürlicher und ist sicherer.",
   "co_anchor_brand_mentions_label": "Markennennung:",
   "co_anchor_brand_mentions_text": "Nutze auch Brand Mentions und neutrale Anker wie „hier lesen“ - das stärkt die Natürlichkeit.",
-
   "AI-generated topic": "KI-generiertes Thema",
   "AI-generated Anchortext": "KI-generierter Ankertext",
   "DOFOLLOW": "Dofollow",
@@ -2542,7 +2461,6 @@
   "Please enter Target link & Keyword first!": "Bitte gib zuerst den Ziel-Link und das Keyword ein!",
   "AI is unable to generate the topics!": "Die KI kann die Themen nicht generieren!",
   "AI is unable to generate the anchor text!": "Die KI kann den Ankertext nicht generieren!",
-
   "Need Help?": "Brauchst du Hilfe?",
   "Quality Filter": "Qualitätsfilter",
   "Managed-linkbuilding": "Managed Linkbuilding",
@@ -2590,40 +2508,29 @@
   "Full transparency and reporting throughout the entire duration": "Volle Transparenz und Reporting während der gesamten Laufzeit",
   "What is Managed Link Building?": "Was ist Managed Linkbuilding?",
   "We handle your entire link building - from analysis to the placement of high-quality backlinks. You don't have to worry about anything.": "Wir übernehmen den kompletten Linkaufbau für dich - von der Analyse bis zur Platzierung hochwertiger Backlinks. Du musst dich um nichts kümmern.",
-
   "How do I know which links my site needs?": "Wie weiß ich, welche Links meine Seite braucht?",
   "Our SEO experts analyze your link profile, your industry, and keywords - and develop an individual strategy from this.": "Unsere SEO-Experten analysieren dein Linkprofil, deine Branche und Keywords - und entwickeln daraus eine individuelle Strategie.",
-
   "How long does implementation take?": "Wie lange dauert die Umsetzung?",
   "If desired, we start immediately after approval. We place the first links after creating the link plan (approx. 2 weeks).": "Auf Wunsch starten wir sofort nach Freigabe. Erste Links setzen wir nach Erstellung des Linkplans (ca. 2 Wochen).",
-
   "How do I stay up to date?": "Wie behalte ich den Überblick?",
   "You receive regular reports with all links, rankings, and SEO metrics - transparently in your customer area.": "Du erhältst regelmäßige Reportings mit allen Links, Rankings und SEO-Kennzahlen - transparent in deinem Kundenbereich.",
-
   "Do I need to prepare anything?": "Muss ich etwas vorbereiten?",
   "No. If desired, we coordinate content with you - or you can simply sit back.": "Nein. Auf Wunsch stimmen wir Inhalte mit dir ab - oder du lehnst dich einfach zurück.",
-
   "Are there risks for my ranking?": "Gibt es Risiken fürs Ranking?",
   "No - we work exclusively with verified sources and white-hat methods. No networks, no risk.": "Nein - wir arbeiten ausschließlich mit geprüften Quellen und White-Hat-Methoden. Keine Netzwerke, kein Risiko.",
   "Do you have questions about Managed Linkbuilding? We have summarised the most frequently asked questions here. Didn't find your question?": "Du hast Fragen zum Managed Linkbuilding? Hier haben wir die häufigsten Fragen zusammengefasst. Deine Frage war nicht dabei?",
   "We will be happy to explain all the details about Managed Linkbuilding in a video call.": "Wir erklären dir gerne alle Einzelheiten zum Managed Linkbuilding bei einem Videocall.",
-
   "Frequently bought with similar domains:": "Domains, die Kunden zusammen gekauft haben:",
   "Marketing Agency / Freelancer": "Marketing-Agentur / Freelancer",
   "Those who buy links for their clients or offer SEO services": "Für alle, die Links für ihre Kund:innen einkaufen oder SEO-Leistungen anbieten",
-
   "Scheduled maintenance: Linkbroker APP will be temporarily unavailable from Friday 8:00 PM to Sunday 12:00 PM (CET).": "Wartung geplant: Die Linkbroker APP ist von Freitag, 20:00 Uhr bis Sonntag, 12:00 Uhr (CET) vorübergehend nicht erreichbar.",
- 
-
   "Ascending": "Aufsteigend",
   "Descending": "Absteigend",
-
   "Generate": "Erstellen",
   "Generating...": "Wird erstellt…",
   "Generate Report": "Report erstellen",
   "Select the fields you want to export, arrange them in the desired order, and click Generate to create your report.": "Wähle aus, welche Felder du exportieren möchtest und in welcher Reihenfolge. Klicke anschließend auf „Erstellen“, um deinen Report zu generieren.",
   "Report downloaded!": "Report heruntergeladen!",
-
   "Publisher": "Publisher",
   "Traffic": "Traffic",
   "Domain Rating (DR)": "Domain Rating (DR)",
@@ -2639,10 +2546,8 @@
   "Visibility Index (SI)": "Sichtbarkeitsindex (SI)",
   "Referring Domains (RD)": "Verweisende Domains (RD)",
   "Linked Domains (LD)": "Verlinkte Domains (LD)",
-
   "Anchor Text Optimization: The Most Important Tips": "Ankertext-Optimierung: Die wichtigsten Tipps",
   "Topic Optimization: The Most Important Tips": "Themen-Optimierung: Die wichtigsten Tipps",
-
   "Can I choose the links myself?": "Welches Linkpaket ist das richtige für mich?",
   "No - our SEO experts carefully research and handpick the best links for your project. This way, you get strong metrics, real traffic, and a hassle-free experience - everything fully managed for you. If you prefer to pick links individually, you can do so anytime via our Contentlink Table, where each link can be booked separately.": "Nein - unsere SEO-Experten recherchieren und wählen die besten Links für dein Projekt sorgfältig aus. So erhältst du starke Kennzahlen, echten Traffic und eine sorgenfreie Erfahrung - alles vollständig für dich betreut. Wenn du Links lieber individuell auswählen möchtest, kannst du dies jederzeit über unsere Contentlink-Tabelle tun, in der jeder Link einzeln gebucht werden kann.",
   "Select link type": "Linkart wählen",
