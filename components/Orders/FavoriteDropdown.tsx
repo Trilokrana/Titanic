@@ -198,7 +198,7 @@ export default function FavoriteDropdown({
       trigger={["click"]}
       open={popoverOpen}
       onOpenChange={setPopoverOpen}
-      overlayInnerStyle={{ padding: 0, boxShadow: "none" }}
+      styles={{ body: { padding: 0, boxShadow: "none" } }}
       overlayClassName="shadow-md rounded-[8px] bg-white border dark:border-0 dark:shadow-none border-gray-200 shadow whitespace-nowrap w-[250px] text-14 text-gray-700"
       rootClassName="dark:!border-0"
       content={

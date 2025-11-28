@@ -847,7 +847,9 @@
     "View all activities": "Alle Aktivitäten anzeigen",
     "No products in your cart": "Keine Produkte in deinem Warenkorb",
     "Dashboard": "Dashboard",
-    "View cart": "Warenkorb anzeigen"
+    "View cart": "Warenkorb anzeigen",
+    "Cart": "Warenkorb",
+    "Products": "Produkte"
   },
   "settings": {
     "Personal information": "Persönliche Informationen",
@@ -1001,6 +1003,25 @@
     "Transaction": "Transaktion",
     "Notes": "Notizen",
     "New balance": "Neues Guthaben"
+  },
+  "global": {
+    "INVALID_DOMAIN": "Bitte geben Sie eine gültige Domain ein!",
+    "Search Project": "Projekt suchen",
+    "Add project": "Projekt hinzufügen",
+    "Save without project": "Ohne Projekt speichern",
+    "Remove favorites": "Favoriten entfernen",
+    "SOMETHING_WRONG": "Etwas ist schief gelaufen! Bitte kontaktieren Sie den Support",
+    "USER_NOT_FOUND": "Benutzer nicht gefunden!",
+    "ORDER_NOT_SAVED": "Bestellungen nicht gespeichert! Bitte kontaktieren Sie den Support.",
+    "EMAIL_NOT_SENT": "E-Mails nicht gesendet! Bitte kontaktieren Sie den Support.",
+    "NO_ITEMS_CART": "Keine Artikel im Warenkorb",
+    "PAYMENT_INCOMPLETE": "Zahlung ist unvollständig. Bitte kontaktieren Sie den Support.",
+    "INVALID_SESSION": "Sitzung ist ungültig.",
+    "ORDER_EXISTS": "Bestellung existiert bereits!",
+    "REGISTER_WENT_WRONG": "Etwas ist schief gelaufen, bitte versuchen Sie sich erneut zu registrieren!",
+    "PAYMENT_CANCEL": "Etwas ist mit der Zahlung schief gelaufen!",
+    "UPLOAD_FAILED": "Datei-Upload fehlgeschlagen!",
+    "INVALID_PASSWORD": "Ungültiges Passwort!",
+    "INVALID_EMAIL": "Ungültige E-Mail-Adresse!"
   }
- 
 }

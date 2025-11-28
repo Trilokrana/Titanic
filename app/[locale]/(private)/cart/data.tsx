@@ -1,60 +1,62 @@
-'use client'
+"use client";
 
-import Button from "@/components/Customized/Button"
-import CheckButton from "@/components/Customized/CheckButton"
-import { EmptyIllustration } from "@/components/Customized/Illustrations"
+import Button from "@/components/Customized/Button";
+import CheckButton from "@/components/Customized/CheckButton";
+import { EmptyIllustration } from "@/components/Customized/Illustrations";
 import {
   CopyIcon,
   ExclamationIcon,
   ExportIcon2,
   InfoCircleIcon2,
   TrashIcon,
-} from "@/components/Icons"
-import Badges from "@/components/Others/Badges"
-import BasicMeta from "@/components/Others/BasicMeta"
-import CartOrderSteps from "@/components/Others/CartOrderSteps"
-import Show from "@/components/Others/Show"
-import { useShared } from "@/context/SharedContext"
-import { PaymentFee } from "@/data/fees.shared"
-import { ICartItem } from "@/types/cart"
-import Axios from "@/utils/axios"
+} from "@/components/Icons";
+import Badges from "@/components/Others/Badges";
+import BasicMeta from "@/components/Others/BasicMeta";
+import CartOrderSteps from "@/components/Others/CartOrderSteps";
+import Show from "@/components/Others/Show";
+import { useShared } from "@/context/SharedContext";
+import { PaymentFee } from "@/data/fees.shared";
+import { ICartItem } from "@/types/cart";
+import Axios from "@/utils/axios";
 import {
   formatNumber,
   getProductLink,
   getCartProductName,
-} from "@/utils/functions"
-import { message, Popover, Tooltip } from "antd"
-import clsx from "clsx"
-import Link from "next/link"
-import { useLocale, useTranslations } from "next-intl"
-import { useRouter } from "@/i18n/routing"
-import { useEffect, useState } from "react"
+} from "@/utils/functions";
+import { message, Popover, Tooltip } from "antd";
+import clsx from "clsx";
+import Link from "next/link";
+import { useLocale, useTranslations } from "next-intl";
+import { useRouter } from "@/i18n/routing";
+import { useEffect, useState } from "react";
 
 export default function CartPage() {
-  const [checkoutLoading, setCheckoutLoading] = useState(false)
+  const [checkoutLoading, setcheckoutLoading] = useState(false);
 
-  const router = useRouter()
-  const t = useTranslations("Cart")
-  const lang = useLocale()
-  const { customer, cart, updateCart, updateUseBalance } = useShared()
+  const router = useRouter();
+  const t = useTranslations("Cart");
+  const lang = useLocale();
+  const { customer } = useShared();
+  const { cart, updateCart, updateUseBalance } = useShared();
 
   const toggleUseBalance = () => {
-    updateUseBalance(!cart?.USE_BALANCE)
-  }
+    updateUseBalance(!cart.USE_BALANCE);
+  };
 
   const getTotal = (getTaxAmount = false) => {
-    if (!cart?.ITEMS?.length) return 0
-    const total = cart?.TOTAL ?? 0
+    if (!cart.ITEMS?.length) return 0;
 
     if (!getTaxAmount) {
-      return total
+      return cart.TOTAL;
+    } else {
+      const tax = customer?.TAXABLE ? 19 : 0;
+      let productTotal = cart.TOTAL + cart.PAYMENT_FEE;
+
+      const taxValue = +(productTotal * (tax / 100)).toFixed(2);
+
+      return taxValue;
     }
-
-    const tax = customer?.TAXABLE ? 19 : 0
-    const productTotal = total + (cart?.PAYMENT_FEE ?? 0)
-
-    return +(productTotal * (tax / 100)).toFixed(2)
-  }
+  };
 
   const hanldleUnextendContentClick = (item: ICartItem) => () => {
     updateCart("UPDATE", [{ ID: item.ID, EXTENDED_CONTENT: false }]);
@@ -96,7 +98,7 @@ export default function CartPage() {
     ]);
   };
 
-  const handleCheckoutClick = () => setCheckoutLoading(true)
+  const handleCheckoutClick = () => setcheckoutLoading(true);
 
   const hanldleTrafficAddOnClick =
     (item: ICartItem, IMPRESSIONS: number) => () => {
@@ -104,12 +106,7 @@ export default function CartPage() {
     };
 
   const handleCheckout = () => {
-    if (!customer?.ID || !cart?.ID) {
-      setCheckoutLoading(false)
-      return
-    }
-
-    if ((cart.TOTAL ?? 0) > 0) {
+    if (cart.TOTAL > 0) {
       Axios.post("/api/v2/cart/checkout", { customer_id: customer.ID })
         .then((res) => {
           if (!!res.data?.sessionId) {
@@ -129,17 +126,16 @@ export default function CartPage() {
           const errorMessage =
             error.response?.data?.message ||
             error.message ||
-            "SOMETHING_WENT_WRONG"
-          message.error(errorMessage)
-          setCheckoutLoading(false)
+            "SOMETHING_WENT_WRONG";
+          message.error(t(errorMessage));
+          setcheckoutLoading(false);
         });
     } else {
-      const redirectUrl = `/orders?payment=success&customer_id=${customer.ID}&cart_id=${cart.ID}&session_id=SKIP-SESSION`
+      const redirectUrl = `/orders?payment=success&customer_id=${customer.ID}&cart_id=${cart.ID}&session_id=SKIP-SESSION`;
 
-      router.push(redirectUrl)
-      setCheckoutLoading(false)
+      router.push(redirectUrl);
     }
-  }
+  };
 
   useEffect(() => {
     if (checkoutLoading) {
@@ -194,8 +190,7 @@ export default function CartPage() {
                                   content={
                                     <div className="text-center text-[#475467] max-w-[300px]">
                                       {t("existingBacklinkTitle")}
-                                      <br />{" "}
-                                      {t("existingBacklinkSubtitle")}
+                                      <br /> {t("existingBacklinkSubtitle")}
                                       <br />
                                       <span className="font-bold">
                                         {item.LINK_PROFILES?.join(", ")}
@@ -280,8 +275,8 @@ export default function CartPage() {
                               </Show>
 
                               <Show IF={item.OT_PRODUCT_TYPE == "FORUMLINKS"}>
-                              <span className="text-12 font-normal whitespace-nowrap">
-                                {t("labelForumlinks")}
+                                <span className="text-12 font-normal whitespace-nowrap">
+                                  {t("labelForumlinks")}
                                 </span>
                               </Show>
                             </div>
@@ -307,10 +302,10 @@ export default function CartPage() {
                                 <ul className="list-disc list-inside">
                                   {lang === "de"
                                     ? item.PRODUCT_NOTE_GERMAN?.map(
-                                        (o: string) => <li>{o}</li>
+                                        (o: string) => <li>{o}</li>,
                                       )
                                     : item.PRODUCT_NOTE_ENGLISH?.map(
-                                        (o: string) => <li>{o}</li>
+                                        (o: string) => <li>{o}</li>,
                                       )}
                                 </ul>
                               </div>
@@ -356,7 +351,7 @@ export default function CartPage() {
 
                         {/* For PR products only*/}
                         <Show IF={!!item?.PR_PRODUCT_ID}>
-                        <div className="px-[26px] py-[20px]">
+                          <div className="px-[26px] py-[20px]">
                             <span className="text-content text-14 font-semibold">
                               {t("trafficAddonsTitle")}
                             </span>
@@ -366,9 +361,7 @@ export default function CartPage() {
                                 checked={item.PR_IMPRESSIONS === 35}
                                 label={
                                   <div>
-                                    <div>
-                                    {t("bannerCampaign35")}
-                                    </div>
+                                    <div>{t("bannerCampaign35")}</div>
                                     <div className="text-12 font-normal">
                                       {t("trafficAddonsNote")}
                                     </div>
@@ -387,9 +380,7 @@ export default function CartPage() {
                                 checked={item.PR_IMPRESSIONS === 70}
                                 label={
                                   <div>
-                                    <div>
-                                    {t("bannerCampaign70")}
-                                    </div>
+                                    <div>{t("bannerCampaign70")}</div>
                                     <div className="text-12 font-normal">
                                       {t("trafficAddonsNote")}
                                     </div>
@@ -408,9 +399,7 @@ export default function CartPage() {
                                 checked={item.PR_IMPRESSIONS === 100}
                                 label={
                                   <div>
-                                    <div>
-                                    {t("bannerCampaign100")}
-                                    </div>
+                                    <div>{t("bannerCampaign100")}</div>
                                     <div className="text-12 font-normal">
                                       {t("trafficAddonsNote")}
                                     </div>
@@ -485,7 +474,7 @@ export default function CartPage() {
                                               // @ts-ignore
                                               item.EXPLICIT_PRICE_ORIGINAL -
                                                 item.PRICE,
-                                              lang
+                                              lang,
                                             )}
                                             €
                                           </span>
@@ -494,7 +483,7 @@ export default function CartPage() {
                                           +{" "}
                                           {formatNumber(
                                             item.EXPLICIT_PRICE - item.PRICE,
-                                            lang
+                                            lang,
                                           )}
                                           €
                                         </span>
@@ -511,7 +500,7 @@ export default function CartPage() {
                   </div>
                 ))
             ) : (
-                <div className="bg-white rounded-[8px] min-h-[550px] flex items-center justify-center flex-col">
+              <div className="bg-white rounded-[8px] min-h-[550px] flex items-center justify-center flex-col">
                 <EmptyIllustration className="w-[160px]" />
                 <div className="text-20 leading-[58px] text-primary font-semibold">
                   {t("emptyTitle")}
@@ -523,7 +512,7 @@ export default function CartPage() {
                   <Link href="/dashboard" className="flex-1">
                     <Button
                       $color="#F0F4F8"
-                      className="h-[40px] text-content text-14 w-full flex-1 border-0 font-semibold"
+                      className="!h-[40px] text-content text-14 w-full flex-1 border-0 !font-semibold"
                     >
                       {t("ctaDashboard")}
                     </Button>
@@ -532,7 +521,7 @@ export default function CartPage() {
                     <Button
                       type="primary"
                       $color="#369F17"
-                      className="h-[40px] text-14 w-full flex-1 font-semibold"
+                      className="!h-[40px] text-14 w-full flex-1 !font-semibold"
                     >
                       {t("ctaBacklinks")}
                     </Button>
@@ -558,7 +547,7 @@ export default function CartPage() {
                   <div className="grid gap-[14px]">
                     {cart.ITEMS.sort(
                       // @ts-ignore
-                      (a, b) => new Date(b.CREATED_AT) - new Date(a.CREATED_AT)
+                      (a, b) => new Date(b.CREATED_AT) - new Date(a.CREATED_AT),
                     ).map((item) => (
                       <>
                         <div key={item.ID} className="text-dark1 gap-2">
@@ -569,7 +558,7 @@ export default function CartPage() {
                                 "":
                                   item.DISCOUNT_VALUE < 1 &&
                                   item.EXTRAS_PRICE === 0,
-                              }
+                              },
                             )}
                           >
                             <span>{getCartProductName(item)}</span>
@@ -632,7 +621,7 @@ export default function CartPage() {
                               "text-12 leading-18 flex justify-between",
                               {
                                 hidden: item.DISCOUNT_VALUE < 1,
-                              }
+                              },
                             )}
                           >
                             <span>{t("labelBasePrice")}</span>
@@ -659,7 +648,7 @@ export default function CartPage() {
                               "mb-[8px] text-12 leading-18 flex justify-between",
                               {
                                 hidden: !item.EXTENDED_CONTENT,
-                              }
+                              },
                             )}
                           >
                             <span>{t("labelText1400")}</span>
@@ -670,7 +659,7 @@ export default function CartPage() {
                               "mb-[8px] text-12 leading-18 flex justify-between",
                               {
                                 hidden: !item.TEXT_APPROVAL,
-                              }
+                              },
                             )}
                           >
                             <span>{t("labelAdditionalApproval")}</span>
@@ -683,7 +672,7 @@ export default function CartPage() {
                               "mb-[4px] text-12 leading-18 flex justify-between",
                               {
                                 hidden: !!!item.PR_IMPRESSIONS,
-                              }
+                              },
                             )}
                           >
                             {item.PR_IMPRESSIONS === 35 ? (
@@ -711,7 +700,7 @@ export default function CartPage() {
                               " text-12 leading-18 flex justify-between",
                               {
                                 hidden: !item.EXPLICIT_CONTENT,
-                              }
+                              },
                             )}
                           >
                             <span>{t("optionSpecialTopics")}</span>
@@ -720,7 +709,7 @@ export default function CartPage() {
                                 !!item.EXPLICIT_PRICE
                                   ? item.EXPLICIT_PRICE - item.PRICE
                                   : 0,
-                                lang
+                                lang,
                               )}
                               €
                             </span>
@@ -755,7 +744,7 @@ export default function CartPage() {
 
                   <div
                     className={clsx(
-                      "my-[16px] text-14 leading-22 flex justify-between"
+                      "my-[16px] text-14 leading-22 flex justify-between",
                     )}
                   >
                     <span>
@@ -771,7 +760,7 @@ export default function CartPage() {
                       "my-[16px] mb-[24px] text-14 leading-22 flex justify-between",
                       {
                         hidden: getTotal(true) < 0.1,
-                      }
+                      },
                     )}
                   >
                     <span>{t("vat19")}</span>
@@ -817,18 +806,16 @@ export default function CartPage() {
                 <li
                   className="mb-[18px]"
                   dangerouslySetInnerHTML={{
-                    __html: t("importantInfoLine1"),
+                    __html: t.raw("importantInfoLine1"),
                   }}
                 />
                 <li
                   className="mb-[18px]"
                   dangerouslySetInnerHTML={{
-                    __html: t("importantInfoLine2"),
+                    __html: t.raw("importantInfoLine2"),
                   }}
                 />
-                <li className="">
-                  {t("importantInfoSupport")}
-                </li>
+                <li className="">{t("importantInfoSupport")}</li>
               </ul>
             </div>
           </div>

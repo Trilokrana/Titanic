@@ -844,7 +844,9 @@
     "View all activities": "View all activities",
     "No products in your cart": "No products in your cart",
     "Dashboard": "Dashboard",
-    "View cart": "View cart"
+    "View cart": "View cart",
+    "Cart": "Cart",
+    "Products": "Products"
   },
   "settings": {
     "Personal information": "Personal information",
@@ -996,6 +998,25 @@
     "Transaction": "Transaction",
     "Notes": "Notes",
     "New balance": "New balance"
+  },
+  "global": {
+    "INVALID_DOMAIN": "Please enter a valid domain!",
+    "Search Project": "Search Project",
+    "Add project": "Add project",
+    "Save without project": "Save without project",
+    "Remove favorites": "Remove favorites",
+    "SOMETHING_WRONG": "Something went wrong! Please contact support",
+    "USER_NOT_FOUND": "User not fouund!",
+    "ORDER_NOT_SAVED": "Orders not saved! Please contact support.",
+    "EMAIL_NOT_SENT": "Emails not sent! Please contact support.",
+    "NO_ITEMS_CART": "No items in the cart",
+    "PAYMENT_INCOMPLETE": "Payment is incomplete. Please contact support.",
+    "INVALID_SESSION": "Session is invalid.",
+    "ORDER_EXISTS": "Order already exists!",
+    "REGISTER_WENT_WRONG": "Something went wrong, please try to register again!",
+    "PAYMENT_CANCEL": "Something went wrong with the payment!",
+    "UPLOAD_FAILED": "Files upload failed!",
+    "INVALID_PASSWORD": "Invalid password!",
+    "INVALID_EMAIL": "Invalid email address!"
   }
-  
 }

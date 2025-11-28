@@ -15,6 +15,25 @@ const Button = styled(AntButton)<{
   &.ant-btn-icon-only {
     display: flex;
     justify-content: center;
+    align-items: center;
+    height: 40px !important;
+    width: 40px !important;
+    min-width: 40px !important;
+    padding: 0 !important;
+
+    & .ant-btn-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 !important;
+      margin-inline-end: 0 !important;
+    }
+
+    & svg {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
   }
   &.ant-btn-lg {
     height: 40px !important;

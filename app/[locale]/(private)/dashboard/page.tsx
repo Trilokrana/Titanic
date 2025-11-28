@@ -1,4 +1,4 @@
-'use client'
+"use client";
 import Button from "@/components/Customized/Button";
 import ErrorBanner from "@/components/Customized/ErrorBanner";
 import BasicMeta from "@/components/Others/BasicMeta";
@@ -157,8 +157,8 @@ export default function dashboard() {
 
               <div className="w-[500px] mt-[30px] text-14 leading-5 text-[#E6E8EA]">
                 {t("hero_text")}
-                <br /><br /> 
-
+                <br />
+                <br />
                 {t("our")}{" "}
                 <span className="font-bold">
                   <span className="text-[#E1FF00]">Link</span>finder Ai
