@@ -15,7 +15,7 @@ import Axios from "@/utils/axios";
 import { generateArr } from "@/utils/functions";
 import { Button, Collapse, Input, message, Spin, Tag, Tooltip } from "antd";
 import { cn } from "@/utils/cn";
-import { Checkbox, ModalProps, Spinner } from "flowbite-react";
+import { Checkbox } from "flowbite-react";
 import { ErrorMessage, Field, FieldArray, Form, Formik } from "formik";
 import { useLocale, useTranslations }  from "next-intl";
 import { useEffect, useState } from "react";
@@ -28,7 +28,9 @@ import { LoadingOutlined } from "@ant-design/icons";
 
 const { TextArea } = Input;
 
-interface ForumlinksOrderModalProps extends ModalProps {
+interface ForumlinksOrderModalProps {
+  show: boolean;
+  onClose: () => void;
   order: IOrderDetails;
   onCustomizeComplete: (updatedOrder: IOrderDetails, close?: boolean) => void;
 }
@@ -223,7 +225,7 @@ export default function ForumlinksOrderModal({
     <DrawerModal open={props.show} onClose={props.onClose}>
       <article className="py-8 px-10 bg-white rounded-md relative w-full max-w-[695px] pb-10 flex flex-col  h-full">
         <header className="flex items-center">
-          <OrdersColorfulIcon className="h-[40px] w-[40px]" />
+          <OrdersColorfulIcon className="h-10 w-10" />
 
           <div className="flex-1 ml-5 font-semibold text-content">
             <div className="text-20 leading-[30px]">{t("Customize Order")}</div>
@@ -231,17 +233,17 @@ export default function ForumlinksOrderModal({
 
           <button
             onClick={props.onClose}
-            className="h-[32px] w-[32px] rounded-md flex justify-center items-center text-content text-16 font-medium bg-secondary hover:opacity-70"
+            className="h-8 w-8 rounded-md flex justify-center items-center text-content text-16 font-medium bg-secondary hover:opacity-70"
           >
-            <XIcon className="h-[16px] w-[16px] text-primary" />
+            <XIcon className="h-4 w-4 text-primary" />
           </button>
         </header>
 
-        <hr className="mb-6 h-[1px] mt-6 border-outline-2" />
+        <hr className="mb-6 h-px mt-6 border-outline-2" />
 
         {loading || initialValue.length === 0 ? (
           <div className="flex items-center justify-center h-[60vh]">
-            <Spinner />
+            <Spin />
           </div>
         ) : (
           <Formik
@@ -310,7 +312,7 @@ export default function ForumlinksOrderModal({
                                     id="TARGET_LINK"
                                     name={`FULFILLMENTS.${index}.TARGET_LINK`}
                                     placeholder={`${t("Link target")}*`}
-                                    className="h-[44px] px-[14px] w-full rounded-lg border border-1 border-outline-2 text-[15px] text-gray-500 focus:border-gray-500"
+                                    className="h-11 px-3.5 w-full rounded-lg border border-outline-2 text-[15px] text-gray-500 focus:border-gray-500"
                                     suffix={
                                       <CustomTooltip
                                         content={general.t(
@@ -355,7 +357,7 @@ export default function ForumlinksOrderModal({
                                         </CustomTooltip>
                                       }
                                       className={cn(
-                                        "h-[44px] px-[14px] w-full rounded-lg border border-1 border-outline-2 text-[15px] text-gray-500 focus:border-gray-500 transition-all",
+                                        "h-11 px-3.5 w-full rounded-lg border border-outline-2 text-[15px] text-gray-500 focus:border-gray-500 transition-all",
                                         {
                                           "opacity-60":
                                             values.FULFILLMENTS[index]
@@ -553,7 +555,7 @@ export default function ForumlinksOrderModal({
                                     placeholder={t(
                                       "Do you have any wishes or comments to add?"
                                     )}
-                                    className="min-h-[44px] px-[14px] w-full rounded-lg border border-1 border-outline-1 text-[15px] text-gray-500 "
+                                    className="min-h-11 px-3.5 w-full rounded-lg border border-outline-1 text-[15px] text-gray-500 "
                                   />
                                   <ErrorMessage
                                     render={(m) => (
@@ -587,8 +589,8 @@ export default function ForumlinksOrderModal({
                                           "today"
                                         );
                                       }}
-                                      className={cn(
-                                        "h-[44px] cursor-pointer flex justify-between items-center border border-gray-200 rounded-md text-[13px] px-[16px] text-[#667085] transition-all",
+                                  className={cn(
+                                    "h-11 cursor-pointer flex justify-between items-center border border-gray-200 rounded-md text-[13px] px-4 text-[#667085] transition-all",
                                         {
                                           "opacity-60": chooseDueOnArr[index],
                                         }
@@ -630,7 +632,7 @@ export default function ForumlinksOrderModal({
                                             .click();
                                         }}
                                         className={cn(
-                                          "h-[44px] cursor-pointer flex justify-between items-center border border-gray-200 rounded-md text-[13px] px-[16px] text-[#667085] transition-all"
+                                          "h-11 cursor-pointer flex justify-between items-center border border-gray-200 rounded-md text-[13px] px-4 text-[#667085] transition-all"
                                         )}
                                       >
                                         <div

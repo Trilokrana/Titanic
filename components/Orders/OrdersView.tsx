@@ -1,4 +1,4 @@
-import { Spinner } from "flowbite-react";
+import { Spin } from "antd";
 import { useEffect, useState } from "react";
 
 import Pagination from "@/components/Customized/Pagination";
@@ -9,16 +9,17 @@ import Axios from "@/utils/axios";
 import { formatCommas } from "@/utils/functions";
 import { message } from "antd";
 import { useTranslations,useLocale } from "next-intl";
-import { useRouter } from "next/router";
+
 import NewOrdersTable from "../Tables/NewOrdersTable";
 import GenerateProjectReportModal from "../Modals/Others/GenerateProjectReportModal";
+import { useRouter } from "@/i18n/routing";
 
 interface OrdersViewProps {
   project?: string;
 }
 
 export default function OrdersView({ project = "" }: OrdersViewProps) {
-  const { t } = useTranslation("global");
+  const t = useTranslations("Orders");
   const router = useRouter();
 
   // orders
@@ -130,11 +131,11 @@ export default function OrdersView({ project = "" }: OrdersViewProps) {
       </div>
 
       <div>
-        {loading ? (
+        {/* {loading ? (
           <div className="h-[200px] flex justify-center items-center">
-            <Spinner />
+            <Spin />
           </div>
-        ) : (
+        ) : ( */}
           <div className="relative">
             <div className="absolute w-full z-[2] top-0">
               <hr className="w-full absolute -top-[1px] border-outline-2" />
@@ -142,7 +143,7 @@ export default function OrdersView({ project = "" }: OrdersViewProps) {
             </div>
             <NewOrdersTable project={project} orders={orders} />
           </div>
-        )}
+        {/* )} */}
         <hr />
       </div>
 

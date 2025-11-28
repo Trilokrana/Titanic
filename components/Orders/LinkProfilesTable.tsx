@@ -1,6 +1,6 @@
 import { ExportIcon2, TrashIcon } from "@/components/Icons";
 import { ILinkProfile } from "@/types/project";
-import { Table } from "flowbite-react";
+import { Table } from "antd";
 import { useTranslations,useLocale } from "next-intl";
 import {
   HeadCell,
@@ -20,7 +20,7 @@ export default function LinkProfilesTable({
   profiles,
   onDelete,
 }: LinkProfilesTableProps) {
-  const { t } = useTranslation("global");
+  const t = useTranslations("global");
 
   const Columns = [
     {

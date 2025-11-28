@@ -13,7 +13,7 @@ import {
   ExclamationTriangleIcon,
   PencilSquareIcon,
 } from "@heroicons/react/24/outline";
-import { Table } from "flowbite-react";
+ import { Table } from "antd";
 import moment from "moment";
 import Router from "next/router";
 import {

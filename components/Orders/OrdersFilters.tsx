@@ -6,9 +6,9 @@ import Axios from "@/utils/axios";
 import { resetFilter } from "@/utils/functions";
 import { CloudDownloadOutlined, FileSyncOutlined } from "@ant-design/icons";
 import dayjs from "dayjs";
-import { useTranslations,useLocale } from "next-intl";
+import { useTranslations, useLocale } from "next-intl";
 import Link from "next/link";
-import { useRouter } from "next/router";
+
 import React, { useEffect, useState } from "react";
 import Button from "../Customized/Button";
 import DateDropdown from "../Customized/DateDropdown";
@@ -16,6 +16,8 @@ import FilterDropdown from "../Customized/FilterDropdown";
 import Input from "../Customized/Input";
 import { TrashButton } from "../Others/CustomHovers";
 import { Badge } from "antd";
+import { useRouter } from "@/i18n/routing";
+import { useSearchParams } from "next/navigation";
 
 interface OrdersFiltersProps {
   project: string;
@@ -39,8 +41,9 @@ export default function OrdersFilters({
   onDateFilter,
 }: OrdersFiltersProps) {
   const { customer } = useShared();
-  const { t } = useTranslation("global");
+  const t = useTranslations("Orders");
   const router = useRouter();
+  const searchParams = useSearchParams();
 
   const [loading, setLoading] = useState(true);
   const [searchVal, setSearchVal] = useState("");
@@ -103,12 +106,14 @@ export default function OrdersFilters({
   }, [loading]);
 
   useEffect(() => {
-    if (!!router.query.search) {
-      let { search }: any = router.query;
+    // Get the 'search' param specifically
+    const search = searchParams.get("search");
+
+    if (search) {
       onSearch(search);
       setSearchVal(search);
     }
-  }, [router.query]);
+  }, [searchParams]);
 
   return (
     <div className="text-[#6b7280] flex justify-between">
@@ -119,7 +124,7 @@ export default function OrdersFilters({
           value={searchVal}
           placeholder={t("Search")}
           onChange={handleSearchChange}
-          className="w-[210px] px-[16px]"
+          className="!w-[210px] px-[16px]"
           prefix={<SearchIcon className="h-[20px] w-[20px]" />}
         />
 
@@ -130,6 +135,7 @@ export default function OrdersFilters({
             setProductFilters(opts);
             onProductsFilter(opts.filter((o) => o.checked).map((o) => o.value));
           }}
+          className="!h-[40px] !text-[14px]"
         />
         <FilterDropdown
           label="Status"
@@ -138,6 +144,7 @@ export default function OrdersFilters({
             setStatusFilters(opts);
             onStautsFilter(opts.filter((o) => o.checked).map((o) => o.value));
           }}
+            className="!h-[40px] !text-[14px]"
         />
         <FilterDropdown
           label="Projects"
@@ -146,6 +153,7 @@ export default function OrdersFilters({
             setProjectFilters(opts);
             onProjectFilter(opts.filter((o) => o.checked).map((o) => o.value));
           }}
+          className="!h-[40px] !text-[14px]"
         />
         <DateDropdown
           value={[
@@ -161,6 +169,7 @@ export default function OrdersFilters({
             setDateFilters({ start: _start, end: _end });
             onDateFilter({ start: _start, end: _end });
           }}
+            className="!h-[40px] !text-[14px]"
         />
       </div>
 
@@ -169,7 +178,7 @@ export default function OrdersFilters({
           <Button
             icon={<FileSyncOutlined />}
             onClick={onGenerateReport}
-            className="h-[40px]"
+            className="!h-[40px] !text-[14px]"
           >
             {t("Generate Report")}
           </Button>
@@ -178,14 +187,14 @@ export default function OrdersFilters({
           target="_blank"
           href={`/api/v2/orders/export-orders?customer_id=${customer.ID}&project=${project}`}
         >
-          <Button icon={<CloudDownloadOutlined />} className="h-[40px]">
+          <Button icon={<CloudDownloadOutlined />} className="!h-[40px]">
             Export
           </Button>
         </Link>
         <TrashButton
           onClick={handleReset}
-          className="h-[40px] w-[40px] min-w-[40px]"
-          icon={<TrashIcon className="h-[22px] w-[22px]" />}
+          className="!h-[40px] !w-[40px] !min-w-[40px]"
+          icon={<TrashIcon className="!h-[22px] !w-[22px]" />}
         />
       </div>
     </div>

@@ -3,7 +3,7 @@ import Axios from "@/utils/axios";
 import { formatNumber } from "@/utils/functions";
 import { loadStripe } from "@stripe/stripe-js";
 import clsx from "clsx";
-import useTranslation from "next-translate/useTranslation";
+import  { useLocale, useTranslations } from "next-intl";
 import Link from "next/link";
 import { useRouter } from "next/router";
 import { useEffect, useState } from "react";

@@ -15,7 +15,7 @@ import { IOrderDetails } from "@/types/order"
 import Axios from "@/utils/axios"
 import supabase from "@/utils/supabase"
 import { cn } from "@/utils/cn";
-import { Checkbox, ModalProps } from "flowbite-react"
+import { Checkbox } from "flowbite-react"
 import { ErrorMessage, Field, Form, Formik } from "formik"
 import { useLocale, useTranslations } from "next-intl"
 import { useState } from "react"
@@ -40,7 +40,9 @@ const CustomDragger = styled(Dragger)`
   }
 `
 
-interface CustomizeOrderModalProps extends ModalProps {
+interface CustomizeOrderModalProps {
+  show: boolean;
+  onClose: () => void;
   order: IOrderDetails
   onCustomizeComplete: (updatedOrder: IOrderDetails) => void
 }
@@ -333,7 +335,7 @@ export default function CustomizeOrderModal({
     <DrawerModal open={props.show} onClose={props.onClose}>
       <article className="relative flex h-full w-full max-w-[695px] flex-col overflow-y-auto rounded-md bg-white px-10 py-8 pb-10">
         <header className="flex items-center">
-          <OrdersColorfulIcon className="h-[40px] w-[40px]" />
+          <OrdersColorfulIcon className="h-10 w-10" />
 
           <div className="text-content ml-5 flex-1 font-semibold">
             <div className="text-20 leading-[30px]">{t("Customize Order")}</div>
@@ -341,12 +343,12 @@ export default function CustomizeOrderModal({
 
           <button
             onClick={props.onClose}
-            className="text-content text-16 bg-secondary flex h-[32px] w-[32px] items-center justify-center rounded-md font-medium hover:opacity-70">
-            <XIcon className="text-primary h-[16px] w-[16px]" />
+            className="text-content text-16 bg-secondary flex h-8 w-8 items-center justify-center rounded-md font-medium hover:opacity-70">
+            <XIcon className="text-primary h-4 w-4" />
           </button>
         </header>
 
-        <hr className="border-outline-2 mt-6 h-[1px]" />
+        <hr className="border-outline-2 mt-6 h-px" />
 
         <Formik
           initialValues={{
@@ -376,7 +378,7 @@ export default function CustomizeOrderModal({
                       setFieldValue("UPLOAD_FILE", false)
                     }}
                     className={cn(
-                      "flex h-[44px] cursor-pointer items-center justify-between rounded-md border border-gray-200 px-[16px] text-[13px] text-[#667085] transition-all",
+                      "flex h-11 cursor-pointer items-center justify-between rounded-md border border-gray-200 px-4 text-[13px] text-[#667085] transition-all",
                       {
                         "opacity-60": uploadTextContent,
                         "bg-secondary col-span-2 border-0": order.EXTENDED_CONTENT
@@ -407,7 +409,7 @@ export default function CustomizeOrderModal({
                         setFieldValue("UPLOAD_FILE", true)
                       }}
                       className={cn(
-                        "flex h-[44px] cursor-pointer items-center justify-between rounded-md border border-gray-200 px-[16px] text-[13px] text-[#667085] transition-all",
+                        "flex h-11 cursor-pointer items-center justify-between rounded-md border border-gray-200 px-4 text-[13px] text-[#667085] transition-all",
                         {
                           "opacity-60": !uploadTextContent
                         }
@@ -465,7 +467,7 @@ export default function CustomizeOrderModal({
                   id="TARGET_LINK"
                   name="TARGET_LINK"
                   placeholder={t("Which URL should be linked?")}
-                  className="border-outline-2 h-[44px] w-full rounded-lg border border-1 px-[14px] text-[15px] text-gray-500 focus:border-gray-500"
+                  className="border-outline-2 h-11 w-full rounded-lg border px-3.5 text-[15px] text-gray-500 focus:border-gray-500"
                 />
                 <ErrorMessage
                   render={(m) => <div className="text-14 p-1 text-red-500">{t(m)}</div>}
@@ -497,7 +499,7 @@ export default function CustomizeOrderModal({
                           id="ARTICLE_HEADLINE"
                           name="ARTICLE_HEADLINE"
                           placeholder={t("What topic should the text cover?")}
-                          className="border-outline-2 h-[44px] w-full rounded-lg border border-1 px-[14px] text-[15px] text-gray-500 focus:border-gray-500"
+                          className="border-outline-2 h-11 w-full rounded-lg border px-3.5 text-[15px] text-gray-500 focus:border-gray-500"
                         />
                       </Show>
                       <Show IF={isActiveAiTopicInput}>
@@ -596,7 +598,7 @@ export default function CustomizeOrderModal({
                       disabled={autoAnchorText}
                       placeholder={t("Which anchor text should be used?")}
                       className={cn(
-                        "border-outline-2 h-[44px] w-full rounded-lg border border-1 px-[14px] text-[15px] text-gray-500 transition-all focus:border-gray-500",
+                        "border-outline-2 h-11 w-full rounded-lg border px-3.5 text-[15px] text-gray-500 transition-all focus:border-gray-500",
                         {
                           "opacity-60": autoAnchorText
                         }
@@ -716,7 +718,7 @@ export default function CustomizeOrderModal({
                       setFieldValue("DUE_ON", "today")
                     }}
                     className={cn(
-                      "flex h-[44px] cursor-pointer items-center justify-between rounded-md border border-gray-200 px-[16px] text-[13px] text-[#667085] transition-all",
+                      "flex h-11 cursor-pointer items-center justify-between rounded-md border border-gray-200 px-4 text-[13px] text-[#667085] transition-all",
                       {
                         "opacity-60": chooseDueOn
                       }
@@ -746,7 +748,7 @@ export default function CustomizeOrderModal({
                           .click()
                       }}
                       className={cn(
-                        "flex h-[44px] cursor-pointer items-center justify-between rounded-md border border-gray-200 px-[16px] text-[13px] text-[#667085] transition-all"
+                        "flex h-11 cursor-pointer items-center justify-between rounded-md border border-gray-200 px-4 text-[13px] text-[#667085] transition-all"
                       )}>
                       <div
                         onClick={(e) => {
@@ -828,7 +830,7 @@ export default function CustomizeOrderModal({
                   id="A_DDITIONAL_INFORMATION"
                   name="A_DDITIONAL_INFORMATION"
                   placeholder={t("Do you have any wishes or comments to add?")}
-                  className="border-outline-2 min-h-[44px] w-full rounded-lg border border-1 px-[14px] text-[15px] text-gray-500 focus:border-gray-500"
+                  className="border-outline-2 min-h-11 w-full rounded-lg border px-3.5 text-[15px] text-gray-500 focus:border-gray-500"
                 />
                 <ErrorMessage
                   render={(m) => <div className="text-14 p-1 text-red-500">{t(m)}</div>}

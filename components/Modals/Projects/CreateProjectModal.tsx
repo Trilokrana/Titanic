@@ -2,7 +2,7 @@ import Axios from "@/utils/axios"
 import { DOMAIN_REGEX } from "@/utils/regex"
 import { ModalProps, message } from "antd"
 import { cn } from "@/utils/cn";
-import  { useTranslations } from "next-intl"
+import { useTranslations } from "next-intl"
 import { useEffect, useState } from "react"
 import Input from "../../Customized/Input"
 import Modal from "../../Customized/Modal"
@@ -12,7 +12,7 @@ interface CreateProjectModalProps extends ModalProps {
 }
 
 export default function CreateProjectModal({ onCreate, ...props }: CreateProjectModalProps) {
-  const t = useTranslations("Dashboard")
+  const t = useTranslations("Projects")
 
   const [inputValue, setInputValue] = useState("")
   const [error, setError] = useState("")

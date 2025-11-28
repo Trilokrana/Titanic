@@ -1,4 +1,4 @@
-import { Spinner } from "flowbite-react";
+import { Spin } from "antd";
 import { useEffect, useState } from "react";
 
 import Pagination from "@/components/Customized/Pagination";
@@ -7,17 +7,18 @@ import { IContentSubscription } from "@/types/premium-content";
 import Axios from "@/utils/axios";
 import { formatCommas } from "@/utils/functions";
 import { message } from "antd";
-import { useTranslations,useLocale } from "next-intl";
-import { useRouter } from "next/router";
+import { useTranslations } from "next-intl";
+
 import ContentSubTable from "../Tables/ContentSubTable";
 import ContentSubFilters from "./ContentSubFilters";
+import { useRouter } from "@/i18n/routing";
 
 interface ContentSubsViewProps {
   project?: string;
 }
 
 export default function ContentSubsView({ project }: ContentSubsViewProps) {
-  const { t } = useTranslation("global");
+  const t = useTranslations("Orders");
   const router = useRouter();
 
   // orders
@@ -117,7 +118,7 @@ export default function ContentSubsView({ project }: ContentSubsViewProps) {
       <div>
         {loading ? (
           <div className="h-[200px] flex justify-center items-center">
-            <Spinner />
+            <Spin />
           </div>
         ) : (
           <div className="relative">

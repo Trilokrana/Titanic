@@ -23,7 +23,7 @@ import { ChevronDownIcon, ChevronUpIcon } from "@heroicons/react/20/solid";
 import { Breadcrumb, Popover, message } from "antd";
 import clsx from "clsx";
 import copy from "copy-to-clipboard";
-import useTranslation from "next-translate/useTranslation";
+import  { useLocale, useTranslations } from "next-intl";
 import { Inter } from "next/font/google";
 import Link from "next/link";
 import { useRouter } from "next/router";

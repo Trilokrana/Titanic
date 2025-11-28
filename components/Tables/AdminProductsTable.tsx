@@ -14,7 +14,7 @@ import {
   removeFromWishList,
 } from "@/utils/wishlist";
 import { ChevronUpDownIcon } from "@heroicons/react/20/solid";
-import { Table } from "flowbite-react";
+ import { Table } from "antd";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";

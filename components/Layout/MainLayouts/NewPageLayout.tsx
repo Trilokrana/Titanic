@@ -19,7 +19,8 @@ import Sidebar from "../Navigation/Sidebar"
 
 declare global {
   interface Window {
-    Intercom: (command: string, options?: any) => void;
+    Intercom?: (command: string, options?: any) => void
+    intercomSettings?: Record<string, unknown>
   }
 }
 
@@ -228,7 +229,13 @@ export default function NewPageLayout({ hideMenu, ...props }: NewPageLayoutProps
   }, [savingOrder, orderConfirmedModalVisible])
 
   useEffect(() => {
-    if (!!customer?.FNAME) {
+    if (!customer?.FNAME) return
+
+    window.intercomSettings = {
+      app_id: "n8b6b65l"
+    }
+
+    if (typeof window.Intercom === "function") {
       window.Intercom("boot", {
         app_id: "n8b6b65l",
         name: customer.FNAME + " " + customer.LNAME,
@@ -241,7 +248,7 @@ export default function NewPageLayout({ hideMenu, ...props }: NewPageLayoutProps
   useEffect(() => {
     setShowFooter(!pathname?.startsWith("/linkfinder-ai"))
 
-    if (pathname?.startsWith("/linkfinder-ai")) {
+    if (pathname?.startsWith("/linkfinder-ai") && typeof window.Intercom === "function") {
       window.Intercom("update", {
         hide_default_launcher: true
       })

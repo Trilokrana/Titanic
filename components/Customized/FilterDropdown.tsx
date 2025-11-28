@@ -3,7 +3,7 @@ import { ChevronDownIcon } from "@heroicons/react/24/outline";
 import { Button, Checkbox, Popover } from "antd";
 import { cn } from "@/utils/cn";
 import { Input } from 'antd';
-import {useTranslations} from "next-intl";
+import { useTranslations } from "next-intl";
 import React, { useEffect, useState } from "react";
 
 type IOption = {
@@ -27,7 +27,7 @@ export default function FilterDropdown({
   enableTranslate = true,
   className = "",
 }: FilterDropdownProps) {
-  const t = useTranslations("Dashboard");
+  const t = useTranslations("Orders");
   const [search, setSearch] = useState("");
   const [optionsOriginal, setOptionsOriginal] = useState<IOption[]>([]);
   const [dropdownOptions, setDropdownOptions] = useState<IOption[]>([]);
@@ -90,7 +90,7 @@ export default function FilterDropdown({
       arrow
       placement="bottom"
       trigger={["click"]}
-      overlayInnerStyle={{ padding: 0, boxShadow: "none" }}
+      styles={{ body: { padding: 0, boxShadow: "none" } }}
       overlayClassName="shadow-md rounded-lg bg-white border border-gray-200 shadow whitespace-nowrap w-[240px] text-14 text-gray-700"
       content={
         <div>
@@ -100,9 +100,8 @@ export default function FilterDropdown({
               icon={MagnifyingGlassIcon}
               sizing="sm"
               className="block w-full text-sm text-gray-900 rounded-md bg-gray-50 focus:ring-blue-500"
-              placeholder={`${enableTranslate ? t("Search") : "Search"} ${
-                enableTranslate ? t(label) : label
-              }`}
+              placeholder={`${enableTranslate ? t("Search") : "Search"} ${enableTranslate ? t(label) : label
+                }`}
               onChange={handleSearch}
             />
           </div>
@@ -116,7 +115,7 @@ export default function FilterDropdown({
               >
                 <Checkbox
                   checked={opt.checked}
-                  onChange={() => {}}
+                  onChange={() => { }}
                   className="mr-3"
                 />
                 {enableTranslate

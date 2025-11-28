@@ -1,6 +1,6 @@
 import React from "react";
 import { ChevronUpDownIcon, EnvelopeIcon } from "@heroicons/react/20/solid";
-import { Table } from "flowbite-react";
+ import { Table } from "antd";
 import {
   HeadCell,
   TableCell,

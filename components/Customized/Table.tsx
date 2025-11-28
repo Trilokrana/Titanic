@@ -1,14 +1,15 @@
-import { Table } from "flowbite-react";
 import styled from "styled-components";
 
-export const TableHead = styled(Table.Head)`
+// Change: styled(Table.Head) -> styled.thead
+export const TableHead = styled.thead`
   position: sticky;
   top: 0px;
   /* border-top: 1px solid #e5e7eb; */
   /* border-bottom: 1px solid #e5e7eb; */
 `;
 
-export const HeadCell = styled(Table.HeadCell)`
+// Change: styled(Table.HeadCell) -> styled.th
+export const HeadCell = styled.th`
   position: sticky;
   top: 0px;
   /* background: #fff; */
@@ -29,7 +30,8 @@ export const HeadCell = styled(Table.HeadCell)`
   }
 `;
 
-export const TableBody = styled(Table.Body)`
+// Change: styled(Table.Body) -> styled.tbody
+export const TableBody = styled.tbody`
   padding: 15px;
   &:before {
     content: "@";
@@ -49,7 +51,8 @@ export const TableBody = styled(Table.Body)`
   }
 `;
 
-export const TableRow = styled(Table.Row)`
+// Change: styled(Table.Row) -> styled.tr
+export const TableRow = styled.tr`
   padding: 15px;
 
   &:hover .price {
@@ -106,7 +109,8 @@ export const TableRow = styled(Table.Row)`
   }
 `;
 
-export const TableCell = styled(Table.Cell)`
+// Change: styled(Table.Cell) -> styled.td
+export const TableCell = styled.td`
   height: 72px;
   min-height: 72px;
   padding: 0 24px;

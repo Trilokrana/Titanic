@@ -50,25 +50,29 @@ export default function ReferralSource() {
   }
 
   const handleSubmit = async () => {
-    const payload = {
-      SOURCES: sources,
-      OTHER_SOURCE: sources.includes("OTHER") ? otherText : undefined
-    }
-
-    const res = await Axios.post("/api/auth/set-referral-source", payload).then((res) => res.data)
-
-    if (res.error) {
-      console.error(res.error)
-      message.error(`${t(res.error.message)}`)
-      setIsSubmitting(false)
-    } else {
-      setCustomer({
-        ...customer,
+    try {
+      const payload = {
         SOURCES: sources,
-        // @ts-ignore
         OTHER_SOURCE: sources.includes("OTHER") ? otherText : null
-      })
-      router.push("/dashboard")
+      }
+
+      const res = await Axios.post("/api/auth/set-referral-source", payload)
+
+      if (res.data?.success) {
+        setCustomer({
+          ...customer,
+          SOURCES: sources,
+          // @ts-ignore
+          OTHER_SOURCE: sources.includes("OTHER") ? otherText : null
+        })
+        router.push("/dashboard")
+      } else {
+        message.error(res.data?.message || "Failed to update referral source")
+        setIsSubmitting(false)
+      }
+    } catch (error: any) {
+      message.error(error.response?.data?.message || "An error occurred")
+      setIsSubmitting(false)
     }
   }
 

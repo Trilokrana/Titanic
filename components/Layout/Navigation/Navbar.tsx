@@ -4,27 +4,32 @@ import {
   MoonIcon,
   QuestionmarkChatIcon,
   SunIcon,
-  TrashIcon
-} from "@/components/Icons"
-import { useShared } from "@/context/SharedContext"
-import { ICartItem } from "@/types/cart"
-import { addCurrency, containsAny, formatNumber, getCartProductName } from "@/utils/functions"
-import { ArrowLeftIcon } from "@heroicons/react/24/outline"
-import { Popover } from "antd"
+  TrashIcon,
+} from "@/components/Icons";
+import { useShared } from "@/context/SharedContext";
+import { ICartItem } from "@/types/cart";
+import {
+  addCurrency,
+  containsAny,
+  formatNumber,
+  getCartProductName,
+} from "@/utils/functions";
+import { ArrowLeftIcon } from "@heroicons/react/24/outline";
+import { Popover } from "antd";
 import { cn } from "@/utils/cn";
-import { useLocale, useTranslations } from "next-intl"
-import Link from "next/link"
-import { usePathname, useRouter, useSearchParams } from 'next/navigation'
-import React, { useEffect, useState } from "react"
-import styled from "styled-components"
-import Button from "../../Customized/Button"
-import ActivitiesPopover from "../../Orders/ActivitiesPopover"
+import { useLocale, useTranslations } from "next-intl";
+import Link from "next/link";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import React, { useEffect, useState } from "react";
+import styled from "styled-components";
+import Button from "../../Customized/Button";
+import ActivitiesPopover from "../../Orders/ActivitiesPopover";
 
 interface NavButtonProps extends React.HTMLAttributes<HTMLAnchorElement> {
-  active?: boolean
+  active?: boolean;
 }
 
-export const NavButton = styled(Link) <NavButtonProps>`
+export const NavButton = styled(Link)<NavButtonProps>`
   position: relative;
   overflow: hidden;
   background: #141b31;
@@ -35,7 +40,7 @@ export const NavButton = styled(Link) <NavButtonProps>`
   font-weight: 700;
   
   `}
-`
+`;
 
 export const LogoutBtn = styled.button`
   & svg path {
@@ -46,7 +51,7 @@ export const LogoutBtn = styled.button`
     stroke: #475467 !important;
     fill: #475467 !important;
   }
-`
+`;
 
 export const SettingsBtn = styled.button`
   & svg path {
@@ -56,7 +61,7 @@ export const SettingsBtn = styled.button`
   &.active svg path {
     stroke: #475467 !important;
   }
-`
+`;
 
 const NavbarWrapper = styled.div`
   transition: all 0.5s ease-in-out;
@@ -65,52 +70,54 @@ const NavbarWrapper = styled.div`
     background: rgba(245, 248, 250, 0.94);
     backdrop-filter: blur(4px);
   }
-`
+`;
 
 export default function Navbar({ glassmorphism = false }) {
-  const router = useRouter()
-  const pathname = usePathname()
-  const { customer, darkMode, activities, setDarkMode } = useShared()
-  const t = useTranslations("NavBar")
-  const lang = useLocale()
-  const { cart, updateCart, setCartOpen } = useShared()
-  const searchParams = useSearchParams()
+  const router = useRouter();
+  const pathname = usePathname();
+  const { customer, darkMode, activities, setDarkMode } = useShared();
+  const t = useTranslations("NavBar");
+  const lang = useLocale();
+  const { cart, updateCart, setCartOpen } = useShared();
+  const searchParams = useSearchParams();
 
-  const [pageName, setPageName] = useState("")
-  const [showBack, setShowBack] = useState(false)
+  const [pageName, setPageName] = useState("");
+  const [showBack, setShowBack] = useState(false);
 
   const handleBack = () => {
-    let backPath = ""
+    let backPath = "";
 
-    if (!!searchParams.get('backUrl')) {
-      backPath = searchParams.get('backUrl') as string
+    if (!!searchParams.get("backUrl")) {
+      backPath = searchParams.get("backUrl") as string;
     } else {
-      let pathnameParts = pathname?.split("/")
-      pathnameParts.pop()
+      let pathnameParts = pathname?.split("/");
+      pathnameParts.pop();
       if (containsAny(pathname, ["orders/press-release", "orders/disavow"])) {
-        pathnameParts.pop()
+        pathnameParts.pop();
       }
-      backPath = pathnameParts.join("/")
+      backPath = pathnameParts.join("/");
     }
 
-    router.push(backPath)
-  }
+    router.push(backPath);
+  };
 
   const handleRemoveItem = (item: ICartItem) => () => {
-    updateCart("REMOVE", [{ ID: item.ID }])
-  }
+    updateCart("REMOVE", [{ ID: item.ID }]);
+  };
 
   const toggleDarkMode = () => {
-    setDarkMode(!darkMode)
-    localStorage.setItem("darkMode", !darkMode + "")
-  }
+    setDarkMode(!darkMode);
+    localStorage.setItem("darkMode", !darkMode + "");
+  };
 
   const cartPopoverContent = (
     <div className="min-w-[360px] py-[16px]">
       {cart?.ITEMS?.length ? (
         <>
           <div className="mb-[16px] flex items-center justify-between px-[16px]">
-            <span className="text-content text-16 font-semibold">{t("Cart")}</span>
+            <span className="text-content text-16 font-semibold">
+              {t("Cart")}
+            </span>
             <span className="text-content text-[11px]">
               {cart?.ITEMS_COUNT ? cart?.ITEMS_COUNT : 0} {t("Products")}
             </span>
@@ -119,14 +126,16 @@ export default function Navbar({ glassmorphism = false }) {
           <div className="mt-[24px] grid gap-[14px] px-[16px]">
             {cart.ITEMS.sort(
               // @ts-ignore
-              (a, b) => new Date(b.CREATED_AT) - new Date(a.CREATED_AT)
+              (a, b) => new Date(b.CREATED_AT) - new Date(a.CREATED_AT),
             ).map((item) => (
               <div key={item.ID}>
                 <div className="text-dark1">
                   <div
                     className={cn("text-14 flex justify-between leading-22", {
-                      "pb-[10px]": item.DISCOUNT_VALUE < 1 && item.EXTRAS_PRICE === 0
-                    })}>
+                      "pb-[10px]":
+                        item.DISCOUNT_VALUE < 1 && item.EXTRAS_PRICE === 0,
+                    })}
+                  >
                     <span>{getCartProductName(item)}</span>
                     <div className="flex gap-3">
                       <span className="font-semibold">
@@ -145,7 +154,9 @@ export default function Navbar({ glassmorphism = false }) {
 
           <div className="text-14 my-[16px] flex justify-between px-[16px] leading-22">
             <span>{t("Total (net):")}</span>
-            <span className="text-20 font-semibold">{formatNumber(cart.TOTAL, lang, true)} €</span>
+            <span className="text-20 font-semibold">
+              {formatNumber(cart.TOTAL, lang, true)} €
+            </span>
           </div>
           <div className="px-[16px]">
             <Link href="/cart">
@@ -154,7 +165,8 @@ export default function Navbar({ glassmorphism = false }) {
                 $color="#369F17"
                 block
                 type="primary"
-                className="mt-[20px] font-semibold">
+                className="mt-[20px] font-semibold"
+              >
                 {t("Go to Cart")}
               </Button>
             </Link>
@@ -162,54 +174,57 @@ export default function Navbar({ glassmorphism = false }) {
         </>
       ) : (
         <div className="flex h-[100px] items-center justify-center px-[16px]">
-          <span className="text-14 text-content">{t("No products in your cart")}</span>
+          <span className="text-14 text-content">
+            {t("No products in your cart")}
+          </span>
         </div>
       )}
     </div>
-  )
+  );
 
   useEffect(() => {
-    if (!pathname) return
+    if (!pathname) return;
 
     const set = (name: string, back = false) => {
-      setPageName(name)
-      setShowBack(back)
-    }
+      setPageName(name);
+      setShowBack(back);
+    };
 
     // Specific named sections
-    if (pathname === '/linkfinder-ai') return set('Linkfinder Ai')
-    if (pathname.startsWith('/linkfinder-ai/') && pathname !== '/linkfinder-ai')
-      return set('Linkfinder Ai', true)
+    if (pathname === "/linkfinder-ai") return set("Linkfinder Ai");
+    if (pathname.startsWith("/linkfinder-ai/") && pathname !== "/linkfinder-ai")
+      return set("Linkfinder Ai", true);
 
-    if (pathname === '/premium-content') return set('Premium Content')
-    if (pathname === '/backlinks') return set('Contentlinks')
-    if (pathname === '/support') return set('FAQs')
-    if (pathname === '/advertorial') return set('Digital PR')
-    if (pathname === '/press-release') return set('Press Release')
+    if (pathname === "/premium-content") return set("Premium Content");
+    if (pathname === "/backlinks") return set("Contentlinks");
+    if (pathname === "/support") return set("FAQs");
+    if (pathname === "/advertorial") return set("Digital PR");
+    if (pathname === "/press-release") return set("Press Release");
 
     // Generic fallback
-    const last = pathname.slice(1).split('/').pop()
-    if (!last) return
+    const last = pathname.slice(1).split("/").pop();
+    if (!last) return;
 
-    const isDynamic = last.startsWith('[') && last.endsWith(']')
+    const isDynamic = last.startsWith("[") && last.endsWith("]");
     if (isDynamic) {
-      setShowBack(true)
-      setPageName(last.replace(/\[|\]/g, ''))
-      return
+      setShowBack(true);
+      setPageName(last.replace(/\[|\]/g, ""));
+      return;
     }
 
-    setShowBack(false)
-    setPageName(last.charAt(0).toUpperCase() + last.slice(1))
-  }, [pathname])
+    setShowBack(false);
+    setPageName(last.charAt(0).toUpperCase() + last.slice(1));
+  }, [pathname]);
 
   return (
     <NavbarWrapper
       className={cn(
         "text-content border-outline-1 absolute top-0 right-0 left-0 z-20 flex h-[74px] w-full items-center justify-center border-b bg-[#f0f4f8] px-[40px] dark:bg-[#0c111ded]",
         {
-          glassmorphism: glassmorphism && !darkMode
-        }
-      )}>
+          glassmorphism: glassmorphism && !darkMode,
+        },
+      )}
+    >
       <div className="flex w-full max-w-[1380px] items-center justify-between">
         <div className="flex items-center gap-[45px]">
           {showBack ? (
@@ -220,16 +235,20 @@ export default function Navbar({ glassmorphism = false }) {
                 onClick={handleBack}
                 icon={
                   <ArrowLeftIcon className="h-[12px] w-[12px] stroke-[#CECFD2] stroke-[4px] group-hover:stroke-[#3c89e8]" />
-                }>
+                }
+              >
                 {t("back")}
               </Button>
             ) : (
               <Button
                 type="text"
                 onClick={handleBack}
-                className="bg-secondary !border-outline-2 flex h-[42px] items-center gap-[14px] px-[14px] hover:bg-[#fff!important]">
+                className="bg-secondary !border-outline-2 flex h-[42px] items-center gap-[14px] px-[14px] hover:bg-[#fff!important]"
+              >
                 <ArrowLeftCircleIcon className="h-[24px] w-[24px] stroke-[#475467] stroke-[4px]" />
-                <span className="text-14 font-semibold text-[#475467]">{t("back")}</span>
+                <span className="text-14 font-semibold text-[#475467]">
+                  {t("back")}
+                </span>
               </Button>
             )
           ) : (
@@ -242,7 +261,8 @@ export default function Navbar({ glassmorphism = false }) {
           {pathname.startsWith("/linkfinder-ai") && (
             <Button
               onClick={toggleDarkMode}
-              className="flex h-[40px] w-[40px] justify-between border-0 !shadow-none hover:bg-white dark:hover:bg-[#1E2844]">
+              className="flex h-[40px] w-[40px] justify-between border-0 !shadow-none hover:bg-white dark:hover:bg-[#1E2844]"
+            >
               {darkMode ? (
                 <SunIcon className="stroke-content h-[22px] w-[22px] min-w-[22px]" />
               ) : (
@@ -255,8 +275,11 @@ export default function Navbar({ glassmorphism = false }) {
             <span className="transition-common dark:text-content text-[11px] text-[#515D6A]">
               {t("Balance")}
             </span>
-            <span className="!text-14 font-bold text-foreground">
-              {addCurrency(formatNumber(customer?.BALANCE ?? 0, lang, true), lang)}
+            <span className="text-14 font-bold text-content">
+              {addCurrency(
+                formatNumber(customer?.BALANCE ?? 0, lang, true),
+                lang,
+              )}
             </span>
           </Link>
 
@@ -265,17 +288,27 @@ export default function Navbar({ glassmorphism = false }) {
 
           {lang === "de" && (
             <Link href="/learninghub">
-              <Button className="!border-outline-2 flex h-[40px] w-[40px] justify-between border !shadow-none hover:!border-white hover:bg-white dark:hover:bg-[#1E2844]">
-                <QuestionmarkChatIcon className="stroke-content h-[22px] w-[22px] min-w-[22px] stroke-[1.5px]" />
-              </Button>
+              <Button
+                icon={
+                  <QuestionmarkChatIcon className="stroke-content h-[22px] w-[22px] min-w-[22px] stroke-[1.5px]" />
+                }
+                className="!border-outline-2 flex h-[40px] w-[40px] justify-between border !shadow-none hover:!border-white hover:bg-white dark:hover:bg-[#1E2844]"
+              ></Button>
             </Link>
           )}
 
-          <Popover placement="bottomRight" className="relative" content={cartPopoverContent}>
+          <Popover
+            placement="bottomRight"
+            className="relative"
+            content={cartPopoverContent}
+          >
             <Link href="/cart">
-              <Button className="!border-outline-2 flex h-[40px] w-[40px] justify-between border !shadow-none hover:!border-white hover:bg-white dark:hover:bg-[#1E2844]">
-                <CartIcon2 className="stroke-content h-[22px] w-[22px] min-w-[22px]" />
-              </Button>
+              <Button
+                icon={
+                  <CartIcon2 className="h-[22px] min-w-[22px] w-[22px] stroke-content" />
+                }
+                className="!shadow-none h-[40px] w-[40px] flex justify-between border !border-outline-2 bg-transparent hover:!border-white hover:bg-white dark:hover:bg-[#1E2844]"
+              ></Button>
             </Link>
             {cart.ITEMS?.length ? (
               <span
@@ -283,9 +316,10 @@ export default function Navbar({ glassmorphism = false }) {
                   "text-10 absolute -top-[6px] -right-[6px] flex h-[16px] items-center justify-center rounded-full bg-[#369F17] font-extrabold text-white",
                   {
                     "w-[16px]": cart.ITEMS?.length <= 9,
-                    "min-w-[16px] px-[4px]": cart.ITEMS?.length > 9
-                  }
-                )}>
+                    "min-w-[16px] px-[4px]": cart.ITEMS?.length > 9,
+                  },
+                )}
+              >
                 {cart.ITEMS?.length}
               </span>
             ) : (
@@ -301,5 +335,5 @@ export default function Navbar({ glassmorphism = false }) {
         </div>
       </div>
     </NavbarWrapper>
-  )
+  );
 }

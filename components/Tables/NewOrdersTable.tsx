@@ -1,10 +1,8 @@
-import { IOrder, IOrdersList } from "@/types/order";
+import { IOrdersList } from "@/types/order";
 import { formatNumber, getProductName } from "@/utils/functions";
 import { cn } from "@/utils/cn";
-import { Table } from "flowbite-react";
 import moment from "moment";
-import { useLocale, useTranslations }  from "next-intl";
-import { useRouter } from "next/router";
+import { useLocale, useTranslations } from "next-intl";
 import {
   HeadCell,
   TableBody,
@@ -12,32 +10,15 @@ import {
   TableHead,
   TableRow,
 } from "../Customized/Table";
+import { useRouter } from "@/i18n/routing";
 
 let NewOrdersTableColumns = [
-  {
-    name: "Date",
-    key: "Date",
-  },
-  {
-    name: "Order ID",
-    key: "Order ID",
-  },
-  {
-    name: "Price",
-    key: "Price",
-  },
-  {
-    name: "Publisher/Product",
-    key: "Publisher/Product",
-  },
-  {
-    name: "Project",
-    key: "Project",
-  },
-  {
-    name: "Status",
-    key: "Status",
-  },
+  { name: "Date", key: "Date" },
+  { name: "Order ID", key: "Order ID" },
+  { name: "Price", key: "Price" },
+  { name: "Publisher/Product", key: "Publisher/Product" },
+  { name: "Project", key: "Project" },
+  { name: "Status", key: "Status" },
 ];
 
 interface NewOrdersTableProps {
@@ -50,7 +31,8 @@ export default function NewOrdersTable({
   project,
 }: NewOrdersTableProps) {
   const router = useRouter();
-  const { t, lang } = useTranslation("global");
+  const t = useTranslations("Orders");
+  const lang = useLocale();
 
   const getRedirectUrl = (order: any) => {
     let base = "/orders/";
@@ -65,7 +47,7 @@ export default function NewOrdersTable({
     }
 
     if (project?.length) {
-      query = "?backUrl=/projects/${encodeURIComponent(project)}";
+      query = `?backUrl=/projects/${encodeURIComponent(project)}`;
     }
 
     return base + type + orderId + query;
@@ -73,26 +55,28 @@ export default function NewOrdersTable({
 
   return (
     <div className="px-[15px] overflow-y-hidden overflow-x-auto">
-      <Table>
+      <table className="w-full text-left border-collapse">
         <TableHead>
-          {NewOrdersTableColumns.map((col) => (
-            <HeadCell
-              key={col.key}
-              className="bg-transparent normal-case h-[44px!important] text-[12px!important] font-[400!important]"
-              style={{ fontSize: 14 }}
-            >
-              <button className="h-[44px] flex items-center text-[12px!important] font-[400!important]">
-                {col.name}
-              </button>{" "}
-            </HeadCell>
-          ))}
+          <tr>
+            {NewOrdersTableColumns.map((col) => (
+              <HeadCell
+                key={col.key}
+                className="bg-transparent normal-case h-[44px!important] text-[12px!important] font-[400!important]"
+                style={{ fontSize: 14 }}
+              >
+                <button className="h-[44px] flex items-center text-[12px!important] font-[400!important] tracking-tight">
+                  {col.name}
+                </button>{" "}
+              </HeadCell>
+            ))}
+          </tr>
         </TableHead>
         <TableBody>
           {orders.map((order, index) => (
             <TableRow
               key={index}
               onClick={() => router.push(getRedirectUrl(order))}
-              className="cursor-pointer"
+              className="cursor-pointer hover:bg-gray-50 transition-colors border-b"
             >
               <TableCell>
                 {moment(order.CREATED_AT).format("DD.MM.YYYY")}
@@ -107,7 +91,7 @@ export default function NewOrdersTable({
                 <TableCell>
                   <div
                     className={cn(
-                      "whitespace-nowrap w-fit h-[22px] px-[14px] border rounded-[16px] capitalize text-center text-12 font-medium",
+                      "whitespace-nowrap w-fit h-[22px] px-[14px] border rounded-[16px] capitalize text-center text-12 font-medium flex items-center justify-center",
                       {
                         "text-[#067647] border-[#ABEFC6] bg-[#ECFDF3]":
                           order.COMMON_STATUS === "FINISHED" &&
@@ -117,9 +101,9 @@ export default function NewOrdersTable({
                             order.COMMON_STATUS === "CUSTOMIZED" ||
                             (order.COMMON_STATUS === "FINISHED" &&
                               order.LAST_ORDER_ACTIVITY_TYPE !==
-                                "ORDER_COMPLETED")) &&
+                              "ORDER_COMPLETED")) &&
                           order.LAST_ORDER_ACTIVITY_STATUS !==
-                            "ACTION_REQUIRED",
+                          "ACTION_REQUIRED",
 
                         "!text-[#B54708] !border-[#FEDF89] !bg-[#FFFAEB]":
                           order.COMMON_STATUS === "PLACED" ||
@@ -127,7 +111,7 @@ export default function NewOrdersTable({
                             order.TEXT_APPROVAL_LINK?.length &&
                             !order.TEXT_APPROVED) ||
                           order.LAST_ORDER_ACTIVITY_STATUS ===
-                            "ACTION_REQUIRED",
+                          "ACTION_REQUIRED",
                         "text-content border-outline-2 bg-[#F9FAFB]":
                           order.COMMON_STATUS === "CANCELLED",
                       }
@@ -137,13 +121,13 @@ export default function NewOrdersTable({
                       ((order.TEXT_APPROVAL &&
                         order.TEXT_APPROVAL_LINK?.length &&
                         !order.TEXT_APPROVED) ||
-                      order.LAST_ORDER_ACTIVITY_STATUS === "ACTION_REQUIRED"
+                        order.LAST_ORDER_ACTIVITY_STATUS === "ACTION_REQUIRED"
                         ? "action"
                         : order.COMMON_STATUS === "FINISHED"
-                        ? order.LAST_ORDER_ACTIVITY_TYPE === "ORDER_COMPLETED"
-                          ? "FINISHED"
-                          : "PROCEEDING"
-                        : order.COMMON_STATUS
+                          ? order.LAST_ORDER_ACTIVITY_TYPE === "ORDER_COMPLETED"
+                            ? "FINISHED"
+                            : "PROCEEDING"
+                          : order.COMMON_STATUS
                       )?.toLowerCase()
                     )}
                   </div>
@@ -152,7 +136,7 @@ export default function NewOrdersTable({
                 <TableCell>
                   <div
                     className={cn(
-                      "whitespace-nowrap w-fit h-[22px] px-[14px] border rounded-[16px] capitalize text-center text-[12px] font-medium",
+                      "whitespace-nowrap w-fit h-[22px] px-[14px] border rounded-[16px] capitalize text-center text-[12px] font-medium flex items-center justify-center",
                       {
                         "text-[#067647] border-[#ABEFC6] bg-[#ECFDF3]":
                           order.COMMON_STATUS === "FINISHED",
@@ -179,7 +163,7 @@ export default function NewOrdersTable({
             </TableRow>
           ))}
         </TableBody>
-      </Table>
+      </table>
     </div>
   );
 }

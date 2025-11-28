@@ -1,4 +1,4 @@
-import useTranslation from "next-translate/useTranslation";
+import  { useLocale, useTranslations } from "next-intl";
 import React, { useEffect, useRef, useState } from "react";
 import {
   CloudDownloadIcon,

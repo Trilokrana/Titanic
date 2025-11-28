@@ -47,16 +47,19 @@ export default function PersonalInformation() {
   const [vatIdValid, setVatIdValid] = useState(false)
 
   const SaveCustomer = async (values: any) => {
-    let res = await Axios.post("/api/auth/set-information", {
-      ...values
-    }).then((res) => res.data)
+    try {
+      let res = await Axios.post("/api/auth/set-information", {
+        ...values
+      })
 
-    if (!!res.error) {
-      console.log(res.error)
-      message.error(`${t(res.error.message)}`)
+      if (res.data?.success) {
+        router.push("/choose-industry")
+      } else {
+        message.error(res.data?.message || "Failed to save information")
+      }
+    } catch (error: any) {
+      message.error(error.response?.data?.message || "An error occurred")
     }
-
-    router.push("/choose-industry")
   }
 
   const handleSubmit = async (

@@ -1,5 +1,5 @@
 import { Spin, Tooltip } from "antd";
-import useTranslation from "next-translate/useTranslation";
+import  { useLocale, useTranslations } from "next-intl";
 import React, { useEffect, useState } from "react";
 import {
   AhrefIcon2,

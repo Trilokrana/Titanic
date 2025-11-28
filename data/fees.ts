@@ -1,10 +1,7 @@
-import stripe from "@/utils/stripe";
-import config from "@/utils/config";
-import Stripe from "stripe";
-
-export const Tax = 19;
-
-export const PaymentFee = 1.9;
+import stripe from "@/utils/stripe"
+import config from "@/utils/config"
+import Stripe from "stripe"
+import { PaymentFee, Tax } from "./fees.shared"
 
 export const ApplyPaymentFee = (amount: number) =>
   +(+amount * (1 + PaymentFee / 100)).toFixed(2);

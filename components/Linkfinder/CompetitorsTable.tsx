@@ -2,7 +2,7 @@ import { useShared } from "@/context/SharedContext";
 import { TCompetitor } from "@/types/search";
 import { extractDomain, formatNumber } from "@/utils/functions";
 import clsx from "clsx";
-import useTranslation from "next-translate/useTranslation";
+import  { useLocale, useTranslations } from "next-intl";
 import { Inter } from "next/font/google";
 import Link from "next/link";
 import React from "react";

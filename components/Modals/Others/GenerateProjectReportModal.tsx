@@ -64,7 +64,7 @@ export default function GenerateProjectReportModal({
   onDateFilter,
   ...props
 }: GenerateProjectReportModalProps) {
-  const t = useTranslations("Dashboard")
+  const t = useTranslations("Orders")
 
   const translatedItems = useMemo<IEditColumn[]>(
     () =>
@@ -276,7 +276,7 @@ export default function GenerateProjectReportModal({
 
       <div className="text-14 mt-[14px] leading-20 text-[#475467]">
         {t(
-          "Select the fields you want to export, arrange them in the desired order, and click Generate to create your report."
+          "Select the fields you want to export, arrange them in the desired order, and click Generate to create your report"
         )}
       </div>
 

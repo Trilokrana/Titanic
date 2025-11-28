@@ -5,15 +5,15 @@ import { IDateRange, IFilterOpts } from "@/types/filter";
 import Axios from "@/utils/axios";
 import { resetFilter } from "@/utils/functions";
 import dayjs from "dayjs";
-import { useTranslations,useLocale } from "next-intl";
+import { useTranslations, useLocale } from "next-intl";
 import Link from "next/link";
-import { useRouter } from "next/router";
 import React, { useEffect, useState } from "react";
 import Button from "../Customized/Button";
 import DateDropdown from "../Customized/DateDropdown";
 import FilterDropdown from "../Customized/FilterDropdown";
 import Input from "../Customized/Input";
 import { TrashButton } from "../Others/CustomHovers";
+import { useRouter } from "@/i18n/routing";
 
 interface ContentSubFiltersProps {
   onSearch: (val: string) => void;
@@ -29,7 +29,7 @@ export default function ContentSubFilters({
   onDateFilter,
 }: ContentSubFiltersProps) {
   const { customer } = useShared();
-  const { t } = useTranslation("global");
+  const t = useTranslations("Orders");
   const router = useRouter();
 
   const [loading, setLoading] = useState(true);
@@ -53,7 +53,7 @@ export default function ContentSubFilters({
 
   const fetchFilters = async () => {
     const { data, error } = await Axios.post(
-      "/api/v2/orders/get-orders-projects"
+      "/api/v2/orders/get-orders-projects",
     ).then((res) => res.data);
 
     if (!!!error) {
@@ -70,7 +70,7 @@ export default function ContentSubFilters({
         ].map((i: any) => ({
           value: i,
           checked: false,
-        }))
+        })),
       );
     }
 
@@ -83,13 +83,13 @@ export default function ContentSubFilters({
     }
   }, [loading]);
 
-  useEffect(() => {
-    if (!!router.query.search) {
-      let { search }: any = router.query;
-      onSearch(search);
-      setSearchVal(search);
-    }
-  }, [router.query]);
+  // useEffect(() => {
+  //   if (!!router.query.search) {
+  //     let { search }: any = router.query;
+  //     onSearch(search);
+  //     setSearchVal(search);
+  //   }
+  // }, [router.query]);
 
   return (
     <div className="text-[#6b7280] flex justify-between">

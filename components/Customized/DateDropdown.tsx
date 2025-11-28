@@ -11,14 +11,14 @@ export default function DateDropdown({
   className,
   ...props
 }: RangePickerProps) {
-  const t = useTranslations("Dashboard");
+  const t = useTranslations("Orders");
 
   return (
     <Popover
       arrow
       placement="bottom"
       trigger={["click"]}
-      overlayInnerStyle={{ padding: 0, boxShadow: "none" }}
+      styles={{ body: { padding: 0, boxShadow: "none" } }}
       overlayClassName="shadow-md rounded-lg bg-white border border-gray-200 shadow whitespace-nowrap w-[280px] text-14 text-gray-700"
       content={
         <div className="px-3 py-3">

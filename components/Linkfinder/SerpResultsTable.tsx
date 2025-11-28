@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from "react";
-import useTranslation from "next-translate/useTranslation";
+import  { useLocale, useTranslations } from "next-intl";
 import Link from "next/link";
 import clsx from "clsx";
 import styled from "styled-components";
