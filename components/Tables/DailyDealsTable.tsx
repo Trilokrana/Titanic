@@ -14,7 +14,7 @@ import {
   removeFromWishList,
 } from "@/utils/wishlist";
 import { Skeleton } from "antd";
-import { Table } from "flowbite-react";
+ import { Table } from "antd";
 import { useLocale, useTranslations }  from "next-intl";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";

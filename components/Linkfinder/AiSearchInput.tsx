@@ -11,7 +11,7 @@ import { XMarkIcon } from "@heroicons/react/20/solid";
 import { GlobeAltIcon } from "@heroicons/react/24/outline";
 import { AutoComplete, Modal, Input, message } from "antd";
 import clsx from "clsx";
-import useTranslation from "next-translate/useTranslation";
+import  { useLocale, useTranslations } from "next-intl";
 import { Inter } from "next/font/google";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";

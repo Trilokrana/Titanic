@@ -10,9 +10,9 @@ import { CustomizePackageOrderSchema } from "@/schema/order";
 import { IOrderDetails } from "@/types/order";
 import Axios from "@/utils/axios";
 import { generateArr } from "@/utils/functions";
-import { Collapse, Input, message } from "antd";
+import { Collapse, Input, message, Spin } from "antd";
 import { cn } from "@/utils/cn";
-import { Checkbox, ModalProps, Spinner } from "flowbite-react";
+import { Checkbox } from "flowbite-react";
 import { ErrorMessage, Field, FieldArray, Form, Formik } from "formik";
 import { useLocale, useTranslations }  from "next-intl";
 import { useEffect, useState } from "react";
@@ -20,7 +20,9 @@ import FormButton from "../../Customized/FormButton";
 import CustomTooltip from "../../Customized/Tooltip";
 import DrawerModal from "../Others/DrawerModal";
 
-interface LinkPackageOrderModalProps extends ModalProps {
+interface LinkPackageOrderModalProps {
+  show: boolean;
+  onClose: () => void;
   order: IOrderDetails;
   onCustomizeComplete: (updatedOrder: IOrderDetails, close?: boolean) => void;
 }
@@ -127,7 +129,7 @@ export default function LinkPackageOrderModal({
     <DrawerModal open={props.show} onClose={props.onClose}>
       <article className="py-8 px-10 bg-white rounded-md relative w-full max-w-[695px] pb-10 flex flex-col overflow-y-auto h-full">
         <header className="flex items-center">
-          <OrdersColorfulIcon className="h-[40px] w-[40px]" />
+          <OrdersColorfulIcon className="h-10 w-10" />
 
           <div className="flex-1 ml-5 font-semibold text-content">
             <div className="text-20 leading-[30px]">{t("Customize Order")}</div>
@@ -135,13 +137,13 @@ export default function LinkPackageOrderModal({
 
           <button
             onClick={props.onClose}
-            className="h-[32px] w-[32px] rounded-md flex justify-center items-center text-content text-16 font-medium bg-secondary hover:opacity-70"
+            className="h-8 w-8 rounded-md flex justify-center items-center text-content text-16 font-medium bg-secondary hover:opacity-70"
           >
-            <XIcon className="h-[16px] w-[16px] text-primary" />
+            <XIcon className="h-4 w-4 text-primary" />
           </button>
         </header>
 
-        <hr className="mb-6 h-[1px] mt-6 border-outline-2" />
+        <hr className="mb-6 h-px mt-6 border-outline-2" />
 
         {loading || initialValue.length === 0 ? (
           <div className="flex items-center justify-center h-[60vh]">
@@ -204,7 +206,7 @@ export default function LinkPackageOrderModal({
                                 id="TARGET_LINK"
                                 name={`FULFILLMENTS.${index}.TARGET_LINK`}
                                 placeholder={`${t("Link target")}*`}
-                                className="h-[44px] px-[14px] w-full rounded-lg border border-1 border-outline-2 text-[15px] text-gray-500 focus:border-gray-500"
+                                className="h-11 px-3.5 w-full rounded-lg border border-outline-2 text-[15px] text-gray-500 focus:border-gray-500"
                                 suffix={
                                   <CustomTooltip
                                     content={general.t(
@@ -246,7 +248,7 @@ export default function LinkPackageOrderModal({
                                   </CustomTooltip>
                                 }
                                 className={cn(
-                                  "h-[44px] px-[14px] w-full rounded-lg border border-1 border-outline-2 text-[15px] text-gray-500 focus:border-gray-500 transition-all",
+                                  "h-11 px-3.5 w-full rounded-lg border border-outline-2 text-[15px] text-gray-500 focus:border-gray-500 transition-all",
                                   {
                                     "opacity-60":
                                       values.FULFILLMENTS[index].ANCHOR_TEXT ===
@@ -273,7 +275,7 @@ export default function LinkPackageOrderModal({
                                 id="A_DDITIONAL_INFORMATION"
                                 name={`FULFILLMENTS.${index}.A_DDITIONAL_INFORMATION`}
                                 placeholder={`${t("Comments")}*`}
-                                className="min-h-[44px] px-[14px] w-full rounded-lg border border-1 border-outline-2 text-[15px] text-gray-500 focus:border-gray-500"
+                                className="min-h-11 px-3.5 w-full rounded-lg border border-outline-2 text-[15px] text-gray-500 focus:border-gray-500"
                                 suffix={
                                   <CustomTooltip
                                     content={t("Additional Comments")}

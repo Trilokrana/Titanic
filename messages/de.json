@@ -947,5 +947,34 @@
     "Transaction": "Transaktion",
     "Notes": "Notizen",
     "New balance": "Neues Guthaben"
+  },
+  "Projects": {
+    "Projects": "Projekte",
+    "New Project": "Neues Projekt",
+    "Active": "Aktiv",
+    "Archived": "Archiviert",
+    "Create project!": "Projekt erstellen!",
+    "You have not created any projects yet": "Sie haben noch keine Projekte erstellt",
+    "You have not archived any projects yet": "Sie haben noch keine Projekte archiviert",
+    "As soon as you book a backlink for a domain for the first time": "Sobald Sie zum ersten Mal einen Backlink für eine Domain buchen, wird diese Domain automatisch als Projekt in diesem Abschnitt erstellt. Zusätzlich können Sie Projekte auch manuell erstellen und Ihre Favoriten in den jeweiligen Projekten speichern.",
+    "As soon as you archive a project": "Sobald Sie ein Projekt archivieren, wird es hier angezeigt.",
+    "Create new project": "Neues Projekt erstellen",
+    "Enter the domain you would like to create as": "Geben Sie die Domain ein, die Sie als",
+    "a project and click on Create project": "Projekt erstellen möchten, und klicken Sie auf Projekt erstellen",
+    "Invalid URL": "Ungültige URL"
+  },
+  "Orders": {
+    "Orders": "Bestellungen",
+    "Contentlinks": "Contentlinks",
+    "Content Subscriptions": "Content Subscriptions",
+    "Search by Order ID": "Suche nach Bestell-ID",
+    "You have not made any orders yet": "Sie haben noch keine Bestellungen aufgegeben",
+    "As soon as you place an order": "Sobald Sie eine Bestellung aufgeben, wird sie hier angezeigt.",
+    "View Order": "Bestellung ansehen",
+    "cancelled": "Storniert",
+  "proceeding": "In Bearbeitung",
+  "customized": "In Bearbeitung",
+  "finished": "Fertiggestellt",
+  "placed": "Aktion erforderlich!"
   }
 }

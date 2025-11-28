@@ -3,7 +3,7 @@ import { IInternalUser } from "@/types/internal-accounts";
 import { getPermissionTree } from "@/utils/functions";
 import { SafetyCertificateTwoTone } from "@ant-design/icons";
 import { Popover, Tooltip, Tree } from "antd";
-import { Table } from "flowbite-react";
+ import { Table } from "antd";
 import moment from "moment";
 import { useLocale, useTranslations }  from "next-intl";
 import {

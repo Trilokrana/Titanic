@@ -2,7 +2,7 @@ import { InfoCircleIcon } from "@/components/Icons";
 import { ICustomerProject } from "@/types/project";
 import Axios from "@/utils/axios";
 import { message } from "antd";
-import { Spinner } from "flowbite-react";
+import { Spin } from "antd";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import styled from "styled-components";
@@ -84,7 +84,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
           {generatingPreview ? (
             <div className="text-14 absolute-center whitespace-nowrap flex items-end gap-3">
               <span>Generating preview...</span>
-              <Spinner size="sm" className="mb-0.5" />
+              <Spin size="small" className="mb-0.5" />
             </div>
           ) : (
             <div className="text-14 absolute-center whitespace-nowrap flex items-end gap-3">

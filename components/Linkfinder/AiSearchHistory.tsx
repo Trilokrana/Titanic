@@ -10,7 +10,7 @@ import { formatNumber } from "@/utils/functions";
 import { Empty, Input, Popover, Select, message } from "antd";
 import clsx from "clsx";
 import { Spinner } from "flowbite-react";
-import useTranslation from "next-translate/useTranslation";
+import  { useLocale, useTranslations } from "next-intl";
 import { Inter } from "next/font/google";
 import { useRouter } from "next/navigation";
 import React, { useCallback, useEffect, useState } from "react";

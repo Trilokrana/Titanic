@@ -22,8 +22,8 @@ import {
 import { ChevronUpDownIcon } from "@heroicons/react/20/solid";
 import { Popover, Skeleton, message } from "antd";
 import { cn } from "@/utils/cn";
-import { Table } from "flowbite-react";
-import { useLocale, useTranslations }  from "next-intl";
+import { Table } from "antd";
+import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
 import styled from "styled-components";
@@ -69,7 +69,8 @@ export default function OldProductsTable({
   onFavRemove,
 }: ProductsTableProps) {
   const router = useRouter();
-  const { t, lang } = useTranslation("global");
+  const t = useTranslations("global");
+  const lang = useLocale();
   const { customer } = useShared();
   const { cart, setCustomer } = useShared();
 
@@ -143,9 +144,8 @@ export default function OldProductsTable({
                   col.key ?? col.name,
                   !!col?.allow_sort
                 )}
-                className={`w-[20px] rounded-none cursor-pointer ${
-                  activeSortColumn === col.key ? "bg-secondary" : "bg-white"
-                }`}
+                className={`w-[20px] rounded-none cursor-pointer ${activeSortColumn === col.key ? "bg-secondary" : "bg-white"
+                  }`}
               >
                 <CustomTooltip
                   hidden={!!!col.tooltip}
@@ -284,9 +284,8 @@ export default function OldProductsTable({
             <HeadCell
               key={index}
               onClick={handleSortClick(col.key ?? col.name, !!col?.allow_sort)}
-              className={`w-[20px] rounded-none cursor-pointer ${
-                activeSortColumn === col.key ? "bg-secondary" : "bg-white"
-              }`}
+              className={`w-[20px] rounded-none cursor-pointer ${activeSortColumn === col.key ? "bg-secondary" : "bg-white"
+                }`}
             >
               <CustomTooltip
                 hidden={!!!col.tooltip}

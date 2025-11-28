@@ -1,4 +1,4 @@
-import { Table } from "flowbite-react";
+ import { Table } from "antd";
 import styled from "styled-components";
 
 export const OrderTable = styled(Table)``;

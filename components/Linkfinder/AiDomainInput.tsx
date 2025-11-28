@@ -6,7 +6,7 @@ import Image from "next/image";
 import React, { useEffect, useState } from "react";
 import styled from "styled-components";
 import { Inter } from "next/font/google";
-import useTranslation from "next-translate/useTranslation";
+import  { useLocale, useTranslations } from "next-intl";
 import { AhrefSupportedCountries, Countries } from "@/data/countries";
 import { SearchIcon } from "../Icons";
 import { URL_REGEX } from "@/utils/regex";

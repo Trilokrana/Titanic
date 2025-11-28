@@ -3,7 +3,7 @@ import { IWithdrawal } from "@/types/withdrawal";
 import Axios from "@/utils/axios";
 import { ArrowUturnLeftIcon } from "@heroicons/react/24/outline";
 import { Modal, message } from "antd";
-import { Table } from "flowbite-react";
+ import { Table } from "antd";
 import moment from "moment";
 import { useLocale, useTranslations }  from "next-intl";
 import Link from "next/link";

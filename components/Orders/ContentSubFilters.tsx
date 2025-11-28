@@ -5,15 +5,15 @@ import { IDateRange, IFilterOpts } from "@/types/filter";
 import Axios from "@/utils/axios";
 import { resetFilter } from "@/utils/functions";
 import dayjs from "dayjs";
-import { useTranslations,useLocale } from "next-intl";
+import { useTranslations, useLocale } from "next-intl";
 import Link from "next/link";
-import { useRouter } from "next/router";
 import React, { useEffect, useState } from "react";
 import Button from "../Customized/Button";
 import DateDropdown from "../Customized/DateDropdown";
 import FilterDropdown from "../Customized/FilterDropdown";
 import Input from "../Customized/Input";
 import { TrashButton } from "../Others/CustomHovers";
+import { useRouter } from "@/i18n/routing";
 
 interface ContentSubFiltersProps {
   onSearch: (val: string) => void;
@@ -29,7 +29,7 @@ export default function ContentSubFilters({
   onDateFilter,
 }: ContentSubFiltersProps) {
   const { customer } = useShared();
-  const { t } = useTranslation("global");
+  const t = useTranslations("Orders");
   const router = useRouter();
 
   const [loading, setLoading] = useState(true);
