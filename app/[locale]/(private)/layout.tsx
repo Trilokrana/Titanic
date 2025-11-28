@@ -1,14 +1,9 @@
-import AppWrapper from "@/components/AppWrapper"
-
+import AppWrapper from "@/components/AppWrapper";
 
 export default async function PrivateLayout({
   children,
 }: {
-  children: React.ReactNode
+  children: React.ReactNode;
 }) {
-  return (
-    <AppWrapper>
-      {children}
-    </AppWrapper>
-  )
+  return <AppWrapper>{children}</AppWrapper>;
 }
