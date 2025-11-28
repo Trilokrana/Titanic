@@ -6,7 +6,7 @@
 @theme inline {
   /* Font Family */
   --font-family-euclid: var(--font-euclid-circular);
-  
+
   /* Font Sizes - migrated from old project, Tailwind v4 format */
   --font-size-10: 10px;
   --font-size-12: 12px;
@@ -16,13 +16,13 @@
   --font-size-20: 20px;
   --font-size-22: 22px;
   --font-size-24: 24px;
-  
+
   /* Line Heights - migrated from old project, Tailwind v4 format */
   --line-height-18: 18px;
   --line-height-20: 20px;
   --line-height-22: 22px;
   --line-height-24: 24px;
-  
+
   /* Colors - using CSS variables for theme support */
   --color-primary: var(--color-primary);
   --color-secondary: var(--color-secondary);
@@ -30,62 +30,62 @@
   --color-card-bg: var(--color-cardBg);
   --color-border-1: var(--color-border-1);
   --color-border-2: var(--color-border-2);
-  
+
   /* Background and Foreground */
   --background: var(--background);
   --foreground: var(--foreground);
-  
+
   /* Border Width */
   --border-width-3: 3px;
-  
+
   /* Opacity */
   --opacity-85: 85%;
-  
+
   /* Box Shadows */
-  --shadow-custom-yellow: 0 0 .875rem rgba(225, 255, 0, .5);
-  --shadow-custom-blue: 0 0 .875rem rgba(62, 79, 234, .5);
+  --shadow-custom-yellow: 0 0 0.875rem rgba(225, 255, 0, 0.5);
+  --shadow-custom-blue: 0 0 0.875rem rgba(62, 79, 234, 0.5);
 }
 
 /* Tailwind v4 utility classes for font sizes and line heights */
 @layer utilities {
   /* Font size utilities using @theme values */
   .text-10 {
-    font-size: var(--font-size-10);
+    font-size: var(--font-size-10) !important;
   }
   .text-12 {
-    font-size: var(--font-size-12);
+    font-size: var(--font-size-12) !important;
   }
   .text-14 {
-    font-size: var(--font-size-14);
+    font-size: var(--font-size-14) !important;
   }
   .text-16 {
-    font-size: var(--font-size-16);
+    font-size: var(--font-size-16) !important;
   }
   .text-18 {
-    font-size: var(--font-size-18);
+    font-size: var(--font-size-18) !important;
   }
   .text-20 {
-    font-size: var(--font-size-20);
+    font-size: var(--font-size-20) !important;
   }
   .text-22 {
-    font-size: var(--font-size-22);
+    font-size: var(--font-size-22) !important;
   }
   .text-24 {
-    font-size: var(--font-size-24);
+    font-size: var(--font-size-24) !important;
   }
-  
+
   /* Line height utilities using @theme values */
   .leading-18 {
-    line-height: var(--line-height-18);
+    line-height: var(--line-height-18) !important;
   }
   .leading-20 {
-    line-height: var(--line-height-20);
+    line-height: var(--line-height-20) !important;
   }
   .leading-22 {
-    line-height: var(--line-height-22);
+    line-height: var(--line-height-22) !important;
   }
   .leading-24 {
-    line-height: var(--line-height-24);
+    line-height: var(--line-height-24) !important;
   }
 }
 
@@ -143,19 +143,19 @@
   }
 }
 
-  /* Custom line height utilities for backward compatibility */
-  .line-height-18 {
-    line-height: var(--line-height-18);
-  }
-  .line-height-20 {
-    line-height: var(--line-height-20);
-  }
-  .line-height-22 {
-    line-height: var(--line-height-22);
-  }
-  .line-height-24 {
-    line-height: var(--line-height-24);
-  }
+/* Custom line height utilities for backward compatibility */
+.line-height-18 {
+  line-height: var(--line-height-18) !important;
+}
+.line-height-20 {
+  line-height: var(--line-height-20) !important;
+}
+.line-height-22 {
+  line-height: var(--line-height-22) !important;
+}
+.line-height-24 {
+  line-height: var(--line-height-24) !important;
+}
 
 :root .linkfinder-dropdown {
   background-color: rgba(255, 255, 255, 0.4) !important;
@@ -224,7 +224,8 @@
 }
 
 code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New", monospace;
+  font-family:
+    source-code-pro, Menlo, Monaco, Consolas, "Courier New", monospace;
 }
 
 .pointer {
@@ -388,5 +389,137 @@ iframe #video {
   to {
     --angle: 360deg;
   }
+}
+/* Ant Design fixes */
+/* Fix component alignment issues */
+.ant-btn,
+.ant-input,
+.ant-select-selector,
+.ant-picker {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Fix vertical alignment for form items */
+.ant-form-item {
+  margin-bottom: 24px;
+}
+
+.ant-form-item-control-input {
+  min-height: auto;
+}
+
+.ant-form-item-control-input-content {
+  display: flex;
+  align-items: center;
+}
+
+/* Fix Select dropdown alignment */
+.ant-select-selector {
+  display: flex !important;
+  align-items: center !important;
+}
+
+.ant-select-selection-item {
+  display: flex;
+  align-items: center;
+  line-height: 1.5715;
+}
+
+.ant-select-selection-placeholder {
+  display: flex;
+  align-items: center;
+  line-height: 1.5715;
+}
+
+/* Fix Input alignment */
+.ant-input {
+  display: flex;
+  align-items: center;
+}
+
+/* Fix Button alignment */
+.ant-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ant-btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Fix DatePicker alignment */
+.ant-picker {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Fix Space component alignment */
+.ant-space {
+  display: inline-flex;
+  align-items: center;
+}
+
+.ant-space-item {
+  display: flex;
+  align-items: center;
+}
+
+/* Fix Popover and Tooltip z-index issues */
+.ant-popover,
+.ant-tooltip,
+.ant-dropdown {
+  z-index: 1050;
+}
+
+.ant-select-dropdown,
+.ant-picker-dropdown {
+  z-index: 1050;
+}
+
+/* Fix Modal z-index */
+.ant-modal {
+  z-index: 1000;
+}
+
+.ant-modal-mask {
+  z-index: 999;
+}
+
+/* Fix Drawer z-index */
+.ant-drawer {
+  z-index: 1000;
+}
+
+.ant-drawer-mask {
+  z-index: 999;
+}
+
+/* Fix notification z-index (already set, but ensure it's high enough) */
+.ant-notification {
+  z-index: 9999 !important;
+}
+
+/* Fix message z-index */
+.ant-message {
+  z-index: 9999;
+}
+
+/* Ensure popup containers don't scroll with page */
+/* .ant-select-dropdown,
+.ant-picker-dropdown,
+.ant-dropdown,
+.ant-popover-inner,
+.ant-tooltip-inner {
+  position: fixed !important;
+} */
+
+/* Fix for popup components in scrollable containers */
+.ant-select-dropdown-hidden,
+.ant-picker-dropdown-hidden {
+  display: none !important;
 }
 /* --------------------------------------- */

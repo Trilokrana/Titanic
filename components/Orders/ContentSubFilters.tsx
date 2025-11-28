@@ -53,7 +53,7 @@ export default function ContentSubFilters({
 
   const fetchFilters = async () => {
     const { data, error } = await Axios.post(
-      "/api/v2/orders/get-orders-projects"
+      "/api/v2/orders/get-orders-projects",
     ).then((res) => res.data);
 
     if (!!!error) {
@@ -70,7 +70,7 @@ export default function ContentSubFilters({
         ].map((i: any) => ({
           value: i,
           checked: false,
-        }))
+        })),
       );
     }
 
@@ -83,13 +83,13 @@ export default function ContentSubFilters({
     }
   }, [loading]);
 
-  useEffect(() => {
-    if (!!router.query.search) {
-      let { search }: any = router.query;
-      onSearch(search);
-      setSearchVal(search);
-    }
-  }, [router.query]);
+  // useEffect(() => {
+  //   if (!!router.query.search) {
+  //     let { search }: any = router.query;
+  //     onSearch(search);
+  //     setSearchVal(search);
+  //   }
+  // }, [router.query]);
 
   return (
     <div className="text-[#6b7280] flex justify-between">

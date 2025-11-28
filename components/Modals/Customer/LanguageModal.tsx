@@ -33,9 +33,9 @@ export default function LanguageModal({ ...props }: LanguageModalProps) {
       )
     })
 
-    // await Axios.post("/api/settings/change-language", {
-    //   LANGUAGE: newLang,
-    // });
+    await Axios.post("/api/settings/change-language", {
+      LANGUAGE: newLang,
+    });
   };
 
   return (

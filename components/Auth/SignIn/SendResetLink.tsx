@@ -15,17 +15,20 @@ export default function SendResetLink() {
   const lang = useTranslations("global");
 
   const handleSubmit = async (values: any, { resetForm }: any) => {
-    let res = await Axios.post("/api/auth/forgot-password", {
-      ...values,
-      lang,
-    });
+    try {
+      let res = await Axios.post("/api/auth/forgot-password", {
+        email: values.email,
+      });
 
-    if (!!res.data.id) {
-      localStorage.setItem("user_email", values.email);
-      router.push("/reset-link-sent");
-      resetForm();
-    } else {
-      message.error(`${t(res.data?.message)}`);
+      if (res.data?.success) {
+        localStorage.setItem("user_email", values.email);
+        router.push("/reset-link-sent");
+        resetForm();
+      } else {
+        message.error(res.data?.message || "Failed to send reset link");
+      }
+    } catch (error: any) {
+      message.error(error.response?.data?.message || "An error occurred");
     }
   };
 

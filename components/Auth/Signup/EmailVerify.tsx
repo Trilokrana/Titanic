@@ -41,12 +41,14 @@ export default function EmailVerify({}: EmailVerifyProps) {
     let user_email = localStorage.getItem("user_email");
 
     if (!!user_email) {
-      await Axios.post("/api/auth/resend-email", {
-        lang,
-        email: user_email,
-      }).then((res) => {
+      try {
+        await Axios.post("/api/auth/resend-email", {
+          email: user_email,
+        });
         message.success(`${t("EMAIL_SENT")}`);
-      });
+      } catch (error: any) {
+        message.error(error.response?.data?.message || "Failed to resend email");
+      }
     } else {
       message.error(`${t("REGISTER_WENT_WRONG")}`);
 

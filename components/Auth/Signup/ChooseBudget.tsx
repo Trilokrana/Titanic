@@ -66,18 +66,23 @@ export default function ChooseBudget() {
   }
 
   const handleSubmit = async () => {
-    let res = await Axios.post("/api/auth/set-budget", {
-      BUDGET: budgetVal
-    }).then((res) => res.data)
-
-    if (!!res.error) {
-      message.error(`${t(res.error.message)}`)
-    } else {
-      setCustomer({
-        ...customer,
-        NEW_BUDGET: budgetVal
+    try {
+      let res = await Axios.post("/api/auth/set-budget", {
+        BUDGET: budgetVal
       })
-      router.push("/seo-experience")
+
+      if (res.data?.success) {
+        setCustomer({
+          ...customer,
+          NEW_BUDGET: budgetVal
+        })
+        router.push("/seo-experience")
+      } else {
+        message.error(res.data?.message || "Failed to update budget")
+      }
+    } catch (error: any) {
+      message.error(error.response?.data?.message || "An error occurred")
+      setIsSubmitting(false)
     }
   }
 

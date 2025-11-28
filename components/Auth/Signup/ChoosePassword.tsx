@@ -43,13 +43,22 @@ export default function ChoosePassword() {
       EMAIL_CONSENT: emailConsent
     }
 
-    let res = await Axios.post("/api/auth/set-password", values).then((res) => res.data)
+    try {
+      let res = await Axios.post("/api/auth/set-password", values)
 
-    if (res?.error?.message === 'duplicate key value violates unique constraint "customers_pkey"') {
-      return await SaveCustomer({ password, emailConsent })
-    } else if (!!res.error) {
-      console.log(res.error)
-      message.error(`${t(res.error.message)}`)
+      if (res.data?.success) {
+        // Continue with password update
+      } else {
+        message.error(res.data?.message || "Failed to save password settings")
+        return
+      }
+    } catch (error: any) {
+      // Handle duplicate key error (retry with new ID)
+      if (error.response?.data?.message?.includes("duplicate key")) {
+        return await SaveCustomer({ password, emailConsent })
+      }
+      message.error(error.response?.data?.message || "An error occurred")
+      return
     }
 
     let { error } = await supabase.auth.updateUser({

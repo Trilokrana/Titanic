@@ -40,24 +40,27 @@ export default function EmailPasswordVerify() {
 
     let user_email = localStorage.getItem("user_email");
 
-    let res = await Axios.post("/api/auth/forgot-password", {
-      lang,
-      email: user_email,
-    });
+    try {
+      let res = await Axios.post("/api/auth/forgot-password", {
+        email: user_email,
+      });
 
-    if (!!res.data.id) {
-      message.success(`${t("EMAIL_SENT")}`);
-    } else {
-      message.error(`${t("REGISTER_WENT_WRONG")}`);
+      if (res.data?.success) {
+        message.success(`${t("EMAIL_SENT")}`);
+      } else {
+        message.error(res.data?.message || "Failed to send reset link");
+      }
+    } catch (error: any) {
+      message.error(error.response?.data?.message || "An error occurred");
     }
   };
 
   useEffect(() => {
     let user_email = localStorage.getItem("user_email");
 
-    // if (!!!user_email) {
-    //   Router.push("/register");
-    // }
+    if (!!!user_email) {
+      Router.push("/register");
+    }
   }, []);
 
   return (

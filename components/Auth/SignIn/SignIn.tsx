@@ -14,7 +14,7 @@ import { useParams, useSearchParams } from "next/navigation"
 import Button from "../../Customized/Button"
 import FormButton from "../../Customized/FormButton"
 import { getFirstAccessiblePage } from "@/hooks/admin-sidebar"
-import axios from "axios"
+import Axios from "@/utils/axios"
 import { usePathname, useRouter } from "@/i18n/routing"
 import { useTransition } from "react"
 
@@ -47,41 +47,61 @@ export default function SignIn() {
       return message.error("Invalid credentials")
     }
 
-    let { data, error } = await supabase.auth.signInWithPassword(values)
+    try {
+      const response = await Axios.post("/api/auth/login", values)
 
-    if (!!error) {
-      message.error(error.message)
-      return console.log(error)
-    }
+      if (!response.data?.success || !response.data?.data) {
+        return message.error(response.data?.message ?? "Invalid credentials")
+      }
 
-    if (data.user?.user_metadata?.internal_account == true) {
-      // Audit log
-      await axios.post("/api/admin/audits/log/login").catch((err: any) => console.log(err))
+      const session = response.data.data
 
-      let intUserResp = await axios.post("/api/admin/internal-user/get")
-      if (intUserResp.data?.ID) {
-        let aal = await supabase.auth.mfa.getAuthenticatorAssuranceLevel()
-        if (aal.data?.nextLevel == "aal2" && aal?.data?.currentLevel == "aal1") {
-          const { data } = await axios.get("/api/mfa/check")
-          const trusted = data?.trusted
-          if (trusted) {
-            let _page = intUserResp.data?.PERMISSIONS
-              ? getFirstAccessiblePage(intUserResp.data.PERMISSIONS)
-              : "/admin/dashboard"
-            return router.push(_page)
-          }
+      if (session?.access_token && session?.refresh_token) {
+        const { error } = await supabase.auth.setSession({
+          access_token: session.access_token,
+          refresh_token: session.refresh_token,
+        })
+        if (error) {
+          console.error("Failed to sync Supabase session", error)
         }
       }
 
-      return router.push("/two-factor-auth")
-    }
+      const user = session?.user
 
-    if (redirectUrl) {
-      router.push(redirectUrl)
-      return
-    }
+      if (user?.user_metadata?.internal_account === true) {
+      // Audit log
+        await Axios.post("/api/admin/audits/log/login").catch((err: any) => console.log(err))
 
-    router.push("/dashboard")
+        let intUserResp = await Axios.post("/api/admin/internal-user/get")
+        if (intUserResp.data?.ID) {
+          let aal = await supabase.auth.mfa.getAuthenticatorAssuranceLevel()
+          if (aal.data?.nextLevel == "aal2" && aal?.data?.currentLevel == "aal1") {
+            const { data } = await Axios.get("/api/mfa/check")
+            const trusted = data?.trusted
+            if (trusted) {
+              let _page = intUserResp.data?.PERMISSIONS
+                ? getFirstAccessiblePage(intUserResp.data.PERMISSIONS)
+                : "/admin/dashboard"
+              return router.push(_page)
+            }
+          }
+        }
+
+        return router.push("/two-factor-auth")
+      }
+
+      if (redirectUrl) {
+        router.push(redirectUrl)
+        return
+      }
+
+      router.push("/dashboard")
+    } catch (error: any) {
+      const errorMessage =
+        error.response?.data?.message || error?.message || "Invalid email or password"
+      message.error(errorMessage)
+      console.log(error)
+    }
   }
 
   const inputClasses =
@@ -184,7 +204,7 @@ export default function SignIn() {
             <Button
               icon={<GoogleIcon />}
               block
-              className="flex !h-[40px] items-center justify-center"
+              className="flex h-[40px] items-center justify-center"
               onClick={handleGoogleSignUp}>
               Sign In with Google
             </Button>
