@@ -10,7 +10,7 @@ export default function AutoLayout({
   children: any;
 }) {
   const pathname = usePathname();
-  // if (routes.dashboard.includes(pathname)) {
+  if (routes.dashboard.includes(pathname)) {
     return <NewPageLayout>{children}</NewPageLayout>;
-  // } else return children;
+  } else return children;
 }
