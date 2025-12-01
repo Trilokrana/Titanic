@@ -86,12 +86,9 @@ import Switch from "../Customized/Switch";
 import NeedHelpPopoverContent from "../Others/NeedHelpPopoverContent";
 import { LinkTypes } from "@/data/link-types";
 import { usePathname } from "next/navigation";
-import {
-  App,
-} from "antd";
+import { App } from "antd";
 
 const inter = Inter({ subsets: ["latin"] });
-
 
 const StatFiltersConfigs = [
   {
@@ -224,22 +221,22 @@ export default function ProductsTable({
     { label: "R/L", value: "RL_RATIO", checked: !section.startsWith("PR_") },
     ...(path.includes("adv") // if advertorial page table
       ? [
-        {
-          label: "Linktype",
-          value: "PR_LINKTYPE",
-          checked: section.startsWith("PR_"),
-        },
-        {
-          label: "Online",
-          value: "PR_ONLINE_FOR",
-          checked: section.startsWith("PR_"),
-        },
-        {
-          label: "Example",
-          value: "PR_EXAMPLE",
-          checked: section.startsWith("PR_"),
-        },
-      ]
+          {
+            label: "Linktype",
+            value: "PR_LINKTYPE",
+            checked: section.startsWith("PR_"),
+          },
+          {
+            label: "Online",
+            value: "PR_ONLINE_FOR",
+            checked: section.startsWith("PR_"),
+          },
+          {
+            label: "Example",
+            value: "PR_EXAMPLE",
+            checked: section.startsWith("PR_"),
+          },
+        ]
       : []),
     { label: "Price", value: "PRICE", checked: true },
   ];
@@ -286,14 +283,14 @@ export default function ProductsTable({
     max: number | null;
   }>({ min: null, max: null });
   const [statFilters, setStatFilters] = useState<IStateRange[]>(
-    getInitialStatFilters()
+    getInitialStatFilters(),
   );
   const normalizeTypeFilter = (value: any) => {
     if (Array.isArray(value)) {
-      return value[0] ?? ""
+      return value[0] ?? "";
     }
-    return typeof value === "string" ? value : ""
-  }
+    return typeof value === "string" ? value : "";
+  };
   const [filters, setFilters] = useState({
     CATEGORY: [] as string[],
     LANGUAGE: [] as string[],
@@ -335,7 +332,7 @@ export default function ProductsTable({
 
   const filterAndOrderColumns = (
     allColumns: any[],
-    columnsConfig: IEditColumn[]
+    columnsConfig: IEditColumn[],
   ) => {
     // Create a mapping of keys from columnsConfig to their order
     const orderMap = columnsConfig.reduce((acc, config, index) => {
@@ -357,10 +354,10 @@ export default function ProductsTable({
 
     // Find the indices of the objects with dataIndex "EXPLICIT_SUBJECTS_TEMP" and "PRICE"
     const explicitIndex = sortedColumns.findIndex(
-      (col) => col.dataIndex === "EXPLICIT_SUBJECTS_TEMP"
+      (col) => col.dataIndex === "EXPLICIT_SUBJECTS_TEMP",
     );
     const priceIndex = sortedColumns.findIndex(
-      (col) => col.dataIndex === "PRICE"
+      (col) => col.dataIndex === "PRICE",
     );
 
     // Swap if both indices are valid
@@ -382,7 +379,7 @@ export default function ProductsTable({
 
     let isFavorite =
       customer?.PROJECT_FAVORITES?.find(
-        (i) => i.PROJECT === project
+        (i) => i.PROJECT === project,
       )?.PRODUCTS?.includes(product) ?? false;
 
     let dataToSend = {
@@ -471,7 +468,7 @@ export default function ProductsTable({
   const handleTableChange = (
     pagination: TablePaginationConfig,
     _filters: any,
-    sorter: SorterResult<any>
+    sorter: SorterResult<any>,
   ) => {
     if (
       pagination?.current !== page.current &&
@@ -543,7 +540,6 @@ export default function ProductsTable({
     });
   };
 
-
   const handleStatInputChange =
     (index: number, type: "min" | "max") => (value: any) => {
       const cleaned = typeof value === "string" ? value.trim() : value;
@@ -581,7 +577,7 @@ export default function ProductsTable({
 
   const handleSetDisplayMinValue = (
     index: number,
-    value: string | number | null
+    value: string | number | null,
   ) => {
     setStatFilters((curr) => {
       curr[index]["displayMinVal"] = value;
@@ -591,7 +587,7 @@ export default function ProductsTable({
 
   const handleSetDisplayMaxValue = (
     index: number,
-    value: string | number | null
+    value: string | number | null,
   ) => {
     setStatFilters((curr) => {
       curr[index]["displayMaxVal"] = value;
@@ -633,10 +629,10 @@ export default function ProductsTable({
 
       const response = await Axios.post("/api/v2/backlinks/get", dataToSend);
       const { data, error, count } = response.data;
-console.log({response})
+      // console.log({response})
       if (error) {
         throw new Error(
-          error.message || "An error occurred while fetching data."
+          error.message || "An error occurred while fetching data.",
         );
       }
 
@@ -645,7 +641,7 @@ console.log({response})
     } catch (err: any) {
       console.error("Error fetching products:", err);
       message.error(
-        err?.message || "Failed to fetch products. Please try again."
+        err?.message || "Failed to fetch products. Please try again.",
       );
     } finally {
       setLoading(false);
@@ -828,7 +824,7 @@ console.log({response})
                   body: {
                     padding: "8px 12px",
                     color: "#FFFFFF",
-                  }
+                  },
                 }}
               >
                 <div className="flex gap-[2px]">
@@ -905,12 +901,9 @@ console.log({response})
             >
               <CustomButton
                 iconPosition="end"
-                className={cn(
-                  "border-0 h-[40px] min-w-[40px] text-[#475467]",
-                  {
-                    "!bg-[#369F1719]": showFavorites,
-                  }
-                )}
+                className={cn("border-0 h-[40px] min-w-[40px] text-[#475467]", {
+                  "!bg-[#369F1719]": showFavorites,
+                })}
                 icon={
                   <>
                     <Show IF={showFavorites}>
@@ -947,7 +940,7 @@ console.log({response})
           </div>
           <div
             className={cn(
-              "!font-medium flex items-center justify-end gap-x-[8px] gap-y-[12px] flex-wrap"
+              "!font-medium flex items-center justify-end gap-x-[8px] gap-y-[12px] flex-wrap",
             )}
           >
             <CustomSelect
@@ -1235,9 +1228,11 @@ console.log({response})
                             const current = e.currentTarget.value;
                             if (
                               (e.key === "." &&
-                                (current.includes(".") || current.includes(","))) ||
+                                (current.includes(".") ||
+                                  current.includes(","))) ||
                               (e.key === "," &&
-                                (current.includes(",") || current.includes(".")))
+                                (current.includes(",") ||
+                                  current.includes(".")))
                             ) {
                               e.preventDefault();
                             }
@@ -1285,9 +1280,11 @@ console.log({response})
                             const current = e.currentTarget.value;
                             if (
                               (e.key === "." &&
-                                (current.includes(".") || current.includes(","))) ||
+                                (current.includes(".") ||
+                                  current.includes(","))) ||
                               (e.key === "," &&
-                                (current.includes(",") || current.includes(".")))
+                                (current.includes(",") ||
+                                  current.includes(".")))
                             ) {
                               e.preventDefault();
                             }
@@ -1318,7 +1315,7 @@ console.log({response})
                     <Button
                       variant="filled"
                       className={cn(
-                        "group border h-[40px] w-[130px] text-14 border-[#3D50EA] text-[#3D50EA] hover:!bg-[#3D50EA] hover:!text-white"
+                        "group border h-[40px] w-[130px] text-14 border-[#3D50EA] text-[#3D50EA] hover:!bg-[#3D50EA] hover:!text-white",
                       )}
                       onClick={() => {
                         page.current = 1;
@@ -1329,8 +1326,8 @@ console.log({response})
                     </Button>
                   </div>
                 </div>
-              )
-            }
+              ),
+            },
           ]}
         />
       </div>
@@ -1348,7 +1345,7 @@ console.log({response})
           scroll={{ x: "max-content" }}
           rowClassName={(row: any) =>
             expandedKeys.includes(
-              section.startsWith("PR_") ? row.PR_ID : row.ID
+              section.startsWith("PR_") ? row.PR_ID : row.ID,
             )
               ? "expanded-row"
               : ""
@@ -1383,31 +1380,31 @@ console.log({response})
             hidePagination
               ? false
               : {
-                position: ["bottomCenter"],
-                pageSize: pageSize,
-                onChange: (page) => handlePageChange(page),
-                total: count,
-                current: page.current,
-                showQuickJumper: false,
-                showSizeChanger: false,
-                prevIcon: () => (
-                  <CustomButton
-                    className="border-0"
-                    icon={<ArrowLeftIcon className="h-[18px] w-[18px]" />}
-                  >
-                    {t("Previous Page")}
-                  </CustomButton>
-                ),
-                nextIcon: () => (
-                  <CustomButton
-                    className="border-0"
-                    iconPosition="end"
-                    icon={<ArrowRightIcon className="h-[18px] w-[18px]" />}
-                  >
-                    {t("Next Page")}
-                  </CustomButton>
-                ),
-              }
+                  position: ["bottomCenter"],
+                  pageSize: pageSize,
+                  onChange: (page) => handlePageChange(page),
+                  total: count,
+                  current: page.current,
+                  showQuickJumper: false,
+                  showSizeChanger: false,
+                  prevIcon: () => (
+                    <CustomButton
+                      className="border-0"
+                      icon={<ArrowLeftIcon className="h-[18px] w-[18px]" />}
+                    >
+                      {t("Previous Page")}
+                    </CustomButton>
+                  ),
+                  nextIcon: () => (
+                    <CustomButton
+                      className="border-0"
+                      iconPosition="end"
+                      icon={<ArrowRightIcon className="h-[18px] w-[18px]" />}
+                    >
+                      {t("Next Page")}
+                    </CustomButton>
+                  ),
+                }
           }
           // @ts-ignore
           onChange={handleTableChange}
@@ -1428,7 +1425,7 @@ console.log({response})
                       onMouseEnter={() => {
                         section.startsWith("PR_")
                           ? // @ts-ignore
-                          setHoveredDomain(record?.PR_ID)
+                            setHoveredDomain(record?.PR_ID)
                           : setHoveredDomain(val);
                       }}
                       onMouseLeave={() => setHoveredDomain("")}
@@ -1448,7 +1445,7 @@ console.log({response})
                             <Show
                               IF={
                                 moment(record.CREATED_AT).isAfter(
-                                  moment().subtract(21, "days")
+                                  moment().subtract(21, "days"),
                                 ) || section === "NEW"
                               }
                             >
@@ -1531,7 +1528,7 @@ console.log({response})
                                 body: {
                                   padding: "8px 12px",
                                   color: "#FFFFFF",
-                                }
+                                },
                               }}
                             >
                               <Tag
@@ -1559,7 +1556,7 @@ console.log({response})
                             <CopyIcon2 className="stroke-[#475467BF] h-[18px] w-[18px] " />
                           }
                           className={cn(
-                            "hover-icon-75 border-0 !h-[38px] !w-[38px] !p-0  hover:!bg-white "
+                            "hover-icon-75 border-0 !h-[38px] !w-[38px] !p-0  hover:!bg-white ",
                           )}
                           onClick={(e) => {
                             e?.stopPropagation();
@@ -1574,7 +1571,7 @@ console.log({response})
                           target="_blank"
                           href={`https://${record?.DOMAIN}`}
                           className={cn(
-                            "hover-icon-75 border-0 !h-[38px] !w-[38px] !p-0  hover:!bg-white "
+                            "hover-icon-75 border-0 !h-[38px] !w-[38px] !p-0  hover:!bg-white ",
                           )}
                           onClick={(e) => {
                             e?.stopPropagation();
@@ -1599,7 +1596,7 @@ console.log({response})
                       body: {
                         padding: "8px 12px",
                         color: "#FFFFFF",
-                      }
+                      },
                     }}
                   >
                     <div className="px-5 py-4 flex items-center justify-start">
@@ -1616,7 +1613,7 @@ console.log({response})
                     <img
                       className="h-[16px] min-w-[22px] w-[22px] rounded-[2.5px] shadow-[0px_2px_3px_0px rgba(0,0,0,0.10)]"
                       src={`/assets/svg/flags-icons/${Countries?.find(
-                        (i) => i.country_name === value
+                        (i) => i.country_name === value,
                       )?.country_code?.toLowerCase()}.svg`}
                     />
                   ) : (
@@ -1637,7 +1634,7 @@ console.log({response})
                       body: {
                         padding: "8px 12px",
                         color: "#FFFFFF",
-                      }
+                      },
                     }}
                   >
                     <div className="px-5 py-4 flex items-center justify-end">
@@ -1653,7 +1650,7 @@ console.log({response})
                 width: 120,
                 hidden: isHidden("TRAFFIC"),
                 sortOrder: getSortOrder("TRAFFIC"),
-                sortIcon: () => { },
+                sortIcon: () => {},
                 showSorterTooltip: false,
                 render: (val: any, record: IProduct) =>
                   val ? (
@@ -1681,8 +1678,7 @@ console.log({response})
                       body: {
                         padding: "8px 12px",
                         color: "#FFFFFF",
-                      }
-
+                      },
                     }}
                   >
                     <div className="px-5 py-4 flex items-center justify-end">
@@ -1698,7 +1694,7 @@ console.log({response})
                 width: 85,
                 hidden: isHidden("DR"),
                 sortOrder: getSortOrder("DR"),
-                sortIcon: () => { },
+                sortIcon: () => {},
                 showSorterTooltip: false,
                 render: (val: any) => (
                   <div className="text-[15px]">{val ?? " -"}</div>
@@ -1718,8 +1714,7 @@ console.log({response})
                       body: {
                         padding: "8px 12px",
                         color: "#FFFFFF",
-                      }
-
+                      },
                     }}
                   >
                     <div className="px-5 py-4 flex items-center justify-end">
@@ -1735,7 +1730,7 @@ console.log({response})
                 width: 90,
                 hidden: isHidden("SI"),
                 sortOrder: getSortOrder("SI"),
-                sortIcon: () => { },
+                sortIcon: () => {},
                 showSorterTooltip: false,
                 render: (val: any) => (
                   <div className="text-[15px]">{val?.toFixed(2) ?? " -"}</div>
@@ -1755,8 +1750,7 @@ console.log({response})
                       body: {
                         padding: "8px 12px",
                         color: "#FFFFFF",
-                      }
-
+                      },
                     }}
                   >
                     <div className="px-5 py-4 flex items-center justify-end">
@@ -1772,7 +1766,7 @@ console.log({response})
                 width: 90,
                 hidden: isHidden("DA"),
                 sortOrder: getSortOrder("DA"),
-                sortIcon: () => { },
+                sortIcon: () => {},
                 showSorterTooltip: false,
                 render: (val: any) => (
                   <div className="text-[15px]">{val ?? " -"}</div>
@@ -1792,7 +1786,7 @@ console.log({response})
                       body: {
                         padding: "8px 12px",
                         color: "#FFFFFF",
-                      }
+                      },
                     }}
                   >
                     <div className="px-4 py-4 flex items-center justify-end">
@@ -1808,7 +1802,7 @@ console.log({response})
                 width: 85,
                 hidden: isHidden("SS") || section === "DEALS",
                 sortOrder: getSortOrder("SS"),
-                sortIcon: () => { },
+                sortIcon: () => {},
                 showSorterTooltip: false,
                 render: (val: any) => (
                   <div className="text-[15px]">
@@ -1830,8 +1824,7 @@ console.log({response})
                       body: {
                         padding: "8px 12px",
                         color: "#FFFFFF",
-                      }
-
+                      },
                     }}
                   >
                     <div className="px-5 py-4 flex items-center justify-end">
@@ -1847,7 +1840,7 @@ console.log({response})
                 width: 110,
                 hidden: isHidden("LD"),
                 sortOrder: getSortOrder("LD"),
-                sortIcon: () => { },
+                sortIcon: () => {},
                 showSorterTooltip: false,
                 render: (val: any) => (
                   <div className="text-[15px]">
@@ -1869,7 +1862,7 @@ console.log({response})
                       body: {
                         padding: "8px 12px",
                         color: "#FFFFFF",
-                      }
+                      },
                     }}
                   >
                     <div className="px-5 py-4 flex items-center justify-end">
@@ -1885,7 +1878,7 @@ console.log({response})
                 width: 120,
                 hidden: isHidden("RD"),
                 sortOrder: getSortOrder("RD"),
-                sortIcon: () => { },
+                sortIcon: () => {},
                 showSorterTooltip: false,
                 render: (val: any) => (
                   <div className="text-[15px]">
@@ -1907,8 +1900,7 @@ console.log({response})
                       body: {
                         padding: "8px 12px",
                         color: "#FFFFFF",
-                      }
-
+                      },
                     }}
                   >
                     <div className="px-5 py-4 flex items-center justify-end">
@@ -1924,7 +1916,7 @@ console.log({response})
                 width: 115,
                 hidden: isHidden("KEYWORDS") || section.startsWith("PR_"),
                 sortOrder: getSortOrder("KEYWORDS"),
-                sortIcon: () => { },
+                sortIcon: () => {},
                 showSorterTooltip: false,
                 render: (val: any) => (
                   <div className="text-[15px]">
@@ -1947,8 +1939,7 @@ console.log({response})
                       body: {
                         padding: "8px 12px",
                         color: "#FFFFFF",
-                      }
-
+                      },
                     }}
                   >
                     <div className="px-4 py-4 flex items-center justify-center">
@@ -1977,8 +1968,7 @@ console.log({response})
                           body: {
                             padding: "8px 12px",
                             color: "#FFFFFF",
-                          }
-
+                          },
                         }}
                       >
                         <DiceIcon
@@ -1997,8 +1987,7 @@ console.log({response})
                           body: {
                             padding: "8px 12px",
                             color: "#FFFFFF",
-                          }
-
+                          },
                         }}
                       >
                         <CbdIcon
@@ -2017,8 +2006,7 @@ console.log({response})
                           body: {
                             padding: "8px 12px",
                             color: "#FFFFFF",
-                          }
-
+                          },
                         }}
                       >
                         <TobaccoIcon
@@ -2037,7 +2025,7 @@ console.log({response})
                           body: {
                             padding: "8px 12px",
                             color: "#FFFFFF",
-                          }
+                          },
                         }}
                       >
                         <BtcIcon
@@ -2056,22 +2044,21 @@ console.log({response})
                           body: {
                             padding: "8px 12px",
                             color: "#FFFFFF",
-                          }
-
+                          },
                         }}
                       >
                         <div>
                           <AdultIcon
                             stroke={
                               !!!EXPLICIT_SUBJECTS?.some((subject: string) =>
-                                ["EROTIC", "Adult/Dating"].includes(subject)
+                                ["EROTIC", "Adult/Dating"].includes(subject),
                               )
                                 ? "#C5CBD4"
                                 : "#475467"
                             }
                             fill={
                               !!!EXPLICIT_SUBJECTS?.some((subject: string) =>
-                                ["EROTIC", "Adult/Dating"].includes(subject)
+                                ["EROTIC", "Adult/Dating"].includes(subject),
                               )
                                 ? "#C5CBD4"
                                 : "#475467"
@@ -2098,7 +2085,7 @@ console.log({response})
                       body: {
                         padding: "8px 12px",
                         color: "#FFFFFF",
-                      }
+                      },
                     }}
                   >
                     <div className="px-4 py-4 flex items-center justify-end">
@@ -2114,7 +2101,7 @@ console.log({response})
                 width: 90,
                 hidden: isHidden("RL_RATIO"),
                 sortOrder: getSortOrder("RL_RATIO"),
-                sortIcon: () => { },
+                sortIcon: () => {},
                 showSorterTooltip: false,
                 render: (val: any) => (
                   <div className="text-[15px]">
@@ -2137,7 +2124,7 @@ console.log({response})
                       body: {
                         padding: "8px 12px",
                         color: "#FFFFFF",
-                      }
+                      },
                     }}
                   >
                     <div className="px-4 py-4 flex items-center justify-end">
@@ -2153,7 +2140,7 @@ console.log({response})
                 width: 90,
                 hidden: isHidden("PR_LINKTYPE") || !section.startsWith("PR_"),
                 sortOrder: getSortOrder("RL_RATIO"),
-                sortIcon: () => { },
+                sortIcon: () => {},
                 showSorterTooltip: false,
                 render: (val: any) => <div className="text-[15px]">{val}</div>,
               },
@@ -2172,7 +2159,7 @@ console.log({response})
                       body: {
                         padding: "8px 12px",
                         color: "#FFFFFF",
-                      }
+                      },
                     }}
                   >
                     <div className="px-4 py-4 flex items-center justify-end">
@@ -2188,7 +2175,7 @@ console.log({response})
                 width: 90,
                 hidden: isHidden("PR_ONLINE_FOR") || !section.startsWith("PR_"),
                 // sortOrder: getSortOrder("RL_RATIO"),
-                sortIcon: () => { },
+                sortIcon: () => {},
                 showSorterTooltip: false,
                 render: (val: any) => (
                   <div className="text-[15px] whitespace-nowrap">
@@ -2211,7 +2198,7 @@ console.log({response})
                       body: {
                         padding: "8px 12px",
                         color: "#FFFFFF",
-                      }
+                      },
                     }}
                   >
                     <div className="px-4 py-4 flex items-center justify-center">
@@ -2229,7 +2216,7 @@ console.log({response})
                 width: 90,
                 hidden: isHidden("PR_EXAMPLE") || !section.startsWith("PR_"),
                 // sortOrder: getSortOrder("RL_RATIO"),
-                sortIcon: () => { },
+                sortIcon: () => {},
                 showSorterTooltip: false,
                 render: (val: any) => (
                   <div
@@ -2261,7 +2248,7 @@ console.log({response})
                 width: 115,
                 hidden: isHidden("PRICE"),
                 sortOrder: getSortOrder("PRICE"),
-                sortIcon: () => { },
+                sortIcon: () => {},
                 showSorterTooltip: false,
                 render: (val: any, record: IProduct) => (
                   <div className="flex flex-col">
@@ -2295,7 +2282,7 @@ console.log({response})
                 width: 115,
                 hidden: section !== "DEALS" && section !== "EXPLICIT_DEALS",
                 sortOrder: getSortOrder("SALE"),
-                sortIcon: () => { },
+                sortIcon: () => {},
                 showSorterTooltip: false,
                 render: (val: any, record: IProduct) => (
                   <div className="flex flex-col">
@@ -2305,9 +2292,9 @@ console.log({response})
                         Math.round(
                           section === "EXPLICIT_DEALS"
                             ? record.EXPLICIT_SALE
-                            : record.SALE
+                            : record.SALE,
                         ),
-                        lang
+                        lang,
                       )}
                       %
                     </div>
@@ -2344,7 +2331,7 @@ console.log({response})
                               "border-0 h-[38px] min-w-[38px] text-[#475467] relative group",
                               {
                                 "!bg-[#369F1719]": isFav,
-                              }
+                              },
                             )}
                             icon={
                               <>
@@ -2367,7 +2354,7 @@ console.log({response})
                         customer.PROJECT_FAVORITES?.findIndex(
                           (i) =>
                             i.PROJECT === project &&
-                            i.PRODUCTS.includes(record.DOMAIN)
+                            i.PRODUCTS.includes(record.DOMAIN),
                         ) > -1
                       }
                     >
@@ -2395,7 +2382,7 @@ console.log({response})
                         customer.PROJECT_FAVORITES?.findIndex(
                           (i) =>
                             i.PROJECT === project &&
-                            i.PRODUCTS.includes(record.DOMAIN)
+                            i.PRODUCTS.includes(record.DOMAIN),
                         ) === -1
                       }
                     >
@@ -2429,14 +2416,14 @@ console.log({response})
                             e?.stopPropagation();
                             section.startsWith("PR_")
                               ? updateCart("REMOVE", [
-                                {
-                                  PRODUCT: record.DOMAIN,
-                                  PR_PRODUCT_ID: record.PR_ID,
-                                },
-                              ])
+                                  {
+                                    PRODUCT: record.DOMAIN,
+                                    PR_PRODUCT_ID: record.PR_ID,
+                                  },
+                                ])
                               : updateCart("REMOVE", [
-                                { PRODUCT: record.DOMAIN },
-                              ]);
+                                  { PRODUCT: record.DOMAIN },
+                                ]);
                           }}
                         />
                       </OnClickLoading>
@@ -2467,7 +2454,7 @@ console.log({response})
                 ),
               },
             ],
-            columns
+            columns,
           )}
         />
       </div>

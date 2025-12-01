@@ -9,18 +9,21 @@ When integrating APIs from the new backend into the frontend, follow these steps
 **Backend Location**: `c:\Users\Abhis\Desktop\linkbroker\linkbroker-backend`
 
 **Structure**:
+
 - Routes: `src/modules/{module}/{feature}/{feature}.route.ts`
 - Schemas: `src/modules/{module}/{feature}/{feature}.schema.ts` (defines request payload structure)
 - Controllers: `src/modules/{module}/{feature}/{feature}.controller.ts`
 - Services: `src/modules/{module}/{feature}/{feature}.service.ts`
 
 **Base Routes**:
+
 - `/api` - Customer routes (v1)
 - `/api/v2` - V2 routes (most common)
 - `/api/super-admin` - Super admin routes
 - `/api/admin` - Admin routes
 
 **Steps to find API details**:
+
 1. Search for the API endpoint in the old codebase (`c:\Users\Abhis\Desktop\justscale-website\pages\api`)
 2. Identify the module and feature name from the old route structure
 3. Navigate to the corresponding route file in the new backend: `src/modules/{module}/{feature}/{feature}.route.ts`
@@ -35,10 +38,12 @@ When integrating APIs from the new backend into the frontend, follow these steps
 ### 2. Route Mapping (Old → New)
 
 **Old Route Pattern** (Next.js API routes):
+
 - `pages/api/v2/customer/get-activities.ts` → `/api/v2/customer/get-activities`
 - `pages/api/v2/orders/get-orders.ts` → `/api/v2/orders/get-orders`
 
 **New Route Pattern** (Express routes):
+
 - Route file: `src/modules/v2/customer/customer.route.ts`
 - Route definition: `router.post("/get-activities", getActivitiesController)`
 - Full path: `/api/v2/customer/get-activities` (same as old, but verify in route file)
@@ -48,24 +53,26 @@ When integrating APIs from the new backend into the frontend, follow these steps
 ### 3. Payload Structure
 
 **Critical**: The schema file defines the exact payload structure. Always check:
+
 - Field names (case-sensitive: camelCase, UPPERCASE, snake_case)
 - Required vs optional fields
 - Default values
 - Nested objects/arrays structure
 
 **Example**:
+
 ```typescript
 // Schema: customer.schema.ts
 export const getActivitiesSchema = z.object({
   page: z.number().int().min(1).optional().default(1),
   search: z.string().nullable().optional(),
-})
+});
 
 // Frontend call should match:
 await Axios.post("/api/v2/customer/get-activities", {
   page: 1,
-  search: "query"
-})
+  search: "query",
+});
 ```
 
 ### 4. Integration Steps
@@ -116,11 +123,13 @@ When integrating an API:
 ### 8. Common Patterns
 
 **V2 Routes** (most common):
+
 - Located in: `src/modules/v2/{feature}/{feature}.route.ts`
 - Base URL: `/api/v2/{feature}`
 - Example: `/api/v2/customer/get-activities`
 
 **V1 Customer Routes**:
+
 - Located in: `src/modules/customer/{feature}/{feature}.route.ts`
 - Base URL: `/api/{feature}`
 - Example: `/api/v1/auth/login`
@@ -128,6 +137,7 @@ When integrating an API:
 ### 9. Search Strategy
 
 When looking for an API:
+
 1. Search in old codebase: `justscale-website/pages/api/**/*.ts`
 2. Find the corresponding module in new backend: `linkbroker-backend/src/modules/**/*.route.ts`
 3. Read route, schema, and controller files to get complete API details
@@ -143,6 +153,7 @@ When looking for an API:
 ## Example Integration
 
 **Old Code** (justscale-website):
+
 ```typescript
 let res = await Axios.post("/api/v2/customer/get-activities", {
   page,
@@ -151,11 +162,13 @@ let res = await Axios.post("/api/v2/customer/get-activities", {
 ```
 
 **New Backend** (linkbroker-backend):
+
 - Route: `src/modules/v2/customer/customer.route.ts` → `router.post("/get-activities", ...)`
 - Schema: `src/modules/v2/customer/customer.schema.ts` → `getActivitiesSchema`
 - Full path: `/api/v2/customer/get-activities` (same as old)
 
 **New Frontend** (linkbroker-frontend):
+
 ```typescript
 // Same route, verify payload matches schema
 let res = await Axios.post("/api/v2/customer/get-activities", {
@@ -173,6 +186,7 @@ let res = await Axios.post("/api/v2/customer/get-activities", {
 When migrating modules/components from the old frontend (`justscale-website`) to the new frontend (`linkbroker-frontend`), follow these systematic steps to ensure faster and accurate migration.
 
 **Key Differences**:
+
 - **Old**: Next.js 13.3.4 with Pages Router (`pages/` directory)
 - **New**: Next.js 15.5.6 with App Router (`app/` directory)
 - **Old**: `next-translate` for i18n
@@ -201,6 +215,7 @@ When migrating modules/components from the old frontend (`justscale-website`) to
 ### Step 2: Routing Migration
 
 **Old (Pages Router)**:
+
 ```typescript
 // pages/dashboard.tsx
 import { useRouter } from "next/router";
@@ -208,30 +223,32 @@ import { useRouter } from "next/router";
 export default function Dashboard() {
   const router = useRouter();
   const { id } = router.query;
-  
+
   router.push("/orders");
   // router.pathname, router.query, router.asPath
 }
 ```
 
 **New (App Router)**:
+
 ```typescript
 // app/[locale]/dashboard/page.tsx
-'use client' // Required for client-side hooks
+"use client"; // Required for client-side hooks
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
 
 export default function Dashboard() {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  const id = searchParams.get('id');
-  
+  const id = searchParams.get("id");
+
   router.push("/orders");
   // pathname, searchParams.get('key')
 }
 ```
 
 **Route Structure Mapping**:
+
 - `pages/dashboard.tsx` → `app/[locale]/dashboard/page.tsx`
 - `pages/orders/[id].tsx` → `app/[locale]/orders/[id]/page.tsx`
 - `pages/api/...` → (Backend routes, not frontend)
@@ -239,6 +256,7 @@ export default function Dashboard() {
 ### Step 3: i18n Migration
 
 **Old (next-translate)**:
+
 ```typescript
 import useTranslation from "next-translate/useTranslation";
 
@@ -249,6 +267,7 @@ export default function Component() {
 ```
 
 **New (next-intl)**:
+
 ```typescript
 import { useTranslations, useLocale } from "next-intl";
 
@@ -260,12 +279,14 @@ export default function Component() {
 ```
 
 **Translation File Location**:
+
 - Old: `justscale-website/locales/{lang}/{namespace}.json`
 - New: `linkbroker-frontend/messages/{lang}.json` (flat structure)
 
 ### Step 4: Component Structure
 
 **Old (Pages Router - No 'use client' needed)**:
+
 ```typescript
 // pages/dashboard.tsx
 import { useState } from "react";
@@ -277,6 +298,7 @@ export default function Dashboard() {
 ```
 
 **New (App Router - Client components need directive)**:
+
 ```typescript
 // app/[locale]/dashboard/page.tsx
 'use client' // Required for useState, useEffect, event handlers, etc.
@@ -289,6 +311,7 @@ export default function Dashboard() {
 ```
 
 **When to use 'use client'**:
+
 - ✅ useState, useEffect, useRef hooks
 - ✅ Event handlers (onClick, onChange, etc.)
 - ✅ Browser APIs (window, document, localStorage)
@@ -298,6 +321,7 @@ export default function Dashboard() {
 ### Step 5: Data Fetching Migration
 
 **Old (getServerSideProps/getStaticProps)**:
+
 ```typescript
 // pages/dashboard.tsx
 export async function getServerSideProps(context) {
@@ -311,6 +335,7 @@ export default function Dashboard({ data }) {
 ```
 
 **New (Server Components)**:
+
 ```typescript
 // app/[locale]/dashboard/page.tsx
 // No 'use client' - Server Component by default
@@ -321,6 +346,7 @@ export default async function Dashboard() {
 ```
 
 **For Client-Side Data Fetching**:
+
 ```typescript
 // app/[locale]/dashboard/page.tsx
 'use client'
@@ -328,18 +354,19 @@ import { useEffect, useState } from "react";
 
 export default function Dashboard() {
   const [data, setData] = useState(null);
-  
+
   useEffect(() => {
     fetchData().then(setData);
   }, []);
-  
+
   return <div>{data}</div>;
 }
 ```
 
 ### Step 6: Layout Migration
 
-**Old (_app.tsx)**:
+**Old (\_app.tsx)**:
+
 ```typescript
 // pages/_app.tsx
 export default function App({ Component, pageProps }) {
@@ -352,6 +379,7 @@ export default function App({ Component, pageProps }) {
 ```
 
 **New (layout.tsx)**:
+
 ```typescript
 // app/[locale]/layout.tsx
 export default async function LocaleLayout({
@@ -373,6 +401,7 @@ export default async function LocaleLayout({
 ### Step 7: Import Path Updates
 
 **Common Import Changes**:
+
 ```typescript
 // Old
 import Router from "next/router";
@@ -391,6 +420,7 @@ import { useTranslations, useLocale } from "next-intl";
 ### Step 8: API Call Updates
 
 Follow the **API Integration Rules** (above) to update all API calls:
+
 1. Find the API in old codebase
 2. Locate corresponding route in new backend
 3. Check schema for payload structure
@@ -399,12 +429,14 @@ Follow the **API Integration Rules** (above) to update all API calls:
 ### Step 9: Component File Organization
 
 **Structure Mapping**:
+
 - `justscale-website/components/{Module}/` → `linkbroker-frontend/components/{Module}/`
 - `justscale-website/pages/{page}.tsx` → `linkbroker-frontend/app/[locale]/{page}/page.tsx`
 - `justscale-website/utils/` → `linkbroker-frontend/utils/` (verify if already exists)
 - `justscale-website/hooks/` → `linkbroker-frontend/hooks/` (verify if already exists)
 
 **Check Before Creating**:
+
 - Always check if component/utils already exist in new frontend
 - Reuse existing components when possible
 - Maintain consistent naming conventions
@@ -412,6 +444,7 @@ Follow the **API Integration Rules** (above) to update all API calls:
 ### Step 10: Styling Updates
 
 **Both use Tailwind CSS**, but check:
+
 - Custom CSS classes may need updates
 - Tailwind v4 in new frontend (check `globals.css`)
 - Styled-components usage (both support it)
@@ -420,10 +453,12 @@ Follow the **API Integration Rules** (above) to update all API calls:
 ### Step 11: TypeScript Types
 
 **Type Location**:
+
 - Old: `justscale-website/types/`
 - New: `linkbroker-frontend/types/`
 
 **Action**:
+
 - Check if types already exist in new frontend
 - Copy and update types if needed
 - Ensure types match backend schema types
@@ -431,6 +466,7 @@ Follow the **API Integration Rules** (above) to update all API calls:
 ### Step 12: Testing Checklist
 
 After migration, verify:
+
 - [ ] All imports are updated
 - [ ] Routing works correctly
 - [ ] i18n translations load properly
@@ -443,6 +479,7 @@ After migration, verify:
 ## Quick Reference: Common Migrations
 
 ### Router.push()
+
 ```typescript
 // Old
 Router.push("/orders");
@@ -453,31 +490,35 @@ router.push("/orders");
 ```
 
 ### Query Parameters
+
 ```typescript
 // Old
 const { id } = router.query;
 
 // New
 const searchParams = useSearchParams();
-const id = searchParams.get('id');
+const id = searchParams.get("id");
 ```
 
 ### Pathname
+
 ```typescript
 // Old
-router.pathname
+router.pathname;
 
 // New
 const pathname = usePathname();
 ```
 
 ### Link Component
+
 ```typescript
 // Old & New (same)
 <Link href="/orders">Orders</Link>
 ```
 
 ### Metadata/SEO
+
 ```typescript
 // Old
 import Head from "next/head";
@@ -491,6 +532,7 @@ export const metadata: Metadata = {
 ```
 
 ### Redirect
+
 ```typescript
 // Old
 Router.push("/login");
@@ -532,10 +574,11 @@ Use this checklist for each module:
 
 ## Important Notes
 
+- **For Transalation Always create a object for respective page an keep the transaltions there**
+- **Always create data.tsx and keep page.tsx clean**
 - **Always check existing code**: Many components/utils may already be migrated
 - **Reuse existing patterns**: Follow patterns in already-migrated components
 - **Server Components first**: Default to Server Components, use 'use client' only when needed
 - **API integration**: Always follow API Integration Rules when updating API calls
 - **Incremental migration**: Migrate one module at a time, test thoroughly before moving on
 - **Backup**: Keep old codebase as reference until migration is complete
-
