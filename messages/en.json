@@ -1431,7 +1431,7 @@
     "INVALID_PASSWORD": "Invalid password!",
     "INVALID_EMAIL": "Invalid email address!"
   },
-  "LinkFinderAI":{
+  "LinkFinderAI": {
     "Data is being analyzed": "Data is being analyzed...",
     "If you have any questions, just write to us in the live chat - we will be happy to help you choose the right links or help you with technical problems": "If you have any questions, just write to us in the live chat - we will be happy to help you choose the right links or help you with technical problems.",
     "Your backlink will usually be delivered within 6 days": "Your backlink will usually be delivered within 6 days.",
@@ -1453,7 +1453,7 @@
     "Configuration of the text": "Configuration of the text",
     "LinkFinder AI Competitor Suggestions": "LinkFinder AI Competitor Suggestions",
     "💡 A higher volume means more people are searching for this keyword": "💡 A higher volume means more people are searching for this keyword.",
-    "Average monthly search volume for this keyword in your selected country (e.g., Germany)": "Average monthly search volume for this keyword in your selected country (e.g., Germany).",
+    "Average monthly search volume for this keyword in your selected country (eg, Germany)": "Average monthly search volume for this keyword in your selected country (e.g., Germany)",
     "Search Volume": "Search Volume",
     "💡 A lower KD means it's easier to rank, while a higher KD indicates more competition": "💡 A lower KD means it's easier to rank, while a higher KD indicates more competition.",
     "Shows how hard it is to rank for this keyword in Google's top results, on a scale of 0 to 100": "Shows how hard it is to rank for this keyword in Google's top results, on a scale of 0 to 100.",
@@ -1461,7 +1461,7 @@
     "LinkFinder AI Keyword Suggestions": "LinkFinder AI Keyword Suggestions",
     "live chat": "live chat",
     "You have used up your free search queries": "You have used up your free search queries",
-    "LinkFinder AI has found websites that compete with yours in organic search. Select up to 5 that matter most or add any others you know we missed": "LinkFinder AI has found websites that compete with yours in organic search. Select up to 5 that matter most or add any others you know we missed.",
+    "LinkFinder AI has found websites that compete with yours in organic search, Select up to 5 that matter most or add any others you know we missed": "LinkFinder AI has found websites that compete with yours in organic search. Select up to 5 that matter most or add any others you know we missed.",
     "Choose your top competitors": "Choose your top competitors:",
     "Linkfinder AI has found keywords that match your website, Pick up to 5 keywords that are most relevant for your audience, You can also add your own keywords if something is missing": "Linkfinder AI has found keywords that match your website. Pick up to 5 keywords that are most relevant for your audience. You can also add your own keywords if something is missing.",
     "Which keyword would you like to optimize?": "Which keyword would you like to optimize?",
@@ -1472,5 +1472,56 @@
     "Linkfinder AI is finding relevant keywords": "Linkfinder AI is finding relevant keywords...",
     "Linkfinder AI is finding your competitors": "Linkfinder AI is finding your competitors...",
     "Linkfinder AI is finding most relevant backlinks you should buy": "Linkfinder AI is finding most relevant backlinks you should buy..."
+  },
+  "SeoContent": {
+    "SEO Content": "SEO Content",
+    "SEO content will be available soon": "SEO content will be available soon.",
+    "We are working hard to finalize our text packages": "We are working hard to finalize our text packages - you will be notified by email as soon as they are available.",
+    "Show available backlinks!": "Show available backlinks!"
+  },
+  "LearningHub": {
+    "All Videos": "All Videos",
+    "Platform": "Platform",
+    "Link Building": "Link Building",
+    "Guides": "Guides",
+    "Bring your site to success!": "Bring your site to success!",
+    "In our Learning Hub you will learn everything you need to know about SEO & link building": "In our Learning Hub you will learn everything you need to know about SEO & link building.",
+    "Platform Basics": "Platform Basics",
+    "Learn how to work with our platform and build backlinks": "Learn how to work with our platform and build backlinks.",
+    "Link Building Basics": "Link Building Basics",
+    "Learn how to successfully build backlinks and sustainably increase your traffic": "Learn how to successfully build backlinks and sustainably increase your traffic.",
+    "Link Building Guides": "Link Building Guides",
+    "In our guides we cover specific link building cases and show you exactly how we would proceed": "In our guides we cover specific link building cases and show you exactly how we would proceed.",
+    "Do you have any open questions? Our support team is happy to help you!": "Do you have any open questions? Our support team is happy to help you!",
+    "Open Live Chat!": "Open Live Chat!"
+  },
+  "LinkExpired": {
+    "EMAIL_SENT": "Email sent successfully!",
+    "REGISTER_WENT_WRONG": "Something went wrong with the registration.",
+    "This link has expired": "This link has expired",
+    "But don't worry - we'll be happy to send you a new one!": "But don't worry - we'll be happy to send you a new one!",
+    "Just click on the button": "Just click on the button",
+    "Send new confirmation mail!": "Send new confirmation mail!",
+    "Sorry!": "Sorry!",
+    "Link Expired": "Link Expired"
+  },
+  "TwoFactorAuth": {
+    "Setup 2FA": "Setup 2FA",
+    "Scan the below QR code from your Authenticator App": "Scan the below QR code from your Authenticator App",
+    "Re-Generate": "Re-Generate",
+    "Done": "Done",
+    "Generate QR Code": "Generate QR Code",
+    "Two Factor Authentication": "Two Factor Authentication",
+    "Enter the TOTP from your Authenticator App": "Enter the TOTP from your Authenticator App",
+    "TOTP": "TOTP",
+    "Trust this device for 7 days": "Trust this device for 7 days",
+    "If you manually log out, this trust will be removed": "If you manually log out, this trust will be removed.",
+    "Verify": "Verify",
+    "No MFA factors added yet!": "No MFA factors added yet!",
+    "MFA didn't got enabled yet!": "MFA didn't got enabled yet!",
+    "Login to Linkbroker": "Login to Linkbroker",
+    "Imprint": "Imprint",
+    "Privacy": "Privacy",
+    "T&C": "T&C"
   }
 }

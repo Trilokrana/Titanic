@@ -17,7 +17,7 @@ import Axios from "@/utils/axios"
 import { ExclamationCircleIcon, InformationCircleIcon } from "@heroicons/react/24/outline"
 
 export default function TwoFactorAuth() {
-  const t  = useTranslations("global")
+  const t  = useTranslations("TwoFactorAuth")
   const router = useRouter()
   const { user, internalUser, setInternalUser } = useShared()
 
@@ -207,7 +207,7 @@ export default function TwoFactorAuth() {
               </Field>
 
               <Tooltip
-                title={t("If you manually log out, this trust will be removed.")}
+                title={t("If you manually log out, this trust will be removed")}
                 placement="right">
                 <InformationCircleIcon className="h-[16px] w-[16px]" />
               </Tooltip>

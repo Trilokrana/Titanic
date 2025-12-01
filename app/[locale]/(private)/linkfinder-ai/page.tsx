@@ -1,13 +1,6 @@
 import React from "react";
-import Data from "./data";
+import LinkfinderAi from "./data";
 
-
-interface PageProps {
-    params: {
-        slug?: string[];
-    };
-}
-
-export default function Page({ params }: PageProps) {
-    return <Data slug={params.slug} />;
+export default function LinkFinderAIPage() {
+  return <LinkfinderAi />;
 }

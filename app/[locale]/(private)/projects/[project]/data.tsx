@@ -1,3 +1,4 @@
+'use client';
 import Button from "@/components/Customized/Button";
 import { EmptyIllustration } from "@/components/Customized/Illustrations";
 import { AiBadgeIcon } from "@/components/Icons";

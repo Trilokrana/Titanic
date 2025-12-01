@@ -1,9 +1,5 @@
-
-import SignInPage from "./data"
+import SignInPage from "./data";
 
 export default function SignIn() {
-
-  return  <SignInPage/>
-   
-  
+  return <SignInPage />;
 }

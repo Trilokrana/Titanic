@@ -1,4 +1,4 @@
-import Backlinks from "./data/index";
+import Backlinks from "./data";
 
 export default function OrdersPage() {
     return <Backlinks />;

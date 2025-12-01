@@ -1,6 +1,6 @@
 import React from "react";
-import ProjectsData from "./data/data";
+import Projects from "./data";
 
 export default function ProjectsDataPage() {
-    return <ProjectsData />;
+    return <Projects />;
 }
