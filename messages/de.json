@@ -1515,5 +1515,12 @@
     "Imprint": "Impressum",
     "Privacy": "Datenschutz",
     "T&C": "AGB"
+  },
+  "NotFound": {
+    "Not found": "Nicht gefunden",
+    "This page does not exist!": "Diese Seite existiert nicht!",
+    "The page no longer exists": "Die Seite, nach der Sie suchen, existiert nicht mehr",
+    "back": "Zurück",
+    "Dashboard": "Dashboard"
   }
 }

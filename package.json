@@ -54,6 +54,7 @@
     "react-fast-marquee": "^1.6.5",
     "react-google-recaptcha": "^3.1.0",
     "react-tailwindcss-datepicker": "^2.0.0",
+    "react-toastify": "^11.0.5",
     "stripe": "^20.0.0",
     "styled-components": "^6.1.19",
     "tailwind-merge": "^3.4.0",
