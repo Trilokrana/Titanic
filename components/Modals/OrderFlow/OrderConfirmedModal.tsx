@@ -1,56 +1,61 @@
-import { CartColorfulIcon, XIcon } from "@/components/Icons"
+import { CartColorfulIcon, XIcon } from "@/components/Icons";
 import { cn } from "@/utils/cn";
-import { ModalProps } from "flowbite-react"
-import  { useTranslations } from "next-intl"
-import { useRouter } from "@/i18n/routing"
-import { SuccessIllutstration } from "../../Customized/Illustrations"
-import DrawerModal from "../Others/DrawerModal"
-import { Spin } from "antd"
-import { LoadingOutlined } from "@ant-design/icons"
-import { useEffect, useState } from "react"
-import Axios from "@/utils/axios"
-import Show from "@/components/Others/Show"
-import parse from "html-react-parser"
+import { useTranslations } from "next-intl";
+import { useRouter } from "@/i18n/routing";
+import { SuccessIllutstration } from "../../Customized/Illustrations";
+import DrawerModal from "../Others/DrawerModal";
+import { Spin } from "antd";
+import { LoadingOutlined } from "@ant-design/icons";
+import { useEffect, useState } from "react";
+import Axios from "@/utils/axios";
+import Show from "@/components/Others/Show";
+
+interface ModalProps {
+  show?: boolean;
+  onClose?: () => void;
+}
 
 interface OrderConfirmedModalProps extends ModalProps {
-  savingOrder: boolean
+  savingOrder: boolean;
 }
 
 type TOrder = {
-  ID: string
-}
+  ID: string;
+};
 
-export default function OrderConfirmedModal({ savingOrder, ...props }: OrderConfirmedModalProps) {
-  const t = useTranslations("Dashboard")
-  const router = useRouter()
+export default function OrderConfirmedModal({
+  savingOrder,
+  ...props
+}: OrderConfirmedModalProps) {
+  const t = useTranslations("Dashboard");
+  const router = useRouter();
 
-  const [latestOrder, setLatestOrder] = useState<TOrder | null>(null)
-  const [loading, setLoading] = useState(false)
+  const [latestOrder, setLatestOrder] = useState<TOrder | null>(null);
+  const [loading, setLoading] = useState(false);
 
   const handleClose = () => {
     if (!savingOrder) {
-      // @ts-ignore
-      props?.onClose()
+      props?.onClose?.();
     }
-  }
+  };
 
   const fetchLatestOrder = async () => {
     try {
-      setLoading(true)
-      const res = await Axios.post(`/api/v2/orders/get-latest-order`)
-      setLatestOrder(res.data?.data)
+      setLoading(true);
+      const res = await Axios.post(`/api/v2/orders/get-latest-order`);
+      setLatestOrder(res.data?.data);
     } catch (error) {
-      console.log(error)
+      console.log(error);
     } finally {
-      setLoading(false)
+      setLoading(false);
     }
-  }
+  };
 
   useEffect(() => {
     if (!savingOrder) {
-      fetchLatestOrder()
+      fetchLatestOrder();
     }
-  }, [savingOrder])
+  }, [savingOrder]);
 
   return (
     <DrawerModal open={props.show} onClose={props.onClose}>
@@ -58,7 +63,8 @@ export default function OrderConfirmedModal({ savingOrder, ...props }: OrderConf
         <header className="flex items-center">
           <button
             onClick={handleClose}
-            className="text-content text-16 bg-secondary flex h-[32px] w-[32px] items-center justify-center rounded-md font-medium hover:opacity-70">
+            className="text-content text-16 bg-secondary flex h-[32px] w-[32px] items-center justify-center rounded-md font-medium hover:opacity-70"
+          >
             <XIcon className="h-[16px] w-[16px]" />
           </button>
 
@@ -92,16 +98,16 @@ export default function OrderConfirmedModal({ savingOrder, ...props }: OrderConf
                 onClick={props.onClose}
                 className={cn(
                   "bg-secondary col-span-2 h-[40px] min-h-[40px] w-full flex-1 rounded-md text-[15px] font-normal text-[#10182880] hover:opacity-70",
-                  { "col-offset-1": true }
-                )}>
+                  { "col-offset-1": true },
+                )}
+              >
                 {t("Close")}
               </button>
 
               <Show IF={!!latestOrder?.ID}>
                 <button
                   onClick={() => {
-                    // @ts-ignore
-                    props?.onClose()
+                    props?.onClose?.();
                     router.push(
                       `/orders${
                         latestOrder?.ID?.startsWith("LBDO")
@@ -109,10 +115,11 @@ export default function OrderConfirmedModal({ savingOrder, ...props }: OrderConf
                           : latestOrder?.ID?.startsWith("LBPO")
                             ? "/press-release"
                             : ""
-                      }/${latestOrder?.ID}?customize=true`
-                    )
+                      }/${latestOrder?.ID}?customize=true`,
+                    );
                   }}
-                  className="col-span-2 h-[40px] min-h-[40px] w-full flex-1 rounded-md bg-[#4BC34B] text-[15px] font-semibold text-white hover:opacity-70">
+                  className="col-span-2 h-[40px] min-h-[40px] w-full flex-1 rounded-md bg-[#4BC34B] text-[15px] font-semibold text-white hover:opacity-70"
+                >
                   {t("Customise order!")}
                 </button>
               </Show>
@@ -121,5 +128,5 @@ export default function OrderConfirmedModal({ savingOrder, ...props }: OrderConf
         )}
       </article>
     </DrawerModal>
-  )
+  );
 }

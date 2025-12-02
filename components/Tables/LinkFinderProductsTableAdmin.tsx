@@ -7,7 +7,7 @@ import { cn } from "@/utils/cn";
 import { Spinner } from "flowbite-react";
 import { useLocale, useTranslations }  from "next-intl";
 import { Inter } from "next/font/google";
-import Link from "next/link";
+import { Link } from "@/i18n/routing";
 import { useEffect, useState } from "react";
 import styled from "styled-components";
 import Button from "../Customized/Button";

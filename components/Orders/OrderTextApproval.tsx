@@ -13,7 +13,7 @@ import { Collapse, message } from "antd";
 import clsx from "clsx";
 import copy from "copy-to-clipboard";
 import { useTranslations,useLocale } from "next-intl";
-import Link from "next/link";
+import { Link } from "@/i18n/routing";
 import { useEffect, useState } from "react";
 import styled from "styled-components";
 import Button from "../Customized/Button";

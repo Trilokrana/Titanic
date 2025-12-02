@@ -11,7 +11,7 @@ import { ISort } from "@/types/sort"
 import Axios from "@/utils/axios"
 import { formatCommas } from "@/utils/functions"
 import  { useTranslations } from "next-intl"
-import { usePathname } from "next/navigation"
+import { usePathname } from "@/i18n/routing"
 import OldProductsTable from "../Tables/OldProductsTable"
 
 interface ProductsViewProsp {

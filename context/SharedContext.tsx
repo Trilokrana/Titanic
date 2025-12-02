@@ -39,7 +39,7 @@ export type SharedContextType = {
   updateCart: (
     action: "ADD" | "REMOVE" | "UPDATE",
     items: ICartUpdateItem[],
-    qty?: number
+    qty?: number,
   ) => void;
 
   //   Update "Redeem balance" option in user's cart

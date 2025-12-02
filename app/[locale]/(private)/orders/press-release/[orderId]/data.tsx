@@ -23,7 +23,8 @@ import { Spin } from "antd";
 import moment from "moment";
 
 import { useLocale, useTranslations } from "next-intl";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { usePathname, useRouter } from "@/i18n/routing";
+import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import styled from "styled-components";
 
@@ -92,7 +93,6 @@ export default function OrderDetailsPage() {
   const router = useRouter();
   const { get } = useSearchParams();
   const { customer } = useShared();
-
 
   const [order, setOrder] = useState<IPressReleaseOrder>(
     {} as IPressReleaseOrder
@@ -183,11 +183,11 @@ export default function OrderDetailsPage() {
   }, [loading]);
 
   useEffect(() => {
-    if (query.customize === "true" && !loading) {
+    if (get("customize") === "true" && !loading) {
       toggleCustomizeOrderModal();
     }
-    console.log("Query parameters: ", query);
-  }, [query, loading]);
+    console.log("Query parameters: ", get("customize"));
+  }, [get, loading]);
 
   const customDot: StepsProps["progressDot"] = (
     dot,
@@ -276,7 +276,7 @@ export default function OrderDetailsPage() {
 
                       <div className="border-b border-secondary"></div>
 
-                      <div className="p-[32px]">
+                      <div className="p_[32px]">
                         <div className="mb-[14px] text-16 text-content font-semibold">
                           {t("Information")}
                         </div>
@@ -299,8 +299,7 @@ export default function OrderDetailsPage() {
                             <CopyContentBox
                               copyBtn
                               label={t("Link Target")}
-                              value={order.LINK_TARGET ?? ""}
-                            />
+                              value={order.LINK_TARGET ?? ""} />
                             <CopyContentBox
                               copyBtn
                               label={t("Anchor Text")}
@@ -665,3 +664,5 @@ const CopyContentBox = ({
     </div>
   );
 };
+
+

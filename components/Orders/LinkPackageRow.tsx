@@ -16,7 +16,7 @@ import copy from "copy-to-clipboard";
 import { Table, Tooltip } from "flowbite-react";
 import moment from "moment";
 import { useTranslations,useLocale } from "next-intl";
-import Link from "next/link";
+import { Link } from "@/i18n/routing";
 import { TableBody, TableCell } from "./OrdersTable.style";
 import Show from "../Others/Show";
 

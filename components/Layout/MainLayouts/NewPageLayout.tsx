@@ -7,7 +7,8 @@ import Axios from "@/utils/axios"
 import { Alert, message } from "antd"
 import { cn } from "@/utils/cn";
 import { useLocale, useTranslations } from "next-intl"
-import { usePathname, useSearchParams } from "next/navigation"
+import { usePathname } from "@/i18n/routing";
+import { useSearchParams } from "next/navigation"
 import { useRouter } from "@/i18n/routing"
 import React, { useEffect, useState } from "react"
 import styled from "styled-components"

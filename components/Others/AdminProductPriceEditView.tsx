@@ -11,7 +11,7 @@ import { IProduct } from "@/types/product";
 import { formatNumber } from "@/utils/functions";
 import Show from "./Show";
 import { cn } from "@/utils/cn";
-import Link from "next/link";
+import { Link } from "@/i18n/routing";
 import Button from "../Customized/Button";
 
 const GreenInputWrapper = styled.div`

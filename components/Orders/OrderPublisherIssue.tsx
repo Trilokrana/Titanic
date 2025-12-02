@@ -25,14 +25,14 @@ import { AutoComplete, Checkbox, Collapse, Grid, message, Spin } from "antd";
 import clsx from "clsx";
 import Trans from "next-translate/Trans";
 import { useTranslations,useLocale } from "next-intl";
-import Link from "next/link";
+import { Link } from "@/i18n/routing";
 import { useEffect, useState } from "react";
 import styled from "styled-components";
 import Button from "../Customized/Button";
 import Input from "../Customized/Input";
 import LottieLoader from "../Loader/LottieLoader";
 import { useRouter } from "next/router";
-import { usePathname } from "next/navigation";
+import { usePathname } from "@/i18n/routing";
 import { Spinner } from "flowbite-react";
 
 const formatBillionMillion = (num: number): string => {

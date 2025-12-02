@@ -838,6 +838,443 @@
     "Request a Domain": "Request a Domain",
     "Request a Feature": "Request a Feature"
   },
+  "AdminAccess": {
+    "title": "Access Control",
+    "manageAccess": "Manage Access",
+    "createInternalAccount": "Create Internal Account",
+    "searchPlaceholder": "Search",
+    "confirmDeletionTitle": "Confirm Deletion",
+    "confirmDeletionContent": "Are you sure you want to delete this account?",
+    "confirm": "Confirm",
+    "somethingWentWrong": "Something went wrong!",
+    "accountDeleted": "Account deleted successfully!"
+  },
+  "AdminAddProduct": {
+    "metaTitle": "Add Product",
+    "domainLabel": "Domain",
+    "domainPlaceholder": "justscale.de",
+    "protocolPrefix": "https://",
+    "priceTitle": "Price",
+    "updatePrices": "Update prices",
+    "sellPrice": "Sell Price",
+    "discountPrice": "Discount Price (Daily Deals)",
+    "buyPrice": "Buy Price",
+    "profit": "Profit",
+    "cheapestCompetitor": "Cheapest Competitor",
+    "mostExpensiveCompetitor": "Most Expensive Competitor",
+    "saveChanges": "Save changes",
+    "metricsTitle": "Metrics",
+    "updateMetrics": "Update metrics",
+    "dr": "DR (Domain Rating)",
+    "da": "DA (Domain Authority)",
+    "visibilityIndex": "Visibility Index (Sistrix)",
+    "rlRatio": "R/L Ratio",
+    "referringDomains": "Referring Domains",
+    "linkedDomains": "Linked Domains",
+    "indexedKeywords": "Indexed Keywords",
+    "traffic": "Traffic",
+    "language": "Language",
+    "languagePlaceholder": "Select Language",
+    "languageEngAu": "English (Australian)",
+    "languageDe": "Deutsch (German)",
+    "category": "Category",
+    "categoryPlaceholder": "Select Category",
+    "categorySports": "Sports",
+    "categoryInternet": "Internet",
+    "categorySeo": "SEO",
+    "publisherTitle": "Publisher",
+    "publisherDomainLabel": "Domain",
+    "publisherDomainPlaceholder": "justscale.de",
+    "contactLabel": "Contact",
+    "contactEmailPlaceholder": "mail@justscale.de",
+    "contactPhonePlaceholder": "+49 (0) 1299 834833",
+    "infoLabel": "Information",
+    "infoPlaceholder": "I'm a Product Designer based in Melbourne, Australia. I specialise in UX/UI design, brand strategy, and Webflow development."
+  },
+  "AdminApiKeys": {
+    "metaTitle": "API Keys",
+    "pageTitle": "API Key Management",
+    "loadKeysError": "Failed to load API keys",
+    "loadEndpointsError": "Failed to load endpoints",
+    "enterKeyNameWarning": "Enter key name",
+    "selectEndpointsWarning": "Select at least one endpoint",
+    "createSuccess": "API key created",
+    "createError": "Failed to create API key",
+    "confirmDeletionTitle": "Confirm Deletion",
+    "confirmDeletionContent": "Are you sure you want to delete this API key?",
+    "delete": "Delete",
+    "deleteSuccess": "API key deleted",
+    "deleteError": "Failed to delete key",
+    "endpointFieldsWarning": "Please fill all fields",
+    "groupNameWarning": "Select or enter group name",
+    "endpointCreateSuccess": "Endpoint added successfully",
+    "endpointCreateError": "Failed to add endpoint",
+    "tableId": "ID",
+    "tableDate": "Date",
+    "tableName": "Name",
+    "tableKey": "Key",
+    "tableEndpoints": "Endpoints",
+    "tableCreatedBy": "Created By",
+    "searchPlaceholder": "Search by name or key",
+    "addEndpointButton": "+ Add Endpoint",
+    "createApiKeyButton": "Create API Key",
+    "copyKeyTooltip": "Copy Key",
+    "copiedMessage": "Copied!",
+    "allowedEndpointsTitle": "Allowed Endpoints",
+    "endpointsCountLabel": "{count} Endpoints",
+    "deleteKeyTooltip": "Delete Key",
+    "createModalTitle": "Create API Key",
+    "createModalSubtitle": "New API Key",
+    "createModalDescription": "Define the key name and select endpoints it can access.",
+    "keyNameLabel": "Key Name",
+    "keyNamePlaceholder": "Enter key name",
+    "allowedEndpointsLabel": "Allowed Endpoints",
+    "cancelButton": "Cancel",
+    "createButton": "Create",
+    "endpointModalTitle": "Add New Endpoint",
+    "endpointModalSubtitle": "Create New Endpoint",
+    "endpointModalDescription": "Add new API endpoints and group them appropriately.",
+    "groupLabel": "Group",
+    "groupPlaceholder": "Select or create group",
+    "groupCreateNewOption": "+ Create new group",
+    "newGroupLabel": "New Group Name",
+    "newGroupPlaceholder": "Enter group name",
+    "endpointLabel": "Endpoint",
+    "endpointPlaceholder": "e.g., POST /api/v1/example",
+    "endpointDescLabel": "Description",
+    "endpointDescPlaceholder": "Short description of this endpoint",
+    "addEndpointConfirmButton": "Add Endpoint"
+  },
+  "AdminAppFeedbacks": {
+    "metaTitle": "App Feedbacks",
+    "title": "Feedbacks",
+    "loadError": "Failed to load feedbacks",
+    "tableDate": "Date",
+    "tableCustomerId": "Customer ID",
+    "tableCustomerEmail": "Customer Email",
+    "tableRating": "Rating",
+    "tableFeedback": "Feedback",
+    "emptyState": "No feedbacks found"
+  },
+  "AdminAuditLogs": {
+    "metaTitle": "Audit Logs",
+    "title": "Audit Logs",
+    "loadError": "Failed to fetch logs",
+    "tableDate": "Date",
+    "tableModule": "Module",
+    "tableAction": "Action",
+    "tableUser": "User",
+    "tableDescription": "Description",
+    "searchPlaceholder": "Search by user, action, or description",
+    "emptyState": "No logs found"
+  },
+  "AdminBatchSubmission": {
+    "metaTitle": "Publisher Batch Submission",
+    "title": "Publisher Batch Submission",
+    "loadError": "Failed to load batch submissions",
+    "updateError": "Failed to update batch",
+    "tableDate": "Date",
+    "tableCustomerId": "Customer ID",
+    "tableCustomerEmail": "Customer Email",
+    "tableCsv": "CSV",
+    "tableMarkAsRead": "Mark as read",
+    "downloadCsv": "Download CSV",
+    "publisherContactTitle": "Publisher Contact:",
+    "fullNameLabel": "Full Name:",
+    "emailLabel": "Email:",
+    "phoneLabel": "Phone:",
+    "emptyState": "No batch submissions found"
+  },
+  "AdminDashboard": {
+    "metaTitle": "Dashboard",
+    "title": "Dashboard",
+    "statsError": "Failed to fetch analytics data",
+    "revenueError": "Failed to fetch industry revenue",
+    "exportError": "Failed to export customer balance",
+    "popularProducts": "Popular Products",
+    "balanceTransactions": "Balance Transactions",
+    "customersBalance": "Customer's Balance",
+    "totalCustomers": "Total Customers",
+    "totalRegistered": "Total Registered",
+    "totalUsers": "Total Users",
+    "balanceSummary": "Balance Summary (€)",
+    "mixedBalance": "Mixed Balance (€)",
+    "creditBalance": "Credit Balance Only (€)",
+    "avgTimeToFirstOrder": "Avg. Time to First Order",
+    "bounceRate": "Bounce Rate (%)",
+    "churnRate": "Churn Rate (%)",
+    "retentionRate": "Retention Rate (%)",
+    "conversionRate": "Conversion Rate (%)",
+    "avgOrderValue": "Average Order Value (€)",
+    "totalRevenue": "Total Revenue (€)",
+    "days": "days",
+    "industryRevenueTitle": "Industry-wise Revenue",
+    "selectYear": "Select Year",
+    "selectMonth": "Select Month",
+    "industryStatsTitle": "Industry-wise Stats",
+    "industryConversionsTitle": "Industry-wise Conversions"
+  },
+  "AdminConfigs": {
+    "metaTitle": "Configs",
+    "title": "Configs",
+    "updating": "Updating config...",
+    "updateSuccess": "Updated successfully!",
+    "updateError": "Failed to update config",
+    "loadError": "Failed to load config",
+    "showTechnicalError": "Show Technical Error"
+  },
+  "AdminSwitchAccount": {
+    "metaTitle": "Switch Account",
+    "title": "Switch Account",
+    "internalAccountTitle": "Internal Account",
+    "internalAccountDesc": "Access internal tools and configurations",
+    "clientAccountTitle": "Client Account",
+    "linkedClientLabel": "Linked Client ID:",
+    "noLinkedClient": "No linked account. Create one below.",
+    "createClientCta": "Create Client Account",
+    "createClientSuccess": "Client account created successfully",
+    "createClientError": "Failed to create client account"
+  },
+  "AdminProducts": {
+    "metaTitle": "Products",
+    "tabPortfolio": "Portfolio",
+    "tabDeals": "Deals",
+    "tabNewProducts": "New Products",
+    "tabSpecialTopics": "Special Topics",
+    "tabNofollow": "Nofollow",
+    "checkPortfolio": "Check Portfolio",
+    "checkMargin": "Check Margin",
+    "getDomainData": "Get Domain Data",
+    "fetchTraffic": "Fetch Traffic",
+    "exportProducts": "Export Products",
+    "primeProducts": "Prime Products"
+  },
+  "AdminProductDetails": {
+    "metaTitle": "Product Details",
+    "back": "Back",
+    "edit": "Edit",
+    "fields": {
+      "id": "ID",
+      "added": "Added",
+      "updated": "Updated",
+      "price": "Price",
+      "explicitPrice": "Explicit Price",
+      "country": "Country",
+      "language": "Language",
+      "da": "DA",
+      "dr": "DR",
+      "rd": "RD",
+      "ld": "LD",
+      "rlRatio": "R/L Ratio",
+      "si": "SI",
+      "tf": "TF",
+      "ss": "SS",
+      "traffic": "Traffic",
+      "sale": "Sale %",
+      "explicitSale": "Explicit Sale %",
+      "categories": "Categories",
+      "explicitCategories": "Explicit Categories",
+      "tags": "Tags",
+      "lastEditedColumn": "Last edit column",
+      "previousValue": "Previous value",
+      "newValue": "New value",
+      "notesEn": "Notes (English)",
+      "notesDe": "Notes (German)"
+    }
+  },
+  "AdminProductEdit": {
+    "metaTitle": "Product Edit",
+    "back": "Back",
+    "fields": {
+      "id": "ID"
+    }
+  },
+  "AdminPopularProducts": {
+    "metaTitle": "Popular Products",
+    "title": "100 Popular Domains",
+    "fetch": "Fetch",
+    "download": "Download",
+    "noDataWarning": "No data to export",
+    "downloadSuccess": "CSV file downloaded successfully",
+    "columns": {
+      "domain": "Domain",
+      "publishers": "Publishers",
+      "price": "Price",
+      "orders": "Orders"
+    }
+  },
+  "AdminOldProducts": {
+    "metaTitle": "Products (Old)",
+    "title": "Products",
+    "checkPortfolio": "Check Portfolio",
+    "checkMargin": "Check Margin",
+    "getDomainData": "Get Domain Data",
+    "fetchTraffic": "Fetch Traffic",
+    "exportProducts": "Export Products",
+    "primeProducts": "Prime Products"
+  },
+  "AdminReProducts": {
+    "metaTitle": "Portfolio",
+    "title": "Portfolio",
+    "activeProducts": "active products",
+    "import": "Import",
+    "export": "Export",
+    "addProduct": "Add Product",
+    "filterActive": "Active",
+    "filterInactive": "Inactive",
+    "filterDailyDeals": "Daily Deals",
+    "searchPlaceholder": "Search",
+    "competitors": "Competitors",
+    "previous": "Previous",
+    "next": "Next"
+  },
+  "AdminCustomers": {
+    "metaTitle": "Customers",
+    "title": "Customers",
+    "syncStripeCustomer": "Sync Stripe Customer",
+    "createUser": "Create User",
+    "of": "of"
+  },
+  "AdminCustomerDetails": {
+    "metaTitle": "Customer Details",
+    "status": {
+      "customer": "Customer",
+      "deactivated": "Deactivated",
+      "registered": "Registered"
+    },
+    "loginLink": "Login Link",
+    "tabs": {
+      "information": "Information"
+    },
+    "fields": {
+      "fullName": "Full Name",
+      "company": "Company",
+      "email": "E-Mail",
+      "address": "Address",
+      "location": "Location",
+      "vatId": "VAT ID",
+      "registered": "Registered",
+      "domain": "Domain"
+    },
+    "errors": {
+      "fetchFailed": "Failed to fetch customer details"
+    }
+  },
+  "AdminOrders": {
+    "metaTitle": "Orders",
+    "title": "Orders",
+    "of": "of",
+    "errors": {
+      "fetchFailed": "Failed to fetch orders"
+    }
+  },
+  "AdminBatches": {
+    "metaTitle": "Batches",
+    "title": "Batches",
+    "addSites": "Add sites",
+    "examineSites": "Examine sites",
+    "recentBatches": "Recently uploaded batches",
+    "refresh": "Refresh",
+    "sites": "Sites",
+    "newProducts": "New products",
+    "alreadyInPortfolio": "Already in Portfolio",
+    "readyToPublish": "Ready to publish",
+    "published": "Published",
+    "of": "of",
+    "confirmDeleteTitle": "Confirm Batch Delete",
+    "confirmDeleteContent": "Are you sure you want to delete this batch? {title}",
+    "delete": "Delete",
+    "deleteSuccess": "Batch deleted successfully!"
+  },
+  "AdminBatchDetails": {
+    "metaTitle": "Batch",
+    "titlePrefix": "Sites upload - batch:",
+    "selected": "Selected",
+    "delete": "Delete",
+    "bulkEdit": "Bulk Edit",
+    "transfer": "Transfer",
+    "saveChanges": "Save Changes",
+    "tabs": {
+      "overview": "Overview",
+      "pricing": "Pricing",
+      "explicit": "Explicit",
+      "review": "Review",
+      "published": "Published"
+    },
+    "actions": {
+      "moveToPricing": "Move to Pricing",
+      "moveToOverview": "Move to Overview",
+      "moveToExplicit": "Move to Explicit",
+      "moveToReview": "Move to Review",
+      "submitProducts": "Submit Products"
+    },
+    "confirmTransferTitle": "Confirm Transfer",
+    "transferBackReviewContent": "This action will transfer back all the selected products to the Pricing stage. You can move them back again to this tab.",
+    "transferBackOverviewContent": "This action will transfer back all the selected products to the Overview stage. You can move them back again to this tab.",
+    "transferOverviewContent": "This action will transfer all the selected products to the next Stage. This action is reversible.",
+    "transferOverviewNote": "(Please note that the products which don't have valid value for Domain or Email or don't have Link Type as Dofollow/Nofollow, will not be transferred)",
+    "transferPricingContent": "This action will transfer all the selected products to the next Stage. This action is reversible.",
+    "transferPricingNote": "(Please note that the products which don't have valid value for Cost or Selling Price, will not be transferred)",
+    "confirmDeleteTitle": "Confirm Deletion",
+    "confirmDeleteContent": "This action will delete all the selected products from this batch. This action is irreversible!",
+    "saving": "Saving...",
+    "deleting": "Deleting...",
+    "transferSuccess": "Transferred successfully!",
+    "deleteSuccess": "Deleted successfully!",
+    "errors": {
+      "generic": "Something went wrong!"
+    }
+  },
+  "AdminFulfillments": {
+    "metaTitle": "Fulfillments",
+    "title": "Orders",
+    "tabs": {
+      "links": "Links",
+      "disavow": "Disavow",
+      "pressRelease": "Press Release"
+    },
+    "errors": {
+      "generic": "Something went wrong!"
+    }
+  },
+  "AdminWithdrawals": {
+    "metaTitle": "Withdrawals",
+    "title": "Withdrawal"
+  },
+  "AdminLinkfinderNew": {
+    "metaTitle": "Linkfinder (Admin)",
+    "title": "Linkfinder",
+    "cards": {
+      "totalSearches": "Total Searches",
+      "customersCount": "Customers Count",
+      "projectsCount": "Projects Count",
+      "totalCost": "Total Cost (approx)",
+      "avgSearchPerCustomer": "Avg Searches / Customer",
+      "avgRecommendedProducts": "Avg Recommended Products",
+      "avgTimePerSearch": "Avg Time / Search",
+      "avgTokensPerSearch": "Avg Tokens / Search",
+      "avgCostPerSearch": "Avg Cost / Search",
+      "ordersCount": "Orders Count"
+    },
+    "topCustomers": {
+      "title": "Top Customers",
+      "customer": "Customer",
+      "searchCount": "Search Count",
+      "showAll": "Show all",
+      "showLess": "Show less"
+    },
+    "topProjects": {
+      "title": "Top Projects",
+      "project": "Project",
+      "searchCount": "Search Count",
+      "showAll": "Show all",
+      "showLess": "Show less"
+    },
+    "errors": {
+      "loadFailed": "Failed to load Linkfinder stats"
+    },
+    "loading": "Data is being analyzed..."
+  },
   "NavBar": {
     "Dashbaord": "Dashboard",
     "Activities": "Activities",
@@ -1510,7 +1947,8 @@
     "Just click on the button": "Just click on the button",
     "Send new confirmation mail!": "Send new confirmation mail!",
     "Sorry!": "Sorry!",
-    "Link Expired": "Link Expired"
+    "Link Expired": "Link Expired",
+    "INVALID_EMAIL": "Invalid email address!"
   },
   "TwoFactorAuth": {
     "Setup 2FA": "Setup 2FA",
@@ -1852,6 +2290,7 @@
     "FAQ_5_QUESTION": "Do I need to prepare anything?",
     "FAQ_5_ANSWER": "No. If desired, we coordinate content with you - or you can simply sit back.",
     "FAQ_6_QUESTION": "Are there risks for my ranking?",
-    "FAQ_6_ANSWER": "No - we work exclusively with verified sources and white-hat methods. No networks, no risk."
+    "FAQ_6_ANSWER": "No - we work exclusively with verified sources and white-hat methods. No networks, no risk.",
+    "logoutTrustInfo": "If you manually log out, this trust will be removed."
   }
 }

@@ -7,7 +7,7 @@ import { TPublisherOrder } from "@/types/publisher";
 import { format, parseISO } from "date-fns";
 import { Spinner } from "flowbite-react";
 import { cn } from "@/utils/cn";
-import Link from "next/link";
+import { Link } from "@/i18n/routing";
 
 const AdminPublisherOrderHistoryView = ({
   orders,

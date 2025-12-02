@@ -2,7 +2,7 @@ import { formatNumber } from "@/utils/functions";
 import { cn } from "@/utils/cn";
 import moment from "moment";
 import { useLocale, useTranslations }  from "next-intl";
-import Link from "next/link";
+import { Link } from "@/i18n/routing";
 import Button from "../Customized/Button";
 import { Badge, Checkbox, Spin, Tooltip } from "antd";
 import styled from "styled-components";

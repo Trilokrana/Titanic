@@ -1,7 +1,7 @@
 import { useShared } from "@/context/SharedContext";
 import { TRecommendedProduct } from "@/types/search";
 import  { useLocale, useTranslations } from "next-intl";
-import Link from "next/link";
+import { Link } from "@/i18n/routing";
 import React, { useState } from "react";
 import Show from "../Others/Show";
 import {

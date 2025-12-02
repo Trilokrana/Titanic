@@ -2,10 +2,8 @@ import { TrashIcon } from "@/components/Icons";
 import { IInternalUser } from "@/types/internal-accounts";
 import { getPermissionTree } from "@/utils/functions";
 import { SafetyCertificateTwoTone } from "@ant-design/icons";
-import { Popover, Tooltip, Tree } from "antd";
- import { Table } from "antd";
+import { Popover, Tooltip, Tree, Table } from "antd";
 import moment from "moment";
-import { useLocale, useTranslations }  from "next-intl";
 import {
   HeadCell,
   TableBody,
@@ -67,8 +65,6 @@ export default function InternalAccountsTable({
   onUpdatePermissions,
   onUpdateUser,
 }: InternalAccountsTableProps) {
-  const { lang } = useTranslation("global");
-
   return (
     <div className="px-[15px] overflow-y-hidden overflow-x-auto">
       <Table>

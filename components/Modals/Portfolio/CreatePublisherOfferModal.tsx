@@ -7,7 +7,7 @@ import React, { useRef, useCallback, useMemo } from "react";
 import * as Yup from "yup";
 import { Currencies } from "@/data/currencies";
 import { InfoCircleIcon } from "@/components/Icons";
-import Link from "next/link";
+import { Link } from "@/i18n/routing";
 import { MailOutlined, PhoneOutlined } from "@ant-design/icons";
 import Show from "@/components/Others/Show";
 const { TextArea } = Input;

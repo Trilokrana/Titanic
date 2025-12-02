@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from "react";
 import  { useLocale, useTranslations } from "next-intl";
-import Link from "next/link";
+import { Link } from "@/i18n/routing";
 import clsx from "clsx";
 import styled from "styled-components";
 import { Inter } from "next/font/google";

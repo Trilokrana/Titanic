@@ -21,11 +21,13 @@ import { routes } from "@/utils/routes";
 import supabase from "@/utils/supabase";
 import { User } from "@supabase/supabase-js";
 import { ConfigProvider, message, theme } from "antd";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { usePathname } from "@/i18n/routing";
+import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { getFirstAccessiblePage } from "@/hooks/admin-sidebar";
 import config from "@/utils/config";
 import NextTopLoader from "nextjs-toploader";
+import { useRouter } from "@/i18n/routing";
 
 // const Analytics = dynamic(
 //   () =>
@@ -494,6 +496,8 @@ function AppWrapper({ children }: { children: React.ReactNode }) {
     mode: "INTERNAL" | "CLIENT",
     callback?: () => any,
   ) => {
+    console.log({ mode });
+    console.log({ internalUser });
     if (mode === internalUser.ACTIVE_MODE || !!!internalUser.ID) return;
     setLoading(true);
     try {

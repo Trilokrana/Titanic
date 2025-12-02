@@ -85,7 +85,7 @@ import {
 import Switch from "../Customized/Switch";
 import NeedHelpPopoverContent from "../Others/NeedHelpPopoverContent";
 import { LinkTypes } from "@/data/link-types";
-import { usePathname } from "next/navigation";
+import { usePathname } from "@/i18n/routing";
 import { App } from "antd";
 
 const inter = Inter({ subsets: ["latin"] });
@@ -285,6 +285,12 @@ export default function ProductsTable({
   const [statFilters, setStatFilters] = useState<IStateRange[]>(
     getInitialStatFilters(),
   );
+  const normalizeTypeFilter = (value: any) => {
+    if (Array.isArray(value)) {
+      return value[0] ?? "";
+    }
+    return typeof value === "string" ? value : "";
+  };
   const [filters, setFilters] = useState({
     CATEGORY: [] as string[],
     LANGUAGE: [] as string[],
@@ -620,7 +626,6 @@ export default function ProductsTable({
 
       const response = await Axios.post("/api/v2/backlinks/get", dataToSend);
       const { data, error, count } = response.data;
-
       if (error) {
         throw new Error(
           error.message || "An error occurred while fetching data.",
@@ -2422,7 +2427,7 @@ export default function ProductsTable({
                       <OnClickLoading key="add">
                         <Button
                           iconPosition="end"
-                          className="h-[38px] min-w-[38px] border-0 rounded-md bg-[#3D50EA] hover:!bg-[#3D50EA] hover:!bg-opacity-60"
+                          className="h-[38px] min-w-[38px] border-0 rounded-md bg-[#3D50EA]  hover:!bg-opacity-60"
                           icon={
                             <CartIcon className="fade-in-quick h-[18px] w-[18px] stroke-white -ml-[1px]" />
                           }

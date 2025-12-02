@@ -23,10 +23,10 @@ import { ChevronDownIcon, ChevronUpIcon } from "@heroicons/react/20/solid";
 import { Breadcrumb, Popover, message } from "antd";
 import clsx from "clsx";
 import copy from "copy-to-clipboard";
-import  { useLocale, useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Inter } from "next/font/google";
-import Link from "next/link";
-import { useRouter } from "next/router";
+import { Link, useRouter, usePathname } from "@/i18n/routing";
+import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import styled from "styled-components";
 import LinkFinderProductsTableAdmin from "../Tables/LinkFinderProductsTableAdmin";
@@ -49,7 +49,9 @@ interface AiSearchResultProps {
 
 export default function AISearchResultAdmin({ data }: AiSearchResultProps) {
   const router = useRouter();
-  const { lang } = useTranslation("global");
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const locale = useLocale();
   const { darkMode } = useShared();
 
   const [expandSerp, setExpandSerp] = useState(false);
@@ -62,12 +64,13 @@ export default function AISearchResultAdmin({ data }: AiSearchResultProps) {
   const handleBack = () => {
     let backPath = "";
 
-    if (!!router.query?.backUrl) {
-      backPath = router.query?.backUrl as string;
+    const backUrl = searchParams.get("backUrl");
+    if (backUrl) {
+      backPath = backUrl;
     } else {
-      let pathname = router.pathname?.split("/");
-      pathname.pop();
-      backPath = pathname.join("/");
+      const pathParts = pathname?.split("/");
+      pathParts?.pop();
+      backPath = pathParts?.join("/") || "/admin/linkfinder";
     }
 
     router.push(backPath);
@@ -114,7 +117,7 @@ export default function AISearchResultAdmin({ data }: AiSearchResultProps) {
         "fade-in transition-common pb-[140px] translate-y-10 opacity-0",
         {
           "!opacity-100 !translate-y-0": visible,
-        }
+        },
       )}
     >
       <div className="grid grid-cols-6 gap-x-[30px] gap-y-[32px]">
@@ -137,7 +140,7 @@ export default function AISearchResultAdmin({ data }: AiSearchResultProps) {
               <div
                 className={clsx(
                   "text-20 font-semibold text-content",
-                  inter.className
+                  inter.className,
                 )}
               >
                 {data.PROJECT}
@@ -209,7 +212,7 @@ export default function AISearchResultAdmin({ data }: AiSearchResultProps) {
               <div className="text-14 leading-24 font-bold text-content">
                 {
                   Countries.find(
-                    (c) => c.country_code === data.REGION?.toUpperCase()
+                    (c) => c.country_code === data.REGION?.toUpperCase(),
                   )?.country_name
                 }
               </div>
@@ -255,7 +258,7 @@ export default function AISearchResultAdmin({ data }: AiSearchResultProps) {
                 <div
                   className={clsx(
                     "h-[22px] px-[8px] rounded-full border border-[#94969C] text-10 font-semibold text-[#94969C] flex items-center justify-center",
-                    inter.className
+                    inter.className,
                   )}
                 >
                   {c}
@@ -350,7 +353,7 @@ export default function AISearchResultAdmin({ data }: AiSearchResultProps) {
                       inter.className,
                       {
                         hidden: data.TARGET_RANK - data.PROJECT_RANK < 1,
-                      }
+                      },
                     )}
                   >
                     +{data.TARGET_RANK - data.PROJECT_RANK}
@@ -409,24 +412,24 @@ export default function AISearchResultAdmin({ data }: AiSearchResultProps) {
                           {extractDomain(r.URL)}
                         </td>
                         <td className="text-14 text-right py-[16px] px-[24px]">
-                          {formatNumber(r.DR, lang)}
+                          {formatNumber(r.DR, locale)}
                         </td>
                         <td className="text-14 text-right py-[16px] px-[24px]">
-                          {formatNumber(r.RD, lang)}
+                          {formatNumber(r.RD, locale)}
                         </td>
                         <td className="text-14 text-right py-[16px] px-[24px]">
                           {formatNumber(
                             Math.round(
                               data.KEYWORD_VOLUME *
                                 (PosCTR[i + 1] / 100) *
-                                data.KEYWORD_CPC
+                                data.KEYWORD_CPC,
                             ),
-                            lang
+                            locale,
                           )}{" "}
                           € (mtl.)
                         </td>
                       </tr>
-                    )
+                    ),
                   )}
                 </tbody>
               </SerpTable>
@@ -561,7 +564,7 @@ export default function AISearchResultAdmin({ data }: AiSearchResultProps) {
             onClick={() =>
               downloadRecommendedProductsCSV(
                 data.PRODUCTS,
-                `recommended-products-[${data.PROJECT}].csv`
+                `recommended-products-[${data.PROJECT}].csv`,
               )
             }
             icon={<CloudDownloadIcon />}

@@ -6,7 +6,8 @@ import { useRouter } from "@/i18n/routing";
 import { ConfigProvider, Segmented, Tabs } from "antd";
 import { useLocale, useTranslations } from "next-intl";
 import { Inter } from "next/font/google";
-import { usePathname, useSearchParams } from "next/navigation";
+import { usePathname } from "@/i18n/routing";
+import { useSearchParams } from "next/navigation";
 
 import { useEffect, useRef, useState } from "react";
 import styled from "styled-components";

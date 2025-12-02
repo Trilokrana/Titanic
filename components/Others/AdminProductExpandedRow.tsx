@@ -22,7 +22,7 @@ import { ITrafficData } from "@/types/product";
 import Axios from "@/utils/axios";
 import dynamic from "next/dynamic";
 import AdminSuggestedProductInfoModal from "../Modals/Portfolio/AdminSuggestedProductInfoModal";
-import Link from "next/link";
+import { Link } from "@/i18n/routing";
 
 const TrafficChart = dynamic(() => import("@/components/Chart/TrafficChart"), {
   ssr: false,

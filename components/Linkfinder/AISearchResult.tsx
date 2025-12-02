@@ -16,7 +16,7 @@ import clsx from "clsx";
 import copy from "copy-to-clipboard";
 import  { useLocale, useTranslations } from "next-intl";
 import { Inter } from "next/font/google";
-import Link from "next/link";
+import { Link } from "@/i18n/routing";
 import React, { useState } from "react";
 import styled from "styled-components";
 import Favicon from "../Customized/Favicon";

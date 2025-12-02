@@ -14,8 +14,8 @@ import {
   removeFromWishList,
 } from "@/utils/wishlist";
 import { ChevronUpDownIcon } from "@heroicons/react/20/solid";
- import { Table } from "antd";
-import Link from "next/link";
+import { Table } from "antd";
+import { Link } from "@/i18n/routing";
 import { useRouter } from "@/i18n/routing";
 import { useEffect, useState } from "react";
 import { FlagIcon } from "../Customized/Illustrations";
@@ -202,7 +202,7 @@ export default function AdminProductsTable({
                 <span className="price font-semibold whitespace-nowrap text-[#6b7280]">
                   {product.EK
                     ? `${format(
-                        Math.ceil(+(product.PRICE - (product.EK ?? 0)))
+                        Math.ceil(+(product.PRICE - (product.EK ?? 0))),
                       )} €`
                     : " -"}
                 </span>
@@ -212,7 +212,7 @@ export default function AdminProductsTable({
                   {product.EK
                     ? `${Math.round(
                         (+(product.PRICE - (product.EK ?? 0)) / product.PRICE) *
-                          100
+                          100,
                       )}%`
                     : " -"}
                 </span>
@@ -233,7 +233,7 @@ export default function AdminProductsTable({
                 <span className="whitespace-nowrap">
                   {product.LATEST_LOG?.CREATED_AT
                     ? moment(product.LATEST_LOG?.CREATED_AT).format(
-                        "DD.MM.YYYY"
+                        "DD.MM.YYYY",
                       )
                     : "-"}
                 </span>
