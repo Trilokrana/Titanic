@@ -1,4 +1,4 @@
-'use client'
+"use client";
 import { EmptyIllustration } from "@/components/Customized/Illustrations";
 import Pagination from "@/components/Customized/Pagination";
 import SearchInput from "@/components/Customized/SearchInput";
@@ -116,11 +116,15 @@ export default function projectspage() {
           tabBarStyle={{ padding: "0 32px", height: 70 }}
           tabBarExtraContent={
             <div className="flex items-center gap-3">
-              <SearchInput value={searchVal} onChange={handleSearchChange}  className="h-[40px]"/>
+              <SearchInput
+                value={searchVal}
+                onChange={handleSearchChange}
+                className="h-[40px]"
+              />
               <Button
                 className={clsx(
                   "!h-[40px]",
-                  view === "Board" ? "border-primary text-primary" : ""
+                  view === "Board" ? "border-primary text-primary" : "",
                 )}
                 icon={<Square2StackIcon className="w-5" />}
                 onClick={() => {
@@ -133,7 +137,7 @@ export default function projectspage() {
               <Button
                 className={clsx(
                   "!h-[40px]",
-                  view === "List" ? "border-primary text-primary" : ""
+                  view === "List" ? "border-primary text-primary" : "",
                 )}
                 icon={<ListBulletIcon className="w-5" />}
                 onClick={() => {
@@ -192,7 +196,7 @@ export default function projectspage() {
                   </div>
                   <div className="mt-3 text-gray-600 text-14 font-normal max-w-[480px] text-center mb-8">
                     {t(
-                      "As soon as you book a backlink for a domain for the first time"
+                      "As soon as you book a backlink for a domain for the first time",
                     )}
                   </div>
 

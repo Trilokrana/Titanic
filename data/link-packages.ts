@@ -1,3 +1,4 @@
+//
 export const LinkPackages = [
   {
     price_id: {
@@ -35,38 +36,36 @@ export const LinkPackages = [
 ];
 
 export const LinkPackageHeaders = [
-  "Trusted publishers. Powerful metrics. Genuine traffic.",
-  "Editorial, perfectly tailored to your topic.",
+  "TRUSTED_PUBLISHERS_METRICS",
+  "EDITORIAL_TAILORED_TOPIC",
   {
-    text: "Ideal for agencies, resellers & in-house SEOs - fully",
-    breakText: "scalable and white-label ready.",
+    text: "IDEAL_FOR_AGENCIES",
+    breakText: "SCALABLE_WHITE_LABEL",
   },
 ];
 
 export const LinkPackageFeatures = [
   {
-    title: "Save time & resources ",
-    description: "Just provide your website URL, we'll handle everything else.",
+    title: "SAVE_TIME_RESOURCES",
+    description: "PROVIDE_URL_HANDLE_REST",
     image: "/assets/png/linkpkg-vector1.png",
     classes: "w-[200px] h-auto",
   },
   {
-    title: "Trusted placements",
-    description:
-      "Dofollow backlinks with real traffic and guaranteed impact - carefully selected by our SEO team to deliver measurable results.",
+    title: "TRUSTED_PLACEMENTS",
+    description: "DOFOLLOW_BACKLINKS_GUARANTEED",
     image: "/assets/png/linkpkg-vector2.png",
     classes: "w-[180px] h-auto pr-6",
   },
   {
-    title: "Simple booking",
-    description: "Order backlinks in just a few clicks.",
+    title: "SIMPLE_BOOKING",
+    description: "ORDER_BACKLINKS_CLICKS",
     image: "/assets/png/linkpkg-vector3.png",
     classes: "w-[120px] h-auto mr-10",
   },
   {
-    title: "Scalable packages",
-    description:
-      "Smart, scalable solutions - white-label ready for brands and agencies.",
+    title: "SCALABLE_PACKAGES",
+    description: "SMART_SOLUTIONS_WHITE_LABEL",
     image: "/assets/png/linkpkg-vector4.png",
     classes: "w-[180px] h-auto pr-6",
   },
@@ -75,55 +74,48 @@ export const LinkPackageFeatures = [
 export const LinkPackageHowItWorks = [
   {
     num: 1,
-    title: "Choose package",
-    text: "Choose your link package, provide your website URL, target pages, and anchor texts – we’ll take care of the rest. You can also order multiple packages at any time.",
+    title: "CHOOSE_PACKAGE",
+    text: "CHOOSE_PACKAGE_DESC",
   },
   {
     num: 2,
-    title: "Publication",
-    text: "We take care of all communication with publishers and guarantee publication – every backlink fully managed, hassle-free.",
+    title: "PUBLICATION",
+    text: "PUBLICATION_DESC",
   },
   {
     num: 3,
-    title: "Result",
-    text: "After around 14 days, you can access all links in the dashboard – transparent, clear, and backed by a 12-month guarantee.",
+    title: "RESULT",
+    text: "RESULT_DESC",
   },
 ];
 
 export const LinkPackageFaqs = [
   {
-    question: "What is the quality of the backlinks?",
-    answer:
-      "The backlinks from our link packages come with strong metrics and solid organic traffic. They are spam-free and offer excellent value for money. You can also choose between Domain Authority +20 or +40.",
+    question: "FAQ_QUALITY_QUESTION",
+    answer: "FAQ_QUALITY_ANSWER",
   },
   {
-    question: "How long do the backlinks remain in place?",
-    answer:
-      "Backlinks from our link packages are always permanent and will not be deleted. Should a publisher go offline or change hands, we will immediately organise a replacement in accordance with our terms and conditions.",
+    question: "FAQ_DURATION_QUESTION",
+    answer: "FAQ_DURATION_ANSWER",
   },
   {
-    question: "How long does it take to process a link package?",
-    answer:
-      "This depends entirely on your wishes. After booking, you can set the publication date for each backlink yourself. If you don't specify a date, we will schedule the placements to go live within around 14 days. This way, the process looks organic and natural.",
+    question: "FAQ_PROCESSING_TIME_QUESTION",
+    answer: "FAQ_PROCESSING_TIME_ANSWER",
   },
   {
-    question: "Can I freely choose the link targets and anchor texts?",
-    answer:
-      "Of course - you are free to choose link targets and anchor texts for all link packages. If you select the 'explicit' option in advance, your package can be personalized for any topic.",
+    question: "FAQ_ANCHOR_TEXT_QUESTION",
+    answer: "FAQ_ANCHOR_TEXT_ANSWER",
   },
   {
-    question: "Can the backlinks damage my website?",
-    answer:
-      "No, don't worry - our link packages are sufficiently tested and secured in this respect. Google now devalues unnatural backlinks instead of penalising the linked websites for them. Otherwise, it would be far too easy to deliberately penalise your competitors.",
+    question: "FAQ_DAMAGE_QUESTION",
+    answer: "FAQ_DAMAGE_ANSWER",
   },
   {
-    question: "Which link package is right for me?",
-    answer:
-      "This always depends heavily on your website. Simply send us your domain via live chat. Our support team will take a look at your site and will be happy to advise you free of charge and without obligation on choosing the right link package.",
+    question: "FAQ_WHICH_PACKAGE_QUESTION",
+    answer: "FAQ_WHICH_PACKAGE_ANSWER",
   },
   {
-    question: "Can I choose the links myself?",
-    answer:
-      "No - our SEO experts carefully research and handpick the best links for your project. This way, you get strong metrics, real traffic, and a hassle-free experience - everything fully managed for you. If you prefer to pick links individually, you can do so anytime via our Contentlink Table, where each link can be booked separately.",
+    question: "FAQ_CHOOSE_LINKS_QUESTION",
+    answer: "FAQ_CHOOSE_LINKS_ANSWER",
   },
 ];
