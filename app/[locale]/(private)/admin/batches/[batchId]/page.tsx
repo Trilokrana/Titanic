@@ -17,7 +17,8 @@ import { generateUniqueCode } from "@/utils/functions";
 import { Modal, Spin, Tabs, message } from "antd";
 import clsx from "clsx";
 import moment from "moment";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "@/i18n/routing";
+import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 

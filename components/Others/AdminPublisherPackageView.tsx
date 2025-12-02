@@ -5,7 +5,7 @@ import Pagination from "../Customized/Pagination";
 import { format, parseISO } from "date-fns";
 import { Spinner } from "flowbite-react";
 import { cn } from "@/utils/cn";
-import Link from "next/link";
+import { Link } from "@/i18n/routing";
 import { TPublisherPackage } from "@/types/publisher-package";
 import Show from "./Show";
 

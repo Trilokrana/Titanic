@@ -24,7 +24,7 @@ import { useRef, useState } from "react";
 import Input from "../../Customized/Input";
 import styled from "styled-components";
 import Modal from "../../Customized/Modal";
-import Link from "next/link";
+import { Link } from "@/i18n/routing";
 import { InfoCircleIcon } from "@/components/Icons";
 import { CheckCircleIcon, XMarkIcon } from "@heroicons/react/24/outline";
 

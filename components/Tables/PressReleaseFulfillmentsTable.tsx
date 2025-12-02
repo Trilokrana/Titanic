@@ -9,7 +9,7 @@ import { cn } from "@/utils/cn";
 import copy from "copy-to-clipboard";
  import { Table } from "antd";
 import moment from "moment";
-import Link from "next/link";
+import { Link } from "@/i18n/routing";
 import {
   HeadCell,
   TableBody,

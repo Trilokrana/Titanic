@@ -3,7 +3,7 @@ import { formatNumber } from "@/utils/functions";
 import { cn } from "@/utils/cn";
 import moment from "moment";
 import { useLocale, useTranslations } from "next-intl";
-import Link from "next/link";
+import { Link } from "@/i18n/routing";
 import { Popover, Table } from "antd";
 import type { ColumnsType } from "antd/es/table";
 

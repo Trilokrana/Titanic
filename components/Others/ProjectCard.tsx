@@ -3,7 +3,7 @@ import { ICustomerProject } from "@/types/project";
 import Axios from "@/utils/axios";
 import { message } from "antd";
 import { Spin } from "antd";
-import Link from "next/link";
+import { Link } from "@/i18n/routing";
 import { useEffect, useState } from "react";
 import styled from "styled-components";
 

@@ -1,6 +1,6 @@
 import AppWrapper from "@/components/AppWrapper";
 import { cookies } from "next/headers";
-import { redirect } from "next/navigation";
+import { redirect } from "@/i18n/routing";
 
 export default async function PrivateLayout({
   children,

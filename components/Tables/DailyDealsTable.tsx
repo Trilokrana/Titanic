@@ -16,7 +16,7 @@ import {
 import { Skeleton } from "antd";
  import { Table } from "antd";
 import { useLocale, useTranslations }  from "next-intl";
-import { useRouter } from "next/navigation";
+import { useRouter } from "@/i18n/routing";
 import { useEffect, useState } from "react";
 import styled from "styled-components";
 import { FlagIcon } from "../Customized/Illustrations";

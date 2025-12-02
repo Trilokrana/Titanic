@@ -41,7 +41,7 @@ import copy from "copy-to-clipboard";
 import { ErrorMessage, Field, Form, Formik } from "formik";
 import moment from "moment";
 import { useLocale, useTranslations } from "next-intl";
-import Link from "next/link";
+import { Link } from "@/i18n/routing";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import styled from "styled-components";

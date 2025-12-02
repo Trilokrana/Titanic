@@ -12,7 +12,7 @@ import { PlusIcon } from "@heroicons/react/24/outline";
 import { Radio, message } from "antd";
 import clsx from "clsx";
 import { Inter } from "next/font/google";
-import Link from "next/link";
+import { Link } from "@/i18n/routing";
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 

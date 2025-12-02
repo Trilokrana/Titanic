@@ -11,7 +11,7 @@ import IUProtected from "@/components/Others/IUProtected";
 import Show from "@/components/Others/Show";
 import Axios from "@/utils/axios";
 import { Select } from "antd";
-import { useRouter } from "next/navigation";
+import { useRouter } from "@/i18n/routing";
 import { useEffect, useRef, useState } from "react";
 
 const AdminPublisherPackagesPage = () => {

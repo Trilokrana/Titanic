@@ -10,7 +10,7 @@ import { Button, Checkbox, Popover } from "antd";
 import { cn } from "@/utils/cn";
 import moment from "moment";
 import { Inter } from "next/font/google";
-import Link from "next/link";
+import { Link } from "@/i18n/routing";
 
 const inter = Inter({ subsets: ["latin"] });
 

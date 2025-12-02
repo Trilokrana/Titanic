@@ -5,7 +5,7 @@ import BasicMeta from "@/components/Others/BasicMeta";
 import { ICustomerProject } from "@/types/project";
 import Axios from "@/utils/axios";
 import { Spinner } from "flowbite-react";
-import Link from "next/link";
+import { Link } from "@/i18n/routing";
 import { useEffect, useState } from "react";
 import styled from "styled-components";
 

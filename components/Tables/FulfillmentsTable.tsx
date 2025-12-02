@@ -22,7 +22,7 @@ import {
 } from "@/components/Icons";
 import { IFulfillment } from "@/types/order";
 import moment from "moment";
-import Link from "next/link";
+import { Link } from "@/i18n/routing";
 import copy from "copy-to-clipboard";
 import { cn } from "@/utils/cn";
 import { truncate } from "@/utils/functions";

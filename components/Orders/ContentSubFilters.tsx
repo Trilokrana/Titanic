@@ -6,7 +6,7 @@ import Axios from "@/utils/axios";
 import { resetFilter } from "@/utils/functions";
 import dayjs from "dayjs";
 import { useTranslations, useLocale } from "next-intl";
-import Link from "next/link";
+import { Link } from "@/i18n/routing";
 import React, { useEffect, useState } from "react";
 import Button from "../Customized/Button";
 import DateDropdown from "../Customized/DateDropdown";

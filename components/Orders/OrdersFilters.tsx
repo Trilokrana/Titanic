@@ -7,7 +7,7 @@ import { resetFilter } from "@/utils/functions";
 import { CloudDownloadOutlined, FileSyncOutlined } from "@ant-design/icons";
 import dayjs from "dayjs";
 import { useTranslations, useLocale } from "next-intl";
-import Link from "next/link";
+import { Link } from "@/i18n/routing";
 
 import React, { useEffect, useState } from "react";
 import Button from "../Customized/Button";

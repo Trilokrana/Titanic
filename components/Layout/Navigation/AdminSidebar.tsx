@@ -12,7 +12,7 @@ import { ChevronUpIcon, CloudArrowUpIcon, DocumentArrowUpIcon } from "@heroicons
 import { Divider } from "antd"
 import { cn } from "@/utils/cn";
 import  { useTranslations } from "next-intl"
-import Link from "next/link"
+import { Link } from "@/i18n/routing"
 import { useRouter } from "@/i18n/routing"
 import React, { useCallback, useRef, useState } from "react"
 import SidebarExtended from "./SidebarExtended"

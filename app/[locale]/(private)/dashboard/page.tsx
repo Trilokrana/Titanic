@@ -6,7 +6,7 @@ import ProductsTable from "@/components/Tables/ProductsTable";
 import { ConfigProvider, Segmented, Tabs } from "antd";
 import { useLocale, useTranslations } from "next-intl";
 import { Inter } from "next/font/google";
-import Link from "next/link";
+import { Link } from "@/i18n/routing";
 import { useState } from "react";
 import styled from "styled-components";
 const inter = Inter({ subsets: ["latin"] });

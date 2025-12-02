@@ -35,7 +35,7 @@ import {
   Tooltip,
 } from "antd";
 import { IStateRange } from "@/types/filter";
-import Link from "next/link";
+import { Link } from "@/i18n/routing";
 import { useShared } from "@/context/SharedContext";
 import Select from "../Customized/Select";
 import Categories from "@/data/categories";

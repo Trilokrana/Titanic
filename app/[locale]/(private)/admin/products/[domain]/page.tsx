@@ -15,7 +15,7 @@ import { Empty, message } from "antd";
 import clsx from "clsx";
 import { Spinner } from "flowbite-react";
 import moment from "moment";
-import Link from "next/link";
+import { Link } from "@/i18n/routing";
 import { useSearchParams } from "next/navigation";
 import React, { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";

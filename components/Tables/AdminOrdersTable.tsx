@@ -1,6 +1,6 @@
 import { CartIcon } from "@/components/Icons";
 import { IOrder } from "@/types/order";
-import Link from "next/link";
+import { Link } from "@/i18n/routing";
 import { useState } from "react";
 import UpdateOrderEkModal from "../Modals/OrderFlow/UpdateOrderEkModal";
 import ExpandableRow from "../Orders/ExpandableRow";

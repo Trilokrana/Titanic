@@ -13,7 +13,7 @@ import { Spinner } from "flowbite-react";
 import Button from "../Customized/Button";
 import Axios from "@/utils/axios";
 import { cn } from "@/utils/cn";
-import Link from "next/link";
+import { Link } from "@/i18n/routing";
 import IUProtected from "./IUProtected";
 
 const AdminPublisherDomainListsView = ({

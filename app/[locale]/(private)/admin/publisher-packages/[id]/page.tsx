@@ -15,8 +15,8 @@ import Axios from "@/utils/axios";
 import { MinusCircleIcon } from "@heroicons/react/24/outline";
 import { Popconfirm, Spin, Tooltip } from "antd";
 import moment from "moment";
-import Link from "next/link";
-import { useParams, useRouter } from "next/navigation";
+import { Link, useRouter } from "@/i18n/routing";
+import { useParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import Pagination from "@/components/Customized/Pagination";
 

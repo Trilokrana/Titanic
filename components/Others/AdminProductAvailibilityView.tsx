@@ -14,7 +14,7 @@ import { Spinner } from "flowbite-react";
 import CustomTooltip from "../Customized/Tooltip";
 import { formatNumber } from "@/utils/functions";
 import moment from "moment";
-import Link from "next/link";
+import { Link } from "@/i18n/routing";
 import CreatePublisherOfferModal from "../Modals/Portfolio/CreatePublisherOfferModal";
 import Show from "./Show";
 import { cn } from "@/utils/cn";

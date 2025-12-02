@@ -27,7 +27,8 @@ import { Spin } from "antd";
 import moment from "moment";
 
 import { useLocale, useTranslations } from "next-intl";
-import { usePathname,  useSearchParams } from "next/navigation";
+import { usePathname } from "@/i18n/routing";
+import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import styled from "styled-components";
 import { useRouter } from "@/i18n/routing";

@@ -8,7 +8,7 @@ import { Spinner } from "flowbite-react";
 import moment from "moment";
 import  { useLocale, useTranslations } from "next-intl";
 import { Inter } from "next/font/google";
-import { useRouter } from "next/navigation";
+import { useRouter } from "@/i18n/routing";
 import { useEffect, useRef, useState } from "react";
 import styled from "styled-components";
 import Pagination from "../Customized/Pagination";

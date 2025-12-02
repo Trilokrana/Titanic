@@ -6,7 +6,7 @@ import LanguageSelect from "@/components/Modals/Customer/LanguageSelect";
 import BasicMeta from "@/components/Others/BasicMeta";
 import { getLink } from "@/utils/functions";
 import { useLocale, useTranslations } from "next-intl";
-import Link from "next/link";
+import { Link } from "@/i18n/routing";
 
 export default function TwoFactorAuthPage() {
   const t = useTranslations("ResetPassword");

@@ -29,9 +29,9 @@ import {
 import { Badge, Divider } from "antd";
 import { cn } from "@/utils/cn";
 import { useLocale, useTranslations } from "next-intl";
-import Link from "next/link";
+import { Link } from "@/i18n/routing";
 import { useRouter } from "@/i18n/routing";
-import { usePathname } from "next/navigation";
+import { usePathname } from "@/i18n/routing";
 import React, { useMemo, useCallback, useRef, useState } from "react";
 import styled from "styled-components";
 import SidebarExtended from "./SidebarExtended";

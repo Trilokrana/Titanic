@@ -6,7 +6,7 @@ import { Modal, message } from "antd";
  import { Table } from "antd";
 import moment from "moment";
 import { useLocale, useTranslations }  from "next-intl";
-import Link from "next/link";
+import { Link } from "@/i18n/routing";
 import {
   HeadCell,
   TableBody,

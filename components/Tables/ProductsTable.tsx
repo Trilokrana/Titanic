@@ -85,7 +85,7 @@ import {
 import Switch from "../Customized/Switch";
 import NeedHelpPopoverContent from "../Others/NeedHelpPopoverContent";
 import { LinkTypes } from "@/data/link-types";
-import { usePathname } from "next/navigation";
+import { usePathname } from "@/i18n/routing";
 import { App } from "antd";
 
 const inter = Inter({ subsets: ["latin"] });

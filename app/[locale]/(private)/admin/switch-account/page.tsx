@@ -1,5 +1,6 @@
 "use client";
 
+import AdminPageLayout from "@/components/Layout/MainLayouts/AdminPageLayout";
 import BasicMeta from "@/components/Others/BasicMeta";
 import { useShared } from "@/context/SharedContext";
 import Axios from "@/utils/axios";
@@ -7,7 +8,7 @@ import { PlusOutlined, UserSwitchOutlined } from "@ant-design/icons";
 import { ArrowPathIcon, CheckCircleIcon } from "@heroicons/react/24/outline";
 import { Button, Card, Spin, message } from "antd";
 import clsx from "clsx";
-import { useRouter } from "next/navigation";
+import { useRouter } from "@/i18n/routing";
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 
@@ -57,7 +58,7 @@ export default function AdminSwitchAccountPage() {
   };
 
   return (
-    <>
+    <AdminPageLayout>
       <BasicMeta title={t("metaTitle")} />
       <div className="text-content text-22 xl:text-24 font-medium leading-[38px]">
         {t("title")}
@@ -146,7 +147,7 @@ export default function AdminSwitchAccountPage() {
           />
         </div>
       )}
-    </>
+    </AdminPageLayout>
   );
 }
 

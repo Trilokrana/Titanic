@@ -8,7 +8,7 @@ import Axios from "@/utils/axios";
 import { ArrowLeftIcon } from "@heroicons/react/24/outline";
 import { message } from "antd";
 import {useLocale, useTranslations} from "next-intl";
-import Link from "next/link";
+import { Link } from "@/i18n/routing";
 import Router from "next/router";
 
 interface EmailVerifyProps {}

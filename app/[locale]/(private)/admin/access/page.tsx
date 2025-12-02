@@ -2,6 +2,7 @@
 
 import Input from "@/components/Customized/Input";
 import { SearchIcon } from "@/components/Icons";
+import AdminPageLayout from "@/components/Layout/MainLayouts/AdminPageLayout";
 import CreateIntAccModal from "@/components/Modals/Others/CreateIntAccModal";
 import UpdateInternalUserModal from "@/components/Modals/Others/UpdateInternalUserModal";
 import UpdatePermissionsModal from "@/components/Modals/Others/UpdatePermissionsModal";
@@ -92,7 +93,7 @@ export default function AdminAccessPage() {
   );
 
   return (
-    <>
+    <AdminPageLayout>
       <BasicMeta title={t("title")} />
 
       <div className="flex items-center justify-between">
@@ -161,6 +162,6 @@ export default function AdminAccessPage() {
           </div>
         )}
       </div>
-    </>
+    </AdminPageLayout>
   );
 }

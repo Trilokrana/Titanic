@@ -18,8 +18,8 @@ import {
 import { TPublisherPackage } from "@/types/publisher-package";
 import Axios from "@/utils/axios";
 import { message } from "antd";
-import Link from "next/link";
-import { useParams, useRouter } from "next/navigation";
+import { Link, useRouter } from "@/i18n/routing";
+import { useParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 export default function AdminPublisherDetailsPage() {

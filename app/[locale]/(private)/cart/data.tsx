@@ -25,7 +25,7 @@ import {
 } from "@/utils/functions";
 import { message, Popover, Tooltip } from "antd";
 import clsx from "clsx";
-import Link from "next/link";
+import { Link } from "@/i18n/routing";
 import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/routing";
 import { useEffect, useState } from "react";

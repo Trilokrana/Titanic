@@ -13,7 +13,7 @@ import { Divider, Input, message, Dropdown, MenuProps } from "antd";
 import { cn } from "@/utils/cn";
 import { ErrorMessage, Field, Form, Formik } from "formik";
 import { Locale, useTranslations } from "next-intl";
-import Link from "next/link";
+import { Link } from "@/i18n/routing";
 import { useParams, useSearchParams } from "next/navigation";
 import Button from "../../Customized/Button";
 import FormButton from "../../Customized/FormButton";

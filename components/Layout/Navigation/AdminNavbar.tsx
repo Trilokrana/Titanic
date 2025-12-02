@@ -1,8 +1,8 @@
 import { LogoutIcon } from "@/components/Icons";
 import { useShared } from "@/context/SharedContext";
 import { cn } from "@/utils/cn";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { Link } from "@/i18n/routing";
+import { usePathname } from "@/i18n/routing";
 import styled from "styled-components";
 import { AdminNavMenu } from "../../Customized/NavMenu";
 
