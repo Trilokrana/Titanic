@@ -2,34 +2,28 @@ import config from "@/utils/config";
 
 export const PressReleaseFaqs = [
   {
-    question: "What are the benefits of a press release?",
-    answer:
-      "Press releases increase visibility, reach, and branding while improving SEO and media presence. They help build trust and position your business as an industry expert.",
+    question: "faq_benefits_q",
+    answer: "faq_benefits_a",
   },
   {
-    question: "Who should use a press release?",
-    answer:
-      "Companies, startups, e-commerce shops, and experts who want to announce news, product launches, or events. It's especially useful for brands looking to strengthen their online reputation.",
+    question: "faq_who_q",
+    answer: "faq_who_a",
   },
   {
-    question: "Do press releases generate backlinks?",
-    answer:
-      "Yes, publications on news portals provide valuable NoFollow links. These can still help drive traffic, boost brand awareness, and contribute to a natural link profile.",
+    question: "faq_backlinks_q",
+    answer: "faq_backlinks_a",
   },
   {
-    question: "Who writes the press release?",
-    answer:
-      "Our PR and SEO experts craft a professional, media-ready press release. The content is optimized for both readers and search engines.",
+    question: "faq_writer_q",
+    answer: "faq_writer_a",
   },
   {
-    question: "Can I approve the text before publication?",
-    answer:
-      "Yes, you will receive a draft for approval and can request changes. The press release will only be published after your final confirmation.",
+    question: "faq_approve_q",
+    answer: "faq_approve_a",
   },
   {
-    question: "Can I write my own press release?",
-    answer:
-      "Yes, you can provide your own text, and we will handle the distribution. If needed, we can review and optimize your content for maximum impact.",
+    question: "faq_diy_q",
+    answer: "faq_diy_a",
   },
 ];
 
@@ -76,7 +70,8 @@ export const PR_LANGUAGE = ["English", "German"];
 
 export const PressReleasePrice = 249;
 
-export const PressReleasePriceId =
-  config.stripePublishableKey.includes("_test_")
-    ? "price_1Qo3KBGbsEKaTkEUCqgrKx85"
-    : "price_1Qo3JPGbsEKaTkEU63JnT9qA";
+export const PressReleasePriceId = config.stripePublishableKey.includes(
+  "_test_",
+)
+  ? "price_1Qo3KBGbsEKaTkEUCqgrKx85"
+  : "price_1Qo3JPGbsEKaTkEU63JnT9qA";

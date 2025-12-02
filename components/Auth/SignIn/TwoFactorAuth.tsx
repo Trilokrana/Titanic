@@ -217,7 +217,7 @@ export default function TwoFactorAuth() {
               loading={isSubmitting}
               type="submit"
               className={cn(
-                "text-14 mt-3 flex h-[40px] w-full items-center justify-center rounded-lg bg-[#0C111D] font-semibold text-white"
+                "!text-14 mt-3 flex h-[40px] w-full items-center justify-center rounded-lg bg-[#0C111D] font-semibold !text-white"
               )}>
               Verify
             </FormButton>
