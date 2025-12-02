@@ -17,6 +17,7 @@ export type ICustomerProject = {
   THUMBNAIL_FETCHED: boolean;
   STATUS?: "ARCHIVED" | "ACTIVE";
   ARCHIVED?: boolean;
+  DOMAIN?: string;
 };
 
 export type IProjectFavorite = {

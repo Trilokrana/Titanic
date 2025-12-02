@@ -21,7 +21,7 @@ interface EditPublisherPackageModalProps extends ModalProps {
     IS_ACTIVE: boolean;
     PACKAGE_NAME: string;
     ALL_PRODUCTS: boolean;
-    NOTES: string | null;
+    NOTES?: string | null;
   };
 }
 
@@ -51,7 +51,7 @@ export default function EditPublisherPackageModal({
 
   const handleSubmit = async (
     values: typeof initialValues,
-    { resetForm }: any
+    { resetForm }: any,
   ) => {
     try {
       setLoading(true);
@@ -90,11 +90,11 @@ export default function EditPublisherPackageModal({
           cancelButtonProps={{ disabled: loading }}
           onOk={() => {
             const form: any = document.getElementById(
-              "update-publisher-package-form"
+              "update-publisher-package-form",
             );
             if (form)
               form.dispatchEvent(
-                new Event("submit", { cancelable: true, bubbles: true })
+                new Event("submit", { cancelable: true, bubbles: true }),
               );
           }}
           onCancel={() => {

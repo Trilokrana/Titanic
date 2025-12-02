@@ -1,3 +1,4 @@
+"use client";
 import {
   QuestionMarkCircleIcon,
   SearchIcon,
@@ -10,7 +11,7 @@ import { formatNumber } from "@/utils/functions";
 import { Empty, Input, Popover, Select, message } from "antd";
 import clsx from "clsx";
 import { Spinner } from "flowbite-react";
-import  { useLocale, useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Inter } from "next/font/google";
 import { useRouter } from "@/i18n/routing";
 import React, { useCallback, useEffect, useState } from "react";
@@ -33,8 +34,8 @@ const ProjectSelect = styled(Select)<{ darkMode: boolean; focused: boolean }>`
           ? "1.5px solid #e1ff00 !important"
           : "1.5px solid #3D50EA !important"
         : darkMode
-        ? "1.5px solid #FFFFFF1A !important"
-        : "1.5px solid #E5E7EB !important"};
+          ? "1.5px solid #FFFFFF1A !important"
+          : "1.5px solid #E5E7EB !important"};
   }
 `;
 
@@ -66,7 +67,7 @@ export const TablePopover: React.FC<TablePopoverProps> = ({
   title,
   content,
 }) => {
-  const { t } = useTranslation("global");
+  const t = useTranslations("global");
   return (
     <Popover
       placement="bottom"
@@ -91,7 +92,8 @@ export const TablePopover: React.FC<TablePopoverProps> = ({
 };
 
 export default function AiSearchHistory() {
-  const { t, lang } = useTranslation("global");
+  const t = useTranslations("global");
+  const lang = useLocale();
   const { customer, darkMode } = useShared();
   const router = useRouter();
   const [loading, setLoading] = useState(true);
@@ -246,7 +248,7 @@ export default function AiSearchHistory() {
           <tr
             className={clsx(
               "text-12 font-medium text-content dark:text-[#94969C]",
-              inter.className
+              inter.className,
             )}
           >
             <th className="text-left py-[12px] px-[24px] pl-[32px]">
@@ -257,7 +259,7 @@ export default function AiSearchHistory() {
               <TablePopover
                 title="⌀ DR"
                 content={t(
-                  "The Domain Rating (ahrefs.com) is a metric that describes how strong a website's link profile is. The higher, the better. Here, the average Domain Rating of the TOP 10 Google search results is displayed."
+                  "The Domain Rating (ahrefs.com) is a metric that describes how strong a website's link profile is. The higher, the better. Here, the average Domain Rating of the TOP 10 Google search results is displayed.",
                 )}
               />
             </th>
@@ -265,7 +267,7 @@ export default function AiSearchHistory() {
               <TablePopover
                 title="⌀ RD"
                 content={t(
-                  "Referring domains are domains that link to another domain/website. This value indicates how many referring domains your competitors have on average."
+                  "Referring domains are domains that link to another domain/website. This value indicates how many referring domains your competitors have on average.",
                 )}
               />
             </th>
@@ -273,7 +275,7 @@ export default function AiSearchHistory() {
               <TablePopover
                 title="Publisher"
                 content={t(
-                  "Publishers are websites and portals where you can book your backlinks. Here, the number of available publishers for the respective search is displayed."
+                  "Publishers are websites and portals where you can book your backlinks. Here, the number of available publishers for the respective search is displayed.",
                 )}
               />
             </th>
@@ -290,8 +292,8 @@ export default function AiSearchHistory() {
                   onClick={() =>
                     router.push(
                       `/linkfinder-ai/${h.ID}?backUrl=${encodeURIComponent(
-                        "/linkfinder-ai"
-                      )}`
+                        "/linkfinder-ai",
+                      )}`,
                     )
                   }
                 >

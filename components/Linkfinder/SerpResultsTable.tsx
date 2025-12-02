@@ -1,5 +1,6 @@
+"use client";
 import React, { useMemo, useState } from "react";
-import  { useLocale, useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
 import clsx from "clsx";
 import styled from "styled-components";
@@ -30,7 +31,8 @@ const SerpResultsTable = ({
   keywords,
   activeKeyword,
 }: SerpResultsTableProps) => {
-  const { t, lang } = useTranslation("global");
+  const t = useTranslations("global");
+  const lang = useLocale();
   const { darkMode } = useShared();
   const [showNextFive, setShowNextFive] = useState(false);
 
@@ -85,7 +87,7 @@ const SerpResultsTable = ({
                   key={i}
                   className={clsx(
                     "text-content whitespace-nowrap",
-                    inter.className
+                    inter.className,
                   )}
                 >
                   <td className="text-14 text-left py-[16px] px-[24px]">

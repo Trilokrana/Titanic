@@ -1,8 +1,10 @@
-import  { useLocale, useTranslations } from "next-intl";
+"use client";
+import { useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
 
 const LinkfinderGuide = () => {
-  const { t, lang } = useTranslation("global");
+  const t = useTranslations("global");
+  const lang = useLocale();
   return (
     <>
       <section className="w-full text-center bg-white dark:bg-[#FFFFFF0D] rounded-[8px] p-[32px] border border-[#E5E7EB] dark:border-[#FFFFFF1A]">
@@ -23,13 +25,13 @@ const LinkfinderGuide = () => {
         </h2>
         <p className="mt-5 text-14 text-[#8a909c] dark:text-[#d9d9d9]">
           {t(
-            "Erhalte innerhalb von wenigen Sekunden Backlink-Empfehlungen, die deine Google Rankings nachhaltig in TOP-Positionen befördern. Alles was du dazu brauchst ist ein Keyword und deine Domain."
+            "Erhalte innerhalb von wenigen Sekunden Backlink-Empfehlungen, die deine Google Rankings nachhaltig in TOP-Positionen befördern. Alles was du dazu brauchst ist ein Keyword und deine Domain.",
           )}
           {t("Unser")}
           <span className="text-[#3e4fea] dark:text-[#e1ff00]"> link</span>
           finder
           {t(
-            " erledigt den Rest für dich - vollautomatisch und zu 100% datenbasiert!"
+            " erledigt den Rest für dich - vollautomatisch und zu 100% datenbasiert!",
           )}
         </p>
       </section>
@@ -47,7 +49,7 @@ const LinkfinderGuide = () => {
             </h4>
             <p className="mt-5 text-14 text-[#8a909c] dark:text-[#d9d9d9]">
               {t(
-                "Als erstes gibst du die Website/Domain ein, für die du Backlinks aufbauen möchtest. Wenn du deine Website bereits als Projekt angelegt hast, wird sie dir direkt vorgeschlagen. Wenn du noch kein Projekt angelegt hast, kannst du das direkt bei der Eingabe tun. Anschließend bestätigst du deine Eingabe."
+                "Als erstes gibst du die Website/Domain ein, für die du Backlinks aufbauen möchtest. Wenn du deine Website bereits als Projekt angelegt hast, wird sie dir direkt vorgeschlagen. Wenn du noch kein Projekt angelegt hast, kannst du das direkt bei der Eingabe tun. Anschließend bestätigst du deine Eingabe.",
               )}
             </p>
           </div>
@@ -72,7 +74,7 @@ const LinkfinderGuide = () => {
             </h4>
             <p className="mt-5 text-14 text-[#8a909c] dark:text-[#d9d9d9]">
               {t(
-                "Im zweiten Schritt gibst du das Keyword ein, dessen Position bei Google du verbessern möchtest und definierst das dazugehörige Land. Dadurch wird sichergestellt, dass wir auch die richtigen Google Suchergebnisse analysieren."
+                "Im zweiten Schritt gibst du das Keyword ein, dessen Position bei Google du verbessern möchtest und definierst das dazugehörige Land. Dadurch wird sichergestellt, dass wir auch die richtigen Google Suchergebnisse analysieren.",
               )}
             </p>
           </div>
@@ -97,7 +99,7 @@ const LinkfinderGuide = () => {
             </h4>
             <p className="mt-5 text-14 text-[#8a909c] dark:text-[#d9d9d9]">
               {t(
-                "Sobald unsere KI alle wichtigen Datenpunkte analysiert und ausgewertet hat, kannst du mit Hilfe des Domain Rating (DR) sowie den verweisenden Domains (RD) das Potenzial einschätzen. Die Zielposition dient als Richtwert und zeigt die Position an, die unserer Ansicht nach realistisch wäre."
+                "Sobald unsere KI alle wichtigen Datenpunkte analysiert und ausgewertet hat, kannst du mit Hilfe des Domain Rating (DR) sowie den verweisenden Domains (RD) das Potenzial einschätzen. Die Zielposition dient als Richtwert und zeigt die Position an, die unserer Ansicht nach realistisch wäre.",
               )}
             </p>
           </div>
@@ -122,7 +124,7 @@ const LinkfinderGuide = () => {
             </h4>
             <p className="mt-5 text-14 text-[#8a909c] dark:text-[#d9d9d9]">
               {t(
-                "Die angezeigten Link-Empfehlungen sind 100% datenbasiert und bereits anhand unseres Ai Scorings vorsortiert. Das Scoring basiert auf über 20 Faktoren und berechnet welcher Backlink der wertvollste ist und den höchsten, positiven Einfluss auf deine Google Rankings haben wird."
+                "Die angezeigten Link-Empfehlungen sind 100% datenbasiert und bereits anhand unseres Ai Scorings vorsortiert. Das Scoring basiert auf über 20 Faktoren und berechnet welcher Backlink der wertvollste ist und den höchsten, positiven Einfluss auf deine Google Rankings haben wird.",
               )}
             </p>
           </div>
@@ -147,7 +149,7 @@ const LinkfinderGuide = () => {
             </h4>
             <p className="mt-5 text-14 text-[#8a909c] dark:text-[#d9d9d9]">
               {t(
-                'Du hast dich entschieden? Sehr gut! Klicke bei den ausgewählten Backlinks einfach auf den Warenkorb - hast du alle Links markiert, klickst du einfach auf "weiter". Auf der nächsten Seite kannst du nochmal vergleichen und falls nötig einzelne Positionen entfernen. Dann klickst du auf "zur Kasse".'
+                'Du hast dich entschieden? Sehr gut! Klicke bei den ausgewählten Backlinks einfach auf den Warenkorb - hast du alle Links markiert, klickst du einfach auf "weiter". Auf der nächsten Seite kannst du nochmal vergleichen und falls nötig einzelne Positionen entfernen. Dann klickst du auf "zur Kasse".',
               )}
             </p>
           </div>

@@ -1,5 +1,6 @@
+"use client";
 import { Spin, Tooltip } from "antd";
-import  { useLocale, useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import React, { useEffect, useState } from "react";
 import {
   AhrefIcon2,
@@ -35,7 +36,8 @@ export default function LinkfinderTableExpandedRowAdminNew({
     darkMode: boolean;
   };
 }) {
-  const { t, lang } = useTranslation("global");
+  const t = useTranslations("global");
+  const lang = useLocale();
 
   const [open, setOpen] = useState(false);
 
@@ -80,7 +82,7 @@ export default function LinkfinderTableExpandedRowAdminNew({
           </div>
         </div>
         {!trafficLoading ? (
-          <TrafficChart data={trafficData} darkMode={darkMode}/>
+          <TrafficChart data={trafficData} darkMode={darkMode} />
         ) : (
           <div className="h-[150px]">
             <Spin />
@@ -187,8 +189,8 @@ export default function LinkfinderTableExpandedRowAdminNew({
                       : record.AVERAGE_DELIVERY_DAYS,
                 })
               : !!record.IS_PRIME
-              ? t("approx days", { days: 3 })
-              : t("approx days", { days: 5 })}
+                ? t("approx days", { days: 3 })
+                : t("approx days", { days: 5 })}
           </div>
         </div>
 

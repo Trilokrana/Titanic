@@ -29,6 +29,10 @@ type PackageDetails = TPublisherPackage & {
   POTENTIAL_PROFIT: number;
   PROFIT_MARGIN: number;
   POTENTIAL_REVENUE: number;
+  ALL_PRODUCTS: boolean;
+  PACKAGE_COST: number;
+  NOTES?: string;
+  UPDATED_AT?: string;
 };
 
 export default function AdminPublisherPackageDetailsPage() {
@@ -45,11 +49,11 @@ export default function AdminPublisherPackageDetailsPage() {
 
   const [addDomainModalVisible, setAddDomainModalVisible] = useState(false);
 
-  const [editPackageModalVisible, setEditPackageModalVisible] =
-    useState(false);
+  const [editPackageModalVisible, setEditPackageModalVisible] = useState(false);
 
-  const [packageDetails, setPackageDetails] =
-    useState<PackageDetails | null>(null);
+  const [packageDetails, setPackageDetails] = useState<PackageDetails | null>(
+    null,
+  );
 
   const [domains, setDomains] = useState<any[]>([]);
   const [domainsTotalCount, setDomainsTotalCount] = useState(0);
@@ -159,9 +163,7 @@ export default function AdminPublisherPackageDetailsPage() {
               {packageDetails?.PACKAGE_NAME}
             </div>
             <Button
-              icon={
-                <ArrowLeftCircleIcon className="w-4 h-4 stroke-gray-500" />
-              }
+              icon={<ArrowLeftCircleIcon className="w-4 h-4 stroke-gray-500" />}
               onClick={() => router.push("/admin/publishers")}
             >
               Back
@@ -213,9 +215,7 @@ export default function AdminPublisherPackageDetailsPage() {
                       <tr>
                         <td className="font-semibold text-gray-600">Type:</td>
                         <td>
-                          {packageDetails?.TYPE === "quantity"
-                            ? "Quantity"
-                            : "Amount"}
+                          {packageDetails?.TYPE === 1 ? "Quantity" : "Amount"}
                         </td>
                       </tr>
                       <tr>
@@ -224,7 +224,7 @@ export default function AdminPublisherPackageDetailsPage() {
                         </td>
                         <td>{packageDetails?.ALL_PRODUCTS ? "Yes" : "No"}</td>
                       </tr>
-                      <Show IF={packageDetails?.TYPE === "amount"}>
+                      <Show IF={packageDetails?.TYPE === 2}>
                         <>
                           <tr>
                             <td className="font-semibold text-gray-600">
@@ -255,7 +255,7 @@ export default function AdminPublisherPackageDetailsPage() {
                         </>
                       </Show>
 
-                      <Show IF={packageDetails?.TYPE === "quantity"}>
+                      <Show IF={packageDetails?.TYPE === 1}>
                         <>
                           <tr>
                             <td className="font-semibold text-gray-600">
@@ -268,11 +268,11 @@ export default function AdminPublisherPackageDetailsPage() {
                               Remaining:
                             </td>
                             <td>
-                              {packageDetails?.QUANTITY! -
+                              {Number(packageDetails?.QUANTITY ?? 0) -
                                 packageDetails?.TOTAL_TRANSACTION_COUNT! >
                               0 ? (
                                 <span className="text-green-600">
-                                  {packageDetails?.QUANTITY! -
+                                  {Number(packageDetails?.QUANTITY ?? 0) -
                                     packageDetails?.TOTAL_TRANSACTION_COUNT!}
                                 </span>
                               ) : (
@@ -335,7 +335,7 @@ export default function AdminPublisherPackageDetailsPage() {
                             : "-"}
                         </td>
                       </tr>
-                      <Show IF={packageDetails?.TYPE === "amount"}>
+                      <Show IF={packageDetails?.TYPE === 2}>
                         <tr>
                           <td className="font-semibold text-gray-600">
                             Approx deliverable links:
@@ -344,7 +344,7 @@ export default function AdminPublisherPackageDetailsPage() {
                         </tr>
                       </Show>
 
-                      <Show IF={packageDetails?.TYPE === "quantity"}>
+                      <Show IF={packageDetails?.TYPE === 1}>
                         <tr>
                           <td className="font-semibold text-gray-600">
                             Potential Revenue:
@@ -379,9 +379,8 @@ export default function AdminPublisherPackageDetailsPage() {
                         packageDetails?.TOTAL_TRANSACTION_COUNT!,
                       )}
                       AMOUNT={Number(packageDetails?.AMOUNT ?? 0)}
-                      PACKAGE_COST={Number(packageDetails?.PACKAGE_COST ?? 0)}
                       QUANTITY={Number(packageDetails?.QUANTITY ?? 0)}
-                      TYPE={packageDetails?.TYPE!}
+                      TYPE={packageDetails?.TYPE === 2 ? "amount" : "quantity"}
                     />
                   </Show>
                 </div>
@@ -428,9 +427,7 @@ export default function AdminPublisherPackageDetailsPage() {
                   <tr className="border-b bg-gray-100">
                     <th className="text-gray-600 px-6 py-2">Domain</th>
                     <th className="text-gray-600 px-6 py-2">Sell Price</th>
-                    <th className="text-gray-600 px-6 py-2">
-                      Effective Cost
-                    </th>
+                    <th className="text-gray-600 px-6 py-2">Effective Cost</th>
                     <th className="text-gray-600 px-6 py-2">Profit</th>
                     <th className="text-gray-600 px-6 py-2">Profit %</th>
                     <th className="text-gray-600 px-6 py-2">Created At</th>
@@ -666,5 +663,3 @@ export default function AdminPublisherPackageDetailsPage() {
     </>
   );
 }
-
-

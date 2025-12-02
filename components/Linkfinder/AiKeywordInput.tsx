@@ -1,3 +1,4 @@
+"use client";
 import { useShared } from "@/context/SharedContext";
 import { removeDomainProtocol } from "@/utils/functions";
 import { LoadingOutlined } from "@ant-design/icons";
@@ -5,7 +6,7 @@ import { GlobeAltIcon, PlusIcon, XMarkIcon } from "@heroicons/react/24/outline";
 import { Button, message, Spin } from "antd";
 import clsx from "clsx";
 import { Spinner } from "flowbite-react";
-import  { useLocale, useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
 import React, { useEffect, useRef, useState } from "react";
 import styled from "styled-components";
@@ -40,7 +41,7 @@ const AiKeywordInput: React.FC<IAiKeywordInputProps> = ({
   showSubmitBtn,
   onFindCompetitors,
 }: any) => {
-  const { t } = useTranslation("global");
+  const t = useTranslations("global");
   const { darkMode } = useShared();
   const inputRef = useRef<HTMLInputElement>(null);
   const [inputFocused, setInputFocused] = useState<boolean>(false);
@@ -67,7 +68,7 @@ const AiKeywordInput: React.FC<IAiKeywordInputProps> = ({
             {
               "shadow-custom-yellow": darkMode && inputFocused,
               "shadow-custom-blue": !darkMode && inputFocused,
-            }
+            },
           )}
         >
           <input

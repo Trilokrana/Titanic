@@ -1,14 +1,16 @@
+"use client";
 import { useShared } from "@/context/SharedContext";
 import Axios from "@/utils/axios";
 import { formatNumber } from "@/utils/functions";
 import { loadStripe } from "@stripe/stripe-js";
 import clsx from "clsx";
-import  { useLocale, useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Link, useRouter } from "@/i18n/routing";
 import { useEffect, useState } from "react";
 
 export default function StickyCartOverview() {
-  const { t, lang } = useTranslation("global");
+  const t = useTranslations("global");
+  const lang = useLocale();
   const { cart } = useShared();
   const { customer, darkMode } = useShared();
   const router = useRouter();
@@ -17,22 +19,20 @@ export default function StickyCartOverview() {
 
   const handleCheckoutClick = () => setcheckoutLoading(true);
 
-  const handleCheckout = () => {
+  const handleCheckout = async () => {
     if (cart.TOTAL > 0) {
-      Axios.post("/api/v2/cart/checkout").then((res) => {
-        if (!!res.data?.sessionId) {
-          let { sessionId, publicKey, event } = res.data;
+      const res = await Axios.post("/api/v2/cart/checkout");
+      if (res.data?.sessionId && res.data?.publicKey) {
+        const { sessionId, publicKey, event } = res.data;
 
-          // @ts-ignore
-          gtag("event", "begin_checkout", event);
+        // @ts-ignore
+        gtag("event", "begin_checkout", event);
 
-          // Load the Stripe library and create a Stripe instance
-          loadStripe(publicKey).then((stripe) => {
-            // Redirect the user to the Stripe checkout page with the session ID
-            stripe?.redirectToCheckout({ sessionId });
-          });
-        }
-      });
+        const stripe = await loadStripe(publicKey);
+        if (!stripe) return;
+
+        await (stripe as any).redirectToCheckout({ sessionId });
+      }
     } else {
       const redirectUrl = `/orders?payment=success&customer_id=${customer.ID}&cart_id=${cart.ID}&session_id=SKIP-SESSION`;
 
@@ -78,7 +78,7 @@ export default function StickyCartOverview() {
                 : "0px 0px 10px 1px #3E4FEAB2",
             }}
             className={clsx(
-              "h-[56px] w-[187px] rounded-[10px] text-white dark:text-[#0C111D] text-14 leading-[24px] font-bold bg-[#3e4fea] dark:bg-[#E1FF00] hover:scale-[1.05]"
+              "h-[56px] w-[187px] rounded-[10px] text-white dark:text-[#0C111D] text-14 leading-[24px] font-bold bg-[#3e4fea] dark:bg-[#E1FF00] hover:scale-[1.05]",
             )}
           >
             {t("Checkout")}

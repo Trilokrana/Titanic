@@ -19,6 +19,7 @@ import { Link } from "@/i18n/routing";
 import { useSearchParams } from "next/navigation";
 import React, { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
+import Button from "@/components/Customized/Button";
 
 export default function AdminProductDetailsPage() {
   const t = useTranslations("AdminProductDetails");
@@ -277,9 +278,7 @@ export default function AdminProductDetailsPage() {
                 <div className="flex flex-col justify-center pr-6 pl-1 font-medium whitespace-nowrap border-r border-gray-300 border-solid">
                   <div className="text-gray-400">{t("fields.sale")}</div>
                   <div className="mt-1 text-slate-600">
-                    {productDetails?.SALE
-                      ? `${productDetails?.SALE} %`
-                      : "-"}
+                    {productDetails?.SALE ? `${productDetails?.SALE} %` : "-"}
                   </div>
                 </div>
                 <div className="flex flex-col justify-center pr-6 pl-1 font-medium whitespace-nowrap border-gray-300 border-solid">
@@ -362,5 +361,3 @@ export default function AdminProductDetailsPage() {
     </>
   );
 }
-
-

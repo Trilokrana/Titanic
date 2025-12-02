@@ -1,6 +1,7 @@
+"use client";
 import { useShared } from "@/context/SharedContext";
 import { TRecommendedProduct, TSearchData } from "@/types/search";
-import  { useLocale, useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
 import React, { useEffect, useState } from "react";
 import Show from "../Others/Show";
@@ -39,7 +40,8 @@ const ProductRow = ({
   data: TSearchData;
   showExplicitOnly?: boolean;
 }) => {
-  const { t, lang } = useTranslation("global");
+  const t = useTranslations("global");
+  const lang = useLocale();
   const { cart, updateCart } = useShared();
   const { customer, setCustomer, darkMode } = useShared();
   const [expanded, setExpanded] = useState(false);
@@ -51,7 +53,8 @@ const ProductRow = ({
   const RenderExplcitTopics = ({
     EXPLICIT_SUBJECTS,
   }: RenderExplcitTopicsProps) => {
-    const { t, lang } = useTranslation("global");
+    const t = useTranslations("global");
+    const lang = useLocale();
     return (
       <div className="flex items-center gap-3">
         <Tooltip
@@ -132,14 +135,14 @@ const ProductRow = ({
             <AdultIcon
               stroke={
                 EXPLICIT_SUBJECTS?.some((subject: string) =>
-                  ["EROTIC", "Adult/Dating"].includes(subject)
+                  ["EROTIC", "Adult/Dating"].includes(subject),
                 )
                   ? "#C5CBD4"
                   : "#475467"
               }
               fill={
                 EXPLICIT_SUBJECTS?.some((subject: string) =>
-                  ["EROTIC", "Adult/Dating"].includes(subject)
+                  ["EROTIC", "Adult/Dating"].includes(subject),
                 )
                   ? "#C5CBD4"
                   : "#475467"
@@ -263,7 +266,7 @@ const ProductRow = ({
       >
         <td
           className={clsx(
-            "text-14 font-bold py-[16px] space-y-2 px-[24px] pl-[32px]"
+            "text-14 font-bold py-[16px] space-y-2 px-[24px] pl-[32px]",
           )}
         >
           <div className="text-14 leading-20 font-bold text-content flex items-start gap-[12px] max-w-[370px]">
@@ -351,42 +354,42 @@ const ProductRow = ({
         <td className={clsx("text-14 text-right py-[25px]")}></td>
         <td
           className={clsx(
-            "text-14 text-right py-[25px] px-[24px] font-medium text-content"
+            "text-14 text-right py-[25px] px-[24px] font-medium text-content",
           )}
         >
           {formatNumber(p.TRAFFIC, lang)}
         </td>
         <td
           className={clsx(
-            "text-14 text-right py-[25px] px-[24px] font-medium text-content"
+            "text-14 text-right py-[25px] px-[24px] font-medium text-content",
           )}
         >
           {p.DR}
         </td>
         <td
           className={clsx(
-            "text-14 text-right py-[25px] px-[24px] font-medium text-content"
+            "text-14 text-right py-[25px] px-[24px] font-medium text-content",
           )}
         >
           {formatNumber(p.RL_RATIO, lang)}
         </td>
         <td
           className={clsx(
-            "text-14 text-right py-[25px] px-[24px] font-medium text-content"
+            "text-14 text-right py-[25px] px-[24px] font-medium text-content",
           )}
         >
           {p.COMPETITORS_MATCHED?.length}
         </td>
         <td
           className={clsx(
-            "text-14 text-[#00D722] font-medium text-right py-[25px] px-[24px]"
+            "text-14 text-[#00D722] font-medium text-right py-[25px] px-[24px]",
           )}
         >
           {Math.round(p.POINTS)} %
         </td>
         <td
           className={clsx(
-            "text-14 text-right py-[25px] px-[24px] font-medium text-content"
+            "text-14 text-right py-[25px] px-[24px] font-medium text-content",
           )}
         >
           <span className="whitespace-nowrap">
@@ -398,7 +401,7 @@ const ProductRow = ({
         <Show IF={showExplicitOnly}>
           <td
             className={clsx(
-              "text-14 text-right py-[25px] px-[24px] font-bold text-content dark:text-[#6B6B6C]"
+              "text-14 text-right py-[25px] px-[24px] font-bold text-content dark:text-[#6B6B6C]",
             )}
           >
             <RenderExplcitTopics

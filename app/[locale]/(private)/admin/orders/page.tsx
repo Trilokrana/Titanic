@@ -55,10 +55,13 @@ export default function AdminOrdersPage() {
         dataToSend.search = querySearch;
       }
 
-      const { data, error, count: total } = await Axios.post(
-        "/api/admin/general/get-orders",
-        dataToSend,
-      ).then((res) => res.data);
+      const {
+        data,
+        error,
+        count: total,
+      } = await Axios.post("/api/admin/general/get-orders", dataToSend).then(
+        (res) => res.data,
+      );
 
       if (error) {
         // eslint-disable-next-line no-console
@@ -130,6 +133,7 @@ export default function AdminOrdersPage() {
                   orders={orders}
                   onOrderUpdate={handleOrderUpdate}
                   onStatusChange={() => fetchInitialData()}
+                  onCustomize={() => {}}
                 />
               </div>
             )}
@@ -157,5 +161,3 @@ export default function AdminOrdersPage() {
     </>
   );
 }
-
-

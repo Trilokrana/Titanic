@@ -1,3 +1,4 @@
+"use client";
 import { useShared } from "@/context/SharedContext";
 import { removeDomainProtocol } from "@/utils/functions";
 import { LoadingOutlined } from "@ant-design/icons";
@@ -5,7 +6,7 @@ import { GlobeAltIcon, PlusIcon, XMarkIcon } from "@heroicons/react/24/outline";
 import { Button, message, Spin } from "antd";
 import clsx from "clsx";
 import { Spinner } from "flowbite-react";
-import  { useLocale, useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
 import React, { useEffect, useRef, useState } from "react";
 import styled from "styled-components";
@@ -40,7 +41,7 @@ const AiCompetitorInput: React.FC<IAiCompetitorInputProps> = ({
   showSubmitBtn,
   onFindBacklinks,
 }: any) => {
-  const { t } = useTranslation("global");
+  const t = useTranslations("global");
   const { darkMode } = useShared();
   const inputRef = useRef<HTMLInputElement>(null);
   const [inputFocused, setInputFocused] = useState<boolean>(false);
@@ -67,7 +68,7 @@ const AiCompetitorInput: React.FC<IAiCompetitorInputProps> = ({
             {
               "shadow-custom-yellow": darkMode && inputFocused,
               "shadow-custom-blue": !darkMode && inputFocused,
-            }
+            },
           )}
         >
           <input
@@ -94,7 +95,12 @@ const AiCompetitorInput: React.FC<IAiCompetitorInputProps> = ({
         >
           <Show IF={isLoadingAddCompetitor}>
             <Spin
-              indicator={<LoadingOutlined spin className="text-[#3D50EA] dark:text-[#E1FF00]" />}
+              indicator={
+                <LoadingOutlined
+                  spin
+                  className="text-[#3D50EA] dark:text-[#E1FF00]"
+                />
+              }
               size="small"
             />
           </Show>
@@ -114,7 +120,12 @@ const AiCompetitorInput: React.FC<IAiCompetitorInputProps> = ({
           >
             <Show IF={isLoadingBacklinks}>
               <Spin
-                indicator={<LoadingOutlined spin className="text-[#3D50EA] dark:text-[#E1FF00]" />}
+                indicator={
+                  <LoadingOutlined
+                    spin
+                    className="text-[#3D50EA] dark:text-[#E1FF00]"
+                  />
+                }
                 size="small"
               />
             </Show>

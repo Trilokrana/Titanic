@@ -1,3 +1,4 @@
+"use client";
 import { useShared } from "@/context/SharedContext";
 import { contains, extractDomainExtension } from "@/utils/functions";
 import { AutoComplete, Input, message, Modal } from "antd";
@@ -6,7 +7,7 @@ import Image from "next/image";
 import React, { useEffect, useState } from "react";
 import styled from "styled-components";
 import { Inter } from "next/font/google";
-import  { useLocale, useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { AhrefSupportedCountries, Countries } from "@/data/countries";
 import { SearchIcon } from "../Icons";
 import { URL_REGEX } from "@/utils/regex";
@@ -64,7 +65,7 @@ const StyledInput = styled(Input)`
 `;
 
 const AiDomainInput = ({ data, onTarget, freeLimitExceeded }: any) => {
-  const { t } = useTranslation("global");
+  const t = useTranslations("global");
   const { customer, darkMode } = useShared();
   const [inputFocused, setInputFocused] = useState<boolean>(false);
   const [inputStarted, setInputStarted] = useState(false);
@@ -92,13 +93,13 @@ const AiDomainInput = ({ data, onTarget, freeLimitExceeded }: any) => {
                 "bg-gray-100 h-[24px] w-[24px] p-[5px] rounded-full",
                 {
                   "dark:bg-[#FFFFFF1A]": true,
-                }
+                },
               )}
             />
             <div
               className={clsx(
                 "text-16 font-medium flex flex-1 justify-between dark:text-[#fff]",
-                inter.className
+                inter.className,
               )}
             >
               <span>{p}</span>
@@ -110,7 +111,7 @@ const AiDomainInput = ({ data, onTarget, freeLimitExceeded }: any) => {
 
   const getRegionOptions = () => {
     return AhrefSupportedCountries?.filter((c) =>
-      contains(c.country_name, regionSearch)
+      contains(c.country_name, regionSearch),
     ).map((c) => ({
       value: c.country_code,
       label: (
@@ -177,7 +178,7 @@ const AiDomainInput = ({ data, onTarget, freeLimitExceeded }: any) => {
 
     if (inputData.target?.includes(".") && extension?.length) {
       let country = Countries.find(
-        (c) => c.country_code.toLowerCase() === extension?.toLowerCase()
+        (c) => c.country_code.toLowerCase() === extension?.toLowerCase(),
       );
       if (!!country?.country_code) {
         if (country?.country_code === "IO") {
@@ -208,7 +209,7 @@ const AiDomainInput = ({ data, onTarget, freeLimitExceeded }: any) => {
           {
             "shadow-custom-yellow": darkMode && inputFocused,
             "shadow-custom-blue": !darkMode && inputFocused,
-          }
+          },
         )}
       >
         <CustomAutoComplete
@@ -245,7 +246,7 @@ const AiDomainInput = ({ data, onTarget, freeLimitExceeded }: any) => {
               "fade-in h-[24px] border-l border-content dark:border-[#DCDDDF] flex items-center w-[74px]",
               {
                 "!w-[200px]": typingRegion,
-              }
+              },
             )}
           >
             {!typingRegion ? (
@@ -311,7 +312,7 @@ const AiDomainInput = ({ data, onTarget, freeLimitExceeded }: any) => {
           "w-[145px] h-full px-[14px] rounded-[8px] text-white dark:text-[#161B26] text-14 font-bold bg-[#3e4fea] dark:bg-[#E1FF00]",
           {
             hidden: !showSubmitBtn,
-          }
+          },
         )}
         onClick={handleSubmit}
       >

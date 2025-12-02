@@ -1,3 +1,4 @@
+"use client";
 import { useShared } from "@/context/SharedContext";
 import { IDateRange } from "@/types/filter";
 import { ISearchAiResult } from "@/types/search";
@@ -7,7 +8,7 @@ import { Input, Select } from "antd";
 import clsx from "clsx";
 import { Spinner } from "flowbite-react";
 import moment from "moment";
-import  { useLocale, useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Inter } from "next/font/google";
 import { useRouter } from "@/i18n/routing";
 import { useEffect, useState } from "react";
@@ -45,7 +46,7 @@ export default function AiSearchHistory({
 }: {
   dateRange: IDateRange;
 }) {
-  const { lang } = useTranslation("global");
+  const lang = useLocale();
   const { customer, darkMode } = useShared();
   const router = useRouter();
   const [loading, setLoading] = useState(true);
@@ -121,7 +122,7 @@ export default function AiSearchHistory({
             <tr
               className={clsx(
                 "text-12 font-medium text-content whitespace-nowrap dark:text-[#94969C]",
-                inter.className
+                inter.className,
               )}
             >
               <th className="text-left py-[12px] px-[24px] pl-[32px]">

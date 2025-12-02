@@ -1,3 +1,4 @@
+"use client";
 import { SearchIcon } from "@/components/Icons";
 import { useShared } from "@/context/SharedContext";
 import { AhrefSupportedCountries, Countries } from "@/data/countries";
@@ -11,7 +12,7 @@ import { XMarkIcon } from "@heroicons/react/20/solid";
 import { GlobeAltIcon } from "@heroicons/react/24/outline";
 import { AutoComplete, Modal, Input, message } from "antd";
 import clsx from "clsx";
-import  { useLocale, useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Inter } from "next/font/google";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
@@ -75,7 +76,7 @@ export default function AiSearchInput({
   onTarget,
   freeLimitExceeded,
 }: any) {
-  const { t } = useTranslation("global");
+  const t = useTranslations("global");
   const inputRef = useRef<HTMLInputElement>(null);
   const { customer, darkMode } = useShared();
   const [typingRegion, setTypingRegion] = useState(false);
@@ -106,13 +107,13 @@ export default function AiSearchInput({
                 "bg-gray-100 h-[24px] w-[24px] p-[5px] rounded-full",
                 {
                   "dark:bg-[#FFFFFF1A]": true,
-                }
+                },
               )}
             />
             <div
               className={clsx(
                 "text-16 font-medium flex flex-1 justify-between dark:text-[#fff]",
-                inter.className
+                inter.className,
               )}
             >
               <span>{p}</span>
@@ -124,7 +125,7 @@ export default function AiSearchInput({
 
   const getRegionOptions = () => {
     return AhrefSupportedCountries?.filter((c) =>
-      contains(c.country_name, regionSearch)
+      contains(c.country_name, regionSearch),
     ).map((c) => ({
       value: c.country_code,
       label: (
@@ -208,7 +209,7 @@ export default function AiSearchInput({
     let extension = extractDomainExtension(inputData.target);
     if (extension?.length) {
       let country = Countries.find(
-        (c) => c.country_code.toLowerCase() === extension?.toLowerCase()
+        (c) => c.country_code.toLowerCase() === extension?.toLowerCase(),
       );
       if (!!country?.country_code) {
         setInputData({ ...inputData, region: country.country_code });
@@ -240,7 +241,7 @@ export default function AiSearchInput({
               {
                 "shadow-custom-yellow": darkMode && inputFocused === 2,
                 "shadow-custom-blue": !darkMode && inputFocused === 2,
-              }
+              },
             )}
           >
             <input
@@ -319,7 +320,7 @@ export default function AiSearchInput({
           {
             "shadow-custom-yellow": darkMode && inputFocused === 1,
             "shadow-custom-blue": !darkMode && inputFocused === 1,
-          }
+          },
         )}
       >
         <CustomAutoComplete
@@ -356,7 +357,7 @@ export default function AiSearchInput({
               "fade-in h-[24px] border-l border-content dark:border-[#DCDDDF] flex items-center w-[74px]",
               {
                 "!w-[200px]": typingRegion,
-              }
+              },
             )}
           >
             {!typingRegion ? (
@@ -422,7 +423,7 @@ export default function AiSearchInput({
           "w-[145px] h-full px-[14px] rounded-[8px] text-white dark:text-[#161B26] text-14 font-bold bg-[#3e4fea] dark:bg-[#E1FF00]",
           {
             hidden: !showNextBtn,
-          }
+          },
         )}
         onClick={handleNext}
       >

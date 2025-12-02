@@ -1,8 +1,10 @@
+"use client";
 import { getLink } from "@/utils/functions";
-import {useTranslations} from "next-intl";
+import { useTranslations, useLocale } from "next-intl";
 
 export default function FooterTextDark() {
-  const { t, lang } = useTranslation("global");
+  const t = useTranslations("global");
+  const lang = useLocale();
 
   return (
     <>

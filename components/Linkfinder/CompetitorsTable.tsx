@@ -1,8 +1,9 @@
+"use client";
 import { useShared } from "@/context/SharedContext";
 import { TCompetitor } from "@/types/search";
 import { extractDomain, formatNumber } from "@/utils/functions";
 import clsx from "clsx";
-import  { useLocale, useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Inter } from "next/font/google";
 import { Link } from "@/i18n/routing";
 import React from "react";
@@ -24,7 +25,7 @@ type CompetitorsTableProps = {
 };
 
 const CompetitorsTable = ({ competitors }: CompetitorsTableProps) => {
-  const { t, lang } = useTranslation("global");
+  const lang = useLocale();
   const { darkMode } = useShared();
 
   return (
@@ -57,7 +58,7 @@ const CompetitorsTable = ({ competitors }: CompetitorsTableProps) => {
               key={i}
               className={clsx(
                 "text-content whitespace-nowrap",
-                inter.className
+                inter.className,
               )}
             >
               <td className="text-14 text-left py-[16px] px-[24px]">

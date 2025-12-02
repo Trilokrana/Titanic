@@ -1,3 +1,4 @@
+"use client";
 import { IDateRange } from "@/types/filter";
 import { TSearchDataAdmin } from "@/types/search";
 import Axios from "@/utils/axios";
@@ -6,7 +7,7 @@ import { Input, message } from "antd";
 import clsx from "clsx";
 import { Spinner } from "flowbite-react";
 import moment from "moment";
-import  { useLocale, useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Inter } from "next/font/google";
 import { useRouter } from "@/i18n/routing";
 import { useEffect, useRef, useState } from "react";
@@ -36,7 +37,7 @@ export default function AiSearchHistoryAdminNew({
 }: {
   dateRange: IDateRange;
 }) {
-  const { lang } = useTranslation("global");
+  const lang = useLocale();
   const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [history, setHistory] = useState<TSearchDataAdmin[]>([]);
@@ -48,7 +49,7 @@ export default function AiSearchHistoryAdminNew({
   const [pageCount, setPageCount] = useState(0);
   const [count, setCount] = useState(0);
 
-  console.log(dateRange)
+  console.log(dateRange);
 
   const fetchHistory = async () => {
     try {
@@ -60,7 +61,7 @@ export default function AiSearchHistoryAdminNew({
           pageSize,
           dateRange,
           projectSearch,
-        }
+        },
       );
       setHistory(data.history);
       setCount(data.history[0]?.TOTAL_COUNT ?? 0);
@@ -115,7 +116,7 @@ export default function AiSearchHistoryAdminNew({
             <tr
               className={clsx(
                 "text-12 font-medium text-content whitespace-nowrap dark:text-[#94969C]",
-                inter.className
+                inter.className,
               )}
             >
               <th className="text-left py-[12px] px-[24px]">#</th>
