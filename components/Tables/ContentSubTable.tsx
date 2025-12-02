@@ -4,7 +4,7 @@ import { cn } from "@/utils/cn";
  import { Table } from "antd";
 import moment from "moment";
 import { useLocale, useTranslations }  from "next-intl";
-import { useRouter } from "next/router";
+import { useRouter } from "@/i18n/routing";
 import {
   HeadCell,
   TableBody,

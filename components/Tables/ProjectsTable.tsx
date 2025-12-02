@@ -1,7 +1,7 @@
 import React from "react";
 import { ICustomerProject } from "@/types/project";
 import Image from "next/image";
-import { useRouter } from "next/router";
+import { useRouter } from "@/i18n/routing";
 
 type ProjectsTableProps = {
   projects: ICustomerProject[];

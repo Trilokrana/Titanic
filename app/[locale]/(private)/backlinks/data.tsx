@@ -19,7 +19,8 @@ import { useLocale, useTranslations } from "next-intl";
 //import useTranslation from "next-translate/useTranslation";
 import { Inter } from "next/font/google";
 import Image from "next/image";
-import { useRouter, usePathname, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
+import { useRouter, usePathname } from "@/i18n/routing";
 import { useEffect, useRef, useState } from "react";
 import styled from "styled-components";
 

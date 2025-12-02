@@ -8,7 +8,7 @@ import BasicMeta from "@/components/Others/BasicMeta";
 import { useShared } from "@/context/SharedContext";
 import { getLink } from "@/utils/functions";
 import { useLocale, useTranslations } from "next-intl";
-import Link from "next/link";
+import { Link } from "@/i18n/routing";
 
 export default function TwoFactorAuthPage() {
   const t = useTranslations("TwoFactorAuth");

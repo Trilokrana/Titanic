@@ -8,7 +8,7 @@ import { CustomButton } from "@/styles/ProductTableStyles";
 import { Popover } from "antd";
 import { useLocale, useTranslations } from "next-intl";
 //import useTranslation from "next-translate/useTranslation";
-import Link from "next/link";
+import { Link } from "@/i18n/routing";
 
 export default function Linkpakete() {
   const t = useTranslations("ManagedLinkbuilding");

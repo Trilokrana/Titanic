@@ -626,6 +626,7 @@ export default function ProductsTable({
 
       const response = await Axios.post("/api/v2/backlinks/get", dataToSend);
       const { data, error, count } = response.data;
+      // console.log({response})
       if (error) {
         throw new Error(
           error.message || "An error occurred while fetching data.",
@@ -2427,7 +2428,7 @@ export default function ProductsTable({
                       <OnClickLoading key="add">
                         <Button
                           iconPosition="end"
-                          className="h-[38px] min-w-[38px] border-0 rounded-md bg-[#3D50EA]  hover:!bg-opacity-60"
+                          className="h-[38px] min-w-[38px] border-0 rounded-md !bg-primary hover:!bg-primary/60"
                           icon={
                             <CartIcon className="fade-in-quick h-[18px] w-[18px] stroke-white -ml-[1px]" />
                           }

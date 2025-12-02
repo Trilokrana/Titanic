@@ -23,16 +23,14 @@ import {
 import { loadStripe } from "@stripe/stripe-js";
 import { AutoComplete, Checkbox, Collapse, Grid, message, Spin } from "antd";
 import clsx from "clsx";
-import Trans from "next-translate/Trans";
-import { useTranslations,useLocale } from "next-intl";
-import { Link } from "@/i18n/routing";
+import { useTranslations, useLocale } from "next-intl";
+import { useSearchParams } from "next/navigation";
+import { Link, useRouter, usePathname } from "@/i18n/routing";
 import { useEffect, useState } from "react";
 import styled from "styled-components";
 import Button from "../Customized/Button";
 import Input from "../Customized/Input";
 import LottieLoader from "../Loader/LottieLoader";
-import { useRouter } from "next/router";
-import { usePathname } from "@/i18n/routing";
 import { Spinner } from "flowbite-react";
 
 const formatBillionMillion = (num: number): string => {
@@ -45,49 +43,30 @@ const formatBillionMillion = (num: number): string => {
   }
 };
 
-const content = {
+const content: Record<
+  "PUBLISHER_NOT_RESPONDING" | "PUBLISHER_REJECTED",
+  {
+    title: string;
+    descriptionKey1: string;
+    descriptionKey2: string;
+    descriptionKey3?: string;
+  }
+> = {
   PUBLISHER_NOT_RESPONDING: {
     title: "Publisher is not responding",
-    description: (
-      <div className="text-14">
-        <Trans
-          ns="global"
-          i18nKey="There are various reasons why we may not have received a response from the publisher yet. Sometimes delays occur if the publisher is dealing with a high workload or our request is still under review. In other cases, a publisher might not respond if they are on vacation or no longer publishing guest posts."
-        />
-        <br />
-        <br />
-        <Trans
-          ns="global"
-          i18nKey="If you would like us to <0>suggest alternatives</0> or if you wish to <0>cancel the order,</0> you can do so here. Without your action, we will <0>continue our efforts to reach the publisher.</0>"
-          components={[<span className="font-semibold" />]}
-        />
-        <br />
-        <br />
-        <Trans
-          ns="global"
-          i18nKey="We recommend to wait at least 2 weeks before taking an action."
-          components={[<span className="font-semibold" />]}
-        />
-      </div>
-    ),
+    descriptionKey1:
+      "There are various reasons why we may not have received a response from the publisher yet. Sometimes delays occur if the publisher is dealing with a high workload or our request is still under review. In other cases, a publisher might not respond if they are on vacation or no longer publishing guest posts.",
+    descriptionKey2:
+      "If you would like us to <0>suggest alternatives</0> or if you wish to <0>cancel the order,</0> you can do so here. Without your action, we will <0>continue our efforts to reach the publisher.</0>",
+    descriptionKey3:
+      "We recommend to wait at least 2 weeks before taking an action.",
   },
   PUBLISHER_REJECTED: {
     title: "Publisher rejected the request",
-    description: (
-      <div className="text-14">
-        <Trans
-          ns="global"
-          i18nKey="A publisher might reject a request for reasons such as unsuitable content, changed policies, limited capacity, or quality requirements. We are looking for alternatives or can offer a refund."
-        />
-        <br />
-        <br />
-        <Trans
-          ns="global"
-          i18nKey="If you would like to <0>request alternatives</0> or if you wish to <0>cancel the order,</0> you can do so here."
-          components={[<span className="font-semibold" />]}
-        />
-      </div>
-    ),
+    descriptionKey1:
+      "A publisher might reject a request for reasons such as unsuitable content, changed policies, limited capacity, or quality requirements. We are looking for alternatives or can offer a refund.",
+    descriptionKey2:
+      "If you would like to <0>request alternatives</0> or if you wish to <0>cancel the order,</0> you can do so here.",
   },
 };
 
@@ -140,8 +119,10 @@ export default function OrderPublisherIssue({
 }) {
   const router = useRouter();
   const pathname = usePathname();
+  const searchParams = useSearchParams();
   const isXXL = useBreakpoint().xxl;
-  const { t, lang } = useTranslation("global");
+  const t = useTranslations("global");
+  const lang = useLocale();
   const { customer, refreshCustomer } = useShared();
 
   const [useBalance, setUseBalance] = useState(false);
@@ -160,7 +141,7 @@ export default function OrderPublisherIssue({
   const [keywordInputError, setKeywordInputError] = useState("");
   const [keywordInput, setKeywordInput] = useState("");
   const [currentProduct, setCurrentProduct] = useState<IRecommendedProduct>(
-    {} as IRecommendedProduct
+    {} as IRecommendedProduct,
   );
   const [selectedAlternative, setSelectedAlternative] =
     useState<IRecommendedProduct>({} as IRecommendedProduct);
@@ -175,7 +156,7 @@ export default function OrderPublisherIssue({
       .then((res: any) => {
         if (res.data?.error === null) {
           let results = res.data.data?.filter(
-            (r: any) => r?.DOMAIN !== order?.PRODUCT
+            (r: any) => r?.DOMAIN !== order?.PRODUCT,
           );
           setSearchSuggestions(results);
         }
@@ -203,7 +184,7 @@ export default function OrderPublisherIssue({
           <div className="h-[34px] flex items-center gap-[8px]">
             <div
               className={clsx(
-                "text-16 font-medium flex flex-1 justify-between dark:text-[#fff]"
+                "text-16 font-medium flex flex-1 justify-between dark:text-[#fff]",
               )}
             >
               <span>{item.DOMAIN}</span>
@@ -239,7 +220,9 @@ export default function OrderPublisherIssue({
       .then((res) => {
         if (res.data?.PRODUCTS?.length) {
           setAlternatives(
-            res.data?.PRODUCTS?.filter((r: any) => r?.DOMAIN !== order?.PRODUCT)
+            res.data?.PRODUCTS?.filter(
+              (r: any) => r?.DOMAIN !== order?.PRODUCT,
+            ),
           );
           setShowAlternatives(true);
           onAction({
@@ -251,14 +234,14 @@ export default function OrderPublisherIssue({
           message.success("Alternatives are ready!");
         } else {
           setKeywordInputError(
-            "No matches found! Please try with a different keyword."
+            "No matches found! Please try with a different keyword.",
           );
         }
         setFindingAlternatives(false);
       })
       .catch(() => {
         setKeywordInputError(
-          "No matches found! Please try with a different keyword."
+          "No matches found! Please try with a different keyword.",
         );
       });
     setFindingAlternatives(false);
@@ -277,7 +260,7 @@ export default function OrderPublisherIssue({
           const stripe = await loadStripe(res.data.publicKey);
 
           // Redirect the user to the Stripe checkout page with the session ID
-          await stripe?.redirectToCheckout({ sessionId: res.data.sessionId });
+          // await stripe?.redirectToCheckout({ sessionId: res.data.sessionId });
         } else if (res.data?.ID) {
           refreshCustomer();
           onAction(res.data);
@@ -308,7 +291,7 @@ export default function OrderPublisherIssue({
       setFindingAlternatives(true);
     } else {
       message.info(
-        `${t("Please enter a keyword you want to get alternatives for!")}`
+        `${t("Please enter a keyword you want to get alternatives for!")}`,
       );
     }
   };
@@ -359,14 +342,16 @@ export default function OrderPublisherIssue({
   }, [expand]);
 
   useEffect(() => {
-    if (router.query?.alternative?.length) {
+    const alternative = searchParams.get("alternative");
+
+    if (alternative && alternative.length) {
       Axios.post("/api/contentlinks/get-product", {
-        domain: router.query?.alternative,
+        domain: alternative,
       }).then((res) => {
         if (res.data.data?.length) {
           setCollapseOpen(true);
           setSelectedAlternative(res.data.data?.[0]);
-          setSearchText(router.query?.alternative as string);
+          setSearchText(alternative);
           setShowComparision(true);
           setTimeout(() => {
             router.replace(pathname);
@@ -374,7 +359,7 @@ export default function OrderPublisherIssue({
         }
       });
     }
-  }, [router.query?.alternative]);
+  }, [searchParams, router, pathname]);
 
   if (order.COMMON_STATUS === "CANCELLED") {
     return (
@@ -420,7 +405,7 @@ export default function OrderPublisherIssue({
 
                 <p className="text-[#369F17] font-semibold mt-2">
                   {t(
-                    "Thank you for your feedback. We will proceed with your order."
+                    "Thank you for your feedback. We will proceed with your order.",
                   )}
                 </p>
               </div>
@@ -472,7 +457,7 @@ export default function OrderPublisherIssue({
               <div className="px-[40px]">
                 <div className="text-14">
                   {t(
-                    "Our Linkfinder Ai has provided you with alternative suggestions. Please confirm one of these options. If neither is suitable, feel free to request another alternative or cancel the order."
+                    "Our Linkfinder Ai has provided you with alternative suggestions. Please confirm one of these options. If neither is suitable, feel free to request another alternative or cancel the order.",
                   )}
                 </div>
 
@@ -481,7 +466,7 @@ export default function OrderPublisherIssue({
                     "mt-[8px] grid grid-cols-2 gap-x-[10px] gap-y-[8px]",
                     {
                       "!grid-cols-3": isXXL,
-                    }
+                    },
                   )}
                 >
                   {alternatives
@@ -494,7 +479,7 @@ export default function OrderPublisherIssue({
                           {
                             "!border-[#FEC84B]":
                               selectedAlternative.DOMAIN === p.DOMAIN,
-                          }
+                          },
                         )}
                         onClick={handleAlternativeClick(p)}
                       >
@@ -542,12 +527,12 @@ export default function OrderPublisherIssue({
                               applyDiscount(
                                 +p.PRICE,
                                 customer.CUSTOMER_DISCOUNT,
-                                isCustomerDiscount(customer)
+                                isCustomerDiscount(customer),
                               ),
-                              p.SALE
+                              p.SALE,
                             ),
                             lang,
-                            true
+                            true,
                           )}{" "}
                           €{" "}
                           <span className="text-10">
@@ -557,12 +542,12 @@ export default function OrderPublisherIssue({
                                 applyDiscount(
                                   +p.PRICE,
                                   customer.CUSTOMER_DISCOUNT,
-                                  isCustomerDiscount(customer)
+                                  isCustomerDiscount(customer),
                                 ),
-                                p.SALE
+                                p.SALE,
                               ),
                               lang,
-                              true
+                              true,
                             )}
                           </span>
                         </div>
@@ -582,7 +567,7 @@ export default function OrderPublisherIssue({
                       "h-[45px] w-[200px] !border-[#4BC34B] rounded-[8px] flex items-center !text-[#4BC34B] font-semibold gap-[4px]",
                       {
                         "opacity-60": !!!selectedAlternative?.DOMAIN,
-                      }
+                      },
                     )}
                   >
                     {t("Place order")}
@@ -591,7 +576,7 @@ export default function OrderPublisherIssue({
                     type="text"
                     className={clsx(
                       "h-[45px] !py-0 !px-[20px] border-0 rounded-[8px] flex items-center !text-content font-normal gap-[4px]",
-                      { "opacity-60": showMoreAlternatives }
+                      { "opacity-60": showMoreAlternatives },
                     )}
                     disabled={showMoreAlternatives}
                     onClick={() => setShowMoreAlternatives(true)}
@@ -661,19 +646,19 @@ export default function OrderPublisherIssue({
               <div className="px-[40px]">
                 <div className="text-14">
                   {t(
-                    "You've selected an alternative. Please confirm your choice. Alternatively, you can go back or cancel the order."
+                    "You've selected an alternative. Please confirm your choice. Alternatively, you can go back or cancel the order.",
                   )}
                 </div>
 
                 <div
                   className={clsx(
-                    "mt-[24px] grid grid-cols-2 gap-x-[10px] gap-y-[8px]"
+                    "mt-[24px] grid grid-cols-2 gap-x-[10px] gap-y-[8px]",
                   )}
                 >
                   {/* Original site */}
                   <div
                     className={clsx(
-                      "cursor-pointer relative border border-[#EEF0F3] transition-all hover:border-[#FEC84B] p-[16px] rounded-[8px] flex flex-col gap-[16px]"
+                      "cursor-pointer relative border border-[#EEF0F3] transition-all hover:border-[#FEC84B] p-[16px] rounded-[8px] flex flex-col gap-[16px]",
                     )}
                   >
                     <div className="text-14 font-semibold leading-24">
@@ -717,7 +702,7 @@ export default function OrderPublisherIssue({
                   {/* New choice */}
                   <div
                     className={clsx(
-                      "cursor-pointer relative border border-[#EEF0F3] transition-all hover:border-[#FEC84B] p-[16px] rounded-[8px] flex flex-col gap-[16px]"
+                      "cursor-pointer relative border border-[#EEF0F3] transition-all hover:border-[#FEC84B] p-[16px] rounded-[8px] flex flex-col gap-[16px]",
                     )}
                   >
                     <Checkbox
@@ -764,12 +749,12 @@ export default function OrderPublisherIssue({
                           applyDiscount(
                             +selectedAlternative.PRICE,
                             customer.CUSTOMER_DISCOUNT,
-                            isCustomerDiscount(customer)
+                            isCustomerDiscount(customer),
                           ),
-                          selectedAlternative.SALE
+                          selectedAlternative.SALE,
                         ),
                         lang,
-                        true
+                        true,
                       )}{" "}
                       €{" "}
                       <span className="text-10">
@@ -779,12 +764,12 @@ export default function OrderPublisherIssue({
                             applyDiscount(
                               +selectedAlternative.PRICE,
                               customer.CUSTOMER_DISCOUNT,
-                              isCustomerDiscount(customer)
+                              isCustomerDiscount(customer),
                             ),
-                            selectedAlternative.SALE
+                            selectedAlternative.SALE,
                           ),
                           lang,
-                          true
+                          true,
                         )}
                       </span>
                     </div>
@@ -796,9 +781,9 @@ export default function OrderPublisherIssue({
                   applyDiscount(
                     +selectedAlternative.PRICE,
                     customer.CUSTOMER_DISCOUNT,
-                    isCustomerDiscount(customer)
+                    isCustomerDiscount(customer),
                   ),
-                  selectedAlternative.SALE
+                  selectedAlternative.SALE,
                 ) ? (
                   <div
                     className="flex items-center gap-2 mt-[12px] mb-[8px] cursor-pointer"
@@ -824,7 +809,7 @@ export default function OrderPublisherIssue({
                     disabled={!!!selectedAlternative?.DOMAIN}
                     className={clsx(
                       "h-[45px] w-[200px] !border-[#4BC34B] rounded-[8px] flex items-center !text-[#4BC34B] font-semibold gap-[4px]",
-                      { "opacity-60": showMoreAlternatives }
+                      { "opacity-60": showMoreAlternatives },
                     )}
                   >
                     {t("Place order")}
@@ -832,7 +817,7 @@ export default function OrderPublisherIssue({
                   <Button
                     type="text"
                     className={clsx(
-                      "h-[45px] !py-0 !px-[20px] border-0 rounded-[8px] flex items-center !text-content font-normal gap-[4px]"
+                      "h-[45px] !py-0 !px-[20px] border-0 rounded-[8px] flex items-center !text-content font-normal gap-[4px]",
                     )}
                     onClick={() => {
                       setShowComparision(false);
@@ -899,7 +884,19 @@ export default function OrderPublisherIssue({
           >
             {!findingAlternatives ? (
               <div className="px-[40px]">
-                {content?.[type]?.description}
+                <div className="text-14">
+                  {t(content?.[type]?.descriptionKey1)}
+                  <br />
+                  <br />
+                  {t(content?.[type]?.descriptionKey2)}
+                  {content?.[type]?.descriptionKey3 && (
+                    <>
+                      <br />
+                      <br />
+                      {t(content?.[type]?.descriptionKey3)}
+                    </>
+                  )}
+                </div>
 
                 {showKeywordInput ? (
                   <>

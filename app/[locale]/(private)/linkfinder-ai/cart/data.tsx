@@ -1,18 +1,18 @@
+"use client";
 import Button from "@/components/Customized/Button";
 import CheckButton from "@/components/Customized/CheckButton";
 import { EmptyIllustration } from "@/components/Customized/Illustrations";
 import { CopyIcon, ExportIcon2, TrashIcon } from "@/components/Icons";
 import BasicMeta from "@/components/Others/BasicMeta";
 import { useShared } from "@/context/SharedContext";
-import { PaymentFee } from "@/data/fees";
+import { GetPaymentFee } from "@/data/fees";
 import { ICartItem } from "@/types/cart";
 import Axios from "@/utils/axios";
 import { formatNumber } from "@/utils/functions";
 import { loadStripe } from "@stripe/stripe-js";
 import clsx from "clsx";
 import { useLocale, useTranslations } from "next-intl";
-import Link from "next/link";
-import { useRouter } from "next/router";
+import { Link, useRouter } from "@/i18n/routing";
 import { useEffect, useState } from "react";
 
 export default function Cart() {
@@ -88,7 +88,7 @@ export default function Cart() {
           // Load the Stripe library and create a Stripe instance
           loadStripe(publicKey).then((stripe) => {
             // Redirect the user to the Stripe checkout page with the session ID
-            stripe?.redirectToCheckout({ sessionId });
+            // stripe?.redirectToCheckout({ sessionId });
           });
         }
       });
@@ -136,7 +136,7 @@ export default function Cart() {
                     <div className="flex items-center gap-[18px]">
                       <Link
                         href={`/backlinks/${encodeURIComponent(
-                          item.PRODUCT
+                          item.PRODUCT,
                         )}?backUrl=/cart`}
                       >
                         <Button
@@ -150,7 +150,7 @@ export default function Cart() {
                         <span>{index + 1}.</span>
                         <Link
                           href={`/backlinks/${encodeURIComponent(
-                            item.PRODUCT
+                            item.PRODUCT,
                           )}?backUrl=/cart`}
                         >
                           <span className="ml-3 text-primary dark:text-content">
@@ -219,7 +219,7 @@ export default function Cart() {
               </div>
               <div className="text-14 text-content leading-24 max-w-[390px] text-center">
                 {t(
-                  "Add products by clicking on the shopping cart icon in our product catalog"
+                  "Add products by clicking on the shopping cart icon in our product catalog",
                 )}
               </div>
               <div className="mt-[35px] w-full flex justify-center gap-[18px] px-[100px]">
@@ -262,7 +262,7 @@ export default function Cart() {
                   <div className="grid gap-[14px]">
                     {cart.ITEMS.sort(
                       // @ts-ignore
-                      (a, b) => new Date(b.CREATED_AT) - new Date(a.CREATED_AT)
+                      (a, b) => new Date(b.CREATED_AT) - new Date(a.CREATED_AT),
                     ).map((item) => (
                       <>
                         <div
@@ -276,7 +276,7 @@ export default function Cart() {
                                 "pb-[10px]":
                                   item.DISCOUNT_VALUE < 1 &&
                                   item.EXTRAS_PRICE === 0,
-                              }
+                              },
                             )}
                           >
                             <span>{item.PRODUCT}</span>
@@ -289,7 +289,7 @@ export default function Cart() {
                               "mb-[8px] text-12 leading-18 flex justify-between",
                               {
                                 hidden: item.DISCOUNT_VALUE < 1,
-                              }
+                              },
                             )}
                           >
                             <span>{t("Base Price")}</span>
@@ -303,7 +303,7 @@ export default function Cart() {
                               "mb-[4px] text-12 leading-18 flex justify-between",
                               {
                                 hidden: !item.EXTENDED_CONTENT,
-                              }
+                              },
                             )}
                           >
                             <span>{t("Text - 1400 words")}</span>
@@ -314,7 +314,7 @@ export default function Cart() {
                               "mb-[4px] text-12 leading-18 flex justify-between",
                               {
                                 hidden: !item.TEXT_APPROVAL,
-                              }
+                              },
                             )}
                           >
                             <span>{t("Additional text approvement")}</span>
@@ -350,11 +350,11 @@ export default function Cart() {
 
                   <div
                     className={clsx(
-                      "my-[16px] text-14 leading-22 flex justify-between"
+                      "my-[16px] text-14 leading-22 flex justify-between",
                     )}
                   >
                     <span>
-                      {t("Payment Fee")} ({PaymentFee}%)
+                      {t("Payment Fee")} ({GetPaymentFee(cart?.PAYMENT_FEE)}%)
                     </span>
                     <span className="text-14 font-semibold">
                       {formatNumber(cart?.PAYMENT_FEE, lang, true)} €
@@ -366,7 +366,7 @@ export default function Cart() {
                       "my-[16px] mb-[24px] text-14 leading-22 flex justify-between",
                       {
                         hidden: getTotal(true) < 1,
-                      }
+                      },
                     )}
                   >
                     <span>{t("19% VAT")}</span>
@@ -411,7 +411,7 @@ export default function Cart() {
               <ul className="list-disc pl-[18px] text-14 leading-24">
                 <li className="mb-[18px] font-semibold">
                   {t(
-                    "Link targets and anchor texts are only personalised after payment"
+                    "Link targets and anchor texts are only personalised after payment",
                   )}
                 </li>
                 <li className="mb-[18px]">
@@ -419,7 +419,7 @@ export default function Cart() {
                 </li>
                 <li className="">
                   {t(
-                    "If you have any questions, just write to us in the live chat - we will be happy to help you choose the right links or help you with technical problems"
+                    "If you have any questions, just write to us in the live chat - we will be happy to help you choose the right links or help you with technical problems",
                   )}
                 </li>
               </ul>

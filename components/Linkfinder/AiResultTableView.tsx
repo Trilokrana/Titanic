@@ -9,7 +9,7 @@ import {
 } from "../Icons";
 import LinkFinderProductsTable from "../Tables/LinkFinderProductsTable";
 import Button from "../Customized/Button";
-import { useRouter } from "next/router";
+import { useRouter } from "@/i18n/routing";
 import Axios from "@/utils/axios";
 import clsx from "clsx";
 import {

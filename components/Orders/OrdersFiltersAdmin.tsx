@@ -4,7 +4,7 @@ import {
   XCircleIcon,
 } from "@heroicons/react/24/outline";
 import { Button, Modal, Switch, Tooltip } from "antd";
-import { useRouter } from "next/router";
+import { useRouter } from "@/i18n/routing";
 import React, { useEffect, useState } from "react";
 import styled from "styled-components";
 import SearchInput from "../Customized/SearchInput";

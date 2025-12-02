@@ -4,7 +4,7 @@ import { message } from "antd"
 import { ModalProps } from "flowbite-react"
 import  { useTranslations } from "next-intl"
 import { useSearchParams } from "next/navigation"
-import Router from "next/router"
+import { useRouter } from "@/i18n/routing"
 import { useEffect, useState } from "react"
 import FormButton from "../../Customized/FormButton"
 import DrawerModal from "../Others/DrawerModal"
@@ -14,6 +14,7 @@ interface ArchiveProjectModalProps extends ModalProps {}
 export default function ArchiveProjectModal({ ...props }: ArchiveProjectModalProps) {
   const t = useTranslations("Dashboard")
   const { get } = useSearchParams()
+  const router = useRouter()
 
   const [loading, setLoading] = useState(false)
 
@@ -29,7 +30,7 @@ export default function ArchiveProjectModal({ ...props }: ArchiveProjectModalPro
       return message.error(error.message)
     }
 
-    Router.push("/projects")
+    router.push("/projects")
     message.success(`${t("PROJECT_ARCHIVED")}`)
     setLoading(false)
     // @ts-ignore

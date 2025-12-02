@@ -15,7 +15,7 @@ import {
 } from "@heroicons/react/24/outline";
  import { Table } from "antd";
 import moment from "moment";
-import Router from "next/router";
+import { useRouter } from "@/i18n/routing";
 import {
   HeadCell,
   TableBody,
@@ -380,6 +380,7 @@ export default function CustomersTable({
   activeSortColumn: string;
   displayColumns: string[];
 }) {
+  const router = useRouter();
   const { user, internalUser } = useShared();
   let filteredColumns: CustomerTableColumn[] = [];
 
@@ -807,7 +808,7 @@ export default function CustomersTable({
                           </button>
                           <button
                             onClick={() =>
-                              Router.push(`/admin/customers/${customer.ID}`)
+                              router.push(`/admin/customers/${customer.ID}`)
                             }
                             className="hover-white h-[40px] w-[40px] rounded-md flex justify-center items-center text-content text-16 font-medium bg-secondary"
                           >

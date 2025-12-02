@@ -1,4 +1,4 @@
-
+"use client";
 import Button from "@/components/Customized/Button";
 import Favicon from "@/components/Customized/Favicon";
 import AiSearchHistory from "@/components/Linkfinder/AiSearchHistory";
@@ -20,7 +20,7 @@ import {
 import { ExclamationIcon, XIcon as XMarkIcon2 } from "@/components/Icons";
 import { Alert, Checkbox, message } from "antd";
 import clsx from "clsx";
-import Router from "next/router";
+import { useRouter } from "@/i18n/routing";
 import { useEffect, useState } from "react";
 import styled from "styled-components";
 import { useTranslations } from "next-intl";
@@ -82,6 +82,7 @@ interface IKeyword {
 export default function LinkfinderAi() {
   const t = useTranslations("LinkFinderAI");
   const { customer, setCustomer, darkMode, setDarkMode } = useShared();
+  const router = useRouter();
 
   const [currentStep, setCurrentStep] = useState(1);
   const [isLoadingKeywords, setIsLoadingKeywords] = useState(false);
@@ -312,7 +313,7 @@ export default function LinkfinderAi() {
 
       const res = await Axios.post("/api/ai/search", data);
       if (!!res.data?.ID) {
-        Router.push("/linkfinder-ai/" + res.data?.ID);
+        router.push("/linkfinder-ai/" + res.data?.ID);
         setIsSearchCompleted(true);
       } else {
         return message.error("Something went wrong!");

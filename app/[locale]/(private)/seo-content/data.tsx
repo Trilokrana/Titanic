@@ -2,7 +2,7 @@
 import { EmptyIllustration } from "@/components/Customized/Illustrations";
 import BasicMeta from "@/components/Others/BasicMeta";
 import { useTranslations }  from "next-intl";
-import Link from "next/link";
+import { Link } from "@/i18n/routing";
 
 export default function SeoContent() {
   const t = useTranslations("SeoContent");

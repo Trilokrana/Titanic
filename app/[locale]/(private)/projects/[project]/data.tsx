@@ -17,7 +17,7 @@ import Axios from "@/utils/axios";
 import { Tabs, Spin } from "antd";
 import { useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
-import { useRouter } from "next/router";
+import { useRouter } from "@/i18n/routing";
 import { useEffect, useState } from "react";
 import styled from "styled-components";
 

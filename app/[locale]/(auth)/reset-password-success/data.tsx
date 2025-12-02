@@ -3,7 +3,7 @@ import ResetPasswordSucess from "@/components/Auth/SignIn/ResetPasswordSucess";
 import BasicMeta from "@/components/Others/BasicMeta";
 import { getLink } from "@/utils/functions";
 import { useLocale, useTranslations } from "next-intl";
-import Link from "next/link";
+import { Link } from "@/i18n/routing";
 
 export default function ResetPasswordSuccess() {
   const lang = useLocale();

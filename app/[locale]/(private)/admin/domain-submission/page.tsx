@@ -13,7 +13,7 @@ import { Checkbox, Empty, Modal, Select, message } from "antd";
 import clsx from "clsx";
 import { Spinner } from "flowbite-react";
 import moment from "moment";
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 
 export default function AdminDomainSubmissionPage() {
   const [domainList, setDomainList] = useState<TypeDomainSubmission[]>([]);
@@ -42,9 +42,7 @@ export default function AdminDomainSubmissionPage() {
       });
       setDomainList(res?.data?.data ?? []);
       setCount(res?.data?.count ?? 0);
-      setPageCount(
-        res?.data?.count ? Math.ceil(res.data.count / pageSize) : 0,
-      );
+      setPageCount(res?.data?.count ? Math.ceil(res.data.count / pageSize) : 0);
     } catch (error: any) {
       message.error(error.message);
     } finally {
@@ -146,7 +144,10 @@ export default function AdminDomainSubmissionPage() {
                   },
                 ]}
               />
-              <Button disabled={!selectedIds?.length} onClick={handleCreateBatch}>
+              <Button
+                disabled={!selectedIds?.length}
+                onClick={handleCreateBatch}
+              >
                 Create Batch
               </Button>
             </div>
@@ -166,7 +167,10 @@ export default function AdminDomainSubmissionPage() {
                 <thead className="text-xs text-[#475467] border-y">
                   <tr>
                     <th scope="col" className="px-6 py-3 font-normal">
-                      <Checkbox onChange={handleSelectAll} checked={selectAll} />
+                      <Checkbox
+                        onChange={handleSelectAll}
+                        checked={selectAll}
+                      />
                     </th>
                     <th scope="col" className="px-6 py-3 font-normal">
                       Date
@@ -332,7 +336,9 @@ export default function AdminDomainSubmissionPage() {
                                   <div>
                                     {item.EXPLICIT_SUBJECTS}
                                     <Show IF={!!item.EXPLICIT_SUBJECTS_NOTES}>
-                                      <span>({item.EXPLICIT_SUBJECTS_NOTES})</span>
+                                      <span>
+                                        ({item.EXPLICIT_SUBJECTS_NOTES})
+                                      </span>
                                     </Show>
                                   </div>
                                 </div>
@@ -428,5 +434,3 @@ export default function AdminDomainSubmissionPage() {
     </AdminPageLayout>
   );
 }
-
-

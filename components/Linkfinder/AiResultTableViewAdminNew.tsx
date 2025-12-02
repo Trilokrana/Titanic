@@ -7,7 +7,7 @@ import {
   QuestionMarkCircleIcon,
 } from "../Icons";
 import Button from "../Customized/Button";
-import { useRouter } from "next/router";
+import { useRouter } from "@/i18n/routing";
 import Axios from "@/utils/axios";
 import clsx from "clsx";
 import {

@@ -43,8 +43,7 @@ import clsx from "clsx";
 import { useLocale, useTranslations } from "next-intl";
 //import useTranslation from "next-translate/useTranslation";
 import Image from "next/image";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { Link, useRouter } from "@/i18n/routing";
 import React, { useEffect, useMemo, useState } from "react";
 import CountUp from "react-countup";
 import {

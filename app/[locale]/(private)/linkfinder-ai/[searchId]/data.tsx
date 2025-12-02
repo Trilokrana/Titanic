@@ -1,3 +1,4 @@
+"use client";
 import AiSearchResult from "@/components/Linkfinder/AISearchResult";
 import StickyCartOverview from "@/components/Linkfinder/StickyCartOverview";
 import LottieLoader from "@/components/Loader/LottieLoader";
@@ -56,9 +57,9 @@ export default function SearchId({ params }: { params: { searchId: string } }) {
           style={
             darkMode
               ? {
-                backgroundImage: "url('/assets/svg/lines-bg.svg')",
-                backgroundPosition: "center top",
-              }
+                  backgroundImage: "url('/assets/svg/lines-bg.svg')",
+                  backgroundPosition: "center top",
+                }
               : {}
           }
         >

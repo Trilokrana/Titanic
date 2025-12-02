@@ -8,14 +8,14 @@ import Axios from "@/utils/axios";
 import { ArrowLeftIcon } from "@heroicons/react/24/outline";
 import { message } from "antd";
 import {useLocale, useTranslations} from "next-intl";
-import { Link } from "@/i18n/routing";
-import Router from "next/router";
+import { Link, useRouter } from "@/i18n/routing";
 
 interface EmailVerifyProps {}
 
 export default function EmailVerify({}: EmailVerifyProps) {
   const t = useTranslations("Register");
   const lang = useLocale()
+  const router = useRouter();
 
   const MailClients = [
     {
@@ -53,7 +53,7 @@ export default function EmailVerify({}: EmailVerifyProps) {
       message.error(`${t("REGISTER_WENT_WRONG")}`);
 
       setTimeout(() => {
-        Router.push("/register");
+        router.push("/register");
       }, 2000);
     }
   };

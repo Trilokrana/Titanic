@@ -24,7 +24,7 @@ import { Popover, Skeleton, message } from "antd";
 import { cn } from "@/utils/cn";
 import { Table } from "antd";
 import { useLocale, useTranslations } from "next-intl";
-import { useRouter } from "next/router";
+import { useRouter } from "@/i18n/routing";
 import { useEffect, useState } from "react";
 import styled from "styled-components";
 import Ratings from "../Customized/Ratings";

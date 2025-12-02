@@ -1,6 +1,6 @@
 import { SearchIcon } from "@/components/Icons";
 import { useTranslations,useLocale } from "next-intl";
-import { useRouter } from "next/router";
+import { useRouter } from "@/i18n/routing";
 import React, { useEffect, useState } from "react";
 import Input from "../Customized/Input";
 

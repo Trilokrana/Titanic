@@ -6,13 +6,14 @@ import BasicMeta from "@/components/Others/BasicMeta";
 import Axios from "@/utils/axios";
 import { message } from "antd";
 import {useTranslations,  useLocale } from "next-intl";
-import Router from "next/router";
+import { useRouter } from "@/i18n/routing";
 import { useEffect, useState } from "react";
 
 export default function LinkExpired() {
   const t = useTranslations("LinkExpired");
   const lang = useLocale();
   const [loading, setLoading] = useState(false);
+  const router = useRouter();
 
   const handleResend = async () => {
     let user_email = localStorage.getItem("user_email");
@@ -27,7 +28,7 @@ export default function LinkExpired() {
     } else {
       message.error(`${t("REGISTER_WENT_WRONG")}`);
       setTimeout(() => {
-        Router.push("/register");
+        router.push("/register");
       }, 2000);
     }
 

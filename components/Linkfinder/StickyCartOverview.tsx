@@ -4,8 +4,7 @@ import { formatNumber } from "@/utils/functions";
 import { loadStripe } from "@stripe/stripe-js";
 import clsx from "clsx";
 import  { useLocale, useTranslations } from "next-intl";
-import { Link } from "@/i18n/routing";
-import { useRouter } from "next/router";
+import { Link, useRouter } from "@/i18n/routing";
 import { useEffect, useState } from "react";
 
 export default function StickyCartOverview() {
