@@ -7,19 +7,15 @@ import {
   PendingStepDotIcon,
   ProcessStepDotIcon,
 } from "@/components/Icons";
-import CustomizeDisavowOrderModal from "@/components/Modals/OrderFlow/CustomizeDisavowOrderModal";
+import CustomizePressReleaseOrderModal from "@/components/Modals/OrderFlow/CustomizePressReleaseOrderModal";
+import OrderTextApproval from "@/components/Orders/OrderTextApproval";
+import PressReleaseOrderTextApproval from "@/components/Orders/PressReleaseOrderTextApproval";
 import BasicMeta from "@/components/Others/BasicMeta";
 import FileDownloadButton from "@/components/Others/FileDownloadButton";
 import { useShared } from "@/context/SharedContext";
-import { IDisavowOrder } from "@/types/disavow";
+import { IPressReleaseOrder } from "@/types/press-release";
 import Axios from "@/utils/axios";
-import {
-  addCurrency,
-  downloadFile,
-  formatNumber,
-  truncate,
-} from "@/utils/functions";
-import { DownloadOutlined } from "@ant-design/icons";
+import { addCurrency, formatNumber, truncate } from "@/utils/functions";
 import { Steps, StepsProps, Tabs, Tooltip, message } from "antd";
 import clsx from "clsx";
 import copy from "copy-to-clipboard";
@@ -27,11 +23,10 @@ import { Spin } from "antd";
 import moment from "moment";
 
 import { useLocale, useTranslations } from "next-intl";
-import { usePathname } from "@/i18n/routing";
+import { usePathname, useRouter } from "@/i18n/routing";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import styled from "styled-components";
-import { useRouter } from "@/i18n/routing";
 
 const CustomTabs = styled(Tabs)`
   & .ant-tabs-tab {
@@ -96,11 +91,12 @@ export default function OrderDetailsPage() {
   const t = useTranslations("Orders");
   const lang = useLocale();
   const router = useRouter();
-  const searchParams = useSearchParams();
+  const { get } = useSearchParams();
   const { customer } = useShared();
 
-
-  const [order, setOrder] = useState<IDisavowOrder>({} as IDisavowOrder);
+  const [order, setOrder] = useState<IPressReleaseOrder>(
+    {} as IPressReleaseOrder
+  );
   const [loading, setLoading] = useState(true);
   const [customizeModalVisible, setCustomizeModalVisible] = useState(false);
 
@@ -108,7 +104,11 @@ export default function OrderDetailsPage() {
     setCustomizeModalVisible(!customizeModalVisible);
   };
 
-  const handleCustomizeOrderComplete = (newData: IDisavowOrder) => {
+  const handleApprove = (data: IPressReleaseOrder) => {
+    setOrder(data);
+  };
+
+  const handleCustomizeOrderComplete = (newData: IPressReleaseOrder) => {
     if (!!newData?.ID) {
       setOrder(newData);
       setCustomizeModalVisible(false);
@@ -131,6 +131,14 @@ export default function OrderDetailsPage() {
     } else {
       return [
         { title: t("Customize Order") },
+        { title: t("Content creation") },
+        {
+          title: t("Content approval"),
+          subTitle:
+            order.CONTENT_LINK?.length && !order.CONTENT_APPROVED
+              ? t("action")
+              : undefined,
+        },
         {
           title: t("Proceeding"),
         },
@@ -142,23 +150,23 @@ export default function OrderDetailsPage() {
   };
 
   const getCustomStepsCurrent = () => {
-    if (order.STATUS === "CANCELLED") {
-      return 2;
-    } else if (order.STATUS === "CUSTOMIZED") {
-      return 1;
-    } else if (order.STATUS === "FINISHED") {
-      return 4;
-    } else {
-      // Determine the current step based on order.STATUS
-      const validStatuses = ["PLACED", "CUSTOMIZED", "PROCEEDING"];
-      const currentIndex = validStatuses.indexOf(order.STATUS as string);
-      return currentIndex >= 0 ? currentIndex : 0;
+    const { STATUS, CONTENT_LINK, CONTENT_APPROVED } = order;
+
+    if (STATUS === "CANCELLED") return 2;
+    if (STATUS === "FINISHED") return 5;
+
+    if (STATUS === "CUSTOMIZED") {
+      return CONTENT_LINK?.length ? (CONTENT_APPROVED ? 3 : 2) : 1;
     }
+
+    // Determine the current step based on STATUS
+    const validStatuses = ["PLACED", "CUSTOMIZED", "PROCEEDING"];
+    return Math.max(validStatuses.indexOf(STATUS), 0);
   };
 
   const fetchOrder = async () => {
-    const orderResp = await Axios.post("/api/v2/disavow/get-order", {
-      order_id: searchParams.get("orderId"),
+    const orderResp = await Axios.post("/api/v2/press-release/get-order", {
+      order_id: get("orderId"),
     }).then((res) => res.data);
 
     if (!!orderResp.ID) {
@@ -175,11 +183,11 @@ export default function OrderDetailsPage() {
   }, [loading]);
 
   useEffect(() => {
-    if (searchParams.get("customize") === "true" && !loading) {
+    if (get("customize") === "true" && !loading) {
       toggleCustomizeOrderModal();
     }
-    console.log("Query parameters: ", searchParams);
-  }, [searchParams, loading]);
+    console.log("Query parameters: ", get("customize"));
+  }, [get, loading]);
 
   const customDot: StepsProps["progressDot"] = (
     dot,
@@ -209,7 +217,7 @@ export default function OrderDetailsPage() {
       <BasicMeta title={t("Orders")} />
       <div>
         {!loading && !!order.ID && (
-          <CustomizeDisavowOrderModal
+          <CustomizePressReleaseOrderModal
             show={customizeModalVisible}
             order={order}
             onClose={toggleCustomizeOrderModal}
@@ -221,7 +229,7 @@ export default function OrderDetailsPage() {
           <div className="col-span-2 bg-white rounded-[8px]">
             <div className="h-[80px] px-[32px] text-content text-22 font-semibold flex items-center">
               <div className="flex gap-1 items-center">
-                <span>Disavow</span>
+                <span>{t("Press Release")}</span>
               </div>
             </div>
 
@@ -231,6 +239,17 @@ export default function OrderDetailsPage() {
               <Tabs.TabPane key="1" tab={t("Overview")}>
                 <div>
                   <div className="px-[32px] pb-[32px] pt-[16px]">
+                    {order.CONTENT_LINK?.length && (
+                      <PressReleaseOrderTextApproval
+                        order={order}
+                        onApprove={handleApprove}
+                        expand={
+                          order.CONTENT_LINK?.length > 0 &&
+                          !order.CONTENT_APPROVED
+                        }
+                      />
+                    )}
+
                     <div className="border border-[#EEF0F3] rounded-[8px]">
                       <div className="text-content p-[32px]">
                         <div className="mb-[20px] text-16 font-semibold">
@@ -239,39 +258,25 @@ export default function OrderDetailsPage() {
 
                         <div className="flex items-center gap-3">
                           <CopyContentBox
-                            label={t("Disavow File")}
+                            label={t("Press Release Report")}
                             value={
-                              order.FILE_LINK?.length
-                                ? `${order.ID}-DISAVOW.txt`
+                              order.REPORT_LINK?.length
+                                ? `${order.ID}-Report.pdf`
                                 : null
                             }
                           />
-                          {order.FILE_LINK && (
+                          {order.REPORT_LINK && (
                             <FileDownloadButton
-                              fileLink={order.FILE_LINK}
-                              fileName={`${order.ID}-DISAVOW.txt`}
+                              fileLink={order.REPORT_LINK}
+                              fileName={`${order.ID}-Report.pdf`}
                             />
                           )}
-                        </div>
-                        <div className="mt-[12px]">
-                          {t("How to use the Disavow File?")}{" "}
-                          <a
-                            className="text-primary"
-                            target="_blank"
-                            href={
-                              customer.LANGUAGE == "de"
-                                ? "https://api.linkbroker.de/storage/v1/object/public/public_files//Disavow%20Tool%20-%20Anleitung.pdf"
-                                : "https://api.linkbroker.de/storage/v1/object/public/public_files//%20Disavow%20Tool%20-%20Step%20by%20Step.pdf"
-                            }
-                          >
-                            {t("See here")}
-                          </a>
                         </div>
                       </div>
 
                       <div className="border-b border-secondary"></div>
 
-                      <div className="p-[32px]">
+                      <div className="p_[32px]">
                         <div className="mb-[14px] text-16 text-content font-semibold">
                           {t("Information")}
                         </div>
@@ -293,45 +298,193 @@ export default function OrderDetailsPage() {
                           <div className="grid gap-[14px]">
                             <CopyContentBox
                               copyBtn
-                              label={t("Project")}
-                              value={order.DOMAIN}
-                            />
-                            {order.RD_LINK?.length ? (
-                              <div className="flex items-center gap-3">
-                                <CopyContentBox
-                                  label={t("RD Domains")}
-                                  value={
-                                    order.RD_LINK?.length
-                                      ? `${order.ID}-RD.${order.RD_LINK?.split("/")
-                                        ?.find((i) => i?.includes(order.ID))
-                                        ?.split(".")[1] ?? "csv"
-                                      }`
-                                      : null
-                                  }
-                                />
-                                <FileDownloadButton
-                                  fileLink={order.RD_LINK}
-                                  fileName={`${order.ID}-RD.${order.RD_LINK?.split("/")
-                                      ?.find((i) => i?.includes(order.ID))
-                                      ?.split(".")[1] ?? "csv"
-                                    }`}
-                                />
-                              </div>
-                            ) : (
-                              <CopyContentBox
-                                copyBtn
-                                label={t("RD Domains")}
-                                value={order.RD_LINK ?? ""}
-                              />
-                            )}
+                              label={t("Link Target")}
+                              value={order.LINK_TARGET ?? ""} />
                             <CopyContentBox
-                              large
+                              copyBtn
+                              label={t("Anchor Text")}
+                              value={order.ANCHOR_TEXT}
+                            />
+                            <CopyContentBox
+                              copyBtn
+                              label={t("PR Type")}
+                              value={order.TYPE}
+                            />
+                            <CopyContentBox
+                              copyBtn
+                              label={t("Industry/Category")}
+                              value={order.TOPIC}
+                            />
+                            <CopyContentBox
+                              copyBtn
+                              label={t("Language")}
+                              value={order.LANGUAGE}
+                            />
+                            <CopyContentBox
+                              copyBtn
+                              label={t("Title")}
+                              value={order.TITLE}
+                            />
+                            <CopyContentBox
+                              copyBtn
                               label={t("Notes")}
-                              value={order.ADDITIONAL_INFORMATION}
+                              value={order.NOTES}
+                            />
+                            <CopyContentBox
+                              copyBtn
+                              label={t("YouTube Video")}
+                              value={order.YOUTUBE_VIDEO}
                             />
                           </div>
                         )}
                       </div>
+
+                      {order.COMPANY_NAME?.length && (
+                        <>
+                          <div className="border-b border-secondary"></div>
+
+                          <div className="p-[32px]">
+                            <div className="mb-[14px] text-16 text-content font-semibold">
+                              {t("Company Information")}
+                            </div>
+
+                            <div className="grid gap-[14px]">
+                              <CopyContentBox
+                                copyBtn
+                                label={t("Company")}
+                                value={order.COMPANY_NAME}
+                              />
+                              <CopyContentBox
+                                copyBtn
+                                label={t("First Name")}
+                                value={order.COMPANY_FNAME}
+                              />
+                              <CopyContentBox
+                                copyBtn
+                                label={t("Last Name")}
+                                value={order.COMPANY_LNAME}
+                              />
+                              <CopyContentBox
+                                copyBtn
+                                label={t("Address")}
+                                value={order.COMPANY_ADDRESS}
+                              />
+                              <CopyContentBox
+                                copyBtn
+                                label={t("Country")}
+                                value={order.COMPANY_COUNTRY}
+                              />
+                              <CopyContentBox
+                                copyBtn
+                                label={t("City")}
+                                value={order.COMPANY_CITY}
+                              />
+                              <CopyContentBox
+                                copyBtn
+                                label={t("Postal Code")}
+                                value={order.COMPANY_POSTAL_CODE}
+                              />
+                              <CopyContentBox
+                                copyBtn
+                                label={t("Email")}
+                                value={order.COMPANY_EMAIL}
+                              />
+                              <CopyContentBox
+                                copyBtn
+                                label={t("Website")}
+                                value={order.COMPANY_WEBSITE}
+                              />
+                              <CopyContentBox
+                                copyBtn
+                                label={t("Company Description")}
+                                value={order.COMPANY_DESCRIPTION}
+                              />
+                            </div>
+                          </div>
+
+                          <div className="border-b border-secondary"></div>
+
+                          <div className="p-[32px]">
+                            <div className="mb-[14px] text-16 text-content font-semibold">
+                              {t("Press Contact Information")}
+                            </div>
+
+                            <div className="grid gap-[14px]">
+                              <CopyContentBox
+                                copyBtn
+                                label={t("Company")}
+                                value={order.PC_COMPANY}
+                              />
+                              <CopyContentBox
+                                copyBtn
+                                label={t("First Name")}
+                                value={order.PC_FNAME}
+                              />
+                              <CopyContentBox
+                                copyBtn
+                                label={t("Last Name")}
+                                value={order.PC_LNAME}
+                              />
+                              <CopyContentBox
+                                copyBtn
+                                label={t("Address")}
+                                value={order.PC_ADDRESS}
+                              />
+                              <CopyContentBox
+                                copyBtn
+                                label={t("Country")}
+                                value={order.PC_COUNTRY}
+                              />
+                              <CopyContentBox
+                                copyBtn
+                                label={t("City")}
+                                value={order.PC_CITY}
+                              />
+                              <CopyContentBox
+                                copyBtn
+                                label={t("Postal Code")}
+                                value={order.PC_POSTAL_CODE}
+                              />
+                              <CopyContentBox
+                                copyBtn
+                                label={t("Email")}
+                                value={order.PC_EMAIL}
+                              />
+
+                              {order.IMAGE?.length ? (
+                                <div className="flex items-center gap-3">
+                                  <CopyContentBox
+                                    label={t("Image")}
+                                    value={
+                                      order.IMAGE?.length
+                                        ? `${order.ID}-THUMBNAIL.${order.IMAGE?.split("/")
+                                          ?.find((i) =>
+                                            i?.includes(order.ID)
+                                          )
+                                          ?.split(".")[1] ?? "csv"
+                                        }`
+                                        : null
+                                    }
+                                  />
+                                  <FileDownloadButton
+                                    fileLink={order.IMAGE}
+                                    fileName={`${order.ID}-THUMBNAIL.${order.IMAGE?.split("/")
+                                      ?.find((i) => i?.includes(order.ID))
+                                      ?.split(".")[1] ?? "png"
+                                      }`}
+                                  />
+                                </div>
+                              ) : (
+                                <CopyContentBox
+                                  copyBtn
+                                  label={t("RD Domains")}
+                                  value={order.IMAGE ?? ""}
+                                />
+                              )}
+                            </div>
+                          </div>
+                        </>
+                      )}
                     </div>
                   </div>
                 </div>
@@ -511,3 +664,5 @@ const CopyContentBox = ({
     </div>
   );
 };
+
+

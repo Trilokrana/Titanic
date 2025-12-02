@@ -88,24 +88,24 @@ export default function SignIn() {
           ) {
             const { data } = await Axios.get("/api/mfa/check");
             const trusted = data?.trusted;
-            // if (trusted) {
-            //   let _page = intUserResp.data?.PERMISSIONS
-            //     ? getFirstAccessiblePage(intUserResp.data.PERMISSIONS)
-            //     : "/admin/dashboard";
-            //   return router.push(_page);
-            // }
+            if (trusted) {
+              let _page = intUserResp.data?.PERMISSIONS
+                ? getFirstAccessiblePage(intUserResp.data.PERMISSIONS)
+                : "/admin/dashboard";
+              return router.push(_page);
+            }
           }
         }
 
-        // return router.push("/two-factor-auth");
+        return router.push("/two-factor-auth");
       }
 
-      // if (redirectUrl) {
-      //   router.push(redirectUrl);
-      //   return;
-      // }
+      if (redirectUrl) {
+        router.push(redirectUrl);
+        return;
+      }
 
-      // router.push("/dashboard");
+      router.push("/dashboard");
     } catch (error: any) {
       const errorMessage =
         error.response?.data?.message ||

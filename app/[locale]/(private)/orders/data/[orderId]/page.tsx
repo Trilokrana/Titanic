@@ -35,7 +35,15 @@ import {
 } from "@/utils/functions";
 import supabase from "@/utils/supabase";
 import { ChevronUpIcon } from "@heroicons/react/24/outline";
-import { Collapse, Steps, StepsProps, Tabs, Tooltip, message, Spin } from "antd";
+import {
+  Collapse,
+  Steps,
+  StepsProps,
+  Tabs,
+  Tooltip,
+  message,
+  Spin,
+} from "antd";
 import clsx from "clsx";
 import copy from "copy-to-clipboard";
 import { ErrorMessage, Field, Form, Formik } from "formik";
@@ -174,7 +182,6 @@ export default function OrderDetailsPage() {
   const { get } = useSearchParams();
   const { customer } = useShared();
 
-
   const [order, setOrder] = useState<IOrderDetails>({} as IOrderDetails);
   const [loading, setLoading] = useState(true);
   const [customizeModalVisible, setCustomizeModalVisible] = useState(false);
@@ -265,9 +272,9 @@ export default function OrderDetailsPage() {
       order.COMMON_STATUS === "CUSTOMIZED" &&
       moment().diff(
         moment(
-          order.FULFILLMENTS?.[order.FULFILLMENTS.length - 1].CUSTOMIZED_AT
+          order.FULFILLMENTS?.[order.FULFILLMENTS.length - 1].CUSTOMIZED_AT,
         ),
-        "days"
+        "days",
       ) >= 14
     );
   };
@@ -334,11 +341,11 @@ export default function OrderDetailsPage() {
   }, [loading]);
 
   useEffect(() => {
-    if (query.customize === "true" && !loading) {
+    if (get("customize") === "true" && !loading) {
       toggleCustomizeOrderModal();
     }
-    console.log("Query parameters: ", query);
-  }, [query, loading]);
+    console.log("Query parameters: ", get("customize"));
+  }, [get("customize"), loading]);
 
   useEffect(() => {
     if (!get("orderId")?.length) return;
@@ -357,7 +364,7 @@ export default function OrderDetailsPage() {
         },
         () => {
           fetchOrder();
-        }
+        },
       )
       .subscribe();
   }, [get("orderId")]);
@@ -372,14 +379,14 @@ export default function OrderDetailsPage() {
       [
         "CONTACTING_PUBLISHER_ACTION_REQUIRED_PUBLISHER_REJECTED",
         "CONTACTING_PUBLISHER_COMPLETED_PUBLISHER_REJECTED",
-      ].includes(getTitle(a))
+      ].includes(getTitle(a)),
     );
     let publisherRejected = publisherRejectedIndex > -1;
     let publisherNotRespondingIndex = activities?.findIndex((a) =>
       [
         "CONTACTING_PUBLISHER_ACTION_REQUIRED_PUBLISHER_NOT_RESPONDING",
         "CONTACTING_PUBLISHER_COMPLETED_PUBLISHER_NOT_RESPONDING",
-      ].includes(getTitle(a))
+      ].includes(getTitle(a)),
     );
     let publisherNotResponding = publisherNotRespondingIndex > -1;
     let textApproval = order.TEXT_APPROVAL && order.TEXT_APPROVAL_LINK?.length;
@@ -408,7 +415,7 @@ export default function OrderDetailsPage() {
 
   const customDot: StepsProps["progressDot"] = (
     dot,
-    { status, index, title }
+    { status, index, title },
   ) => {
     if (title === "Order cancelled") {
       return <CancelledStepDotIcon />;
@@ -519,7 +526,7 @@ export default function OrderDetailsPage() {
                                       </label>
                                       <p className="mt-2">
                                         {t(
-                                          "How satisfied are you with the order?"
+                                          "How satisfied are you with the order?",
                                         )}
                                       </p>
                                     </div>
@@ -561,7 +568,7 @@ export default function OrderDetailsPage() {
                                         id="REVIEW"
                                         name="REVIEW"
                                         placeholder={t(
-                                          "Let us know how satisfied you were with your order here."
+                                          "Let us know how satisfied you were with your order here.",
                                         )}
                                         className="min-h-11 px-3.5 w-full rounded-lg border border-secondary text-[15px] text-gray-500 focus:border-gray-500 shadow-[0_1px_1px_0px_rgba(16,24,40,0.1)]"
                                       />
@@ -592,7 +599,7 @@ export default function OrderDetailsPage() {
 
                                   <p className="text-[#DC6803] font-semibold">
                                     {t(
-                                      "Your opinion is important to us and helps us to continuously improve our service."
+                                      "Your opinion is important to us and helps us to continuously improve our service.",
                                     )}
                                   </p>
                                 </Form>
@@ -615,13 +622,13 @@ export default function OrderDetailsPage() {
                             <div className="mt-[20px]">
                               <p className="text-[15px] leading-20 text-gray-700 font-semibold">
                                 {t(
-                                  "Thank you very much for your review! It's great that you took the time to provide feedback."
+                                  "Thank you very much for your review! It's great that you took the time to provide feedback.",
                                 )}
                               </p>
 
                               <p className="text-[#369F17] font-semibold mt-3">
                                 {t(
-                                  "If you have any more suggestions or questions, don't hesitate to contact us"
+                                  "If you have any more suggestions or questions, don't hesitate to contact us",
                                 )}
                               </p>
                             </div>
@@ -699,7 +706,7 @@ export default function OrderDetailsPage() {
                                   >
                                     {chunks}
                                   </span>
-                                )
+                                ),
                               })}
                             </div>
                           ) : (
@@ -785,8 +792,8 @@ export default function OrderDetailsPage() {
                                 <span>
                                   {!order.EXTENDED_CONTENT
                                     ? t(
-                                      "Upload (no fees) / 700 words (no fees)"
-                                    )
+                                        "Upload (no fees) / 700 words (no fees)",
+                                      )
                                     : t("1.400 words (50€ extra)")}
                                 </span>
                               </div>
@@ -882,10 +889,11 @@ export default function OrderDetailsPage() {
                                     />
                                     <CopyContentBox
                                       copyBtn
-                                      label={`${index + 1}. ${order.IS_LINK_PACKAGE
-                                        ? "Backlink"
-                                        : "Forumlink"
-                                        }`}
+                                      label={`${index + 1}. ${
+                                        order.IS_LINK_PACKAGE
+                                          ? "Backlink"
+                                          : "Forumlink"
+                                      }`}
                                       value={item.ORDER_BACKLINK}
                                     />
                                   </div>
@@ -949,7 +957,7 @@ export default function OrderDetailsPage() {
                     }
                     open={
                       order.SESSION_ID?.length &&
-                        order.COMMON_STATUS != "CANCELLED"
+                      order.COMMON_STATUS != "CANCELLED"
                         ? false
                         : undefined
                     }
@@ -965,7 +973,7 @@ export default function OrderDetailsPage() {
                       target="_blank"
                       href={`/api/v2/orders/get-invoice?sessionId=${order.SESSION_ID}&orderId=${order.ID}`}
                       className={clsx(
-                        "text-primary text-14 p-[0!important] font-semibold !w-fit"
+                        "text-primary text-14 p-[0!important] font-semibold !w-fit",
                       )}
                     >
                       Download
@@ -990,9 +998,9 @@ export default function OrderDetailsPage() {
                       formatNumber(
                         order?.PRICE + order.EXTRAS_PRICE,
                         lang,
-                        true
+                        true,
                       ),
-                      lang
+                      lang,
                     )}
                   </span>
                 </div>
@@ -1009,13 +1017,13 @@ export default function OrderDetailsPage() {
                       if (!!order?.PR_PRODUCT_ID) {
                         lang === "de"
                           ? window.open(
-                            "https://docs.google.com/forms/d/1V-5DmIt36Z270IkCx33hwDYTFq-nqt966FQaUQPZAdg",
-                            "_blank"
-                          )
+                              "https://docs.google.com/forms/d/1V-5DmIt36Z270IkCx33hwDYTFq-nqt966FQaUQPZAdg",
+                              "_blank",
+                            )
                           : window.open(
-                            "https://docs.google.com/forms/d/1XpTmnhr3UQqYWWaecEYFl9eu4D522JU6AQmxN-2KyRU",
-                            "_blank"
-                          );
+                              "https://docs.google.com/forms/d/1XpTmnhr3UQqYWWaecEYFl9eu4D522JU6AQmxN-2KyRU",
+                              "_blank",
+                            );
                       } else {
                         toggleCustomizeOrderModal();
                       }
@@ -1051,8 +1059,8 @@ export default function OrderDetailsPage() {
               <div className="w-full border-t border-[#E9EBEF]"></div>
 
               {!order.IS_FORENLINK &&
-                !order.IS_LINK_PACKAGE &&
-                activities.findIndex((a) => a.ACTIVITY_TYPE === "ORDER_PLACED") >
+              !order.IS_LINK_PACKAGE &&
+              activities.findIndex((a) => a.ACTIVITY_TYPE === "ORDER_PLACED") >
                 -1 ? (
                 <div className="text-content p-[24px] pb-0 text-14 leading-24">
                   <OrderStatusActivity
@@ -1101,7 +1109,7 @@ const CopyContentBox = ({
         {
           "h-[40px]": !large,
           "h-[90px]": large,
-        }
+        },
       )}
     >
       <div className="px-[12px] py-[8px] leading-24 h-full min-w-[170px] w-[170px] border-r border-[#EEF0F3] text-14 text-content font-semibold">
@@ -1112,7 +1120,7 @@ const CopyContentBox = ({
           "pl-[12px] pr-[6px] leading-24 py-[8px] h-full w-full text-14 text-content flex justify-between items-center",
           {
             "!items-start": large,
-          }
+          },
         )}
       >
         {value && value.length > 64 ? (
@@ -1142,3 +1150,5 @@ const CopyContentBox = ({
     </div>
   );
 };
+
+
