@@ -3,7 +3,7 @@ import PageLayout from "@/components/Layout/Others/PageLayout";
 import BasicMeta from "@/components/Others/BasicMeta";
 import { ArrowLeftIcon } from "@heroicons/react/20/solid";
 import { useTranslations } from "next-intl";
-import { useRouter } from "next/navigation";
+import { useRouter } from "@/i18n/routing";
 
 export default function LinkExpired() {
   const t = useTranslations("global");

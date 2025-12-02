@@ -1,7 +1,7 @@
 'use client';
 import supabase from "@/utils/supabase";
 import config from "@/utils/config";
-import { useRouter } from "next/navigation";
+import { useRouter } from "@/i18n/routing";
 import React, { useEffect } from "react";
 
 export default function GoogleAuth() {

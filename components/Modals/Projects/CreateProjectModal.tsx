@@ -70,6 +70,7 @@ export default function CreateProjectModal({ onCreate, ...props }: CreateProject
   return (
     <Modal
       {...props}
+      className={cn("opacity-100!", props.className)}
       onCancel={() => {
         setCreated(false)
         //@ts-ignore

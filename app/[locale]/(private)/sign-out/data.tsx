@@ -2,7 +2,7 @@
 import { useShared } from "@/context/SharedContext";
 import Axios from "@/utils/axios";
 import supabase from "@/utils/supabase";
-import { useRouter } from "next/navigation";
+import { useRouter } from "@/i18n/routing";
 import { useEffect } from "react";
 
 export default function Logout() {

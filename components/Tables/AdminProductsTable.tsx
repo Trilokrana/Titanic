@@ -16,7 +16,7 @@ import {
 import { ChevronUpDownIcon } from "@heroicons/react/20/solid";
  import { Table } from "antd";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter } from "@/i18n/routing";
 import { useEffect, useState } from "react";
 import { FlagIcon } from "../Customized/Illustrations";
 import Ratings from "../Customized/Ratings";

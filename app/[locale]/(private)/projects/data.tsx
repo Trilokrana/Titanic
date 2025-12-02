@@ -1,3 +1,4 @@
+'use client'
 import { EmptyIllustration } from "@/components/Customized/Illustrations";
 import Pagination from "@/components/Customized/Pagination";
 import SearchInput from "@/components/Customized/SearchInput";
@@ -197,7 +198,7 @@ export default function projectspage() {
 
                   <button
                     onClick={() => setShowCreateProjectModal(true)}
-                    className="mt-8 w-[175px] h-[40px] bg-[#4BC34B] text-white font-semibold rounded-md"
+                    className="mt-8 w-[175px] !h-[40px] bg-[#4BC34B] !text-white font-semibold rounded-md cursor-pointer"
                   >
                     {t("Create project!")}
                   </button>

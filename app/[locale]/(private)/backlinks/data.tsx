@@ -2,10 +2,10 @@
 import Button from "@/components/Customized/Button";
 import Input from "@/components/Customized/Input";
 import {
-  ArrowSquareRightIcon,
-  PrimeIcon,
-  XIcon,
-  ZapFastIcon,
+    ArrowSquareRightIcon,
+    PrimeIcon,
+    XIcon,
+    ZapFastIcon,
 } from "@/components/Icons";
 import BasicMeta from "@/components/Others/BasicMeta";
 import BlackWeekBanner from "@/components/Others/BlackWeekBanner";
@@ -15,10 +15,11 @@ import { CheckCircleIcon } from "@heroicons/react/24/outline";
 import { ConfigProvider, message, Segmented, Tabs } from "antd";
 import clsx from "clsx";
 import { useLocale, useTranslations } from "next-intl";
-//import useTranslation from "next-translate/useTranslation";
+//import useTranslation from "next-translate/useTranslation";r
 import { Inter } from "next/font/google";
-import Image from "next/image";
-import { useRouter, usePathname, useSearchParams } from 'next/navigation';
+
+import { usePathname, useSearchParams } from 'next/navigation';
+import { useRouter } from "@/i18n/routing";
 import { useEffect, useRef, useState } from "react";
 import styled from "styled-components";
 
@@ -104,263 +105,263 @@ const StyledInput = styled(Input)`
 `;
 
 type IData = {
-  newProductsCount: number;
-  explicitProductsCount: number;
+    newProductsCount: number;
+    explicitProductsCount: number;
 };
 
 export default function Backlinks() {
-  const router = useRouter();
-  const pathname = usePathname();       
-  const searchParams = useSearchParams();
-  const t = useTranslations("Backlinks");
-   const lang = useLocale();
-  const tableRef = useRef(null);
+    const router = useRouter();
+    const pathname = usePathname();
+    const searchParams = useSearchParams();
+    const t = useTranslations("Backlinks");
+    const lang = useLocale();
+    const tableRef = useRef(null);
 
-  const [tab, setTab] = useState("ALL");
-  const [loading, setLoading] = useState(false);
-  const [isPrimeBannerHidden, setIsPrimeBannerHidden] = useState(true);
-  const [isDomainBannerHidden, setIsDomainBannerHidden] = useState(true);
-  const [isExplicitBannerHidden, setIsExplicitBannerHidden] = useState(true);
-  const [isPrBannerHidden, setIsPrBannerHidden] = useState(true);
-  const [requestDomain, setRequestDomain] = useState("");
-  const [requestDomainLoading, setRequestDomainLoading] = useState(false);
+    const [tab, setTab] = useState("ALL");
+    const [loading, setLoading] = useState(false);
+    const [isPrimeBannerHidden, setIsPrimeBannerHidden] = useState(true);
+    const [isDomainBannerHidden, setIsDomainBannerHidden] = useState(true);
+    const [isExplicitBannerHidden, setIsExplicitBannerHidden] = useState(true);
+    const [isPrBannerHidden, setIsPrBannerHidden] = useState(true);
+    const [requestDomain, setRequestDomain] = useState("");
+    const [requestDomainLoading, setRequestDomainLoading] = useState(false);
 
-  const [data, setData] = useState<IData>({
-    newProductsCount: 0,
-    explicitProductsCount: 0,
-  });
+    const [data, setData] = useState<IData>({
+        newProductsCount: 0,
+        explicitProductsCount: 0,
+    });
 
-  const fetchData = async () => {
-    try {
-      setLoading(true);
-      const res = await Axios.get("/api/contentlinks/get-counts");
-      setData(res.data);
-    } catch (error) {
-      console.log(error);
-    } finally {
-      setLoading(false);
-    }
-  };
+    const fetchData = async () => {
+        try {
+            setLoading(true);
+            const res = await Axios.get("/api/contentlinks/get-counts");
+            setData(res.data);
+        } catch (error) {
+            console.log(error);
+        } finally {
+            setLoading(false);
+        }
+    };
 
-  const setBannerExpiry = (key: string) => {
-    const expireDate = new Date();
-    expireDate.setDate(expireDate.getDate() + 15);
-    localStorage.setItem(key, expireDate.toISOString());
-  };
+    const setBannerExpiry = (key: string) => {
+        const expireDate = new Date();
+        expireDate.setDate(expireDate.getDate() + 15);
+        localStorage.setItem(key, expireDate.toISOString());
+    };
 
-  const isBannerHidden = (key: string) => {
-    const expireDateStr = localStorage.getItem(key);
+    const isBannerHidden = (key: string) => {
+        const expireDateStr = localStorage.getItem(key);
 
-    if (!expireDateStr) {
-      return false;
-    }
-    const expireDate = new Date(expireDateStr);
-    const currentDate = new Date();
-    return currentDate < expireDate;
-  };
+        if (!expireDateStr) {
+            return false;
+        }
+        const expireDate = new Date(expireDateStr);
+        const currentDate = new Date();
+        return currentDate < expireDate;
+    };
 
-  const handlePrimeBannerActionClick = () => {
-    if (tab !== "PRIME") {
-      setTab("PRIME");
-    } else {
-      if (tableRef.current) {
-        // @ts-ignore
-        tableRef.current.scrollIntoView({ behavior: "smooth" });
-      }
-    }
-  };
+    const handlePrimeBannerActionClick = () => {
+        if (tab !== "PRIME") {
+            setTab("PRIME");
+        } else {
+            if (tableRef.current) {
+                // @ts-ignore
+                tableRef.current.scrollIntoView({ behavior: "smooth" });
+            }
+        }
+    };
 
-  const handleExplicitBannerActionClick = () => {
-    if (tab !== "EXPLICIT") {
-      setTab("EXPLICIT");
-    } else {
-      if (tableRef.current) {
-        // @ts-ignore
-        tableRef.current.scrollIntoView({ behavior: "smooth" });
-      }
-    }
-  };
+    const handleExplicitBannerActionClick = () => {
+        if (tab !== "EXPLICIT") {
+            setTab("EXPLICIT");
+        } else {
+            if (tableRef.current) {
+                // @ts-ignore
+                tableRef.current.scrollIntoView({ behavior: "smooth" });
+            }
+        }
+    };
 
-  const handlePrBannerActionClick = () => {
-    if (tab !== "PR") {
-      setTab("PR");
-    } else {
-      if (tableRef.current) {
-        // @ts-ignore
-        tableRef.current.scrollIntoView({ behavior: "smooth" });
-      }
-    }
-  };
+    const handlePrBannerActionClick = () => {
+        if (tab !== "PR") {
+            setTab("PR");
+        } else {
+            if (tableRef.current) {
+                // @ts-ignore
+                tableRef.current.scrollIntoView({ behavior: "smooth" });
+            }
+        }
+    };
 
-  const handleDomainRequest = async () => {
-    try {
-      if (requestDomain.trim() === "") return;
-      setRequestDomainLoading(true);
-      const res = await Axios.post(`/api/others/domain-request`, {
-        URL: requestDomain,
-        NOTIFY: true,
-      });
-      setRequestDomain("");
-      message.success("Thank you! Your request has been submitted.");
-    } catch (error: any) {
-      console.log(error.message);
-    } finally {
-      setRequestDomainLoading(false);
-    }
-  };
+    const handleDomainRequest = async () => {
+        try {
+            if (requestDomain.trim() === "") return;
+            setRequestDomainLoading(true);
+            const res = await Axios.post(`/api/others/domain-request`, {
+                URL: requestDomain,
+                NOTIFY: true,
+            });
+            setRequestDomain("");
+            message.success("Thank you! Your request has been submitted.");
+        } catch (error: any) {
+            console.log(error.message);
+        } finally {
+            setRequestDomainLoading(false);
+        }
+    };
 
-  useEffect(() => {
-    setIsPrimeBannerHidden(isBannerHidden("PRIME_BANNER_HIDDEN_UNTIL"));
-    setIsExplicitBannerHidden(isBannerHidden("EXPLICIT_BANNER_HIDDEN_UNTIL"));
-    setIsDomainBannerHidden(
-      isBannerHidden("DOMAIN_REQUEST_BANNER_HIDDEN_UNTIL")
-    );
-    setIsPrBannerHidden(isBannerHidden("PR_BANNER_HIDDEN_UNTIL"));
-    fetchData();
-  }, []);
+    useEffect(() => {
+        setIsPrimeBannerHidden(isBannerHidden("PRIME_BANNER_HIDDEN_UNTIL"));
+        setIsExplicitBannerHidden(isBannerHidden("EXPLICIT_BANNER_HIDDEN_UNTIL"));
+        setIsDomainBannerHidden(
+            isBannerHidden("DOMAIN_REQUEST_BANNER_HIDDEN_UNTIL")
+        );
+        setIsPrBannerHidden(isBannerHidden("PR_BANNER_HIDDEN_UNTIL"));
+        fetchData();
+    }, []);
 
-//   useEffect(() => {
-//     if (
-//       !!router?.query?.tab &&
-//       ["ALL", "PRIME", "DEALS", "NEW", "EXPLICIT", "SPECIAL_TOPICS"].includes(
-//         router?.query?.tab as string
-//       )
-//     ) {
-//       let _tab =
-//         router?.query?.tab == "SPECIAL_TOPICS"
-//           ? "EXPLICIT"
-//           : router?.query?.tab;
-//       setTab(_tab as string);
-//       router.replace(router.pathname);
-//     }
-//   }, [router?.query?.tab]);
-useEffect(() => {
-   
-    const tabParam = searchParams.get('tab');
+    //   useEffect(() => {
+    //     if (
+    //       !!router?.query?.tab &&
+    //       ["ALL", "PRIME", "DEALS", "NEW", "EXPLICIT", "SPECIAL_TOPICS"].includes(
+    //         router?.query?.tab as string
+    //       )
+    //     ) {
+    //       let _tab =
+    //         router?.query?.tab == "SPECIAL_TOPICS"
+    //           ? "EXPLICIT"
+    //           : router?.query?.tab;
+    //       setTab(_tab as string);
+    //       router.replace(router.pathname);
+    //     }
+    //   }, [router?.query?.tab]);
+    useEffect(() => {
 
-    if (
-      tabParam &&
-      ["ALL", "PRIME", "DEALS", "NEW", "EXPLICIT", "SPECIAL_TOPICS"].includes(tabParam)
-    ) {
-      let _tab = tabParam === "SPECIAL_TOPICS" ? "EXPLICIT" : tabParam;
-      
-      setTab(_tab);
-      
-      router.replace(pathname);
-    }
-  }, [searchParams, pathname, router]);
-  const TabsList = [
-    {
-      value: "ALL",
-      label: "Portfolio",
-    },
-    {
-      value: "PRIME",
-      label: <PrimeIcon />,
-    },
-    {
-      value: "DEALS",
-      label: "Deals",
-    },
-    {
-      value: "NEW",
-      label: (
-        <div className="text-left">
-          <div>{t("New")}</div>
-          {!loading && (
-            <div className="absolute -top-1 -right-2 text-[#4C4CC3] bg-[#F5F8FA] rounded-2xl px-[6px] h-[16px] text-[8px] font-[800] flex items-center">
-              {data.newProductsCount}
-            </div>
-          )}
-        </div>
-      ),
-    },
-    {
-      value: "EXPLICIT",
-      label: t("Special Topics"),
-    },
-    {
-      value: "NOFOLLOW",
-      label: t("Nofollow"),
-    },
-  ];
+        const tabParam = searchParams.get('tab');
 
-  return (
-    <div className={"w-full text-[#475467] " + inter.className}>
-      <BasicMeta title={t("Contentlinks")} url="/contentlinks" />
+        if (
+            tabParam &&
+            ["ALL", "PRIME", "DEALS", "NEW", "EXPLICIT", "SPECIAL_TOPICS"].includes(tabParam)
+        ) {
+            let _tab = tabParam === "SPECIAL_TOPICS" ? "EXPLICIT" : tabParam;
 
-      <ConfigProvider
-        theme={{
-          token: {
-            fontFamily: inter.style.fontFamily,
-            borderRadius: 4,
-          },
-          components: {
-            Button: {
-              defaultBg: "#F5F8FA",
-              defaultActiveBg: "#f1f4f6",
-              defaultHoverBg: "#f1f4f6",
-              defaultActiveColor: "#475467",
-              defaultHoverColor: "#475467",
-              fontSize: 12,
-              fontWeightStrong: 500,
-            },
-            Segmented: {
-              trackBg: "white",
-              itemSelectedBg: "#F5F8FA",
-              itemHoverBg: "#FAFBFC",
-              itemActiveBg: "#F5F8FA",
-            },
-            Select: {
-              colorTextPlaceholder: "#475467",
-              fontSize: 12,
-              fontWeightStrong: 500,
-              selectorBg: "#F5F8FA",
-            },
-            Input: {
-              colorTextPlaceholder: "#475467",
-              fontSize: 12,
-              fontWeightStrong: 500,
-            },
-            Table: {
-              borderColor: "#EAECF0",
-              headerBg: "white",
-              headerSplitColor: "transparent",
-              cellPaddingBlock: 16,
-              cellPaddingInline: 24,
-              rowHoverBg: "#FAFBFC",
-            },
-            Pagination: {
-              itemActiveBg: "#F9FAFB",
-              fontSize: 120,
-            },
-            Menu: {
-              fontSize: 12,
-              padding: 16,
-              itemHeight: 34,
-            },
-          },
-        }}
-      >
-        <div className="col-span-12 mb-[25px]">
-          <BlackWeekBanner />
-        </div>
+            setTab(_tab);
 
-        <div className="bg-white min-h-[50px] px-[16px] py-[8px] rounded-[6px] flex items-center">
-          <StyledSegmented
-            options={TabsList.map((i) => ({
-              ...i,
-              label: typeof i.label == "string" ? t(i.label) : i.label,
-            }))}
-            value={tab}
-            onChange={(value) => {
-              setTab(value as string);
-            }}
-          />
-        </div>
+            router.replace(pathname);
+        }
+    }, [searchParams, pathname, router]);
+    const TabsList = [
+        {
+            value: "ALL",
+            label: "Portfolio",
+        },
+        {
+            value: "PRIME",
+            label: <PrimeIcon />,
+        },
+        {
+            value: "DEALS",
+            label: "Deals",
+        },
+        {
+            value: "NEW",
+            label: (
+                <div className="text-left">
+                    <div>{t("New")}</div>
+                    {!loading && (
+                        <div className="absolute -top-1 -right-2 text-[#4C4CC3] bg-[#F5F8FA] rounded-2xl px-[6px] h-[16px] text-[8px] font-[800] flex items-center">
+                            {data.newProductsCount}
+                        </div>
+                    )}
+                </div>
+            ),
+        },
+        {
+            value: "EXPLICIT",
+            label: t("Special Topics"),
+        },
+        {
+            value: "NOFOLLOW",
+            label: t("Nofollow"),
+        },
+    ];
 
-        {/* Explicit Banner starts */}
-        {/* <div
+    return (
+        <div className={"w-full text-[#475467] " + inter.className}>
+            <BasicMeta title={t("Contentlinks")} url="/contentlinks" />
+
+            <ConfigProvider
+                theme={{
+                    token: {
+                        fontFamily: inter.style.fontFamily,
+                        borderRadius: 4,
+                    },
+                    components: {
+                        Button: {
+                            defaultBg: "#F5F8FA",
+                            defaultActiveBg: "#f1f4f6",
+                            defaultHoverBg: "#f1f4f6",
+                            defaultActiveColor: "#475467",
+                            defaultHoverColor: "#475467",
+                            fontSize: 12,
+                            fontWeightStrong: 500,
+                        },
+                        Segmented: {
+                            trackBg: "white",
+                            itemSelectedBg: "#F5F8FA",
+                            itemHoverBg: "#FAFBFC",
+                            itemActiveBg: "#F5F8FA",
+                        },
+                        Select: {
+                            colorTextPlaceholder: "#475467",
+                            fontSize: 12,
+                            fontWeightStrong: 500,
+                            selectorBg: "#F5F8FA",
+                        },
+                        Input: {
+                            colorTextPlaceholder: "#475467",
+                            fontSize: 12,
+                            fontWeightStrong: 500,
+                        },
+                        Table: {
+                            borderColor: "#EAECF0",
+                            headerBg: "white",
+                            headerSplitColor: "transparent",
+                            cellPaddingBlock: 16,
+                            cellPaddingInline: 24,
+                            rowHoverBg: "#FAFBFC",
+                        },
+                        Pagination: {
+                            itemActiveBg: "#F9FAFB",
+                            fontSize: 120,
+                        },
+                        Menu: {
+                            fontSize: 12,
+                            padding: 16,
+                            itemHeight: 34,
+                        },
+                    },
+                }}
+            >
+                <div className="col-span-12 mb-[25px]">
+                    <BlackWeekBanner />
+                </div>
+
+                <div className="bg-white min-h-[50px] px-[16px] py-[8px] rounded-[6px] flex items-center">
+                    <StyledSegmented
+                        options={TabsList.map((i) => ({
+                            ...i,
+                            label: typeof i.label == "string" ? t(i.label) : i.label,
+                        }))}
+                        value={tab}
+                        onChange={(value) => {
+                            setTab(value as string);
+                        }}
+                    />
+                </div>
+
+                {/* Explicit Banner starts */}
+                {/* <div
           className={clsx(
             "w-full bg-[#162145] text-white rounded-md mt-[25px] flex items-center overflow-hidden relative",
             {
@@ -629,10 +630,10 @@ useEffect(() => {
             <XIcon className="stroke-[#FFFFFF80] hover:stroke-[#E1FF00]" />
           </button>
         </div> */}
-        {/* Explicit Banner ends */}
+                {/* Explicit Banner ends */}
 
-        {/* Prime Banner starts */}
-        {/* <div
+                {/* Prime Banner starts */}
+                {/* <div
           className={clsx(
             "w-full bg-[#162145] text-white rounded-md mt-[25px] flex items-center overflow-hidden relative",
             {
@@ -695,222 +696,222 @@ useEffect(() => {
             <XIcon className="stroke-[#FFFFFF80] hover:stroke-[#E1FF00]" />
           </button>
         </div> */}
-        {/* Prime Banner ends */}
+                {/* Prime Banner ends */}
 
-        {/* PR Banner starts */}
-        <div
-          className={clsx(
-            "w-full bg-[#162145] text-white rounded-md mt-[25px] flex items-center overflow-hidden relative",
-            {
-              hidden: isPrBannerHidden || tab !== "PR",
-            }
-          )}
-        >
-          <div className="min-w-[520px] space-y-[20px] px-[20px] py-[20px]">
-            <div>
-              <div className="text-[24px] whitespace-nowrap">
-                <span className="text-[#E1FF00] font-bold">{t("ExNew:")} </span>
-                <span className="font-normal">
-                  {t("Publish PR & Advertorials!")}
-                </span>
-              </div>
-            </div>
-            <div className="flex flex-wrap gap-2 max-w-[600px]">
-              <div className="h-[28px] flex gap-1 items-center justify-center bg-[#FFFFFF1A] max-w-fit px-2 rounded-2xl">
-                <CheckCircleIcon className="w-4 stroke-[#E1FF00]" />
-                <span className="text-[12px]">
-                  {t("Top placement on renowned media sites")}
-                </span>
-              </div>
-              <div className="h-[28px] flex gap-1 items-center justify-center bg-[#FFFFFF1A] max-w-fit px-2 rounded-2xl">
-                <CheckCircleIcon className="w-4 stroke-[#E1FF00]" />
-                <span className="text-[12px]">
-                  {t("Build brand awareness and trust")}
-                </span>
-              </div>
-              <div className="h-[28px] flex gap-1 items-center justify-center bg-[#FFFFFF1A] max-w-fit px-2 rounded-2xl">
-                <CheckCircleIcon className="w-4 stroke-[#E1FF00]" />
-                <span className="text-[12px]">
-                  {t("Strengthen your market position")}
-                </span>
-              </div>
-            </div>
-            <div>
-              <StyledButton
-                onClick={handlePrBannerActionClick}
-                className="h-[38px] w-[168px] whitespace-nowrap px-[18px] rounded-md text-[#475467] text-16 font-semibold bg-[#E1FF00] border border-[#E1FF00]"
-              >
-                {t("Discover now!")}
-              </StyledButton>
-            </div>
-          </div>
-
-          <div className="flex absolute left-[900px] gap-7 w-[320px] items-center justify-center px-6 py-5 rounded-lg bg-slate-50 bg-opacity-10 rotate-[-0.49570502717309432rad] shadow-[0px_4px_4px_rgba(0,0,0,0.25)]">
-            <div className="flex gap-9 items-center self-stretch my-auto min-w-[240px] max-md:max-w-full">
-              <svg
-                width={256}
-                height={146}
-                viewBox="0 0 282 196"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                className="rotate-[0.39570502717309432rad]"
-              >
-                <path
-                  d="M153.441 128.757C168.813 125.585 176.499 99.8698 170.607 71.3214C164.715 42.7729 147.477 22.2017 132.105 25.3743M153.441 128.757C138.069 131.93 120.831 111.359 114.939 82.8102C109.047 54.2618 116.732 28.5468 132.105 25.3743M153.441 128.757L45.7129 131.308C38.0601 131.489 34.2338 131.58 30.9494 130.73C24.2678 129.002 18.6326 124.521 15.4441 118.401C13.8767 115.392 13.1031 111.643 11.5559 104.147C10.0087 96.6498 9.23508 92.9013 9.48322 89.518C9.98806 82.635 13.3887 76.2892 18.8404 72.0571C21.5201 69.9769 25.0697 68.5452 32.1688 65.6819L132.105 25.3743M42.7992 135.009L54.9813 178.213C56.1382 182.316 56.7166 184.367 57.9482 185.758C59.0325 186.983 60.4614 187.852 62.0478 188.251C63.8496 188.704 65.937 188.273 70.1119 187.411L84.2866 184.486C89.0593 183.501 91.4456 183.008 93.0154 181.692C94.3948 180.535 95.3507 178.953 95.733 177.194C96.168 175.192 95.4939 172.851 94.1458 168.168L83.3826 130.779"
-                  stroke="#D5D7DD"
-                  strokeWidth={10}
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-                <path
-                  d="M187.587 40.9082C196.331 46.66 202.431 55.6496 204.546 65.8993C206.662 76.149 204.619 86.8192 198.867 95.5627M204.455 15.2671C219.999 25.4926 230.844 41.4741 234.605 59.6958C238.365 77.9175 234.734 96.8868 224.508 112.431"
-                  stroke="#E1FF00"
-                  strokeWidth={10}
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </div>
-          </div>
-
-          <button
-            onClick={() => {
-              setBannerExpiry("PR_BANNER_HIDDEN_UNTIL");
-              setIsPrBannerHidden(true);
-            }}
-            className="h-[26px] w-[26px] rounded-full flex justify-center z-20 items-center absolute right-3 top-3 border border-[#FFFFFF80]"
-          >
-            <XIcon className="stroke-[#FFFFFF80] hover:stroke-[#E1FF00]" />
-          </button>
-        </div>
-        {/* PR Banner ends */}
-
-        <div ref={tableRef}>
-          <Tabs activeKey={tab} tabBarStyle={{ display: "none" }}>
-            <Tabs.TabPane key="ALL">
-              <ProductsTable section="ALL" />
-            </Tabs.TabPane>
-            <Tabs.TabPane key="PRIME">
-              <ProductsTable section="PRIME" />
-            </Tabs.TabPane>
-            <Tabs.TabPane key="DEALS">
-              <ProductsTable section="DEALS" />
-            </Tabs.TabPane>
-            <Tabs.TabPane key="NEW">
-              <ProductsTable section="NEW" />
-            </Tabs.TabPane>
-            <Tabs.TabPane key="EXPLICIT">
-              <ProductsTable section="EXPLICIT" />
-            </Tabs.TabPane>
-            <Tabs.TabPane key="NOFOLLOW">
-              <ProductsTable section="NOFOLLOW" />
-            </Tabs.TabPane>
-          </Tabs>
-        </div>
-
-        {/* Domain Request Banner starts */}
-        <div
-          className={clsx(
-            "w-full bg-[#162145] text-white rounded-md mt-[25px] flex items-center overflow-hidden relative",
-            {
-              hidden: isDomainBannerHidden,
-            }
-          )}
-        >
-          <div className="min-w-[520px] space-y-[20px] px-[20px] py-[20px]">
-            <div>
-              <div className="text-[24px] whitespace-nowrap">
-                <span className="text-[#E1FF00] font-bold">
-                  {t("Can't find a match?")}{" "}
-                </span>
-                <span className="font-normal">
-                  {t("Request tailored media for your needs!")}
-                </span>
-              </div>
-            </div>
-            <div className="text-[14px] w-[612px] font-[400]">
-              <p>
-                {t(
-                  "Portfolio_Line"
-                )}
-              </p>
-            </div>
-            <div className="flex flex-col gap-1.5">
-              <div className="font-bold text-sm leading-[20px]">
-                {t("Desired site")}
-              </div>
-              <div className="flex gap-1.5">
-                <StyledInput
-                  placeholder="Domain URL"
-                  className="!h-[38px] w-[340px] !rounded-[4px] !border-none !outline-none"
-                  value={requestDomain}
-                  onChange={(e) => setRequestDomain(e.target.value)}
-                />
-                <StyledSendButton
-                  onClick={handleDomainRequest}
-                  loading={requestDomainLoading}
-                  className="h-[38px] w-[130px] whitespace-nowrap !rounded-[4px] text-[#0B0B17] text-16 font-semibold bg-[#E1FF00] border border-[#E1FF00]"
+                {/* PR Banner starts */}
+                <div
+                    className={clsx(
+                        "w-full bg-[#162145] text-white rounded-md mt-[25px] flex items-center overflow-hidden relative",
+                        {
+                            hidden: isPrBannerHidden || tab !== "PR",
+                        }
+                    )}
                 >
-                  {t("Request now!")}
-                </StyledSendButton>
-              </div>
-            </div>
-          </div>
+                    <div className="min-w-[520px] space-y-[20px] px-[20px] py-[20px]">
+                        <div>
+                            <div className="text-[24px] whitespace-nowrap">
+                                <span className="text-[#E1FF00] font-bold">{t("ExNew:")} </span>
+                                <span className="font-normal">
+                                    {t("Publish PR & Advertorials!")}
+                                </span>
+                            </div>
+                        </div>
+                        <div className="flex flex-wrap gap-2 max-w-[600px]">
+                            <div className="h-[28px] flex gap-1 items-center justify-center bg-[#FFFFFF1A] max-w-fit px-2 rounded-2xl">
+                                <CheckCircleIcon className="w-4 stroke-[#E1FF00]" />
+                                <span className="text-[12px]">
+                                    {t("Top placement on renowned media sites")}
+                                </span>
+                            </div>
+                            <div className="h-[28px] flex gap-1 items-center justify-center bg-[#FFFFFF1A] max-w-fit px-2 rounded-2xl">
+                                <CheckCircleIcon className="w-4 stroke-[#E1FF00]" />
+                                <span className="text-[12px]">
+                                    {t("Build brand awareness and trust")}
+                                </span>
+                            </div>
+                            <div className="h-[28px] flex gap-1 items-center justify-center bg-[#FFFFFF1A] max-w-fit px-2 rounded-2xl">
+                                <CheckCircleIcon className="w-4 stroke-[#E1FF00]" />
+                                <span className="text-[12px]">
+                                    {t("Strengthen your market position")}
+                                </span>
+                            </div>
+                        </div>
+                        <div>
+                            <StyledButton
+                                onClick={handlePrBannerActionClick}
+                                className="h-[38px] w-[168px] whitespace-nowrap px-[18px] rounded-md text-[#475467] text-16 font-semibold bg-[#E1FF00] border border-[#E1FF00]"
+                            >
+                                {t("Discover now!")}
+                            </StyledButton>
+                        </div>
+                    </div>
 
-          <div className="flex absolute left-[1040px] w-[230px] h-[230px] items-center justify-center px-6 py-0 rounded-lg bg-slate-50 bg-opacity-10 rotate-[0.26570502717309432rad] shadow-[0px_4px_4px_rgba(0,0,0,0.25)]">
-            <div className="flex items-center self-stretch my-auto rotate-[-0.01rad]">
-              <svg
-                width="202"
-                height="202"
-                viewBox="0 0 202 202"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                className="rotate-[-0.2rad]"
-              >
-                <path
-                  d="M83.5486 93.408L116.017 102.838"
-                  stroke="#E1FF00"
-                  stroke-width="10"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
-                <path
-                  d="M95.0685 114.357L104.499 81.8887"
-                  stroke="#E1FF00"
-                  stroke-width="10"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
-                <path
-                  d="M80.9425 158.137C115.013 168.033 150.655 148.435 160.551 114.364C170.446 80.2935 150.848 44.6518 116.778 34.7562C82.7068 24.8606 47.065 44.4585 37.1694 78.5293C27.2738 112.6 46.8717 148.242 80.9425 158.137Z"
-                  stroke="#D5D7DD"
-                  stroke-width="10"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
-                <path
-                  d="M147.241 184.435L138.026 167.675"
-                  stroke="#D5D7DD"
-                  stroke-width="10"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
-              </svg>
-            </div>
-          </div>
+                    <div className="flex absolute left-[900px] gap-7 w-[320px] items-center justify-center px-6 py-5 rounded-lg bg-slate-50 bg-opacity-10 rotate-[-0.49570502717309432rad] shadow-[0px_4px_4px_rgba(0,0,0,0.25)]">
+                        <div className="flex gap-9 items-center self-stretch my-auto min-w-[240px] max-md:max-w-full">
+                            <svg
+                                width={256}
+                                height={146}
+                                viewBox="0 0 282 196"
+                                fill="none"
+                                xmlns="http://www.w3.org/2000/svg"
+                                className="rotate-[0.39570502717309432rad]"
+                            >
+                                <path
+                                    d="M153.441 128.757C168.813 125.585 176.499 99.8698 170.607 71.3214C164.715 42.7729 147.477 22.2017 132.105 25.3743M153.441 128.757C138.069 131.93 120.831 111.359 114.939 82.8102C109.047 54.2618 116.732 28.5468 132.105 25.3743M153.441 128.757L45.7129 131.308C38.0601 131.489 34.2338 131.58 30.9494 130.73C24.2678 129.002 18.6326 124.521 15.4441 118.401C13.8767 115.392 13.1031 111.643 11.5559 104.147C10.0087 96.6498 9.23508 92.9013 9.48322 89.518C9.98806 82.635 13.3887 76.2892 18.8404 72.0571C21.5201 69.9769 25.0697 68.5452 32.1688 65.6819L132.105 25.3743M42.7992 135.009L54.9813 178.213C56.1382 182.316 56.7166 184.367 57.9482 185.758C59.0325 186.983 60.4614 187.852 62.0478 188.251C63.8496 188.704 65.937 188.273 70.1119 187.411L84.2866 184.486C89.0593 183.501 91.4456 183.008 93.0154 181.692C94.3948 180.535 95.3507 178.953 95.733 177.194C96.168 175.192 95.4939 172.851 94.1458 168.168L83.3826 130.779"
+                                    stroke="#D5D7DD"
+                                    strokeWidth={10}
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                />
+                                <path
+                                    d="M187.587 40.9082C196.331 46.66 202.431 55.6496 204.546 65.8993C206.662 76.149 204.619 86.8192 198.867 95.5627M204.455 15.2671C219.999 25.4926 230.844 41.4741 234.605 59.6958C238.365 77.9175 234.734 96.8868 224.508 112.431"
+                                    stroke="#E1FF00"
+                                    strokeWidth={10}
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                />
+                            </svg>
+                        </div>
+                    </div>
 
-          <button
-            onClick={() => {
-              setBannerExpiry("DOMAIN_REQUEST_BANNER_HIDDEN_UNTIL");
-              setIsDomainBannerHidden(true);
-            }}
-            className="h-[26px] w-[26px] rounded-full flex justify-center z-20 items-center absolute right-3 top-3 border border-[#FFFFFF80]"
-          >
-            <XIcon className="stroke-[#FFFFFF80] hover:stroke-[#E1FF00]" />
-          </button>
+                    <button
+                        onClick={() => {
+                            setBannerExpiry("PR_BANNER_HIDDEN_UNTIL");
+                            setIsPrBannerHidden(true);
+                        }}
+                        className="h-[26px] w-[26px] rounded-full flex justify-center z-20 items-center absolute right-3 top-3 border border-[#FFFFFF80]"
+                    >
+                        <XIcon className="stroke-[#FFFFFF80] hover:stroke-[#E1FF00]" />
+                    </button>
+                </div>
+                {/* PR Banner ends */}
+
+                <div ref={tableRef}>
+                    <Tabs activeKey={tab} tabBarStyle={{ display: "none" }}>
+                        <Tabs.TabPane key="ALL">
+                            <ProductsTable section="ALL" />
+                        </Tabs.TabPane>
+                        <Tabs.TabPane key="PRIME">
+                            <ProductsTable section="PRIME" />
+                        </Tabs.TabPane>
+                        <Tabs.TabPane key="DEALS">
+                            <ProductsTable section="DEALS" />
+                        </Tabs.TabPane>
+                        <Tabs.TabPane key="NEW">
+                            <ProductsTable section="NEW" />
+                        </Tabs.TabPane>
+                        <Tabs.TabPane key="EXPLICIT">
+                            <ProductsTable section="EXPLICIT" />
+                        </Tabs.TabPane>
+                        <Tabs.TabPane key="NOFOLLOW">
+                            <ProductsTable section="NOFOLLOW" />
+                        </Tabs.TabPane>
+                    </Tabs>
+                </div>
+
+                {/* Domain Request Banner starts */}
+                <div
+                    className={clsx(
+                        "w-full bg-[#162145] text-white rounded-md mt-[25px] flex items-center overflow-hidden relative",
+                        {
+                            hidden: isDomainBannerHidden,
+                        }
+                    )}
+                >
+                    <div className="min-w-[520px] space-y-[20px] px-[20px] py-[20px]">
+                        <div>
+                            <div className="text-[24px] whitespace-nowrap">
+                                <span className="text-[#E1FF00] font-bold">
+                                    {t("Can't find a match?")}{" "}
+                                </span>
+                                <span className="font-normal">
+                                    {t("Request tailored media for your needs!")}
+                                </span>
+                            </div>
+                        </div>
+                        <div className="text-[14px] w-[612px] font-[400]">
+                            <p>
+                                {t(
+                                    "Portfolio_Line"
+                                )}
+                            </p>
+                        </div>
+                        <div className="flex flex-col gap-1.5">
+                            <div className="font-bold text-sm leading-[20px]">
+                                {t("Desired site")}
+                            </div>
+                            <div className="flex gap-1.5">
+                                <StyledInput
+                                    placeholder="Domain URL"
+                                    className="!h-[38px] w-[340px] !rounded-[4px] !border-none !outline-none"
+                                    value={requestDomain}
+                                    onChange={(e) => setRequestDomain(e.target.value)}
+                                />
+                                <StyledSendButton
+                                    onClick={handleDomainRequest}
+                                    loading={requestDomainLoading}
+                                    className="h-[38px] w-[130px] whitespace-nowrap !rounded-[4px] text-[#0B0B17] text-16 font-semibold bg-[#E1FF00] border border-[#E1FF00]"
+                                >
+                                    {t("Request now!")}
+                                </StyledSendButton>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div className="flex absolute left-[1040px] w-[230px] h-[230px] items-center justify-center px-6 py-0 rounded-lg bg-slate-50 bg-opacity-10 rotate-[0.26570502717309432rad] shadow-[0px_4px_4px_rgba(0,0,0,0.25)]">
+                        <div className="flex items-center self-stretch my-auto rotate-[-0.01rad]">
+                            <svg
+                                width="202"
+                                height="202"
+                                viewBox="0 0 202 202"
+                                fill="none"
+                                xmlns="http://www.w3.org/2000/svg"
+                                className="rotate-[-0.2rad]"
+                            >
+                                <path
+                                    d="M83.5486 93.408L116.017 102.838"
+                                    stroke="#E1FF00"
+                                    stroke-width="10"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                />
+                                <path
+                                    d="M95.0685 114.357L104.499 81.8887"
+                                    stroke="#E1FF00"
+                                    stroke-width="10"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                />
+                                <path
+                                    d="M80.9425 158.137C115.013 168.033 150.655 148.435 160.551 114.364C170.446 80.2935 150.848 44.6518 116.778 34.7562C82.7068 24.8606 47.065 44.4585 37.1694 78.5293C27.2738 112.6 46.8717 148.242 80.9425 158.137Z"
+                                    stroke="#D5D7DD"
+                                    stroke-width="10"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                />
+                                <path
+                                    d="M147.241 184.435L138.026 167.675"
+                                    stroke="#D5D7DD"
+                                    stroke-width="10"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                />
+                            </svg>
+                        </div>
+                    </div>
+
+                    <button
+                        onClick={() => {
+                            setBannerExpiry("DOMAIN_REQUEST_BANNER_HIDDEN_UNTIL");
+                            setIsDomainBannerHidden(true);
+                        }}
+                        className="h-[26px] w-[26px] rounded-full flex justify-center z-20 items-center absolute right-3 top-3 border border-[#FFFFFF80]"
+                    >
+                        <XIcon className="stroke-[#FFFFFF80] hover:stroke-[#E1FF00]" />
+                    </button>
+                </div>
+                {/* Domain Request Banner ends */}
+            </ConfigProvider>
         </div>
-        {/* Domain Request Banner ends */}
-      </ConfigProvider>
-    </div>
-  );
+    );
 }

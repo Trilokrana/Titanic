@@ -5,7 +5,7 @@ import { message } from "antd";
 import { cn } from "@/utils/cn";
 import { ErrorMessage, Field, Form, Formik } from "formik";
 import {useTranslations} from "next-intl";
-import { useRouter } from "next/navigation";
+import { useRouter } from "@/i18n/routing";
 import FormButton from "../../Customized/FormButton";
 import Input from "antd/es/input/Input";
 
