@@ -14,7 +14,7 @@ export default function AdminOrdersFilters({
   onSearch,
   onReset,
 }: AdminOrdersFiltersProps) {
-  const { t } = useTranslation("global");
+  const t = useTranslations("global");
   const router = useRouter();
   const searchParams = useSearchParams();
   const [searchVal, setSearchVal] = useState("");

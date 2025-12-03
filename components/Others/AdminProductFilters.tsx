@@ -55,7 +55,7 @@ export default function AdminProductFilters({
   onReset,
   onToggleShowLowTrafficProducts
 }: AdminProductFiltersProps) {
-  const { t } = useTranslation("global")
+  const t = useTranslations("global")
   const router = useRouter()
   const searchParams = useSearchParams()
 

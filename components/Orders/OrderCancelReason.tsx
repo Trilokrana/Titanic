@@ -43,7 +43,8 @@ const OrderCancelReason: React.FC<OrderCancelReasonProps> = ({
   cancelReason,
   cancelMessage,
 }) => {
-  const { t, lang } = useTranslation("global");
+  const t = useTranslations("global");
+  const lang = useLocale();
   const [collapseOpen, setCollapseOpen] = useState(true);
 
   const handleCollapseChange = (key: any) => {

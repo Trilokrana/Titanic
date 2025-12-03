@@ -43,7 +43,8 @@ export default function ExpandableRow({
   handleEKDC,
   onStatusChange,
 }: ExpandableRowProps) {
-  const { t, lang } = useTranslation("global");
+  const t = useTranslations("global");
+  const lang = useLocale();
   const [showAdminPrCustomizeModal, setShowAdminPrCustomizeModal] =
     useState(false);
 
@@ -255,7 +256,7 @@ export default function ExpandableRow({
           active: expanded,
         })}
       >
-        <Table.Row
+        <tr
           onClick={() => {
             if (expanded) {
               onExpand(-1);
@@ -455,8 +456,8 @@ export default function ExpandableRow({
               </TableCell>
             )}
           {/* ------------------------------- */}
-        </Table.Row>
-        <Table.Row>
+        </tr>
+        <tr>
           <TableCell style={{ padding: "0" }} colSpan={isAdmin ? 9 : 6}>
             <div
               style={{ transition: "all .2s" }}
@@ -612,7 +613,7 @@ export default function ExpandableRow({
               </div>
             </div>
           </TableCell>
-        </Table.Row>
+        </tr>
       </TableBody>
     </>
   );

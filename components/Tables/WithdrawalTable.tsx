@@ -56,7 +56,7 @@ export default function WithdrawalTable({
   data,
   onUpdate,
 }: WithdrawalTableProps) {
-  const { lang } = useTranslation("global");
+  const lang = useLocale();
 
   const toggleConfirmModal = (item: IWithdrawal) => {
     Modal.confirm({

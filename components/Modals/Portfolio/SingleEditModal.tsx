@@ -105,7 +105,7 @@ export default function SingleEditModal({
   onDone,
   ...props
 }: SingleEditModalProps) {
-  const formikForm = useRef() as any;
+  const formikForm = useRef(null) as any;
 
   const [submitting, setSubmitting] = useState(false);
 
@@ -113,7 +113,7 @@ export default function SingleEditModal({
     item: any,
     index: number,
     setFieldValue: any,
-    values: any
+    values: any,
   ) => {
     if (item.type === "select") {
       return (

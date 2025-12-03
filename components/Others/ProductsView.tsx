@@ -11,7 +11,7 @@ import { IFilter, IStateRange } from "@/types/filter"
 import { ISort } from "@/types/sort"
 import Axios from "@/utils/axios"
 import { formatCommas } from "@/utils/functions"
-import  { useTranslations } from "next-intl"
+import  { useTranslations, useLocale } from "next-intl"
 import { usePathname } from "@/i18n/routing"
 import OldProductsTable from "../Tables/OldProductsTable"
 
@@ -29,7 +29,8 @@ export default function ProductsView({
   apiParams = {},
   showFavoriteRemove = false
 }: ProductsViewProsp) {
-  const { t, lang } = useTranslation("global")
+  const t = useTranslations("global");
+  const lang = useLocale();
   const router = useRouter()
   const pathname = usePathname()
   const searchParams = useSearchParams()

@@ -121,7 +121,8 @@ const getInitialStatFilters = () => [
 ];
 
 const AdminProductsTableView = ({ section = "ALL" }) => {
-  const { t, lang } = useTranslation("global");
+  const t = useTranslations("global");
+  const lang = useLocale();
   const priceDebounceTimer = useRef<NodeJS.Timeout | null>(null);
   const marginDebounceTimer = useRef<NodeJS.Timeout | null>(null);
   const isRestoringRef = useRef(true);

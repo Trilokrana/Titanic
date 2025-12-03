@@ -35,7 +35,8 @@ export default function LinkfinderTableExpandedRow({
     darkMode: boolean;
   };
 }) {
-  const { t, lang } = useTranslation("global");
+  const t = useTranslations("global");
+  const lang = useLocale();
 
   const [open, setOpen] = useState(false);
 

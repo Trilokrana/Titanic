@@ -193,14 +193,14 @@ const getRecommendedProducts = async ({
     let products = result.rows || [];
 
     // Separate news products and shuffle
-    const newsProducts = products.filter((product) =>
+    const newsProducts = products.filter((product: any) =>
       product?.NEW_CATEGORIES?.toLowerCase().includes("news")
     );
 
     const shuffledNewsProducts = newsProducts
       .sort(() => 0.5 - Math.random())
       .slice(0, 5)
-      .map((product) =>
+      .map((product: any) =>
         enrichProduct(
           product,
           categories,
@@ -209,7 +209,7 @@ const getRecommendedProducts = async ({
           competitors
         )
       )
-      .filter((product) => {
+      .filter((product: any) => {
         if (isExplicitSearch) {
           return product.EXPLICIT_CATEGORIES_MATCHED.length > 0;
         }
@@ -218,7 +218,7 @@ const getRecommendedProducts = async ({
 
     // Enrich remaining products
     const enrichedProducts = products
-      .map((product) =>
+      .map((product: any) =>
         enrichProduct(
           product,
           categories,
@@ -227,7 +227,7 @@ const getRecommendedProducts = async ({
           competitors
         )
       )
-      .filter((product) => {
+      .filter((product: any) => {
         if (isExplicitSearch) {
           return (
             product?.EXPLICIT_CATEGORIES_MATCHED?.length > 0 ||
@@ -244,7 +244,7 @@ const getRecommendedProducts = async ({
     // Final result
     products = [...enrichedProducts, ...shuffledNewsProducts];
 
-    products = products?.map((item) => {
+    products = products?.map((item: any) => {
       const points = calculateProductPoints(
         item,
         competitors.length,
@@ -266,7 +266,7 @@ const getRecommendedProducts = async ({
     });
 
     // Sort by points in descending order
-    products.sort((a, b) => b.POINTS - a.POINTS);
+    products.sort((a: any, b: any) => b.POINTS - a.POINTS);
 
     // Limit the products in between 50-120
     const randomLimit = Math.floor(Math.random() * (120 - 50 + 1)) + 50;

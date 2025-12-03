@@ -42,7 +42,7 @@ export const TablePopover: React.FC<TablePopoverProps> = ({
   sortDirection,
   titleContainerClass,
 }) => {
-  const { t } = useTranslation("global");
+  const t = useTranslations("global");
   return (
     <Popover
       placement="bottom"
@@ -101,7 +101,7 @@ export default function LinkFinderProductsTableAdminNew({
   onSort,
 }: LinkFinderProductsTableProps) {
   const { darkMode } = useShared();
-  const { t } = useTranslation("global");
+  const t = useTranslations("global");
 
   return (
     <ProductsTable

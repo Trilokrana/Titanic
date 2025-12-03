@@ -110,7 +110,7 @@ const GenerateReportSortGrid: React.FC<Props> = ({
     increament?: number;
   }) => (
     <Droppable droppableId={id}>
-      {(provided) => (
+      {(provided: any) => (
         <ul
           {...provided.droppableProps}
           ref={provided.innerRef}
@@ -118,7 +118,7 @@ const GenerateReportSortGrid: React.FC<Props> = ({
         >
           {data.map((item, index) => (
             <Draggable key={item.value} draggableId={item.value} index={index}>
-              {(provided, snapshot) => (
+              {(provided: any, snapshot: any) => (
                 <li
                   ref={provided.innerRef}
                   {...provided.draggableProps}

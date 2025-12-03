@@ -55,7 +55,7 @@ export default function OrderTextApproval({
   onApprove: (data: IOrderDetails) => void;
   expand: boolean;
 }) {
-  const { t } = useTranslation("global");
+  const t = useTranslations("global");
   const [collapseOpen, setCollapseOpen] = useState(false);
   const [submitting, setSubmitting] = useState(false);
 

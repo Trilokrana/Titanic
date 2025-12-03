@@ -48,7 +48,8 @@ interface ContentSubTableProps {
 
 export default function ContentSubTable({ orders }: ContentSubTableProps) {
   const router = useRouter();
-  const { t, lang } = useTranslation("global");
+  const t = useTranslations("global");
+  const lang = useLocale();
 
   return (
     <div className="px-[15px] overflow-y-hidden overflow-x-auto">

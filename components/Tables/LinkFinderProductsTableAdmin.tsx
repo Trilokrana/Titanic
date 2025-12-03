@@ -144,7 +144,8 @@ const ProductRow = ({
   p: IRecommendedProduct;
   data: ISearchAiResult;
 }) => {
-  const { t, lang } = useTranslation("global");
+  const t = useTranslations("global");
+  const lang = useLocale();
   const { customer, setCustomer } = useShared();
   const [expanded, setExpanded] = useState(false);
 

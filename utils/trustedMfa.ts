@@ -3,9 +3,10 @@ import jwt from "jsonwebtoken";
 
 const SECRET = process.env.MFA_TRUST_SECRET!;
 
-export const verifyTrustedMfa = (userId: string): boolean => {
+export const verifyTrustedMfa = async (userId: string): Promise<boolean> => {
   try {
-    const token = cookies().get("trusted_mfa")?.value;
+    const cookieStore = await cookies();
+    const token = cookieStore.get("trusted_mfa")?.value;
     if (!token) return false;
 
     const decoded = jwt.verify(token, SECRET) as { sub: string };

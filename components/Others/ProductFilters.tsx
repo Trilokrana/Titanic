@@ -78,7 +78,7 @@ export default function ProductFilters({
   onStatFavorites,
   onReset
 }: ProductFiltersProps) {
-  const { t } = useTranslation("global")
+  const t = useTranslations("global")
   const router = useRouter()
   const searchParams = useSearchParams()
 

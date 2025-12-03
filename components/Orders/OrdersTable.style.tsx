@@ -1,9 +1,9 @@
- import { Table } from "antd";
+import { Table } from "flowbite-react";
 import styled from "styled-components";
 
 export const OrderTable = styled(Table)``;
 
-export const TableHead = styled(Table.Head)`
+export const TableHead = styled.thead`
   position: sticky;
   top: 0px;
   /* border-top: 1px solid #e5e7eb; */
@@ -18,7 +18,7 @@ export const TableHead = styled(Table.Head)`
   }
 `;
 
-export const HeadCell = styled(Table.HeadCell)`
+export const HeadCell = styled.th`
   position: sticky;
   top: 0px;
   /* background: #fff; */
@@ -36,7 +36,7 @@ export const HeadCell = styled(Table.HeadCell)`
   }
 `;
 
-export const TableBody = styled(Table.Body)`
+export const TableBody = styled.tbody`
   padding: 15px;
   border-radius: 8px;
 
@@ -126,7 +126,7 @@ export const TableBody = styled(Table.Body)`
   }
 `;
 
-export const TableRow = styled(Table.Row)`
+export const TableRow = styled.tr`
   padding: 15px;
 
   & .option-btn:hover {
@@ -164,7 +164,7 @@ export const TableRow = styled(Table.Row)`
   }
 `;
 
-export const TableCell = styled(Table.Cell)`
+export const TableCell = styled.td`
   padding: 18px;
   font-size: 15px;
   font-weight: 500;

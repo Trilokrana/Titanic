@@ -1,3 +1,5 @@
+"use client";
+
 import FooterText from "@/components/Customized/FooterText";
 import PageLayout from "@/components/Layout/Others/PageLayout";
 import BasicMeta from "@/components/Others/BasicMeta";

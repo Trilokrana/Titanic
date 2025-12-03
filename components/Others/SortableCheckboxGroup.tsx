@@ -50,7 +50,7 @@ const SortableCheckboxGroup: React.FC<SortableCheckboxGroupProps> = ({
   return (
     <DragDropContext onDragEnd={handleDragEnd}>
       <Droppable droppableId="checkbox-group">
-        {(provided) => (
+        {(provided: any) => (
           <ul
             {...provided.droppableProps}
             ref={provided.innerRef}
@@ -62,7 +62,7 @@ const SortableCheckboxGroup: React.FC<SortableCheckboxGroupProps> = ({
                 draggableId={item.value}
                 index={index}
               >
-                {(provided) => (
+                {(provided: any) => (
                   <li
                     ref={provided.innerRef}
                     {...provided.draggableProps}

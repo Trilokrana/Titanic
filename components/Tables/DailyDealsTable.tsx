@@ -58,7 +58,8 @@ export default function DailyDealsTable({
   backUrl,
 }: DailyDealsTableProps) {
   const { customer } = useShared();
-  const { t, lang } = useTranslation("global");
+  const t = useTranslations("global");
+  const lang = useLocale();
   const router = useRouter();
 
   const [wishlist, setWishlist] = useState<string[]>([]);

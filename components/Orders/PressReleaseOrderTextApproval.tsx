@@ -54,7 +54,7 @@ export default function PressReleaseOrderTextApproval({
   onApprove: (data: IPressReleaseOrder) => void;
   expand: boolean;
 }) {
-  const { t } = useTranslation("global");
+  const t = useTranslations("global");
   const [collapseOpen, setCollapseOpen] = useState(false);
   const [submitting, setSubmitting] = useState(false);
 

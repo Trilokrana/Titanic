@@ -37,7 +37,8 @@ export default function LinkPackageRow({
   onCustomize,
   onExpand,
 }: LinkPackageRowProps) {
-  const { t, lang } = useTranslation("global");
+  const t = useTranslations("global");
+  const lang = useLocale();
 
   const handleCopy = (content: string) => () => {
     copy(content);
@@ -209,7 +210,7 @@ export default function LinkPackageRow({
         active: expanded,
       })}
     >
-      <Table.Row
+      <tr
         onClick={() => {
           if (expanded) {
             onExpand(-1);
@@ -388,8 +389,8 @@ export default function LinkPackageRow({
             </button>
           </div>
         </TableCell>
-      </Table.Row>
-      <Table.Row>
+      </tr>
+      <tr>
         <TableCell style={{ padding: "0" }} colSpan={isAdmin ? 7 : 6}>
           <div
             style={{ transition: "all .2s" }}
@@ -432,7 +433,7 @@ export default function LinkPackageRow({
             </div>
           </div>
         </TableCell>
-      </Table.Row>
+      </tr>
     </TableBody>
   );
 }

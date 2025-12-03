@@ -585,8 +585,9 @@ export const extractDomain = (hostname: string): string => {
     console.log(error);
   }
 
-  if (!!pslParseDomain(hostname)) {
-    return pslParseDomain(hostname);
+  const parsedDomain = pslParseDomain(hostname);
+  if (parsedDomain) {
+    return parsedDomain as string;
   }
 
   const parts = hostname.split(".").reverse();

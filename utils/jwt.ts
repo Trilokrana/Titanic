@@ -232,7 +232,7 @@ export const ApiKeyAuth = async (
     fullUrl = fullUrl.split("#")[0]?.split("?")[0] || "";
     const parsed = psl.parse(fullUrl);
     const endpointPath =
-      typeof parsed === "object" && "input" in parsed
+      parsed && typeof parsed === "object" && "input" in parsed
         ? parsed.input
         : fullUrl.startsWith("/api")
         ? fullUrl

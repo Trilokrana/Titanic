@@ -38,7 +38,7 @@ const validationSchema = Yup.object().shape({
       LNAME: Yup.string().nullable(),
       EMAIL: Yup.string().nullable().email("Invalid email"),
       PHONE: Yup.string().nullable(),
-    })
+    }),
   ),
 });
 
@@ -48,7 +48,7 @@ const AdminPublisherGeneralInfoView: React.FC<{
   onUpdated: () => void;
 }> = ({ publisherInfo, loading, onUpdated }) => {
   const contactsPageSize = 5;
-  const formikForm = useRef() as any;
+  const formikForm = useRef(null) as any;
   const [saving, setSaving] = useState(false);
   const [contactsPage, setContactsPage] = useState(1);
   const contactsData = publisherInfo?.CONTACTS || [];
@@ -58,7 +58,7 @@ const AdminPublisherGeneralInfoView: React.FC<{
 
   const paginatedContacts = contactsData.slice(
     (contactsPage - 1) * contactsPageSize,
-    contactsPage * contactsPageSize
+    contactsPage * contactsPageSize,
   );
 
   const formikInitialValues = {
@@ -98,7 +98,7 @@ const AdminPublisherGeneralInfoView: React.FC<{
         "/api/admin/publisher-management/delete-publisher-contact",
         {
           CONTACT_ID: contactId,
-        }
+        },
       );
       message.success("Contact deleted successfully!");
       onUpdated();
@@ -266,7 +266,7 @@ const AdminPublisherGeneralInfoView: React.FC<{
                               <div className="flex gap-2 items-center">
                                 {record.CREATED_AT
                                   ? moment(record.CREATED_AT).format(
-                                      "DD/MM/YYYY"
+                                      "DD/MM/YYYY",
                                     )
                                   : "-"}
                               </div>

@@ -61,7 +61,8 @@ export default function OrderPublisherRejected({
   onCancel: (reason: string) => void;
 }) {
   const isXXL = useBreakpoint().xxl;
-  const { t, lang } = useTranslation("global");
+  const t = useTranslations("global");
+  const lang = useLocale();
   const { customer, refreshCustomer } = useShared();
 
   const [collapseOpen, setCollapseOpen] = useState(false);
@@ -117,7 +118,7 @@ export default function OrderPublisherRejected({
           const stripe = await loadStripe(res.data.publicKey);
 
           // Redirect the user to the Stripe checkout page with the session ID
-          await stripe?.redirectToCheckout({ sessionId: res.data.sessionId });
+          await (stripe as any)?.redirectToCheckout({ sessionId: res.data.sessionId });
         } else if (res.data?.ID) {
           refreshCustomer();
           onAction(res.data);
@@ -453,7 +454,7 @@ export default function OrderPublisherRejected({
                   <br />
                   <br />
                   {t.rich("If you would like to <0>request alternatives</0> or if you wish to <0>cancel the order,</0> you can do so here.", {
-                    0: (chunks) => <span className="font-semibold">{chunks}</span>
+                    0: (chunks: React.ReactNode) => <span className="font-semibold">{chunks}</span>
                   })}
                 </div>
 

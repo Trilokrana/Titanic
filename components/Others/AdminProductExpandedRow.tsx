@@ -37,7 +37,8 @@ const AdminProductExpandedRow = ({
   record,
   section,
 }: AdminProductExpandedRowProps) => {
-  const { t, lang } = useTranslation("global");
+  const t = useTranslations("global");
+  const lang = useLocale();
   const [trafficData, setTrafficData] = useState<ITrafficData[]>([]);
   const [trafficLoading, setTrafficLoading] = useState(false);
   const [suggestionsLoading, setSuggestionsLoading] = useState(false);

@@ -28,9 +28,9 @@ export const sendInvoiceEmail = async (
           paymentIntentId as string
         );
 
-        const invoiceId = paymentIntent.invoice as string;
+        const invoiceId = (paymentIntent as any).invoice as string | null;
 
-        if (invoiceId) {
+        if (invoiceId && typeof invoiceId === "string") {
           const invoice = await stripe.invoices?.retrieve(invoiceId);
           const invoiceUrl = invoice?.hosted_invoice_url;
 

@@ -63,7 +63,7 @@ export default function ArchiveProjectModal({ ...props }: ArchiveProjectModalPro
         <hr className="border-secondary mt-6 h-[1px]" />
 
         <div className="mt-5 text-[15px] leading-20 font-normal text-gray-700">
-          {t("Really archive project", { p: get("project") })}
+          {t("Really archive project", { p: get("project") ?? "" })}
         </div>
 
         <hr className="border-secondary mt-5 mb-10 h-[1px]" />

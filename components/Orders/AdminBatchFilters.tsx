@@ -18,7 +18,7 @@ export default function AdminBatchFilters({
   onSearch,
   onReset,
 }: AdminBatchFiltersProps) {
-  const { t } = useTranslation("global");
+  const t = useTranslations("global");
   const router = useRouter();
   const searchParams = useSearchParams();
   const [searchVal, setSearchVal] = useState("");
