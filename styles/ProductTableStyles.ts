@@ -181,9 +181,16 @@ export const CustomTable = styled(Table)`
 
 export const CustomButton = styled(Button)`
   background: #f5f8fa;
+  border: none !important;
+  box-shadow: none !important;
 
-  &:hover {
+  &:hover,
+  &:focus,
+  &:active {
     background: #f1f4f6;
+    border: none !important;
+    box-shadow: none !important;
+    outline: none !important;
   }
 
   &:hover.hover-icon-75 .ant-btn-icon {
@@ -247,6 +254,7 @@ export const CustomSelect = styled(Select)`
   }
   .ant-select-selection-placeholder {
     font-size: 14px;
+    margin-top : 4px;
   }
 `;
 

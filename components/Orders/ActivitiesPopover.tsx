@@ -384,7 +384,7 @@ export default function ActivitiesPopover(props: PopoverProps) {
           icon={
             <BellIcon className="h-[22px] min-w-[22px] w-[22px] stroke-content" />
           }
-          className="!shadow-none ring-offset-0 h-[40px] w-[40px] flex justify-between border !border-outline-2 hover:!border-white hover:bg-white dark:hover:bg-[#1E2844]"
+          className="!bg-transparent !shadow-none ring-offset-0 h-[40px] w-[40px] flex justify-between border !border-outline-2 hover:!border-white hover:!bg-white dark:hover:!bg-[#1E2844]"
         ></Button>
         {count ? (
           <span

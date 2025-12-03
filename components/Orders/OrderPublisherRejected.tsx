@@ -191,7 +191,7 @@ export default function OrderPublisherRejected({
                   </p>
 
                   <p className="text-[#DC6803] font-semibold mt-2">
-                    {t("We wish you a lot of fun browsing.")}
+                    {t("We wish you a lot of fun browsing")}
                   </p>
                 </div>
               </div>

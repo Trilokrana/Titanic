@@ -1,7 +1,7 @@
 import { IOrdersList } from "@/types/order";
 import { formatNumber, getProductName } from "@/utils/functions";
 import { cn } from "@/utils/cn";
- import { Table } from "antd";
+
 import moment from "moment";
 import { useLocale, useTranslations }  from "next-intl";
 import { useRouter } from "@/i18n/routing";
@@ -48,24 +48,26 @@ interface ContentSubTableProps {
 
 export default function ContentSubTable({ orders }: ContentSubTableProps) {
   const router = useRouter();
-  const t = useTranslations("global");
+  const t = useTranslations("Orders");
   const lang = useLocale();
 
   return (
     <div className="px-[15px] overflow-y-hidden overflow-x-auto">
-      <Table>
+      <table className="w-full">
         <TableHead>
-          {ContentSubTableColumns.map((col) => (
-            <HeadCell
-              key={col.key}
-              className="bg-transparent normal-case h-[44px!important] text-[12px!important] font-[400!important]"
-              style={{ fontSize: 14 }}
-            >
-              <button className="h-[44px] flex items-center text-[12px!important] font-[400!important]">
-                {col.name}
-              </button>{" "}
-            </HeadCell>
-          ))}
+          <tr>
+            {ContentSubTableColumns.map((col) => (
+              <HeadCell
+                key={col.key}
+                className="bg-transparent normal-case h-[44px!important] text-[12px!important] font-[400!important]"
+                style={{ fontSize: 14 }}
+              >
+                <button className="h-[44px] flex items-center text-[12px!important] font-[400!important] tracking-tight">
+                  {t(col.name)}
+                </button>{" "}
+              </HeadCell>
+            ))}
+          </tr>
         </TableHead>
         <TableBody>
           {orders.map((order, index) => (
@@ -97,7 +99,7 @@ export default function ContentSubTable({ orders }: ContentSubTableProps) {
               <TableCell>
                 <div
                   className={cn(
-                    "whitespace-nowrap w-fit h-[22px] px-[14px] border rounded-[16px] capitalize text-center text-[12px] font-medium",
+                    "whitespace-nowrap w-fit h-[22px] px-[14px] border rounded-[16px] capitalize text-center text-[12px] font-medium tracking-tighter",
                     {
                       "text-[#067647] border-[#ABEFC6] bg-[#ECFDF3]":
                         order.STATUS === "FINISHED",
@@ -117,7 +119,7 @@ export default function ContentSubTable({ orders }: ContentSubTableProps) {
             </TableRow>
           ))}
         </TableBody>
-      </Table>
+      </table>
     </div>
   );
 }

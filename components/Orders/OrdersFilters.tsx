@@ -82,10 +82,10 @@ export default function OrdersFilters({
       );
 
       setProjectFilters(
-        data.map((i: any) => ({
+        data?.map((i: any) => ({
           value: i,
           checked: false,
-        }))
+        })) || []
       );
 
       setStatusFilters(

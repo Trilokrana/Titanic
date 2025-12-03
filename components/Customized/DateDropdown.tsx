@@ -28,7 +28,7 @@ export default function DateDropdown({
     >
       <Button
         className={cn(
-          "overflow-hidden h-[40px] text-14 bg-white px-[14px] rounded-[8px] flex justify-between items-center relative",
+          "overflow-hidden !h-[40px] text-14 bg-white px-[14px] rounded-[8px] flex justify-between items-center relative",
           className
         )}
       >

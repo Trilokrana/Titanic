@@ -433,7 +433,7 @@ export default function LinkPackage() {
             <div className="flex items-center gap-4">
               <Button
                 $color="#3E4FEA"
-                className="!text-white font-medium border-none py-[12px] px-[16px] text-[14px] !rounded-[42px] h-[48px] !shadow-none"
+                className="!text-white !font-medium !border-none !py-[12px] !px-[16px] !text-[14px] !rounded-[42px] !h-[48px] !shadow-none"
                 onClick={scrollToProducts}
               >
                 {t("Configure now!")}
@@ -836,7 +836,7 @@ export default function LinkPackage() {
                       "Target page & anchor text freely selectable",
                       "White label reporting",
                     ].map((info, index) => (
-                      <div className="flex items-center gap-3">
+                      <div key={index} className="flex items-center gap-3">
                         <CheckIcon2
                           stroke="#3E4FEA"
                           className="h-[18px] w-[18px]"
