@@ -187,11 +187,11 @@ export default function OrderPublisherRejected({
                 <div className="mt-[20px]">
                   <p className="text-[15px] leading-20 text-gray-700 font-semibold">
                     {t("The sum of")} €{formatNumber(order.PRICE, lang, true)}{" "}
-                    {t("have been added to your credit balance.")}
+                    {t("creditAdded")}
                   </p>
 
                   <p className="text-[#DC6803] font-semibold mt-2">
-                    {t("We wish you a lot of fun browsing.")}
+                    {t("enjoyBrowsing")}
                   </p>
                 </div>
               </div>
@@ -448,12 +448,10 @@ export default function OrderPublisherRejected({
             {!findingAlternatives ? (
               <div className="px-[40px]">
                 <div className="text-14">
-                  {t(
-                    "A publisher might reject a request for reasons such as unsuitable content, changed policies, limited capacity, or quality requirements. We are looking for alternatives or can offer a refund."
-                  )}
+                  {t("publisherRejectionReason")}
                   <br />
                   <br />
-                  {t.rich("If you would like to <0>request alternatives</0> or if you wish to <0>cancel the order,</0> you can do so here.", {
+                  {t.rich("publisherRejectionHelp", {
                     0: (chunks: React.ReactNode) => <span className="font-semibold">{chunks}</span>
                   })}
                 </div>
