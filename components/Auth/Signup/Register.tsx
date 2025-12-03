@@ -54,16 +54,6 @@ export default function Register() {
     });
   };
 
-  // useEffect(() => {
-  //   if (router.isReady && router.query?.errorType === "non_work_email") {
-  //     setShowWorkEmailError(true);
-
-  //     setTimeout(() => {
-  //       router.replace(pathname);
-  //     }, 1000);
-  //   }
-  // }, [router.query, router.isReady]);
-
   useEffect(() => {
     const errorType = searchParams.get("errorType");
     if (errorType === "non_work_email") {

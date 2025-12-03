@@ -16,7 +16,6 @@ import { CheckCircleIcon } from "@heroicons/react/24/outline";
 import { ConfigProvider, message, Segmented, Tabs } from "antd";
 import clsx from "clsx";
 import { useLocale, useTranslations } from "next-intl";
-//import useTranslation from "next-translate/useTranslation";
 import { Inter } from "next/font/google";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";

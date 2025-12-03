@@ -6,7 +6,7 @@ import { message, ModalProps } from "antd";
 import Axios from "@/utils/axios";
 import { cn } from "@/utils/cn";
 import { ErrorMessage, Field, Form, Formik } from "formik";
-import { useLocale, useTranslations }  from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import React, { useEffect, useRef, useState } from "react";
 import Input from "../../Customized/Input";
 import Modal from "../../Customized/Modal";
@@ -21,8 +21,9 @@ export default function DeliverLinkPackageOrderModal({
   onDone,
   ...props
 }: DeliverOrderModalProps) {
-  const formikForm = useRef() as any;
-  const { t, lang } = useTranslation("global");
+  const formikForm = useRef(null) as any;
+  const t = useTranslations("global");
+  const locale = useLocale();
 
   const [saving, setSaving] = useState(false);
   const [updatedValues, setUpdatedValues] = useState({} as any);
@@ -60,7 +61,7 @@ export default function DeliverLinkPackageOrderModal({
           ...values,
           ORDER_ID: order.ID,
           DETAIL_ID: order.DETAIL_ID,
-        }
+        },
       )
     ).data;
 
@@ -135,7 +136,7 @@ export default function DeliverLinkPackageOrderModal({
               Neuer Verkaufspreis
             </div>
             <div className="text-[#B42318] text-[36px] font-normal leading-[48px]">
-              {formatNumber(order.PRICE, lang)}€
+              {formatNumber(order.PRICE, locale)}€
             </div>
           </div>
 
@@ -153,7 +154,7 @@ export default function DeliverLinkPackageOrderModal({
                   +updatedValues?.PRICE - +updatedValues?.EK > 199,
               })}
             >
-              {formatNumber(updatedValues?.PRICE, lang)}€
+              {formatNumber(updatedValues?.PRICE, locale)}€
             </div>
           </div>
         </div>
@@ -161,7 +162,7 @@ export default function DeliverLinkPackageOrderModal({
         <div className="text-content text-[15px] leading-24">
           Bei einem{" "}
           <span className="font-semibold">
-            Einkaufspreis von {formatNumber(updatedValues?.EK, lang)}€,
+            Einkaufspreis von {formatNumber(updatedValues?.EK, locale)}€,
           </span>{" "}
           entspricht das einer{" "}
           <span
@@ -172,12 +173,13 @@ export default function DeliverLinkPackageOrderModal({
             })}
           >
             Marge von{" "}
-            {formatNumber(+updatedValues?.PRICE - +updatedValues?.EK, lang)}€ (
+            {formatNumber(+updatedValues?.PRICE - +updatedValues?.EK, locale)}€
+            (
             {formatNumber(
               ((+updatedValues?.PRICE - +updatedValues?.EK) /
                 +updatedValues?.EK) *
                 100,
-              lang
+              locale,
             )}
             %).
           </span>

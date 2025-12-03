@@ -2,6 +2,7 @@ import { SearchIcon, TrashIcon } from "@/components/Icons";
 import { CountriesFilters } from "@/data/countries";
 import { useTranslations,useLocale } from "next-intl";
 import { useRouter } from "@/i18n/routing";
+import { useSearchParams } from "next/navigation";
 import React, { useEffect, useState } from "react";
 import Button from "../Customized/Button";
 import FilterDropdown from "../Customized/FilterDropdown";
@@ -19,6 +20,7 @@ export default function AdminBatchFilters({
 }: AdminBatchFiltersProps) {
   const { t } = useTranslation("global");
   const router = useRouter();
+  const searchParams = useSearchParams();
   const [searchVal, setSearchVal] = useState("");
 
   const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -27,12 +29,12 @@ export default function AdminBatchFilters({
   };
 
   useEffect(() => {
-    if (!!router.query.search) {
-      let { search }: any = router.query;
+    const search = searchParams.get("search");
+    if (search) {
       onSearch(search);
       setSearchVal(search);
     }
-  }, [router.query]);
+  }, [searchParams, onSearch]);
 
   return (
     <div className="text-[#6b7280] flex justify-between">

@@ -128,7 +128,7 @@ export default function BulkEditModal({
   onDone,
   ...props
 }: BulkEditModalProps) {
-  const formikForm = useRef() as any;
+  const formikForm = useRef(null) as any;
 
   const { get } = useSearchParams();
 
@@ -226,7 +226,7 @@ export default function BulkEditModal({
       {
         ...apiData,
         dataToBeUpdated: updatedData,
-      }
+      },
     );
 
     if (!!resp.data?.error) {
@@ -306,7 +306,7 @@ export default function BulkEditModal({
           <Form>
             <div className="grid grid-cols-2 gap-5">
               {formItems.map((item, index) =>
-                getComponent(item, index, setFieldValue)
+                getComponent(item, index, setFieldValue),
               )}
             </div>
           </Form>

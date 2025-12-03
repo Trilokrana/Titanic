@@ -1,5 +1,6 @@
 import { Switch } from "antd";
 import { useRouter } from "@/i18n/routing";
+import { useSearchParams } from "next/navigation";
 import React, { useEffect, useState } from "react";
 import styled from "styled-components";
 import SearchInput from "../Customized/SearchInput";
@@ -34,6 +35,7 @@ export default function PressReleaseOrdersFiltersAdmin({
   onCopyModeChange,
 }: PressReleaseOrdersFiltersAdminProps) {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const [searchVal, setSearchVal] = useState("");
   const [copyMode, setCopyMode] = useState(false);
 
@@ -48,12 +50,12 @@ export default function PressReleaseOrdersFiltersAdmin({
   };
 
   useEffect(() => {
-    if (!!router.query.search) {
-      let { search }: any = router.query;
+    const search = searchParams.get("search");
+    if (search) {
       onSearch(search);
       setSearchVal(search);
     }
-  }, [router.query]);
+  }, [searchParams, onSearch]);
 
   return (
     <div className="text-[#6b7280] font-medium px-6 pb-6 flex justify-between items-center">

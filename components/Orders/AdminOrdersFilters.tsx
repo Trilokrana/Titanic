@@ -1,6 +1,7 @@
 import { SearchIcon } from "@/components/Icons";
 import { useTranslations,useLocale } from "next-intl";
 import { useRouter } from "@/i18n/routing";
+import { useSearchParams } from "next/navigation";
 import React, { useEffect, useState } from "react";
 import Input from "../Customized/Input";
 
@@ -15,6 +16,7 @@ export default function AdminOrdersFilters({
 }: AdminOrdersFiltersProps) {
   const { t } = useTranslation("global");
   const router = useRouter();
+  const searchParams = useSearchParams();
   const [searchVal, setSearchVal] = useState("");
 
   const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -23,12 +25,12 @@ export default function AdminOrdersFilters({
   };
 
   useEffect(() => {
-    if (!!router.query.search) {
-      let { search }: any = router.query;
+    const search = searchParams.get("search");
+    if (search) {
       onSearch(search);
       setSearchVal(search);
     }
-  }, [router.query]);
+  }, [searchParams, onSearch]);
 
   return (
     <div className="text-[#6b7280] flex justify-between">

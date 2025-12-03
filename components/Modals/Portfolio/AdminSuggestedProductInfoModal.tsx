@@ -27,7 +27,7 @@ import { formatNumber } from "@/utils/functions";
 import { message, ModalProps, Spin, Tooltip } from "antd";
 import { cn } from "@/utils/cn";
 import copy from "copy-to-clipboard";
-import { useLocale, useTranslations }  from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import dynamic from "next/dynamic";
 import React, { useEffect, useState } from "react";
 
@@ -45,14 +45,15 @@ const AdminSuggestedProductInfoModal = ({
   section,
   ...props
 }: SuggestedProductInfoModalProps) => {
-  const { t, lang } = useTranslation("global");
+  const t = useTranslations("global");
+  const lang = useLocale();
 
   const [trafficData, setTrafficData] = useState<ITrafficData[]>([]);
   const [trafficLoading, setTrafficLoading] = useState(false);
 
   const EXPLICIT_SUBJECTS =
     product?.EXPLICIT_SUBJECTS_TEMP?.split(", ")?.map((item: string) =>
-      item.trim()
+      item.trim(),
     ) ?? [];
 
   const fetchTrafficData = React.useCallback(() => {
@@ -84,7 +85,7 @@ const AdminSuggestedProductInfoModal = ({
                 <CopyIcon2 className="stroke-[#475467BF] h-[18px] w-[18px] " />
               }
               className={cn(
-                "hover-icon-75 border-0 !h-[38px] !w-[38px] !p-0 !bg-white hover:!bg-[#F4F7FA]"
+                "hover-icon-75 border-0 !h-[38px] !w-[38px] !p-0 !bg-white hover:!bg-[#F4F7FA]",
               )}
               onClick={(e) => {
                 e?.stopPropagation();
@@ -99,7 +100,7 @@ const AdminSuggestedProductInfoModal = ({
               target="_blank"
               href={`https://${product?.DOMAIN}`}
               className={cn(
-                "hover-icon-75 border-0 !h-[38px] !w-[38px] !p-0  !bg-white hover:!bg-[#F4F7FA]"
+                "hover-icon-75 border-0 !h-[38px] !w-[38px] !p-0  !bg-white hover:!bg-[#F4F7FA]",
               )}
               onClick={(e) => {
                 e?.stopPropagation();
@@ -197,14 +198,14 @@ const AdminSuggestedProductInfoModal = ({
                     <AdultIcon
                       stroke={
                         !!!EXPLICIT_SUBJECTS?.some((subject: string) =>
-                          ["EROTIC", "Adult/Dating"].includes(subject)
+                          ["EROTIC", "Adult/Dating"].includes(subject),
                         )
                           ? "#C5CBD4"
                           : "#475467"
                       }
                       fill={
                         !!!EXPLICIT_SUBJECTS?.some((subject: string) =>
-                          ["EROTIC", "Adult/Dating"].includes(subject)
+                          ["EROTIC", "Adult/Dating"].includes(subject),
                         )
                           ? "#C5CBD4"
                           : "#475467"
@@ -351,8 +352,8 @@ const AdminSuggestedProductInfoModal = ({
                             : product?.AVERAGE_DELIVERY_DAYS,
                       })
                     : !!product?.IS_PRIME
-                    ? t("approx days", { days: 3 })
-                    : t("approx days", { days: 5 })}
+                      ? t("approx days", { days: 3 })
+                      : t("approx days", { days: 5 })}
                 </div>
               </div>
 
@@ -362,13 +363,9 @@ const AdminSuggestedProductInfoModal = ({
                   <div className="text-14 font-medium">{t("Link Type")}</div>
                 </div>
                 <div
-                  className={cn(
-                    "text-14 font-bold lowercase text-[#369F17]",
-                    {
-                      "!text-[#B54708]":
-                        product?.PRODUCT_LINK_TYPE == "NOFOLLOW",
-                    }
-                  )}
+                  className={cn("text-14 font-bold lowercase text-[#369F17]", {
+                    "!text-[#B54708]": product?.PRODUCT_LINK_TYPE == "NOFOLLOW",
+                  })}
                 >
                   {product?.PRODUCT_LINK_TYPE?.length
                     ? product?.PRODUCT_LINK_TYPE
@@ -434,7 +431,7 @@ const AdminSuggestedProductInfoModal = ({
                                 <li>{o}</li>
                               ))
                             : product?.PRODUCT_NOTE_ENGLISH?.map(
-                                (o: string) => <li>{o}</li>
+                                (o: string) => <li>{o}</li>,
                               )}
                         </ul>
                       </div>

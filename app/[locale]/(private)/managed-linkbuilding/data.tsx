@@ -7,7 +7,6 @@ import { ManagedLinkbuildingFaqs } from "@/data/managed-linkbuilding";
 import { CustomButton } from "@/styles/ProductTableStyles";
 import { Popover } from "antd";
 import { useLocale, useTranslations } from "next-intl";
-//import useTranslation from "next-translate/useTranslation";
 import { Link } from "@/i18n/routing";
 
 export default function Linkpakete() {

@@ -83,14 +83,6 @@ export default function ContentSubFilters({
     }
   }, [loading]);
 
-  // useEffect(() => {
-  //   if (!!router.query.search) {
-  //     let { search }: any = router.query;
-  //     onSearch(search);
-  //     setSearchVal(search);
-  //   }
-  // }, [router.query]);
-
   return (
     <div className="text-[#6b7280] flex justify-between">
       <div className="flex flex-wrap gap-[8px]">

@@ -50,7 +50,7 @@ const validationSchema = Yup.object().shape({
 });
 
 const AddPublisherModal: React.FC<IProps> = ({ onDone, ...props }) => {
-  const formikForm = useRef() as any;
+  const formikForm = useRef(null) as any;
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const formikInitialValues = {

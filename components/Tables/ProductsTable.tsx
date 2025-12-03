@@ -1347,15 +1347,13 @@ export default function ProductsTable({
               ? "expanded-row"
               : ""
           }
-          locale={{
-            emptyText: (
-              <Empty
-                className="my-[50px]"
-                // image={<EmptyIllustration />}
-                description={t("No Products Found")}
-              />
-            ),
-          }}
+          empty={
+            <Empty
+              className="my-[50px]"
+              // image={<EmptyIllustration />}
+              description={t("No Products Found")}
+            />
+          }
           expandable={{
             showExpandColumn: false,
             expandRowByClick: true,

@@ -31,7 +31,6 @@ import {
 import { Badge, ConfigProvider, message, Popover, Slider, Spin } from "antd";
 import clsx from "clsx";
 import { useLocale, useTranslations } from "next-intl";
-//import useTranslation from "next-translate/useTranslation";
 import Image from "next/image";
 import { useRouter } from "@/i18n/routing";
 import React, { useEffect, useMemo, useState } from "react";

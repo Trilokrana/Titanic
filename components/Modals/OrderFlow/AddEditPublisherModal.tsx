@@ -39,7 +39,7 @@ const validationSchema = Yup.object().shape({
       LNAME: Yup.string().nullable(),
       EMAIL: Yup.string().nullable().email("Invalid email"),
       PHONE: Yup.string().nullable(),
-    })
+    }),
   ),
 });
 
@@ -50,7 +50,7 @@ const AddEditPublisherModal: React.FC<IProps> = ({
   onDone,
   ...props
 }) => {
-  const formikForm = useRef() as any;
+  const formikForm = useRef(null) as any;
   const [saving, setSaving] = useState(false);
 
   let formikInitialValues;
@@ -202,7 +202,7 @@ const AddEditPublisherModal: React.FC<IProps> = ({
                             id={`CONTACTS.${index}.FNAME`}
                             name={`CONTACTS.${index}.FNAME`}
                             placeholder="First Name"
-                            className="text-14 py-2.5 w-full !bg-white rounded-md border-gray-300 focus:border-gray-500 shadow-[0_1px_2px_rgba(16,24,40,0.05)]"
+                            className="text-14 py-2.5 w-full bg-white! rounded-md border-gray-300 focus:border-gray-500 shadow-[0_1px_2px_rgba(16,24,40,0.05)]"
                           />
                           <ErrorMessage
                             render={(m) => (
@@ -231,7 +231,7 @@ const AddEditPublisherModal: React.FC<IProps> = ({
                             id={`CONTACTS.${index}.LNAME`}
                             name={`CONTACTS.${index}.LNAME`}
                             placeholder="Last Name"
-                            className="text-14 py-2.5 w-full !bg-white rounded-md border-gray-300 focus:border-gray-500 shadow-[0_1px_2px_rgba(16,24,40,0.05)]"
+                            className="text-14 py-2.5 w-full bg-white! rounded-md border-gray-300 focus:border-gray-500 shadow-[0_1px_2px_rgba(16,24,40,0.05)]"
                           />
                           <ErrorMessage
                             render={(m) => (
@@ -260,7 +260,7 @@ const AddEditPublisherModal: React.FC<IProps> = ({
                             id={`CONTACTS.${index}.EMAIL`}
                             name={`CONTACTS.${index}.EMAIL`}
                             placeholder="Email"
-                            className="text-14 py-2.5 w-full !bg-white rounded-md border-gray-300 focus:border-gray-500 shadow-[0_1px_2px_rgba(16,24,40,0.05)]"
+                            className="text-14 py-2.5 w-full bg-white! rounded-md border-gray-300 focus:border-gray-500 shadow-[0_1px_2px_rgba(16,24,40,0.05)]"
                           />
                           <ErrorMessage
                             render={(m) => (
@@ -289,7 +289,7 @@ const AddEditPublisherModal: React.FC<IProps> = ({
                             id={`CONTACTS.${index}.PHONE`}
                             name={`CONTACTS.${index}.PHONE`}
                             placeholder="Phone"
-                            className="text-14 py-2.5 w-full !bg-white rounded-md border-gray-300 focus:border-gray-500 shadow-[0_1px_2px_rgba(16,24,40,0.05)]"
+                            className="text-14 py-2.5 w-full bg-white! rounded-md border-gray-300 focus:border-gray-500 shadow-[0_1px_2px_rgba(16,24,40,0.05)]"
                           />
                           <ErrorMessage
                             render={(m) => (
@@ -325,7 +325,7 @@ const AddEditPublisherModal: React.FC<IProps> = ({
                           push({ FNAME: "", LNAME: "", EMAIL: "", PHONE: "" })
                         }
                       >
-                        <PlusCircleIcon className="w-4 !stroke-[#7575E5]" />
+                        <PlusCircleIcon className="w-4 stroke-[#7575E5]!" />
                         <span>Add another contact</span>
                       </button>
                     </div>

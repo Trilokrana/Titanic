@@ -17,7 +17,7 @@ import { Button, Collapse, Input, message, Spin, Tag, Tooltip } from "antd";
 import { cn } from "@/utils/cn";
 import { Checkbox } from "flowbite-react";
 import { ErrorMessage, Field, FieldArray, Form, Formik } from "formik";
-import { useLocale, useTranslations }  from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import Datepicker from "react-tailwindcss-datepicker";
 import FormButton from "../../Customized/FormButton";
@@ -49,8 +49,8 @@ export default function ForumlinksOrderModal({
   // State for per-fulfillment publication scheduling
   const [chooseDueOnArr, setChooseDueOnArr] = useState<boolean[]>([]);
   const [dateValueArr, setDateValueArr] = useState<any[]>([]);
-  const { t, lang } = useTranslation("global");
-  const general = useTranslation("global");
+  const t = useTranslations("global");
+  const locale = useLocale();
   const [loading, setLoading] = useState(true);
   const [initialValue, setInitialValue] = useState<DetailObject[]>([]);
   const [collapseActive, setCollapseActive] = useState("");
@@ -156,7 +156,7 @@ export default function ForumlinksOrderModal({
       // ✅ Send Bulk API Request
       let bulkResponse = await Axios.post(
         "/api/v2/orders/customize-bulk",
-        bulkOrders
+        bulkOrders,
       );
 
       if (
@@ -207,12 +207,12 @@ export default function ForumlinksOrderModal({
       setDateValueArr(Array(Number(order.BACKLINKS_COUNT)).fill(null));
 
       setIsActiveAiAnchorInputArr(
-        Array(Number(order.BACKLINKS_COUNT)).fill(false)
+        Array(Number(order.BACKLINKS_COUNT)).fill(false),
       );
       setAiAnchorKeywordArr(Array(Number(order.BACKLINKS_COUNT)).fill(""));
       setAiAnchorTextsArr(Array(Number(order.BACKLINKS_COUNT)).fill([]));
       setIsGeneratingAnchorTextArr(
-        Array(Number(order.BACKLINKS_COUNT)).fill(false)
+        Array(Number(order.BACKLINKS_COUNT)).fill(false),
       );
     }
   }, [loading, order]);
@@ -315,8 +315,8 @@ export default function ForumlinksOrderModal({
                                     className="h-11 px-3.5 w-full rounded-lg border border-outline-2 text-[15px] text-gray-500 focus:border-gray-500"
                                     suffix={
                                       <CustomTooltip
-                                        content={general.t(
-                                          "Which URL do you want your backlink to link to?"
+                                        content={t(
+                                          "Which URL do you want your backlink to link to?",
                                         )}
                                       >
                                         <InfoCircleIcon />
@@ -349,8 +349,8 @@ export default function ForumlinksOrderModal({
                                       placeholder={`${t("Anchor text")}*`}
                                       suffix={
                                         <CustomTooltip
-                                          content={general.t(
-                                            "What should the linked keyword be?"
+                                          content={t(
+                                            "What should the linked keyword be?",
                                           )}
                                         >
                                           <InfoCircleIcon />
@@ -363,9 +363,9 @@ export default function ForumlinksOrderModal({
                                             values.FULFILLMENTS[index]
                                               .ANCHOR_TEXT ===
                                             t(
-                                              "Let linkbroker choose anchor text"
+                                              "Let linkbroker choose anchor text",
                                             ),
-                                        }
+                                        },
                                       )}
                                     />
                                   </Show>
@@ -388,7 +388,7 @@ export default function ForumlinksOrderModal({
                                             generateAnchor(
                                               values?.FULFILLMENTS[index]
                                                 ?.TARGET_LINK,
-                                              index
+                                              index,
                                             );
                                           }
                                         }}
@@ -400,7 +400,7 @@ export default function ForumlinksOrderModal({
                                           generateAnchor(
                                             values?.FULFILLMENTS[index]
                                               ?.TARGET_LINK,
-                                            index
+                                            index,
                                           )
                                         }
                                       >
@@ -465,7 +465,7 @@ export default function ForumlinksOrderModal({
                                     >
                                       <AiGenerateIcon
                                         className={cn(
-                                          "h-[18px] mr-3 stroke-[#3D50EA]"
+                                          "h-[18px] mr-3 stroke-[#3D50EA]",
                                         )}
                                       />
                                       <AiBadgeIcon className="absolute right-[6px] top-[6px]" />
@@ -485,18 +485,18 @@ export default function ForumlinksOrderModal({
                                         onChange={() =>
                                           setFieldValue(
                                             `FULFILLMENTS.${index}.ANCHOR_TEXT`,
-                                            item
+                                            item,
                                           )
                                         }
                                         className={cn(
                                           values.FULFILLMENTS[index]
                                             ?.ANCHOR_TEXT !== item &&
-                                            "bg-[#E9F4FE] text-[#0F48BA] font-medium"
+                                            "bg-[#E9F4FE] text-[#0F48BA] font-medium",
                                         )}
                                         onClick={() =>
                                           setFieldValue(
                                             `FULFILLMENTS.${index}.ANCHOR_TEXT`,
-                                            item
+                                            item,
                                           )
                                         }
                                       >
@@ -525,21 +525,18 @@ export default function ForumlinksOrderModal({
                                       if (checked) {
                                         setFieldValue(
                                           `FULFILLMENTS.${index}.ANCHOR_TEXT`,
-                                          t("Let linkbroker choose anchor text")
+                                          t(
+                                            "Let linkbroker choose anchor text",
+                                          ),
                                         );
                                       } else {
                                         setFieldValue(
                                           `FULFILLMENTS.${index}.ANCHOR_TEXT`,
-                                          ""
+                                          "",
                                         );
                                       }
                                     }}
-                                    className="bg-white"
-                                    theme={{
-                                      root: {
-                                        base: "mt-0.5 h-[16px] w-[16px] rounded border border-gray-300 bg-gray-100 focus:ring-0 focus:ring-offset-0 text-primary",
-                                      },
-                                    }}
+                                    className="bg-white mt-0.5 h-[16px] w-[16px] rounded border border-gray-300 bg-gray-100 focus:ring-0 focus:ring-offset-0 text-primary"
                                   />
 
                                   <span className="text-[13px] text-[#667085]">
@@ -553,7 +550,7 @@ export default function ForumlinksOrderModal({
                                     id="ADDITIONAL_INFORMATION"
                                     name={`FULFILLMENTS.${index}.ADDITIONAL_INFORMATION`}
                                     placeholder={t(
-                                      "Do you have any wishes or comments to add?"
+                                      "Do you have any wishes or comments to add?",
                                     )}
                                     className="min-h-11 px-3.5 w-full rounded-lg border border-outline-1 text-[15px] text-gray-500 "
                                   />
@@ -586,25 +583,20 @@ export default function ForumlinksOrderModal({
 
                                         setFieldValue(
                                           `FULFILLMENTS.${index}.DUE_ON`,
-                                          "today"
+                                          "today",
                                         );
                                       }}
-                                  className={cn(
-                                    "h-11 cursor-pointer flex justify-between items-center border border-gray-200 rounded-md text-[13px] px-4 text-[#667085] transition-all",
+                                      className={cn(
+                                        "h-11 cursor-pointer flex justify-between items-center border border-gray-200 rounded-md text-[13px] px-4 text-[#667085] transition-all",
                                         {
                                           "opacity-60": chooseDueOnArr[index],
-                                        }
+                                        },
                                       )}
                                     >
                                       <span>{t("As soon as possible")}</span>
                                       <Checkbox
                                         checked={!chooseDueOnArr[index]}
-                                        className="bg-white"
-                                        theme={{
-                                          root: {
-                                            base: "h-[14px] w-[14px] rounded border border-gray-300 bg-gray-100 focus:ring-0 focus:ring-offset-0 text-primary",
-                                          },
-                                        }}
+                                        className="bg-white h-[14px] w-[14px] rounded border border-gray-300 bg-gray-100 focus:ring-0 focus:ring-offset-0 text-primary"
                                       />
                                     </div>
                                     <div>
@@ -620,19 +612,19 @@ export default function ForumlinksOrderModal({
                                           ) {
                                             setFieldValue(
                                               `FULFILLMENTS.${index}.DUE_ON`,
-                                              ""
+                                              "",
                                             );
                                           }
 
                                           document
                                             .getElementsByClassName(
-                                              "picker-toggle"
+                                              "picker-toggle",
                                             )
                                             [index] // @ts-ignore
                                             .click();
                                         }}
                                         className={cn(
-                                          "h-11 cursor-pointer flex justify-between items-center border border-gray-200 rounded-md text-[13px] px-4 text-[#667085] transition-all"
+                                          "h-11 cursor-pointer flex justify-between items-center border border-gray-200 rounded-md text-[13px] px-4 text-[#667085] transition-all",
                                         )}
                                       >
                                         <div
@@ -657,7 +649,7 @@ export default function ForumlinksOrderModal({
 
                                                 setFieldValue(
                                                   `FULFILLMENTS.${index}.DUE_ON`,
-                                                  val.startDate
+                                                  val.startDate,
                                                 );
                                                 let chooseArr = [
                                                   ...chooseDueOnArr,
@@ -667,14 +659,14 @@ export default function ForumlinksOrderModal({
                                               }
                                             }}
                                             placeholder={t(
-                                              "Schedule publication"
+                                              "Schedule publication",
                                             )}
                                             inputClassName={cn(
                                               "border-transparent focus:border-transparent focus:ring-0 flex-1 border-0 p-0 w-[180px] text-14 focus:outline-none outline-none border-none",
                                               {
                                                 "opacity-60":
                                                   !chooseDueOnArr[index],
-                                              }
+                                              },
                                             )}
                                             containerClassName="relative w-full text-gray-700 picker-container"
                                             toggleIcon={() => <></>}
@@ -683,12 +675,7 @@ export default function ForumlinksOrderModal({
                                         </div>
                                         <Checkbox
                                           checked={chooseDueOnArr[index]}
-                                          className="bg-white"
-                                          theme={{
-                                            root: {
-                                              base: "h-[14px] w-[14px] rounded border border-gray-300 bg-gray-100 focus:ring-0 focus:ring-offset-0 text-primary",
-                                            },
-                                          }}
+                                          className="bg-white h-[14px] w-[14px] rounded border border-gray-300 bg-gray-100 focus:ring-0 focus:ring-offset-0 text-primary"
                                         />
                                       </div>
                                       <ErrorMessage
@@ -714,7 +701,7 @@ export default function ForumlinksOrderModal({
 
                   <div
                     className={cn(
-                      "mt-5 w-full grid grid-cols-2 gap-3 absolute bottom-10 left-0 right-0 px-10"
+                      "mt-5 w-full grid grid-cols-2 gap-3 absolute bottom-10 left-0 right-0 px-10",
                     )}
                   >
                     <button

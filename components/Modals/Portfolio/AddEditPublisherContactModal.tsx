@@ -36,7 +36,7 @@ const AddEditPublisherContactModal: React.FC<IProps> = ({
   contact,
   ...props
 }) => {
-  const formikForm = useRef() as any;
+  const formikForm = useRef(null) as any;
   const [saving, setSaving] = useState(false);
 
   let formikInitialValues;
@@ -72,7 +72,7 @@ const AddEditPublisherContactModal: React.FC<IProps> = ({
           {
             PUBLISHER_ID: publisherId,
             dataToInsert: values,
-          }
+          },
         );
         message.success("Publisher created successfully!");
       } else {
@@ -81,7 +81,7 @@ const AddEditPublisherContactModal: React.FC<IProps> = ({
           {
             dataToUpdate: values,
             CONTACT_ID: contact?.ID,
-          }
+          },
         );
         message.success("Publisher updated successfully!");
       }

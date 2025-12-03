@@ -14,7 +14,7 @@ import { Collapse, Input, message, Spin } from "antd";
 import { cn } from "@/utils/cn";
 import { Checkbox } from "flowbite-react";
 import { ErrorMessage, Field, FieldArray, Form, Formik } from "formik";
-import { useLocale, useTranslations }  from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import FormButton from "../../Customized/FormButton";
 import CustomTooltip from "../../Customized/Tooltip";
@@ -38,8 +38,8 @@ export default function LinkPackageOrderModal({
   onCustomizeComplete,
   ...props
 }: LinkPackageOrderModalProps) {
-  const { t, lang } = useTranslation("global");
-  const general = useTranslation("global");
+  const t = useTranslations("global");
+  const locale = useLocale();
   const [loading, setLoading] = useState(true);
   const [initialValue, setInitialValue] = useState<DetailObject[]>([]);
   const [collapseActive, setCollapseActive] = useState("");
@@ -82,7 +82,7 @@ export default function LinkPackageOrderModal({
 
       let respOrder = await Axios.post(
         "/api/v2/orders/customize",
-        dataToSend
+        dataToSend,
       ).then((res) => res.data);
 
       if (!!!respOrder?.ID) {
@@ -147,7 +147,7 @@ export default function LinkPackageOrderModal({
 
         {loading || initialValue.length === 0 ? (
           <div className="flex items-center justify-center h-[60vh]">
-            <Spinner />
+            <Spin />
           </div>
         ) : (
           <Formik
@@ -209,8 +209,8 @@ export default function LinkPackageOrderModal({
                                 className="h-11 px-3.5 w-full rounded-lg border border-outline-2 text-[15px] text-gray-500 focus:border-gray-500"
                                 suffix={
                                   <CustomTooltip
-                                    content={general.t(
-                                      "Which URL do you want your backlink to link to?"
+                                    content={t(
+                                      "Which URL do you want your backlink to link to?",
                                     )}
                                   >
                                     <InfoCircleIcon />
@@ -240,8 +240,8 @@ export default function LinkPackageOrderModal({
                                 placeholder={`${t("Anchor text")}*`}
                                 suffix={
                                   <CustomTooltip
-                                    content={general.t(
-                                      "What should the linked keyword be?"
+                                    content={t(
+                                      "What should the linked keyword be?",
                                     )}
                                   >
                                     <InfoCircleIcon />
@@ -253,7 +253,7 @@ export default function LinkPackageOrderModal({
                                     "opacity-60":
                                       values.FULFILLMENTS[index].ANCHOR_TEXT ===
                                       t("Let linkbroker choose anchor text"),
-                                  }
+                                  },
                                 )}
                               />
                               <ErrorMessage
@@ -304,21 +304,16 @@ export default function LinkPackageOrderModal({
                                   if (checked) {
                                     setFieldValue(
                                       `FULFILLMENTS.${index}.ANCHOR_TEXT`,
-                                      t("Let linkbroker choose anchor text")
+                                      t("Let linkbroker choose anchor text"),
                                     );
                                   } else {
                                     setFieldValue(
                                       `FULFILLMENTS.${index}.ANCHOR_TEXT`,
-                                      ""
+                                      "",
                                     );
                                   }
                                 }}
-                                className="bg-white"
-                                theme={{
-                                  root: {
-                                    base: "mt-0.5 h-[16px] w-[16px] rounded border border-gray-300 bg-gray-100 focus:ring-0 focus:ring-offset-0 text-primary",
-                                  },
-                                }}
+                                className="bg-white mt-0.5 h-[16px] w-[16px] rounded border border-gray-300 bg-gray-100 focus:ring-0 focus:ring-offset-0 text-primary"
                               />
 
                               <span className="text-[13px] text-[#667085]">
@@ -334,7 +329,7 @@ export default function LinkPackageOrderModal({
 
                 <div
                   className={cn(
-                    "mt-5 w-full grid grid-cols-2 gap-3 absolute bottom-10 left-0 right-0 px-10"
+                    "mt-5 w-full grid grid-cols-2 gap-3 absolute bottom-10 left-0 right-0 px-10",
                   )}
                 >
                   <button

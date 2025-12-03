@@ -3,7 +3,7 @@ import { IOrderDetails } from "@/types/order";
 import Axios from "@/utils/axios";
 import { formatNumber } from "@/utils/functions";
 import { message, ModalProps } from "antd";
-import { useLocale, useTranslations }  from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import Modal from "../../Customized/Modal";
 
@@ -19,7 +19,8 @@ export default function CancelOrderModalClient({
   apiProps = {},
   ...props
 }: CancelOrderModalProps) {
-  const { t, lang } = useTranslation("global");
+  const t = useTranslations("global");
+  const locale = useLocale();
   const { customer, setCustomer } = useShared();
   const [loading, setLoading] = useState(false);
 
@@ -79,7 +80,7 @@ export default function CancelOrderModalClient({
           <div className="h-[44px] border-b border-[#EEF0F3] flex justify-between items-center">
             <span className="text-14">{t("Current balance")}</span>
             <span className="text-14 font-medium">
-              {formatNumber(customer.BALANCE, lang, true)} €
+              {formatNumber(customer.BALANCE, locale, true)} €
             </span>
           </div>
           <div className="h-[44px] border-b border-[rgb(238,240,243)] flex justify-between items-center">
@@ -87,7 +88,7 @@ export default function CancelOrderModalClient({
               {t("Refund from order")} #{order.ID}
             </span>
             <span className="text-14 font-medium">
-              + {formatNumber(order.PRICE + order.EXTRAS_PRICE, lang, true)} €
+              + {formatNumber(order.PRICE + order.EXTRAS_PRICE, locale, true)} €
             </span>
           </div>
           <div className="min-h-[44px] mt-[10px] flex justify-between items-center">
@@ -97,8 +98,8 @@ export default function CancelOrderModalClient({
             <span className="text-20 font-semibold">
               {formatNumber(
                 order.PRICE + order.EXTRAS_PRICE + customer.BALANCE,
-                lang,
-                true
+                locale,
+                true,
               )}{" "}
               €
             </span>
@@ -108,7 +109,7 @@ export default function CancelOrderModalClient({
 
       <div className="mt-[20px] text-14 text-content">
         {t(
-          "After cancellation you can withdraw your balance at any time to your bank account!"
+          "After cancellation you can withdraw your balance at any time to your bank account!",
         )}
       </div>
     </Modal>

@@ -1,5 +1,6 @@
 import { useRouter } from "@/i18n/routing"
 import { useEffect, useState } from "react"
+import { useSearchParams } from "next/navigation"
 
 import { IProduct } from "@/types/product"
 
@@ -31,6 +32,7 @@ export default function ProductsView({
   const { t, lang } = useTranslation("global")
   const router = useRouter()
   const pathname = usePathname()
+  const searchParams = useSearchParams()
   const { customer, updateCart } = useShared()
 
   const [initialRender, setInitialRender] = useState(true)
@@ -114,14 +116,12 @@ export default function ProductsView({
 
     if (search) {
       dataToSend.search = search
-    } else if (!!router.query?.search) {
-      // @ts-ignore
-      dataToSend.search = router.query?.search
+    } else if (searchParams.get("search")) {
+      dataToSend.search = searchParams.get("search") || ""
     }
 
-    if (!!router.query?.page) {
-      // @ts-ignore
-      dataToSend.page = router.query?.page
+    if (searchParams.get("page")) {
+      dataToSend.page = Number(searchParams.get("page")) || page
     } else if (page) {
       dataToSend.page = page
     }
@@ -222,12 +222,11 @@ export default function ProductsView({
   //
 
   useEffect(() => {
-    let { page }: any = router.query
-
-    if (!!page) {
-      setPage(+page)
+    const pageParam = searchParams.get("page")
+    if (pageParam) {
+      setPage(Number(pageParam))
     }
-  }, [router.query])
+  }, [searchParams])
 
   // Set Session --->
   useEffect(() => {

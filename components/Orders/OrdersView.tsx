@@ -9,6 +9,7 @@ import Axios from "@/utils/axios";
 import { formatCommas } from "@/utils/functions";
 import { message } from "antd";
 import { useTranslations,useLocale } from "next-intl";
+import { useSearchParams } from "next/navigation";
 
 import NewOrdersTable from "../Tables/NewOrdersTable";
 import GenerateProjectReportModal from "../Modals/Others/GenerateProjectReportModal";
@@ -21,6 +22,7 @@ interface OrdersViewProps {
 export default function OrdersView({ project = "" }: OrdersViewProps) {
   const t = useTranslations("Orders");
   const router = useRouter();
+  const searchParams = useSearchParams();
 
   // orders
   const [orders, setOrders] = useState<IOrdersList>([]);
@@ -64,9 +66,9 @@ export default function OrdersView({ project = "" }: OrdersViewProps) {
       dateFilter,
     };
 
-    if (!!router.query?.search) {
-      // @ts-ignore
-      dataToSend.search = router.query.search;
+    const searchParam = searchParams.get("search");
+    if (searchParam) {
+      dataToSend.search = searchParam;
     }
 
     let { data, error, count } = await Axios.post(

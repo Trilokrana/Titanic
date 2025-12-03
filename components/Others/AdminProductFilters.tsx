@@ -12,6 +12,7 @@ import { InputNumber, Popover, Slider } from "antd"
 import { cn } from "@/utils/cn";
 import  { useTranslations } from "next-intl"
 import { useRouter } from "@/i18n/routing"
+import { useSearchParams } from "next/navigation"
 import React, { useEffect, useState } from "react"
 import FilterDropdown from "../Customized/FilterDropdown"
 import SearchInput from "../Customized/SearchInput"
@@ -56,6 +57,7 @@ export default function AdminProductFilters({
 }: AdminProductFiltersProps) {
   const { t } = useTranslation("global")
   const router = useRouter()
+  const searchParams = useSearchParams()
 
   const [filtersLoading, setFiltersLoading] = useState(true)
 
@@ -192,14 +194,13 @@ export default function AdminProductFilters({
   }
 
   useEffect(() => {
-    let { search }: any = router.query
+    const search = searchParams.get("search")
 
-    if (!!search) {
+    if (search) {
       onSearch(search)
       setSearchVal(search)
-      // router.replace(router.pathname);
     }
-  }, [router.query])
+  }, [searchParams, onSearch])
 
   useEffect(() => {
     if (!filtersLoading) {

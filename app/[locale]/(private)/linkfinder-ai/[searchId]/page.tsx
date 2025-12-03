@@ -1,6 +1,10 @@
 import SearchId from "./data";
 
-export default function SearchIdPage() {
-  return <SearchId params={{
-    searchId: ""}}/>
+export default async function SearchIdPage({
+  params,
+}: {
+  params: Promise<{ searchId: string }>;
+}) {
+  const { searchId } = await params;
+  return <SearchId params={{ searchId }} />;
 }

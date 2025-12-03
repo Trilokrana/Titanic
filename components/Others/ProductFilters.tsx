@@ -8,6 +8,7 @@ import { resetFilter } from "@/utils/functions"
 import { Collapse, InputNumber, Space } from "antd"
 import  { useTranslations } from "next-intl"
 import { useRouter } from "@/i18n/routing"
+import { useSearchParams } from "next/navigation"
 import React, { useEffect, useState } from "react"
 import styled from "styled-components"
 import Button from "../Customized/Button"
@@ -79,6 +80,7 @@ export default function ProductFilters({
 }: ProductFiltersProps) {
   const { t } = useTranslation("global")
   const router = useRouter()
+  const searchParams = useSearchParams()
 
   const [filtersLoading, setFiltersLoading] = useState(true)
 
@@ -230,14 +232,13 @@ export default function ProductFilters({
   }
 
   useEffect(() => {
-    let { search }: any = router.query
+    const search = searchParams.get("search")
 
-    if (!!search) {
+    if (search) {
       onSearch(search)
       setSearchVal(search)
-      // router.replace(router.pathname);
     }
-  }, [router.query])
+  }, [searchParams, onSearch])
 
   useEffect(() => {
     if (!filtersLoading) {

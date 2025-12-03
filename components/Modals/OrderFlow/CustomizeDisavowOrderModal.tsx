@@ -4,7 +4,7 @@ import supabase from "@/utils/supabase";
 import { cn } from "@/utils/cn";
 import { Checkbox, ModalProps } from "flowbite-react";
 import { ErrorMessage, Field, Form, Formik } from "formik";
-import { useLocale, useTranslations }  from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import styled from "styled-components";
 import FormButton from "../../Customized/FormButton";
@@ -32,7 +32,8 @@ export default function CustomizeDisavowOrderModal({
   onCustomizeComplete,
   ...props
 }: CustomizeDisavowOrderModalProps) {
-  const { t, lang } = useTranslation("global");
+  const t = useTranslations("global");
+  const locale = useLocale();
   const [uploadTextContent, setUploadTextContent] = useState(false);
   const [files, setFiles] = useState<UploadFile[]>([] as UploadFile[]);
 
@@ -86,7 +87,7 @@ export default function CustomizeDisavowOrderModal({
               {
                 cacheControl: "3600",
                 upsert: true,
-              }
+              },
             );
 
           if (!!error) {
@@ -111,12 +112,12 @@ export default function CustomizeDisavowOrderModal({
 
   const handleSubmit = async (
     { A_DDITIONAL_INFORMATION, UPLOAD_FILE, DOMAIN, ...values }: any,
-    { resetForm }: any
+    { resetForm }: any,
   ) => {
     let FILES = await handleUploadFiles();
 
     let dataToSend = {
-      lang,
+      lang: locale,
       ORDER_ID: order.ID,
       ...values,
       DOMAIN: DOMAIN?.trim(),
@@ -130,7 +131,7 @@ export default function CustomizeDisavowOrderModal({
 
     let respOrder = await Axios.post(
       "/api/v2/disavow/customize",
-      dataToSend
+      dataToSend,
     ).then((res) => res.data);
 
     if (!!!respOrder?.ID) {
@@ -161,7 +162,7 @@ export default function CustomizeDisavowOrderModal({
           </button>
         </header>
 
-        <hr className="h-[1px] mt-6 border-outline-2" />
+        <hr className="h-px mt-6 border-outline-2" />
 
         <Formik
           initialValues={{
@@ -190,18 +191,13 @@ export default function CustomizeDisavowOrderModal({
                       "h-[44px] cursor-pointer flex justify-between items-center border border-gray-200 rounded-md text-[13px] px-[16px] text-[#667085] transition-all",
                       {
                         "opacity-60": uploadTextContent,
-                      }
+                      },
                     )}
                   >
                     <span>Let us fetch it</span>
                     <Checkbox
                       checked={!uploadTextContent}
-                      className="bg-white"
-                      theme={{
-                        root: {
-                          base: "h-[14px] w-[14px] rounded border border-gray-300 bg-gray-100 focus:ring-0 focus:ring-offset-0 text-primary",
-                        },
-                      }}
+                      className="h-[14px] w-[14px] rounded border border-gray-300 bg-white focus:ring-0 focus:ring-offset-0 text-primary"
                     />
                   </div>
                   <div
@@ -213,7 +209,7 @@ export default function CustomizeDisavowOrderModal({
                       "h-[44px] cursor-pointer flex justify-between items-center border border-gray-200 rounded-md text-[13px] px-[16px] text-[#667085] transition-all",
                       {
                         "opacity-60": !uploadTextContent,
-                      }
+                      },
                     )}
                   >
                     <span>{t("Upload your own file")}</span>
@@ -223,12 +219,7 @@ export default function CustomizeDisavowOrderModal({
                       onChange={(e) =>
                         setFieldValue("UPLOAD_FILE", e.target.checked)
                       }
-                      className="bg-white"
-                      theme={{
-                        root: {
-                          base: "h-[14px] w-[14px] rounded border border-gray-300 bg-gray-100 focus:ring-0 focus:ring-offset-0 text-primary",
-                        },
-                      }}
+                      className="h-[14px] w-[14px] rounded border border-gray-300 bg-white focus:ring-0 focus:ring-offset-0 text-primary"
                     />
                   </div>
                 </div>
@@ -317,9 +308,9 @@ export default function CustomizeDisavowOrderModal({
                   id="DOMAIN"
                   name="DOMAIN"
                   placeholder={t(
-                    "For which domain should the Disavow file be created?"
+                    "For which domain should the Disavow file be created?",
                   )}
-                  className="h-[44px] px-[14px] w-full rounded-lg border border-1 border-outline-2 text-[15px] text-gray-500 focus:border-gray-500"
+                  className="h-[44px] px-[14px] w-full rounded-lg border border-outline-2 text-[15px] text-gray-500 focus:border-gray-500"
                 />
                 <ErrorMessage
                   render={(m) => (
@@ -346,7 +337,7 @@ export default function CustomizeDisavowOrderModal({
                   id="A_DDITIONAL_INFORMATION"
                   name="A_DDITIONAL_INFORMATION"
                   placeholder={t("Do you have any wishes or comments to add?")}
-                  className="min-h-[44px] px-[14px] w-full rounded-lg border border-1 border-outline-2 text-[15px] text-gray-500 focus:border-gray-500"
+                  className="min-h-[44px] px-[14px] w-full rounded-lg border border-outline-2 text-[15px] text-gray-500 focus:border-gray-500"
                 />
                 <ErrorMessage
                   render={(m) => (

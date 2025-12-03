@@ -15,9 +15,9 @@ import Axios from "@/utils/axios";
 import { generateArr } from "@/utils/functions";
 import { Collapse, Input, message, Spin } from "antd";
 import { cn } from "@/utils/cn";
-import { Checkbox } from "flowbite-react";
+import { Checkbox, Spinner } from "flowbite-react";
 import { ErrorMessage, Field, FieldArray, Form, Formik } from "formik";
-import { useLocale, useTranslations }  from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { Button, Tag, Tooltip } from "antd";
 import Show from "@/components/Others/Show";
@@ -51,8 +51,8 @@ export default function LinkPackageOrderModal({
   // State for per-fulfillment publication scheduling
   const [chooseDueOnArr, setChooseDueOnArr] = useState<boolean[]>([]);
   const [dateValueArr, setDateValueArr] = useState<any[]>([]);
-  const { t, lang } = useTranslation("global");
-  const general = useTranslation("global");
+  const t = useTranslations("global");
+  const general = useTranslations("global");
   const [loading, setLoading] = useState(true);
   const [initialValue, setInitialValue] = useState<DetailObject[]>([]);
   const [collapseActive, setCollapseActive] = useState("");
@@ -159,7 +159,7 @@ export default function LinkPackageOrderModal({
       // ✅ Send Bulk API Request
       let bulkResponse = await Axios.post(
         "/api/v2/orders/customize-bulk",
-        bulkOrders
+        bulkOrders,
       );
 
       if (
@@ -211,12 +211,12 @@ export default function LinkPackageOrderModal({
       setDateValueArr(Array(Number(order.BACKLINKS_COUNT)).fill(null));
 
       setIsActiveAiAnchorInputArr(
-        Array(Number(order.BACKLINKS_COUNT)).fill(false)
+        Array(Number(order.BACKLINKS_COUNT)).fill(false),
       );
       setAiAnchorKeywordArr(Array(Number(order.BACKLINKS_COUNT)).fill(""));
       setAiAnchorTextsArr(Array(Number(order.BACKLINKS_COUNT)).fill([]));
       setIsGeneratingAnchorTextArr(
-        Array(Number(order.BACKLINKS_COUNT)).fill(false)
+        Array(Number(order.BACKLINKS_COUNT)).fill(false),
       );
     }
   }, [loading, order]);
@@ -318,8 +318,8 @@ export default function LinkPackageOrderModal({
                                 className="h-11 px-3.5 w-full rounded-lg border border-outline-2 text-[15px] text-gray-500 focus:border-gray-500"
                                 suffix={
                                   <CustomTooltip
-                                    content={general.t(
-                                      "Which URL do you want your backlink to link to?"
+                                    content={general(
+                                      "Which URL do you want your backlink to link to?",
                                     )}
                                   >
                                     <InfoCircleIcon />
@@ -352,8 +352,8 @@ export default function LinkPackageOrderModal({
                                   placeholder={`${t("Anchor text")}*`}
                                   suffix={
                                     <CustomTooltip
-                                      content={general.t(
-                                        "What should the linked keyword be?"
+                                      content={general(
+                                        "What should the linked keyword be?",
                                       )}
                                     >
                                       <InfoCircleIcon />
@@ -366,7 +366,7 @@ export default function LinkPackageOrderModal({
                                         values.FULFILLMENTS[index]
                                           .ANCHOR_TEXT ===
                                         t("Let linkbroker choose anchor text"),
-                                    }
+                                    },
                                   )}
                                 />
                               </Show>
@@ -397,7 +397,7 @@ export default function LinkPackageOrderModal({
                                         generateAnchor(
                                           values?.FULFILLMENTS[index]
                                             ?.TARGET_LINK,
-                                          index
+                                          index,
                                         );
                                       }
                                     }}
@@ -409,7 +409,7 @@ export default function LinkPackageOrderModal({
                                       generateAnchor(
                                         values?.FULFILLMENTS[index]
                                           ?.TARGET_LINK,
-                                        index
+                                        index,
                                       )
                                     }
                                     disabled={isGeneratingAnchorTextArr[index]}
@@ -475,7 +475,7 @@ export default function LinkPackageOrderModal({
                                 >
                                   <AiGenerateIcon
                                     className={cn(
-                                      "h-[18px] mr-3 stroke-[#3D50EA]"
+                                      "h-[18px] mr-3 stroke-[#3D50EA]",
                                     )}
                                   />
                                   <AiBadgeIcon className="absolute right-[6px] top-[6px]" />
@@ -495,18 +495,18 @@ export default function LinkPackageOrderModal({
                                     onChange={() =>
                                       setFieldValue(
                                         `FULFILLMENTS.${index}.ANCHOR_TEXT`,
-                                        item
+                                        item,
                                       )
                                     }
                                     className={cn(
                                       values.FULFILLMENTS[index]
                                         ?.ANCHOR_TEXT !== item &&
-                                        "bg-[#E9F4FE] text-[#0F48BA] font-medium"
+                                        "bg-[#E9F4FE] text-[#0F48BA] font-medium",
                                     )}
                                     onClick={() =>
                                       setFieldValue(
                                         `FULFILLMENTS.${index}.ANCHOR_TEXT`,
-                                        item
+                                        item,
                                       )
                                     }
                                   >
@@ -534,21 +534,16 @@ export default function LinkPackageOrderModal({
                                   if (checked) {
                                     setFieldValue(
                                       `FULFILLMENTS.${index}.ANCHOR_TEXT`,
-                                      t("Let linkbroker choose anchor text")
+                                      t("Let linkbroker choose anchor text"),
                                     );
                                   } else {
                                     setFieldValue(
                                       `FULFILLMENTS.${index}.ANCHOR_TEXT`,
-                                      ""
+                                      "",
                                     );
                                   }
                                 }}
-                                className="bg-white"
-                                theme={{
-                                  root: {
-                                    base: "mt-0.5 h-[16px] w-[16px] rounded border border-gray-300 bg-gray-100 focus:ring-0 focus:ring-offset-0 text-primary",
-                                  },
-                                }}
+                                className="bg-white mt-0.5 h-[16px] w-[16px] rounded border border-gray-300 bg-gray-100 focus:ring-0 focus:ring-offset-0 text-primary"
                               />
 
                               <span className="text-[13px] text-[#667085]">
@@ -562,7 +557,7 @@ export default function LinkPackageOrderModal({
                                 id="A_DDITIONAL_INFORMATION"
                                 name={`FULFILLMENTS.${index}.A_DDITIONAL_INFORMATION`}
                                 placeholder={t(
-                                  "Do you have any wishes or comments to add?"
+                                  "Do you have any wishes or comments to add?",
                                 )}
                                 className="min-h-11 px-3.5 w-full rounded-lg border border-outline-1 text-[15px] text-gray-500"
                               />
@@ -594,25 +589,20 @@ export default function LinkPackageOrderModal({
 
                                     setFieldValue(
                                       `FULFILLMENTS.${index}.DUE_ON`,
-                                      "today"
+                                      "today",
                                     );
                                   }}
                                   className={cn(
                                     "h-11 cursor-pointer flex justify-between items-center border border-gray-200 rounded-md text-[13px] px-4 text-[#667085] transition-all",
                                     {
                                       "opacity-60": chooseDueOnArr[index],
-                                    }
+                                    },
                                   )}
                                 >
                                   <span>{t("As soon as possible")}</span>
                                   <Checkbox
                                     checked={!chooseDueOnArr[index]}
-                                    className="bg-white"
-                                    theme={{
-                                      root: {
-                                        base: "h-[14px] w-[14px] rounded border border-gray-300 bg-gray-100 focus:ring-0 focus:ring-offset-0 text-primary",
-                                      },
-                                    }}
+                                    className="bg-white h-[14px] w-[14px] rounded border border-gray-300 bg-gray-100 focus:ring-0 focus:ring-offset-0 text-primary"
                                   />
                                 </div>
                                 <div>
@@ -628,7 +618,7 @@ export default function LinkPackageOrderModal({
                                       ) {
                                         setFieldValue(
                                           `FULFILLMENTS.${index}.DUE_ON`,
-                                          ""
+                                          "",
                                         );
                                       }
 
@@ -638,7 +628,7 @@ export default function LinkPackageOrderModal({
                                         .click();
                                     }}
                                     className={cn(
-                                      "h-11 cursor-pointer flex justify-between items-center border border-gray-200 rounded-md text-[13px] px-4 text-[#667085] transition-all"
+                                      "h-11 cursor-pointer flex justify-between items-center border border-gray-200 rounded-md text-[13px] px-4 text-[#667085] transition-all",
                                     )}
                                   >
                                     <div
@@ -663,7 +653,7 @@ export default function LinkPackageOrderModal({
 
                                             setFieldValue(
                                               `FULFILLMENTS.${index}.DUE_ON`,
-                                              val.startDate
+                                              val.startDate,
                                             );
                                             let chooseArr = [...chooseDueOnArr];
                                             chooseArr[index] = true;
@@ -676,7 +666,7 @@ export default function LinkPackageOrderModal({
                                           {
                                             "opacity-60":
                                               !chooseDueOnArr[index],
-                                          }
+                                          },
                                         )}
                                         containerClassName="relative w-full text-gray-700 picker-container"
                                         toggleIcon={() => <></>}
@@ -685,12 +675,7 @@ export default function LinkPackageOrderModal({
                                     </div>
                                     <Checkbox
                                       checked={chooseDueOnArr[index]}
-                                      className="bg-white"
-                                      theme={{
-                                        root: {
-                                          base: "h-[14px] w-[14px] rounded border border-gray-300 bg-gray-100 focus:ring-0 focus:ring-offset-0 text-primary",
-                                        },
-                                      }}
+                                      className="bg-white h-[14px] w-[14px] rounded border border-gray-300 bg-gray-100 focus:ring-0 focus:ring-offset-0 text-primary"
                                     />
                                   </div>
                                   <ErrorMessage
@@ -713,11 +698,7 @@ export default function LinkPackageOrderModal({
                   )}
                 />
 
-                <div
-                  className={cn(
-                    "mt-5 w-full grid grid-cols-2 gap-3 px-4"
-                  )}
-                >
+                <div className={cn("mt-5 w-full grid grid-cols-2 gap-3 px-4")}>
                   <button
                     type="button"
                     disabled={isSubmitting}

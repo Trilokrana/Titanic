@@ -2,6 +2,7 @@ import { IFilter, IFilterOpts } from "@/types/filter"
 import { resetFilter } from "@/utils/functions"
 import { TrashIcon } from "@heroicons/react/24/outline"
 import { useRouter } from "@/i18n/routing"
+import { useSearchParams } from "next/navigation"
 import React, { useEffect, useState } from "react"
 import FilterDropdown from "../Customized/FilterDropdown"
 import { TrashButton } from "./CustomHovers"
@@ -32,6 +33,7 @@ export default function CustomersFilters({
   onColFilterChange
 }: CustomersFiltersProps) {
   const router = useRouter()
+  const searchParams = useSearchParams()
 
   const { internalUser } = useShared()
 
@@ -236,12 +238,12 @@ export default function CustomersFilters({
   }, [startDate, endDate])
 
   useEffect(() => {
-    if (!!router.query.search) {
-      let { search }: any = router.query
+    const search = searchParams.get("search")
+    if (search) {
       setSearchVal(search)
       onSearch(search)
     }
-  }, [router.query])
+  }, [searchParams, onSearch])
 
   return (
     <div className="flex items-center justify-between gap-3 px-6 pb-6 font-medium text-[#6b7280]">

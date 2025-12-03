@@ -1,5 +1,6 @@
 import { Spinner } from "flowbite-react"
 import { useRouter } from "@/i18n/routing"
+import { useSearchParams } from "next/navigation"
 import { useEffect, useState } from "react"
 
 import { IProduct } from "@/types/product"
@@ -27,6 +28,7 @@ export default function AdminProductsView({
   setRefreshProducts
 }: AdminProductsViewProsp) {
   const router = useRouter()
+  const searchParams = useSearchParams()
 
   // general
   const [loading, setLoading] = useState(true)
@@ -88,9 +90,8 @@ export default function AdminProductsView({
 
     if (search) {
       dataToSend.search = search
-    } else if (!!router.query?.search) {
-      // @ts-ignore
-      dataToSend.search = router.query?.search
+    } else if (searchParams.get("search")) {
+      dataToSend.search = searchParams.get("search") || ""
     }
 
     let { data, error, count } = await Axios.post("/api/admin/get-products", dataToSend).then(

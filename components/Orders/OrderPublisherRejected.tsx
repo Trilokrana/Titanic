@@ -23,7 +23,6 @@ import {
 import { loadStripe } from "@stripe/stripe-js";
 import { Checkbox, Collapse, Grid, message } from "antd";
 import clsx from "clsx";
-import Trans from "next-translate/Trans";
 import { useTranslations,useLocale } from "next-intl";
 import { Link } from "@/i18n/routing";
 import { useEffect, useState } from "react";
@@ -453,11 +452,9 @@ export default function OrderPublisherRejected({
                   )}
                   <br />
                   <br />
-                  <Trans
-                    ns="global"
-                    i18nKey="If you would like to <0>request alternatives</0> or if you wish to <0>cancel the order,</0> you can do so here."
-                    components={[<span className="font-semibold" />]}
-                  />
+                  {t.rich("If you would like to <0>request alternatives</0> or if you wish to <0>cancel the order,</0> you can do so here.", {
+                    0: (chunks) => <span className="font-semibold">{chunks}</span>
+                  })}
                 </div>
 
                 {showKeywordInput ? (

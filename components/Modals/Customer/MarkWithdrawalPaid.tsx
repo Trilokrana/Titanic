@@ -2,14 +2,15 @@ import { IOrder } from "@/types/order";
 import Axios from "@/utils/axios";
 import { message } from "antd";
 import { cn } from "@/utils/cn";
-import { Modal, ModalProps } from "flowbite-react";
 import { useEffect, useState } from "react";
 import FormButton from "../../Customized/FormButton";
 import PopupModal from "../Others/PopupModal";
 
-interface MarkWithdrawalPaidProps extends ModalProps {
+interface MarkWithdrawalPaidProps {
   order: IOrder;
   onDone: (order: IOrder) => void;
+  show?: boolean;
+  onClose?: () => void;
 }
 export default function MarkWithdrawalPaid({
   order,
@@ -63,9 +64,7 @@ export default function MarkWithdrawalPaid({
       onClose={props.onClose}
       className="max-w-[400px!important]"
       noDivider
-      header={
-        <div className={cn("text-18 font-semibold ")}>Proceed Order</div>
-      }
+      header={<div className={cn("text-18 font-semibold ")}>Proceed Order</div>}
     >
       <div className="mt-5 text-14 text-gray-600">
         Are you sure you want to proceed order? Only proceed order if Publisher
@@ -90,20 +89,5 @@ export default function MarkWithdrawalPaid({
         </FormButton>
       </div>
     </PopupModal>
-  );
-
-  return (
-    <Modal
-      {...props}
-      theme={{
-        content: {
-          base: cn("w-full max-w-[400px]"),
-        },
-      }}
-    >
-      <Modal.Header className="pb-0 pt-5 px-5 border-b-0"></Modal.Header>
-
-      <Modal.Body className="pt-5 px-5"> </Modal.Body>
-    </Modal>
   );
 }

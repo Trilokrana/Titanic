@@ -8,6 +8,7 @@ import Axios from "@/utils/axios";
 import { formatCommas } from "@/utils/functions";
 import { message } from "antd";
 import { useTranslations } from "next-intl";
+import { useSearchParams } from "next/navigation";
 
 import ContentSubTable from "../Tables/ContentSubTable";
 import ContentSubFilters from "./ContentSubFilters";
@@ -20,6 +21,7 @@ interface ContentSubsViewProps {
 export default function ContentSubsView({ project }: ContentSubsViewProps) {
   const t = useTranslations("Orders");
   const router = useRouter();
+  const searchParams = useSearchParams();
 
   // orders
   const [orders, setOrders] = useState<IContentSubscription[]>([]);
@@ -58,9 +60,9 @@ export default function ContentSubsView({ project }: ContentSubsViewProps) {
       dateFilter,
     };
 
-    if (!!router.query?.search) {
-      // @ts-ignore
-      dataToSend.search = router.query.search;
+    const searchParam = searchParams.get("search");
+    if (searchParam) {
+      dataToSend.search = searchParam;
     }
 
     let { data, error, count } = await Axios.post(

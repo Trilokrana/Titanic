@@ -16,7 +16,7 @@ import { cn } from "@/utils/cn";
 import { Input, message } from "antd";
 import { generateArr } from "@/utils/functions";
 import DrawerModal from "../Others/DrawerModal";
-import { useLocale, useTranslations }  from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 
 interface ForumlinksOrderModalProps extends ModalProps {
   order: IOrder;
@@ -28,13 +28,14 @@ export default function ForumlinksOrderModal({
   onCustomizeComplete,
   ...props
 }: ForumlinksOrderModalProps) {
-  const { t, lang } = useTranslation("global");
+  const t = useTranslations("global");
+  const locale = useLocale();
   const [loading, setLoading] = useState(true);
   const [initialValue, setInitialValue] = useState<string[]>([]);
 
   const handleSubmit = async (
     { DETAILS, ...values }: any,
-    { resetForm }: any
+    { resetForm }: any,
   ) => {
     for (let i = 0; i < DETAILS.length; i++) {
       if (order.DETAILS.length > i || !DETAILS[i].length) {
@@ -44,7 +45,7 @@ export default function ForumlinksOrderModal({
       const detail = DETAILS[i];
 
       let dataToSend = {
-        lang,
+        lang: locale,
         ID: order.ID,
         TARGET_LINK: detail?.trim(),
         IS_FORENLINK: true,
@@ -174,7 +175,7 @@ export default function ForumlinksOrderModal({
 
                 <div
                   className={cn(
-                    "mt-5 w-full grid grid-cols-2 gap-3 absolute bottom-10 left-0 right-0 px-10"
+                    "mt-5 w-full grid grid-cols-2 gap-3 absolute bottom-10 left-0 right-0 px-10",
                   )}
                 >
                   <button

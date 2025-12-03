@@ -3,7 +3,6 @@
 import React, { useEffect, useState } from "react";
 import moment from "moment-timezone";
 import { useLocale, useTranslations } from "next-intl";
-//import useTranslation from "next-translate/useTranslation";
 
 const BLACK_WEEK_START = moment.tz(
   "2025-11-24T00:00:00",
