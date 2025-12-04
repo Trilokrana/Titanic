@@ -105,7 +105,7 @@
 .dark {
   --background: #0c111d;
   --foreground: rgba(255, 255, 255, 0.85);
-  --color-primary: rgb(62 79 234);
+  --color-primary: #e1ff00;
   --color-secondary: rgb(12 17 29);
   --color-content: rgba(255, 255, 255, 0.85);
   --color-border-1: rgba(31, 36, 47);
