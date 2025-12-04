@@ -122,14 +122,15 @@ export default function TwoFactorAuth() {
   }, [internalUser.MFA_ENROLLED]);
 
   useEffect(() => {
-    if (user?.isAdmin || user?.isSuperAdmin) {
-      router.push("/admin/customers");
-    } else if (user?.user_metadata?.internal_account != true) {
-      router.push("/dashboard");
-    } else if (user?.user_metadata?.internal_account == true) {
-      verifyTrustedMfa();
-    }
+    // if (user?.isAdmin || user?.isSuperAdmin) {
+    //   router.push("/admin/customers");
+    // } else if (user?.user_metadata?.internal_account != true) {
+    //   router.push("/dashboard");
+    // } else if (user?.user_metadata?.internal_account == true) {
+    //   verifyTrustedMfa();
+    // }
   }, [user]);
+  console.log({ user });
 
   if (!qrDone) {
     return (
@@ -138,14 +139,17 @@ export default function TwoFactorAuth() {
           <UserIcon2 className="h-[28px] w-[28px]" />
         </div>
 
-        <div className="text-content mt-8 text-center text-[30px] leading-[38px] font-semibold">
+        <div className="mt-8 text-center text-[30px] leading-[38px] font-semibold">
           {t("Setup 2FA")}
         </div>
-        <div className="text-16 text-content mt-3 mb-8 text-center leading-24">
+        <div className="text-16 mt-3 mb-8 text-center leading-24">
           {t("Scan the below QR code from your Authenticator App")}
         </div>
 
-        <QRCode status={qrLoading ? "loading" : undefined} value={qrCode} />
+        <QRCode
+          status={qrLoading ? "loading" : undefined}
+          value={qrCode || "loading"}
+        />
         {qrCode?.length ? (
           <div className="mt-3 flex items-center gap-[8px]">
             <Button
@@ -178,10 +182,10 @@ export default function TwoFactorAuth() {
         <UserIcon2 className="h-[28px] w-[28px]" />
       </div>
 
-      <div className="text-content mt-8 text-center text-[30px] leading-[38px] font-semibold">
+      <div className="text-gray-700 mt-8 text-center text-[30px] leading-[38px] font-semibold">
         {t("Two Factor Authentication")}
       </div>
-      <div className="text-16 text-content mt-3 mb-8 text-center leading-24">
+      <div className="text-16 text-gray-700 mt-3 mb-8 text-center leading-24">
         {t("Enter the TOTP from your Authenticator App")}
       </div>
 

@@ -2341,5 +2341,19 @@
     "TOTP": "TOTP",
     "Trust this device for 7 days": "Diesem Gerät für 7 Tage vertrauen",
     "logoutTrustInfo": "Wenn du dich manuell abmeldest, wird dieses Vertrauen entfernt."
+  },
+  "LinkfinderAiHistory": {
+    "SEARCH_HISTORY_TITLE": "Aktuelle Projekte",
+    "SEARCH_BY_KEYWORD_PLACEHOLDER": "Suche nach Keyword",
+    "FILTER_BY_PROJECT_PLACEHOLDER": "Nach Projekt filterns",
+    "NO_RESULTS": "Keine Ergebnisse",
+    "KEYWORD_PROJECT_COLUMN": "Keyword/Project",
+    "NO_MATCHING_QUERIES": "Wir konnten keine passenden Suchanfragen finden.",
+    "AVERAGE_DR_INFO": "Das Domain Rating (ahrefs.com) ist eine Metrik, die beschreibt, wie stark das Linkprofil einer Website ist. Je höher, desto besser. Hier wird dir das durchschnittliche Domain Rating der TOP 10 Google-Suchergebnisse angezeigt.",
+    "REFERRING_DOMAINS_INFO": "Referring Domains sind Domains, die auf eine andere Domain/Website verweisen. Dieser Wert zeigt an, wie viele Referring Domains deine Konkurrenz im Durchschnitt hat.",
+    "PUBLISHERS_INFO": "Publisher sind Websites und Portale auf denen du deine Backlinks buchen kannst. Hier wird dir die Anzahl der verfügbaren Publisher zur jeweiligen Suche angezeigt.",
+    "AVERAGE_DR_TITLE": "⌀ DR",
+    "AVERAGE_RD_TITLE": "⌀ RD",
+    "PUBLISHER_TITLE": "Publisher"
   }
 }

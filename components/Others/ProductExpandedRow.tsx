@@ -1,5 +1,5 @@
 import { Collapse, message, Spin, Tag, Tooltip } from "antd";
-import { useLocale, useTranslations }  from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import React, { useEffect, useState } from "react";
 import {
   AhrefIcon2,
@@ -60,7 +60,7 @@ export default function ProductExpandedRow({
     project: any;
   };
 }) {
-  const  t = useTranslations("global");
+  const t = useTranslations("global");
   const lang = useLocale();
   const { customer, updateCart, cart, setCustomer } = useShared();
 
@@ -80,7 +80,7 @@ export default function ProductExpandedRow({
         return cart.ITEMS?.some((c) => c.PRODUCT === item.DOMAIN);
       }
     },
-    [cart.ITEMS, section]
+    [cart.ITEMS, section],
   );
 
   const handleToggleProjectFav = async (product: string) => {
@@ -88,7 +88,7 @@ export default function ProductExpandedRow({
 
     let isFavorite =
       customer?.PROJECT_FAVORITES?.find(
-        (i) => i.PROJECT === project
+        (i) => i.PROJECT === project,
       )?.PRODUCTS?.includes(product) ?? false;
 
     let dataToSend = {
@@ -289,8 +289,8 @@ export default function ProductExpandedRow({
                             : record.AVERAGE_DELIVERY_DAYS,
                       })
                     : !!record.IS_PRIME
-                    ? t("approx days", { days: 3 })
-                    : t("approx days", { days: 5 })}
+                      ? t("approx days", { days: 3 })
+                      : t("approx days", { days: 5 })}
                 </div>
               </div>
 
@@ -300,18 +300,15 @@ export default function ProductExpandedRow({
                   <div className="text-14 font-medium">{t("Link Type")}</div>
                 </div>
                 <div
-                  className={cn(
-                    "text-14 font-bold lowercase text-[#369F17]",
-                    {
-                      "!text-[#B54708]":
-                        section.startsWith("PR_") ||
-                        record.PRODUCT_LINK_TYPE == "NOFOLLOW",
-                    }
-                  )}
+                  className={cn("text-14 font-bold lowercase text-[#369F17]", {
+                    "!text-[#B54708]":
+                      section.startsWith("PR_") ||
+                      record.PRODUCT_LINK_TYPE == "NOFOLLOW",
+                  })}
                 >
                   {section.startsWith("PR_")
                     ? "nofollow"
-                    : record.PRODUCT_LINK_TYPE?.toLowerCase() ?? "dofollow"}
+                    : (record.PRODUCT_LINK_TYPE?.toLowerCase() ?? "dofollow")}
                 </div>
               </div>
 
@@ -542,19 +539,13 @@ export default function ProductExpandedRow({
                                 .join(", ")}
                             </div>
                             <Show IF={!!item.NEW_TAGS?.length}>
-                              <Tooltip
-                                title={item.NEW_TAGS}
-                                color="#475467"
-                                overlayInnerStyle={{
-                                  padding: "8px 12px",
-                                  color: "#FFFFFF",
-                                }}
-                              >
+                              <Tooltip title={item.NEW_TAGS} color="#475467">
                                 <Tag
                                   color="blue"
-                                  className="!rounded-xl !h-[18px] flex items-center"
+                                  style={{ justifyContent: "center" }}
+                                  className="!rounded-xl !h-[18px] px-[6px] flex items-center justify-center"
                                 >
-                                  <span className="text-10">
+                                  <span className="text-10 leading-none h-full">
                                     +{item.NEW_TAGS?.split(",").length}
                                   </span>
                                 </Tag>
@@ -574,7 +565,7 @@ export default function ProductExpandedRow({
                                       "border-0 h-[38px] min-w-[38px] text-[#475467] relative group rounded-md",
                                       {
                                         "!bg-[#369F1719]": isFav,
-                                      }
+                                      },
                                     )}
                                     icon={
                                       <>
@@ -597,7 +588,7 @@ export default function ProductExpandedRow({
                                 customer?.PROJECT_FAVORITES?.findIndex(
                                   (i) =>
                                     i.PROJECT === project &&
-                                    i.PRODUCTS?.includes(item?.DOMAIN)
+                                    i.PRODUCTS?.includes(item?.DOMAIN),
                                 ) > -1
                               }
                             >
@@ -625,7 +616,7 @@ export default function ProductExpandedRow({
                                 customer?.PROJECT_FAVORITES?.findIndex(
                                   (i) =>
                                     i.PROJECT === project &&
-                                    i.PRODUCTS?.includes(item?.DOMAIN)
+                                    i.PRODUCTS?.includes(item?.DOMAIN),
                                 ) === -1
                               }
                             >

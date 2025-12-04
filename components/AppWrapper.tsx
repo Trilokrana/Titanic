@@ -20,7 +20,7 @@ import {
 import { routes } from "@/utils/routes";
 import supabase from "@/utils/supabase";
 import { User } from "@supabase/supabase-js";
-import { ConfigProvider, message, theme } from "antd";
+import { App, ConfigProvider, theme } from "antd";
 import { usePathname } from "@/i18n/routing";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -41,6 +41,7 @@ function AppWrapper({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
+  const { message } = App.useApp();
 
   const [darkMode, setDarkMode] = useState(false);
   const [user, setUser] = useState<IUserSession | null>(null);
@@ -60,296 +61,306 @@ function AppWrapper({ children }: { children: React.ReactNode }) {
     useState(false);
 
   const fetchUser = async () => {
-    const { data } = await Axios.get("/api/mfa/check");
-    const trusted = data?.trusted;
+    try {
+      const { data: mfaData } = await Axios.get("/api/mfa/check");
+      const trusted = mfaData?.trusted;
 
-    // --- Auth session and MFA level ---
-    const session = await supabase.auth.getSession();
-    const aalLevel = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+      // --- Auth session and MFA level ---
+      const session = await supabase.auth.getSession();
+      const aalLevel = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
 
-    let _customer: ICustomer = {} as ICustomer;
-    let _internalUser: IInternalUser = {} as IInternalUser;
+      let _customer: ICustomer = {} as ICustomer;
+      let _internalUser: IInternalUser = {} as IInternalUser;
 
-    // --- Parallel fetch for both roles ---
-    if (session?.data?.session?.user) {
-      [_customer, _internalUser] = await Promise.all([
-        fetchCustomer(session.data.session.user),
-        fetchIntAccount(session.data.session.user),
-      ]);
-    }
-
-    // --- Extract key flags from fetched data ---
-    let {
-      isDeactivated,
-      isInternalAccount,
-      isInternalAccountClientMode,
-      passwordAdded,
-      personalInformationAdded,
-      industryAdded,
-      customerIsPublisher,
-      budgetAdded,
-      experienceAdded,
-      interestsAdded,
-      sourceAdded,
-      customerRegistered,
-    } = extractData(_customer, _internalUser, session.data?.session?.user);
-
-    console.log(isInternalAccountClientMode);
-
-    if (isInternalAccountClientMode) {
-      isInternalAccount = false;
-    }
-
-    // --- Handle Google work mail enforcement ---
-    if (
-      !passwordAdded &&
-      pathname !== "/sign-out" &&
-      session?.data?.session?.user?.identities?.some(
-        (i) => i.provider === "google",
-      )
-    ) {
-      const email = session.data.session.user.email;
-      if (nonWorkDomainsRegex.test(email as string)) {
-        await supabase.auth.signOut();
-        return router.replace(
-          "/register?errorType=non_work_email#error_description=Please+use+a+work+email!",
-        );
+      // --- Parallel fetch for both roles ---
+      if (session?.data?.session?.user) {
+        [_customer, _internalUser] = await Promise.all([
+          fetchCustomer(session.data.session.user),
+          fetchIntAccount(session.data.session.user),
+        ]);
       }
-      if (pathname !== "/choose-password") {
-        return router.push("/choose-password");
+
+      // --- Extract key flags from fetched data ---
+      let {
+        isDeactivated,
+        isInternalAccount,
+        isInternalAccountClientMode,
+        passwordAdded,
+        personalInformationAdded,
+        industryAdded,
+        customerIsPublisher,
+        budgetAdded,
+        experienceAdded,
+        interestsAdded,
+        sourceAdded,
+        customerRegistered,
+      } = extractData(_customer, _internalUser, session.data?.session?.user);
+
+      console.log(isInternalAccountClientMode);
+
+      if (isInternalAccountClientMode) {
+        isInternalAccount = false;
       }
-    }
 
-    // --- Setup redirect tracking ---
-    let redirectUrl: string | null = null;
-    const queryString = searchParams.toString();
-    const redirectFrom =
-      "?redirect=" +
-      encodeURIComponent(pathname) +
-      (queryString ? "&" + queryString : "");
-
-    // --- No session and protected route access ---
-    const needsAuth =
-      !session.data.session?.access_token &&
-      [
-        ...routes.protected,
-        ...routes.verify,
-        ...routes.mfa_auth,
-        ...routes.dashboard,
-        ...routes.admin,
-      ].some((route) => {
-        // Handle dynamic routes
-        if (route.includes("[")) {
-          const routePattern = route.replace(/\[.*?\]/g, "[^/]+");
-          const regex = new RegExp(`^${routePattern.replace(/\//g, "\\/")}$`);
-          return regex.test(pathname);
-        }
-        return pathname === route || pathname.startsWith(route + "/");
-      }) &&
-      !(
-        pathname.includes("#access_token") &&
-        containsAny(pathname, ["/reset-password", "/choose-password"])
-      );
-
-    if (needsAuth) {
-      redirectUrl = "/sign-in" + redirectFrom;
-    }
-
-    // --- MFA enforcement for admin routes ---
-    else if (
-      session.data.session?.access_token &&
-      aalLevel.data?.currentLevel !== "aal2" &&
-      routes.admin.some((route) => {
-        if (route.includes("[")) {
-          const routePattern = route.replace(/\[.*?\]/g, "[^/]+");
-          const regex = new RegExp(`^${routePattern.replace(/\//g, "\\/")}$`);
-          return regex.test(pathname);
-        }
-        return pathname === route || pathname.startsWith(route + "/");
-      }) &&
-      !containsAny(pathname, ["/two-factor-auth"])
-    ) {
-      try {
-        const { data } = await Axios.get("/api/mfa/check");
-        const trusted = data?.trusted;
-
-        if (!trusted) {
-          redirectUrl = "/two-factor-auth" + redirectFrom;
-        } else {
-          console.log("✅ Trusted MFA device — skipping TOTP for 7 days");
-        }
-      } catch (err) {
-        console.error("Error checking trusted MFA:", err);
-        redirectUrl = "/two-factor-auth" + redirectFrom;
-      }
-    }
-
-    // --- Post MFA redirect ---
-    else if (
-      session.data.session?.access_token &&
-      aalLevel.data?.currentLevel == "aal2" &&
-      routes.mfa_auth.includes(pathname)
-    ) {
-      redirectUrl = "/admin/customers";
-    }
-
-    // --- Main flow when user is logged in ---
-    else if (session.data.session) {
-      // clear token fragments
+      // --- Handle Google work mail enforcement ---
       if (
-        pathname.includes("#access_token") &&
-        containsAny(pathname, ["/reset-password", "/choose-password"])
-      ) {
-        router.replace(pathname.split("#")[0]);
-      }
-
-      // account deactivated
-      if (isDeactivated) {
-        setLoading(false);
-        return router.push("/account-deactivated");
-      }
-
-      // onboarding steps
-      if (
-        !isInternalAccount &&
-        (!passwordAdded ||
-          !personalInformationAdded ||
-          (!industryAdded && !customerRegistered) ||
-          (!budgetAdded && !customerRegistered && !customerIsPublisher) ||
-          (!interestsAdded && !customerRegistered && !customerIsPublisher) ||
-          (!sourceAdded && !customerRegistered && !customerIsPublisher) ||
-          routes.recovery.includes(pathname))
-      ) {
-        if (!passwordAdded) redirectUrl = "/choose-password";
-        else if (!personalInformationAdded)
-          redirectUrl = "/personal-information";
-        else if (!industryAdded && !customerRegistered)
-          redirectUrl = "/choose-industry";
-        else if (!budgetAdded && !customerRegistered && !customerIsPublisher)
-          redirectUrl = "/choose-budget";
-        else if (
-          !experienceAdded &&
-          !customerRegistered &&
-          !customerIsPublisher
+        !passwordAdded &&
+        pathname !== "/sign-out" &&
+        session?.data?.session?.user?.identities?.some(
+          (i) => i.provider === "google",
         )
-          redirectUrl = "/seo-experience";
-        else if (!interestsAdded && !customerRegistered && !customerIsPublisher)
-          redirectUrl = "/products-interest";
-        else if (!sourceAdded && !customerRegistered && !customerIsPublisher)
-          redirectUrl = "/referral-source";
-        else if (routes.recovery.includes(pathname)) redirectUrl = null;
-      } else {
-        // signed up but not activated
-        if (!isInternalAccount && _customer?.STATUS === "SIGNED_UP") {
-          redirectUrl = "/account-activation";
+      ) {
+        const email = session.data.session.user.email;
+        if (nonWorkDomainsRegex.test(email as string)) {
+          await supabase.auth.signOut();
+          return router.replace(
+            "/register?errorType=non_work_email#error_description=Please+use+a+work+email!",
+          );
+        }
+        if (pathname !== "/choose-password") {
+          return router.push("/choose-password");
+        }
+      }
+
+      // --- Setup redirect tracking ---
+      let redirectUrl: string | null = null;
+      const queryString = searchParams.toString();
+      const redirectFrom =
+        "?redirect=" +
+        encodeURIComponent(pathname) +
+        (queryString ? "&" + queryString : "");
+
+      // --- No session and protected route access ---
+      const needsAuth =
+        !session.data.session?.access_token &&
+        [
+          ...routes.protected,
+          ...routes.verify,
+          ...routes.mfa_auth,
+          ...routes.dashboard,
+          ...routes.admin,
+        ].some((route) => {
+          // Handle dynamic routes
+          if (route.includes("[")) {
+            const routePattern = route.replace(/\[.*?\]/g, "[^/]+");
+            const regex = new RegExp(`^${routePattern.replace(/\//g, "\\/")}$`);
+            return regex.test(pathname);
+          }
+          return pathname === route || pathname.startsWith(route + "/");
+        }) &&
+        !(
+          pathname.includes("#access_token") &&
+          containsAny(pathname, ["/reset-password", "/choose-password"])
+        );
+
+      if (needsAuth) {
+        redirectUrl = "/sign-in" + redirectFrom;
+      }
+
+      // --- MFA enforcement for admin routes ---
+      else if (
+        session.data.session?.access_token &&
+        aalLevel.data?.currentLevel !== "aal2" &&
+        routes.admin.some((route) => {
+          if (route.includes("[")) {
+            const routePattern = route.replace(/\[.*?\]/g, "[^/]+");
+            const regex = new RegExp(`^${routePattern.replace(/\//g, "\\/")}$`);
+            return regex.test(pathname);
+          }
+          return pathname === route || pathname.startsWith(route + "/");
+        }) &&
+        !containsAny(pathname, ["/two-factor-auth"])
+      ) {
+        try {
+          const { data } = await Axios.get("/api/mfa/check");
+          const trustedCheck = data?.trusted;
+
+          if (!trustedCheck) {
+            redirectUrl = "/two-factor-auth" + redirectFrom;
+          } else {
+            console.log("✅ Trusted MFA device — skipping TOTP for 7 days");
+          }
+        } catch (err) {
+          console.error("Error checking trusted MFA:", err);
+          redirectUrl = "/two-factor-auth" + redirectFrom;
+        }
+      }
+
+      // --- Post MFA redirect ---
+      else if (
+        session.data.session?.access_token &&
+        aalLevel.data?.currentLevel == "aal2" &&
+        routes.mfa_auth.includes(pathname)
+      ) {
+        redirectUrl = "/admin/customers";
+      }
+
+      // --- Main flow when user is logged in ---
+      else if (session.data.session) {
+        // clear token fragments
+        if (
+          pathname.includes("#access_token") &&
+          containsAny(pathname, ["/reset-password", "/choose-password"])
+        ) {
+          router.replace(pathname.split("#")[0]);
         }
 
-        // mobile device restriction
-        else if (
-          _customer?.STATUS !== "SIGNED_UP" &&
-          typeof window !== "undefined" &&
-          window?.innerWidth < 500
-        ) {
-          redirectUrl = "/desktop-only";
+        // account deactivated
+        if (isDeactivated) {
+          setLoading(false);
+          return router.push("/account-deactivated");
         }
 
-        // desktop recovery
-        else if (
-          _customer?.STATUS !== "SIGNED_UP" &&
-          typeof window !== "undefined" &&
-          window?.innerWidth >= 500 &&
-          pathname.startsWith("/desktop-only")
+        // onboarding steps
+        if (
+          !isInternalAccount &&
+          (!passwordAdded ||
+            !personalInformationAdded ||
+            (!industryAdded && !customerRegistered) ||
+            (!budgetAdded && !customerRegistered && !customerIsPublisher) ||
+            (!interestsAdded && !customerRegistered && !customerIsPublisher) ||
+            (!sourceAdded && !customerRegistered && !customerIsPublisher) ||
+            routes.recovery.includes(pathname))
         ) {
-          redirectUrl = "/dashboard";
-        }
+          if (!passwordAdded) redirectUrl = "/choose-password";
+          else if (!personalInformationAdded)
+            redirectUrl = "/personal-information";
+          else if (!industryAdded && !customerRegistered)
+            redirectUrl = "/choose-industry";
+          else if (!budgetAdded && !customerRegistered && !customerIsPublisher)
+            redirectUrl = "/choose-budget";
+          else if (
+            !experienceAdded &&
+            !customerRegistered &&
+            !customerIsPublisher
+          )
+            redirectUrl = "/seo-experience";
+          else if (
+            !interestsAdded &&
+            !customerRegistered &&
+            !customerIsPublisher
+          )
+            redirectUrl = "/products-interest";
+          else if (!sourceAdded && !customerRegistered && !customerIsPublisher)
+            redirectUrl = "/referral-source";
+          else if (routes.recovery.includes(pathname)) redirectUrl = null;
+        } else {
+          // signed up but not activated
+          if (!isInternalAccount && _customer?.STATUS === "SIGNED_UP") {
+            redirectUrl = "/account-activation";
+          }
 
-        // redirect internal user from auth pages
-        else if (
-          routes.auth.includes(pathname) ||
-          (passwordAdded &&
-            personalInformationAdded &&
-            routes.verify.includes(pathname))
-        ) {
-          if (isInternalAccount) {
+          // mobile device restriction
+          else if (
+            _customer?.STATUS !== "SIGNED_UP" &&
+            typeof window !== "undefined" &&
+            window?.innerWidth < 500
+          ) {
+            redirectUrl = "/desktop-only";
+          }
+
+          // desktop recovery
+          else if (
+            _customer?.STATUS !== "SIGNED_UP" &&
+            typeof window !== "undefined" &&
+            window?.innerWidth >= 500 &&
+            pathname.startsWith("/desktop-only")
+          ) {
+            redirectUrl = "/dashboard";
+          }
+
+          // redirect internal user from auth pages
+          else if (
+            routes.auth.includes(pathname) ||
+            (passwordAdded &&
+              personalInformationAdded &&
+              routes.verify.includes(pathname))
+          ) {
+            if (isInternalAccount) {
+              const page = getFirstAccessiblePage(
+                _internalUser.PERMISSIONS as any[],
+              );
+              redirectUrl = page;
+            } else {
+              redirectUrl = "/dashboard";
+            }
+          }
+
+          // protected routes for internal users
+          else if (isInternalAccount && routes.protected.includes(pathname)) {
             const page = getFirstAccessiblePage(
               _internalUser.PERMISSIONS as any[],
             );
             redirectUrl = page;
-          } else {
+          }
+
+          // onboarding or verify routes for internal users
+          else if (isInternalAccount && routes.verify.includes(pathname)) {
+            const page = getFirstAccessiblePage(
+              _internalUser.PERMISSIONS as any[],
+            );
+            redirectUrl = page;
+          }
+
+          // client blocked from admin or activation paths
+          else if (
+            !isInternalAccount &&
+            (pathname.startsWith("/admin") ||
+              pathname.startsWith("/account-activation"))
+          ) {
             redirectUrl = "/dashboard";
           }
         }
-
-        // protected routes for internal users
-        else if (isInternalAccount && routes.protected.includes(pathname)) {
-          const page = getFirstAccessiblePage(
-            _internalUser.PERMISSIONS as any[],
-          );
-          redirectUrl = page;
-        }
-
-        // onboarding or verify routes for internal users
-        else if (isInternalAccount && routes.verify.includes(pathname)) {
-          const page = getFirstAccessiblePage(
-            _internalUser.PERMISSIONS as any[],
-          );
-          redirectUrl = page;
-        }
-
-        // client blocked from admin or activation paths
-        else if (
-          !isInternalAccount &&
-          (pathname.startsWith("/admin") ||
-            pathname.startsWith("/account-activation"))
-        ) {
-          redirectUrl = "/dashboard";
-        }
       }
-    }
 
-    // --- Load cart if applicable ---
-    if (["REGISTERED", "CUSTOMER"].includes(_customer?.STATUS)) {
-      fetchCart();
-    }
+      // --- Load cart if applicable ---
+      if (["REGISTERED", "CUSTOMER"].includes(_customer?.STATUS)) {
+        fetchCart();
+      }
 
-    if (pathname === "/sign-out") {
-      // no redirect
-      redirectUrl = null;
-    }
+      if (pathname === "/sign-out") {
+        // no redirect
+        redirectUrl = null;
+      }
 
-    // --- Apply redirect or finish loading ---
-    if (pathname !== redirectUrl && redirectUrl) {
-      router.push(redirectUrl);
-    } else {
-      setTimeout(() => setLoading(false), 500);
-    }
-
-    // --- Final deactivation guard ---
-    if (session?.data?.session?.user) {
-      if (_customer?.STATUS === "DEACTIVATED") {
-        await supabase.auth.signOut();
-        router.push("/sign-in");
+      // --- Apply redirect or finish loading ---
+      if (pathname !== redirectUrl && redirectUrl) {
+        router.push(redirectUrl);
       } else {
-        // update shared state
-        setCustomer(_customer);
-        setInternalUser({
-          ..._internalUser,
-          AAL: aalLevel.data?.currentLevel,
-          MFA_ENROLLED:
-            aalLevel.data?.currentLevel == "aal2" ||
-            aalLevel.data?.nextLevel == "aal2",
-        });
-        setUser({
-          ...(session.data.session.user ?? {}),
-          isDeactivated,
-          isInternalAccount,
-          passwordAdded,
-          personalInformationAdded,
-          industryAdded,
-          budgetAdded,
-          customerRegistered,
-        } as IUserSession);
+        setTimeout(() => setLoading(false), 500);
       }
+
+      // --- Final deactivation guard ---
+      if (session?.data?.session?.user) {
+        if (_customer?.STATUS === "DEACTIVATED") {
+          await supabase.auth.signOut();
+          router.push("/sign-in");
+        } else {
+          // update shared state
+          setCustomer(_customer);
+          setInternalUser({
+            ..._internalUser,
+            AAL: aalLevel.data?.currentLevel,
+            MFA_ENROLLED:
+              aalLevel.data?.currentLevel == "aal2" ||
+              aalLevel.data?.nextLevel == "aal2",
+          });
+          setUser({
+            ...(session.data.session.user ?? {}),
+            isDeactivated,
+            isInternalAccount,
+            passwordAdded,
+            personalInformationAdded,
+            industryAdded,
+            budgetAdded,
+            customerRegistered,
+          } as IUserSession);
+        }
+      }
+    } catch (error) {
+      console.error("Error in fetchUser:", error);
+      // Ensure UI is usable even if auth checks fail
+      setTimeout(() => setLoading(false), 500);
     }
   };
 
@@ -504,6 +515,7 @@ function AppWrapper({ children }: { children: React.ReactNode }) {
       const { data } = await Axios.post("/api/super-admin/switch-user-mode", {
         MODE: mode,
       });
+      // console.log({ data });
       message.success(`Switched to ${mode} mode`);
 
       const updatedUser = { ...internalUser, ACTIVE_MODE: mode };
@@ -569,9 +581,9 @@ function AppWrapper({ children }: { children: React.ReactNode }) {
     }
   }, [pathname, searchParams]);
 
-  useEffect(() => {
-    if (loading) sessionStorage.clear(); // uncomment this later
-  }, [loading]);
+  // useEffect(() => {
+  //   if (loading) sessionStorage.clear(); // uncomment this later
+  // }, [loading]);
 
   useEffect(() => {
     const html = document.documentElement;
@@ -645,6 +657,8 @@ function AppWrapper({ children }: { children: React.ReactNode }) {
       .subscribe();
   }, []);
 
+  console.log({ loading });
+
   return (
     <>
       <NextTopLoader
@@ -685,41 +699,43 @@ function AppWrapper({ children }: { children: React.ReactNode }) {
               }
         }
       >
-        <SharedContext.Provider
-          value={{
-            user,
-            setUser,
-            customer,
-            setCustomer,
-            internalUser,
-            setInternalUser,
-            refreshCustomer,
-            darkMode,
-            setDarkMode,
-            activities,
-            setActivities,
-            cart,
-            cartOpen,
-            refreshCart,
-            setCartOpen,
-            setCart,
-            updateCart,
-            updateUseBalance,
-            switchIntAccMode,
-            appFeedbackModelOpen,
-            setAppFeedbackModelOpen,
-            featureRequestModelOpen,
-            setFeatureRequestModelOpen,
-            domainRequestModelOpen,
-            setDomainRequestModelOpen,
-            becomePublisherModelOpen,
-            setBecomePublisherModelOpen,
-            extendedSidebar,
-            setExtendedSidebar,
-          }}
-        >
-          {loading ? <LoadingScreen /> : <AutoLayout>{children}</AutoLayout>}
-        </SharedContext.Provider>
+        <App>
+          <SharedContext.Provider
+            value={{
+              user,
+              setUser,
+              customer,
+              setCustomer,
+              internalUser,
+              setInternalUser,
+              refreshCustomer,
+              darkMode,
+              setDarkMode,
+              activities,
+              setActivities,
+              cart,
+              cartOpen,
+              refreshCart,
+              setCartOpen,
+              setCart,
+              updateCart,
+              updateUseBalance,
+              switchIntAccMode,
+              appFeedbackModelOpen,
+              setAppFeedbackModelOpen,
+              featureRequestModelOpen,
+              setFeatureRequestModelOpen,
+              domainRequestModelOpen,
+              setDomainRequestModelOpen,
+              becomePublisherModelOpen,
+              setBecomePublisherModelOpen,
+              extendedSidebar,
+              setExtendedSidebar,
+            }}
+          >
+            {loading ? <LoadingScreen /> : <AutoLayout>{children}</AutoLayout>}
+          </SharedContext.Provider>
+        </App>
       </ConfigProvider>
       {/* <Analytics /> */}
     </>

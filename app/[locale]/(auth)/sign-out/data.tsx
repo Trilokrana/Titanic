@@ -1,4 +1,4 @@
-'use client';
+"use client";
 import { useShared } from "@/context/SharedContext";
 import Axios from "@/utils/axios";
 import supabase from "@/utils/supabase";
@@ -12,10 +12,19 @@ export default function Logout() {
   const logout = async () => {
     if (internalUser?.ID) {
       await Axios.post("/api/admin/audits/log/logout").catch((err) =>
-        console.log(err)
+        console.log(err),
       );
     }
-    await Axios.delete("/api/mfa/trust");
+    try {
+      Promise.all([
+        Axios.get("/api/auth/logout"),
+        // Axios.delete("/api/mfa/trust"),
+        supabase.auth.signOut(),
+        localStorage.removeItem("wishlist"),
+      ]).catch((err) => console.log(err));
+    } catch (err) {
+      console.log(err);
+    }
     await supabase.auth.signOut();
     localStorage.removeItem("wishlist");
     router.replace("/sign-in");

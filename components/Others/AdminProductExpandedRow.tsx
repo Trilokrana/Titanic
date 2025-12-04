@@ -16,7 +16,7 @@ import {
 } from "../Icons";
 import { cn } from "@/utils/cn";
 import Show from "./Show";
-import { useLocale, useTranslations }  from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { formatNumber } from "@/utils/functions";
 import { ITrafficData } from "@/types/product";
 import Axios from "@/utils/axios";
@@ -200,8 +200,8 @@ const AdminProductExpandedRow = ({
                         : record.AVERAGE_DELIVERY_DAYS,
                   })
                 : !!record.IS_PRIME
-                ? t("approx days", { days: 3 })
-                : t("approx days", { days: 5 })}
+                  ? t("approx days", { days: 3 })
+                  : t("approx days", { days: 5 })}
             </div>
           </div>
 
@@ -220,8 +220,8 @@ const AdminProductExpandedRow = ({
               {record.PRODUCT_LINK_TYPE?.length
                 ? record.PRODUCT_LINK_TYPE
                 : section.startsWith("PR_")
-                ? "nofollow"
-                : "dofollow"}
+                  ? "nofollow"
+                  : "dofollow"}
             </div>
           </div>
 
@@ -450,7 +450,7 @@ const AdminProductExpandedRow = ({
                                 color="blue"
                                 className="!rounded-xl !h-[18px] flex items-center"
                               >
-                                <span className="text-10">
+                                <span className="text-10 h-full">
                                   +{item.NEW_TAGS?.split(",").length}
                                 </span>
                               </Tag>

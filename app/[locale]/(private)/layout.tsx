@@ -1,4 +1,3 @@
-import AppWrapper from "@/components/AppWrapper";
 import { redirect } from "@/i18n/routing";
 import { getLocale } from "next-intl/server";
 import { cookies } from "next/headers";
@@ -14,5 +13,5 @@ export default async function PrivateLayout({
   if (!token) {
     return redirect({ href: "/sign-in", locale: locale });
   }
-  return <AppWrapper>{children}</AppWrapper>;
+  return children;
 }

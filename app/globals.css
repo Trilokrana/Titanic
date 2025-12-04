@@ -30,6 +30,7 @@
   --color-card-bg: var(--color-cardBg);
   --color-border-1: var(--color-border-1);
   --color-border-2: var(--color-border-2);
+  --color-brand: #e1ff00;
 
   /* Background and Foreground */
   --background: var(--background);

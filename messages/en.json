@@ -2352,5 +2352,19 @@
     "FAQ_6_QUESTION": "Are there risks for my ranking?",
     "FAQ_6_ANSWER": "No - we work exclusively with verified sources and white-hat methods. No networks, no risk.",
     "logoutTrustInfo": "If you manually log out, this trust will be removed."
+  },
+  "LinkfinderAiHistory": {
+    "SEARCH_HISTORY_TITLE": "Search history",
+    "SEARCH_BY_KEYWORD_PLACEHOLDER": "Search by keyword",
+    "FILTER_BY_PROJECT_PLACEHOLDER": "Filter by project",
+    "NO_RESULTS": "No matches",
+    "KEYWORD_PROJECT_COLUMN": "Keyword/Project",
+    "NO_MATCHING_QUERIES": "We couldn't find any matching search queries.",
+    "AVERAGE_DR_INFO": "The Domain Rating (ahrefs.com) is a metric that describes how strong a website's link profile is. The higher, the better. Here, the average Domain Rating of the TOP 10 Google search results is displayed.",
+    "REFERRING_DOMAINS_INFO": "Referring domains are domains that link to another domain/website. This value indicates how many referring domains your competitors have on average.",
+    "PUBLISHERS_INFO": "Publishers are websites and portals where you can book your backlinks. Here, the number of available publishers for the respective search is displayed.",
+    "AVERAGE_DR_TITLE": "⌀ DR",
+    "AVERAGE_RD_TITLE": "⌀ RD",
+    "PUBLISHER_TITLE": "Publisher"
   }
 }

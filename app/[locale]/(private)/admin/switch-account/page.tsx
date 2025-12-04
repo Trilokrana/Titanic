@@ -58,7 +58,7 @@ export default function AdminSwitchAccountPage() {
   };
 
   return (
-    <AdminPageLayout>
+    <>
       <BasicMeta title={t("metaTitle")} />
       <div className="text-content text-22 xl:text-24 font-medium leading-[38px]">
         {t("title")}
@@ -147,8 +147,6 @@ export default function AdminSwitchAccountPage() {
           />
         </div>
       )}
-    </AdminPageLayout>
+    </>
   );
 }
-
-

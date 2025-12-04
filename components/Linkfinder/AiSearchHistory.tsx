@@ -67,7 +67,7 @@ export const TablePopover: React.FC<TablePopoverProps> = ({
   title,
   content,
 }) => {
-  const t = useTranslations("global");
+  const t = useTranslations("LinkfinderAiHistory");
   return (
     <Popover
       placement="bottom"
@@ -92,7 +92,7 @@ export const TablePopover: React.FC<TablePopoverProps> = ({
 };
 
 export default function AiSearchHistory() {
-  const t = useTranslations("global");
+  const t = useTranslations("LinkfinderAiHistory");
   const lang = useLocale();
   const { customer, darkMode } = useShared();
   const router = useRouter();
@@ -174,7 +174,7 @@ export default function AiSearchHistory() {
     <div className="fade-in mb-[32px] mt-[32px] w-full bg-white dark:bg-[#FFFFFF0D] rounded-[8px] py-[32px] border border-[#E5E7EB] dark:border-[#FFFFFF1A]">
       <div className="px-[32px] mb-[24px] flex items-center justify-between">
         <div className="text-20 text-content dark:text-[#F5F5F6] font-bold">
-          {t("Search history")}
+          {t("SEARCH_HISTORY_TITLE")}
         </div>
 
         <div className="flex gap-4 items-center">
@@ -182,7 +182,7 @@ export default function AiSearchHistory() {
             darkMode={darkMode}
             variant="filled"
             prefix={<SearchIcon />}
-            placeholder={t("Search by keyword")}
+            placeholder={t("SEARCH_BY_KEYWORD_PLACEHOLDER")}
             className={clsx("h-[44px] !bg-transparent border-[1.5px]", {
               "!border-[#E5E7EB]": !darkMode,
               "border-[#FFFFFF1A]": darkMode,
@@ -207,7 +207,7 @@ export default function AiSearchHistory() {
             placeholder={
               <div className="flex gap-2 items-center">
                 <SearchIcon className="w-3.5 stroke-current stroke-2" />
-                <span>{t("Nach Projekt filtern")}</span>
+                <span>{t("FILTER_BY_PROJECT_PLACEHOLDER")}</span>
               </div>
             }
             value={projectFilters}
@@ -224,7 +224,7 @@ export default function AiSearchHistory() {
                 imageStyle={{
                   height: 30,
                 }}
-                description={<span>{t("Keine Ergebnisse")}</span>}
+                description={<span>{t("NO_RESULTS")}</span>}
               ></Empty>
             }
             onFocus={() => setProjectFilterFocused(true)}
@@ -252,31 +252,25 @@ export default function AiSearchHistory() {
             )}
           >
             <th className="text-left py-[12px] px-[24px] pl-[32px]">
-              {t("Keyword/Project")}
+              {t("KEYWORD_PROJECT_COLUMN")}
             </th>
 
             <th className="text-right cursor-pointer">
               <TablePopover
-                title="⌀ DR"
-                content={t(
-                  "The Domain Rating (ahrefs.com) is a metric that describes how strong a website's link profile is. The higher, the better. Here, the average Domain Rating of the TOP 10 Google search results is displayed.",
-                )}
+                title="AVERAGE_DR_TITLE"
+                content="AVERAGE_DR_INFO"
               />
             </th>
             <th className="text-right cursor-pointer">
               <TablePopover
-                title="⌀ RD"
-                content={t(
-                  "Referring domains are domains that link to another domain/website. This value indicates how many referring domains your competitors have on average.",
-                )}
+                title="AVERAGE_RD_TITLE"
+                content="REFERRING_DOMAINS_INFO"
               />
             </th>
             <th className="text-right cursor-pointer">
               <TablePopover
-                title="Publisher"
-                content={t(
-                  "Publishers are websites and portals where you can book your backlinks. Here, the number of available publishers for the respective search is displayed.",
-                )}
+                title="PUBLISHER_TITLE"
+                content="PUBLISHERS_INFO"
               />
             </th>
             <th className="text-right pr-[32px]"> </th>
@@ -338,7 +332,7 @@ export default function AiSearchHistory() {
                 <td colSpan={6}>
                   <div className="h-[200px] flex items-center justify-center">
                     <div className="max-w-[500px] text-center text-[#94969C] text-14 leading-24">
-                      {t("We couldn't find any matching search queries.")}
+                      {t("NO_MATCHING_QUERIES")}
                     </div>
                   </div>
                 </td>
