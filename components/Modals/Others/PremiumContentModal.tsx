@@ -141,18 +141,18 @@ export default function PremiumContentModal({
         </svg>
       }
     >
-      <div className="text-[#475467]">
-        <div className="text-18 leading-[28px] font-semibold">
+      <div className="!text-[#475467]">
+        <div className="!text-18 leading-[28px] !font-semibold">
           {t("Customisation")}
         </div>
-        <div className="text-14 mt-[4px] leading-[20px] font-normal text-[#718096]">
+        <div className="!text-14 mt-[4px] leading-[20px] !font-normal !text-[#718096]">
           {t("Customise your text package to suit your needs:")}
         </div>
       </div>
 
       <div
         className={cn(
-          "relative mt-[20px] cursor-pointer rounded-[12px] border border-[#E4E7EC] p-[16px] pr-[46px] transition-[border] select-none",
+          "relative mt-[20px] cursor-pointer rounded-[12px] !border !border-[#E4E7EC] p-[16px] pr-[46px] transition-[border] select-none",
           {
             "!border-2 !border-[#1A73E8]": cmsUpload,
           },
@@ -160,7 +160,7 @@ export default function PremiumContentModal({
         onClick={() => setCmsUpload(!cmsUpload)}
       >
         <div className="text-14 leading-20">
-          <span className="font-semibold">
+          <span className="!font-semibold">
             {t("incl")} {t("Text Integration")}
           </span>{" "}
           <span className="">
@@ -222,8 +222,8 @@ export default function PremiumContentModal({
 
       <div className="mt-[32px] grid gap-[8px]">
         <div className="flex items-center justify-between">
-          <div className="text-14 leading-20">
-            <span className="font-semibold">Premium Content</span> (
+          <div className="!text-14 leading-20">
+            <span className="!font-semibold">{t("Premium Content")}</span> (
             {getPlanTextsCount() + " "}
             {t("Texts per Month")})
           </div>
@@ -265,7 +265,7 @@ export default function PremiumContentModal({
         <hr className="my-[12px] border-[#E4E7EC]" />
 
         <div className="flex items-start justify-between">
-          <div className="text-14 leading-20 font-semibold">
+          <div className="!text-14 leading-20 !font-semibold">
             {t("Total (net)")}
           </div>
 
@@ -284,7 +284,7 @@ export default function PremiumContentModal({
         <Button
           $color="#F5F8FA"
           type="primary"
-          className="text-14 h-[48px] flex-1 rounded-[4px] font-semibold !text-[#475467] !shadow-none"
+          className="!text-14 !h-[48px] flex-1 !rounded-[8px] !font-semibold !text-[#475467] !shadow-none"
           disabled={stripeLoading}
           onClick={() => {
             // @ts-ignore
@@ -296,7 +296,7 @@ export default function PremiumContentModal({
         <Button
           $color="#1A73E8"
           type="primary"
-          className="text-14 h-[48px] flex-1 rounded-[4px] font-semibold !shadow-none"
+          className="!text-14 !h-[48px] flex-1 !rounded-[8px] !font-semibold !shadow-none"
           loading={stripeLoading}
           onClick={() => setStripeLoading(true)}
         >

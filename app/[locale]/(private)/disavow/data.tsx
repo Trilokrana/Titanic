@@ -101,13 +101,13 @@ export default function linkpakete() {
     }
   }, [loading]);
 
-  if (!loading) {
-    return (
-      <div className="w-full h-[90vh] flex items-center justify-center">
-        <Spin />
-      </div>
-    );
-  }
+  // if (!loading) {
+  //   return (
+  //     <div className="w-full h-[90vh] flex items-center justify-center">
+  //       <Spin />
+  //     </div>
+  //   );
+  // }
 
   return (
     <>
@@ -233,19 +233,18 @@ export default function linkpakete() {
                 loading={loadingStripe}
                 $color="#3D50EA"
                 type="primary"
-                className="h-[44px] px-[18px] rounded-[4px] text-14 font-semibold !shadow-none"
+                className="!h-[44px] !px-[18px] !rounded-[8px] text-14 !font-semibold !shadow-none !mb-4"
                 onClick={() => handleBuyClick()}
               >
                 {t("Buy now!")}
               </Button>
-
               <Button
                 block
                 type={isInCart(data) ? "text" : "default"}
                 size="large"
                 $color="#fff"
                 className={clsx(
-                  "border-0 font-semibold mt-[14px] text-primaryimportant]",
+                  "!h-[44px] !px-[18px] !rounded-[8px] text-14 !font-semibold !shadow-none !border-0  mt-[14px] text-primaryimportant]",
                   {
                     "!bg-[#fff] !cursor-default": isInCart(data),
                   },
@@ -285,7 +284,7 @@ export default function linkpakete() {
                     </Button>
                   </div>
                 ) : (
-                  <>{t("Add To Basket")}</>
+                  <>{t("Add To Cart")}</>
                 )}
               </Button>
             </div>
@@ -379,7 +378,7 @@ export default function linkpakete() {
             id="launch-chat"
             $color="#3D50EA"
             type="primary"
-            className="h-[48px] w-[230px] px-[18px] rounded-[4px] text-14 font-semibold !shadow-none"
+            className="!h-[48px] w-[230px] !px-[18px] !rounded-[8px] text-14 !font-semibold !shadow-none"
           >
             {t("Book a Consultation!")}
           </Button>

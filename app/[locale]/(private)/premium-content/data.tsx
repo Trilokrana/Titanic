@@ -230,7 +230,7 @@ export default function PremiumContent() {
                                     <Button
                                         $color="#3D50EA"
                                         type="primary"
-                                        className="h-[50px] px-[18px] rounded-[4px] text-14 font-semibold !shadow-none"
+                                        className="!h-[50px] !px-[18px] !rounded-[8px] !text-[14px] !font-semibold !shadow-none"
                                         onClick={() => handleSelectPlan("START")}
                                     >
                                         {t("Order now")}
@@ -273,7 +273,7 @@ export default function PremiumContent() {
                                     <Button
                                         $color="#3D50EA"
                                         type="primary"
-                                        className="h-[50px] px-[18px] rounded-[4px] text-14 font-semibold !shadow-none"
+                                        className="!h-[50px] !px-[18px] !rounded-[8px] !text-[14px] !font-semibold !shadow-none"
                                         onClick={() => handleSelectPlan("GROW")}
                                     >
                                         {t("Order now")}
@@ -316,7 +316,7 @@ export default function PremiumContent() {
                                     <Button
                                         $color="#3D50EA"
                                         type="primary"
-                                        className="h-[50px] px-[18px] rounded-[4px] text-14 font-semibold !shadow-none"
+                                        className="!h-[50px] !px-[18px] !rounded-[8px] !text-[14px] !font-semibold !shadow-none"
                                         onClick={() => handleSelectPlan("SCALE")}
                                     >
                                         {t("Order now")}
@@ -365,7 +365,7 @@ export default function PremiumContent() {
                                         }
                                         $color="#EDF2F6"
                                         type="primary"
-                                        className="h-[50px] px-[18px] rounded-[4px] text-14 font-semibold !shadow-none !text-[#475467]"
+                                        className="!h-[50px] !px-[18px] !rounded-[8px] !text-[14px] !font-semibold !shadow-none !text-[#475467]"
                                     >
                                         {t("Contact Sales!")}
                                     </Button>

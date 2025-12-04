@@ -229,7 +229,7 @@ export default function SignIn() {
             <Button
               icon={<GoogleIcon />}
               block
-              className="flex h-[40px] items-center justify-center"
+              className="flex !h-[40px] items-center justify-center"
               onClick={handleGoogleSignUp}
             >
               Sign In with Google

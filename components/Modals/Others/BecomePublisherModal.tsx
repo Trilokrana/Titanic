@@ -30,6 +30,7 @@ import * as Yup from "yup"
 
 const { Dragger } = Upload
 const { Option } = Select
+const { Compact: SpaceCompact } = Space
 
 type ICustomRequest = {
   file: File
@@ -69,6 +70,7 @@ const CustomPriceInput = styled(Input)`
   input#price {
     border-radius: 8px 0px 0px 8px !important;
     border-color: #eaecf0 !important;
+    border-right: none !important;
 
     &::placeholder {
       color: #bfbfbf !important;
@@ -76,10 +78,6 @@ const CustomPriceInput = styled(Input)`
   }
   input#price:hover {
     border-color: #687bf7 !important;
-  }
-  .ant-input-group-addon {
-    background-color: transparent !important;
-    border-color: #eaecf0 !important;
   }
   .ant-select-selection-search-input {
     height: 30px !important;
@@ -121,16 +119,28 @@ const CustomCheckbox = styled(Checkbox)`
   }
 `
 
+const CurrencySelect = styled(Select)`
+  .ant-select-selector {
+    border-radius: 0px 8px 8px 0px !important;
+    border-color: #eaecf0 !important;
+    border-left: none !important;
+    height: 44px !important;
+  }
+  .ant-select-selector:focus-within {
+    box-shadow: none !important;
+  }
+`
+
 const feedbackQuestions = [
-  "This service is completely free for you.",
-  "You have the freedom to decline any booking request without needing to provide a reason.",
-  "You can request the removal of your website from our database at any time.",
-  "We provide high-quality, editorial content for every article.",
-  "If you prefer to write the content yourself, please include your price for the text."
+  "This service is completely free for you",
+  "You have the freedom to decline any booking request without needing to provide a reason",
+  "You can request the removal of your website from our database at any time",
+  "We provide high-quality, editorial content for every article",
+  "If you prefer to write the content yourself, please include your price for the text"
 ]
 
 const BecomePublisherModal = (props: ModalProps) => {
-  const t = useTranslations("Dashboard")
+  const t = useTranslations("BecomePublisher")
   const [currentStep, setCurrentStep] = useState(1)
   const [formData, setFormData] = useState({})
   const [isFormSubmitting, setFormSubmitting] = useState(false)
@@ -241,7 +251,7 @@ export default BecomePublisherModal
 
 // Component - Step 1 **
 const Step1 = (props: IStep1Props) => {
-  const t = useTranslations("global")
+  const t = useTranslations("BecomePublisher")
   const lang = useLocale()
 
 
@@ -313,7 +323,7 @@ const Step1 = (props: IStep1Props) => {
       <div className="flex flex-col gap-[20px] border-b px-[48px] pb-[20px] leading-20">
         <div className="font-bold">
           {t(
-            "We're delighted that you're considering registering as a publisher with Linkbroker! To add your website to our portfolio, please fill out the form below."
+            "We're delighted that you're considering registering as a publisher with Linkbroker! To add your website to our portfolio, please fill out the form below"
           )}
         </div>
         <div className="space-y-[6px]">
@@ -321,7 +331,7 @@ const Step1 = (props: IStep1Props) => {
           <div>
             <ul className="list- list-disc">
               {feedbackQuestions.map((item, i) => (
-                <li className="ml-5">
+                <li key={i} className="ml-5">
                   <div className="-ml-1">{t(item)}</div>
                 </li>
               ))}
@@ -336,7 +346,7 @@ const Step1 = (props: IStep1Props) => {
             <div className="text-20 font-bold">{t("Batch upload")}</div>
             <div>
               <span className="font-bold">{t("Batch upload your Portfolio")}</span>{" "}
-              {t("(upload a table, or Excel with multiple sheets).")} {t("Please")}{" "}
+              {t("(upload a table, or Excel with multiple sheets)")} {t("Please")}{" "}
               <a
                 className="cursor-pointer text-[#3E4FEA]"
                 href={
@@ -345,23 +355,23 @@ const Step1 = (props: IStep1Props) => {
                     : "https://api.linkbroker.de/storage/v1/object/public/public_files/Masterportfolio_EN.csv?t=2024-12-16T11%3A14%3A29.015Z"
                 }
                 target="_blank">
-                {t("download and fill the following template.")}
+                {t("download and fill the following template")}
               </a>
             </div>
             <div>
               {props.open && (
                 <StyledDragger {...UploadInputProps} maxCount={1}>
-                  <p className="ant-upload-drag-icon flex items-center justify-center">
+                  <div className="ant-upload-drag-icon flex items-center justify-center">
                     <div
                       className="flex h-[40px] w-[40px] items-center justify-center rounded-lg border border-[#EAECF0]"
                       style={{ boxShadow: "0px 1px 2px 0px #1018280D" }}>
                       <UploadCloudIcon className="stroke-[#475467]" />
                     </div>
-                  </p>
+                  </div>
                   <p className="text-[#475467]">
                     <span className="font-semibold text-[#3E4FEA]">{t("Click to upload")}</span>{" "}
                     {t("or drag and drop")} <br />
-                    {t("Only .CSV, .XLS and .XLSX files accepted!")}
+                    {t("Only CSV, XLS and XLSX files accepted!")}
                   </p>
                 </StyledDragger>
               )}
@@ -393,7 +403,7 @@ const Step1 = (props: IStep1Props) => {
 
 // Component - Step 2 **
 const Step2 = (props: IStep2Props) => {
-  const t = useTranslations("global")
+  const t = useTranslations("BecomePublisher")
   const lang = useLocale()
 
   const EXPLICIT_OPTIONS = [
@@ -475,33 +485,35 @@ const Step2 = (props: IStep2Props) => {
                 </>
               )}
             </label>
-            <CustomPriceInput
-              id="price"
-              size="large"
-              placeholder={t("Price")}
-              autoComplete="off"
-              name="PRICE"
-              value={formik.values.PRICE}
-              onChange={formik.handleChange}
-              className="text-14"
-              addonAfter={
-                <Select
-                  defaultValue="EUR"
-                  id="CURRENCY"
-                  value={formik.values.CURRENCY}
-                  className="text-14"
-                  onChange={(value) => formik.setFieldValue("CURRENCY", value)}>
-                  {Currencies.map((item) => (
-                    <Option value={item.code}>{item.code}</Option>
-                  ))}
-                </Select>
-              }
-            />
+            <SpaceCompact className="w-full">
+              <CustomPriceInput
+                id="price"
+                size="large"
+                placeholder={t("Price")}
+                autoComplete="off"
+                name="PRICE"
+                value={formik.values.PRICE}
+                onChange={formik.handleChange}
+                className="text-14"
+              />
+              <CurrencySelect
+                size="large"
+                id="CURRENCY"
+                value={formik.values.CURRENCY}
+                className="text-14"
+                onChange={(value) => formik.setFieldValue("CURRENCY", value)}>
+                {Currencies.map((item) => (
+                  <Option key={item.code} value={item.code}>
+                    {item.code}
+                  </Option>
+                ))}
+              </CurrencySelect>
+            </SpaceCompact>
             {formik.touched.PRICE && formik.errors.PRICE && (
-              <div className="text-xs text-red-600">{t(formik.errors.PRICE)}</div>
+              <div className="text-xs text-red-600">{formik.errors.PRICE}</div>
             )}
             {formik.touched.CURRENCY && formik.errors.CURRENCY && (
-              <div className="text-xs text-red-600">{t(formik.errors.CURRENCY)}</div>
+              <div className="text-xs text-red-600">{formik.errors.CURRENCY}</div>
             )}
           </div>
           <div className="space-y-[6px]">
@@ -603,8 +615,8 @@ const Step2 = (props: IStep2Props) => {
             name="LINK_TYPE"
             value={formik.values.LINK_TYPE}
             onChange={formik.handleChange}>
-            <Space direction="vertical">
-              <Radio value={"DOFOLLOW"} className="text-[#667085]">
+            <Space direction="vertical" align="start">
+              <Radio value={"DOFOLLOW"} className="!text-[#667085] ">
                 Dofollow
               </Radio>
               <Radio value={"NOFOLLOW"} className="!text-[#667085]">
@@ -628,7 +640,7 @@ const Step2 = (props: IStep2Props) => {
             name="ADVERTISING_LABELLING"
             value={formik.values.ADVERTISING_LABELLING}
             onChange={formik.handleChange}>
-            <Space direction="vertical" className="w-full">
+            <Space direction="vertical" className="w-full" align="start">
               <Radio value="YES" className="text-[#667085]">
                 {t("Yes_simple")}
               </Radio>
@@ -687,7 +699,7 @@ const Step2 = (props: IStep2Props) => {
             name="GUARANTEED_ONLINE_FOR"
             value={formik.values.GUARANTEED_ONLINE_FOR}
             onChange={formik.handleChange}>
-            <Space direction="vertical" className="w-full">
+            <Space direction="vertical" className="w-full" align="start">
               <Radio value={"LIFETIME"} className="text-[#667085]">
                 {t("Permanently")}
               </Radio>
@@ -740,7 +752,7 @@ const Step2 = (props: IStep2Props) => {
               )
             }}
             value={formik.values.EXPLICIT_SUBJECTS}>
-            <Space direction="vertical" className="w-full">
+            <Space direction="vertical" className="w-full" align="start">
               {EXPLICIT_OPTIONS.map((item, i) => (
                 <Checkbox key={i} value={item.value} className="text-[#667085]">
                   {t(item.label)}
@@ -778,7 +790,7 @@ const Step2 = (props: IStep2Props) => {
             name="IS_OWNER"
             value={formik.values.IS_OWNER}
             onChange={formik.handleChange}>
-            <Space direction="vertical" className="w-full">
+            <Space direction="vertical" className="w-full" align="start">
               <Radio value={true} className="text-[#667085]">
                 {t("Yes_simple")}
               </Radio>
@@ -814,7 +826,7 @@ const Step2 = (props: IStep2Props) => {
             name="IS_RESELLER"
             value={formik.values.IS_RESELLER}
             onChange={formik.handleChange}>
-            <Space direction="vertical" className="w-full">
+            <Space direction="vertical" className="w-full" align="start">
               <Radio value={true} className="text-[#667085]">
                 {t("Yes_simple")}
               </Radio>
@@ -856,7 +868,7 @@ const Step2 = (props: IStep2Props) => {
             className="text-14"
           />
           {formik.touched.EXPLICIT_PRICE && formik.errors.EXPLICIT_PRICE && (
-            <div className="text-xs text-red-600">{t(formik.errors.EXPLICIT_PRICE)}</div>
+            <div className="text-xs text-red-600">{formik.errors.EXPLICIT_PRICE}</div>
           )}
         </div>
         <div className="flex flex-col gap-[6px]">
@@ -893,10 +905,10 @@ const Step2 = (props: IStep2Props) => {
         </div>
       </div>
       <div className="mt-[24px] flex gap-4 px-[48px]">
-        <Button size="large" block onClick={() => props.setCurrentStep(1)}>
+        <Button size="large" block onClick={() => props.setCurrentStep(1)} className="!h-[44px]">
           {t("Back")}
         </Button>
-        <Button type="primary" size="large" block htmlType="submit">
+        <Button type="primary" size="large" block htmlType="submit" className="!h-[44px]">
           {t("Next_simple")}
         </Button>
       </div>
@@ -907,7 +919,7 @@ const Step2 = (props: IStep2Props) => {
 
 // Component - Step 3 **
 const Step3 = React.memo((props: IStep3Props) => {
-  const t = useTranslations("Dashboard")
+  const t = useTranslations("BecomePublisher")
   const formik = useFormik({
     initialValues: {
       FNAME: "",

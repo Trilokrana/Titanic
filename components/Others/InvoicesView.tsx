@@ -136,14 +136,14 @@ export default function InvoicesView() {
             prefix={<SearchIcon className="h-[20px] w-[20px]" />}
           />
           <Button
-            className="h-[40px]"
+            className="!h-[40px]"
             loading={downloading}
             disabled={downloading}
             onClick={() => setModalOpen(true)}>
             {t("Download by date")}
           </Button>
           <Button
-            className="h-[40px]"
+            className="!h-[40px]"
             loading={downloading}
             disabled={downloading}
             onClick={handleBulkDownload}>

@@ -20,7 +20,9 @@ interface IStyledAnsProps {
   index: number;
 }
 
-const StyledAns = styled.div<IStyledAnsProps>`
+const StyledAns = styled.div.withConfig({
+  shouldForwardProp: (prop) => prop !== "showMore" && prop !== "index",
+})<IStyledAnsProps>`
   height: ${(props) => (props.showMore === props.index ? "auto" : "0px")};
   transition: opacity 0.5s ease, visibility 0.5s linear;
   opacity: ${(props) => (props.showMore === props.index ? 1 : 0)};
@@ -65,7 +67,7 @@ const StyledSegmented = styled(Segmented)`
 `;
 
 export default function Advertorial() {
-  const t = useTranslations("advertorial");
+  const t = useTranslations("Advertorial");
   const lang = useLocale();
   const [showMore, setShowMore] = useState(null);
   const [tab, setTab] = useState("PR_MEDIA");
@@ -73,11 +75,11 @@ export default function Advertorial() {
   const TabsList = [
     {
       value: "PR_MEDIA",
-      label: t("Media Offers"),
+      label: "Media Offers",
     },
     {
       value: "PR_HOMEPAGE",
-      label: t("Homepage Featured"),
+      label: "Homepage Featured",
     },
   ];
 
@@ -89,13 +91,13 @@ export default function Advertorial() {
     }
   };
 
- const faqs = [
+  const faqs = [
     {
-      question: t("faq_q1"),
+      question: "faq_q1",
       answer: <div className="text-[14px] leading-[24px]">{t("faq_a1")}</div>,
     },
     {
-      question: t("faq_q2"),
+      question: "faq_q2",
       answer: (
         <div className="text-[14px] leading-[24px] space-y-3">
           <div>{t("faq_a2_intro")}</div>
@@ -109,30 +111,30 @@ export default function Advertorial() {
       ),
     },
     {
-      question: t("faq_q3"),
+      question: "faq_q3",
       answer: <div className="text-[14px] leading-[24px]">{t("faq_a3")}</div>,
     },
     {
-      question: t("faq_q4"),
+      question: "faq_q4",
       answer: <div className="text-[14px] leading-[24px]">{t("faq_a4")}</div>,
     },
     {
-      question: t("faq_q5"),
+      question: "faq_q5",
       answer: <div className="text-[14px] leading-[24px]">{t("faq_a5")}</div>,
     },
     {
-      question: t("faq_q6"),
+      question: "faq_q6",
       answer: <div className="text-[14px] leading-[24px]">{t("faq_a6")}</div>,
     },
     {
-      question: t("faq_q7"),
+      question: "faq_q7",
       answer: <div className="text-[14px] leading-[24px]">{t("faq_a7")}</div>,
     },
   ];
 
   return (
     <div className={inter.className}>
-      <BasicMeta title={t("Advertorials")} url="/advertorial" />
+      <BasicMeta title={t("meta_title")} url="/advertorial" />
 
       <ConfigProvider
         theme={{
@@ -201,14 +203,15 @@ export default function Advertorial() {
           />
         </div>
 
-        <Tabs activeKey={tab} tabBarStyle={{ display: "none" }}>
-          <Tabs.TabPane key="PR_MEDIA">
-            <ProductsTable section="PR_MEDIA" />
-          </Tabs.TabPane>
-          <Tabs.TabPane key="PR_HOMEPAGE">
-            <ProductsTable section="PR_HOMEPAGE" />
-          </Tabs.TabPane>
-        </Tabs>
+        <Tabs
+          activeKey={tab}
+          tabBarStyle={{ display: "none" }}
+          items={TabsList.map((item) => ({
+            key: item.value,
+            label: item.value,
+            children: <ProductsTable section={item.value} />,
+          }))}
+        />
 
         <div className="bg-white rounded-[8px] w-full p-6 mt-[32px]">
           <div className="text-[40px] font-bold">
@@ -373,7 +376,7 @@ export default function Advertorial() {
               <div className="space-y-[18px]">
                 <div className="font-semibold text-[#475467] px-6 text-[18px] leading-22">
                   {t(
-                    "Our white-label reporting provides your clients with in-depth insights"
+                    "feat_reporting_title"
                   )}
                 </div>
                 <div className="text-[14px] text-[#6D758F] px-6 leading-22">
@@ -398,7 +401,7 @@ export default function Advertorial() {
                             <div className="self-stretch my-auto">20%</div>
                           </div>
                           <div className="flex-1 shrink self-stretch my-auto basis-0 text-[#6D758F]">
-                            {t("last month")}
+                            {t("last_month")}
                           </div>
                           <Image
                             src={`/assets/svg/pr-content/impression-chart.svg`}
@@ -420,7 +423,7 @@ export default function Advertorial() {
         {/* New section starts */}
         <section className="bg-white rounded-md p-8 mt-[32px]">
           <div className="text-[#475467] font-semibold text-[32px]">
-            {t("So funktioniert's:")}
+            {t("process_main_title")}
           </div>
           <div className="grid grid-cols-12 gap-[24px] mt-[28px]">
             <div className="bg-[#F5F8FA] col-span-4 py-[40px] px-[24px] rounded-lg">
@@ -507,11 +510,11 @@ export default function Advertorial() {
           <div className="col-span-8 text-content rounded-lg bg-white p-[24px]">
             <div>
               <div className="pb-2 text-20 font-semibold">
-                {t("Frequently asked questions")}
+                {t("faq_main_title")}
               </div>
               <div className="text-[14px]">
                 {t(
-                  "We have summarised the most frequently asked questions about our link packages for you."
+                  "faq_main_desc"
                 )}
               </div>
             </div>
@@ -549,10 +552,10 @@ export default function Advertorial() {
           </div>
           <div className="col-span-4">
             <div className="bg-[#1A2742] rounded-lg p-[24px] text-white h-[701px] relative">
-              <div className="text-18 font-semibold">{t("Any Questions?")}</div>
+              <div className="text-18 font-semibold">{t("sidebar_title")}</div>
               <div className="text-[15px] mt-2">
                 {t(
-                  "Simply write to us in the live chat and we will be happy to answer all your questions about our link packages."
+                  "sidebar_desc"
                 )}
               </div>
               <div className="mt-5 z-[2] absolute">
@@ -560,7 +563,7 @@ export default function Advertorial() {
                   id="launch-chat"
                   className="text-[#1A2742] font-bold px-[24px] py-[8px] rounded-lg bg-[#E1FF00] hover:opacity-70"
                 >
-                  {t("Chat Now!")}
+                  {t("sidebar_btn")}
                 </button>
               </div>
               <Image

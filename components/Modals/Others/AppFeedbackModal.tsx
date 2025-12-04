@@ -116,7 +116,7 @@ const AppFeedbackModal = (props: ModalProps) => {
         <div className="text-[#2B456B]">
           <div className="flex flex-col gap-[20px] border-b px-[48px] pt-[12px] pb-[20px]">
             <div className="text-[14px] font-bold text-[#3E4FEA]">
-              <button onClick={handleRequestFeatureClick}>
+              <button onClick={handleRequestFeatureClick} className="cursor-pointer">
                 {t("Click here to request a feature")}
               </button>
             </div>

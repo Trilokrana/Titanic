@@ -234,19 +234,18 @@ export default function linkpakete() {
                 loading={loadingStripe}
                 $color="#3D50EA"
                 type="primary"
-                className="h-[44px] px-[18px] rounded-[4px] text-14 font-semibold !shadow-none"
+                className="!h-[44px] !px-[18px] !rounded-[8px] !text-[14px] !font-semibold !shadow-none !mb-4"
                 onClick={() => handleBuyClick()}
               >
                 {t("btn_buy")}{" "}
               </Button>
-
               <Button
                 block
                 type={isInCart(data) ? "text" : "default"}
                 size="large"
                 $color="#fff"
                 className={clsx(
-                  "border-0 font-semibold mt-[14px] text-primaryimportant]",
+                  "!h-[44px] !px-[18px] !rounded-[8px] !border-0 !font-semibold mt-[14px] !font-semibold !shadow-none !text-primaryimportant]",
                   {
                     "!bg-[#fff] !cursor-default": isInCart(data),
                   },
@@ -380,7 +379,7 @@ export default function linkpakete() {
             id="launch-chat"
             $color="#3D50EA"
             type="primary"
-            className="h-[48px] w-[230px] px-[18px] rounded-[4px] text-14 font-semibold !shadow-none"
+            className="!h-[48px] !w-[230px] !px-[18px] !rounded-[8px] !text-[14px] !font-semibold !shadow-none"
           >
             {t("support_btn")}
           </Button>

@@ -27,7 +27,7 @@ export default function FAQ() {
 
               <button
                 id="launch-chat"
-                className="min-w-[150px] px-[15px] h-[45px] text-16 font-semibold text-white bg-primary rounded-xl"
+                className="min-w-[150px] px-[15px] h-[45px] text-16 font-semibold !text-white bg-primary rounded-xl cursor-pointer"
               >
                 {t("Live Chat!")}
               </button>
