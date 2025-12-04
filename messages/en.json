@@ -1966,7 +1966,6 @@
     "Your answer": "Your answer",
     "Discounts": "Discounts",
     "Next_simple": "Next",
-    "Next": "Next",
     "Food & Drink": "Food & Drink",
     "Nutrition": "Nutrition",
     "Physical Therapy": "Physical Therapy",
@@ -2410,7 +2409,7 @@
     "Phone Number": "Phone Number",
     "so we can reach you for urgent booking requests": "so we can reach you for urgent booking requests",
     "Submit": "Submit",
-    "EXPLICIT_PRICE must be a number type, but the final value was: NaN (cast from the value \"hghb\").": "EXPLICIT_PRICE must be a number type, but the final value was: NaN (cast from the value \"hghb\").",
+    "EXPLICIT_PRICE must be a number type, but the final value was: NaN (cast from the value \"hghb\")": "EXPLICIT_PRICE must be a number type, but the final value was: NaN (cast from the value \"hghb\").",
     "PRICE must be a `number` type, but the final value was: `NaN` (cast from the value \"d\")": "PRICE must be a `number` type, but the final value was: `NaN` (cast from the value \"d\").",
     "Invalid phone number": "Invalid phone number"
     
