@@ -381,7 +381,7 @@ export default function linkpakete() {
             type="primary"
             className="h-[48px] w-[230px] px-[18px] rounded-[4px] text-14 font-semibold !shadow-none"
           >
-            {t("Book a consultation!")}
+            {t("Book a Consultation!")}
           </Button>
         </div>
       </div>

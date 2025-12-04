@@ -31,9 +31,9 @@ export default function Linkpakete() {
                 placement="bottomRight"
               >
                 <CustomButton
-                  className="border-0 !font-medium h-[40px] min-w-[40px] text-[#475467]"
+                  className="border !font-medium !h-[40px] min-w-[40px] !text-[#475467]"
                   icon={
-                    <HeadphoneIcon className="h-[16px] stroke-[#475467] -mr-1.5 -mt-1" />
+                    <HeadphoneIcon className="!h-[16px] stroke-[#475467] -mr-1.5 -mt-1" />
                   }
                 >
                   {t("Need Help?")}
@@ -151,7 +151,7 @@ export default function Linkpakete() {
                   block
                   $color="#3D50EA"
                   type="primary"
-                  className="h-[44px] px-[18px] rounded-[4px] text-14 font-semibold !shadow-none"
+                  className="!h-[44px] !px-[18px] !rounded-[8px] !text-14 !font-semibold !shadow-none"
                   onClick={() => {}}
                 >
                   {t("Book an appointment now!")}
@@ -248,9 +248,9 @@ export default function Linkpakete() {
             id="launch-chat"
             $color="#3D50EA"
             type="primary"
-            className="h-[48px] w-[230px] px-[18px] rounded-[4px] text-14 font-semibold !shadow-none"
+            className="!h-[48px] !w-[230px] !px-[18px] !rounded-[8px] !text-14 !font-semibold !shadow-none"
           >
-            {t("Book a consultation!")}
+            {t("Book a Consultation!")}
           </Button>
         </div>
       </div>

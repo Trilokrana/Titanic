@@ -92,7 +92,7 @@ export default function ContentSubFilters({
           value={searchVal}
           placeholder={t("Search")}
           onChange={handleSearchChange}
-          className="w-[210px] px-[16px]"
+          className="!w-[210px] px-[16px]"
           prefix={<SearchIcon className="h-[20px] w-[20px]" />}
         />
 

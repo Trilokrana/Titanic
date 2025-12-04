@@ -65,7 +65,7 @@ export default function NewOrdersTable({
                 style={{ fontSize: 14 }}
               >
                 <button className="h-[44px] flex items-center text-[12px!important] font-[400!important] tracking-tight">
-                  {col.name}
+                  {t(col.name)}
                 </button>{" "}
               </HeadCell>
             ))}

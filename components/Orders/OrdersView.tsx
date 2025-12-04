@@ -133,11 +133,11 @@ export default function OrdersView({ project = "" }: OrdersViewProps) {
       </div>
 
       <div>
-        {/* {loading ? (
+        {loading ? (
           <div className="h-[200px] flex justify-center items-center">
             <Spin />
           </div>
-        ) : ( */}
+        ) : (
           <div className="relative">
             <div className="absolute w-full z-[2] top-0">
               <hr className="w-full absolute -top-[1px] border-outline-2" />
@@ -145,7 +145,7 @@ export default function OrdersView({ project = "" }: OrdersViewProps) {
             </div>
             <NewOrdersTable project={project} orders={orders} />
           </div>
-        {/* )} */}
+        )}
         <hr />
       </div>
 

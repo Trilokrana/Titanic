@@ -24,7 +24,7 @@ export const resetFilter = (
   setState: React.Dispatch<React.SetStateAction<any[]>>
 ) => {
   setState((curr: any) => [
-    ...curr.map((i: any) => ({ ...i, checked: false })),
+    ...(curr?.map((i: any) => ({ ...i, checked: false })) || []),
   ]);
 };
 

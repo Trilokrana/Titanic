@@ -65,7 +65,7 @@ const StyledInput = styled(Input)`
 `;
 
 const AiDomainInput = ({ data, onTarget, freeLimitExceeded }: any) => {
-  const t = useTranslations("global");
+  const t = useTranslations("LinkFinderAI");
   const { customer, darkMode } = useShared();
   const [inputFocused, setInputFocused] = useState<boolean>(false);
   const [inputStarted, setInputStarted] = useState(false);
@@ -235,7 +235,7 @@ const AiDomainInput = ({ data, onTarget, freeLimitExceeded }: any) => {
           }
         >
           <Input
-            placeholder={t("z.B.: domain.de")}
+            placeholder={t("SEARCH_PLACEHOLDER")}
             className="!border-none !bg-transparent !h-[44px] !outline-none !shadow-none"
           />
         </CustomAutoComplete>
@@ -317,7 +317,7 @@ const AiDomainInput = ({ data, onTarget, freeLimitExceeded }: any) => {
         onClick={handleSubmit}
       >
         {!customer.PROJECTS?.includes(inputData.target)
-          ? t("Projekt anlegen!")
+          ? t("Create project!")
           : t("Continue")}
       </StyledButton>
     </div>

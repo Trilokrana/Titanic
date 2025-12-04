@@ -168,7 +168,7 @@ export default function CreateProjectModal({ onCreate, ...props }: CreateProject
           className={cn("pt-1.5 pl-3 text-xs text-red-500", {
             hidden: error?.length < 1
           })}>
-          {t(error)}
+          {error}
         </div>
       </div>
       {/* ) : (

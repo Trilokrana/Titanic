@@ -293,7 +293,7 @@ export default function Forumlinks() {
             <div className="flex items-center gap-4">
               <Button
                 $color="#3E4FEA"
-                className="!text-white font-medium border-none py-[12px] px-[16px] text-[14px] !rounded-[42px] h-[48px] !shadow-none"
+                className="!text-white !font-medium !border-none !py-[12px] !px-[16px] !text-[14px] !rounded-[42px] !h-[48px] !shadow-none"
                 onClick={scrollToProducts}
               >
                 {t("Configure now!")}

@@ -261,12 +261,12 @@ export default function Navbar({ glassmorphism = false }) {
           {pathname.startsWith("/linkfinder-ai") && (
             <Button
               onClick={toggleDarkMode}
-              className="flex h-[40px] w-[40px] justify-between border-0 !shadow-none hover:bg-white dark:hover:bg-[#1E2844]"
+              className="!bg-transparent flex !h-[40px] w-[40px] justify-between border !border-outline-2 !shadow-none hover:!border-white hover:!bg-white dark:hover:!bg-[#1E2844]"
             >
               {darkMode ? (
-                <SunIcon className="stroke-content h-[22px] w-[22px] min-w-[22px]" />
+                <SunIcon className="stroke-content !h-[22px] w-[22px] min-w-[22px]" />
               ) : (
-                <MoonIcon className="stroke-content h-[22px] w-[22px] min-w-[22px]" />
+                <MoonIcon className="stroke-content !h-[22px] w-[22px] min-w-[22px]" />
               )}
             </Button>
           )}
@@ -292,7 +292,7 @@ export default function Navbar({ glassmorphism = false }) {
                 icon={
                   <QuestionmarkChatIcon className="stroke-content h-[22px] w-[22px] min-w-[22px] stroke-[1.5px]" />
                 }
-                className="!border-outline-2 flex h-[40px] w-[40px] justify-between border !shadow-none hover:!border-white hover:bg-white dark:hover:bg-[#1E2844]"
+                className="!bg-transparent !border-outline-2 flex h-[40px] w-[40px] justify-between border !shadow-none hover:!border-white hover:!bg-white dark:hover:!bg-[#1E2844]"
               ></Button>
             </Link>
           )}
@@ -307,7 +307,7 @@ export default function Navbar({ glassmorphism = false }) {
                 icon={
                   <CartIcon2 className="h-[22px] min-w-[22px] w-[22px] stroke-content" />
                 }
-                className="!shadow-none h-[40px] w-[40px] flex justify-between border !border-outline-2 bg-transparent hover:!border-white hover:bg-white dark:hover:bg-[#1E2844]"
+                className="!bg-transparent !shadow-none h-[40px] w-[40px] flex justify-between border !border-outline-2 hover:!border-white hover:!bg-white dark:hover:!bg-[#1E2844]"
               ></Button>
             </Link>
             {cart.ITEMS?.length ? (

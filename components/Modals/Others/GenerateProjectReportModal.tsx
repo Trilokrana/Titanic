@@ -239,7 +239,7 @@ export default function GenerateProjectReportModal({
       )
 
       setProjectFilters(
-        data.map((i: any) => ({
+        data?.map((i: any) => ({
           value: i,
           checked: false
         }))

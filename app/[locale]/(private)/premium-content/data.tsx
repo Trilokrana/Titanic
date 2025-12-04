@@ -612,9 +612,9 @@ export default function PremiumContent() {
                         }
                         $color="#3D50EA"
                         type="primary"
-                        className="h-[48px] w-[230px] px-[18px] rounded-[4px] text-14 font-semibold !shadow-none"
+                        className="!h-[48px] !w-[230px] !px-[18px] !rounded-[8px] !text-14 !font-semibold !shadow-none"
                     >
-                        {t("Book a consultation!")}
+                        {t("Book a Consultation!")}
                     </Button>
                 </div>
             </div>

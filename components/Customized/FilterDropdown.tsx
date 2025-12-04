@@ -82,7 +82,7 @@ export default function FilterDropdown({
   }, [search, optionsOriginal]);
 
   useEffect(() => {
-    setOptionsOriginal(options);
+    setOptionsOriginal(options || []);
   }, [options]);
 
   return (
@@ -116,7 +116,7 @@ export default function FilterDropdown({
                 <Checkbox
                   checked={opt.checked}
                   onChange={() => { }}
-                  className="mr-3"
+                  className="!mr-3"
                 />
                 {enableTranslate
                   ? t(opt?.label ?? opt.value)
@@ -129,14 +129,14 @@ export default function FilterDropdown({
     >
       <Button
         className={cn(
-          "overflow-hidden h-[40px] text-14 bg-white px-[14px] rounded-[8px] flex justify-between items-center",
+          "overflow-hidden !h-[40px] text-14 bg-white px-[14px] rounded-[8px] flex justify-between items-center",
           className
         )}
       >
         <div className="flex items-center mr-[10px]">
-          {optionsOriginal.filter((o) => o.checked).length ? (
+          {optionsOriginal?.filter((o) => o.checked)?.length ? (
             <span className="h-4 w-4 text-10 -ml-1 mr-2 flex justify-center items-center text-white bg-primary rounded-full">
-              {optionsOriginal.filter((o) => o.checked).length}
+              {optionsOriginal?.filter((o) => o.checked)?.length}
             </span>
           ) : null}
           <span>{enableTranslate ? t(label) : label}</span>

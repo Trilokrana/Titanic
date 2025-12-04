@@ -41,7 +41,7 @@ const StyledInput = styled(Input)`
   }
 `;
 
-const CustomAutoComplete = styled(AutoComplete)<{ darkMode: boolean }>`
+const CustomAutoComplete = styled(AutoComplete) <{ darkMode: boolean }>`
   flex: 1;
   width: 100% !important;
 
@@ -60,13 +60,13 @@ const CustomAutoComplete = styled(AutoComplete)<{ darkMode: boolean }>`
     box-shadow: none !important;
     &::placeholder {
       color: ${({ darkMode }) =>
-        darkMode ? "#cecfd280 !important" : "#34405480 !important"};
+    darkMode ? "#cecfd280 !important" : "#34405480 !important"};
     }
   }
   & .ant-select-selection-placeholder {
     padding-left: 14px !important;
     color: ${({ darkMode }) =>
-      darkMode ? "#cecfd280 !important" : "#34405480 !important"};
+    darkMode ? "#cecfd280 !important" : "#34405480 !important"};
   }
 `;
 export default function AiSearchInput({
@@ -76,7 +76,7 @@ export default function AiSearchInput({
   onTarget,
   freeLimitExceeded,
 }: any) {
-  const t = useTranslations("global");
+  const t = useTranslations("LinkFinderAI");
   const inputRef = useRef<HTMLInputElement>(null);
   const { customer, darkMode } = useShared();
   const [typingRegion, setTypingRegion] = useState(false);
@@ -246,7 +246,7 @@ export default function AiSearchInput({
           >
             <input
               ref={inputRef}
-              placeholder={t("z.B.: friseur hamburg")}
+              placeholder={t("SEARCH_PLACEHOLDER")}
               className="flex-1 text-14 font-medium bg-transparent text-content placeholder-gray-400 dark:placeholder-[#CECFD280] outline-0"
               value={inputData.keyword}
               onFocus={() => setInputFocused(2)}
@@ -346,7 +346,7 @@ export default function AiSearchInput({
           }
         >
           <Input
-            placeholder={t("z.B.: domain.de")}
+            placeholder={t("SEARCH_PLACEHOLDER")}
             className="!border-none !bg-transparent !h-[44px] !outline-none !shadow-none"
           />
         </CustomAutoComplete>
@@ -420,7 +420,7 @@ export default function AiSearchInput({
             : "none",
         }}
         className={clsx(
-          "w-[145px] h-full px-[14px] rounded-[8px] text-white dark:text-[#161B26] text-14 font-bold bg-[#3e4fea] dark:bg-[#E1FF00]",
+          "w-[145px] h-full px-[14px] rounded-[8px] text-white dark:text-[#161B26] !text-14 !font-bold bg-[#3e4fea] dark:bg-[#E1FF00]",
           {
             hidden: !showNextBtn,
           },

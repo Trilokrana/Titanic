@@ -850,9 +850,9 @@ export default function ProductsTable({
               target="_blank"
             >
               <CustomButton
-                className="border-0 !font-medium h-[40px] min-w-[40px] text-[#475467]"
+                className="!shadow-none !outline-none border-0 !font-medium !h-[40px] min-w-[40px] text-[#475467]"
                 icon={
-                  <LinkIcon className="h-[18px] stroke-[#475467] -mr-1.5 -mt-1" />
+                  <LinkIcon className="!h-[18px] stroke-[#475467] -mr-1.5 -mt-1" />
                 }
               >
                 {t("Example")}
@@ -865,9 +865,9 @@ export default function ProductsTable({
               placement="bottomRight"
             >
               <CustomButton
-                className="border-0 !font-medium h-[40px] min-w-[40px] text-[#475467]"
+                className="!shadow-none !outline-none border-0 !font-medium !h-[40px] min-w-[40px] text-[#475467]"
                 icon={
-                  <HeadphoneIcon className="h-[16px] stroke-[#475467] -mr-1.5 -mt-1" />
+                  <HeadphoneIcon className="!h-[16px] stroke-[#475467] -mr-1.5 -mt-1" />
                 }
               >
                 {t("Need Help?")}
@@ -884,9 +884,9 @@ export default function ProductsTable({
           <div className="flex gap-x-[8px] gap-y-[12px] flex-nowrap">
             <CustomButton
               iconPosition="end"
-              className="border-0 h-[40px] min-w-[40px] text-[#475467]"
+              className="!shadow-none !outline-none border-0 !h-[40px] min-w-[40px] text-[#475467]"
               icon={
-                <FilterIcon className="h-[20px] w-[20px] stroke-[#475467] stroke-1" />
+                <FilterIcon className="!h-[20px] w-[20px] stroke-[#475467] stroke-1" />
               }
               onClick={() => setShowStatFilters(!showStatFilters)}
             />
@@ -898,16 +898,16 @@ export default function ProductsTable({
             >
               <CustomButton
                 iconPosition="end"
-                className={cn("border-0 h-[40px] min-w-[40px] text-[#475467]", {
+                className={cn("!shadow-none !outline-none border-0 !h-[40px] min-w-[40px] text-[#475467]", {
                   "!bg-[#369F1719]": showFavorites,
                 })}
                 icon={
                   <>
                     <Show IF={showFavorites}>
-                      <HeartIcon className="h-[24px] w-[24px] stroke-[#369F17] fade-in-quick stroke-[1.5px] base-icon absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2" />
+                      <HeartIcon className="!h-[24px] w-[24px] stroke-[#369F17] fade-in-quick stroke-[1.5px] base-icon absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2" />
                     </Show>
                     <Show IF={!showFavorites}>
-                      <HeartIcon className="h-[24px] w-[24px] stroke-[#475467] group-hover:stroke-red-500 stroke-[1.2px]" />
+                      <HeartIcon className="!h-[24px] w-[24px] stroke-[#475467] group-hover:stroke-red-500 stroke-[1.2px]" />
                     </Show>
                   </>
                 }
@@ -918,19 +918,19 @@ export default function ProductsTable({
             <CustomButton
               onClick={() => setPresetsModal(true)}
               iconPosition="end"
-              className="border-0 h-[40px] min-w-[40px] text-[#475467]"
+              className="!shadow-none !outline-none border-0 !h-[40px] min-w-[40px] text-[#475467]"
               icon={
-                <SaveIcon className="h-[24px] w-[24px] stroke-[#475467] stroke-1" />
+                <SaveIcon className="!h-[24px] w-[24px] stroke-[#475467] stroke-1" />
               }
             />
 
             <Tooltip title="Reset all filters">
               <CustomButton
                 iconPosition="end"
-                className="border-0 h-[40px] min-w-[40px] text-[#475467]"
+                className="!shadow-none !outline-none border-0 !h-[40px] min-w-[40px] text-[#475467]"
                 onClick={handleReset}
                 icon={
-                  <ArrowUturnLeftIcon className="h-[22px] w-[22px] stroke-[#475467] stroke-[1.2px]" />
+                  <ArrowUturnLeftIcon className="!h-[22px] w-[22px] stroke-[#475467] stroke-[1.2px] outline-none" />
                 }
               />
             </Tooltip>
@@ -1149,7 +1149,7 @@ export default function ProductsTable({
                 iconPosition="end"
                 icon={<ChevronDownIcon className="w-[20px] fill-[#667085]" />}
                 style={{ height: 40, minWidth: 90, border: "none" }}
-                className={cn({
+                className={cn("!shadow-none !outline-none", {
                   "!pl-[3px]": !!priceRange.min || !!priceRange.max,
                 })}
               >
