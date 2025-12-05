@@ -898,9 +898,12 @@ export default function ProductsTable({
             >
               <CustomButton
                 iconPosition="end"
-                className={cn("!shadow-none !outline-none border-0 !h-[40px] min-w-[40px] text-[#475467]", {
-                  "!bg-[#369F1719]": showFavorites,
-                })}
+                className={cn(
+                  "!shadow-none !outline-none border-0 !h-[40px] min-w-[40px] text-[#475467]",
+                  {
+                    "!bg-[#369F1719]": showFavorites,
+                  },
+                )}
                 icon={
                   <>
                     <Show IF={showFavorites}>
@@ -1528,11 +1531,9 @@ export default function ProductsTable({
                             >
                               <Tag
                                 color="blue"
-                                className="!rounded-xl !h-[18px] flex items-center"
+                                className="!rounded-xl !h-[18px] flex items-center justify-center"
                               >
-                                <span className="text-10">
-                                  +{record.NEW_TAGS?.split(",").length}
-                                </span>
+                                +{record.NEW_TAGS?.split(",").length}
                               </Tag>
                             </Tooltip>
                           </Show>

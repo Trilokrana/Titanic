@@ -80,11 +80,7 @@ const DomainRequestModal = (props: ModalProps) => {
                 "Is there a domain missing from our selection? Send us your request, and we'll do our best to acquire it for you"
               )}
             </div>
-            <div>
-              {t(
-                "Please fill out the following fields so we can process your request quickly and accurately Thank you!"
-              )}
-            </div>
+            <div>{t("domainRequestIntro")}</div>
           </div>
 
           <form onSubmit={formik.handleSubmit}>

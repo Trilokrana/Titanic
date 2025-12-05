@@ -79,11 +79,7 @@ const FeatureRequestModal = (props: ModalProps) => {
             <div>
               {t("We're always improving our platform and want to tailor it to your needs")}
             </div>
-            <div>
-              {t(
-                "Share your ideas and suggestions for new features or improvements, and we'll do our best to make them happen, Thank you for your support!"
-              )}
-            </div>
+            <div>{t("featureRequestIntro")}</div>
           </div>
 
           <form onSubmit={formik.handleSubmit}>

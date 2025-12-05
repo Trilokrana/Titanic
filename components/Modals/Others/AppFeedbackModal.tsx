@@ -127,11 +127,7 @@ const AppFeedbackModal = (props: ModalProps) => {
                   "At Linkbroker, we are always striving to improve our marketplace to better meet your needs"
                 )}
               </div>
-              <div>
-                {t(
-                  "Please take a few minutes to share your feedback, Your responses help us optimise our platform according to your preferences"
-                )}
-              </div>
+              <div>{t("feedbackIntro")}</div>
               <div>{t("Thank you for your support!")}</div>
             </div>
           </div>

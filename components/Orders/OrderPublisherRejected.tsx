@@ -23,7 +23,7 @@ import {
 import { loadStripe } from "@stripe/stripe-js";
 import { Checkbox, Collapse, Grid, message } from "antd";
 import clsx from "clsx";
-import { useTranslations,useLocale } from "next-intl";
+import { useTranslations, useLocale } from "next-intl";
 import { Link } from "@/i18n/routing";
 import { useEffect, useState } from "react";
 import styled from "styled-components";
@@ -93,14 +93,14 @@ export default function OrderPublisherRejected({
           message.success("Alternatives are ready!");
         } else {
           setKeywordInputError(
-            "No matches found! Please try with a different keyword."
+            "No matches found! Please try with a different keyword.",
           );
         }
         setFindingAlternatives(false);
       })
       .catch(() => {
         setKeywordInputError(
-          "No matches found! Please try with a different keyword."
+          "No matches found! Please try with a different keyword.",
         );
       });
     setFindingAlternatives(false);
@@ -118,7 +118,9 @@ export default function OrderPublisherRejected({
           const stripe = await loadStripe(res.data.publicKey);
 
           // Redirect the user to the Stripe checkout page with the session ID
-          await (stripe as any)?.redirectToCheckout({ sessionId: res.data.sessionId });
+          await (stripe as any)?.redirectToCheckout({
+            sessionId: res.data.sessionId,
+          });
         } else if (res.data?.ID) {
           refreshCustomer();
           onAction(res.data);
@@ -187,11 +189,11 @@ export default function OrderPublisherRejected({
                 <div className="mt-[20px]">
                   <p className="text-[15px] leading-20 text-gray-700 font-semibold">
                     {t("The sum of")} €{formatNumber(order.PRICE, lang, true)}{" "}
-                    {t("have been added to your credit balance.")}
+                    {t("creditAdded")}
                   </p>
 
                   <p className="text-[#DC6803] font-semibold mt-2">
-                    {t("We wish you a lot of fun browsing")}
+                    {t("enjoyBrowsing")}
                   </p>
                 </div>
               </div>
@@ -218,7 +220,7 @@ export default function OrderPublisherRejected({
 
                 <p className="text-[#369F17] font-semibold mt-2">
                   {t(
-                    "Thank you for your feedback. We will proceed with your order."
+                    "Thank you for your feedback. We will proceed with your order.",
                   )}
                 </p>
               </div>
@@ -270,7 +272,7 @@ export default function OrderPublisherRejected({
               <div className="px-[40px]">
                 <div className="text-14">
                   {t(
-                    "Our Linkfinder Ai has provided you with alternative suggestions. Please confirm one of these options. If neither is suitable, feel free to request another alternative or cancel the order."
+                    "Our Linkfinder Ai has provided you with alternative suggestions. Please confirm one of these options. If neither is suitable, feel free to request another alternative or cancel the order.",
                   )}
                 </div>
 
@@ -279,7 +281,7 @@ export default function OrderPublisherRejected({
                     "mt-[8px] grid grid-cols-2 gap-x-[10px] gap-y-[8px]",
                     {
                       "!grid-cols-3": isXXL,
-                    }
+                    },
                   )}
                 >
                   {alternatives
@@ -292,7 +294,7 @@ export default function OrderPublisherRejected({
                           {
                             "!border-[#FEC84B]":
                               selectedAlternative.DOMAIN === p.DOMAIN,
-                          }
+                          },
                         )}
                         onClick={handleAlternativeClick(p)}
                       >
@@ -334,12 +336,12 @@ export default function OrderPublisherRejected({
                               applyDiscount(
                                 +p.PRICE,
                                 customer.CUSTOMER_DISCOUNT,
-                                isCustomerDiscount(customer)
+                                isCustomerDiscount(customer),
                               ),
-                              p.SALE
+                              p.SALE,
                             ),
                             lang,
-                            true
+                            true,
                           )}{" "}
                           €{" "}
                           <span className="text-10">
@@ -349,12 +351,12 @@ export default function OrderPublisherRejected({
                                 applyDiscount(
                                   +p.PRICE,
                                   customer.CUSTOMER_DISCOUNT,
-                                  isCustomerDiscount(customer)
+                                  isCustomerDiscount(customer),
                                 ),
-                                p.SALE
+                                p.SALE,
                               ),
                               lang,
-                              true
+                              true,
                             )}
                           </span>
                         </div>
@@ -374,7 +376,7 @@ export default function OrderPublisherRejected({
                       "h-[45px] w-full !border-[#4BC34B] rounded-[8px] flex items-center !text-[#4BC34B] font-semibold gap-[4px]",
                       {
                         "opacity-60": !!!selectedAlternative?.DOMAIN,
-                      }
+                      },
                     )}
                   >
                     {t("Place order")}
@@ -383,7 +385,7 @@ export default function OrderPublisherRejected({
                     type="text"
                     className={clsx(
                       "h-[45px] w-full !p-0 border-0 rounded-[8px] flex items-center !text-content font-normal gap-[4px]",
-                      { "opacity-60": showMoreAlternatives }
+                      { "opacity-60": showMoreAlternatives },
                     )}
                     disabled={showMoreAlternatives}
                     onClick={() => setShowMoreAlternatives(true)}
@@ -448,13 +450,13 @@ export default function OrderPublisherRejected({
             {!findingAlternatives ? (
               <div className="px-[40px]">
                 <div className="text-14">
-                  {t(
-                    "A publisher might reject a request for reasons such as unsuitable content, changed policies, limited capacity, or quality requirements. We are looking for alternatives or can offer a refund."
-                  )}
+                  {t("publisherRejectionReason")}
                   <br />
                   <br />
-                  {t.rich("If you would like to <0>request alternatives</0> or if you wish to <0>cancel the order,</0> you can do so here.", {
-                    0: (chunks: React.ReactNode) => <span className="font-semibold">{chunks}</span>
+                  {t.rich("publisherRejectionHelp", {
+                    0: (chunks: React.ReactNode) => (
+                      <span className="font-semibold">{chunks}</span>
+                    ),
                   })}
                 </div>
 

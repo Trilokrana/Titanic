@@ -1,39 +1,44 @@
-import { hasLocale, NextIntlClientProvider } from "next-intl"
-import { getMessages } from "next-intl/server"
-import { notFound } from "next/navigation"
-import { routing } from "@/i18n/routing"
-import ThemeProvider from "@/components/theme-provider"
-import { AntdRegistry } from "@ant-design/nextjs-registry"
-import { cookies } from "next/headers"
-import { ThemeKey } from "@/lib/theme-utils"
-import { euclidCircular } from "../fonts/euclid-circular-b"
-import "../globals.css"
-import "@ant-design/v5-patch-for-react-19"
-import "antd/dist/reset.css"
-import { App } from "antd" 
-import StyledComponentsRegistry from "@/utils/registry"
-import AppWrapper from "@/components/AppWrapper"
-import Script from "next/script"
+import { hasLocale, NextIntlClientProvider } from "next-intl";
+import { getMessages } from "next-intl/server";
+import { notFound } from "next/navigation";
+import { routing } from "@/i18n/routing";
+import ThemeProvider from "@/components/theme-provider";
+import { AntdRegistry } from "@ant-design/nextjs-registry";
+import { cookies } from "next/headers";
+import { ThemeKey } from "@/lib/theme-utils";
+import { euclidCircular } from "../fonts/euclid-circular-b";
+import "../globals.css";
+import "@ant-design/v5-patch-for-react-19";
+import "antd/dist/reset.css";
+import { App } from "antd";
+import StyledComponentsRegistry from "@/utils/registry";
+import AppWrapper from "@/components/AppWrapper";
+import Script from "next/script";
 
 export default async function LocaleLayout({
   children,
-  params
+  params,
 }: {
-  children: React.ReactNode
-  params: Promise<{ locale: string }>
+  children: React.ReactNode;
+  params: Promise<{ locale: string }>;
 }) {
-  const { locale } = await params
+  const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) {
-    notFound()
+    notFound();
   }
 
-  const messages = await getMessages()
+  const messages = await getMessages();
 
-  const cookieStore = await cookies()
-  const themeKey = (cookieStore.get("linkbroker-theme")?.value ?? "light") as ThemeKey
+  const cookieStore = await cookies();
+  const themeKey = (cookieStore.get("linkbroker-theme")?.value ??
+    "light") as ThemeKey;
 
   return (
-    <html lang={locale} className={`${themeKey} ${euclidCircular.variable}`} suppressHydrationWarning>
+    <html
+      lang={locale}
+      className={`${themeKey} ${euclidCircular.variable}`}
+      suppressHydrationWarning
+    >
       <head>
         <script
           dangerouslySetInnerHTML={{
@@ -50,7 +55,7 @@ export default async function LocaleLayout({
                   }
                 } catch (e) {}
               })();
-            `
+            `,
           }}
         />
         {/* Meta tags from _document.tsx */}
@@ -78,13 +83,13 @@ export default async function LocaleLayout({
             style={{ display: "none", visibility: "hidden" }}
           />
         </noscript>
-        
+
         <StyledComponentsRegistry>
           <AntdRegistry>
             <ThemeProvider _defaultThemeKey={themeKey}>
               <NextIntlClientProvider messages={messages} locale={locale}>
                 <App>
-                 {children}
+                  <AppWrapper>{children}</AppWrapper>
                 </App>
               </NextIntlClientProvider>
             </ThemeProvider>
@@ -129,10 +134,7 @@ export default async function LocaleLayout({
           id="adv-script"
           strategy="afterInteractive"
         />
-        <Script
-          src="/static/script.js"
-          strategy="afterInteractive"
-        />
+        <Script src="/static/script.js" strategy="afterInteractive" />
         <Script
           id="intercom-snippet"
           strategy="afterInteractive"
@@ -168,10 +170,10 @@ export default async function LocaleLayout({
                   w.addEventListener('load', l, false);
                 }
               })();
-            `
+            `,
           }}
         />
       </body>
     </html>
-  )
+  );
 }

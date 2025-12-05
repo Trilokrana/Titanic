@@ -79,7 +79,6 @@ export default function SignIn() {
         );
 
         let intUserResp = await Axios.post("/api/admin/internal-user/get");
-        console.log({ intUserResp });
         if (intUserResp.data?.ID) {
           let aal = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
           if (

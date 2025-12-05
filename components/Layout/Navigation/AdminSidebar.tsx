@@ -21,11 +21,12 @@ import { Link } from "@/i18n/routing";
 import { useRouter, usePathname } from "@/i18n/routing";
 import React, { useCallback, useRef, useState } from "react";
 import SidebarExtended from "./SidebarExtended";
+import { AntdIconProps } from "@ant-design/icons/lib/components/AntdIcon";
 
 // Reusable Sidebar Link
 interface SidebarLinkProps {
   href: string;
-  icon: React.ComponentType<{ className?: string }>;
+  icon: React.ComponentType<AntdIconProps>;
   label: string;
   active: boolean;
   collapsed: boolean;
@@ -46,7 +47,6 @@ const SidebarLink: React.FC<SidebarLinkProps> = React.memo(
     badge,
     hidden,
   }) => {
-    const t = useTranslations("global");
     const linkContent = (
       <div
         className={cn(
@@ -59,13 +59,12 @@ const SidebarLink: React.FC<SidebarLinkProps> = React.memo(
         )}
       >
         <Icon
-          // @ts-ignore
           style={{
-            height: 22,
-            width: 22,
+            height: 24,
+            width: 24,
             color: active ? "#E1FF00" : "#FFFFFFD9",
           }}
-          className="transition-all duration-200"
+          className="transition-all duration-200 "
         />
 
         <div
@@ -73,11 +72,11 @@ const SidebarLink: React.FC<SidebarLinkProps> = React.memo(
             "relative text-[14px] font-medium text-[#FFFFFFD9] transition-all duration-20",
             {
               hidden: collapsed,
-              "!text-[#E1FF00]": active,
+              "text-[#E1FF00]!": active,
             },
           )}
         >
-          <span>{t(label)}</span>
+          <span>{label}</span>
         </div>
       </div>
     );
@@ -103,7 +102,6 @@ interface SidebarCollapsePanelProps {
   collapsed: boolean;
   darkMode: boolean;
   isActive: (path: string) => boolean;
-  t: (key: string) => string;
   onClick?: () => void;
   activePanel: string;
   setActivePanel: React.Dispatch<React.SetStateAction<string>>;
@@ -115,7 +113,6 @@ const SidebarCollapsePanel: React.FC<SidebarCollapsePanelProps> = React.memo(
     items,
     collapsed,
     darkMode,
-    t,
     onClick,
     activePanel,
     setActivePanel,
@@ -151,15 +148,15 @@ const SidebarCollapsePanel: React.FC<SidebarCollapsePanelProps> = React.memo(
             <Icon
               // @ts-ignore
               style={{
-                height: 22,
-                width: 22,
+                height: 24,
+                width: 24,
                 color: "#FFFFFFD9",
               }}
-              className="transition-common h-[22px] w-[22px] stroke-[1.5]"
+              className="transition-common h-[24px] w-[24px] stroke-[1.5]"
             />
             {!collapsed && (
               <span className="transition-common relative text-[14px] font-medium whitespace-nowrap text-[#FFFFFFD9]">
-                {t(label)}
+                {label}
               </span>
             )}
             {/* Expand/collapse icon */}
@@ -193,22 +190,22 @@ const SidebarCollapsePanel: React.FC<SidebarCollapsePanelProps> = React.memo(
                       <ItemIcon
                         // @ts-ignore
                         style={{
-                          height: 20,
-                          width: 20,
+                          height: 22,
+                          width: 22,
                           color: active ? "#E1FF00" : "#FFFFFFD9",
                         }}
-                        className="h-[20px] w-[20px] transition-all duration-200"
+                        className="h-[22px] w-[22px] transition-all duration-200"
                       />
                     )}
                     <span
                       className={cn(
                         "transition-common relative text-[14px] font-medium whitespace-nowrap text-[#FFFFFFD9]",
                         {
-                          "!text-[#E1FF00]": active,
+                          "text-[#E1FF00]!": active,
                         },
                       )}
                     >
-                      {t(itemLabel)}
+                      {itemLabel}
                     </span>
                   </div>
                 </Link>
@@ -223,7 +220,7 @@ const SidebarCollapsePanel: React.FC<SidebarCollapsePanelProps> = React.memo(
 
 const Sidebar = () => {
   const darkMode = true;
-  const t = useTranslations("global");
+  const tAdminSwitchAccount = useTranslations("AdminSwitchAccount");
   const router = useRouter();
   const pathname = usePathname();
   const [collapsed, setCollapsed] = useState(true);
@@ -264,7 +261,7 @@ const Sidebar = () => {
       >
         <div
           className={cn(
-            "border-outline-1 flex min-h-[74px] items-center overflow-hidden border-b",
+            "border-outline-1 flex min-h-[74px] items-center overflow-hidden ",
           )}
         >
           {/* Logo */}
@@ -307,7 +304,7 @@ const Sidebar = () => {
               />
             ))}
             <span className="px-[4px]">
-              <Divider className="my-[4px]" />
+              <Divider className="" />
             </span>
             <SidebarCollapsePanel
               icon={AppstoreOutlined}
@@ -316,7 +313,6 @@ const Sidebar = () => {
               collapsed={collapsed}
               darkMode={darkMode}
               isActive={isActive}
-              t={t}
               activePanel={activePanel}
               setActivePanel={setActivePanel}
             />
@@ -327,7 +323,6 @@ const Sidebar = () => {
               collapsed={collapsed}
               darkMode={darkMode}
               isActive={isActive}
-              t={t}
               activePanel={activePanel}
               setActivePanel={setActivePanel}
             />
@@ -339,7 +334,6 @@ const Sidebar = () => {
               collapsed={collapsed}
               darkMode={darkMode}
               isActive={isActive}
-              t={t}
               activePanel={activePanel}
               setActivePanel={setActivePanel}
             />
@@ -359,8 +353,8 @@ const Sidebar = () => {
                 <UserSwitchOutlined
                   // @ts-ignore
                   style={{
-                    height: 22,
-                    width: 22,
+                    height: 24,
+                    width: 24,
                     color: isActive("/admin/switch-account")
                       ? "#E1FF00"
                       : "#FFFFFFD9",
@@ -373,41 +367,41 @@ const Sidebar = () => {
                     "relative text-[14px] font-medium text-[#FFFFFFD9] transition-all duration-20",
                     {
                       hidden: collapsed,
-                      "!text-[#E1FF00]": isActive("/admin/switch-account"),
+                      "text-[#E1FF00]!": isActive("/admin/switch-account"),
                     },
                   )}
                 >
-                  <span>{t("Switch Account")}</span>
+                  <span>{tAdminSwitchAccount("title")}</span>
                 </div>
               </div>
             </Link>
-            <Link href={"/sign-out"}>
-              <div
+            <div
+              className={cn(
+                "hover:bg-opacity-80 mt-[8px] flex min-h-[48px] items-center gap-3 rounded-[6px] px-[10px] transition-all hover:bg-[#ffffff80] dark:hover:bg-[#1E2844] cursor-pointer",
+              )}
+              onClick={() => router.push("/sign-out")}
+            >
+              <SignoutIcon
                 className={cn(
-                  "hover:bg-opacity-80 mt-[8px] flex min-h-[48px] items-center gap-3 rounded-[6px] px-[10px] transition-all hover:bg-[#ffffff80] dark:hover:bg-[#1E2844]",
+                  "transition-common h-[22px] w-[22px] stroke-[#FFFFFFD9] stroke-[1.5]",
+                )}
+              />
+              <Link
+                href="/settings"
+                onClick={(e) => e.stopPropagation()}
+                className={cn(
+                  "text-14 transition-common relative leading-20 text-[#515D6A] dark:text-[#8A8D95]",
+                  {
+                    hidden: collapsed,
+                  },
                 )}
               >
-                <SignoutIcon
-                  className={cn(
-                    "transition-common h-[20px] w-[20px] stroke-[#FFFFFFD9] stroke-[1.5]",
-                  )}
-                />
-                <Link
-                  href="/settings"
-                  className={cn(
-                    "text-14 transition-common relative leading-20 text-[#515D6A] dark:text-[#8A8D95]",
-                    {
-                      hidden: collapsed,
-                    },
-                  )}
-                >
-                  <div className="font-semibold">
-                    {internalUser.FNAME} {internalUser.LNAME}
-                  </div>
-                  <div className="font-medium">{internalUser.EMAIL}</div>
-                </Link>
-              </div>
-            </Link>
+                <div className="font-semibold">
+                  {internalUser.FNAME} {internalUser.LNAME}
+                </div>
+                <div className="font-medium">{internalUser.EMAIL}</div>
+              </Link>
+            </div>
           </div>
         </div>
       </div>
