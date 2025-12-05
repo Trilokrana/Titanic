@@ -1,101 +1,107 @@
-import Axios from "@/utils/axios"
-import { DOMAIN_REGEX } from "@/utils/regex"
 "use client";
+import Axios from "@/utils/axios";
+import { DOMAIN_REGEX } from "@/utils/regex";
 
-import { ModalProps } from "antd"
+import { ModalProps } from "antd";
 import { useMessage } from "@/hooks/useMessage";
 import { cn } from "@/utils/cn";
-import { useTranslations } from "next-intl"
-import { useEffect, useState } from "react"
-import Input from "../../Customized/Input"
-import Modal from "../../Customized/Modal"
+import { useTranslations } from "next-intl";
+import { useEffect, useState } from "react";
+import Input from "../../Customized/Input";
+import Modal from "../../Customized/Modal";
 
 interface CreateProjectModalProps extends ModalProps {
-  onCreate: () => void
+  onCreate: () => void;
 }
 
-export default function CreateProjectModal({ onCreate, ...props }: CreateProjectModalProps) {
-  const t = useTranslations("Projects")
-  const message = useMessage()
+export default function CreateProjectModal({
+  onCreate,
+  ...props
+}: CreateProjectModalProps) {
+  const t = useTranslations("Projects");
+  const message = useMessage();
 
-  const [inputValue, setInputValue] = useState("")
-  const [error, setError] = useState("")
-  const [creating, setCreating] = useState(false)
-  const [created, setCreated] = useState(false)
+  const [inputValue, setInputValue] = useState("");
+  const [error, setError] = useState("");
+  const [creating, setCreating] = useState(false);
+  const [created, setCreated] = useState(false);
 
   const handleInputChange = (e: any) => {
-    let val = e.target.value
-    setInputValue(val)
+    let val = e.target.value;
+    setInputValue(val);
 
     if (error?.length) {
-      validateDomain()
+      validateDomain();
     }
-  }
+  };
 
   const handleCreate = async () => {
     if (validateDomain()) {
       let dataToSend = {
-        DOMAIN: inputValue
-      }
+        DOMAIN: inputValue,
+      };
 
-      let { error } = await (await Axios.post("/api/projects/create", dataToSend)).data
+      let { error } = await (
+        await Axios.post("/api/projects/create", dataToSend)
+      ).data;
 
       if (!!error) {
-        console.log(error)
-        return message.error(error.message)
+        console.log(error);
+        return message.error(error.message);
       }
-      onCreate()
-      setCreated(true)
+      onCreate();
+      setCreated(true);
       // @ts-ignore
-      props?.onCancel()
-      setInputValue("")
-      setError("")
-      setCreating(false)
-      message.success(`${t("PROJECT_CREATED")}`)
+      props?.onCancel();
+      setInputValue("");
+      setError("");
+      setCreating(false);
+      message.success(`${t("PROJECT_CREATED")}`);
     }
-  }
+  };
 
   const validateDomain = () => {
-    let isValid = DOMAIN_REGEX.test(inputValue)
+    let isValid = DOMAIN_REGEX.test(inputValue);
     if (!isValid) {
-      setError("Invalid URL")
+      setError("Invalid URL");
     } else {
-      setError("")
+      setError("");
     }
-    return isValid
-  }
+    return isValid;
+  };
 
   useEffect(() => {
     if (creating) {
-      handleCreate()
+      handleCreate();
     }
-  }, [creating])
+  }, [creating]);
 
   return (
     <Modal
       {...props}
       className={cn("opacity-100!", props.className)}
       onCancel={() => {
-        setCreated(false)
+        setCreated(false);
         //@ts-ignore
-        props?.onCancel()
+        props?.onCancel();
       }}
       okType="primary"
       cancelButtonProps={{
         className: cn("bg-[#F0F4F8] border-0", {
           // "max-w-[270px] mx-auto": created,
-        })
+        }),
       }}
       okButtonProps={{
         // hidden: created,
         disabled: !!error.length,
         loading: creating,
         danger: true,
-        className: "bg-[#369F17!important] hover:bg-[#369F17CC!important]"
+        className: "bg-[#369F17!important] hover:bg-[#369F17CC!important]",
       }}
       okText={t("Create project!")}
       title={t("Create new project")}
-      onOk={() => setCreating(true)}>
+      onOk={() => setCreating(true)}
+    >
       {/* {!created ? ( */}
       <div className="py-[20px]">
         <div className="text-dark1 mb-[30px] text-[15px] leading-24">
@@ -115,7 +121,8 @@ export default function CreateProjectModal({ onCreate, ...props }: CreateProject
               height={20}
               viewBox="0 0 21 20"
               fill="none"
-              xmlns="http://www.w3.org/2000/svg">
+              xmlns="http://www.w3.org/2000/svg"
+            >
               <path
                 d="M18.901 9.99935C18.901 5.39935 15.1677 1.66602 10.5677 1.66602C5.96771 1.66602 2.23438 5.39935 2.23438 9.99935C2.23438 14.5993 5.96771 18.3327 10.5677 18.3327"
                 stroke="#354252"
@@ -170,8 +177,9 @@ export default function CreateProjectModal({ onCreate, ...props }: CreateProject
         />
         <div
           className={cn("pt-1.5 pl-3 text-xs text-red-500", {
-            hidden: error?.length < 1
-          })}>
+            hidden: error?.length < 1,
+          })}
+        >
           {error}
         </div>
       </div>
@@ -184,5 +192,5 @@ export default function CreateProjectModal({ onCreate, ...props }: CreateProject
         </div>
       )} */}
     </Modal>
-  )
+  );
 }
