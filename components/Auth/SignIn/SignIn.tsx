@@ -216,11 +216,9 @@ export default function SignIn() {
             <FormButton
               loading={isSubmitting}
               type="submit"
-              className={cn(
-                "text-14 bg-primary mt-8 flex h-[40px] w-full items-center justify-center rounded-lg font-semibold text-white shadow-md shadow-blue-500/20 transition-opacity hover:opacity-90",
-              )}
+              className="text-14 bg-primary mt-8 flex h-[40px] w-full items-center justify-center rounded-lg font-semibold !text-white shadow-md shadow-blue-500/20 transition-opacity hover:opacity-90"
             >
-              <span className="text-white">Login</span>
+              Login
             </FormButton>
 
             <Divider className="text-14 my-8 text-gray-400">OR</Divider>

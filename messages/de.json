@@ -2375,6 +2375,9 @@
     "Cancel": "Abbrechen",
     "Close": "Schließen",
     "Price is required": "Preis ist erforderlich",
+    "Price must be a number": "Preis muss eine Zahl sein",
+    "Explicit price must be a number": "Expliziter Preis muss eine Zahl sein",
+    "Delivery days must be a number": "Liefertage müssen eine Zahl sein",
     "At least one category is required": "Mindestens eine Kategorie ist erforderlich",
     "At least one tag is required": "Mindestens ein Tag ist erforderlich",
     "Language is required": "Sprache ist erforderlich",
@@ -2393,8 +2396,6 @@
     "Phone Number": "Telefonnummer",
     "so we can reach you for urgent booking requests": "damit wir Sie bei dringenden Buchungsanfragen erreichen können",
     "Submit": "Absenden",
-    "EXPLICIT_PRICE must be a number type, but the final value was: NaN (cast from the value \"hghb\").": "EXPLICIT_PRICE muss eine Zahl sein, aber der Endwert war: NaN (umgewandelt aus dem Wert \"hghb\").",
-    "PRICE must be a `number` type, but the final value was: `NaN` (cast from the value \"d\")": "PRICE muss eine `Zahl` sein, aber der Endwert war: `NaN` (umgewandelt aus dem Wert \"d\").",
     "Invalid phone number": "Ungültige Telefonnummer"
   },
   "LinkFinderAI": {

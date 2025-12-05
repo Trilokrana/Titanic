@@ -868,7 +868,7 @@ const Step2 = (props: IStep2Props) => {
             className="text-14"
           />
           {formik.touched.EXPLICIT_PRICE && formik.errors.EXPLICIT_PRICE && (
-            <div className="text-xs text-red-600">{formik.errors.EXPLICIT_PRICE}</div>
+            <div className="text-xs text-red-600">{t(formik.errors.EXPLICIT_PRICE)}</div>
           )}
         </div>
         <div className="flex flex-col gap-[6px]">

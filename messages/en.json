@@ -2391,6 +2391,9 @@
     "Cancel": "Cancel",
     "Close": "Close",
     "Price is required": "Price is required",
+    "Price must be a number": "Price must be a number",
+    "Explicit price must be a number": "Explicit price must be a number",
+    "Delivery days must be a number": "Delivery days must be a number",
     "At least one category is required": "At least one category is required",
     "At least one tag is required": "At least one tag is required",
     "Language is required": "Language is required",
@@ -2409,8 +2412,6 @@
     "Phone Number": "Phone Number",
     "so we can reach you for urgent booking requests": "so we can reach you for urgent booking requests",
     "Submit": "Submit",
-    "EXPLICIT_PRICE must be a number type, but the final value was: NaN (cast from the value \"hghb\")": "EXPLICIT_PRICE must be a number type, but the final value was: NaN (cast from the value \"hghb\").",
-    "PRICE must be a `number` type, but the final value was: `NaN` (cast from the value \"d\")": "PRICE must be a `number` type, but the final value was: `NaN` (cast from the value \"d\").",
     "Invalid phone number": "Invalid phone number"
     
   },

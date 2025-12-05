@@ -40,6 +40,7 @@ export const CustomerSubmitSingleSiteSchema = Yup.object({
     )
     .required("Domain is required"),
   PRICE: Yup.number()
+    .typeError("Price must be a number")
     .required("Price is required")
     .positive("Price must be positive"),
   CURRENCY: Yup.string().required("Currency is required"),
@@ -60,6 +61,7 @@ export const CustomerSubmitSingleSiteSchema = Yup.object({
     .required("Tagging option is required"),
   ADVERTISING_LABELLING_NOTES: Yup.string(),
   DELIVERY_DAYS: Yup.number()
+    .typeError("Delivery days must be a number")
     .required("Delivery days are required")
     .positive("Delivery days must be positive")
     .integer("Delivery days must be an integer"),
@@ -87,6 +89,7 @@ export const CustomerSubmitSingleSiteSchema = Yup.object({
   NOTES: Yup.string(),
   DISCOUNTS: Yup.string(),
   EXPLICIT_PRICE: Yup.number()
+    .typeError("Explicit price must be a number")
     .nullable()
     .positive("Price must be positive")
     .when("EXPLICIT_SUBJECTS", {

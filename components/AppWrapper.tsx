@@ -507,15 +507,15 @@ function AppWrapper({ children }: { children: React.ReactNode }) {
     mode: "INTERNAL" | "CLIENT",
     callback?: () => any,
   ) => {
-    console.log({ mode });
-    console.log({ internalUser });
     if (mode === internalUser.ACTIVE_MODE || !!!internalUser.ID) return;
     setLoading(true);
     try {
       const { data } = await Axios.post("/api/super-admin/switch-user-mode", {
         MODE: mode,
       });
-      // console.log({ data });
+      console.log({ mode });
+      console.log({ internalUser });
+      console.log({ data });
       message.success(`Switched to ${mode} mode`);
 
       const updatedUser = { ...internalUser, ACTIVE_MODE: mode };
@@ -656,8 +656,6 @@ function AppWrapper({ children }: { children: React.ReactNode }) {
       )
       .subscribe();
   }, []);
-
-  console.log({ loading });
 
   return (
     <>
