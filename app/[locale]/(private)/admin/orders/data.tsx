@@ -9,13 +9,14 @@ import AdminOrdersTable from "@/components/Tables/AdminOrdersTable";
 import { IOrder } from "@/types/order";
 import Axios from "@/utils/axios";
 import { formatCommas } from "@/utils/functions";
-import { message } from "antd";
+import { useMessage } from "@/hooks/useMessage";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 
 export default function AdminOrdersPage() {
   const t = useTranslations("AdminOrders");
   const searchParams = useSearchParams();
+  const message = useMessage();
 
   const [orders, setOrders] = useState<IOrder[]>([]);
   const [loading, setLoading] = useState(true);

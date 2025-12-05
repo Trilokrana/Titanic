@@ -13,6 +13,7 @@ import { DatePicker, Input, Select } from "antd"
 import dayjs, { Dayjs } from "dayjs"
 import Show from "./Show"
 import { useShared } from "@/context/SharedContext"
+import { useTranslations } from "next-intl"
 const { RangePicker } = DatePicker
 const { Option } = Select
 
@@ -32,6 +33,7 @@ export default function CustomersFilters({
   onDaysRangeChange,
   onColFilterChange
 }: CustomersFiltersProps) {
+  const t = useTranslations("AdminCustomers.filters")
   const router = useRouter()
   const searchParams = useSearchParams()
 
@@ -249,25 +251,25 @@ export default function CustomersFilters({
     <div className="flex items-center justify-between gap-3 px-6 pb-6 font-medium text-[#6b7280]">
       <div className="flex items-center gap-3">
         <Input
-          placeholder="Search"
+          placeholder={t("search")}
           value={searchVal}
           onChange={handleSearchChange}
           prefix={<SearchIcon />}
           className="h-[40px] w-[240px]"
         />
-        <FilterDropdown label="Status" options={statusFilters} onOptionsChange={setStatusFilters} />
+        <FilterDropdown label={t("status")} options={statusFilters} onOptionsChange={setStatusFilters} />
         <Select
           onChange={handleDaysChange}
           value={daysRange}
           dropdownRender={(menu) => <div>{menu}</div>}
-          placeholder="Select Days Range"
+          placeholder={t("selectDaysRange")}
           className="h-[40px] w-[140px]">
-          <Option value="">All</Option>
-          <Option value="30">Last 30 Days</Option>
-          <Option value="60">Last 60 Days</Option>
-          <Option value="90">Last 90 Days</Option>
+          <Option value="">{t("all")}</Option>
+          <Option value="30">{t("last30Days")}</Option>
+          <Option value="60">{t("last60Days")}</Option>
+          <Option value="90">{t("last90Days")}</Option>
           <Option value="Custom" disabled>
-            Custom
+            {t("custom")}
           </Option>
         </Select>
 
@@ -278,7 +280,7 @@ export default function CustomersFilters({
           disabledDate={disabledDate}
         />
         <Show IF={internalUser.PERMISSIONS?.includes("CUSTOMERS-ALL-view")}>
-          <FilterDropdown label="Show" options={colFilters} onOptionsChange={setColFilters} />
+          <FilterDropdown label={t("show")} options={colFilters} onOptionsChange={setColFilters} />
         </Show>
       </div>
 
@@ -291,7 +293,7 @@ export default function CustomersFilters({
             loading={isExporting}
             onClick={handleDownload}
             icon={<CloudDownloadIcon />}>
-            Export
+            {t("export")}
           </Button>
 
           <TrashButton

@@ -6,7 +6,8 @@ import { useShared } from "@/context/SharedContext";
 import Axios from "@/utils/axios";
 import { PlusOutlined, UserSwitchOutlined } from "@ant-design/icons";
 import { ArrowPathIcon, CheckCircleIcon } from "@heroicons/react/24/outline";
-import { Button, Card, Spin, message } from "antd";
+import { Button, Card, Spin } from "antd";
+import { useMessage } from "@/hooks/useMessage";
 import clsx from "clsx";
 import { useRouter } from "@/i18n/routing";
 import { useEffect, useState } from "react";
@@ -16,6 +17,7 @@ export default function AdminSwitchAccountPage() {
   const t = useTranslations("AdminSwitchAccount");
   const router = useRouter();
   const { internalUser, setInternalUser, switchIntAccMode } = useShared();
+  const message = useMessage();
 
   const [loading, setLoading] = useState(false);
   const [activeMode, setActiveMode] = useState<"INTERNAL" | "CLIENT">(

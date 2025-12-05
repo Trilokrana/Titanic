@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useEffect, useState } from "react";
 import { Spin, Tag, Tooltip } from "antd";
 import {

@@ -1,3 +1,5 @@
+"use client";
+
 import { PasswordIcon } from "@/components/Icons";
 import { CreateAccountSchema } from "@/schema/auth";
 import Axios from "@/utils/axios";

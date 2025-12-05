@@ -13,6 +13,7 @@ import PopupModal from "../Others/PopupModal";
 import FormButton from "../../Customized/FormButton";
 import Axios from "@/utils/axios";
 import { toBoolean } from "@/utils/functions";
+import { useTranslations } from "next-intl";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -26,6 +27,7 @@ export default function CustomerSettingsModal({
   onStatusChange,
   ...props
 }: CustomerSettingsModalProps) {
+  const t = useTranslations("AdminCustomers.customerSettings");
   const [selectedStatus, setSelectedStatus] = useState(customer.STATUS);
   const [selectedVerification, setSelectedVerification] = useState(
     customer.IS_VERIFIED + ""
@@ -65,7 +67,7 @@ export default function CustomerSettingsModal({
         return message.error(error.message);
       }
 
-      message.success(`Updated the customer successfully!`);
+      message.success(t("updateSuccess"));
       setSaving(false);
 
       // @ts-ignore
@@ -94,10 +96,10 @@ export default function CustomerSettingsModal({
           </div>
           <div>
             <div className={cn("text-18 font-semibold text-gray-900")}>
-              Customer Settings
+              {t("title")}
             </div>
             <div className="text-14 text-gray-600 whitespace-nowrap">
-              The basic price plus or minus individual percentage.
+              {t("description")}
             </div>
           </div>
         </div>
@@ -110,27 +112,27 @@ export default function CustomerSettingsModal({
             onClick={props?.onClose}
             className="h-[50px] text-16 w-full font-semibold rounded-lg flex justify-center items-center bg-white text-gray-700 border border-[#D0D5DD] shadow-[0_1px_2px_rgba(16,24,40,0.05)]"
           >
-            Cancel
+            {t("cancel")}
           </button>
           <FormButton
             loading={saving}
             onClick={handleSaveClick}
             className="h-[50px] text-16 w-full font-semibold rounded-lg flex justify-center items-center bg-primary text-white "
           >
-            Save
+            {t("save")}
           </FormButton>
         </div>
       }
     >
       <div className="text-16 leading-24 flex justify-between border-b pb-4">
-        <div className="font-semibold text-content">Status:</div>
+        <div className="font-semibold text-content">{t("status")}:</div>
         <div className="text-[#00A91F] font-bold capitalize">
           {customer.STATUS?.split("_")?.join(" ")}
         </div>
       </div>
 
       <div className="text-14 leading-24 mt-4 mb-4">
-        <div className="font-semibold text-content mb-2">Customer Status</div>
+        <div className="font-semibold text-content mb-2">{t("customerStatus")}</div>
 
         <div className="w-full h-[45px] flex justify-center items-center border border-gray-300 text-gray-900 rounded-lg">
           <div className="ml-4 mr-1">
@@ -144,17 +146,17 @@ export default function CustomerSettingsModal({
             className="border-0 bg-transparent text-gray-900 text-16 leading-24 font-medium rounded-lg outline-none shadow-none focus:border-0 focus:outline-none block w-full"
             style={{ border: "none" }}
           >
-            <Select.Option value="SIGNED_UP">Signed Up</Select.Option>
-            <Select.Option value="REGISTERED">Registered</Select.Option>
-            <Select.Option value="CUSTOMER">Customer</Select.Option>
-            <Select.Option value="DEACTIVATED">Deactivated</Select.Option>
+            <Select.Option value="SIGNED_UP">{t("signedUp")}</Select.Option>
+            <Select.Option value="REGISTERED">{t("registered")}</Select.Option>
+            <Select.Option value="CUSTOMER">{t("customer")}</Select.Option>
+            <Select.Option value="DEACTIVATED">{t("deactivated")}</Select.Option>
           </Select>
         </div>
       </div>
 
       <div className="text-14 leading-24 mt-6 mb-4">
         <div className="font-semibold text-content mb-2">
-          Verification Status
+          {t("verificationStatus")}
         </div>
 
         <div className="w-full h-[45px] flex justify-center items-center border border-gray-300 text-gray-900 rounded-lg">
@@ -169,8 +171,8 @@ export default function CustomerSettingsModal({
             className="border-0 bg-transparent text-gray-900 text-16 leading-24 font-medium rounded-lg outline-none shadow-none focus:border-0 focus:outline-none block w-full"
             style={{ border: "none" }}
           >
-            <Select.Option value="true">Verified</Select.Option>
-            <Select.Option value="false">Unverified</Select.Option>
+            <Select.Option value="true">{t("verified")}</Select.Option>
+            <Select.Option value="false">{t("unverified")}</Select.Option>
           </Select>
         </div>
       </div>

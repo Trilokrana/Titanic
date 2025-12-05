@@ -1,3 +1,5 @@
+"use client";
+
 import { MagnifyingGlassIcon } from "@heroicons/react/20/solid";
 import { ChevronDownIcon } from "@heroicons/react/24/outline";
 import { Button, Checkbox, Popover } from "antd";
@@ -18,6 +20,7 @@ interface FilterDropdownProps {
   onOptionsChange: (updatedOptions: IOption[]) => void;
   enableTranslate?: boolean;
   className?: string;
+  namespace?: string;
 }
 
 export default function FilterDropdown({
@@ -26,8 +29,9 @@ export default function FilterDropdown({
   onOptionsChange,
   enableTranslate = true,
   className = "",
+  namespace = "Orders",
 }: FilterDropdownProps) {
-  const t = useTranslations("Orders");
+  const t = useTranslations(namespace);
   const [search, setSearch] = useState("");
   const [optionsOriginal, setOptionsOriginal] = useState<IOption[]>([]);
   const [dropdownOptions, setDropdownOptions] = useState<IOption[]>([]);

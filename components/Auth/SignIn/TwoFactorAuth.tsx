@@ -4,7 +4,8 @@ import { UserIcon2 } from "@/components/Icons";
 import { useShared } from "@/context/SharedContext";
 import { TwoFactorAuthSchema } from "@/schema/auth";
 import supabase from "@/utils/supabase";
-import { Checkbox, Input, message, Modal, QRCode, Select, Tooltip } from "antd";
+import { Checkbox, Input, Modal, QRCode, Select, Tooltip } from "antd";
+import { useMessage } from "@/hooks/useMessage";
 import { cn } from "@/utils/cn";
 import { ErrorMessage, Field, Form, Formik } from "formik";
 import { useTranslations } from "next-intl";
@@ -24,6 +25,7 @@ export default function TwoFactorAuth() {
   const t = useTranslations("TwoFactorAuth");
   const router = useRouter();
   const { user, internalUser, setInternalUser } = useShared();
+  const message = useMessage();
 
   const [qrCode, setQrCode] = useState("");
   const [qrLoading, setQrLoading] = useState(false);

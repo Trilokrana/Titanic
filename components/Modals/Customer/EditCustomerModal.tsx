@@ -13,6 +13,7 @@ import Button from "../../Customized/Button";
 import Input from "../../Customized/Input";
 import InputSelect from "../../Customized/InputSelect";
 import Modal from "../../Customized/Modal";
+import { useTranslations } from "next-intl";
 
 interface EditCustomerModalModalProps extends ModalProps {
   customer: ICustomer;
@@ -24,6 +25,7 @@ export default function EditCustomerModal({
   onUpdate,
   ...props
 }: EditCustomerModalModalProps) {
+  const t = useTranslations("AdminCustomers.editCustomer");
   const [submitting, setSubmitting] = useState(false);
   const [vatId, setVatId] = useState("");
   const [vatIdChecking, setVatIdChecking] = useState(false);
@@ -43,36 +45,34 @@ export default function EditCustomerModal({
         message.info("Please enter a work email!");
       } else {
         AntModal.confirm({
-          title: "Confirm Email Change",
+          title: t("confirmEmailChange"),
           centered: true,
           okType: "danger",
-          okText: "Confirm",
-          content:
-            "Are you sure you want to change the customer email? The customer wouldn't be able to login with their current email nor receive any app emails on it",
+          okText: t("confirm"),
+          content: t("confirmEmailChangeContent"),
           onOk: () => {
             setEmailLoading(true);
           },
         });
       }
     } else {
-      message.info("Please enter a valid email address!");
+      message.info(t("pleaseEnterValidEmail"));
     }
   };
 
   const handleStripeSync = () => {
     AntModal.confirm({
-      title: "Confirm Stripe Sync",
+      title: t("confirmStripeSync"),
       centered: true,
       okType: "default",
-      okText: "Confirm",
-      content:
-        "Are you sure you want to sync the customer details to Stripe? This will sync all the customer details to their respective stripe customer account",
+      okText: t("confirm"),
+      content: t("confirmStripeSyncContent"),
       onOk: async () => {
         await Axios.post("/api/admin/sync-customer-stripe", {
           user_uuid: customer.UUID,
         }).then((res) => {
           if (res.data?.data?.ID) {
-            message.success("Stripe synced successfully!");
+            message.success(t("stripeSyncedSuccess"));
             onUpdate({ ...customer, ...res.data?.data });
           }
         });
@@ -82,18 +82,17 @@ export default function EditCustomerModal({
 
   const handleStripeReset = () => {
     AntModal.confirm({
-      title: "Confirm Stripe Reset",
+      title: t("confirmStripeReset"),
       centered: true,
       okType: "danger",
-      okText: "Confirm",
-      content:
-        "Are you sure you want to reset customer's Stripe? This will reset / unlink client's Stripe connection in our database. Existing Stripe customer and their invoices will not be affected. All future payments and invoices will be logged as a separate customer in stripe.",
+      okText: t("confirm"),
+      content: t("confirmStripeResetContent"),
       onOk: async () => {
         await Axios.post("/api/admin/reset-customer-stripe", {
           user_uuid: customer.UUID,
         }).then((res) => {
           if (res.data?.data?.ID) {
-            message.success("Stripe resetted successfully!");
+            message.success(t("stripeResettedSuccess"));
             onUpdate({ ...customer, ...res.data?.data });
           }
         });
@@ -109,7 +108,7 @@ export default function EditCustomerModal({
     }).then((res) => {
       console.log(res);
       if (res.data?.data?.user?.id) {
-        message.success("Email changed successfully!");
+        message.success(t("emailChangedSuccess"));
         onUpdate({ ...customer, EMAIL: res.data?.data?.user?.email });
       }
       setEmailLoading(false);
@@ -184,7 +183,7 @@ export default function EditCustomerModal({
     await Axios.post("/api/admin/change-customer-information", dataToSend).then(
       (res) => {
         if (res.data?.data?.ID) {
-          message.success("Customer updated successfully!");
+          message.success(t("customerUpdatedSuccess"));
           onUpdate(res.data.data);
         }
       }
@@ -196,7 +195,7 @@ export default function EditCustomerModal({
       {...props}
       centered
       width={600}
-      title="Edit Customer"
+      title={t("title")}
       okType="primary"
       footer={false}
       cancelButtonProps={{
@@ -210,20 +209,20 @@ export default function EditCustomerModal({
         danger: true,
         className: "bg-primary",
       }}
-      okText="Save"
+      okText={t("save")}
     >
       <div className="flex gap-3">
         <Button
           onClick={handleStripeSync}
           className="min-w-[120px] h-[44px] border-[#4BC34B] text-[#4BC34B]"
         >
-          Sync Stripe
+          {t("syncStripe")}
         </Button>
         <Button
           onClick={handleStripeReset}
           className="min-w-[120px] h-[44px] border-[#C34B4B] text-[#C34B4B]"
         >
-          Reset Stripe
+          {t("resetStripe")}
         </Button>
       </div>
       <Divider />
@@ -231,7 +230,7 @@ export default function EditCustomerModal({
         <Input
           value={emailInput}
           onChange={(e) => setEmailInput(e.target.value)}
-          placeholder="Email"
+          placeholder={t("email")}
         />
         <Button
           className="h-[44px]"
@@ -240,7 +239,7 @@ export default function EditCustomerModal({
           type={emailInput === customer.EMAIL ? "default" : "primary"}
           onClick={handleEmailChangeClick}
         >
-          Change Email
+          {t("changeEmail")}
         </Button>
       </div>
       <Divider />
@@ -262,14 +261,14 @@ export default function EditCustomerModal({
                       htmlFor="FNAME"
                       className="text-14 text-gray-700 font-semibold"
                     >
-                      First name*
+                      {t("firstName")}*
                     </label>
                   </div>
                   <Field
                     id="FNAME"
                     type="text"
                     name="FNAME"
-                    placeholder="First name"
+                    placeholder={t("firstName")}
                     className="w-full rounded-lg pl-4 text-14 border-gray-300 focus:border-gray-500 shadow-none"
                   />
                   <ErrorMessage
@@ -288,14 +287,14 @@ export default function EditCustomerModal({
                       htmlFor="LNAME"
                       className="text-14 text-gray-700 font-semibold"
                     >
-                      Last name*
+                      {t("lastName")}*
                     </label>
                   </div>
                   <Field
                     id="LNAME"
                     type="text"
                     name="LNAME"
-                    placeholder="Last name"
+                    placeholder={t("lastName")}
                     className="w-full rounded-lg pl-4 text-14 border-gray-300 focus:border-gray-500 shadow-none"
                   />
                   <ErrorMessage
@@ -314,14 +313,14 @@ export default function EditCustomerModal({
                     htmlFor="COMPANY"
                     className="text-14 text-gray-700 font-semibold"
                   >
-                    Company*
+                    {t("company")}*
                   </label>
                 </div>
                 <Field
                   id="COMPANY"
                   type="text"
                   name="COMPANY"
-                  placeholder="Company"
+                  placeholder={t("company")}
                   className="w-full rounded-lg pl-4 text-14 border-gray-300 focus:border-gray-500 shadow-none"
                 />
                 <ErrorMessage
@@ -341,7 +340,7 @@ export default function EditCustomerModal({
                       htmlFor="COUNTRY"
                       className="text-14 text-gray-700 font-semibold"
                     >
-                      Country*
+                      {t("country")}*
                     </label>
                   </div>
                   <Field
@@ -357,13 +356,13 @@ export default function EditCustomerModal({
                     id="COUNTRY"
                     type="text"
                     name="COUNTRY"
-                    placeholder="Country"
+                    placeholder={t("country")}
                     className="w-full rounded-lg pl-4 text-14 border-gray-300 focus:border-gray-500 shadow-none"
                     onChange={(val: any) => {
                       setFieldValue("COUNTRY", val);
                     }}
                   >
-                    <Select.Option value="">Choose country</Select.Option>
+                    <Select.Option value="">{t("chooseCountry")}</Select.Option>
                     {Countries.map((c, i) => (
                       <Select.Option key={i} value={c.country_name}>
                         {c.country_name}
@@ -386,7 +385,7 @@ export default function EditCustomerModal({
                       htmlFor="VAT_ID"
                       className="text-14 text-gray-700 font-semibold"
                     >
-                      VAT ID
+                      {t("vatId")}
                     </label>
                   </div>
 
@@ -402,7 +401,7 @@ export default function EditCustomerModal({
                       id="VAT_ID"
                       type="text"
                       name="VAT_ID"
-                      placeholder="VAT ID"
+                      placeholder={t("vatId")}
                       disabled={vatIdChecking}
                       onBlur={(e: any) => {
                         handleBlur(e);
@@ -446,7 +445,7 @@ export default function EditCustomerModal({
                     !vatIdChecking &&
                     !vatIdValid && (
                       <div className="text-14 p-1 text-red-500">
-                        Please enter a valid VAT Address
+                        {t("pleaseEnterValidVat")}
                       </div>
                     )}
                 </div>
@@ -458,14 +457,14 @@ export default function EditCustomerModal({
                     htmlFor="A_DDRESS"
                     className="text-14 text-gray-700 font-semibold"
                   >
-                    Street and number*
+                    {t("streetAndNumber")}*
                   </label>
                 </div>
                 <Field
                   id="A_DDRESS"
                   type="text"
                   name="A_DDRESS"
-                  placeholder="Street and number"
+                  placeholder={t("streetAndNumber")}
                   className="w-full rounded-lg pl-4 text-14 border-gray-300 focus:border-gray-500 shadow-none"
                 />
                 <ErrorMessage
@@ -485,14 +484,14 @@ export default function EditCustomerModal({
                       htmlFor="CITY"
                       className="text-14 text-gray-700 font-semibold"
                     >
-                      City*
+                      {t("city")}*
                     </label>
                   </div>
                   <Field
                     id="CITY"
                     type="text"
                     name="CITY"
-                    placeholder="City"
+                    placeholder={t("city")}
                     className="w-full rounded-lg pl-4 text-14 border-gray-300 focus:border-gray-500 shadow-none"
                   />
                   <ErrorMessage
@@ -511,14 +510,14 @@ export default function EditCustomerModal({
                       htmlFor="POSTAL_CODE"
                       className="text-14 text-gray-700 font-semibold"
                     >
-                      Postal code*
+                      {t("postalCode")}*
                     </label>
                   </div>
                   <Field
                     id="POSTAL_CODE"
                     type="text"
                     name="POSTAL_CODE"
-                    placeholder="Postal code"
+                    placeholder={t("postalCode")}
                     className="w-full rounded-lg pl-4 text-14 border-gray-300 focus:border-gray-500 shadow-none"
                   />
                   <ErrorMessage
@@ -542,14 +541,14 @@ export default function EditCustomerModal({
                     htmlFor="BILLING_ID"
                     className="text-14 text-gray-700 font-semibold"
                   >
-                    Debtor ID
+                    {t("debtorId")}
                   </label>
                 </div>
                 <Field
                   id="BILLING_ID"
                   type="number"
                   name="BILLING_ID"
-                  placeholder="Debtor ID"
+                  placeholder={t("debtorId")}
                   className="w-full rounded-lg pl-4 text-14 border-gray-300 focus:border-gray-500 shadow-none"
                 />
                 <ErrorMessage
@@ -567,14 +566,14 @@ export default function EditCustomerModal({
                     htmlFor="MONTHLY_AI_CREDITS"
                     className="text-14 text-gray-700 font-semibold"
                   >
-                    Monthly AI Credits*
+                    {t("monthlyAiCredits")}*
                   </label>
                 </div>
                 <Field
                   id="MONTHLY_AI_CREDITS"
                   type="number"
                   name="MONTHLY_AI_CREDITS"
-                  placeholder="Monthly Ai Credits"
+                  placeholder={t("monthlyAiCredits")}
                   className="w-full rounded-lg pl-4 text-14 border-gray-300 focus:border-gray-500 shadow-none"
                 />
                 <ErrorMessage
@@ -594,7 +593,7 @@ export default function EditCustomerModal({
                 onClick={props.onCancel}
                 className="h-[44px]"
               >
-                Close
+                {t("close")}
               </Button>
               <Button
                 htmlType="submit"
@@ -602,7 +601,7 @@ export default function EditCustomerModal({
                 loading={isSubmitting}
                 className="h-[44px]"
               >
-                Save
+                {t("save")}
               </Button>
             </div>
           </Form>

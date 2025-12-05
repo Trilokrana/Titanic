@@ -1,4 +1,7 @@
-import { Collapse, message, Spin, Tag, Tooltip } from "antd";
+"use client";
+
+import { Collapse, Spin, Tag, Tooltip } from "antd";
+import { useMessage } from "@/hooks/useMessage";
 import { useLocale, useTranslations } from "next-intl";
 import React, { useEffect, useState } from "react";
 import {
@@ -63,6 +66,7 @@ export default function ProductExpandedRow({
   const t = useTranslations("global");
   const lang = useLocale();
   const { customer, updateCart, cart, setCustomer } = useShared();
+  const message = useMessage();
 
   const [open, setOpen] = useState(expanded);
   const [trafficData, setTrafficData] = useState<ITrafficData[]>([]);

@@ -14,7 +14,8 @@ import { useShared } from "@/context/SharedContext";
 import Axios from "@/utils/axios";
 import { formatNumber } from "@/utils/functions";
 import { StarIcon } from "@heroicons/react/24/outline";
-import { message, Select, Statistic } from "antd";
+import { Select, Statistic } from "antd";
+import { useMessage } from "@/hooks/useMessage";
 import copy from "copy-to-clipboard";
 import { Spinner } from "flowbite-react";
 import { Link } from "@/i18n/routing";
@@ -78,6 +79,7 @@ const years = Array.from({ length: 2 }, (_, i) => {
 export default function AdminDashboardPage() {
   const t = useTranslations("AdminDashboard");
   const { internalUser } = useShared();
+  const message = useMessage();
 
   const [stats, setStats] = useState<CustomerStats>({});
   const [industryStats, setIndustryStats] = useState<TIndustryWiseStats[]>([]);
@@ -174,7 +176,9 @@ export default function AdminDashboardPage() {
   const exportCustomerBalance = async () => {
     try {
       setExportBalanceLoading(true);
-      const res = await Axios.post("/api/admin/customer/get-customers-balance");
+      const res = await Axios.post(
+        "/api/admin/analytics/get-customers-balance",
+      );
       downloadBalanceCSV(res.data);
     } catch (error: any) {
       message.error(error.message || t("exportError"));

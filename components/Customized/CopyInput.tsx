@@ -1,3 +1,5 @@
+"use client";
+
 import { DocumentDuplicateIcon } from "@heroicons/react/24/outline"
 import { message } from "antd"
 import copy from "copy-to-clipboard"

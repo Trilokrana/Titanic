@@ -12,7 +12,7 @@ import { ICustomerAdmin as ICustomer } from "@/types/customer";
 import { IFilter } from "@/types/filter";
 import Axios from "@/utils/axios";
 import { formatCommas } from "@/utils/functions";
-import { message } from "antd";
+import { useMessage } from "@/hooks/useMessage";
 import { ISort } from "@/types/sort";
 import Button from "@/components/Customized/Button";
 import { SyncOutlined, UserAddOutlined } from "@ant-design/icons";
@@ -26,6 +26,7 @@ import { useTranslations } from "next-intl";
 export default function AdminCustomersPage() {
   const t = useTranslations("AdminCustomers");
   const { internalUser } = useShared();
+  const message = useMessage();
 
   const searchParams = useSearchParams();
   const isFilterChanged = useRef(false);
@@ -141,6 +142,7 @@ export default function AdminCustomersPage() {
       setCount(res.data.count ?? 0);
       setPageCount(Math.ceil((res.data.count ?? 0) / pageSize) ?? 0);
       setCustomers(res.data.data as ICustomer[]);
+      message.error("Admin customers fetched successfully!");
     } catch (error: any) {
       message.error(error.message);
     } finally {
@@ -297,4 +299,3 @@ export default function AdminCustomersPage() {
     </>
   );
 }
-

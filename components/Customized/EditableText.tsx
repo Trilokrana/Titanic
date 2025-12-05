@@ -1,3 +1,5 @@
+"use client";
+
 import { createAndOpenLink, formatNumber, truncate } from "@/utils/functions";
 import { Form, Input, Popover, Rate, Select, Space } from "antd";
 import { cn } from "@/utils/cn";

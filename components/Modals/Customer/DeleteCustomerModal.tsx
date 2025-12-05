@@ -7,6 +7,7 @@ import { Inter } from "next/font/google";
 import { useEffect, useState } from "react";
 import FormButton from "../../Customized/FormButton";
 import PopupModal from "../Others/PopupModal";
+import { useTranslations } from "next-intl";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -19,6 +20,7 @@ export default function DeleteCustomerModal({
   onDelete,
   ...props
 }: DeleteCustomerModalProps) {
+  const t = useTranslations("AdminCustomers.deleteCustomer");
   const [loading, setLoading] = useState(false);
 
   const handleProceed = async () => {
@@ -32,7 +34,7 @@ export default function DeleteCustomerModal({
 
     // @ts-ignore
     props?.onClose();
-    message.success(data.message ?? "User deleted successfully!");
+    message.success(data.message ?? t("userDeletedSuccess"));
     setLoading(false);
     setTimeout(() => {
       onDelete();
@@ -52,11 +54,11 @@ export default function DeleteCustomerModal({
       className="max-w-[400px!important]"
       noDivider
       header={
-        <div className={cn("text-18 font-semibold ")}>Delete Customer</div>
+        <div className={cn("text-18 font-semibold ")}>{t("title")}</div>
       }
     >
       <div className="mt-5 text-14 text-gray-600">
-        Are you sure you want to delete this customer?
+        {t("confirmMessage")}
       </div>
 
       <div className="mt-8 grid grid-cols-2 gap-4">
@@ -65,7 +67,7 @@ export default function DeleteCustomerModal({
           onClick={props.onClose}
           className="h-[45px] text-16 w-full font-semibold rounded-lg flex justify-center items-center bg-white text-gray-700 border border-[#D0D5DD] shadow-[0_1px_2px_rgba(16,24,40,0.05)]"
         >
-          Close
+          {t("close")}
         </button>
         <FormButton
           loading={loading}
@@ -73,7 +75,7 @@ export default function DeleteCustomerModal({
           className="h-[45px] text-16 w-full font-semibold rounded-lg flex justify-center items-center bg-[#D92D20] text-white "
           onClick={() => setLoading(true)}
         >
-          Confirm
+          {t("confirm")}
         </FormButton>
       </div>
     </PopupModal>

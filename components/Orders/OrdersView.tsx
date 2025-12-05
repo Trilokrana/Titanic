@@ -1,3 +1,5 @@
+"use client";
+
 import { Spin } from "antd";
 import { useEffect, useState } from "react";
 
@@ -7,8 +9,9 @@ import { IDateRange } from "@/types/filter";
 import { IOrdersList } from "@/types/order";
 import Axios from "@/utils/axios";
 import { formatCommas } from "@/utils/functions";
-import { message } from "antd";
-import { useTranslations,useLocale } from "next-intl";
+
+import { useMessage } from "@/hooks/useMessage";
+import { useTranslations, useLocale } from "next-intl";
 import { useSearchParams } from "next/navigation";
 
 import NewOrdersTable from "../Tables/NewOrdersTable";
@@ -23,6 +26,7 @@ export default function OrdersView({ project = "" }: OrdersViewProps) {
   const t = useTranslations("Orders");
   const router = useRouter();
   const searchParams = useSearchParams();
+  const message = useMessage();
 
   // orders
   const [orders, setOrders] = useState<IOrdersList>([]);
@@ -73,7 +77,7 @@ export default function OrdersView({ project = "" }: OrdersViewProps) {
 
     let { data, error, count } = await Axios.post(
       "/api/v2/orders/get-orders",
-      dataToSend
+      dataToSend,
     ).then((res) => res.data);
 
     if (!!error) {

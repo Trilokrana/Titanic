@@ -1,3 +1,5 @@
+"use client";
+
 import { IOrdersList } from "@/types/order";
 import { formatNumber, getProductName } from "@/utils/functions";
 import { cn } from "@/utils/cn";

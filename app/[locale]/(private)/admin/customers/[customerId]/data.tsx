@@ -19,7 +19,7 @@ import { TrashButton } from "@/components/Others/CustomHovers";
 import { ICustomerAdmin as ICustomer } from "@/types/customer";
 import Axios from "@/utils/axios";
 import { formatNumber } from "@/utils/functions";
-import { message } from "antd";
+import { useMessage } from "@/hooks/useMessage";
 import moment from "moment";
 import { Inter } from "next/font/google";
 import { useRouter } from "@/i18n/routing";
@@ -38,6 +38,7 @@ export default function AdminCustomerDetailsPage() {
   const { internalUser } = useShared();
   const router = useRouter();
   const params = useSearchParams();
+  const message = useMessage();
 
   const [customer, setCustomer] = useState({} as ICustomer);
   const [loading, setLoading] = useState(true);

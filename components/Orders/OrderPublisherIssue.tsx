@@ -1,3 +1,4 @@
+"use client";
 import {
   AlternativeIcon,
   CompletedIcon,
@@ -21,7 +22,9 @@ import {
   ChevronUpIcon,
 } from "@heroicons/react/24/outline";
 import { loadStripe } from "@stripe/stripe-js";
-import { AutoComplete, Checkbox, Collapse, Grid, message, Spin } from "antd";
+
+import { AutoComplete, Checkbox, Collapse, Grid, Spin } from "antd";
+import { useMessage } from "@/hooks/useMessage";
 import clsx from "clsx";
 import { useTranslations, useLocale } from "next-intl";
 import { useSearchParams } from "next/navigation";
@@ -122,6 +125,7 @@ export default function OrderPublisherIssue({
   const t = useTranslations("global");
   const lang = useLocale();
   const { customer, refreshCustomer } = useShared();
+  const message = useMessage();
 
   const [useBalance, setUseBalance] = useState(false);
   const [collapseOpen, setCollapseOpen] = useState(false);

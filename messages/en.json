@@ -1133,7 +1133,97 @@
     "title": "Customers",
     "syncStripeCustomer": "Sync Stripe Customer",
     "createUser": "Create User",
-    "of": "of"
+    "of": "of",
+    "filters": {
+      "status": "Status",
+      "show": "Show",
+      "export": "Export",
+      "search": "Search",
+      "selectDaysRange": "Select Days Range",
+      "all": "All",
+      "last30Days": "Last 30 Days",
+      "last60Days": "Last 60 Days",
+      "last90Days": "Last 90 Days",
+      "custom": "Custom"
+    },
+    "customerSettings": {
+      "title": "Customer Settings",
+      "description": "The basic price plus or minus individual percentage.",
+      "status": "Status",
+      "customerStatus": "Customer Status",
+      "verificationStatus": "Verification Status",
+      "signedUp": "Signed Up",
+      "registered": "Registered",
+      "customer": "Customer",
+      "deactivated": "Deactivated",
+      "verified": "Verified",
+      "unverified": "Unverified",
+      "cancel": "Cancel",
+      "save": "Save",
+      "updateSuccess": "Updated the customer successfully!"
+    },
+    "editCustomer": {
+      "title": "Edit Customer",
+      "syncStripe": "Sync Stripe",
+      "resetStripe": "Reset Stripe",
+      "changeEmail": "Change Email",
+      "email": "Email",
+      "confirmEmailChange": "Confirm Email Change",
+      "confirmEmailChangeContent": "Are you sure you want to change the customer email? The customer wouldn't be able to login with their current email nor receive any app emails on it",
+      "confirm": "Confirm",
+      "confirmStripeSync": "Confirm Stripe Sync",
+      "confirmStripeSyncContent": "Are you sure you want to sync the customer details to Stripe? This will sync all the customer details to their respective stripe customer account",
+      "confirmStripeReset": "Confirm Stripe Reset",
+      "confirmStripeResetContent": "Are you sure you want to reset customer's Stripe? This will reset / unlink client's Stripe connection in our database. Existing Stripe customer and their invoices will not be affected. All future payments and invoices will be logged as a separate customer in stripe.",
+      "stripeSyncedSuccess": "Stripe synced successfully!",
+      "stripeResettedSuccess": "Stripe resetted successfully!",
+      "emailChangedSuccess": "Email changed successfully!",
+      "customerUpdatedSuccess": "Customer updated successfully!",
+      "pleaseEnterValidEmail": "Please enter a valid email address!",
+      "pleaseEnterWorkEmail": "Please enter a work email!",
+      "firstName": "First name",
+      "lastName": "Last name",
+      "company": "Company",
+      "country": "Country",
+      "chooseCountry": "Choose country",
+      "vatId": "VAT ID",
+      "pleaseEnterValidVat": "Please enter a valid VAT Address",
+      "streetAndNumber": "Street and number",
+      "city": "City",
+      "postalCode": "Postal code",
+      "debtorId": "Debtor ID",
+      "monthlyAiCredits": "Monthly AI Credits",
+      "close": "Close",
+      "save": "Save"
+    },
+    "createCustomer": {
+      "title": "Create Customer",
+      "email": "Email",
+      "password": "Password",
+      "create": "Create",
+      "cancel": "Cancel",
+      "customerCreatedSuccess": "Customer created successfully!",
+      "somethingWentWrong": "Something went wrong!",
+      "invalidEmail": "Invalid email",
+      "emailRequired": "Email is required",
+      "passwordMinLength": "Password must be at least 8 characters",
+      "passwordRequired": "Password is required"
+    },
+    "syncStripeCustomerModal": {
+      "title": "Sync Stripe Customer",
+      "stripeCustomerId": "Stripe Customer ID",
+      "sync": "Sync",
+      "cancel": "Cancel",
+      "customerSyncedSuccess": "Customer sycned successfully!",
+      "somethingWentWrong": "Something went wrong!"
+    },
+    "deleteCustomer": {
+      "title": "Delete Customer",
+      "confirmMessage": "Are you sure you want to delete this customer?",
+      "close": "Close",
+      "confirm": "Confirm",
+      "userDeletedSuccess": "User deleted successfully!"
+    }
   },
   "AdminCustomerDetails": {
     "metaTitle": "Customer Details",
@@ -1867,7 +1957,10 @@
     "Search": "Search",
     "Forenlinks": "Forenlinks",
     "Link Packages": "Link Packages",
-    "Disavow": "Disavow"
+    "Disavow": "Disavow",
+    "REGISTERED": "Registered",
+    "CUSTOMER": "Customer",
+    "DEACTIVATED": "Deactivated"
   },
   "global": {
     "INVALID_DOMAIN": "Please enter a valid domain!",
@@ -2413,7 +2506,6 @@
     "so we can reach you for urgent booking requests": "so we can reach you for urgent booking requests",
     "Submit": "Submit",
     "Invalid phone number": "Invalid phone number"
-    
   },
   "LinkFinderAI": {
     "Data is being analyzed": "Data is being analyzed...",

@@ -1,3 +1,4 @@
+"use client";
 import {
   AlternativeIcon,
   CompletedIcon,
@@ -21,7 +22,9 @@ import {
   ChevronUpIcon,
 } from "@heroicons/react/24/outline";
 import { loadStripe } from "@stripe/stripe-js";
-import { Checkbox, Collapse, Grid, message } from "antd";
+
+import { Checkbox, Collapse, Grid } from "antd";
+import { useMessage } from "@/hooks/useMessage";
 import clsx from "clsx";
 import { useTranslations, useLocale } from "next-intl";
 import { Link } from "@/i18n/routing";
@@ -64,6 +67,7 @@ export default function OrderPublisherRejected({
   const t = useTranslations("global");
   const lang = useLocale();
   const { customer, refreshCustomer } = useShared();
+  const message = useMessage();
 
   const [collapseOpen, setCollapseOpen] = useState(false);
 

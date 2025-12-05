@@ -1,3 +1,5 @@
+"use client";
+
 import Button from "@/components/Customized/Button"
 import Input from "@/components/Customized/Input"
 import Modal from "@/components/Customized/Modal"

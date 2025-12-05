@@ -1,3 +1,5 @@
+"use client";
+
 import { formatNumber } from "@/utils/functions";
 import { ArrowLeftIcon, ArrowRightIcon } from "@heroicons/react/20/solid";
 import { InputNumber } from "antd";

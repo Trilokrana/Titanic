@@ -1,3 +1,5 @@
+"use client";
+
 import { ChevronDownIcon } from "@heroicons/react/24/outline"
 import { Button, TreeSelect } from "antd"
 import { useTranslations } from "next-intl"

@@ -62,11 +62,15 @@ function AppWrapper({ children }: { children: React.ReactNode }) {
 
   const fetchUser = async () => {
     try {
+      const session = await supabase.auth.getSession();
+      if (!session.data.session?.user) {
+        setLoading(false);
+        return;
+      }
       const { data: mfaData } = await Axios.get("/api/mfa/check");
       const trusted = mfaData?.trusted;
 
       // --- Auth session and MFA level ---
-      const session = await supabase.auth.getSession();
       const aalLevel = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
 
       let _customer: ICustomer = {} as ICustomer;
@@ -656,7 +660,7 @@ function AppWrapper({ children }: { children: React.ReactNode }) {
       )
       .subscribe();
   }, []);
-
+  console.log({ loading });
   return (
     <>
       <NextTopLoader

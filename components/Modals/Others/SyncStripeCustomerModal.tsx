@@ -3,8 +3,10 @@ import Axios from "@/utils/axios";
 import { message, ModalProps } from "antd";
 import { useEffect, useState } from "react";
 import Modal from "../../Customized/Modal";
+import { useTranslations } from "next-intl";
 
 export default function SyncStripeCustomerModal({ ...props }: ModalProps) {
+  const t = useTranslations("AdminCustomers.syncStripeCustomerModal");
   const [stripeId, setStripeId] = useState("");
   const [syncing, setSyncing] = useState(false);
 
@@ -15,12 +17,12 @@ export default function SyncStripeCustomerModal({ ...props }: ModalProps) {
 
     setSyncing(false);
     if (resp.status == 200) {
-      message.success("Customer sycned successfully!");
+      message.success(t("customerSyncedSuccess"));
       setStripeId("");
       // @ts-ignore
       props?.onCancel();
     } else {
-      message.error("Something went wrong!");
+      message.error(t("somethingWentWrong"));
     }
   };
 
@@ -35,7 +37,7 @@ export default function SyncStripeCustomerModal({ ...props }: ModalProps) {
       {...props}
       title={
         <div className="flex items-center">
-          <span>Sync Stripe Customer</span>
+          <span>{t("title")}</span>
         </div>
       }
       okButtonProps={{
@@ -52,11 +54,11 @@ export default function SyncStripeCustomerModal({ ...props }: ModalProps) {
         // @ts-ignore
         props?.onCancel();
       }}
-      okText="Sync"
-      cancelText="Cancel"
+      okText={t("sync")}
+      cancelText={t("cancel")}
       maskClosable={false}
     >
-      <div className="mb-1.5 text-16 font-medium">Stripe Customer ID</div>
+      <div className="mb-1.5 text-16 font-medium">{t("stripeCustomerId")}</div>
       <Input
         value={stripeId}
         onChange={(e) => setStripeId(e.target.value)}

@@ -1,4 +1,3 @@
-import { message } from "antd";
 import _axios from "axios";
 import supabase from "./supabase";
 

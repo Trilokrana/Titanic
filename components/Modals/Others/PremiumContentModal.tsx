@@ -1,3 +1,4 @@
+"use client";
 import Button from "@/components/Customized/Button";
 import { ShopifyWordPressIcons } from "@/components/Customized/Illustrations";
 import Modal from "@/components/Customized/Modal";
@@ -10,7 +11,9 @@ import {
 } from "@/data/premium-content";
 import Axios from "@/utils/axios";
 import { loadStripe } from "@stripe/stripe-js";
-import { Checkbox, Divider, message, ModalProps } from "antd";
+
+import { Checkbox, Divider, ModalProps } from "antd";
+import { useMessage } from "@/hooks/useMessage";
 import { cn } from "@/utils/cn";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
@@ -24,6 +27,7 @@ export default function PremiumContentModal({
   ...props
 }: PremiumContentModalProps) {
   const t = useTranslations("premium_content");
+  const message = useMessage();
   const [cmsUpload, setCmsUpload] = useState(false);
   const [infographicCreation, setInfographicCreation] = useState(false);
   const [stripeLoading, setStripeLoading] = useState(false);

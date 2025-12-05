@@ -8,7 +8,8 @@ import { OT_PRODUCT } from "@/types/ot-products";
 import Axios from "@/utils/axios";
 import { MinusIcon, PlusIcon } from "@heroicons/react/24/outline";
 import { loadStripe } from "@stripe/stripe-js";
-import { message, Spin } from "antd";
+import { Spin } from "antd";
+import { useMessage } from "@/hooks/useMessage";
 import clsx from "clsx";
 import { useTranslations } from "next-intl";
 
@@ -17,6 +18,7 @@ import { useEffect, useState } from "react";
 export default function linkpakete() {
   const t = useTranslations("disavow");
   const { customer, cart, updateCart } = useShared();
+  const message = useMessage();
 
   const [loading, setLoading] = useState(true);
   const [data, setData] = useState<OT_PRODUCT>({} as OT_PRODUCT);

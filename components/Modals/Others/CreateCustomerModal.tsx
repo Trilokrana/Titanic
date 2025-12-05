@@ -6,6 +6,7 @@ import { ErrorMessage, Field, Form, Formik } from "formik";
 import { useState } from "react";
 import * as Yup from "yup";
 import Modal from "../../Customized/Modal";
+import { useTranslations } from "next-intl";
 
 interface CreateCustomerModalProps extends ModalProps {
   onSuccess: () => void;
@@ -15,6 +16,7 @@ export default function CreateCustomerModal({
   onSuccess,
   ...props
 }: CreateCustomerModalProps) {
+  const t = useTranslations("AdminCustomers.createCustomer");
   const [loading, setLoading] = useState(false);
 
   const initialValues = {
@@ -23,10 +25,10 @@ export default function CreateCustomerModal({
   };
 
   const validationSchema = Yup.object({
-    email: Yup.string().email("Invalid email").required("Email is required"),
+    email: Yup.string().email(t("invalidEmail")).required(t("emailRequired")),
     password: Yup.string()
-      .min(8, "Password must be at least 8 characters")
-      .required("Password is required"),
+      .min(8, t("passwordMinLength"))
+      .required(t("passwordRequired")),
   });
 
   const generatePassword = () => {
@@ -51,14 +53,14 @@ export default function CreateCustomerModal({
         values
       );
       if (resp.data?.success) {
-        message.success("Customer created successfully!");
+        message.success(t("customerCreatedSuccess"));
         resetForm();
         onSuccess();
       } else {
-        message.error(resp.data?.message ?? "Something went wrong!");
+        message.error(resp.data?.message ?? t("somethingWentWrong"));
       }
     } catch (err: any) {
-      message.error(err?.response?.data?.message ?? "Something went wrong!");
+      message.error(err?.response?.data?.message ?? t("somethingWentWrong"));
     } finally {
       setLoading(false);
     }
@@ -73,7 +75,7 @@ export default function CreateCustomerModal({
       {({ isValid, dirty, setFieldValue, resetForm }) => (
         <Modal
           {...props}
-          title={<div className="flex items-center">Create Customer</div>}
+          title={<div className="flex items-center">{t("title")}</div>}
           okButtonProps={{
             className: "bg-primary",
             loading,
@@ -92,12 +94,12 @@ export default function CreateCustomerModal({
             // @ts-ignore
             props?.onCancel();
           }}
-          okText="Create"
-          cancelText="Cancel"
+          okText={t("create")}
+          cancelText={t("cancel")}
           maskClosable={false}
         >
           <Form id="create-customer-form">
-            <div className="mb-1.5 text-16 font-medium">Email</div>
+            <div className="mb-1.5 text-16 font-medium">{t("email")}</div>
             <Field name="email">
               {({ field }: any) => (
                 <Input {...field} placeholder="user@example.com" />
@@ -109,7 +111,7 @@ export default function CreateCustomerModal({
               className="text-red-500 text-xs mt-1"
             />
 
-            <div className="mt-4 mb-1.5 text-16 font-medium">Password</div>
+            <div className="mt-4 mb-1.5 text-16 font-medium">{t("password")}</div>
             <Field name="password">
               {({ field }: any) => (
                 <Input

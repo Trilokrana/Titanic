@@ -10,7 +10,8 @@ import { IProduct } from "@/types/product";
 import Axios from "@/utils/axios";
 import { formatNumber } from "@/utils/functions";
 import { ArrowTopRightOnSquareIcon } from "@heroicons/react/24/outline";
-import { Empty, message } from "antd";
+import { Empty } from "antd";
+import { useMessage } from "@/hooks/useMessage";
 import clsx from "clsx";
 import { Spinner } from "flowbite-react";
 import moment from "moment";
@@ -24,6 +25,7 @@ export default function AdminProductDetailsPage() {
   const t = useTranslations("AdminProductDetails");
   const params = useSearchParams();
   const domain = params.get("domain");
+  const message = useMessage();
 
   const [loading, setLoading] = useState<boolean>(true);
   const [productDetails, setProductDetails] = useState<IProduct | null>(null);

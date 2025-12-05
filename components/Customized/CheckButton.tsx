@@ -1,3 +1,5 @@
+"use client";
+
 import { Checkbox, CheckboxProps } from "antd";
 import { cn } from "@/utils/cn";
 import { Spin } from 'antd';

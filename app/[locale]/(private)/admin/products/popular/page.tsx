@@ -3,11 +3,12 @@
 import BasicMeta from "@/components/Others/BasicMeta";
 import Show from "@/components/Others/Show";
 import Axios from "@/utils/axios";
-import { Button, DatePicker, message, Spin } from "antd";
+import { Button, DatePicker, Spin } from "antd";
 import clsx from "clsx";
 import moment from "moment";
 import React, { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
+import { useMessage } from "@/hooks/useMessage";
 
 const { RangePicker } = DatePicker;
 
@@ -20,6 +21,7 @@ type TProducts = {
 
 export default function AdminPopularProductsPage() {
   const t = useTranslations("AdminPopularProducts");
+  const message = useMessage();
 
   const [fetching, setFetching] = useState(false);
   const [products, setProducts] = useState<TProducts[]>([]);
@@ -94,6 +96,12 @@ export default function AdminPopularProductsPage() {
           </div>
           <div className="flex gap-2">
             <RangePicker
+              allowEmpty
+              classNames={{
+                popup: {
+                  root: "!opacity-100 bg-background",
+                },
+              }}
               style={{ width: "100%" }}
               onChange={(dates, dateStrings) => {
                 setDateRange(dateStrings as [string, string]);
@@ -178,5 +186,3 @@ export default function AdminPopularProductsPage() {
     </>
   );
 }
-
-

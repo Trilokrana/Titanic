@@ -1,17 +1,20 @@
-import Button from "@/components/Customized/Button"
-import Input from "@/components/Customized/Input"
-import Modal from "@/components/Customized/Modal"
-import { FeaturedIcon2 } from "@/components/Icons"
-import Show from "@/components/Others/Show"
-import { FeatureRequestSchema } from "@/schema/others"
-import Axios from "@/utils/axios"
-import { message, ModalProps } from "antd"
-import { useFormik } from "formik"
-import  { useTranslations } from "next-intl"
-import React, { useState } from "react"
-import styled from "styled-components"
+"use client";
+import Button from "@/components/Customized/Button";
+import Input from "@/components/Customized/Input";
+import Modal from "@/components/Customized/Modal";
+import { FeaturedIcon2 } from "@/components/Icons";
+import Show from "@/components/Others/Show";
+import { FeatureRequestSchema } from "@/schema/others";
+import Axios from "@/utils/axios";
 
-const { TextArea } = Input
+import { ModalProps } from "antd";
+import { useMessage } from "@/hooks/useMessage";
+import { useFormik } from "formik";
+import { useTranslations } from "next-intl";
+import React, { useState } from "react";
+import styled from "styled-components";
+
+const { TextArea } = Input;
 
 const StyledModal = styled(Modal)`
   .ant-modal-header {
@@ -22,62 +25,72 @@ const StyledModal = styled(Modal)`
   .ant-modal-body {
     padding: 14px 0px 36px 0px;
   }
-`
+`;
 
 const FeatureRequestModal = (props: ModalProps) => {
-  const t = useTranslations("Dashboard")
-  const [displayWarning, setDisplayWarning] = useState(false)
+  const t = useTranslations("Dashboard");
+  const [displayWarning, setDisplayWarning] = useState(false);
+  const message = useMessage();
 
   const formik = useFormik({
     initialValues: {
       FEATURE: "",
       REASON: "",
-      EXAMPLE: ""
+      EXAMPLE: "",
     },
     validationSchema: FeatureRequestSchema,
     onSubmit: async (values, { resetForm }) => {
-      console.log(values)
+      console.log(values);
       try {
-        await Axios.post("/api/others/feature-request", values)
-        message.success(t("Thank you for the feedback!"))
-        resetForm()
+        await Axios.post("/api/others/feature-request", values);
+        message.success(t("Thank you for the feedback!"));
+        resetForm();
       } catch (error: any) {
-        message.error(error.response?.data?.message || error.message)
+        message.error(error.response?.data?.message || error.message);
       } finally {
         // @ts-ignore
-        props.onCancel()
+        props.onCancel();
       }
-    }
-  })
+    },
+  });
 
   return (
     <StyledModal
       styles={{
         mask: {
-          backdropFilter: "blur(10px)"
-        }
+          backdropFilter: "blur(10px)",
+        },
       }}
       {...props}
-      title={<span className="text-[36px] text-[#2B456B]">{t("Feature Request")}</span>}
+      title={
+        <span className="text-[36px] text-[#2B456B]">
+          {t("Feature Request")}
+        </span>
+      }
       footer={null}
       centered
       onCancel={() => {
         if (!displayWarning) {
-          setDisplayWarning(true)
+          setDisplayWarning(true);
         } else {
           // @ts-ignore
-          props.onCancel()
-          setDisplayWarning(false)
+          props.onCancel();
+          setDisplayWarning(false);
         }
       }}
       maskClosable={!displayWarning}
-      className="!w-[576px]">
+      className="!w-[576px]"
+    >
       <Show IF={!displayWarning}>
         <div className="text-[#2B456B]">
           <div className="flex flex-col gap-[20px] border-b px-[48px] pb-[22px] leading-20">
-            <div className="font-bold">{t("What features would you like to see?")}</div>
+            <div className="font-bold">
+              {t("What features would you like to see?")}
+            </div>
             <div>
-              {t("We're always improving our platform and want to tailor it to your needs")}
+              {t(
+                "We're always improving our platform and want to tailor it to your needs",
+              )}
             </div>
             <div>{t("featureRequestIntro")}</div>
           </div>
@@ -100,7 +113,9 @@ const FeatureRequestModal = (props: ModalProps) => {
                     value={formik.values.FEATURE}
                   />
                   {formik.touched.FEATURE && formik.errors.FEATURE ? (
-                    <div className="text-xs text-red-600">{t(formik.errors.FEATURE)}</div>
+                    <div className="text-xs text-red-600">
+                      {t(formik.errors.FEATURE)}
+                    </div>
                   ) : null}
                 </div>
                 <div className="flex flex-col gap-[6px]">
@@ -116,12 +131,16 @@ const FeatureRequestModal = (props: ModalProps) => {
                     className="text-14"
                   />
                   {formik.touched.REASON && formik.errors.REASON ? (
-                    <div className="text-xs text-red-600">{t(formik.errors.REASON)}</div>
+                    <div className="text-xs text-red-600">
+                      {t(formik.errors.REASON)}
+                    </div>
                   ) : null}
                 </div>
                 <div className="flex flex-col gap-[6px]">
                   <label className="text-[14px] font-bold">
-                    {t("Does this feature already exist? If yes, where did you see it?")}
+                    {t(
+                      "Does this feature already exist? If yes, where did you see it?",
+                    )}
                   </label>
                   <Input
                     name="EXAMPLE"
@@ -132,11 +151,18 @@ const FeatureRequestModal = (props: ModalProps) => {
                     className="text-14"
                   />
                   {formik.touched.EXAMPLE && formik.errors.EXAMPLE ? (
-                    <div className="text-xs text-red-600">{t(formik.errors.EXAMPLE)}</div>
+                    <div className="text-xs text-red-600">
+                      {t(formik.errors.EXAMPLE)}
+                    </div>
                   ) : null}
                 </div>
               </div>
-              <Button type="primary" size="large" htmlType="submit" loading={formik.isSubmitting}>
+              <Button
+                type="primary"
+                size="large"
+                htmlType="submit"
+                loading={formik.isSubmitting}
+              >
                 {t("Submit")}
               </Button>
             </div>
@@ -150,7 +176,9 @@ const FeatureRequestModal = (props: ModalProps) => {
             <FeaturedIcon2 />
           </div>
           <div className="mt-[32px]">
-            <div className="font-bold">{t("Are you sure you want to close this window?")}</div>
+            <div className="font-bold">
+              {t("Are you sure you want to close this window?")}
+            </div>
             <div>{t("Any entries might be lost")}</div>
           </div>
 
@@ -159,7 +187,8 @@ const FeatureRequestModal = (props: ModalProps) => {
               type="primary"
               size="large"
               className="w-full"
-              onClick={() => setDisplayWarning(false)}>
+              onClick={() => setDisplayWarning(false)}
+            >
               {t("Cancel")}
             </Button>
             <Button
@@ -169,16 +198,17 @@ const FeatureRequestModal = (props: ModalProps) => {
               className="w-full font-semibold !text-[#1A2742]"
               onClick={() => {
                 // @ts-ignore
-                props.onCancel()
-                setDisplayWarning(false)
-              }}>
+                props.onCancel();
+                setDisplayWarning(false);
+              }}
+            >
               {t("Close")}
             </Button>
           </div>
         </div>
       </Show>
     </StyledModal>
-  )
-}
+  );
+};
 
-export default FeatureRequestModal
+export default FeatureRequestModal;
