@@ -2,7 +2,6 @@
 
 import Input from "@/components/Customized/Input";
 import { SearchIcon } from "@/components/Icons";
-import AdminPageLayout from "@/components/Layout/MainLayouts/AdminPageLayout";
 import CreateIntAccModal from "@/components/Modals/Others/CreateIntAccModal";
 import UpdateInternalUserModal from "@/components/Modals/Others/UpdateInternalUserModal";
 import UpdatePermissionsModal from "@/components/Modals/Others/UpdatePermissionsModal";
@@ -93,7 +92,7 @@ export default function AdminAccessPage() {
   );
 
   return (
-    <AdminPageLayout>
+    <>
       <BasicMeta title={t("title")} />
 
       <div className="flex items-center justify-between">
@@ -149,8 +148,8 @@ export default function AdminAccessPage() {
           </div>
         ) : (
           <div className="relative">
-            <div className="absolute w-full z-[2] top-0">
-              <hr className="w-full absolute -top-[1px]" />
+            <div className="absolute w-full z-2 top-0">
+              <hr className="w-full absolute -top-px" />
               <hr className="w-full absolute top-[42px] border-outline-2" />
             </div>
             <InternalAccountsTable
@@ -162,6 +161,6 @@ export default function AdminAccessPage() {
           </div>
         )}
       </div>
-    </AdminPageLayout>
+    </>
   );
 }

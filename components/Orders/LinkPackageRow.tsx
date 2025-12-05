@@ -15,7 +15,7 @@ import clsx from "clsx";
 import copy from "copy-to-clipboard";
 import { Table, Tooltip } from "flowbite-react";
 import moment from "moment";
-import { useTranslations,useLocale } from "next-intl";
+import { useTranslations, useLocale } from "next-intl";
 import { Link } from "@/i18n/routing";
 import { TableBody, TableCell } from "./OrdersTable.style";
 import Show from "../Others/Show";
@@ -37,7 +37,7 @@ export default function LinkPackageRow({
   onCustomize,
   onExpand,
 }: LinkPackageRowProps) {
-  const t = useTranslations("global");
+  const t = useTranslations("AdminOrders");
   const lang = useLocale();
 
   const handleCopy = (content: string) => () => {
@@ -57,16 +57,16 @@ export default function LinkPackageRow({
     return (
       <div className="grid gap-6">
         {order.DETAILS.map((details, index) => (
-          <div className="grid gap-4 text-content">
+          <div className="grid gap-4 text-content" key={index}>
             <div className="grid grid-cols-2 gap-4 text-16">
               <div className="h-[40px] bg-white rounded-lg w-full flex items-strecth">
                 <div className="px-3 w-[150px] border-r-3 border-secondary flex justify-between items-center">
                   <div className="text-14 font-semibold">
-                    {index + 1}. {t('"Target link"')}
+                    {index + 1}. {t("Target link")}
                   </div>
                   <Tooltip
                     content={t(
-                      "Which URL do you want your backlink to link to?"
+                      "Which URL do you want your backlink to link to?",
                     )}
                     placement="top-start"
                     theme={{
@@ -128,7 +128,7 @@ export default function LinkPackageRow({
                       </div>
                       <Tooltip
                         content={t(
-                          "Name a topic for the text in which your link will be placed"
+                          "Name a topic for the text in which your link will be placed",
                         )}
                         placement="top-start"
                         theme={{
@@ -146,7 +146,7 @@ export default function LinkPackageRow({
                         {details.ADDITIONAL_INFORMATION
                           ? truncate(
                               details.ADDITIONAL_INFORMATION,
-                              isAdmin ? 45 : 25
+                              isAdmin ? 45 : 25,
                             )
                           : "N/A"}
                       </div>
@@ -265,7 +265,7 @@ export default function LinkPackageRow({
           >
             {order.EK > 0
               ? `${Math.round(
-                  ((getPrice(order) - +order.EK) / getPrice(order)) * 100
+                  ((getPrice(order) - +order.EK) / getPrice(order)) * 100,
                 )}%`
               : " -"}
           </AntTooltip>
@@ -368,7 +368,7 @@ export default function LinkPackageRow({
                 {
                   "bg-gray-100": !expanded,
                   "active bg-white": expanded,
-                }
+                },
               )}
             >
               <svg
@@ -410,7 +410,7 @@ export default function LinkPackageRow({
               ) : order.STATUS === "CANCELLED" ? (
                 <button className="w-full min-h-[40px] py-2 px-2 text-16 rounded-xl font-semibold flex justify-center items-center bg-[#1A2742] text-white">
                   {t(
-                    "We are sorry to inform you that the publisher has rejected your order. Your payment has already been refunded."
+                    "We are sorry to inform you that the publisher has rejected your order. Your payment has already been refunded.",
                   )}
                 </button>
               ) : (

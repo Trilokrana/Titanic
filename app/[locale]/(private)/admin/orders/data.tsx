@@ -85,12 +85,13 @@ export default function AdminOrdersPage() {
   }, [page]);
 
   useEffect(() => {
-    if (!loading)
-      setTimeout(() => {
-        setLoading(true);
-        setPage(1);
-      }, 1000);
-  }, [search, loading]);
+    const timer = setTimeout(() => {
+      setPage(1);
+      setLoading(true);
+    }, 1000);
+
+    return () => clearTimeout(timer);
+  }, [search]);
 
   useEffect(() => {
     if (loading) fetchInitialData();
@@ -122,8 +123,8 @@ export default function AdminOrdersPage() {
             </div>
           ) : (
             <div className="relative">
-              <div className="absolute w-full z-[2] top-0">
-                <hr className="w-full absolute -top-[1px] border-gray-100" />
+              <div className="absolute w-full z-2 top-0">
+                <hr className="w-full absolute -top-px border-gray-100" />
                 <hr className="w-full absolute top-[34px] border-gray-100" />
               </div>
               <AdminOrdersTable

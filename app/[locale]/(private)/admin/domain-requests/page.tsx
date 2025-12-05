@@ -2,7 +2,6 @@
 
 import Pagination from "@/components/Customized/Pagination";
 import Button from "@/components/Customized/Button";
-import AdminPageLayout from "@/components/Layout/MainLayouts/AdminPageLayout";
 import BasicMeta from "@/components/Others/BasicMeta";
 import { TrashIcon } from "@/components/Icons";
 import Axios from "@/utils/axios";
@@ -82,7 +81,7 @@ export default function AdminDomainRequestsPage() {
   }, [page]);
 
   return (
-    <AdminPageLayout>
+    <>
       <BasicMeta title="Domain Requests" />
 
       <div className="flex flex-col self-stretch bg-white rounded-xl border border-gray-200 shadow-sm">
@@ -197,7 +196,7 @@ export default function AdminDomainRequestsPage() {
           </div>
         )}
       </div>
-    </AdminPageLayout>
+    </>
   );
 }
 

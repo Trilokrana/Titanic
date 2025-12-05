@@ -1,6 +1,5 @@
 "use client";
 
-import AdminPageLayout from "@/components/Layout/MainLayouts/AdminPageLayout";
 import BasicMeta from "@/components/Others/BasicMeta";
 import { useShared } from "@/context/SharedContext";
 import Axios from "@/utils/axios";

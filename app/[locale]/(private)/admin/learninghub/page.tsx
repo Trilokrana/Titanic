@@ -3,7 +3,6 @@
 import Button from "@/components/Customized/Button";
 import Pagination from "@/components/Customized/Pagination";
 import { PlusCircleIcon } from "@/components/Icons";
-import AdminPageLayout from "@/components/Layout/MainLayouts/AdminPageLayout";
 import AddLearningContentModal from "@/components/Modals/Others/AddLearningContentModal";
 import BasicMeta from "@/components/Others/BasicMeta";
 import IUProtected from "@/components/Others/IUProtected";
@@ -103,7 +102,7 @@ export default function AdminLearninghubPage() {
   }, []);
 
   return (
-    <AdminPageLayout>
+    <>
       <BasicMeta title="Learning hub" />
 
       <AddLearningContentModal
@@ -122,7 +121,7 @@ export default function AdminLearninghubPage() {
           <div className="flex gap-3">
             <Button
               icon={<PlusCircleIcon className="stroke-content w-4" />}
-              className="h-[40px] !text-content border-content opacity-60 hover:opacity-100"
+              className="h-[40px] text-content! border-content opacity-60 hover:opacity-100"
               onClick={toggleAddModal}
             >
               Add content
@@ -206,8 +205,6 @@ export default function AdminLearninghubPage() {
           </>
         )}
       </div>
-    </AdminPageLayout>
+    </>
   );
 }
-
-

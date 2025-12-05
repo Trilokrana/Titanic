@@ -146,17 +146,27 @@ export default function AdminFulfillmentsPage() {
             />
           </div>
 
-          <Tabs activeKey={tab} tabBarStyle={{ display: "none" }}>
-            <Tabs.TabPane tab={t("tabs.links")} key="LINKS">
-              <LinkFulfillmentsView />
-            </Tabs.TabPane>
-            <Tabs.TabPane tab={t("tabs.disavow")} key="DISAVOW">
-              <DisavowFulfillmentsView />
-            </Tabs.TabPane>
-            <Tabs.TabPane tab={t("tabs.pressRelease")} key="PRESS_RELEASE">
-              <PressReleaseFulfillmentsView />
-            </Tabs.TabPane>
-          </Tabs>
+          <Tabs
+            activeKey={tab}
+            tabBarStyle={{ display: "none" }}
+            items={[
+              {
+                label: t("tabs.links"),
+                key: "LINKS",
+                children: <LinkFulfillmentsView />,
+              },
+              {
+                label: t("tabs.disavow"),
+                key: "DISAVOW",
+                children: <DisavowFulfillmentsView />,
+              },
+              {
+                label: t("tabs.pressRelease"),
+                key: "PRESS_RELEASE",
+                children: <PressReleaseFulfillmentsView />,
+              },
+            ]}
+          />
         </div>
       </Show>
     </>

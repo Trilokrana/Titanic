@@ -1,6 +1,5 @@
 "use client";
 
-import AdminPageLayout from "@/components/Layout/MainLayouts/AdminPageLayout";
 import AISearchResultAdmin from "@/components/Linkfinder/AISearchResultAdmin";
 import LottieLoader from "@/components/Loader/LottieLoader";
 import BasicMeta from "@/components/Others/BasicMeta";
@@ -39,7 +38,7 @@ export default function AdminLinkfinderSearchIdPage() {
 
   if (loading) {
     return (
-      <AdminPageLayout>
+      <>
         <BasicMeta title="Linkfinder" />
         <div className="w-full h-[90vh] flex flex-col justify-center items-center gap-[24px]">
           <LottieLoader />
@@ -47,15 +46,15 @@ export default function AdminLinkfinderSearchIdPage() {
             Daten werden analysiert...
           </div>
         </div>
-      </AdminPageLayout>
+      </>
     );
   }
 
   return (
-    <AdminPageLayout>
+    <>
       <BasicMeta title="Linkfinder" />
       <AISearchResultAdmin data={result} />
-    </AdminPageLayout>
+    </>
   );
 }
 

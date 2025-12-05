@@ -1,6 +1,5 @@
 "use client";
 
-import AdminPageLayout from "@/components/Layout/MainLayouts/AdminPageLayout";
 import AiSearchHistory from "@/components/Linkfinder/AiSearchHistoryAdmin";
 import BasicMeta from "@/components/Others/BasicMeta";
 import { IDateRange } from "@/types/filter";
@@ -106,7 +105,7 @@ export default function AdminLinkfinderStatsPage() {
   }, [dateRange.start, dateRange.end]);
 
   return (
-    <AdminPageLayout>
+    <>
       <BasicMeta title="Linkfinder" />
       <div className="w-full flex justify-between items-center">
         <div className="text-content text-22 xl:text-24 font-medium leading-[38px]">
@@ -344,7 +343,7 @@ export default function AdminLinkfinderStatsPage() {
           <Spin size="large" />
         </div>
       )}
-    </AdminPageLayout>
+    </>
   );
 }
 

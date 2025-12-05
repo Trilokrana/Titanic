@@ -14,7 +14,7 @@ import clsx from "clsx";
 import copy from "copy-to-clipboard";
 import { Table, Tooltip } from "flowbite-react";
 import moment from "moment";
-import { useTranslations,useLocale } from "next-intl";
+import { useTranslations, useLocale } from "next-intl";
 import { Link } from "@/i18n/routing";
 import Ratings from "../Customized/Ratings";
 import { TableBody, TableCell } from "./OrdersTable.style";
@@ -43,7 +43,7 @@ export default function ExpandableRow({
   handleEKDC,
   onStatusChange,
 }: ExpandableRowProps) {
-  const t = useTranslations("global");
+  const t = useTranslations("AdminOrders");
   const lang = useLocale();
   const [showAdminPrCustomizeModal, setShowAdminPrCustomizeModal] =
     useState(false);

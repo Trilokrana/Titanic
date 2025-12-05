@@ -14,7 +14,7 @@ import { SettingOutlined } from "@ant-design/icons";
 import { Button, Checkbox, Spin, Tooltip, message } from "antd";
 import { cn } from "@/utils/cn";
 import { Inter } from "next/font/google";
-import { useSearchParams } from "next/navigation";
+import { useParams } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import styled from "styled-components";
 import EditableText from "../Customized/EditableText";
@@ -70,7 +70,7 @@ export default function BatchUploadedProductsTable({
 }: {
   forcedLoad: boolean;
 }) {
-  const { get } = useSearchParams();
+  const { batchId } = useParams();
 
   const [loading, setLoading] = useState(true);
   const [products, setProducts] = useState<IBatchProduct[]>([]);
@@ -90,7 +90,7 @@ export default function BatchUploadedProductsTable({
     debounce((searchValue) => {
       fetchBatchProducts(searchValue);
     }, 500),
-    []
+    [],
   );
 
   const onProductUpdate = (product: IBatchProduct) => {
@@ -122,7 +122,7 @@ export default function BatchUploadedProductsTable({
 
       if (p.COMPETITOR_PRICES?.length) {
         let sortedPrices = p.COMPETITOR_PRICES.sort(
-          (a: any, b: any) => a.PRICE - b.PRICE
+          (a: any, b: any) => a.PRICE - b.PRICE,
         ).reverse();
 
         _products[i] = {
@@ -135,7 +135,7 @@ export default function BatchUploadedProductsTable({
         _products[i] = {
           ..._products[i],
           BUYING_PRICE_EUR_CONVERTED: Math.round(
-            p.BUYING_PRICE * p.BUYING_PRICE_EUR_CONVERSION_RATE
+            p.BUYING_PRICE * p.BUYING_PRICE_EUR_CONVERSION_RATE,
           ),
         };
       }
@@ -147,9 +147,9 @@ export default function BatchUploadedProductsTable({
             !!p.AVERAGE_DELIVERY_DAYS && p.AVERAGE_DELIVERY_DAYS <= 3
               ? "PRIME_PLUS"
               : (!!p.DELIVERY_DAYS && p.DELIVERY_DAYS <= 5) ||
-                (!!p.AVERAGE_DELIVERY_DAYS && p.AVERAGE_DELIVERY_DAYS <= 7)
-              ? "PRIME"
-              : null,
+                  (!!p.AVERAGE_DELIVERY_DAYS && p.AVERAGE_DELIVERY_DAYS <= 7)
+                ? "PRIME"
+                : null,
         };
       }
     }
@@ -181,7 +181,7 @@ export default function BatchUploadedProductsTable({
 
       let resp = await Axios.post(
         "/api/admin/portfolio/update-batch-product",
-        data
+        data,
       );
 
       message.destroy(msgId);
@@ -198,7 +198,7 @@ export default function BatchUploadedProductsTable({
 
   const fetchBatchProducts = async (_search = null) => {
     await Axios.post("/api/admin/portfolio/get-batch-products", {
-      batchId: get("batchId"),
+      batchId: batchId as string,
       stage: "PUBLISHED",
       search: _search ?? search,
       page,
@@ -261,7 +261,7 @@ export default function BatchUploadedProductsTable({
       <div
         className={cn(
           "overflow-x-auto scrollbar-always text-[#475467]",
-          inter.className
+          inter.className,
         )}
       >
         <Table className="table-auto w-full">
@@ -276,6 +276,7 @@ export default function BatchUploadedProductsTable({
             <th></th>
             {BatchUploadProductsTableColumns.map((col, index) => (
               <th
+                key={index}
                 className={cn("text-12 font-medium whitespace-nowrap", {
                   "!text-center": col?.center,
                   "!text-right": col.right,
@@ -372,7 +373,7 @@ export default function BatchUploadedProductsTable({
                               ((p?.SELLING_PRICE -
                                 p?.BUYING_PRICE_EUR_CONVERTED) /
                                 p?.BUYING_PRICE_EUR_CONVERTED) *
-                                100
+                                100,
                             )} %`
                           : ""}
                       </div>
@@ -427,7 +428,7 @@ export default function BatchUploadedProductsTable({
                                 "bg-[#34A853]":
                                   p.IS_OWNER_SOURCE === "MATCHING",
                                 "bg-[#FDB022]": p.IS_OWNER_SOURCE === "UPLOAD",
-                              }
+                              },
                             )}
                           />
                         </Tooltip>

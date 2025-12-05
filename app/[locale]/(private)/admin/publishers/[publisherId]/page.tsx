@@ -2,7 +2,6 @@
 
 import Button from "@/components/Customized/Button";
 import { ArrowLeftCircleIcon } from "@/components/Icons";
-import AdminPageLayout from "@/components/Layout/MainLayouts/AdminPageLayout";
 import AddSiteModal from "@/components/Modals/Portfolio/AddSiteModal";
 import EditSiteModal from "@/components/Modals/Portfolio/EditSiteModal";
 import AdminPublisherDomainListsView from "@/components/Others/AdminPublisherDomainListsView";
@@ -237,7 +236,7 @@ export default function AdminPublisherDetailsPage() {
   }, [editSite]);
 
   return (
-    <AdminPageLayout>
+    <>
       <BasicMeta title="Publisher Details" />
 
       <div className="flex flex-col gap-6 max-w-[1600px] mx-auto">
@@ -247,9 +246,7 @@ export default function AdminPublisherDetailsPage() {
               {publisherInfo?.COMPANY_NAME}
             </div>
             <Button
-              icon={
-                <ArrowLeftCircleIcon className="w-4 h-4 stroke-gray-500" />
-              }
+              icon={<ArrowLeftCircleIcon className="w-4 h-4 stroke-gray-500" />}
               onClick={() => router.push("/admin/publishers")}
             >
               Back
@@ -334,8 +331,6 @@ export default function AdminPublisherDetailsPage() {
           }}
         />
       </div>
-    </AdminPageLayout>
+    </>
   );
 }
-
-

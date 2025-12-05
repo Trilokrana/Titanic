@@ -1,7 +1,6 @@
 "use client";
 
 import Pagination from "@/components/Customized/Pagination";
-import AdminPageLayout from "@/components/Layout/MainLayouts/AdminPageLayout";
 import BasicMeta from "@/components/Others/BasicMeta";
 import Axios from "@/utils/axios";
 import { Empty, message } from "antd";
@@ -57,7 +56,7 @@ export default function AdminFeatureRequestsPage() {
   }, [page]);
 
   return (
-    <AdminPageLayout>
+    <>
       <BasicMeta title="Feature Requests" />
 
       <div className="flex flex-col self-stretch bg-white rounded-xl border border-gray-200 shadow-sm">
@@ -171,7 +170,7 @@ export default function AdminFeatureRequestsPage() {
           </div>
         )}
       </div>
-    </AdminPageLayout>
+    </>
   );
 }
 

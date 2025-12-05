@@ -1,7 +1,29 @@
-import { Table } from "flowbite-react";
+import { Table, type TableTheme } from "flowbite-react";
 import styled from "styled-components";
 
-export const OrderTable = styled(Table)``;
+// Remove Flowbite's default shadow overlay div that sits above the table and
+// can block interactions.
+const orderTableTheme: Partial<TableTheme> = {
+  root: {
+    base: "w-full text-left text-sm text-gray-500 dark:text-gray-400",
+    shadow: "hidden", // Hide the shadow div completely
+    wrapper: "relative",
+  },
+};
+
+export const OrderTable = styled(Table).attrs({
+  theme: orderTableTheme,
+})`
+  /* Hide Flowbite's shadow overlay div that blocks table interactions */
+  /* The shadow div is the first child of the wrapper div */
+  & > div > div:first-child {
+    display: none !important;
+  }
+  /* Additional selector for the specific shadow classes */
+  & > div > div[class*="absolute"][class*="-z-10"][class*="drop-shadow"] {
+    display: none !important;
+  }
+`;
 
 export const TableHead = styled.thead`
   position: sticky;

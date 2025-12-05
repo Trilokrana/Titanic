@@ -35,7 +35,7 @@ export default function LinkFulfillmentsView() {
         tabBarExtraContent={
           <Select
             value={orderType}
-            bordered={false}
+            variant="borderless"
             className="min-w-[120px]"
             onChange={handleOrderTypeChange}
             options={[
@@ -44,6 +44,7 @@ export default function LinkFulfillmentsView() {
               { label: "Linkpakete", value: "LINKPAKETE" },
               { label: "Forenlink", value: "FORENLINK" },
               { label: "Digital PR", value: "DIGITAL_PR" },
+              { label: "Community Mentions", value: "COMMUNITY_MENTIONS" },
             ]}
             placeholder="Select Type"
           />

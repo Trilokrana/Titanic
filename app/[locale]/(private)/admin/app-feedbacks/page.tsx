@@ -1,7 +1,7 @@
 "use client";
 
 import { Spinner } from "flowbite-react";
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import Pagination from "@/components/Customized/Pagination";
 import BasicMeta from "@/components/Others/BasicMeta";
 import Axios from "@/utils/axios";
@@ -47,7 +47,10 @@ export default function AdminAppFeedbacksPage() {
 
     try {
       setLoading(true);
-      const res = await Axios.post("/api/admin/general/get-feedbacks", dataToSend);
+      const res = await Axios.post(
+        "/api/admin/general/get-feedbacks",
+        dataToSend,
+      );
       setFeedbacks(res?.data?.data || []);
       const total = res?.data?.count || 0;
       setCount(total);
@@ -119,7 +122,7 @@ export default function AdminAppFeedbacksPage() {
                 </thead>
                 <tbody>
                   {feedbacks.map((item, i) => (
-                    <>
+                    <Fragment key={item.ID}>
                       <tr
                         key={item.ID}
                         className={clsx(
@@ -162,7 +165,7 @@ export default function AdminAppFeedbacksPage() {
                           </td>
                         </tr>
                       ) : null}
-                    </>
+                    </Fragment>
                   ))}
                 </tbody>
               </table>
@@ -192,5 +195,3 @@ export default function AdminAppFeedbacksPage() {
     </>
   );
 }
-
-

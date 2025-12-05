@@ -23,7 +23,7 @@ import {
   XFilledIcon,
 } from "../Icons";
 import { useCallback, useEffect, useState } from "react";
-import { useSearchParams } from "next/navigation";
+import { useParams } from "next/navigation";
 import Pagination from "../Customized/Pagination";
 import Button from "../Customized/Button";
 import Input from "../Customized/Input";
@@ -88,7 +88,7 @@ export default function BatchOverviewProductsTable({
   onSelectedCountChange: (count: any) => void;
   onSingleEdit: (record: IBatchProduct) => void;
 }) {
-  const { get } = useSearchParams();
+  const { batchId } = useParams();
 
   const [loading, setLoading] = useState(true);
   const [products, setProducts] = useState<IBatchProduct[]>([]);
@@ -133,7 +133,7 @@ export default function BatchOverviewProductsTable({
     debounce((searchValue) => {
       fetchBatchProducts(searchValue);
     }, 500),
-    []
+    [],
   );
 
   const onProductUpdate = (product: IBatchProduct) => {
@@ -195,7 +195,7 @@ export default function BatchOverviewProductsTable({
 
       let resp = await Axios.post(
         "/api/admin/portfolio/update-batch-product",
-        data
+        data,
       );
 
       message.destroy(msgId);
@@ -220,7 +220,7 @@ export default function BatchOverviewProductsTable({
     if (dofollowDomains) filters.push("DOFOLLOW_DOMAINS");
 
     await Axios.post("/api/admin/portfolio/get-batch-products", {
-      batchId: get("batchId"),
+      batchId: batchId as string,
       stage: "OVERVIEW",
       page,
       pageSize,
@@ -375,7 +375,7 @@ export default function BatchOverviewProductsTable({
         <div
           className={cn(
             "overflow-x-auto scrollbar-always text-[#475467]",
-            inter.className
+            inter.className,
           )}
         >
           <Table className="table-auto w-full">
@@ -411,6 +411,7 @@ export default function BatchOverviewProductsTable({
 
               {BatchProductsTableColumns.map((col, index) => (
                 <th
+                  key={index}
                   className={cn("text-12 font-medium whitespace-nowrap", {
                     "!text-center": col.center,
                   })}
@@ -462,7 +463,7 @@ export default function BatchOverviewProductsTable({
                             displayValue={
                               p.BUYING_PRICE_CURRENCY
                                 ? getCurrencySymbol(
-                                    p.BUYING_PRICE_CURRENCY ?? ""
+                                    p.BUYING_PRICE_CURRENCY ?? "",
                                   )
                                 : " -"
                             }
@@ -647,7 +648,7 @@ export default function BatchOverviewProductsTable({
                                     p.IS_OWNER_SOURCE === "MATCHING",
                                   "bg-[#FDB022]":
                                     p.IS_OWNER_SOURCE === "UPLOAD",
-                                }
+                                },
                               )}
                             />
                           </Tooltip>

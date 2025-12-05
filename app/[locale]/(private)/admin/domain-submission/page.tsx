@@ -2,7 +2,6 @@
 
 import Pagination from "@/components/Customized/Pagination";
 import Button from "@/components/Customized/Button";
-import AdminPageLayout from "@/components/Layout/MainLayouts/AdminPageLayout";
 import BasicMeta from "@/components/Others/BasicMeta";
 import { CheckPlainIcon, TrashIcon } from "@/components/Icons";
 import CreateBatchModal from "@/components/Modals/Others/CreateBatchModal";
@@ -114,7 +113,7 @@ export default function AdminDomainSubmissionPage() {
   }, [filter, page]);
 
   return (
-    <AdminPageLayout>
+    <>
       <BasicMeta title="Publisher Domain Submission" />
 
       <div className="flex flex-col self-stretch bg-white rounded-xl border border-gray-200 shadow-sm">
@@ -431,6 +430,6 @@ export default function AdminDomainSubmissionPage() {
         }}
         domains={domainList.filter((domain) => selectedIds.includes(domain.ID))}
       />
-    </AdminPageLayout>
+    </>
   );
 }

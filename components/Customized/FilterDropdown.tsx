@@ -4,7 +4,7 @@ import { MagnifyingGlassIcon } from "@heroicons/react/20/solid";
 import { ChevronDownIcon } from "@heroicons/react/24/outline";
 import { Button, Checkbox, Popover } from "antd";
 import { cn } from "@/utils/cn";
-import { Input } from 'antd';
+import { Input } from "antd";
 import { useTranslations } from "next-intl";
 import React, { useEffect, useState } from "react";
 
@@ -44,10 +44,10 @@ export default function FilterDropdown({
     clonedOptions.sort((a, b) => {
       const labelA = enableTranslate
         ? t(a.label ?? a.value)?.toLowerCase()
-        : a.label ?? a.value;
+        : (a.label ?? a.value);
       const labelB = enableTranslate
         ? t(b.label ?? b.value)?.toLowerCase()
-        : b.label ?? b.value;
+        : (b.label ?? b.value);
       return labelA.localeCompare(labelB);
     });
 
@@ -72,7 +72,7 @@ export default function FilterDropdown({
 
     if (search.length) {
       return newData.filter((opt: any) =>
-        t(opt.value)?.toLowerCase().includes(search?.toLowerCase())
+        t(opt.value)?.toLowerCase().includes(search?.toLowerCase()),
       );
     }
     return newData;
@@ -104,8 +104,9 @@ export default function FilterDropdown({
               icon={MagnifyingGlassIcon}
               sizing="sm"
               className="block w-full text-sm text-gray-900 rounded-md bg-gray-50 focus:ring-blue-500"
-              placeholder={`${enableTranslate ? t("Search") : "Search"} ${enableTranslate ? t(label) : label
-                }`}
+              placeholder={`${enableTranslate ? t("Search") : "Search"} ${
+                enableTranslate ? t(label) : label
+              }`}
               onChange={handleSearch}
             />
           </div>
@@ -119,12 +120,12 @@ export default function FilterDropdown({
               >
                 <Checkbox
                   checked={opt.checked}
-                  onChange={() => { }}
+                  onChange={() => {}}
                   className="!mr-3"
                 />
                 {enableTranslate
                   ? t(opt?.label ?? opt.value)
-                  : opt?.label ?? opt.value}
+                  : (opt?.label ?? opt.value)}
               </button>
             ))}
           </div>
@@ -134,12 +135,12 @@ export default function FilterDropdown({
       <Button
         className={cn(
           "overflow-hidden !h-[40px] text-14 bg-white px-[14px] rounded-[8px] flex justify-between items-center",
-          className
+          className,
         )}
       >
         <div className="flex items-center mr-[10px]">
           {optionsOriginal?.filter((o) => o.checked)?.length ? (
-            <span className="h-4 w-4 text-10 -ml-1 mr-2 flex justify-center items-center text-white bg-primary rounded-full">
+            <span className="h-4 w-4 text-10 -ml-1 mr-2 flex justify-center items-center text-white bg-primary rounded-full leading-none">
               {optionsOriginal?.filter((o) => o.checked)?.length}
             </span>
           ) : null}

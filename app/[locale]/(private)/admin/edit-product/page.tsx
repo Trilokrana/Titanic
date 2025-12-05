@@ -5,7 +5,6 @@ import Input from "@/components/Customized/Input";
 import Select from "@/components/Customized/Select";
 import Switch from "@/components/Customized/Switch";
 import { CopyIcon, ExportIcon } from "@/components/Icons";
-import AdminPageLayout from "@/components/Layout/MainLayouts/AdminPageLayout";
 import BasicMeta from "@/components/Others/BasicMeta";
 import { ArrowDownCircleIcon } from "@heroicons/react/24/outline";
 import clsx from "clsx";
@@ -15,7 +14,7 @@ const inter = Inter({ subsets: ["latin"] });
 
 export default function EditProduct() {
   return (
-    <AdminPageLayout>
+    <>
       <BasicMeta title="Edit Product" />
       <div className="mx-auto max-w-[640px] mb-5">
         <div className="flex items-center gap-3">
@@ -363,7 +362,7 @@ export default function EditProduct() {
           </div>
         </div>
       </div>
-    </AdminPageLayout>
+    </>
   );
 }
 

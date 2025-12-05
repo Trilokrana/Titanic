@@ -7,7 +7,7 @@ import {
 import { message, Tooltip } from "antd";
 import { cn } from "@/utils/cn";
 import copy from "copy-to-clipboard";
- import { Table } from "antd";
+import { Table } from "flowbite-react";
 import moment from "moment";
 import { Link } from "@/i18n/routing";
 import {

@@ -4,7 +4,6 @@ import Button from "@/components/Customized/Button";
 import Input from "@/components/Customized/Input";
 import Pagination from "@/components/Customized/Pagination";
 import { PlusCircleIcon, SearchIcon, SettingsIcon } from "@/components/Icons";
-import AdminPageLayout from "@/components/Layout/MainLayouts/AdminPageLayout";
 import AddPublisherModal from "@/components/Modals/Portfolio/AddPublisherModalNew";
 import BasicMeta from "@/components/Others/BasicMeta";
 import Show from "@/components/Others/Show";
@@ -93,7 +92,7 @@ export default function AdminPublishersPage() {
   }, [search]);
 
   return (
-    <AdminPageLayout>
+    <>
       <BasicMeta title="Publishers" />
 
       <AddPublisherModal
@@ -256,8 +255,6 @@ export default function AdminPublishersPage() {
           </div>
         )}
       </div>
-    </AdminPageLayout>
+    </>
   );
 }
-
-

@@ -15,7 +15,11 @@ import IUProtected from "@/components/Others/IUProtected";
 import { IBatch } from "@/types/portfolio";
 import Axios from "@/utils/axios";
 import { formatCommas, formatNumber, truncate } from "@/utils/functions";
-import { DeleteOutlined, HourglassOutlined, SyncOutlined } from "@ant-design/icons";
+import {
+  DeleteOutlined,
+  HourglassOutlined,
+  SyncOutlined,
+} from "@ant-design/icons";
 import { Modal, message } from "antd";
 import { Spinner } from "flowbite-react";
 import moment from "moment";
@@ -57,14 +61,15 @@ export default function AdminBatchesPage() {
       okType: "danger",
       okText: t("delete"),
       onOk: async () => {
-        await Axios.post("/api/admin/portfolio/batches/delete-batche", batch).then(
-          (res) => {
-            if (res.data?.success) {
-              message.success(t("deleteSuccess"));
-              setBatches((curr) => [...curr.filter((b) => b.ID !== batch.ID)]);
-            }
-          },
-        );
+        await Axios.post(
+          "/api/admin/portfolio/batches/delete-batche",
+          batch,
+        ).then((res) => {
+          if (res.data?.success) {
+            message.success(t("deleteSuccess"));
+            setBatches((curr) => [...curr.filter((b) => b.ID !== batch.ID)]);
+          }
+        });
       },
     });
   };
@@ -241,5 +246,3 @@ export default function AdminBatchesPage() {
     </>
   );
 }
-
-

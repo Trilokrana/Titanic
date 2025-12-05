@@ -10,7 +10,7 @@ import { getCategories, getTlds } from "@/utils/apis"
 import { filterize, resetFilter } from "@/utils/functions"
 import { InputNumber, Popover, Slider } from "antd"
 import { cn } from "@/utils/cn";
-import  { useTranslations } from "next-intl"
+import { useTranslations } from "next-intl"
 import { useRouter } from "@/i18n/routing"
 import { useSearchParams } from "next/navigation"
 import React, { useEffect, useState } from "react"
@@ -55,7 +55,7 @@ export default function AdminProductFilters({
   onReset,
   onToggleShowLowTrafficProducts
 }: AdminProductFiltersProps) {
-  const t = useTranslations("global")
+  const t = useTranslations("AdminProducts")
   const router = useRouter()
   const searchParams = useSearchParams()
 
@@ -238,14 +238,14 @@ export default function AdminProductFilters({
           />
 
           <FilterDropdown
-            label="Domain"
+            label={t("Domain")}
             options={tldFilters}
             onOptionsChange={setTldFilters}
             enableTranslate={false}
           />
 
           <FilterDropdown
-            label="Type"
+            label={t("Type")}
             options={linkTypeFilters}
             onOptionsChange={setLinkTypeFilters}
             enableTranslate={false}
@@ -254,22 +254,22 @@ export default function AdminProductFilters({
           <Popover
             content={
               <div style={{ width: 200 }}>
-                <label className="mb-2 block text-sm">Min Price</label>
+                <label className="mb-2 block text-sm">{t("Min Price")}</label>
                 <InputNumber
                   style={{ width: "100%" }}
                   min={0}
                   value={minPrice}
                   onChange={setMinPrice}
-                  placeholder="Enter min price"
+                  placeholder={t("Enter min price")}
                   size="large"
                 />
-                <label className="mt-2 mb-2 block text-sm">Max Price</label>
+                <label className="mt-2 mb-2 block text-sm">{t("Max Price")}</label>
                 <InputNumber
                   style={{ width: "100%" }}
                   min={0}
                   value={maxPrice}
                   onChange={setMaxPrice}
-                  placeholder="Enter max price"
+                  placeholder={t("Enter max price")}
                   size="large"
                 />
                 <Button
@@ -281,7 +281,7 @@ export default function AdminProductFilters({
                     }
                   }}
                   className="mt-3">
-                  Apply Filter
+                  {t("Apply Filter")}
                 </Button>
               </div>
             }
@@ -294,7 +294,7 @@ export default function AdminProductFilters({
                   "border-blue-500": minPrice || maxPrice
                 }
               )}>
-              Price
+              {t("Price")}
             </button>
           </Popover>
 
@@ -306,7 +306,7 @@ export default function AdminProductFilters({
                 "bg-secondary font-semibold": showLowTrafficProducts
               }
             )}>
-            Low Traffic
+            {t("Low Traffic")}
           </button>
         </div>
 
@@ -343,7 +343,7 @@ export default function AdminProductFilters({
           {[
             {
               key: "DR",
-              label: "Domain Rating",
+              label: t("Domain Rating"),
               icon: <AIconRounded />,
               min: 0,
               max: 100,
@@ -351,7 +351,7 @@ export default function AdminProductFilters({
             },
             {
               key: "DA",
-              label: "Domain Authority",
+              label: t("Domain Authority"),
               icon: <StarIconRounded />,
               min: 0,
               max: 100,
@@ -367,7 +367,7 @@ export default function AdminProductFilters({
             },
             {
               key: "TF",
-              label: "Trust Flow",
+              label: t("Trust Flow"),
               icon: <StarIconRounded />,
               min: 0,
               max: 100,
@@ -375,7 +375,7 @@ export default function AdminProductFilters({
             },
             {
               key: "TRAFFIC",
-              label: "Traffic",
+              label: t("Traffic"),
               icon: <AIconRounded />,
               min: 0,
               max: 100000000,
@@ -383,7 +383,7 @@ export default function AdminProductFilters({
             },
             {
               key: "RD",
-              label: "Referring Domains",
+              label: t("Referring Domains"),
               icon: <StarIconRounded />,
               min: 0,
               max: 500000,

@@ -18,7 +18,7 @@ import { Modal, Spin, Tabs, message } from "antd";
 import clsx from "clsx";
 import moment from "moment";
 import { useRouter } from "@/i18n/routing";
-import { useSearchParams } from "next/navigation";
+import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 
@@ -52,7 +52,8 @@ type ITabData = {
 export default function AdminBatchDetailsPage() {
   const t = useTranslations("AdminBatchDetails");
   const router = useRouter();
-  const searchParams = useSearchParams();
+  const params = useParams();
+  const batchId = (params as any)?.batchId as string | undefined;
 
   const [batch, setBatch] = useState<IBatch>({} as IBatch);
   const [loading, setLoading] = useState(true);
@@ -213,13 +214,9 @@ export default function AdminBatchDetailsPage() {
       title: t("confirmTransferTitle"),
       content:
         tab === "REVIEW" ? (
-          <div>
-            {t("transferBackReviewContent")}
-          </div>
+          <div>{t("transferBackReviewContent")}</div>
         ) : (
-          <div>
-            {t("transferBackOverviewContent")}
-          </div>
+          <div>{t("transferBackOverviewContent")}</div>
         ),
       okText: t("transfer"),
       okButtonProps: {
@@ -354,8 +351,9 @@ export default function AdminBatchDetailsPage() {
   };
 
   const fetchBatchDetails = async () => {
+    if (!batchId) return;
     const resp = await Axios.post("/api/admin/portfolio/get-batch-details", {
-      batchId: searchParams.get("batchId"),
+      batchId,
     });
 
     if (resp.data?.data?.ID) {
@@ -367,11 +365,11 @@ export default function AdminBatchDetailsPage() {
   };
 
   useEffect(() => {
-    if (loading && searchParams.get("batchId")?.length) {
+    if (loading && batchId) {
       fetchBatchDetails();
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [loading, searchParams]);
+  }, [loading, batchId]);
 
   useEffect(() => {
     if (deleting) {
@@ -447,7 +445,7 @@ export default function AdminBatchDetailsPage() {
         )}
 
         <Tabs
-          destroyInactiveTabPane
+          destroyOnHidden
           activeKey={tab}
           onChange={setTab}
           tabBarStyle={{ padding: "0 24px", height: 70 }}
@@ -606,5 +604,3 @@ export default function AdminBatchDetailsPage() {
     </>
   );
 }
-
-

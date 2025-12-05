@@ -1,6 +1,5 @@
 "use client";
 
-import AdminPageLayout from "@/components/Layout/MainLayouts/AdminPageLayout";
 import BasicMeta from "@/components/Others/BasicMeta";
 import { ICustomerProject } from "@/types/project";
 import Axios from "@/utils/axios";
@@ -50,7 +49,7 @@ export default function AdminProjectsPage() {
   }, [loading]);
 
   return (
-    <AdminPageLayout>
+    <>
       <BasicMeta title="Projects" />
 
       <div className="text-content text-22 xl:text-24 font-medium leading-[38px]">
@@ -99,7 +98,7 @@ export default function AdminProjectsPage() {
           </div>
         )}
       </div>
-    </AdminPageLayout>
+    </>
   );
 }
 

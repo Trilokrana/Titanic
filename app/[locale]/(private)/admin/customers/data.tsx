@@ -142,7 +142,6 @@ export default function AdminCustomersPage() {
       setCount(res.data.count ?? 0);
       setPageCount(Math.ceil((res.data.count ?? 0) / pageSize) ?? 0);
       setCustomers(res.data.data as ICustomer[]);
-      message.error("Admin customers fetched successfully!");
     } catch (error: any) {
       message.error(error.message);
     } finally {

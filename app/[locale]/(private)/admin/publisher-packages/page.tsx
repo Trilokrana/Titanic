@@ -4,7 +4,6 @@ import Button from "@/components/Customized/Button";
 import Input from "@/components/Customized/Input";
 import Pagination from "@/components/Customized/Pagination";
 import { PlusCircleIcon, SearchIcon } from "@/components/Icons";
-import AdminPageLayout from "@/components/Layout/MainLayouts/AdminPageLayout";
 import AddPublisherPackageModal from "@/components/Modals/Others/AddPublisherPackageModal";
 import BasicMeta from "@/components/Others/BasicMeta";
 import IUProtected from "@/components/Others/IUProtected";
@@ -121,7 +120,6 @@ const AdminPublisherPackagesPage = () => {
 
   return (
     <>
-      <AdminPageLayout>
         <BasicMeta title="Publisher Packages" />
         <div className="min-w-[1180px] flex flex-col self-stretch bg-white rounded-xl border border-gray-200 shadow-sm max-w-[1600px] mx-auto">
           <div className="flex flex-col px-6 pt-6 pb-3 w-full whitespace-nowrap">
@@ -139,7 +137,7 @@ const AdminPublisherPackagesPage = () => {
                       setAddPackageModalOpen(true);
                     }}
                     className="h-[40px]"
-                    icon={<PlusCircleIcon className="!stroke-white" />}
+                    icon={<PlusCircleIcon className="stroke-white!" />}
                     type="primary"
                   >
                     Add package
@@ -295,7 +293,6 @@ const AdminPublisherPackagesPage = () => {
             </div>
           </div>
         </div>
-      </AdminPageLayout>
       <AddPublisherPackageModal
         onSuccess={() => {
           setAddPackageModalOpen(false);

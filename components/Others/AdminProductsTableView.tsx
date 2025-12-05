@@ -35,7 +35,7 @@ import {
 } from "antd";
 import { cn } from "@/utils/cn";
 import { Spinner } from "flowbite-react";
-import { useLocale, useTranslations }  from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import React, { useEffect, useRef, useState } from "react";
 
 const StatFiltersConfigs = [
@@ -121,7 +121,7 @@ const getInitialStatFilters = () => [
 ];
 
 const AdminProductsTableView = ({ section = "ALL" }) => {
-  const t = useTranslations("global");
+  const t = useTranslations("AdminProducts");
   const lang = useLocale();
   const priceDebounceTimer = useRef<NodeJS.Timeout | null>(null);
   const marginDebounceTimer = useRef<NodeJS.Timeout | null>(null);
@@ -191,7 +191,7 @@ const AdminProductsTableView = ({ section = "ALL" }) => {
         return { ...state, filters: action.value };
       case "SET_STAT_FILTER": {
         const next = state.statFilters.map((s, i) =>
-          i === action.index ? { ...s, ...action.value } : s
+          i === action.index ? { ...s, ...action.value } : s,
         );
         return { ...state, statFilters: next };
       }
@@ -299,7 +299,7 @@ const AdminProductsTableView = ({ section = "ALL" }) => {
           "fetchProducts payload (requestId=",
           requestId,
           "):",
-          dataToSend
+          dataToSend,
         );
       } catch (e) {}
 
@@ -352,7 +352,7 @@ const AdminProductsTableView = ({ section = "ALL" }) => {
       const { data } = await Axios.post(
         "/api/admin/product-management/get-products",
         sendPayload,
-        { signal: controller.signal }
+        { signal: controller.signal },
       );
 
       // Only apply response if this is still the latest request
@@ -428,7 +428,7 @@ const AdminProductsTableView = ({ section = "ALL" }) => {
       try {
         const { data } = await Axios.post(
           "/api/admin/product-management/search-projects",
-          { search: value }
+          { search: value },
         );
         setProjects(data?.data || []);
       } catch (error) {
@@ -448,7 +448,7 @@ const AdminProductsTableView = ({ section = "ALL" }) => {
       try {
         const { data } = await Axios.post(
           "/api/admin/product-management/search-packages",
-          { search: value }
+          { search: value },
         );
         setPublisherPackages(data?.data || []);
       } catch (error) {
@@ -467,7 +467,7 @@ const AdminProductsTableView = ({ section = "ALL" }) => {
 
   const handleSelectRow = (id: string) => {
     setSelectedRowIds((prev) =>
-      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id],
     );
   };
 
@@ -613,7 +613,7 @@ const AdminProductsTableView = ({ section = "ALL" }) => {
 
   const handleSetDisplayMinValue = (
     index: number,
-    value: string | number | null
+    value: string | number | null,
   ) => {
     dispatch({
       type: "SET_STAT_FILTER",
@@ -624,7 +624,7 @@ const AdminProductsTableView = ({ section = "ALL" }) => {
 
   const handleSetDisplayMaxValue = (
     index: number,
-    value: string | number | null
+    value: string | number | null,
   ) => {
     dispatch({
       type: "SET_STAT_FILTER",
@@ -683,7 +683,7 @@ const AdminProductsTableView = ({ section = "ALL" }) => {
           console.debug(
             "Restoring admin products from storage for section:",
             section,
-            payload
+            payload,
           );
         } catch (e) {}
         dispatch({ type: "INIT_RESTORE", payload });
@@ -723,7 +723,7 @@ const AdminProductsTableView = ({ section = "ALL" }) => {
     } catch (err) {
       console.error(
         "Failed to restore admin products filters from storage:",
-        err
+        err,
       );
     } finally {
       // use a small timeout to ensure state updates flush, then run the
@@ -736,7 +736,7 @@ const AdminProductsTableView = ({ section = "ALL" }) => {
           // eslint-disable-next-line no-console
           console.debug(
             "Restore complete, will run initial fetch for section:",
-            section
+            section,
           );
         } catch (e) {}
 
@@ -748,7 +748,7 @@ const AdminProductsTableView = ({ section = "ALL" }) => {
               // eslint-disable-next-line no-console
               console.debug(
                 "Initial fetch after restore finished, clearing restore flags for section:",
-                section
+                section,
               );
             } catch (e) {}
             isRestoringRef.current = false;
@@ -1003,7 +1003,7 @@ const AdminProductsTableView = ({ section = "ALL" }) => {
                     "!pl-[3px]":
                       !!marginPercentageRange.min ||
                       !!marginPercentageRange.max,
-                  }
+                  },
                 )}
               >
                 <div
@@ -1017,10 +1017,10 @@ const AdminProductsTableView = ({ section = "ALL" }) => {
                     {!!marginPercentageRange.min && !!marginPercentageRange.max
                       ? `${marginPercentageRange.min} - ${marginPercentageRange.max}`
                       : !!marginPercentageRange?.min
-                      ? `Min: ${marginPercentageRange?.min}`
-                      : !!marginPercentageRange?.max
-                      ? `Max: ${marginPercentageRange?.max}`
-                      : t("Margin %")}
+                        ? `Min: ${marginPercentageRange?.min}`
+                        : !!marginPercentageRange?.max
+                          ? `Max: ${marginPercentageRange?.max}`
+                          : t("Margin %")}
                   </div>
 
                   {(!!marginPercentageRange.min ||
@@ -1112,7 +1112,7 @@ const AdminProductsTableView = ({ section = "ALL" }) => {
         {/* Filters */}
         <div
           className={cn(
-            "!font-medium flex items-center gap-x-[8px] gap-y-[12px] flex-wrap"
+            "!font-medium flex items-center gap-x-[8px] gap-y-[12px] flex-wrap",
           )}
         >
           <Show IF={!section.startsWith("EXPLICIT")}>
@@ -1309,7 +1309,7 @@ const AdminProductsTableView = ({ section = "ALL" }) => {
                 "!bg-[#F5F8FA] !text-[#00000040] border border-[#F5F8FA] focus:!border focus:!border-[#1677ff] focus:!shadow-none",
                 {
                   "!pl-[3px]": !!priceRange.min || !!priceRange.max,
-                }
+                },
               )}
             >
               <div
@@ -1322,10 +1322,10 @@ const AdminProductsTableView = ({ section = "ALL" }) => {
                   {!!priceRange.min && !!priceRange.max
                     ? `${priceRange.min} - ${priceRange.max}`
                     : !!priceRange?.min
-                    ? `Min: ${priceRange?.min}`
-                    : !!priceRange?.max
-                    ? `Max: ${priceRange?.max}`
-                    : t("Price")}
+                      ? `Min: ${priceRange?.min}`
+                      : !!priceRange?.max
+                        ? `Max: ${priceRange?.max}`
+                        : t("Price")}
                 </div>
 
                 {(!!priceRange.min || !!priceRange.max) && (
@@ -1535,7 +1535,7 @@ const AdminProductsTableView = ({ section = "ALL" }) => {
                 <Button
                   variant="filled"
                   className={cn(
-                    "group border h-[40px] w-[130px] text-14 border-[#3D50EA] text-[#3D50EA] hover:!bg-[#3D50EA] hover:!text-white"
+                    "group border h-[40px] w-[130px] text-14 border-[#3D50EA] text-[#3D50EA] hover:!bg-[#3D50EA] hover:!text-white",
                   )}
                   onClick={() => {
                     dispatch({ type: "SET_PAGE", value: 1 });
@@ -1569,7 +1569,7 @@ const AdminProductsTableView = ({ section = "ALL" }) => {
             sortOrder={sortOrder}
             onSortChange={(
               column: string,
-              order: "ASC" | "DESC" | undefined
+              order: "ASC" | "DESC" | undefined,
             ) => {
               dispatch({
                 type: "SET_FIELD",
