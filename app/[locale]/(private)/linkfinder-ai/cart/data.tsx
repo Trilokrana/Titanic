@@ -9,7 +9,6 @@ import { GetPaymentFee } from "@/data/fees";
 import { ICartItem } from "@/types/cart";
 import Axios from "@/utils/axios";
 import { formatNumber } from "@/utils/functions";
-import { loadStripe } from "@stripe/stripe-js";
 import clsx from "clsx";
 import { useLocale, useTranslations } from "next-intl";
 import { Link, useRouter } from "@/i18n/routing";
@@ -76,25 +75,36 @@ export default function Cart() {
 
   const handleCheckoutClick = () => setcheckoutLoading(true);
 
-  const handleCheckout = () => {
+  const handleCheckout = async () => {
     if (cart.TOTAL > 0) {
-      Axios.post("/api/v2/cart/checkout", {
-        customer_id: customer.ID,
-        cancelPath: "/linkfinder-ai/cart",
-      }).then((res) => {
-        if (!!res.data?.sessionId) {
-          let { sessionId, publicKey, event } = res.data;
+      try {
+        const res = await Axios.post("/api/v2/cart/checkout", {
+          customer_id: customer.ID,
+          cancelPath: "/linkfinder-ai/cart",
+        });
 
+        if (res.data?.sessionUrl) {
+          let { sessionId, event, sessionUrl } = res.data;
           // @ts-ignore
           gtag("event", "begin_checkout", event);
 
-          // Load the Stripe library and create a Stripe instance
-          loadStripe(publicKey).then((stripe) => {
-            // Redirect the user to the Stripe checkout page with the session ID
-            // stripe?.redirectToCheckout({ sessionId });
-          });
+          if (!sessionUrl) {
+            console.error(
+              "Checkout URL not provided by API. Please ensure backend returns session.url"
+            );
+            setcheckoutLoading(false);
+            return;
+          }
+
+          const checkoutUrl = sessionUrl;
+
+          // Redirect to Stripe Checkout using the session URL
+          window.location.href = checkoutUrl;
         }
-      });
+      } catch (error) {
+        console.error("Checkout error:", error);
+        setcheckoutLoading(false);
+      }
     } else {
       const redirectUrl = `/orders?payment=success&customer_id=${customer.ID}&cart_id=${cart.ID}&session_id=SKIP-SESSION`;
 

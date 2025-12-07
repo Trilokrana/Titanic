@@ -321,6 +321,7 @@ function AppWrapper({ children }: { children: React.ReactNode }) {
       // --- Load cart if applicable ---
       if (["REGISTERED", "CUSTOMER"].includes(_customer?.STATUS)) {
         fetchCart();
+        console.log("fetchCart called");
       }
 
       if (pathname === "/sign-out") {
@@ -402,10 +403,15 @@ function AppWrapper({ children }: { children: React.ReactNode }) {
   };
 
   const fetchCart = async () => {
-    let res = await Axios.get("/api/v2/cart/get");
+    try {
+      const res = await Axios.get("/api/v2/cart/get");
+      console.log("fetchCart res:", res);
 
-    if (res.data?.ID) {
-      setCart(res.data);
+      if (res.data?.data?.ID) {
+        setCart(res.data.data);
+      }
+    } catch (error) {
+      console.error("Error in fetchCart:", error);
     }
   };
 

@@ -84,7 +84,7 @@ export default function ProductExpandedRow({
         return cart.ITEMS?.some((c) => c.PRODUCT === item.DOMAIN);
       }
     },
-    [cart.ITEMS, section],
+    [cart.ITEMS, section]
   );
 
   const handleToggleProjectFav = async (product: string) => {
@@ -92,7 +92,7 @@ export default function ProductExpandedRow({
 
     let isFavorite =
       customer?.PROJECT_FAVORITES?.find(
-        (i) => i.PROJECT === project,
+        (i) => i.PROJECT === project
       )?.PRODUCTS?.includes(product) ?? false;
 
     let dataToSend = {
@@ -569,7 +569,7 @@ export default function ProductExpandedRow({
                                       "border-0 h-[38px] min-w-[38px] text-[#475467] relative group rounded-md",
                                       {
                                         "!bg-[#369F1719]": isFav,
-                                      },
+                                      }
                                     )}
                                     icon={
                                       <>
@@ -592,7 +592,7 @@ export default function ProductExpandedRow({
                                 customer?.PROJECT_FAVORITES?.findIndex(
                                   (i) =>
                                     i.PROJECT === project &&
-                                    i.PRODUCTS?.includes(item?.DOMAIN),
+                                    i.PRODUCTS?.includes(item?.DOMAIN)
                                 ) > -1
                               }
                             >
@@ -620,7 +620,7 @@ export default function ProductExpandedRow({
                                 customer?.PROJECT_FAVORITES?.findIndex(
                                   (i) =>
                                     i.PROJECT === project &&
-                                    i.PRODUCTS?.includes(item?.DOMAIN),
+                                    i.PRODUCTS?.includes(item?.DOMAIN)
                                 ) === -1
                               }
                             >
@@ -689,7 +689,7 @@ export default function ProductExpandedRow({
                               className="mt-[10px] text-[13px] text-[#3D50EA] font-semibold flex items-center"
                             >
                               <span className="whitespace-nowrap leading-20">
-                                More info
+                                {t("More info")}
                               </span>
                             </button>
                           </div>

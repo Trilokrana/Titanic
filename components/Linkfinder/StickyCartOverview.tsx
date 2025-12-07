@@ -3,7 +3,6 @@ import { useShared } from "@/context/SharedContext";
 import { useTheme } from "@/components/theme-provider";
 import Axios from "@/utils/axios";
 import { formatNumber } from "@/utils/functions";
-import { loadStripe } from "@stripe/stripe-js";
 import clsx from "clsx";
 import { useLocale, useTranslations } from "next-intl";
 import { Link, useRouter } from "@/i18n/routing";
@@ -24,16 +23,22 @@ export default function StickyCartOverview() {
   const handleCheckout = async () => {
     if (cart.TOTAL > 0) {
       const res = await Axios.post("/api/v2/cart/checkout");
-      if (res.data?.sessionId && res.data?.publicKey) {
-        const { sessionId, publicKey, event } = res.data;
-
+      if (res.data?.sessionUrl) {
+        let { sessionId, event, sessionUrl } = res.data;
         // @ts-ignore
         gtag("event", "begin_checkout", event);
 
-        const stripe = await loadStripe(publicKey);
-        if (!stripe) return;
+        if (!sessionUrl) {
+          console.error(
+            "Checkout URL not provided by API. Please ensure backend returns session.url"
+          );
+          return;
+        }
 
-        await (stripe as any).redirectToCheckout({ sessionId });
+        const checkoutUrl = sessionUrl;
+
+        // Redirect to Stripe Checkout using the session URL
+        window.location.href = checkoutUrl;
       }
     } else {
       const redirectUrl = `/orders?payment=success&customer_id=${customer.ID}&cart_id=${cart.ID}&session_id=SKIP-SESSION`;

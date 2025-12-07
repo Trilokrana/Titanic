@@ -21,7 +21,6 @@ import {
   ArrowLeftCircleIcon,
   ChevronUpIcon,
 } from "@heroicons/react/24/outline";
-import { loadStripe } from "@stripe/stripe-js";
 
 import { Checkbox, Collapse, Grid } from "antd";
 import { useMessage } from "@/hooks/useMessage";
@@ -97,14 +96,14 @@ export default function OrderPublisherRejected({
           message.success("Alternatives are ready!");
         } else {
           setKeywordInputError(
-            "No matches found! Please try with a different keyword.",
+            "No matches found! Please try with a different keyword."
           );
         }
         setFindingAlternatives(false);
       })
       .catch(() => {
         setKeywordInputError(
-          "No matches found! Please try with a different keyword.",
+          "No matches found! Please try with a different keyword."
         );
       });
     setFindingAlternatives(false);
@@ -118,13 +117,21 @@ export default function OrderPublisherRejected({
     })
       .then(async (res) => {
         if (res.data?.payment_needed === true) {
-          // Load the Stripe library and create a Stripe instance
-          const stripe = await loadStripe(res.data.publicKey);
+          const { sessionId, sessionUrl } = res.data;
 
-          // Redirect the user to the Stripe checkout page with the session ID
-          await (stripe as any)?.redirectToCheckout({
-            sessionId: res.data.sessionId,
-          });
+          if (!sessionUrl) {
+            console.error(
+              "Checkout URL not provided by API. Please ensure backend returns session.url"
+            );
+            message.error("Unable to initialize checkout. Please try again.");
+            setSelectingAlternatives(false);
+            return;
+          }
+
+          const checkoutUrl = sessionUrl;
+
+          // Redirect to Stripe Checkout using the session URL
+          window.location.href = checkoutUrl;
         } else if (res.data?.ID) {
           refreshCustomer();
           onAction(res.data);
@@ -224,7 +231,7 @@ export default function OrderPublisherRejected({
 
                 <p className="text-[#369F17] font-semibold mt-2">
                   {t(
-                    "Thank you for your feedback. We will proceed with your order.",
+                    "Thank you for your feedback. We will proceed with your order."
                   )}
                 </p>
               </div>
@@ -276,7 +283,7 @@ export default function OrderPublisherRejected({
               <div className="px-[40px]">
                 <div className="text-14">
                   {t(
-                    "Our Linkfinder Ai has provided you with alternative suggestions. Please confirm one of these options. If neither is suitable, feel free to request another alternative or cancel the order.",
+                    "Our Linkfinder Ai has provided you with alternative suggestions. Please confirm one of these options. If neither is suitable, feel free to request another alternative or cancel the order."
                   )}
                 </div>
 
@@ -285,7 +292,7 @@ export default function OrderPublisherRejected({
                     "mt-[8px] grid grid-cols-2 gap-x-[10px] gap-y-[8px]",
                     {
                       "!grid-cols-3": isXXL,
-                    },
+                    }
                   )}
                 >
                   {alternatives
@@ -298,7 +305,7 @@ export default function OrderPublisherRejected({
                           {
                             "!border-[#FEC84B]":
                               selectedAlternative.DOMAIN === p.DOMAIN,
-                          },
+                          }
                         )}
                         onClick={handleAlternativeClick(p)}
                       >
@@ -340,12 +347,12 @@ export default function OrderPublisherRejected({
                               applyDiscount(
                                 +p.PRICE,
                                 customer.CUSTOMER_DISCOUNT,
-                                isCustomerDiscount(customer),
+                                isCustomerDiscount(customer)
                               ),
-                              p.SALE,
+                              p.SALE
                             ),
                             lang,
-                            true,
+                            true
                           )}{" "}
                           €{" "}
                           <span className="text-10">
@@ -355,12 +362,12 @@ export default function OrderPublisherRejected({
                                 applyDiscount(
                                   +p.PRICE,
                                   customer.CUSTOMER_DISCOUNT,
-                                  isCustomerDiscount(customer),
+                                  isCustomerDiscount(customer)
                                 ),
-                                p.SALE,
+                                p.SALE
                               ),
                               lang,
-                              true,
+                              true
                             )}
                           </span>
                         </div>
@@ -380,7 +387,7 @@ export default function OrderPublisherRejected({
                       "h-[45px] w-full !border-[#4BC34B] rounded-[8px] flex items-center !text-[#4BC34B] font-semibold gap-[4px]",
                       {
                         "opacity-60": !!!selectedAlternative?.DOMAIN,
-                      },
+                      }
                     )}
                   >
                     {t("Place order")}
@@ -389,7 +396,7 @@ export default function OrderPublisherRejected({
                     type="text"
                     className={clsx(
                       "h-[45px] w-full !p-0 border-0 rounded-[8px] flex items-center !text-content font-normal gap-[4px]",
-                      { "opacity-60": showMoreAlternatives },
+                      { "opacity-60": showMoreAlternatives }
                     )}
                     disabled={showMoreAlternatives}
                     onClick={() => setShowMoreAlternatives(true)}

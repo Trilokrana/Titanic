@@ -7,7 +7,6 @@ import { PressReleaseFaqs } from "@/data/press-release";
 import { OT_PRODUCT } from "@/types/ot-products";
 import Axios from "@/utils/axios";
 import { MinusIcon, PlusIcon } from "@heroicons/react/24/outline";
-import { loadStripe } from "@stripe/stripe-js";
 import { Spin } from "antd";
 import { useMessage } from "@/hooks/useMessage";
 import clsx from "clsx";
@@ -39,7 +38,7 @@ export default function linkpakete() {
 
   const isInCart = (pkg: OT_PRODUCT) => {
     return cart.ITEMS?.some(
-      (i: { OT_PRODUCT_ID: string }) => i.OT_PRODUCT_ID === pkg.ID,
+      (i: { OT_PRODUCT_ID: string }) => i.OT_PRODUCT_ID === pkg.ID
     );
   };
 
@@ -56,8 +55,8 @@ export default function linkpakete() {
       cancelUrl: `${prefixUrl}?payment=cancel&customer_id=${customerId}`, // URL to redirect to on cancelled payment
     };
 
-    // Send a POST request to the server to create a payment intent, extract the session ID and public key from the response
-    let { sessionId, publicKey, event } = (
+    // Send a POST request to the server to create a payment intent, extract the session ID and URL from the response
+    let { sessionId, event, sessionUrl } = (
       await Axios.post("/api/v2/press-release/checkout", data)
     ).data;
 
@@ -66,17 +65,19 @@ export default function linkpakete() {
 
     setLoadingStripe(false);
 
-    // Load the Stripe library and create a Stripe instance
-    const stripe = await loadStripe(publicKey);
-
-    // If Stripe failed to initialize, show an error and exit early
-    if (!stripe) {
-      message.error("Unable to initialize Stripe checkout. Please try again.");
+    if (!sessionUrl) {
+      console.error(
+        "Checkout URL not provided by API. Please ensure backend returns session.url"
+      );
+      message.error("Unable to initialize checkout. Please try again.");
+      setLoadingStripe(false);
       return;
     }
 
-    // Redirect the user to the Stripe checkout page with the session ID
-    await (stripe as any).redirectToCheckout({ sessionId });
+    const checkoutUrl = sessionUrl;
+
+    // Redirect to Stripe Checkout using the session URL
+    window.location.href = checkoutUrl;
   };
 
   const fetchPressReleaseDetails = async () => {
@@ -250,7 +251,7 @@ export default function linkpakete() {
                   "!h-[44px] !px-[18px] !rounded-[8px] !border-0 !font-semibold mt-[14px] !font-semibold !shadow-none !text-primaryimportant]",
                   {
                     "!bg-[#fff] !cursor-default": isInCart(data),
-                  },
+                  }
                 )}
                 onClick={() => {
                   if (isInCart(data)) return;

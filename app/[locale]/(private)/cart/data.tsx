@@ -29,9 +29,11 @@ import { Link } from "@/i18n/routing";
 import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/routing";
 import { useEffect, useState } from "react";
+import getStripe from "@/utils/get-stripe";
 
 export default function CartPage() {
   const [checkoutLoading, setcheckoutLoading] = useState(false);
+  const locale = useLocale();
 
   const router = useRouter();
   const t = useTranslations("Cart");
@@ -105,31 +107,40 @@ export default function CartPage() {
       updateCart("UPDATE", [{ ID: item.ID, PR_IMPRESSIONS: IMPRESSIONS }]);
     };
 
-  const handleCheckout = () => {
+  const handleCheckout = async () => {
     if (cart.TOTAL > 0) {
-      Axios.post("/api/v2/cart/checkout", { customer_id: customer.ID })
-        .then((res) => {
-          if (!!res.data?.sessionId) {
-            let { sessionId, publicKey, event } = res.data;
-
-            // @ts-ignore
-            gtag("event", "begin_checkout", event);
-
-            // Load the Stripe library and create a Stripe instance
-            // loadStripe(publicKey).then((stripe) => {
-            //   // Redirect the user to the Stripe checkout page with the session ID
-            //   stripe?.redirectToCheckout({ sessionId });
-            // });
-          }
-        })
-        .catch(async (error) => {
-          const errorMessage =
-            error.response?.data?.message ||
-            error.message ||
-            "SOMETHING_WENT_WRONG";
-          message.error(t(errorMessage));
-          setcheckoutLoading(false);
+      try {
+        const res = await Axios.post("/api/v2/cart/checkout", {
+          customer_id: customer.ID,
         });
+
+        if (res.data?.sessionUrl) {
+          let { sessionId, event, sessionUrl } = res.data;
+          // @ts-ignore
+          gtag("event", "begin_checkout", event);
+
+          if (!sessionUrl) {
+            console.error(
+              "Checkout URL not provided by API. Please ensure backend returns session.url"
+            );
+            message.error("Unable to initialize checkout. Please try again.");
+            setcheckoutLoading(false);
+            return;
+          }
+
+          const checkoutUrl = sessionUrl;
+
+          // Redirect to Stripe Checkout using the session URL
+          window.location.href = checkoutUrl;
+        }
+      } catch (error: any) {
+        const errorMessage =
+          error.response?.data?.message ||
+          error.message ||
+          "SOMETHING_WENT_WRONG";
+        message.error(t(errorMessage));
+        setcheckoutLoading(false);
+      }
     } else {
       const redirectUrl = `/orders?payment=success&customer_id=${customer.ID}&cart_id=${cart.ID}&session_id=SKIP-SESSION`;
 
@@ -302,10 +313,10 @@ export default function CartPage() {
                                 <ul className="list-disc list-inside">
                                   {lang === "de"
                                     ? item.PRODUCT_NOTE_GERMAN?.map(
-                                        (o: string) => <li>{o}</li>,
+                                        (o: string) => <li>{o}</li>
                                       )
                                     : item.PRODUCT_NOTE_ENGLISH?.map(
-                                        (o: string) => <li>{o}</li>,
+                                        (o: string) => <li>{o}</li>
                                       )}
                                 </ul>
                               </div>
@@ -474,7 +485,7 @@ export default function CartPage() {
                                               // @ts-ignore
                                               item.EXPLICIT_PRICE_ORIGINAL -
                                                 item.PRICE,
-                                              lang,
+                                              lang
                                             )}
                                             €
                                           </span>
@@ -483,7 +494,7 @@ export default function CartPage() {
                                           +{" "}
                                           {formatNumber(
                                             item.EXPLICIT_PRICE - item.PRICE,
-                                            lang,
+                                            lang
                                           )}
                                           €
                                         </span>
@@ -547,7 +558,7 @@ export default function CartPage() {
                   <div className="grid gap-[14px]">
                     {cart.ITEMS.sort(
                       // @ts-ignore
-                      (a, b) => new Date(b.CREATED_AT) - new Date(a.CREATED_AT),
+                      (a, b) => new Date(b.CREATED_AT) - new Date(a.CREATED_AT)
                     ).map((item) => (
                       <>
                         <div key={item.ID} className="text-dark1 gap-2">
@@ -558,7 +569,7 @@ export default function CartPage() {
                                 "":
                                   item.DISCOUNT_VALUE < 1 &&
                                   item.EXTRAS_PRICE === 0,
-                              },
+                              }
                             )}
                           >
                             <span>{getCartProductName(item)}</span>
@@ -621,7 +632,7 @@ export default function CartPage() {
                               "text-12 leading-18 flex justify-between",
                               {
                                 hidden: item.DISCOUNT_VALUE < 1,
-                              },
+                              }
                             )}
                           >
                             <span>{t("labelBasePrice")}</span>
@@ -648,7 +659,7 @@ export default function CartPage() {
                               "mb-[8px] text-12 leading-18 flex justify-between",
                               {
                                 hidden: !item.EXTENDED_CONTENT,
-                              },
+                              }
                             )}
                           >
                             <span>{t("labelText1400")}</span>
@@ -659,7 +670,7 @@ export default function CartPage() {
                               "mb-[8px] text-12 leading-18 flex justify-between",
                               {
                                 hidden: !item.TEXT_APPROVAL,
-                              },
+                              }
                             )}
                           >
                             <span>{t("labelAdditionalApproval")}</span>
@@ -672,7 +683,7 @@ export default function CartPage() {
                               "mb-[4px] text-12 leading-18 flex justify-between",
                               {
                                 hidden: !!!item.PR_IMPRESSIONS,
-                              },
+                              }
                             )}
                           >
                             {item.PR_IMPRESSIONS === 35 ? (
@@ -700,7 +711,7 @@ export default function CartPage() {
                               " text-12 leading-18 flex justify-between",
                               {
                                 hidden: !item.EXPLICIT_CONTENT,
-                              },
+                              }
                             )}
                           >
                             <span>{t("optionSpecialTopics")}</span>
@@ -709,7 +720,7 @@ export default function CartPage() {
                                 !!item.EXPLICIT_PRICE
                                   ? item.EXPLICIT_PRICE - item.PRICE
                                   : 0,
-                                lang,
+                                lang
                               )}
                               €
                             </span>
@@ -744,7 +755,7 @@ export default function CartPage() {
 
                   <div
                     className={clsx(
-                      "my-[16px] text-14 leading-22 flex justify-between",
+                      "my-[16px] text-14 leading-22 flex justify-between"
                     )}
                   >
                     <span>
@@ -760,7 +771,7 @@ export default function CartPage() {
                       "my-[16px] mb-[24px] text-14 leading-22 flex justify-between",
                       {
                         hidden: getTotal(true) < 0.1,
-                      },
+                      }
                     )}
                   >
                     <span>{t("vat19")}</span>

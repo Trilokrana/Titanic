@@ -10,7 +10,6 @@ import {
   PremiumContentPlans,
 } from "@/data/premium-content";
 import Axios from "@/utils/axios";
-import { loadStripe } from "@stripe/stripe-js";
 
 import { Checkbox, Divider, ModalProps } from "antd";
 import { useMessage } from "@/hooks/useMessage";
@@ -95,19 +94,25 @@ export default function PremiumContentModal({
       infographicCreation,
     })
       .then((res) => {
-        if (!!res.data?.sessionId) {
-          let { sessionId, publicKey, event } = res.data;
+        if (!!res.data?.sessionUrl) {
+          let { sessionId, event, sessionUrl } = res.data;
 
           // @ts-ignore
           gtag("event", "begin_checkout", event);
 
-          // Load the Stripe library and create a Stripe instance
-          loadStripe(publicKey).then((stripe) => {
-            // Redirect the user to the Stripe checkout page with the session ID
-            if (stripe) {
-              (stripe as any).redirectToCheckout({ sessionId });
-            }
-          });
+          if (!sessionUrl) {
+            console.error(
+              "Checkout URL not provided by API. Please ensure backend returns session.url"
+            );
+            message.error("Unable to initialize checkout. Please try again.");
+            setStripeLoading(false);
+            return;
+          }
+
+          const checkoutUrl = sessionUrl;
+
+          // Redirect to Stripe Checkout using the session URL
+          window.location.href = checkoutUrl;
         }
       })
       .catch((err) => {
