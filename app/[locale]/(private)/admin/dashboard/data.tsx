@@ -177,7 +177,7 @@ export default function AdminDashboardPage() {
     try {
       setExportBalanceLoading(true);
       const res = await Axios.post(
-        "/api/admin/analytics/get-customers-balance",
+        "/api/admin/analytics/get-customers-balance"
       );
       downloadBalanceCSV(res.data);
     } catch (error: any) {
@@ -200,7 +200,7 @@ export default function AdminDashboardPage() {
         .map((v) =>
           typeof v === "string" && (v.includes(",") || v.includes('"'))
             ? `"${v.replace(/"/g, '""')}"`
-            : v,
+            : v
         )
         .join(",");
       csv += row + "\n";
@@ -272,7 +272,7 @@ export default function AdminDashboardPage() {
         </div>
       </div>
 
-      <div className="mt-10 grid grid-cols-4 2xl:grid-cols-6 gap-[24px]">
+      <div className="mt-10 grid grid-cols-4 xl:grid-cols-6 gap-[24px]">
         <IUProtected permissions={["ANALYTICS-CUSTOMERS-overview"]}>
           <>
             <StatBox
@@ -314,7 +314,7 @@ export default function AdminDashboardPage() {
               value={
                 stats.first_order_avg_time_diff_sec
                   ? `${Math.floor(
-                      stats.first_order_avg_time_diff_sec / 86400,
+                      stats.first_order_avg_time_diff_sec / 86400
                     )} ${t("days")}`
                   : "-"
               }
@@ -440,7 +440,7 @@ const IndustryRevenue = ({
                   >
                     {key}
                   </th>
-                ),
+                )
               )}
             </tr>
           </thead>

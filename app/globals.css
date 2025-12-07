@@ -33,9 +33,9 @@
   --color-border-2: var(--color-border-2);
   --color-brand: #e1ff00;
 
-  /* Background and Foreground */
-  --background: var(--background);
-  --foreground: var(--foreground);
+  /* Background and Foreground - use --color-* prefix for Tailwind v4 color utilities */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
 
   /* Border Width */
   --border-width-3: 3px;

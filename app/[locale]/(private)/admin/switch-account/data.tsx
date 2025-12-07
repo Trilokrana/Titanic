@@ -19,7 +19,7 @@ export default function AdminSwitchAccountPage() {
 
   const [loading, setLoading] = useState(false);
   const [activeMode, setActiveMode] = useState<"INTERNAL" | "CLIENT">(
-    "INTERNAL",
+    "INTERNAL"
   );
   const [linkedClient, setLinkedClient] = useState<string | null>(null);
 
@@ -31,7 +31,14 @@ export default function AdminSwitchAccountPage() {
   }, [internalUser]);
 
   const handleSwitch = async (mode: "INTERNAL" | "CLIENT") => {
-    if (mode === activeMode) return;
+    if (mode === activeMode) {
+      if (mode === "INTERNAL") {
+        router.push("/admin/dashboard");
+      } else {
+        router.push("/dashboard");
+      }
+      return;
+    }
     setLoading(true);
     switchIntAccMode(mode, () => setLoading(false));
   };
@@ -43,7 +50,7 @@ export default function AdminSwitchAccountPage() {
     setLoading(true);
     try {
       const { data } = await Axios.post(
-        "/api/super-admin/create-client-account",
+        "/api/super-admin/create-client-account"
       );
       if (data?.data?.ID) {
         setLinkedClient(data?.data?.LINKED_CLIENT_ACCOUNT);
@@ -69,7 +76,7 @@ export default function AdminSwitchAccountPage() {
             "transition-all duration-200 border-2 rounded-xl p-5 cursor-pointer hover:shadow-md",
             activeMode === "INTERNAL"
               ? "border-blue-500 bg-blue-50"
-              : "border-gray-200",
+              : "border-gray-200"
           )}
           onClick={() => handleSwitch("INTERNAL")}
         >
@@ -94,7 +101,7 @@ export default function AdminSwitchAccountPage() {
             "transition-all duration-200 border-2 rounded-xl p-5 cursor-pointer hover:shadow-md",
             activeMode === "CLIENT"
               ? "border-green-500 bg-green-50"
-              : "border-gray-200",
+              : "border-gray-200"
           )}
           onClick={() => handleSwitch("CLIENT")}
         >
