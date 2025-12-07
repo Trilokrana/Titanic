@@ -52,7 +52,7 @@ type AiSearchResultProps = {
 };
 
 export const TablePopover: React.FC<TablePopoverProps> = ({ content }) => {
-  const t = useTranslations("global");
+  const t = useTranslations("LinkfinderAI");
   return (
     <Popover
       placement="bottomLeft"
@@ -74,7 +74,7 @@ export default function AiSearchResultAdminNew({
   competitors,
   keywords,
 }: AiSearchResultProps) {
-  const t = useTranslations("global");
+  const t = useTranslations("LinkfinderAI");
   const lang = useLocale();
   const { darkMode } = useTheme();
 
@@ -143,7 +143,7 @@ export default function AiSearchResultAdminNew({
           <div className="space-y-8">
             <div className="transition-common h-full bg-white dark:bg-[#FFFFFF0D] border border-[#E5E7EB] dark:border-[#FFFFFF1A] rounded-[12px]">
               <div className="py-[24px] px-[24px] text-14 font-bold flex items-center text-content">
-                {t("Overview")}
+                {t("overview")}
               </div>
 
               <div className="grid grid-cols-2 gap-[24px] pb-[24px] px-[24px]">
@@ -180,13 +180,13 @@ export default function AiSearchResultAdminNew({
                         content={
                           <div className="w-[300px] text-12 leading-18 normal-case">
                             <div className="font-normal">
-                              {t("LINKFINER_DR_TOOLTIP")}
+                              {t("linkfinerDrTooltip")}
                             </div>
                           </div>
                         }
                       >
                         <div className="flex items-center gap-1 max-w-fit">
-                          {t("DR")}
+                          {t("dr")}
                           <QuestionMarkCircleIcon
                             className="w-[14px] h-[14px] stroke-[#6B6B6C]"
                             strokeWidth={2.5}
@@ -208,13 +208,13 @@ export default function AiSearchResultAdminNew({
                         content={
                           <div className="w-[300px] text-12 leading-18 normal-case">
                             <div className="font-normal">
-                              {t("LINKFINER_RD_TOOLTIP")}
+                              {t("linkfinerRdTooltip")}
                             </div>
                           </div>
                         }
                       >
                         <div className="flex items-center gap-1 max-w-fit">
-                          {t("RD")}
+                          {t("rd")}
                           <QuestionMarkCircleIcon
                             className="w-[14px] h-[14px] stroke-[#6B6B6C]"
                             strokeWidth={2.5}
@@ -234,13 +234,13 @@ export default function AiSearchResultAdminNew({
                         content={
                           <div className="w-[300px] text-12 leading-18 normal-case">
                             <div className="font-normal">
-                              {t("LINKFINER_LD_TOOLTIP")}
+                              {t("linkfinerLdTooltip")}
                             </div>
                           </div>
                         }
                       >
                         <div className="flex items-center gap-1 max-w-fit">
-                          {t("LD")}
+                          {t("ld")}
                           <QuestionMarkCircleIcon
                             className="w-[14px] h-[14px] stroke-[#6B6B6C]"
                             strokeWidth={2.5}
@@ -266,13 +266,13 @@ export default function AiSearchResultAdminNew({
                         content={
                           <div className="w-[300px] text-12 leading-18 normal-case">
                             <div className="font-normal">
-                              {t("LINKFINER_RL_TOOLTIP")}
+                              {t("linkfinerRlTooltip")}
                             </div>
                           </div>
                         }
                       >
                         <div className="flex items-center gap-1 max-w-fit">
-                          {t("R/L")}
+                          {t("rL")}
                           <QuestionMarkCircleIcon
                             className="w-[14px] h-[14px] stroke-[#6B6B6C]"
                             strokeWidth={2.5}
@@ -298,7 +298,7 @@ export default function AiSearchResultAdminNew({
                         }
                       >
                         <div className="flex items-center gap-1 max-w-fit">
-                          {t("DA")}
+                          {t("da")}
                           <QuestionMarkCircleIcon
                             className="w-[14px] h-[14px] stroke-[#6B6B6C]"
                             strokeWidth={2.5}
@@ -324,7 +324,7 @@ export default function AiSearchResultAdminNew({
                         }
                       >
                         <div className="flex items-center gap-1 max-w-fit">
-                          {t("SPS")}
+                          {t("sps")}
                           <QuestionMarkCircleIcon
                             className="w-[14px] h-[14px] stroke-[#6B6B6C]"
                             strokeWidth={2.5}
@@ -344,13 +344,13 @@ export default function AiSearchResultAdminNew({
                         content={
                           <div className="w-[300px] text-12 leading-18 normal-case">
                             <div className="font-normal">
-                              {t("LINKFINER_SI_TOOLTIP")}
+                              {t("linkfinerSiTooltip")}
                             </div>
                           </div>
                         }
                       >
                         <div className="flex items-center gap-1 max-w-fit">
-                          {t("SI")}
+                          {t("si")}
                           <QuestionMarkCircleIcon
                             className="w-[14px] h-[14px] stroke-[#6B6B6C]"
                             strokeWidth={2.5}
@@ -373,7 +373,7 @@ export default function AiSearchResultAdminNew({
                         content={
                           <div className="w-[300px] text-12 leading-18 normal-case">
                             <div className="font-normal">
-                              {t("LINKFINER_TRAFFIC_TOOLTIP")}
+                              {t("linkfinerTrafficTooltip")}
                             </div>
                           </div>
                         }
@@ -411,7 +411,7 @@ export default function AiSearchResultAdminNew({
 
                   <div className="space-y-1">
                     <div className="text-14 leading-24 font-bold text-content">
-                      {t("Categories")}
+                      {t("categories")}
                     </div>
                     <div className="flex flex-wrap gap-[8px]">
                       {searchData?.TARGET_CATEGORIES?.split(", ").map((c) => (
@@ -444,7 +444,7 @@ export default function AiSearchResultAdminNew({
 
         <div className="transition-common flex-1 bg-white dark:bg-[#FFFFFF0D] border border-[#E5E7EB] dark:border-[#FFFFFF1A] rounded-[12px]">
           <div className="py-[24px] px-[24px] text-14 font-bold flex items-center text-content">
-            {t("Keyword Rankings")}
+            {t("keywordRankings")}
           </div>
 
           {/* Keyword Toggle Buttons */}
@@ -498,15 +498,15 @@ export default function AiSearchResultAdminNew({
                     {activeKeywordData.PROJECT_RANK || "-"}
                   </div>
                   <div className="mt-[4px] text-14 text-content dark:text-white text-opacity-50 leading-24">
-                    {t("Current Position")}
+                    {t("currentPosition")}
                   </div>
                 </div>
                 <div className="text-[9px] text-content dark:text-white text-opacity-50 absolute left-0 -bottom-[20px] w-full flex items-center justify-between">
                   <div>
-                    {t("30th")} {t("Position")}
+                    {t("thirtieth")} {t("position")}
                   </div>
                   <div>
-                    {t("1st")} {t("Position")}
+                    {t("first")} {t("position")}
                   </div>
                 </div>
               </div>
@@ -561,15 +561,15 @@ export default function AiSearchResultAdminNew({
                     </div>
                   </div>
                   <div className="mt-[4px] text-14 text-content dark:text-white text-opacity-50 leading-24">
-                    {t("Target Position")}
+                    {t("targetPosition")}
                   </div>
                 </div>
                 <div className="text-[9px] text-content dark:text-white text-opacity-50 absolute left-0 -bottom-[20px] w-full flex items-center justify-between">
                   <div>
-                    {t("30th")} {t("Position")}
+                    {t("thirtieth")} {t("position")}
                   </div>
                   <div>
-                    {t("1st")} {t("Position")}
+                    {t("first")} {t("position")}
                   </div>
                 </div>
               </div>

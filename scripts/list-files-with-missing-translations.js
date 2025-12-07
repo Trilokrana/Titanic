@@ -199,12 +199,14 @@ function listFilesWithMissingTranslations() {
     }
   });
 
-  console.log("=".repeat(80));
-  console.log(
+  // Build output lines
+  const outputLines = [];
+  outputLines.push("=".repeat(80));
+  outputLines.push(
     `📄 FILES WITH MISSING TRANSLATIONS (${filesWithMissing.size} files)`
   );
-  console.log("=".repeat(80));
-  console.log();
+  outputLines.push("=".repeat(80));
+  outputLines.push("");
 
   // Sort by number of missing keys (descending)
   const sortedFiles = Array.from(filesWithMissing.entries()).sort(
@@ -213,14 +215,24 @@ function listFilesWithMissingTranslations() {
 
   sortedFiles.forEach(([filePath, missingKeys]) => {
     const relPath = path.relative(process.cwd(), filePath);
-    console.log(`📄 ${relPath}`);
-    console.log(`   ${missingKeys.length} missing translation(s)`);
-    console.log();
+    outputLines.push(`📄 ${relPath}`);
+    outputLines.push(`   ${missingKeys.length} missing translation(s)`);
+    outputLines.push("");
   });
 
-  console.log("=".repeat(80));
-  console.log(`Total: ${sortedFiles.length} files with missing translations`);
-  console.log("=".repeat(80));
+  outputLines.push("=".repeat(80));
+  outputLines.push(
+    `Total: ${sortedFiles.length} files with missing translations`
+  );
+  outputLines.push("=".repeat(80));
+
+  // Write to console
+  outputLines.forEach((line) => console.log(line));
+
+  // Write to file
+  const outputPath = path.join(process.cwd(), "missing-translations.txt");
+  fs.writeFileSync(outputPath, outputLines.join("\n"), "utf-8");
+  console.log(`\n✅ Report saved to: ${outputPath}`);
 }
 
 try {

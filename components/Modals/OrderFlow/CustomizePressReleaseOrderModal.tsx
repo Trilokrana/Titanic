@@ -1,30 +1,39 @@
-import { OrdersColorfulIcon, XIcon } from "@/components/Icons"
-import Axios from "@/utils/axios"
-import supabase from "@/utils/supabase"
-import { ModalProps } from "flowbite-react"
-import { ErrorMessage, Field, Form, Formik } from "formik"
-import { useLocale, useTranslations } from "next-intl"
-import { useEffect, useRef, useState } from "react"
-import FormButton from "../../Customized/FormButton"
+import { OrdersColorfulIcon, XIcon } from "@/components/Icons";
+import Axios from "@/utils/axios";
+import supabase from "@/utils/supabase";
+import { ModalProps } from "flowbite-react";
+import { ErrorMessage, Field, Form, Formik } from "formik";
+import { useLocale, useTranslations } from "next-intl";
+import { useEffect, useRef, useState } from "react";
+import FormButton from "../../Customized/FormButton";
 
-import InputSelect from "@/components/Customized/InputSelect"
-import { Countries } from "@/data/countries"
-import { CustomizePressReleaseOrderSchema } from "@/schema/order"
-import { IPressReleaseOrder } from "@/types/press-release"
-import { Button, Checkbox, Select, Steps, Upload, UploadFile, UploadProps, message } from "antd"
+import InputSelect from "@/components/Customized/InputSelect";
+import { Countries } from "@/data/countries";
+import { CustomizePressReleaseOrderSchema } from "@/schema/order";
+import { IPressReleaseOrder } from "@/types/press-release";
+import {
+  Button,
+  Checkbox,
+  Select,
+  Steps,
+  Upload,
+  UploadFile,
+  UploadProps,
+  message,
+} from "antd";
 import { cn } from "@/utils/cn";
-import styled from "styled-components"
-import DrawerModal from "../Others/DrawerModal"
-import { PR_LANGUAGE, PR_TOPICS, PR_TYPES } from "@/data/press-release"
-import { a2a_compare, extractKeys } from "@/utils/functions"
-const { Dragger } = Upload
+import styled from "styled-components";
+import DrawerModal from "../Others/DrawerModal";
+import { PR_LANGUAGE, PR_TOPICS, PR_TYPES } from "@/data/press-release";
+import { a2a_compare, extractKeys } from "@/utils/functions";
+const { Dragger } = Upload;
 
 const CustomDragger = styled(Dragger)`
   & .ant-upload {
     border: none !important;
     background: none !important;
   }
-`
+`;
 
 const FIELDS = {
   STEP1: [
@@ -36,7 +45,7 @@ const FIELDS = {
     "TITLE",
     "YOUTUBE_VIDEO",
     "NOTES",
-    "FILES"
+    "FILES",
   ],
   STEP2: [
     "COMPANY_NAME",
@@ -48,13 +57,13 @@ const FIELDS = {
     "COMPANY_POSTAL_CODE",
     "COMPANY_EMAIL",
     "COMPANY_WEBSITE",
-    "COMPANY_DESCRIPTION"
-  ]
-}
+    "COMPANY_DESCRIPTION",
+  ],
+};
 
 interface CustomizePressReleaseOrderModalProps extends ModalProps {
-  order: IPressReleaseOrder
-  onCustomizeComplete: (updatedOrder: IPressReleaseOrder) => void
+  order: IPressReleaseOrder;
+  onCustomizeComplete: (updatedOrder: IPressReleaseOrder) => void;
 }
 
 export default function CustomizePressReleaseOrderModal({
@@ -62,14 +71,14 @@ export default function CustomizePressReleaseOrderModal({
   onCustomizeComplete,
   ...props
 }: CustomizePressReleaseOrderModalProps) {
-  const t = useTranslations("global")
-  const locale = useLocale()
-  const [files, setFiles] = useState<UploadFile[]>([] as UploadFile[])
+  const t = useTranslations("CustomizePressReleaseOrder");
+  const locale = useLocale();
+  const [files, setFiles] = useState<UploadFile[]>([] as UploadFile[]);
 
-  const [sameAsCompany, setSameAsCompany] = useState(false)
-  const [step, setStep] = useState(1)
+  const [sameAsCompany, setSameAsCompany] = useState(false);
+  const [step, setStep] = useState(1);
 
-  const formikRef = useRef<any>(null)
+  const formikRef = useRef<any>(null);
 
   const UploadInputProps = (callback: (v: any) => void) => {
     let props: UploadProps = {
@@ -78,135 +87,142 @@ export default function CustomizePressReleaseOrderModal({
       accept: ".jpg,.png,.jpeg,.webp",
       // Limit file size to 10MB
       beforeUpload(file) {
-        const isLt10MB = file.size / 1024 / 1024 < 10
+        const isLt10MB = file.size / 1024 / 1024 < 10;
         if (!isLt10MB) {
-          message.error("File must be smaller than 10MB!")
+          message.error("File must be smaller than 10MB!");
         }
-        return isLt10MB || Upload.LIST_IGNORE // Prevent upload if file is too large
+        return isLt10MB || Upload.LIST_IGNORE; // Prevent upload if file is too large
       },
       // @ts-ignore
       customRequest: ({ onSuccess }) => onSuccess("ok"),
       onChange(info) {
-        const { status } = info.file
+        const { status } = info.file;
         if (status === "done") {
           // @ts-ignore
-          setFiles(info.fileList)
-          callback(info.fileList)
+          setFiles(info.fileList);
+          callback(info.fileList);
         }
       },
       onDrop(e) {
         // @ts-ignore
-        setFiles(e.dataTransfer.files)
-        callback(e.dataTransfer.files)
+        setFiles(e.dataTransfer.files);
+        callback(e.dataTransfer.files);
       },
       onRemove(e) {
         setFiles((curr) => {
-          curr = curr.filter((i) => i.uid !== e.uid)
-          callback(curr.length ? curr : null)
-          return [...curr]
-        })
-      }
-    }
-    return props
-  }
+          curr = curr.filter((i) => i.uid !== e.uid);
+          callback(curr.length ? curr : null);
+          return [...curr];
+        });
+      },
+    };
+    return props;
+  };
 
   const handleUploadFiles = async () => {
-    let publicUrls: string[] = []
+    let publicUrls: string[] = [];
 
     if (files.length) {
       for (let i = 0; i < files.length; i++) {
-        const file = files[i]?.originFileObj
+        const file = files[i]?.originFileObj;
 
         if (!!file) {
-          let extenstion = file.name.split(".").reverse()[0]
+          let extenstion = file.name.split(".").reverse()[0];
 
           const { data, error } = await supabase.storage
             .from("orders")
             // @ts-ignore
             .upload(`contents/${order.ID}-${i + 1}.${extenstion}`, file, {
               cacheControl: "3600",
-              upsert: true
-            })
+              upsert: true,
+            });
 
           if (!!error) {
-            console.log(error)
-            message.error(`${t("UPLOAD_FAILED")}`)
-            break
+            console.log(error);
+            message.error(`${t("uploadFailed")}`);
+            break;
           }
 
-          let publicUrl = supabase.storage.from("orders").getPublicUrl(data.path)
+          let publicUrl = supabase.storage
+            .from("orders")
+            .getPublicUrl(data.path);
 
-          publicUrls.push(publicUrl.data.publicUrl)
+          publicUrls.push(publicUrl.data.publicUrl);
         }
       }
 
-      message.success(`${t("FILES_UPLOADED")}`)
+      message.success(`${t("filesUploaded")}`);
     }
 
-    return publicUrls
-  }
+    return publicUrls;
+  };
 
   const handleSubmit = async (
     { A_DDITIONAL_INFORMATION, FILES, UPLOAD_FILE, dial_code, ...values }: any,
     { resetForm }: any
   ) => {
-    let _FILES = await handleUploadFiles()
+    let _FILES = await handleUploadFiles();
 
     let dataToSend: IPressReleaseOrder = {
       lang: locale,
       ORDER_ID: order.ID,
       ...values,
       STATUS: "CUSTOMIZED",
-      IMAGE: _FILES?.length ? _FILES[0] : null
-    }
+      IMAGE: _FILES?.length ? _FILES[0] : null,
+    };
 
-    let respOrder = await Axios.post("/api/v2/press-release/customize", dataToSend).then(
-      (res) => res.data
-    )
+    let respOrder = await Axios.post(
+      "/api/v2/press-release/customize",
+      dataToSend
+    ).then((res) => res.data);
 
     if (!!!respOrder?.ID) {
-      return message.error(t("SOMETHING_WRONG"))
+      return message.error(t("somethingWrong"));
     } else {
-      resetForm()
-      onCustomizeComplete(respOrder)
-      message.success(`${t("ORDER_CUSTOMIZED")}`)
+      resetForm();
+      onCustomizeComplete(respOrder);
+      message.success(`${t("orderCustomized")}`);
     }
-  }
+  };
 
   const handleNext = async () => {
-    let errors = await formikRef?.current?.validateForm()
+    let errors = await formikRef?.current?.validateForm();
 
     if (step == 1) {
-      let filteredErrors = extractKeys(errors, FIELDS.STEP1)
-      console.log(filteredErrors)
+      let filteredErrors = extractKeys(errors, FIELDS.STEP1);
+      console.log(filteredErrors);
       if (Object.keys(filteredErrors)?.length) {
-        formikRef?.current?.setErrors(filteredErrors)
+        formikRef?.current?.setErrors(filteredErrors);
         return formikRef?.current?.setTouched(
-          Object.fromEntries(Object.keys(filteredErrors).map((key) => [key, true]))
-        )
+          Object.fromEntries(
+            Object.keys(filteredErrors).map((key) => [key, true])
+          )
+        );
       } else {
-        return setStep(2)
+        return setStep(2);
       }
     }
 
     if (step == 2) {
-      let filteredErrors = extractKeys(errors, FIELDS.STEP2)
+      let filteredErrors = extractKeys(errors, FIELDS.STEP2);
       if (Object.keys(filteredErrors)?.length) {
-        formikRef?.current?.setErrors(filteredErrors)
+        formikRef?.current?.setErrors(filteredErrors);
         return formikRef?.current?.setTouched(
-          Object.fromEntries(Object.keys(filteredErrors).map((key) => [key, true]))
-        )
+          Object.fromEntries(
+            Object.keys(filteredErrors).map((key) => [key, true])
+          )
+        );
       } else {
-        return setStep(3)
+        return setStep(3);
       }
     }
 
-    setStep((step) => step + 1)
-  }
+    setStep((step) => step + 1);
+  };
 
   useEffect(() => {
-    console.log(formikRef?.current?.errors)
-  }, [formikRef?.current?.errors])
+    console.log(formikRef?.current?.errors);
+  }, [formikRef?.current?.errors]);
 
   return (
     <DrawerModal open={props.show} onClose={props.onClose}>
@@ -215,12 +231,13 @@ export default function CustomizePressReleaseOrderModal({
           <OrdersColorfulIcon className="h-[40px] w-[40px]" />
 
           <div className="text-content ml-5 flex-1 font-semibold">
-            <div className="text-20 leading-[30px]">{t("Customize Order")}</div>
+            <div className="text-20 leading-[30px]">{t("title")}</div>
           </div>
 
           <button
             onClick={props.onClose}
-            className="text-content text-16 bg-secondary flex h-[32px] w-[32px] items-center justify-center rounded-md font-medium hover:opacity-70">
+            className="text-content text-16 bg-secondary flex h-[32px] w-[32px] items-center justify-center rounded-md font-medium hover:opacity-70"
+          >
             <XIcon className="text-primary h-[16px] w-[16px]" />
           </button>
         </header>
@@ -230,13 +247,13 @@ export default function CustomizePressReleaseOrderModal({
         <Steps
           current={step - 1}
           onChange={(_step) => {
-            setStep(_step + 1)
+            setStep(_step + 1);
           }}
           className="mt-8 mb-4"
           items={[
-            { title: t("Information") },
-            { title: t("Company Details") },
-            { title: t("Press Contact") }
+            { title: t("information") },
+            { title: t("companyDetails") },
+            { title: t("pressContact") },
           ]}
         />
 
@@ -244,20 +261,21 @@ export default function CustomizePressReleaseOrderModal({
           innerRef={formikRef}
           initialValues={{
             ...order,
-            FILES: null
+            FILES: null,
           }}
           validationSchema={CustomizePressReleaseOrderSchema}
-          onSubmit={handleSubmit}>
+          onSubmit={handleSubmit}
+        >
           {({ values, errors, isSubmitting, setFieldValue }) => (
             <Form>
               <div className={cn({ hidden: step != 1 })}>
-                <NormalField name="LINK_TARGET" label={t("Link target")} />
-                <NormalField name="ANCHOR_TEXT" label={t("Anchor text")} />
+                <NormalField name="LINK_TARGET" label={t("linkTarget")} />
+                <NormalField name="ANCHOR_TEXT" label={t("anchorText")} />
                 <NormalField
                   isSelect
                   setFieldValue={setFieldValue}
                   name="LANGUAGE"
-                  label={t("Language")}
+                  label={t("language")}
                   options={PR_LANGUAGE}
                 />
                 <NormalField
@@ -271,25 +289,28 @@ export default function CustomizePressReleaseOrderModal({
                   isSelect
                   setFieldValue={setFieldValue}
                   name="TYPE"
-                  label={t("PR Type")}
+                  label={t("prType")}
                   options={PR_TYPES}
                 />
                 <NormalField name="TITLE" label={t("Detailed Topic")} />
                 <NormalField
                   name="YOUTUBE_VIDEO"
                   isRequired={false}
-                  label={t("YouTube Video Link (optional)")}
+                  label={t("youtubeVideoLink")}
                 />
                 <NormalField
                   isTextarea
                   name="NOTES"
                   isRequired={false}
-                  label={t("Notes") + " (optional)"}
+                  label={t("notes") + " (optional)"}
                 />
 
                 <div className="mt-5">
                   <div className="mb-1.5 block">
-                    <label htmlFor="FILES" className="text-14 leading-20 font-medium text-gray-700">
+                    <label
+                      htmlFor="FILES"
+                      className="text-14 leading-20 font-medium text-gray-700"
+                    >
                       {t("Image")}*
                     </label>
                   </div>
@@ -297,17 +318,24 @@ export default function CustomizePressReleaseOrderModal({
                     {...UploadInputProps((v) => setFieldValue("FILES", v))}
                     name="FILES"
                     multiple={false}
-                    className="flex min-h-[125px] flex-col items-center justify-center rounded-lg border border-gray-200 px-[24px] py-[16px]">
+                    className="flex min-h-[125px] flex-col items-center justify-center rounded-lg border border-gray-200 px-[24px] py-[16px]"
+                  >
                     <>
                       <div className="text-14 text-content">
-                        <span className="text-primary font-medium">{t("Select Image")}</span>{" "}
-                        {t("or drop here")}
+                        <span className="text-primary font-medium">
+                          {t("selectImage")}
+                        </span>{" "}
+                        {t("orDropHere")}
                       </div>
-                      <div className="text-14 text-content">WEBP, JPG or PNG</div>
+                      <div className="text-14 text-content">
+                        WEBP, JPG or PNG
+                      </div>
                     </>
                   </CustomDragger>
                   <ErrorMessage
-                    render={(m) => <div className="text-14 p-1 text-red-500">{t(m)}</div>}
+                    render={(m) => (
+                      <div className="text-14 p-1 text-red-500">{t(m)}</div>
+                    )}
                     name="FILES"
                     component="div"
                     className="text-14 p-1 text-red-500"
@@ -325,8 +353,9 @@ export default function CustomizePressReleaseOrderModal({
                   <div className="mb-1.5 block">
                     <label
                       htmlFor="COMPANY_COUNTRY"
-                      className="text-14 font-semibold text-gray-700">
-                      {t("Country")}*
+                      className="text-14 font-semibold text-gray-700"
+                    >
+                      {t("country")}*
                     </label>
                   </div>
                   <Field
@@ -334,18 +363,23 @@ export default function CustomizePressReleaseOrderModal({
                     bordered={false}
                     optionFilterProp="children"
                     filterOption={(input: string, option: any) => {
-                      return (option?.value ?? "").toLowerCase().includes(input.toLowerCase())
+                      return (option?.value ?? "")
+                        .toLowerCase()
+                        .includes(input.toLowerCase());
                     }}
                     as={InputSelect}
                     id="COMPANY_COUNTRY"
                     type="text"
                     name="COMPANY_COUNTRY"
-                    placeholder={t("Country")}
+                    placeholder={t("country")}
                     className="text-14 w-full max-w-full rounded-lg border-gray-300 pl-4 shadow-none focus:border-gray-500"
                     onChange={(val: any) => {
-                      setFieldValue("COMPANY_COUNTRY", val)
-                    }}>
-                    <Select.Option value="">{t("Choose country")}</Select.Option>
+                      setFieldValue("COMPANY_COUNTRY", val);
+                    }}
+                  >
+                    <Select.Option value="">
+                      {t("Choose country")}
+                    </Select.Option>
                     {Countries.map((c, i) => (
                       <Select.Option key={i} value={c.country_name}>
                         {c.country_name}
@@ -353,22 +387,27 @@ export default function CustomizePressReleaseOrderModal({
                     ))}
                   </Field>
                   <ErrorMessage
-                    render={(m) => <div className="text-14 p-1 text-red-500">{t(m)}</div>}
+                    render={(m) => (
+                      <div className="text-14 p-1 text-red-500">{t(m)}</div>
+                    )}
                     name="COMPANY_COUNTRY"
                     component="div"
                     className="text-14 p-1 text-red-500"
                   />
                 </div>
                 <div className="grid grid-cols-2 gap-5">
-                  <NormalField name="COMPANY_CITY" label={t("City")} />
-                  <NormalField name="COMPANY_POSTAL_CODE" label={t("Postal code")} />
+                  <NormalField name="COMPANY_CITY" label={t("city")} />
+                  <NormalField
+                    name="COMPANY_POSTAL_CODE"
+                    label={t("postalCode")}
+                  />
                 </div>
-                <NormalField name="COMPANY_EMAIL" label={t("Email")} />
-                <NormalField name="COMPANY_WEBSITE" label={t("Website")} />
+                <NormalField name="COMPANY_EMAIL" label={t("email")} />
+                <NormalField name="COMPANY_WEBSITE" label={t("website")} />
                 <NormalField
                   isTextarea
                   name="COMPANY_DESCRIPTION"
-                  label={t("Company Description")}
+                  label={t("companyDescription")}
                 />
               </div>
               <div className={cn({ hidden: step != 3 })}>
@@ -377,30 +416,53 @@ export default function CustomizePressReleaseOrderModal({
                   checked={sameAsCompany}
                   onChange={(e) => {
                     if (e.target.checked) {
-                      setFieldValue("PC_COMPANY", values.COMPANY_NAME)
-                      setFieldValue("PC_FNAME", values.COMPANY_FNAME)
-                      setFieldValue("PC_LNAME", values.COMPANY_LNAME)
-                      setFieldValue("PC_ADDRESS", values.COMPANY_ADDRESS)
-                      setFieldValue("PC_CITY", values.COMPANY_CITY)
-                      setFieldValue("PC_COUNTRY", values.COMPANY_COUNTRY)
-                      setFieldValue("PC_POSTAL_CODE", values.COMPANY_POSTAL_CODE)
-                      setFieldValue("PC_EMAIL", values.COMPANY_EMAIL)
+                      setFieldValue("PC_COMPANY", values.COMPANY_NAME);
+                      setFieldValue("PC_FNAME", values.COMPANY_FNAME);
+                      setFieldValue("PC_LNAME", values.COMPANY_LNAME);
+                      setFieldValue("PC_ADDRESS", values.COMPANY_ADDRESS);
+                      setFieldValue("PC_CITY", values.COMPANY_CITY);
+                      setFieldValue("PC_COUNTRY", values.COMPANY_COUNTRY);
+                      setFieldValue(
+                        "PC_POSTAL_CODE",
+                        values.COMPANY_POSTAL_CODE
+                      );
+                      setFieldValue("PC_EMAIL", values.COMPANY_EMAIL);
                     }
-                    setSameAsCompany(e.target.checked)
-                  }}>
-                  {t("Same as Company")}
+                    setSameAsCompany(e.target.checked);
+                  }}
+                >
+                  {t("sameAsCompany")}
                 </Checkbox>
 
-                <NormalField disabled={sameAsCompany} name="PC_COMPANY" label={t("Company")} />
+                <NormalField
+                  disabled={sameAsCompany}
+                  name="PC_COMPANY"
+                  label={t("company")}
+                />
                 <div className="grid grid-cols-2 gap-5">
-                  <NormalField disabled={sameAsCompany} name="PC_FNAME" label={t("First Name")} />
-                  <NormalField disabled={sameAsCompany} name="PC_LNAME" label={t("Last Name")} />
+                  <NormalField
+                    disabled={sameAsCompany}
+                    name="PC_FNAME"
+                    label={t("firstNameCapital")}
+                  />
+                  <NormalField
+                    disabled={sameAsCompany}
+                    name="PC_LNAME"
+                    label={t("lastNameCapital")}
+                  />
                 </div>
-                <NormalField disabled={sameAsCompany} name="PC_ADDRESS" label={t("Address")} />
+                <NormalField
+                  disabled={sameAsCompany}
+                  name="PC_ADDRESS"
+                  label={t("address")}
+                />
                 <div className="mt-5">
                   <div className="mb-1.5 block">
-                    <label htmlFor="PC_COUNTRY" className="text-14 font-semibold text-gray-700">
-                      {t("Country")}*
+                    <label
+                      htmlFor="PC_COUNTRY"
+                      className="text-14 font-semibold text-gray-700"
+                    >
+                      {t("country")}*
                     </label>
                   </div>
                   <Field
@@ -408,19 +470,24 @@ export default function CustomizePressReleaseOrderModal({
                     bordered={false}
                     optionFilterProp="children"
                     filterOption={(input: string, option: any) => {
-                      return (option?.value ?? "").toLowerCase().includes(input.toLowerCase())
+                      return (option?.value ?? "")
+                        .toLowerCase()
+                        .includes(input.toLowerCase());
                     }}
                     as={InputSelect}
                     id="PC_COUNTRY"
                     type="text"
                     disabled={sameAsCompany}
                     name="PC_COUNTRY"
-                    placeholder={t("Country")}
+                    placeholder={t("country")}
                     className="text-14 w-full max-w-full rounded-lg border-gray-300 pl-4 shadow-none focus:border-gray-500"
                     onChange={(val: any) => {
-                      setFieldValue("PC_COUNTRY", val)
-                    }}>
-                    <Select.Option value="">{t("Choose country")}</Select.Option>
+                      setFieldValue("PC_COUNTRY", val);
+                    }}
+                  >
+                    <Select.Option value="">
+                      {t("Choose country")}
+                    </Select.Option>
                     {Countries.map((c, i) => (
                       <Select.Option key={i} value={c.country_name}>
                         {c.country_name}
@@ -428,21 +495,31 @@ export default function CustomizePressReleaseOrderModal({
                     ))}
                   </Field>
                   <ErrorMessage
-                    render={(m) => <div className="text-14 p-1 text-red-500">{t(m)}</div>}
+                    render={(m) => (
+                      <div className="text-14 p-1 text-red-500">{t(m)}</div>
+                    )}
                     name="PC_COUNTRY"
                     component="div"
                     className="text-14 p-1 text-red-500"
                   />
                 </div>
                 <div className="grid grid-cols-2 gap-5">
-                  <NormalField disabled={sameAsCompany} name="PC_CITY" label={t("City")} />
+                  <NormalField
+                    disabled={sameAsCompany}
+                    name="PC_CITY"
+                    label={t("city")}
+                  />
                   <NormalField
                     disabled={sameAsCompany}
                     name="PC_POSTAL_CODE"
-                    label={t("Postal Code")}
+                    label={t("postalCodeCapital")}
                   />
                 </div>
-                <NormalField disabled={sameAsCompany} name="PC_EMAIL" label={t("Email")} />
+                <NormalField
+                  disabled={sameAsCompany}
+                  name="PC_EMAIL"
+                  label={t("email")}
+                />
               </div>
 
               <div className="mt-5 grid w-full grid-cols-2 gap-3">
@@ -451,7 +528,8 @@ export default function CustomizePressReleaseOrderModal({
                     type="button"
                     disabled={isSubmitting}
                     onClick={props.onClose}
-                    className="bg-secondary h-[40px] min-h-[40px] w-full flex-1 rounded-md text-[15px] font-normal text-[#667085] hover:opacity-70">
+                    className="bg-secondary h-[40px] min-h-[40px] w-full flex-1 rounded-md text-[15px] font-normal text-[#667085] hover:opacity-70"
+                  >
                     {t("Cancel")}
                   </button>
                 ) : (
@@ -459,8 +537,9 @@ export default function CustomizePressReleaseOrderModal({
                     type="button"
                     disabled={isSubmitting}
                     onClick={() => setStep((step) => step - 1)}
-                    className="bg-secondary h-[40px] min-h-[40px] w-full flex-1 rounded-md text-[15px] font-normal text-[#667085] hover:opacity-70">
-                    {t("Back")}
+                    className="bg-secondary h-[40px] min-h-[40px] w-full flex-1 rounded-md text-[15px] font-normal text-[#667085] hover:opacity-70"
+                  >
+                    {t("back")}
                   </button>
                 )}
 
@@ -468,7 +547,8 @@ export default function CustomizePressReleaseOrderModal({
                   <FormButton
                     type="submit"
                     className="h-[40px] min-h-[40px] w-full flex-1 rounded-md bg-[#4BC34B] text-[15px] font-semibold text-white hover:opacity-70"
-                    loading={isSubmitting}>
+                    loading={isSubmitting}
+                  >
                     {t("Send now!")}
                   </FormButton>
                 ) : (
@@ -476,8 +556,9 @@ export default function CustomizePressReleaseOrderModal({
                     type="button"
                     disabled={isSubmitting}
                     onClick={handleNext}
-                    className="bg-primary h-[40px] min-h-[40px] w-full flex-1 rounded-md text-[15px] font-normal text-white hover:opacity-70">
-                    {t("Next")}
+                    className="bg-primary h-[40px] min-h-[40px] w-full flex-1 rounded-md text-[15px] font-normal text-white hover:opacity-70"
+                  >
+                    {t("next")}
                   </button>
                 )}
               </div>
@@ -486,7 +567,7 @@ export default function CustomizePressReleaseOrderModal({
         </Formik>
       </article>
     </DrawerModal>
-  )
+  );
 }
 
 const NormalField = ({
@@ -498,9 +579,9 @@ const NormalField = ({
   disabled = false,
   isRequired = true,
   options,
-  setFieldValue
+  setFieldValue,
 }: any) => {
-  const t = useTranslations("Dashboard")
+  const t = useTranslations("CustomizePressReleaseOrder");
 
   if (isSelect && options?.length) {
     return (
@@ -522,9 +603,10 @@ const NormalField = ({
           placeholder={t(label)}
           className="text-14 w-full max-w-full rounded-lg border-gray-300 pl-4 shadow-none focus:border-gray-500"
           onChange={(val: any) => {
-            setFieldValue(name, val)
-          }}>
-          <Select.Option value="">{t("Choose")}</Select.Option>
+            setFieldValue(name, val);
+          }}
+        >
+          <Select.Option value="">{t("choose")}</Select.Option>
           {options.map((c: any, i: any) => (
             <Select.Option key={i} value={c}>
               {c}
@@ -538,13 +620,16 @@ const NormalField = ({
           className="text-14 p-1 text-red-500"
         />
       </div>
-    )
+    );
   }
 
   return (
     <div className={className ?? "mt-5"}>
       <div className="mb-1.5 block">
-        <label htmlFor={name} className="text-14 leading-20 font-medium text-gray-700">
+        <label
+          htmlFor={name}
+          className="text-14 leading-20 font-medium text-gray-700"
+        >
           {t(label)}
           {isRequired ? "*" : ""}
         </label>
@@ -576,5 +661,5 @@ const NormalField = ({
         className="text-14 p-1 text-red-500"
       />
     </div>
-  )
-}
+  );
+};
