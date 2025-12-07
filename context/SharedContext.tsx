@@ -21,8 +21,8 @@ export type SharedContextType = {
   refreshCustomer: () => void;
 
   // manage global darkmode state
-  darkMode: boolean;
-  setDarkMode: (on: boolean) => void;
+  // darkMode: boolean;
+  // setDarkMode: (on: boolean) => void;
 
   // manage global customer's order activities state
   activities: IActivityLog[];
@@ -39,7 +39,7 @@ export type SharedContextType = {
   updateCart: (
     action: "ADD" | "REMOVE" | "UPDATE",
     items: ICartUpdateItem[],
-    qty?: number,
+    qty?: number
   ) => void;
 
   //   Update "Redeem balance" option in user's cart
@@ -66,8 +66,8 @@ export type SharedContextType = {
 };
 
 export const SharedContext = createContext<SharedContextType>({
-  darkMode: false,
-  setDarkMode: (on) => console.warn("no user provider"),
+  // darkMode: false,
+  // setDarkMode: (on) => console.warn("no user provider"),
   user: {} as IUserSession,
   setUser: (user) => console.warn("no customer provider"),
   customer: {} as ICustomer,

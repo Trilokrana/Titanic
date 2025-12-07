@@ -28,6 +28,7 @@ export const routes = {
     "/advertorial",
     "/billing",
     "/notifications",
+    "/community-mentions",
   ],
   admin: [
     "/admin/dashboard",
@@ -64,6 +65,7 @@ export const routes = {
     "/press-release",
     "/settings",
     "/support",
+    "/community-mentions",
     // -------------
   ],
   verify: [

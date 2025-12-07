@@ -27,6 +27,7 @@ import styled from "styled-components";
 import parse from "html-react-parser";
 import Show from "@/components/Others/Show";
 import { useShared } from "@/context/SharedContext";
+import { useTheme } from "@/components/theme-provider";
 
 const StatFiltersConfigs = [
   {
@@ -182,7 +183,8 @@ export default function LinkfinderPresetModal({
   ...props
 }: LinkfinderPresetModal) {
   const t = useTranslations("Dashboard");
-  const { darkMode } = useShared();
+  const { themeKey } = useTheme();
+  const darkMode = themeKey === "dark";
 
   const [tab, setTab] = useState("FILTERS");
   const [loadingPresets, setLoadingPresets] = useState(false);
@@ -410,8 +412,8 @@ export default function LinkfinderPresetModal({
       <div className="text-content text-14 mt-[14px] leading-20 dark:text-[#c2c2c2]">
         {parse(
           t(
-            "Presets let you quickly apply saved filters and sorting. Choose from your saved presets or save the current setup for future use.",
-          ),
+            "Presets let you quickly apply saved filters and sorting. Choose from your saved presets or save the current setup for future use."
+          )
         )}
       </div>
 

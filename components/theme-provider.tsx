@@ -1,63 +1,73 @@
-"use client"
+"use client";
 
-import { getThemeFromCSS, type ThemeKey } from "@/lib/theme-utils"
-import { setThemeCookie } from "@/lib/cookie-utils"
-import { createContext, useContext, useEffect, useLayoutEffect, useMemo, useState } from "react"
-import { ConfigProvider } from "antd"
+import { getThemeFromCSS, type ThemeKey } from "@/lib/theme-utils";
+import { setThemeCookie } from "@/lib/cookie-utils";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useState,
+} from "react";
+import { ConfigProvider } from "antd";
 
-type ThemeOption = { label: string; value: ThemeKey }
+type ThemeOption = { label: string; value: ThemeKey };
 
 const THEME_OPTIONS: ThemeOption[] = [
   { label: "Light", value: "light" },
   { label: "Dark", value: "dark" },
-  { label: "Sunset", value: "sunset" }
-]
+  { label: "Sunset", value: "sunset" },
+];
 
 interface ThemeContextValue {
-  themeKey: ThemeKey
-  setThemeKey: (value: ThemeKey) => void
-  options: ThemeOption[]
+  themeKey: ThemeKey;
+  setThemeKey: (value: ThemeKey) => void;
+  options: ThemeOption[];
+  darkMode: boolean;
 }
 
-const ThemeContext = createContext<ThemeContextValue | null>(null)
+const ThemeContext = createContext<ThemeContextValue | null>(null);
 
 export default function ThemeProvider({
   children,
-  _defaultThemeKey
+  _defaultThemeKey,
 }: {
-  children: React.ReactNode
-  _defaultThemeKey: ThemeKey
+  children: React.ReactNode;
+  _defaultThemeKey: ThemeKey;
 }) {
-  const [themeKey, setThemeKey] = useState<ThemeKey>(_defaultThemeKey)
-  const [isMounted, setIsMounted] = useState(false)
-  const [antdThemeConfig, setAntdThemeConfig] = useState(() => getThemeFromCSS(_defaultThemeKey))
+  const [themeKey, setThemeKey] = useState<ThemeKey>(_defaultThemeKey);
+  const [isMounted, setIsMounted] = useState(false);
+  const [antdThemeConfig, setAntdThemeConfig] = useState(() =>
+    getThemeFromCSS(_defaultThemeKey)
+  );
 
   // Apply theme class synchronously before first render to prevent hydration mismatch
   useLayoutEffect(() => {
-    if (typeof window === "undefined") return
-    const initialTheme = themeKey
+    if (typeof window === "undefined") return;
+    const initialTheme = themeKey;
     // Ensure theme class is applied (script should have done this, but ensure it's correct)
-    document.documentElement.classList.remove("light", "dark", "sunset")
-    document.documentElement.classList.add(initialTheme)
+    document.documentElement.classList.remove("light", "dark", "sunset");
+    document.documentElement.classList.add(initialTheme);
 
     // Update theme config immediately to match the applied theme
-    setAntdThemeConfig(getThemeFromCSS(initialTheme))
+    setAntdThemeConfig(getThemeFromCSS(initialTheme));
 
     if (initialTheme !== themeKey) {
-      setThemeKey(initialTheme)
+      setThemeKey(initialTheme);
     }
-    setIsMounted(true)
-  }, [])
+    setIsMounted(true);
+  }, []);
 
   // Apply theme and update cookie
   useEffect(() => {
-    if (!isMounted) return
-    document.documentElement.classList.remove("light", "dark", "sunset")
-    document.documentElement.classList.add(themeKey)
-    setThemeCookie(themeKey)
+    if (!isMounted) return;
+    document.documentElement.classList.remove("light", "dark", "sunset");
+    document.documentElement.classList.add(themeKey);
+    setThemeCookie(themeKey);
 
-    setAntdThemeConfig(getThemeFromCSS(themeKey))
-  }, [themeKey, isMounted])
+    setAntdThemeConfig(getThemeFromCSS(themeKey));
+  }, [themeKey, isMounted]);
 
   const mergedAntdTheme = useMemo(() => {
     // Merge theme config with component overrides
@@ -70,24 +80,26 @@ export default function ThemeProvider({
       components: {
         Button: {
           boxShadow: "none",
-          defaultShadow: "none"
+          defaultShadow: "none",
         },
-        ...antdThemeConfig.components
-      }
-    }
-  }, [antdThemeConfig])
+        ...antdThemeConfig.components,
+      },
+    };
+  }, [antdThemeConfig]);
+
+  const darkMode = useMemo(() => themeKey === "dark", [themeKey]);
 
   return (
-    <ThemeContext.Provider value={{ themeKey, setThemeKey, options: THEME_OPTIONS }}>
-      <ConfigProvider theme={mergedAntdTheme}>
-        {children}
-      </ConfigProvider>
+    <ThemeContext.Provider
+      value={{ themeKey, setThemeKey, options: THEME_OPTIONS, darkMode }}
+    >
+      <ConfigProvider theme={mergedAntdTheme}>{children}</ConfigProvider>
     </ThemeContext.Provider>
-  )
+  );
 }
 
 export const useTheme = () => {
-  const ctx = useContext(ThemeContext)
-  if (!ctx) throw new Error("useTheme must be used inside ThemeProvider")
-  return ctx
-}
+  const ctx = useContext(ThemeContext);
+  if (!ctx) throw new Error("useTheme must be used inside ThemeProvider");
+  return ctx;
+};

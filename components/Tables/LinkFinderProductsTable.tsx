@@ -1,11 +1,11 @@
 import { QuestionMarkCircleIcon } from "@/components/Icons";
-import { useShared } from "@/context/SharedContext";
+import { useTheme } from "@/components/theme-provider";
 import { TRecommendedProduct, TSearchData } from "@/types/search";
 import { ChevronDownIcon, ChevronUpIcon } from "@heroicons/react/24/outline";
 import { Popover } from "antd";
 import { cn } from "@/utils/cn";
 import { Spinner } from "flowbite-react";
-import { useLocale, useTranslations }  from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import React from "react";
 import styled from "styled-components";
 import Show from "../Others/Show";
@@ -100,7 +100,7 @@ export default function LinkFinderProductsTable({
   sorting,
   onSort,
 }: LinkFinderProductsTableProps) {
-  const { darkMode } = useShared();
+  const { darkMode } = useTheme();
   const t = useTranslations("global");
 
   return (
@@ -186,7 +186,8 @@ export default function LinkFinderProductsTable({
           </th>
           <th
             className={cn(" transition-all cursor-pointer", {
-              "bg-[#F4F7FA] dark:bg-gray-800": sorting?.col === "COMPETITORS_MATCHED",
+              "bg-[#F4F7FA] dark:bg-gray-800":
+                sorting?.col === "COMPETITORS_MATCHED",
             })}
             onClick={() => onSort("COMPETITORS_MATCHED")}
           >

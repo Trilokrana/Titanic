@@ -39,7 +39,7 @@ import {
 import { IStateRange } from "@/types/filter";
 import { Link } from "@/i18n/routing";
 import { useSearchParams } from "next/navigation";
-import { useShared } from "@/context/SharedContext";
+import { useTheme } from "@/components/theme-provider";
 import Categories from "@/data/categories";
 import LinkfinderPresetModal from "../Modals/Others/LinkfinderPresetModal";
 import { IProductTablePreset } from "@/types/presets";
@@ -162,7 +162,7 @@ const AiResultTableView = ({
 }: AiResultTableViewProps) => {
   const t = useTranslations("global");
   const lang = useLocale();
-  const { darkMode } = useShared();
+  const { darkMode } = useTheme();
   const searchParams = useSearchParams();
   const searchId = searchParams.get("searchId");
 

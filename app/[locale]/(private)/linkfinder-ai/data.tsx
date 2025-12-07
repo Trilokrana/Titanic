@@ -31,6 +31,7 @@ import AiCompetitorInput from "@/components/Linkfinder/AiCompetitorInput";
 import Image from "next/image";
 import { DOMAIN_REGEX } from "@/utils/regex";
 import CustomTooltip from "@/components/Customized/Tooltip";
+import { useTheme } from "@/components/theme-provider";
 
 const StyledDiv = styled.div<{ darkMode: boolean }>`
   .bg-hover {
@@ -80,7 +81,8 @@ interface IKeyword {
 
 export default function LinkfinderAi() {
   const t = useTranslations("LinkFinderAI");
-  const { customer, setCustomer, darkMode, setDarkMode } = useShared();
+  const { customer, setCustomer } = useShared();
+  const { setThemeKey, themeKey } = useTheme();
   const router = useRouter();
 
   const [currentStep, setCurrentStep] = useState(1);
@@ -105,7 +107,7 @@ export default function LinkfinderAi() {
   const [isSearchCompleted, setIsSearchCompleted] = useState(false);
   let timeoutId: ReturnType<typeof setTimeout>;
 
-  console.log("data", data.keywords);
+  // console.log("data", data.keywords);
 
   const handleHideFreeLimit = () => {
     sessionStorage.setItem("HideFreeLimit", "true");
@@ -340,9 +342,8 @@ export default function LinkfinderAi() {
 
   // Handle Dark Mode
   useEffect(() => {
-    if (localStorage.getItem("darkMode") === null) {
-      localStorage.setItem("darkMode", true + "");
-      setDarkMode(true);
+    if (themeKey === "light") {
+      setThemeKey("dark");
     }
   }, []);
 
@@ -585,7 +586,7 @@ export default function LinkfinderAi() {
                   {customer?.LINKFINDER_SUGGESTION?.slice(0, 5).map(
                     (project, i) => (
                       <StyledDiv
-                        darkMode={darkMode}
+                        darkMode={themeKey === "dark"}
                         key={i}
                         className={clsx(
                           "relative py-[24px] w-[100px] rounded-[8px] flex flex-col items-center gap-[8px] cursor-pointer"
@@ -694,7 +695,7 @@ export default function LinkfinderAi() {
                           >
                             <td className="px-4 py-4 text-left align-top">
                               <StyledCheckbox
-                                darkMode={darkMode}
+                                darkMode={themeKey === "dark"}
                                 checked={data?.keywords?.includes(item.keyword)}
                                 onChange={() =>
                                   handleKeywordCheckboxChange(item.keyword)

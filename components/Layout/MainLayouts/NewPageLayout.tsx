@@ -1,27 +1,28 @@
-import AppFeedbackModal from "@/components/Modals/Others/AppFeedbackModal"
-import BecomePublisherModal from "@/components/Modals/Others/BecomePublisherModal"
-import DomainRequestModal from "@/components/Modals/Others/DomainRequestModal"
-import FeatureRequestModal from "@/components/Modals/Others/FeatureRequestModal"
-import { useShared } from "@/context/SharedContext"
-import Axios from "@/utils/axios"
-import { Alert, message } from "antd"
+import AppFeedbackModal from "@/components/Modals/Others/AppFeedbackModal";
+import BecomePublisherModal from "@/components/Modals/Others/BecomePublisherModal";
+import DomainRequestModal from "@/components/Modals/Others/DomainRequestModal";
+import FeatureRequestModal from "@/components/Modals/Others/FeatureRequestModal";
+import { useShared } from "@/context/SharedContext";
+import Axios from "@/utils/axios";
+import { Alert, message } from "antd";
 import { cn } from "@/utils/cn";
-import { useLocale, useTranslations } from "next-intl"
+import { useLocale, useTranslations } from "next-intl";
 import { usePathname } from "@/i18n/routing";
-import { useSearchParams } from "next/navigation"
-import { useRouter } from "@/i18n/routing"
-import React, { useEffect, useState } from "react"
-import styled from "styled-components"
-import ChooseIndustryModal from "../../Modals/Customer/ChooseIndustryModal"
-import OrderConfirmedModal from "../../Modals/OrderFlow/OrderConfirmedModal"
-import LayoutFooter from "../Navigation/LayoutFooter"
-import Navbar from "../Navigation/Navbar"
-import Sidebar from "../Navigation/Sidebar"
+import { useSearchParams } from "next/navigation";
+import { useRouter } from "@/i18n/routing";
+import React, { useEffect, useState } from "react";
+import styled from "styled-components";
+import ChooseIndustryModal from "../../Modals/Customer/ChooseIndustryModal";
+import OrderConfirmedModal from "../../Modals/OrderFlow/OrderConfirmedModal";
+import LayoutFooter from "../Navigation/LayoutFooter";
+import Navbar from "../Navigation/Navbar";
+import Sidebar from "../Navigation/Sidebar";
+import { useTheme } from "@/components/theme-provider";
 
 declare global {
   interface Window {
-    Intercom?: (command: string, options?: any) => void
-    intercomSettings?: Record<string, unknown>
+    Intercom?: (command: string, options?: any) => void;
+    intercomSettings?: Record<string, unknown>;
   }
 }
 
@@ -31,7 +32,7 @@ const NewPageLayoutWrapper = styled.div`
   height: calc(100vh - 45px);
   overflow: hidden;
   width: 100vw;
-`
+`;
 
 const NewPageLayoutBox = styled.div`
   width: 100%;
@@ -46,26 +47,27 @@ const NewPageLayoutBox = styled.div`
   &::-webkit-scrollbar {
     display: none;
   }
-`
+`;
 
 interface NewPageLayoutProps extends React.HTMLAttributes<HTMLDivElement> {
-  hideMenu?: boolean
+  hideMenu?: boolean;
 }
 
-export default function NewPageLayout({ hideMenu, ...props }: NewPageLayoutProps) {
-  const t = useTranslations("Dashboard")
-  const lang = useLocale()
+export default function NewPageLayout({
+  hideMenu,
+  ...props
+}: NewPageLayoutProps) {
+  const t = useTranslations("Dashboard");
+  const lang = useLocale();
 
-
-  const router = useRouter()
-  const pathname = usePathname()
-  const searchParams = useSearchParams()
-  const query = Object.fromEntries(searchParams.entries())
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const query = Object.fromEntries(searchParams.entries());
 
   const {
     customer,
     refreshCustomer,
-    darkMode,
     extendedSidebar,
     appFeedbackModelOpen,
     setAppFeedbackModelOpen,
@@ -74,31 +76,33 @@ export default function NewPageLayout({ hideMenu, ...props }: NewPageLayoutProps
     domainRequestModelOpen,
     setDomainRequestModelOpen,
     becomePublisherModelOpen,
-    setBecomePublisherModelOpen
-  } = useShared()
+    setBecomePublisherModelOpen,
+  } = useShared();
+  const { darkMode } = useTheme();
 
-  const { refreshCart } = useShared()
+  const { refreshCart } = useShared();
 
-  const [loading, setLoading] = useState(false)
+  const [loading, setLoading] = useState(false);
   // modals
-  const [orderConfirmedModalVisible, setOrderConfirmedModalVisible] = useState(false)
-  const [savingOrder, setSavingOrder] = useState(false)
-  const [enabledGlassmorphism, setEnabledGlassmorphism] = useState(false)
+  const [orderConfirmedModalVisible, setOrderConfirmedModalVisible] =
+    useState(false);
+  const [savingOrder, setSavingOrder] = useState(false);
+  const [enabledGlassmorphism, setEnabledGlassmorphism] = useState(false);
 
-  const [superBanner, setSuperBanner] = useState(false)
-  const [showFooter, setShowFooter] = useState(true)
+  const [superBanner, setSuperBanner] = useState(false);
+  const [showFooter, setShowFooter] = useState(true);
 
   const handleOrderConfirmedClose = () => {
-    setOrderConfirmedModalVisible(false)
-  }
+    setOrderConfirmedModalVisible(false);
+  };
 
   const handleLayoutBoxScroll = (e: React.UIEvent<HTMLDivElement, UIEvent>) => {
     if (e.currentTarget.scrollTop > 60) {
-      setEnabledGlassmorphism(true)
+      setEnabledGlassmorphism(true);
     } else {
-      setEnabledGlassmorphism(false)
+      setEnabledGlassmorphism(false);
     }
-  }
+  };
 
   const saveOrder = async () => {
     const {
@@ -108,71 +112,73 @@ export default function NewPageLayout({ hideMenu, ...props }: NewPageLayoutProps
       is_forenlink,
       is_premium_content,
       is_alternative_payment,
-      newyear_bonus
-    } = query
+      newyear_bonus,
+    } = query;
 
-    let pd_id = customer?.PIPEDRIVE_ID
-    let apiUri
+    let pd_id = customer?.PIPEDRIVE_ID;
+    let apiUri;
 
     if (newyear_bonus) {
-      setSavingOrder(false)
-      return
+      setSavingOrder(false);
+      return;
     }
 
     if (is_press_release) {
-      apiUri = "/api/v2/press-release/create-order"
+      apiUri = "/api/v2/press-release/create-order";
     } else if (is_disavow) {
-      apiUri = "/api/v2/disavow/create-order"
+      apiUri = "/api/v2/disavow/create-order";
     } else if (is_premium_content) {
-      apiUri = "/api/v2/premium-content/create-subscription"
+      apiUri = "/api/v2/premium-content/create-subscription";
     } else if (is_alternative_payment) {
-      apiUri = "/api/v2/orders/create-alternative-order"
+      apiUri = "/api/v2/orders/create-alternative-order";
     } else if (is_link_package || is_forenlink) {
-      apiUri = "/api/order/create-package"
+      apiUri = "/api/order/create-package";
     } else {
-      apiUri = "/api/v2/orders/create-orders"
+      apiUri = "/api/v2/orders/create-orders";
     }
 
     await Axios.post(apiUri, {
       ...query,
       country: customer.COUNTRY,
       pd_id,
-      lang
+      lang,
     })
       .then((res) => {
         if (res.data?.status) {
           // @ts-ignore
-          gtag("event", "purchase", res?.data?.event)
-          refreshCart()
-          refreshCustomer()
-          setLoading(true)
+          gtag("event", "purchase", res?.data?.event);
+          refreshCart();
+          refreshCustomer();
+          setLoading(true);
           setTimeout(() => {
-            setLoading(false)
-          }, 100)
-          message.success(`${t(res.data.message)}`)
+            setLoading(false);
+          }, 100);
+          message.success(`${t(res.data.message)}`);
 
           try {
             // Create span element
-            const span = document.createElement("span")
-            span.id = "stripe-session-amount-paid"
-            span.textContent = res.data.event?.value
+            const span = document.createElement("span");
+            span.id = "stripe-session-amount-paid";
+            span.textContent = res.data.event?.value;
 
             // Append to the head
-            document.head.appendChild(span)
+            document.head.appendChild(span);
           } catch (error) {
-            console.log(error)
+            console.log(error);
           }
         } else {
-          message.error(res.data.message)
+          message.error(res.data.message);
         }
-        setSavingOrder(false)
+        setSavingOrder(false);
       })
       .catch(async (error) => {
         const errorMessage =
-          error.response?.data?.message || error.message || "SOMETHING_WENT_WRONG"
-        message.error(t(errorMessage))
-      })
-  }
+          error.response?.data?.message ||
+          error.message ||
+          "SOMETHING_WENT_WRONG";
+        message.error(t(errorMessage));
+      });
+  };
 
   // Coupon copy
   //   const handleCopy = () => {
@@ -192,69 +198,72 @@ export default function NewPageLayout({ hideMenu, ...props }: NewPageLayoutProps
 
   useEffect(() => {
     // Extract the "payment" and "pid" query parameters from the router object
-    const { payment, session_id } = query
-    if (!!!customer || !!!payment) return
+    const { payment, session_id } = query;
+    if (!!!customer || !!!payment) return;
 
     // Use a switch statement to handle different payment statuses
     switch (payment) {
       // If payment is "cancel", fetch the selected product and replace the URL without the query parameters
       case "cancel":
-        message.error(`${t("PAYMENT_CANCEL")}`)
-        router.replace(pathname)
+        message.error(`${t("PAYMENT_CANCEL")}`);
+        router.replace(pathname);
         Axios.post("/api/klaviyo/register-event", {
-          eventName: "Checkout Cancelled"
-        })
-        break
+          eventName: "Checkout Cancelled",
+        });
+        break;
       // If payment is "success", show the order confirmation modal and replace the URL without the query parameters
       case "success":
         if (!!session_id) {
-          setSavingOrder(true)
-          setOrderConfirmedModalVisible(true)
+          setSavingOrder(true);
+          setOrderConfirmedModalVisible(true);
         }
-        let _pathname = pathname
+        let _pathname = pathname;
         if (query?.is_premium_content == "true") {
-          _pathname += "#CONTENT_SUBSCRIPTIONS"
+          _pathname += "#CONTENT_SUBSCRIPTIONS";
         }
-        router.replace(_pathname)
-        break
+        router.replace(_pathname);
+        break;
       // For any other payment status, do nothing
       default:
-        break
+        break;
     }
-  }, [query, customer])
+  }, [query, customer]);
 
   useEffect(() => {
     if (savingOrder && orderConfirmedModalVisible) {
-      saveOrder()
+      saveOrder();
     }
-  }, [savingOrder, orderConfirmedModalVisible])
+  }, [savingOrder, orderConfirmedModalVisible]);
 
   useEffect(() => {
-    if (!customer?.FNAME) return
+    if (!customer?.FNAME) return;
 
     window.intercomSettings = {
-      app_id: "n8b6b65l"
-    }
+      app_id: "n8b6b65l",
+    };
 
     if (typeof window.Intercom === "function") {
       window.Intercom("boot", {
         app_id: "n8b6b65l",
         name: customer.FNAME + " " + customer.LNAME,
         email: customer.EMAIL,
-        user_id: customer.ID
-      })
+        user_id: customer.ID,
+      });
     }
-  }, [customer])
+  }, [customer]);
 
   useEffect(() => {
-    setShowFooter(!pathname?.startsWith("/linkfinder-ai"))
+    setShowFooter(!pathname?.startsWith("/linkfinder-ai"));
 
-    if (pathname?.startsWith("/linkfinder-ai") && typeof window.Intercom === "function") {
+    if (
+      pathname?.startsWith("/linkfinder-ai") &&
+      typeof window.Intercom === "function"
+    ) {
       window.Intercom("update", {
-        hide_default_launcher: true
-      })
+        hide_default_launcher: true,
+      });
     }
-  }, [pathname])
+  }, [pathname]);
 
   return (
     <>
@@ -291,7 +300,9 @@ export default function NewPageLayout({ hideMenu, ...props }: NewPageLayoutProps
         <></>
       )} */}
 
-      <NewPageLayoutWrapper style={{ height: superBanner ? "calc(100vh-45px)" : "100vh" }}>
+      <NewPageLayoutWrapper
+        style={{ height: superBanner ? "calc(100vh-45px)" : "100vh" }}
+      >
         <ChooseIndustryModal />
         <OrderConfirmedModal
           savingOrder={savingOrder}
@@ -322,15 +333,17 @@ export default function NewPageLayout({ hideMenu, ...props }: NewPageLayoutProps
               "relative flex h-[inherit] flex-1 flex-col transition-all duration-200",
               {
                 "ml-[74px]": !extendedSidebar,
-                "ml-[330px]": extendedSidebar
+                "ml-[330px]": extendedSidebar,
               }
-            )}>
+            )}
+          >
             <Navbar glassmorphism={enabledGlassmorphism} />
 
             <NewPageLayoutBox
               {...props}
               onScroll={handleLayoutBoxScroll}
-              className="bg-secondary h-screen w-full overflow-x-hidden overflow-y-auto">
+              className="bg-secondary h-screen w-full overflow-x-hidden overflow-y-auto"
+            >
               <div className="w-full max-w-[1380px]">
                 {/* <Alert
                   message={t(
@@ -343,7 +356,8 @@ export default function NewPageLayout({ hideMenu, ...props }: NewPageLayoutProps
                 <div
                   className={cn("min-h-[calc(100vh-100px)] w-full pt-[25px]", {
                     // "!pt-0": darkMode,
-                  })}>
+                  })}
+                >
                   {!loading ? props.children : <></>}
                 </div>
                 {showFooter ? <LayoutFooter /> : <></>}
@@ -353,5 +367,5 @@ export default function NewPageLayout({ hideMenu, ...props }: NewPageLayoutProps
         </div>
       </NewPageLayoutWrapper>
     </>
-  )
+  );
 }

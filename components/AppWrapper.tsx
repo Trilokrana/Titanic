@@ -28,6 +28,7 @@ import { getFirstAccessiblePage } from "@/hooks/admin-sidebar";
 import config from "@/utils/config";
 import NextTopLoader from "nextjs-toploader";
 import { useRouter } from "@/i18n/routing";
+import { useTheme } from "./theme-provider";
 
 // const Analytics = dynamic(
 //   () =>
@@ -42,8 +43,8 @@ function AppWrapper({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const { message } = App.useApp();
+  const {} = useTheme();
 
-  const [darkMode, setDarkMode] = useState(false);
   const [user, setUser] = useState<IUserSession | null>(null);
   const [customer, setCustomer] = useState<ICustomer>({} as ICustomer);
   const [internalUser, setInternalUser] = useState<IInternalUser>(
@@ -589,26 +590,15 @@ function AppWrapper({ children }: { children: React.ReactNode }) {
   //   if (loading) sessionStorage.clear(); // uncomment this later
   // }, [loading]);
 
+  const { themeKey, setThemeKey, options } = useTheme();
   useEffect(() => {
-    const html = document.documentElement;
-    const darkModeLS = localStorage.getItem("darkMode");
-
-    let _darkMode = darkMode;
-
-    if (darkModeLS?.length) {
-      _darkMode = darkModeLS === "true";
+    if (pathname?.startsWith("/linkfinder-ai") && themeKey !== "dark") {
+      setThemeKey("dark");
     }
-
-    _darkMode = _darkMode && pathname?.startsWith("/linkfinder-ai");
-
-    if (_darkMode) {
-      html.classList.add("dark");
-    } else {
-      html.classList.remove("dark");
+    if (!pathname?.startsWith("/linkfinder-ai") && themeKey === "dark") {
+      setThemeKey("light");
     }
-
-    setDarkMode(_darkMode);
-  }, [pathname, darkMode]);
+  }, [pathname]);
 
   useEffect(() => {
     supabase.auth.onAuthStateChange((e, s) => {
@@ -660,7 +650,8 @@ function AppWrapper({ children }: { children: React.ReactNode }) {
       )
       .subscribe();
   }, []);
-  console.log({ loading });
+
+  const darkMode = themeKey === "dark";
   return (
     <>
       <NextTopLoader
@@ -713,8 +704,6 @@ function AppWrapper({ children }: { children: React.ReactNode }) {
               internalUser,
               setInternalUser,
               refreshCustomer,
-              darkMode,
-              setDarkMode,
               activities,
               setActivities,
               cart,

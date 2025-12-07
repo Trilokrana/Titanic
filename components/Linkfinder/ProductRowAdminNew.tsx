@@ -1,5 +1,5 @@
 "use client";
-import { useShared } from "@/context/SharedContext";
+import { useTheme } from "@/components/theme-provider";
 import { TRecommendedProduct } from "@/types/search";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
@@ -31,7 +31,7 @@ const ProductRowAdminNew = ({
 }) => {
   const t = useTranslations("global");
   const lang = useLocale();
-  const { darkMode } = useShared();
+  const { darkMode } = useTheme();
   const [expanded, setExpanded] = useState(false);
 
   type RenderExplcitTopicsProps = {
@@ -122,14 +122,14 @@ const ProductRowAdminNew = ({
             <AdultIcon
               stroke={
                 EXPLICIT_SUBJECTS?.some((subject: string) =>
-                  ["EROTIC", "Adult/Dating"].includes(subject),
+                  ["EROTIC", "Adult/Dating"].includes(subject)
                 )
                   ? "#475467"
                   : "#C5CBD4"
               }
               fill={
                 EXPLICIT_SUBJECTS?.some((subject: string) =>
-                  ["EROTIC", "Adult/Dating"].includes(subject),
+                  ["EROTIC", "Adult/Dating"].includes(subject)
                 )
                   ? "#475467"
                   : "#C5CBD4"
@@ -151,7 +151,7 @@ const ProductRowAdminNew = ({
       >
         <td
           className={clsx(
-            "text-14 font-bold py-[16px] px-[24px] pl-[32px] space-y-2",
+            "text-14 font-bold py-[16px] px-[24px] pl-[32px] space-y-2"
           )}
         >
           <div className="text-14 leading-20 font-bold text-content flex items-start gap-[12px] max-w-[370px]">
@@ -239,42 +239,42 @@ const ProductRowAdminNew = ({
         <td className={clsx("text-14 text-right py-[25px]")}></td>
         <td
           className={clsx(
-            "text-14 text-right py-[25px] px-[24px] font-medium text-content",
+            "text-14 text-right py-[25px] px-[24px] font-medium text-content"
           )}
         >
           {formatNumber(p.TRAFFIC, lang)}
         </td>
         <td
           className={clsx(
-            "text-14 text-right py-[25px] px-[24px] font-medium text-content",
+            "text-14 text-right py-[25px] px-[24px] font-medium text-content"
           )}
         >
           {p.DR}
         </td>
         <td
           className={clsx(
-            "text-14 text-right py-[25px] px-[24px] font-medium text-content",
+            "text-14 text-right py-[25px] px-[24px] font-medium text-content"
           )}
         >
           {formatNumber(p.RL_RATIO, lang)}
         </td>
         <td
           className={clsx(
-            "text-14 text-right py-[25px] px-[24px] font-medium text-content",
+            "text-14 text-right py-[25px] px-[24px] font-medium text-content"
           )}
         >
           {p.COMPETITORS_MATCHED?.length}
         </td>
         <td
           className={clsx(
-            "text-14 text-[#00D722] font-medium text-right py-[25px] px-[24px]",
+            "text-14 text-[#00D722] font-medium text-right py-[25px] px-[24px]"
           )}
         >
           {Math.round(p.POINTS)} %
         </td>
         <td
           className={clsx(
-            "text-14 text-right py-[25px] px-[24px] font-medium text-content",
+            "text-14 text-right py-[25px] px-[24px] font-medium text-content"
           )}
         >
           <span className="whitespace-nowrap">

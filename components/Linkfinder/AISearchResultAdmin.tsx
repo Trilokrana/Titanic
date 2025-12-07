@@ -6,7 +6,7 @@ import {
   CopyIcon,
   ExportIcon2,
 } from "@/components/Icons";
-import { useShared } from "@/context/SharedContext";
+import { useTheme } from "@/components/theme-provider";
 import { Countries } from "@/data/countries";
 import { PosCTR } from "@/data/seo";
 import { ISearchAiResult } from "@/types/search";
@@ -52,7 +52,7 @@ export default function AISearchResultAdmin({ data }: AiSearchResultProps) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const locale = useLocale();
-  const { darkMode } = useShared();
+  const { darkMode } = useTheme();
 
   const [expandSerp, setExpandSerp] = useState(false);
   const [expandProducts, setExpandProducts] = useState(false);
@@ -117,7 +117,7 @@ export default function AISearchResultAdmin({ data }: AiSearchResultProps) {
         "fade-in transition-common pb-[140px] translate-y-10 opacity-0",
         {
           "!opacity-100 !translate-y-0": visible,
-        },
+        }
       )}
     >
       <div className="grid grid-cols-6 gap-x-[30px] gap-y-[32px]">
@@ -140,7 +140,7 @@ export default function AISearchResultAdmin({ data }: AiSearchResultProps) {
               <div
                 className={clsx(
                   "text-20 font-semibold text-content",
-                  inter.className,
+                  inter.className
                 )}
               >
                 {data.PROJECT}
@@ -212,7 +212,7 @@ export default function AISearchResultAdmin({ data }: AiSearchResultProps) {
               <div className="text-14 leading-24 font-bold text-content">
                 {
                   Countries.find(
-                    (c) => c.country_code === data.REGION?.toUpperCase(),
+                    (c) => c.country_code === data.REGION?.toUpperCase()
                   )?.country_name
                 }
               </div>
@@ -258,7 +258,7 @@ export default function AISearchResultAdmin({ data }: AiSearchResultProps) {
                 <div
                   className={clsx(
                     "h-[22px] px-[8px] rounded-full border border-[#94969C] text-10 font-semibold text-[#94969C] flex items-center justify-center",
-                    inter.className,
+                    inter.className
                   )}
                 >
                   {c}
@@ -353,7 +353,7 @@ export default function AISearchResultAdmin({ data }: AiSearchResultProps) {
                       inter.className,
                       {
                         hidden: data.TARGET_RANK - data.PROJECT_RANK < 1,
-                      },
+                      }
                     )}
                   >
                     +{data.TARGET_RANK - data.PROJECT_RANK}
@@ -422,14 +422,14 @@ export default function AISearchResultAdmin({ data }: AiSearchResultProps) {
                             Math.round(
                               data.KEYWORD_VOLUME *
                                 (PosCTR[i + 1] / 100) *
-                                data.KEYWORD_CPC,
+                                data.KEYWORD_CPC
                             ),
-                            locale,
+                            locale
                           )}{" "}
                           € (mtl.)
                         </td>
                       </tr>
-                    ),
+                    )
                   )}
                 </tbody>
               </SerpTable>
@@ -564,7 +564,7 @@ export default function AISearchResultAdmin({ data }: AiSearchResultProps) {
             onClick={() =>
               downloadRecommendedProductsCSV(
                 data.PRODUCTS,
-                `recommended-products-[${data.PROJECT}].csv`,
+                `recommended-products-[${data.PROJECT}].csv`
               )
             }
             icon={<CloudDownloadIcon />}

@@ -1,5 +1,5 @@
 "use client";
-import { useShared } from "@/context/SharedContext";
+import { useTheme } from "@/components/theme-provider";
 import { TCompetitor } from "@/types/search";
 import { extractDomain, formatNumber } from "@/utils/functions";
 import clsx from "clsx";
@@ -26,7 +26,7 @@ type CompetitorsTableProps = {
 
 const CompetitorsTable = ({ competitors }: CompetitorsTableProps) => {
   const lang = useLocale();
-  const { darkMode } = useShared();
+  const { darkMode } = useTheme();
 
   return (
     <div className="overflow-y-hidden overflow-x-auto -mt-4">
@@ -58,7 +58,7 @@ const CompetitorsTable = ({ competitors }: CompetitorsTableProps) => {
               key={i}
               className={clsx(
                 "text-content whitespace-nowrap",
-                inter.className,
+                inter.className
               )}
             >
               <td className="text-14 text-left py-[16px] px-[24px]">

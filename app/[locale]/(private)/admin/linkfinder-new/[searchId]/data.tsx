@@ -10,10 +10,12 @@ import Axios from "@/utils/axios";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
+import { useTheme } from "@/components/theme-provider";
 
 export default function AdminLinkfinderNewResultPage() {
   const t = useTranslations("AdminLinkfinderNew");
-  const { darkMode } = useShared();
+  const { themeKey } = useTheme();
+  const darkMode = themeKey === "dark";
   const params = useParams<{ searchId: string }>();
 
   const [loading, setLoading] = useState(false);
@@ -51,7 +53,6 @@ export default function AdminLinkfinderNewResultPage() {
   if (loading) {
     return (
       <>
-
         <div
           className="pt-[65px] min-h-[calc(100vh-165px)] flex flex-col items-center justify-center"
           style={
@@ -87,4 +88,3 @@ export default function AdminLinkfinderNewResultPage() {
     </>
   );
 }
-

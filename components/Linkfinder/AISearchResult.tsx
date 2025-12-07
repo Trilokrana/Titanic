@@ -24,7 +24,7 @@ import Favicon from "../Customized/Favicon";
 import AiResultTableView from "./AiResultTableView";
 import SerpResultsTable from "./SerpResultsTable";
 import SemiCircleProgressBar from "../Customized/SemiCircleProgressBar";
-import { useShared } from "@/context/SharedContext";
+import { useTheme } from "@/components/theme-provider";
 import CompetitorsTable from "./CompetitorsTable";
 import { TCompetitor, TKeywordData, TSearchData } from "@/types/search";
 
@@ -77,10 +77,10 @@ export default function AiSearchResult({
 }: AiSearchResultProps) {
   const t = useTranslations("global");
   const lang = useLocale();
-  const { darkMode } = useShared();
+  const { darkMode } = useTheme();
 
   const [activeKeywordData, setActiveKeywordData] = useState(
-    keywords[0] || null,
+    keywords[0] || null
   );
 
   return (
@@ -96,7 +96,7 @@ export default function AiSearchResult({
               <div
                 className={clsx(
                   "text-20 font-semibold text-content",
-                  inter.className,
+                  inter.className
                 )}
               >
                 {capitalizeFirstLetter(searchData.PROJECT?.split(".")?.[0])}
@@ -164,7 +164,7 @@ export default function AiSearchResult({
                             Countries.find(
                               (c) =>
                                 c.country_code ===
-                                searchData.REGION?.toUpperCase(),
+                                searchData.REGION?.toUpperCase()
                             )?.country_name
                           }
                         </div>
@@ -406,7 +406,7 @@ export default function AiSearchResult({
                             >
                               #{t(tag.toLowerCase())}
                             </div>
-                          ),
+                          )
                         )}
                       </div>
                     </div>
@@ -421,7 +421,7 @@ export default function AiSearchResult({
                             key={c}
                             className={clsx(
                               "h-[22px] px-[8px] rounded-full border dark:border-[#6B6B6C] text-10 font-semibold text-content dark:text-[#6B6B6C] flex items-center justify-center",
-                              inter.className,
+                              inter.className
                             )}
                           >
                             {t(c)}
@@ -461,7 +461,7 @@ export default function AiSearchResult({
                     {
                       "border border-[#3D50EA] dark:border-[#e1ff00] !text-[#FFF] dark:!text-[#333741] bg-[#3D50EA] dark:bg-[#e1ff00] !font-semibold":
                         activeKeywordData.KEYWORD === item.KEYWORD,
-                    },
+                    }
                   )}
                 >
                   <span className="text-12">{item.KEYWORD}</span>
@@ -482,8 +482,8 @@ export default function AiSearchResult({
                             Math.ceil(
                               100 -
                                 ((activeKeywordData?.PROJECT_RANK! - 1) / 29) *
-                                  100,
-                            ),
+                                  100
+                            )
                           )
                         : 0
                     }
@@ -523,8 +523,8 @@ export default function AiSearchResult({
                             Math.ceil(
                               100 -
                                 ((activeKeywordData?.TARGET_RANK! - 1) / 29) *
-                                  100,
-                            ),
+                                  100
+                            )
                           )
                         : 0
                     }
@@ -547,7 +547,7 @@ export default function AiSearchResult({
                               activeKeywordData?.TARGET_RANK! -
                                 activeKeywordData?.PROJECT_RANK! <
                               1,
-                          },
+                          }
                         )}
                       >
                         +
@@ -574,7 +574,7 @@ export default function AiSearchResult({
                     <div className="w-[300px] text-12 leading-18 normal-case">
                       <div className="font-normal">
                         {t(
-                          "The target position is an estimate of the minimum Google position that can be achieved through pure link building. It is based on the domain rating (DR) and the number of referring domains (RD)",
+                          "The target position is an estimate of the minimum Google position that can be achieved through pure link building. It is based on the domain rating (DR) and the number of referring domains (RD)"
                         )}
                       </div>
                     </div>
@@ -608,12 +608,12 @@ export default function AiSearchResult({
             <div className="col-span-6 pb-[32px]">
               <h2 className="text-content text-[32px] font-semibold leading-[37px] mt-[32px]">
                 {t(
-                  "Are you unsure which backlinks are the right choice for your project?",
+                  "Are you unsure which backlinks are the right choice for your project?"
                 )}
               </h2>
               <p className="text-[#94969C] mt-[32px] leading-[28px] text-[16px]">
                 {t(
-                  "Hello, my name is Julian! I'll help you discover the best backlink marketplace for your needs. Together we will develop a strategy that will successfully boost your website.",
+                  "Hello, my name is Julian! I'll help you discover the best backlink marketplace for your needs. Together we will develop a strategy that will successfully boost your website."
                 )}
               </p>
               <div className="flex gap-[18px] mt-[32px]">
@@ -630,7 +630,7 @@ export default function AiSearchResult({
                       transition: "width 0.5s ease-in forwards",
                     }}
                     className={clsx(
-                      "rounded-[10px] p-[18px] text-white dark:text-[#151E34]  font-bold bg-[#3e4fea] dark:bg-[#E1FF00] hover:scale-[1.05]",
+                      "rounded-[10px] p-[18px] text-white dark:text-[#151E34]  font-bold bg-[#3e4fea] dark:bg-[#E1FF00] hover:scale-[1.05]"
                     )}
                   >
                     {t("Book a consultation")}
@@ -643,7 +643,7 @@ export default function AiSearchResult({
                     transition: "width 0.5s ease-in forwards",
                   }}
                   className={clsx(
-                    "rounded-[10px] p-[18px] text-[#3e4fea] dark:text-[#E1FF00]  font-bold border border-[#3e4fea] dark:border-[#E1FF00] hover:scale-[1.05]",
+                    "rounded-[10px] p-[18px] text-[#3e4fea] dark:text-[#E1FF00]  font-bold border border-[#3e4fea] dark:border-[#E1FF00] hover:scale-[1.05]"
                   )}
                 >
                   {t("Start a Live Chat")}

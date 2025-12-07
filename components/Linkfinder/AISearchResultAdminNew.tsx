@@ -22,7 +22,7 @@ import styled from "styled-components";
 import Favicon from "../Customized/Favicon";
 import SerpResultsTable from "./SerpResultsTable";
 import SemiCircleProgressBar from "../Customized/SemiCircleProgressBar";
-import { useShared } from "@/context/SharedContext";
+import { useTheme } from "@/components/theme-provider";
 import CompetitorsTable from "./CompetitorsTable";
 import { TCompetitor, TKeywordData, TSearchData } from "@/types/search";
 import AiResultTableViewAdminNew from "./AiResultTableViewAdminNew";
@@ -76,10 +76,10 @@ export default function AiSearchResultAdminNew({
 }: AiSearchResultProps) {
   const t = useTranslations("global");
   const lang = useLocale();
-  const { darkMode } = useShared();
+  const { darkMode } = useTheme();
 
   const [activeKeywordData, setActiveKeywordData] = useState(
-    keywords[0] || null,
+    keywords[0] || null
   );
 
   return (
@@ -93,7 +93,7 @@ export default function AiSearchResultAdminNew({
           <div
             className={clsx(
               "text-20 font-semibold text-content",
-              inter.className,
+              inter.className
             )}
           >
             {capitalizeFirstLetter(searchData.PROJECT?.split(".")?.[0])}
@@ -160,7 +160,7 @@ export default function AiSearchResultAdminNew({
                           Countries.find(
                             (c) =>
                               c.country_code ===
-                              searchData.REGION?.toUpperCase(),
+                              searchData.REGION?.toUpperCase()
                           )?.country_name
                         }
                       </div>
@@ -404,7 +404,7 @@ export default function AiSearchResultAdminNew({
                           >
                             #{t(tag.toLowerCase())}
                           </div>
-                        ),
+                        )
                       )}
                     </div>
                   </div>
@@ -419,7 +419,7 @@ export default function AiSearchResultAdminNew({
                           key={c}
                           className={clsx(
                             "h-[22px] px-[8px] rounded-full border dark:border-[#6B6B6C] text-10 font-semibold text-content dark:text-[#6B6B6C] flex items-center justify-center",
-                            inter.className,
+                            inter.className
                           )}
                         >
                           {t(c)}
@@ -459,7 +459,7 @@ export default function AiSearchResultAdminNew({
                   {
                     "border border-[#3D50EA] dark:border-[#e1ff00] !text-[#FFF] dark:!text-[#333741] bg-[#3D50EA] dark:bg-[#e1ff00] !font-semibold":
                       activeKeywordData.KEYWORD === item.KEYWORD,
-                  },
+                  }
                 )}
               >
                 <span className="text-12">{item.KEYWORD}</span>
@@ -482,8 +482,8 @@ export default function AiSearchResultAdminNew({
                           0,
                           Math.ceil(
                             100 -
-                              ((activeKeywordData.PROJECT_RANK - 1) / 29) * 100,
-                          ),
+                              ((activeKeywordData.PROJECT_RANK - 1) / 29) * 100
+                          )
                         )
                       : 0
                   }
@@ -523,8 +523,8 @@ export default function AiSearchResultAdminNew({
                           0,
                           Math.ceil(
                             100 -
-                              ((activeKeywordData.TARGET_RANK - 1) / 29) * 100,
-                          ),
+                              ((activeKeywordData.TARGET_RANK - 1) / 29) * 100
+                          )
                         )
                       : 0
                   }
@@ -549,7 +549,7 @@ export default function AiSearchResultAdminNew({
                             activeKeywordData.TARGET_RANK -
                               activeKeywordData.PROJECT_RANK <
                               1,
-                        },
+                        }
                       )}
                     >
                       +
@@ -579,7 +579,7 @@ export default function AiSearchResultAdminNew({
                   <div className="w-[300px] text-12 leading-18 normal-case">
                     <div className="font-normal">
                       {t(
-                        "The target position is an estimate of the minimum Google position that can be achieved through pure link building. It is based on the domain rating (DR) and the number of referring domains (RD)",
+                        "The target position is an estimate of the minimum Google position that can be achieved through pure link building. It is based on the domain rating (DR) and the number of referring domains (RD)"
                       )}
                     </div>
                   </div>

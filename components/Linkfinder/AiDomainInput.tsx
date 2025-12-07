@@ -11,6 +11,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { AhrefSupportedCountries, Countries } from "@/data/countries";
 import { SearchIcon } from "../Icons";
 import { URL_REGEX } from "@/utils/regex";
+import { useTheme } from "../theme-provider";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -66,7 +67,9 @@ const StyledInput = styled(Input)`
 
 const AiDomainInput = ({ data, onTarget, freeLimitExceeded }: any) => {
   const t = useTranslations("LinkFinderAI");
-  const { customer, darkMode } = useShared();
+  const { customer } = useShared();
+  const { themeKey } = useTheme();
+  const darkMode = themeKey === "dark";
   const [inputFocused, setInputFocused] = useState<boolean>(false);
   const [inputStarted, setInputStarted] = useState(false);
   const [typingRegion, setTypingRegion] = useState(false);
@@ -219,7 +222,11 @@ const AiDomainInput = ({ data, onTarget, freeLimitExceeded }: any) => {
           searchValue={inputData.target}
           value={inputData.target}
           popupMatchSelectWidth={324}
-          popupClassName="linkfinder-dropdown"
+          classNames={{
+            popup: {
+              root: "linkfinder-dropdown",
+            },
+          }}
           onKeyDown={(e) => {
             if (e.key === "Enter") {
               handleSubmit();

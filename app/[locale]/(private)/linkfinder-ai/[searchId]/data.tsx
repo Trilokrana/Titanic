@@ -3,6 +3,7 @@ import AiSearchResult from "@/components/Linkfinder/AISearchResult";
 import StickyCartOverview from "@/components/Linkfinder/StickyCartOverview";
 import LottieLoader from "@/components/Loader/LottieLoader";
 import Show from "@/components/Others/Show";
+import { useTheme } from "@/components/theme-provider";
 import { useShared } from "@/context/SharedContext";
 import { useRouter } from "@/i18n/routing";
 import { TCompetitor, TKeywordData, TSearchData } from "@/types/search";
@@ -14,7 +15,8 @@ import { useEffect, useState } from "react";
 export default function SearchId({ params }: { params: { searchId: string } }) {
   const router = useRouter();
   const t = useTranslations("LinkFinderAI");
-  const { darkMode } = useShared();
+  const { themeKey } = useTheme();
+  const darkMode = themeKey === "dark";
   const [loading, setLoading] = useState(false);
   const [searchData, setSearchData] = useState<TSearchData | null>(null);
   const [competitors, setCompetitors] = useState<TCompetitor[]>([]);

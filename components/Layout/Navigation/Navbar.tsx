@@ -24,6 +24,7 @@ import React, { useEffect, useState } from "react";
 import styled from "styled-components";
 import Button from "../../Customized/Button";
 import ActivitiesPopover from "../../Orders/ActivitiesPopover";
+import { useTheme } from "@/components/theme-provider";
 
 interface NavButtonProps extends React.HTMLAttributes<HTMLAnchorElement> {
   active?: boolean;
@@ -75,7 +76,9 @@ const NavbarWrapper = styled.div`
 export default function Navbar({ glassmorphism = false }) {
   const router = useRouter();
   const pathname = usePathname();
-  const { customer, darkMode, activities, setDarkMode } = useShared();
+  const { customer, activities } = useShared();
+  const { themeKey, setThemeKey } = useTheme();
+  const darkMode = themeKey === "dark";
   const t = useTranslations("NavBar");
   const lang = useLocale();
   const { cart, updateCart, setCartOpen } = useShared();
@@ -106,8 +109,7 @@ export default function Navbar({ glassmorphism = false }) {
   };
 
   const toggleDarkMode = () => {
-    setDarkMode(!darkMode);
-    localStorage.setItem("darkMode", !darkMode + "");
+    setThemeKey(themeKey === "dark" ? "light" : "dark");
   };
 
   const cartPopoverContent = (
@@ -126,7 +128,7 @@ export default function Navbar({ glassmorphism = false }) {
           <div className="mt-[24px] grid gap-[14px] px-[16px]">
             {cart.ITEMS.sort(
               // @ts-ignore
-              (a, b) => new Date(b.CREATED_AT) - new Date(a.CREATED_AT),
+              (a, b) => new Date(b.CREATED_AT) - new Date(a.CREATED_AT)
             ).map((item) => (
               <div key={item.ID}>
                 <div className="text-dark1">
@@ -222,7 +224,7 @@ export default function Navbar({ glassmorphism = false }) {
         "text-content border-outline-1 absolute top-0 right-0 left-0 z-20 flex h-[74px] w-full items-center justify-center border-b bg-[#f0f4f8] px-[40px] dark:bg-[#0c111ded]",
         {
           glassmorphism: glassmorphism && !darkMode,
-        },
+        }
       )}
     >
       <div className="flex w-full max-w-[1380px] items-center justify-between">
@@ -278,7 +280,7 @@ export default function Navbar({ glassmorphism = false }) {
             <span className="text-14 font-bold text-content">
               {addCurrency(
                 formatNumber(customer?.BALANCE ?? 0, lang, true),
-                lang,
+                lang
               )}
             </span>
           </Link>
@@ -317,7 +319,7 @@ export default function Navbar({ glassmorphism = false }) {
                   {
                     "w-[16px]": cart.ITEMS?.length <= 9,
                     "min-w-[16px] px-[4px]": cart.ITEMS?.length > 9,
-                  },
+                  }
                 )}
               >
                 {cart.ITEMS?.length}

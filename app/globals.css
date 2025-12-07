@@ -235,6 +235,10 @@
   line-height: var(--line-height-24) !important;
 }
 
+.ant-checkbox-input {
+  border-color: var(--color-border-1) !important;
+}
+
 :root .linkfinder-dropdown {
   background-color: rgba(255, 255, 255, 0.4) !important;
   backdrop-filter: blur(15px);

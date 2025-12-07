@@ -37,7 +37,7 @@ import {
 import { IStateRange } from "@/types/filter";
 import { Link } from "@/i18n/routing";
 import { useSearchParams } from "next/navigation";
-import { useShared } from "@/context/SharedContext";
+import { useTheme } from "@/components/theme-provider";
 import Select from "../Customized/Select";
 import Categories from "@/data/categories";
 import { TCompetitor, TSearchData } from "@/types/search";
@@ -288,7 +288,7 @@ const AiResultTableViewAdminNew = ({
 }: AiResultTableViewProps) => {
   const t = useTranslations("global");
   const lang = useLocale();
-  const { darkMode } = useShared();
+  const { darkMode } = useTheme();
   const searchParams = useSearchParams();
   const searchId = searchParams.get("searchId");
 

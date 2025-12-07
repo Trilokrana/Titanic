@@ -14,6 +14,7 @@ import clsx from "clsx";
 import { useLocale, useTranslations } from "next-intl";
 import { Link, useRouter } from "@/i18n/routing";
 import { useEffect, useState } from "react";
+import { useTheme } from "@/components/theme-provider";
 
 export default function Cart() {
   const [checkoutLoading, setcheckoutLoading] = useState(false);
@@ -21,7 +22,9 @@ export default function Cart() {
   const router = useRouter();
   const t = useTranslations("LinkFinderAI");
   const lang = useLocale();
-  const { customer, darkMode } = useShared();
+  const { customer } = useShared();
+  const { themeKey } = useTheme();
+  const darkMode = themeKey === "dark";
   const { cart, updateCart, updateUseBalance } = useShared();
 
   const toggleUseBalance = () => {
@@ -136,7 +139,7 @@ export default function Cart() {
                     <div className="flex items-center gap-[18px]">
                       <Link
                         href={`/backlinks/${encodeURIComponent(
-                          item.PRODUCT,
+                          item.PRODUCT
                         )}?backUrl=/cart`}
                       >
                         <Button
@@ -150,7 +153,7 @@ export default function Cart() {
                         <span>{index + 1}.</span>
                         <Link
                           href={`/backlinks/${encodeURIComponent(
-                            item.PRODUCT,
+                            item.PRODUCT
                           )}?backUrl=/cart`}
                         >
                           <span className="ml-3 text-primary dark:text-content">
@@ -219,7 +222,7 @@ export default function Cart() {
               </div>
               <div className="text-14 text-content leading-24 max-w-[390px] text-center">
                 {t(
-                  "Add products by clicking on the shopping cart icon in our product catalog",
+                  "Add products by clicking on the shopping cart icon in our product catalog"
                 )}
               </div>
               <div className="mt-[35px] w-full flex justify-center gap-[18px] px-[100px]">
@@ -262,7 +265,7 @@ export default function Cart() {
                   <div className="grid gap-[14px]">
                     {cart.ITEMS.sort(
                       // @ts-ignore
-                      (a, b) => new Date(b.CREATED_AT) - new Date(a.CREATED_AT),
+                      (a, b) => new Date(b.CREATED_AT) - new Date(a.CREATED_AT)
                     ).map((item) => (
                       <>
                         <div
@@ -276,7 +279,7 @@ export default function Cart() {
                                 "pb-[10px]":
                                   item.DISCOUNT_VALUE < 1 &&
                                   item.EXTRAS_PRICE === 0,
-                              },
+                              }
                             )}
                           >
                             <span>{item.PRODUCT}</span>
@@ -289,7 +292,7 @@ export default function Cart() {
                               "mb-[8px] text-12 leading-18 flex justify-between",
                               {
                                 hidden: item.DISCOUNT_VALUE < 1,
-                              },
+                              }
                             )}
                           >
                             <span>{t("Base Price")}</span>
@@ -303,7 +306,7 @@ export default function Cart() {
                               "mb-[4px] text-12 leading-18 flex justify-between",
                               {
                                 hidden: !item.EXTENDED_CONTENT,
-                              },
+                              }
                             )}
                           >
                             <span>{t("Text - 1400 words")}</span>
@@ -314,7 +317,7 @@ export default function Cart() {
                               "mb-[4px] text-12 leading-18 flex justify-between",
                               {
                                 hidden: !item.TEXT_APPROVAL,
-                              },
+                              }
                             )}
                           >
                             <span>{t("Additional text approvement")}</span>
@@ -350,7 +353,7 @@ export default function Cart() {
 
                   <div
                     className={clsx(
-                      "my-[16px] text-14 leading-22 flex justify-between",
+                      "my-[16px] text-14 leading-22 flex justify-between"
                     )}
                   >
                     <span>
@@ -366,7 +369,7 @@ export default function Cart() {
                       "my-[16px] mb-[24px] text-14 leading-22 flex justify-between",
                       {
                         hidden: getTotal(true) < 1,
-                      },
+                      }
                     )}
                   >
                     <span>{t("19% VAT")}</span>
@@ -411,7 +414,7 @@ export default function Cart() {
               <ul className="list-disc pl-[18px] text-14 leading-24">
                 <li className="mb-[18px] font-semibold">
                   {t(
-                    "Link targets and anchor texts are only personalised after payment",
+                    "Link targets and anchor texts are only personalised after payment"
                   )}
                 </li>
                 <li className="mb-[18px]">
@@ -419,7 +422,7 @@ export default function Cart() {
                 </li>
                 <li className="">
                   {t(
-                    "If you have any questions, just write to us in the live chat - we will be happy to help you choose the right links or help you with technical problems",
+                    "If you have any questions, just write to us in the live chat - we will be happy to help you choose the right links or help you with technical problems"
                   )}
                 </li>
               </ul>

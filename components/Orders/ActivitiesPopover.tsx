@@ -1,5 +1,6 @@
 import { BellIcon, SearchIcon, XIcon } from "@/components/Icons";
 import { useShared } from "@/context/SharedContext";
+import { useTheme } from "@/components/theme-provider";
 import { ActivityConfigs, statusColors } from "@/data/activities";
 import { IActivityLog } from "@/types/order";
 import Axios from "@/utils/axios";
@@ -50,7 +51,8 @@ export default function ActivitiesPopover(props: PopoverProps) {
   const router = useRouter();
   const t = useTranslations("NavBar");
 
-  const { customer, activities, setActivities, darkMode } = useShared();
+  const { customer, activities, setActivities } = useShared();
+  const { darkMode } = useTheme();
 
   const [open, setOpen] = useState(false);
   const [page, setPage] = useState(1);
@@ -112,7 +114,7 @@ export default function ActivitiesPopover(props: PopoverProps) {
                 <div
                   className={clsx(
                     "w-[8px] min-w-[8px] h-[8px] bg-primary rounded-full",
-                    { "opacity-0": noti.SEEN },
+                    { "opacity-0": noti.SEEN }
                   )}
                 ></div>
               </div>
@@ -135,13 +137,13 @@ export default function ActivitiesPopover(props: PopoverProps) {
           <div
             className={clsx(
               "pl-[20px] text-14 leading-20 text-content",
-              inter.className,
+              inter.className
             )}
           >
             <span>
               {t(
                 // @ts-ignore
-                ActivityConfigs?.[getConfigTitle(noti)]?.title,
+                ActivityConfigs?.[getConfigTitle(noti)]?.title
               )}
             </span>
             {": "}
@@ -160,7 +162,7 @@ export default function ActivitiesPopover(props: PopoverProps) {
   };
 
   const getLatestActivitiesByOrderId = (
-    dataArray: IActivityLog[],
+    dataArray: IActivityLog[]
   ): IActivityLog[] =>
     Object.values(
       dataArray.reduce<Record<string, IActivityLog>>((acc, current) => {
@@ -174,7 +176,7 @@ export default function ActivitiesPopover(props: PopoverProps) {
         }
 
         return acc;
-      }, {}),
+      }, {})
     );
 
   const fetchActivities = async (notificationIds?: any[]) => {
@@ -190,7 +192,7 @@ export default function ActivitiesPopover(props: PopoverProps) {
 
       if (notificationIds?.length) {
         let notificationActivities = res.data.data?.filter((a: IActivityLog) =>
-          notificationIds?.includes(a.ID),
+          notificationIds?.includes(a.ID)
         );
         for (let i = 0; i < notificationActivities.length; i++) {
           openNotification(notificationActivities[i]);
@@ -227,7 +229,7 @@ export default function ActivitiesPopover(props: PopoverProps) {
           let notificationIds = [record.new.ID];
 
           fetchActivities(notificationIds);
-        },
+        }
       )
       .subscribe();
   }, [customer?.ID]);
@@ -257,7 +259,7 @@ export default function ActivitiesPopover(props: PopoverProps) {
                 <div
                   className={clsx(
                     "h-[22px] w-[28px] border-spacing-2 border border-[#D0D5DD] rounded-[6px] text-12 font-medium flex items-center justify-center",
-                    inter.className,
+                    inter.className
                   )}
                 >
                   {activities?.filter((a) => !a.SEEN)?.length}
@@ -308,7 +310,7 @@ export default function ActivitiesPopover(props: PopoverProps) {
                         {
                           "border-b border-[#EAECF0] dark:border-[#1d222e]":
                             index < arr.length,
-                        },
+                        }
                       )}
                     >
                       <div className="flex justify-between">
@@ -317,7 +319,7 @@ export default function ActivitiesPopover(props: PopoverProps) {
                             <div
                               className={clsx(
                                 "w-[8px] min-w-[8px] h-[8px] bg-primary rounded-full",
-                                { "opacity-0": item.SEEN },
+                                { "opacity-0": item.SEEN }
                               )}
                             ></div>
                           </div>
@@ -337,7 +339,7 @@ export default function ActivitiesPopover(props: PopoverProps) {
                         <div
                           className={clsx(
                             "text-14 text-[#475467] dark:text-content dark:opacity-80",
-                            inter.className,
+                            inter.className
                           )}
                         >
                           {howLongAgo(item.CREATED_AT)}
@@ -347,13 +349,13 @@ export default function ActivitiesPopover(props: PopoverProps) {
                       <div
                         className={clsx(
                           "pl-[20px] text-14 leading-20 text-content",
-                          inter.className,
+                          inter.className
                         )}
                       >
                         <span>
                           {t(
                             // @ts-ignore
-                            ActivityConfigs?.[getConfigTitle(item)]?.title,
+                            ActivityConfigs?.[getConfigTitle(item)]?.title
                           )}
                         </span>
                         {": "}
@@ -393,7 +395,7 @@ export default function ActivitiesPopover(props: PopoverProps) {
               {
                 "w-[16px]": count <= 9,
                 "px-[4px] min-w-[16px]": count > 9,
-              },
+              }
             )}
           >
             {count}

@@ -2,6 +2,7 @@ import Axios from "@/utils/axios";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { TrustpilotStarIcon } from "../Icons";
+import axios from "axios";
 
 // Define the props interface
 interface TrustpilotWidgetProps {
@@ -13,12 +14,12 @@ const TrustpilotWidget: React.FC<TrustpilotWidgetProps> = ({
 }) => {
   const t = useTranslations("Dashboard");
   const lang = useLocale();
-  const [rating, setRating] = useState(null);
+  const [rating, setRating] = useState<string>("4.7");
 
   useEffect(() => {
     (async () => {
       try {
-        const res = await Axios.get(`/api/get-trustpilot-score`);
+        const res = await axios.get(`/api/get-trustpilot-score`);
         setRating(res?.data?.rating);
       } catch (error: any) {
         console.log("TP", error.message);

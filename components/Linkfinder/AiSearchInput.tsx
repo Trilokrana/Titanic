@@ -1,6 +1,7 @@
 "use client";
 import { SearchIcon } from "@/components/Icons";
 import { useShared } from "@/context/SharedContext";
+import { useTheme } from "@/components/theme-provider";
 import { AhrefSupportedCountries, Countries } from "@/data/countries";
 import {
   contains,
@@ -41,7 +42,7 @@ const StyledInput = styled(Input)`
   }
 `;
 
-const CustomAutoComplete = styled(AutoComplete) <{ darkMode: boolean }>`
+const CustomAutoComplete = styled(AutoComplete)<{ darkMode: boolean }>`
   flex: 1;
   width: 100% !important;
 
@@ -60,13 +61,13 @@ const CustomAutoComplete = styled(AutoComplete) <{ darkMode: boolean }>`
     box-shadow: none !important;
     &::placeholder {
       color: ${({ darkMode }) =>
-    darkMode ? "#cecfd280 !important" : "#34405480 !important"};
+        darkMode ? "#cecfd280 !important" : "#34405480 !important"};
     }
   }
   & .ant-select-selection-placeholder {
     padding-left: 14px !important;
     color: ${({ darkMode }) =>
-    darkMode ? "#cecfd280 !important" : "#34405480 !important"};
+      darkMode ? "#cecfd280 !important" : "#34405480 !important"};
   }
 `;
 export default function AiSearchInput({
@@ -78,7 +79,8 @@ export default function AiSearchInput({
 }: any) {
   const t = useTranslations("LinkFinderAI");
   const inputRef = useRef<HTMLInputElement>(null);
-  const { customer, darkMode } = useShared();
+  const { customer } = useShared();
+  const { darkMode } = useTheme();
   const [typingRegion, setTypingRegion] = useState(false);
   const [inputStarted, setInputStarted] = useState(false);
   const [showNextBtn, setShowNextBtn] = useState(false);
@@ -107,13 +109,13 @@ export default function AiSearchInput({
                 "bg-gray-100 h-[24px] w-[24px] p-[5px] rounded-full",
                 {
                   "dark:bg-[#FFFFFF1A]": true,
-                },
+                }
               )}
             />
             <div
               className={clsx(
                 "text-16 font-medium flex flex-1 justify-between dark:text-[#fff]",
-                inter.className,
+                inter.className
               )}
             >
               <span>{p}</span>
@@ -125,7 +127,7 @@ export default function AiSearchInput({
 
   const getRegionOptions = () => {
     return AhrefSupportedCountries?.filter((c) =>
-      contains(c.country_name, regionSearch),
+      contains(c.country_name, regionSearch)
     ).map((c) => ({
       value: c.country_code,
       label: (
@@ -209,7 +211,7 @@ export default function AiSearchInput({
     let extension = extractDomainExtension(inputData.target);
     if (extension?.length) {
       let country = Countries.find(
-        (c) => c.country_code.toLowerCase() === extension?.toLowerCase(),
+        (c) => c.country_code.toLowerCase() === extension?.toLowerCase()
       );
       if (!!country?.country_code) {
         setInputData({ ...inputData, region: country.country_code });
@@ -241,7 +243,7 @@ export default function AiSearchInput({
               {
                 "shadow-custom-yellow": darkMode && inputFocused === 2,
                 "shadow-custom-blue": !darkMode && inputFocused === 2,
-              },
+              }
             )}
           >
             <input
@@ -320,7 +322,7 @@ export default function AiSearchInput({
           {
             "shadow-custom-yellow": darkMode && inputFocused === 1,
             "shadow-custom-blue": !darkMode && inputFocused === 1,
-          },
+          }
         )}
       >
         <CustomAutoComplete
@@ -357,7 +359,7 @@ export default function AiSearchInput({
               "fade-in h-[24px] border-l border-content dark:border-[#DCDDDF] flex items-center w-[74px]",
               {
                 "!w-[200px]": typingRegion,
-              },
+              }
             )}
           >
             {!typingRegion ? (
@@ -423,7 +425,7 @@ export default function AiSearchInput({
           "w-[145px] h-full px-[14px] rounded-[8px] text-white dark:text-[#161B26] !text-14 !font-bold bg-[#3e4fea] dark:bg-[#E1FF00]",
           {
             hidden: !showNextBtn,
-          },
+          }
         )}
         onClick={handleNext}
       >

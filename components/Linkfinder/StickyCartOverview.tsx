@@ -1,5 +1,6 @@
 "use client";
 import { useShared } from "@/context/SharedContext";
+import { useTheme } from "@/components/theme-provider";
 import Axios from "@/utils/axios";
 import { formatNumber } from "@/utils/functions";
 import { loadStripe } from "@stripe/stripe-js";
@@ -12,7 +13,8 @@ export default function StickyCartOverview() {
   const t = useTranslations("global");
   const lang = useLocale();
   const { cart } = useShared();
-  const { customer, darkMode } = useShared();
+  const { customer } = useShared();
+  const { darkMode } = useTheme();
   const router = useRouter();
 
   const [checkoutLoading, setcheckoutLoading] = useState(false);
@@ -78,7 +80,7 @@ export default function StickyCartOverview() {
                 : "0px 0px 10px 1px #3E4FEAB2",
             }}
             className={clsx(
-              "h-[56px] w-[187px] rounded-[10px] text-white dark:text-[#0C111D] text-14 leading-[24px] font-bold bg-[#3e4fea] dark:bg-[#E1FF00] hover:scale-[1.05]",
+              "h-[56px] w-[187px] rounded-[10px] text-white dark:text-[#0C111D] text-14 leading-[24px] font-bold bg-[#3e4fea] dark:bg-[#E1FF00] hover:scale-[1.05]"
             )}
           >
             {t("Checkout")}

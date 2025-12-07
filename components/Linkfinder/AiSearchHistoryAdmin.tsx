@@ -1,5 +1,6 @@
 "use client";
 import { useShared } from "@/context/SharedContext";
+import { useTheme } from "@/components/theme-provider";
 import { IDateRange } from "@/types/filter";
 import { ISearchAiResult } from "@/types/search";
 import Axios from "@/utils/axios";
@@ -47,7 +48,8 @@ export default function AiSearchHistory({
   dateRange: IDateRange;
 }) {
   const lang = useLocale();
-  const { customer, darkMode } = useShared();
+  const { customer } = useShared();
+  const { darkMode } = useTheme();
   const router = useRouter();
   const [loading, setLoading] = useState(true);
   const [history, setHistory] = useState<ISearchAiResult[]>([]);
@@ -122,7 +124,7 @@ export default function AiSearchHistory({
             <tr
               className={clsx(
                 "text-12 font-medium text-content whitespace-nowrap dark:text-[#94969C]",
-                inter.className,
+                inter.className
               )}
             >
               <th className="text-left py-[12px] px-[24px] pl-[32px]">

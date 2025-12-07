@@ -6,7 +6,7 @@ import clsx from "clsx";
 import styled from "styled-components";
 import { Inter } from "next/font/google";
 
-import { useShared } from "@/context/SharedContext";
+import { useTheme } from "@/components/theme-provider";
 import { extractDomain, formatNumber } from "@/utils/functions";
 import { TablePopover } from "./AISearchResult";
 import { TKeywordData } from "@/types/search";
@@ -33,7 +33,7 @@ const SerpResultsTable = ({
 }: SerpResultsTableProps) => {
   const t = useTranslations("global");
   const lang = useLocale();
-  const { darkMode } = useShared();
+  const { darkMode } = useTheme();
   const [showNextFive, setShowNextFive] = useState(false);
 
   const serpResult = useMemo(() => {

@@ -38,6 +38,7 @@ import SidebarExtended from "./SidebarExtended";
 import Show from "@/components/Others/Show";
 import { UserSwitchOutlined } from "@ant-design/icons";
 import clsx from "clsx";
+import { useTheme } from "@/components/theme-provider";
 
 // Reusable Sidebar Link
 interface SidebarLinkProps {
@@ -267,7 +268,9 @@ const SidebarCollapsePanel: React.FC<SidebarCollapsePanelProps> = React.memo(
 );
 
 const Sidebar = () => {
-  const { customer, darkMode, switchIntAccMode } = useShared();
+  const { customer, switchIntAccMode } = useShared();
+  const { themeKey } = useTheme();
+  const darkMode = themeKey === "dark";
   const t = useTranslations("Sidebar");
   const lang = useLocale();
   const pathname = usePathname();
@@ -464,7 +467,7 @@ const Sidebar = () => {
                 onClick={handleLinkClick}
               />
             ))}
-            <Divider className="my-px! bg-gray-200" />
+            <Divider className="my-0.5! bg-foreground/30" />
             <SidebarCollapsePanel
               icon={LinkSquareIcon}
               label="Linkbuilding"

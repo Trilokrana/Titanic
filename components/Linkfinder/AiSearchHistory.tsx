@@ -5,6 +5,7 @@ import {
   XCircledIcon,
 } from "@/components/Icons";
 import { useShared } from "@/context/SharedContext";
+import { useTheme } from "@/components/theme-provider";
 import { TaiSearchHistory } from "@/types/search";
 import Axios from "@/utils/axios";
 import { formatNumber } from "@/utils/functions";
@@ -94,7 +95,8 @@ export const TablePopover: React.FC<TablePopoverProps> = ({
 export default function AiSearchHistory() {
   const t = useTranslations("LinkfinderAiHistory");
   const lang = useLocale();
-  const { customer, darkMode } = useShared();
+  const { customer } = useShared();
+  const { darkMode } = useTheme();
   const router = useRouter();
   const [loading, setLoading] = useState(true);
   const [history, setHistory] = useState<TaiSearchHistory[]>([]);
@@ -248,7 +250,7 @@ export default function AiSearchHistory() {
           <tr
             className={clsx(
               "text-12 font-medium text-content dark:text-[#94969C]",
-              inter.className,
+              inter.className
             )}
           >
             <th className="text-left py-[12px] px-[24px] pl-[32px]">
@@ -268,10 +270,7 @@ export default function AiSearchHistory() {
               />
             </th>
             <th className="text-right cursor-pointer">
-              <TablePopover
-                title="PUBLISHER_TITLE"
-                content="PUBLISHERS_INFO"
-              />
+              <TablePopover title="PUBLISHER_TITLE" content="PUBLISHERS_INFO" />
             </th>
             <th className="text-right pr-[32px]"> </th>
           </tr>
@@ -286,8 +285,8 @@ export default function AiSearchHistory() {
                   onClick={() =>
                     router.push(
                       `/linkfinder-ai/${h.ID}?backUrl=${encodeURIComponent(
-                        "/linkfinder-ai",
-                      )}`,
+                        "/linkfinder-ai"
+                      )}`
                     )
                   }
                 >

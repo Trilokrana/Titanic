@@ -1,5 +1,5 @@
 "use client";
-import { useShared } from "@/context/SharedContext";
+import { useTheme } from "@/components/theme-provider";
 import { removeDomainProtocol } from "@/utils/functions";
 import { LoadingOutlined } from "@ant-design/icons";
 import { GlobeAltIcon, PlusIcon, XMarkIcon } from "@heroicons/react/24/outline";
@@ -42,7 +42,7 @@ const AiCompetitorInput: React.FC<IAiCompetitorInputProps> = ({
   onFindBacklinks,
 }: any) => {
   const t = useTranslations("global");
-  const { darkMode } = useShared();
+  const { darkMode } = useTheme();
   const inputRef = useRef<HTMLInputElement>(null);
   const [inputFocused, setInputFocused] = useState<boolean>(false);
   const [competitor, setCompetitor] = useState("");
@@ -68,7 +68,7 @@ const AiCompetitorInput: React.FC<IAiCompetitorInputProps> = ({
             {
               "shadow-custom-yellow": darkMode && inputFocused,
               "shadow-custom-blue": !darkMode && inputFocused,
-            },
+            }
           )}
         >
           <input
