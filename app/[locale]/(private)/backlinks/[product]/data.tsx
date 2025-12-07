@@ -141,12 +141,12 @@ export default function ProductPage() {
 
     let { data } = await Axios.post(
       "/api/contentlinks/get-product",
-      dataToSend,
+      dataToSend
     ).then((res) => res.data);
 
     if (data?.length) {
       if (data[0]?.AVAILABLE == false) {
-        message.info("Product not available!");
+        message.info(t("Product not available!"));
         return router.push("/contentlinks");
       }
 
@@ -392,7 +392,7 @@ export default function ProductPage() {
                       <span
                         className={clsx(
                           "mb-[5px] mr-[3px] text-14 text-[#B42318] line-through font-bold",
-                          { hidden: customer.CUSTOMER_DISCOUNT < 0 },
+                          { hidden: customer.CUSTOMER_DISCOUNT < 0 }
                         )}
                       >
                         € {formatNumber(Math.round(product.PRICE), lang)},-
@@ -409,12 +409,12 @@ export default function ProductPage() {
                               applyDiscount(
                                 +product.PRICE,
                                 customer.CUSTOMER_DISCOUNT,
-                                isCustomerDiscount(customer),
+                                isCustomerDiscount(customer)
                               ),
-                              product.SALE,
-                            ),
+                              product.SALE
+                            )
                           ),
-                          lang,
+                          lang
                         )}
                         ,-
                       </span>
@@ -463,7 +463,7 @@ export default function ProductPage() {
               <div className="text-content p-[24px] text-14 leading-24">
                 <div>
                   {t(
-                    "Contact us via live chat or by phone - we'll be happy to help you find the best backlinks for your project!",
+                    "Contact us via live chat or by phone - we'll be happy to help you find the best backlinks for your project!"
                   )}
                 </div>
 

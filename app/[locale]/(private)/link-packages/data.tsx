@@ -248,7 +248,7 @@ export default function LinkPackage() {
       });
       setData(data);
     } catch (error) {
-      message.error("Failed to fetch link packages.");
+      message.error(t("Failed to fetch link packages."));
     } finally {
       setLoading(false);
     }
@@ -258,7 +258,7 @@ export default function LinkPackage() {
     basePrice: number,
     links: number,
     price: number,
-    sale: number,
+    sale: number
   ) => {
     return (
       Math.round((links * basePrice) / 2 - price) +
@@ -269,7 +269,7 @@ export default function LinkPackage() {
   const getPackages = (
     type = "BASE",
     linktype: string,
-    linkauthority: string,
+    linkauthority: string
   ) => {
     let tail = "";
     let startPrice = 449;
@@ -277,22 +277,22 @@ export default function LinkPackage() {
     if (linktype === "Regular" && linkauthority === "25+ DR") {
       tail = "_REGULAR_DR_25";
       startPrice = data?.find((pkg) =>
-        pkg.NAME.includes("_REGULAR_DR_25"),
+        pkg.NAME.includes("_REGULAR_DR_25")
       )?.PRICE;
     } else if (linktype === "Regular" && linkauthority === "40+ DR") {
       tail = "_REGULAR_DR_40";
       startPrice = data?.find((pkg) =>
-        pkg.NAME.includes("_REGULAR_DR_40"),
+        pkg.NAME.includes("_REGULAR_DR_40")
       )?.PRICE;
     } else if (linktype === "Explicit" && linkauthority === "25+ DR") {
       tail = "_EXPLICIT_DR_25";
       startPrice = data?.find((pkg) =>
-        pkg.NAME.includes("_EXPLICIT_DR_25"),
+        pkg.NAME.includes("_EXPLICIT_DR_25")
       )?.PRICE;
     } else if (linktype === "Explicit" && linkauthority === "40+ DR") {
       tail = "_EXPLICIT_DR_40";
       startPrice = data?.find((pkg) =>
-        pkg.NAME.includes("_EXPLICIT_DR_40"),
+        pkg.NAME.includes("_EXPLICIT_DR_40")
       )?.PRICE;
     }
 
@@ -302,12 +302,12 @@ export default function LinkPackage() {
           pkg.NAME.includes(tail) &&
           (type === "BASE"
             ? !pkg.NAME.includes("ENTERPRISE")
-            : pkg.NAME.includes("ENTERPRISE")),
+            : pkg.NAME.includes("ENTERPRISE"))
       )
       ?.map((pkg, index) => {
         console.log(
           "saved",
-          getSavedAmount(startPrice, pkg.ITEMS_COUNT, pkg.PRICE, pkg.SALE),
+          getSavedAmount(startPrice, pkg.ITEMS_COUNT, pkg.PRICE, pkg.SALE)
         );
         return {
           ...pkg,
@@ -316,7 +316,7 @@ export default function LinkPackage() {
             startPrice,
             pkg.ITEMS_COUNT,
             pkg.PRICE,
-            pkg.SALE,
+            pkg.SALE
           ),
         };
       });
@@ -716,7 +716,7 @@ export default function LinkPackage() {
                         "h-[48px] !rounded-full !text-[#2B456B] font-medium",
                         {
                           "!bg-[#FFFFFF] !cursor-default": isInCart(pkg),
-                        },
+                        }
                       )}
                       onClick={() => {
                         if (isInCart(pkg)) return;
@@ -741,7 +741,7 @@ export default function LinkPackage() {
                           >
                             {
                               cart.ITEMS?.filter(
-                                (i) => i.OT_PRODUCT_ID == pkg.ID,
+                                (i) => i.OT_PRODUCT_ID == pkg.ID
                               )?.length
                             }
                           </span>
@@ -991,9 +991,9 @@ export default function LinkPackage() {
                       {formatNumber(
                         Math.round(
                           selectedEnterprisePackage?.PRICE *
-                            (1 - selectedEnterprisePackage?.SALE / 100),
+                            (1 - selectedEnterprisePackage?.SALE / 100)
                         ),
-                        lang,
+                        lang
                       )}
                       ,- €
                     </div>
@@ -1034,10 +1034,10 @@ export default function LinkPackage() {
                     {
                       "!bg-[#FFFFFF] !cursor-default": isInCart(
                         enterprisePackages?.find(
-                          (pkg) => pkg.ITEMS_COUNT === value,
-                        )!,
+                          (pkg) => pkg.ITEMS_COUNT === value
+                        )!
                       ),
-                    },
+                    }
                   )}
                   onClick={() => {
                     if (
@@ -1071,7 +1071,7 @@ export default function LinkPackage() {
                         {selectedEnterprisePackage
                           ? cart.ITEMS?.filter(
                               (i) =>
-                                i.OT_PRODUCT_ID == selectedEnterprisePackage.ID,
+                                i.OT_PRODUCT_ID == selectedEnterprisePackage.ID
                             )?.length
                           : 0}
                       </span>

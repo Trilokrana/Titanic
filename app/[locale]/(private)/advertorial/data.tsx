@@ -24,7 +24,9 @@ const StyledAns = styled.div.withConfig({
   shouldForwardProp: (prop) => prop !== "showMore" && prop !== "index",
 })<IStyledAnsProps>`
   height: ${(props) => (props.showMore === props.index ? "auto" : "0px")};
-  transition: opacity 0.5s ease, visibility 0.5s linear;
+  transition:
+    opacity 0.5s ease,
+    visibility 0.5s linear;
   opacity: ${(props) => (props.showMore === props.index ? 1 : 0)};
 `;
 
@@ -189,12 +191,11 @@ export default function Advertorial() {
           },
         }}
       >
-
         <div className="bg-white mt-[25px] min-h-[50px] px-[16px] py-[8px] rounded-[6px] flex items-center">
           <StyledSegmented
             options={TabsList.map((i) => ({
               ...i,
-              label: t(i.label)
+              label: t(i.label),
             }))}
             value={tab}
             onChange={(value) => {
@@ -215,13 +216,9 @@ export default function Advertorial() {
 
         <div className="bg-white rounded-[8px] w-full p-6 mt-[32px]">
           <div className="text-[40px] font-bold">
-            <span className="text-[#2B456B]">
-              {t("hero_title_1")}
-            </span>
+            <span className="text-[#2B456B]">{t("hero_title_1")}</span>
             <br />
-            <span className="text-[#1A73E8]">
-              {t("hero_title_2")}
-            </span>
+            <span className="text-[#1A73E8]">{t("hero_title_2")}</span>
           </div>
           <div className="grid grid-cols-12 gap-4 mt-[42px]">
             <div className="col-span-6 bg-[#F5F8FA] py-8 rounded-md space-y-6 flex flex-col">
@@ -271,8 +268,7 @@ export default function Advertorial() {
                 {t("pr_drive_traffic")}
               </div>
               <div className="text-[14px] text-[#6D758F] px-6 leading-22">
-                {t(
-"feat_traffic_desc_2"                )}
+                {t("feat_traffic_desc_2")}
               </div>
               <div className="px-6">
                 <div className="flex overflow-hidden flex-col p-3 bg-white rounded-lg max-w-[285px]">
@@ -361,7 +357,8 @@ export default function Advertorial() {
                     {t("on_subpages")}
                   </div>
                   <div className="text-[#369F17] text-14 bg-[#369F171A] rounded-3xl py-2 px-3 whitespace-nowrap max-w-min">
-                    <span className="font-bold">Performance</span> Report
+                    <span className="font-bold">{t("Performance")}</span>{" "}
+                    {t("Report")}
                   </div>
                   <div className="text-[#369F17] text-14 bg-[#369F171A] rounded-3xl py-2 px-3 whitespace-nowrap max-w-min">
                     {t("pr_guaranteed")}{" "}
@@ -375,9 +372,7 @@ export default function Advertorial() {
             <div className="col-span-4 bg-[#F5F8FA] pt-8 pb-4 rounded-md space-y-[18px] flex flex-col">
               <div className="space-y-[18px]">
                 <div className="font-semibold text-[#475467] px-6 text-[18px] leading-22">
-                  {t(
-                    "feat_reporting_title"
-                  )}
+                  {t("feat_reporting_title")}
                 </div>
                 <div className="text-[14px] text-[#6D758F] px-6 leading-22">
                   {t("pr_receive_reports")}
@@ -435,8 +430,7 @@ export default function Advertorial() {
                   {t("step_1_title")}
                 </div>
                 <div className="text-[#3F5779] text-[14px] font-normal leading-[22px]">
-                  {t(
-"step_1_desc"                  )}
+                  {t("step_1_desc")}
                 </div>
               </div>
             </div>
@@ -450,8 +444,7 @@ export default function Advertorial() {
                   {t("step_2_title")}
                 </div>
                 <div className="text-[#3F5779] text-[14px] font-normal leading-[22px]">
-                  {t(
-"step_2_desc"                  )}
+                  {t("step_2_desc")}
                 </div>
               </div>
             </div>
@@ -465,8 +458,7 @@ export default function Advertorial() {
                   {t("step_3_title")}
                 </div>
                 <div className="text-[#3F5779] text-[14px] font-normal leading-[22px]">
-                  {t(
-"step_3_desc"                  )}
+                  {t("step_3_desc")}
                 </div>
               </div>
             </div>
@@ -480,8 +472,7 @@ export default function Advertorial() {
                   {t("step_4_title")}
                 </div>
                 <div className="text-[#3F5779] text-[14px] font-normal leading-[22px]">
-                  {t(
-"step_4_desc"                  )}
+                  {t("step_4_desc")}
                 </div>
               </div>
             </div>
@@ -495,8 +486,7 @@ export default function Advertorial() {
                   {t("step_5_title")}
                 </div>
                 <div className="text-[#3F5779] text-[14px] font-normal leading-[22px]">
-                  {t(
-"step_5_desc"                  )}
+                  {t("step_5_desc")}
                 </div>
               </div>
             </div>
@@ -512,11 +502,7 @@ export default function Advertorial() {
               <div className="pb-2 text-20 font-semibold">
                 {t("faq_main_title")}
               </div>
-              <div className="text-[14px]">
-                {t(
-                  "faq_main_desc"
-                )}
-              </div>
+              <div className="text-[14px]">{t("faq_main_desc")}</div>
             </div>
 
             <div className="divide-y">
@@ -553,11 +539,7 @@ export default function Advertorial() {
           <div className="col-span-4">
             <div className="bg-[#1A2742] rounded-lg p-[24px] text-white h-[701px] relative">
               <div className="text-18 font-semibold">{t("sidebar_title")}</div>
-              <div className="text-[15px] mt-2">
-                {t(
-                  "sidebar_desc"
-                )}
-              </div>
+              <div className="text-[15px] mt-2">{t("sidebar_desc")}</div>
               <div className="mt-5 z-[2] absolute">
                 <button
                   id="launch-chat"
@@ -580,6 +562,4 @@ export default function Advertorial() {
       </ConfigProvider>
     </div>
   );
-};
-
-
+}

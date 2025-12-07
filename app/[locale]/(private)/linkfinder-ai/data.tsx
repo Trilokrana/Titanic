@@ -160,13 +160,13 @@ export default function LinkfinderAi() {
 
         setKeywords((prevData) => [...prevData, keywordData]);
         handleKeywordCheckboxChange(keyword, true);
-        message.info("Keyword added successfully!");
+        message.info(t("Keyword added successfully!"));
       } else {
-        message.error("No such keyword found!");
+        message.error(t("No such keyword found!"));
       }
     } catch (error) {
       console.log(error);
-      message.error("Something went wrong! Try another keyword");
+      message.error(t("Something went wrong! Try another keyword"));
     } finally {
       clearInput();
       setIsLoadingAddKeyword(false);
@@ -181,18 +181,18 @@ export default function LinkfinderAi() {
       setIsLoadingAddCompetitor(true);
 
       if (!DOMAIN_REGEX.test(domain))
-        return message.error("Please enter a valid domain!");
+        return message.error(t("Please enter a valid domain!"));
 
       const extractedDomain = extractDomain(domain);
 
       const isCompetitorExists = competitors.includes(extractedDomain);
 
       if (isCompetitorExists)
-        return message.info("Competitor already added in the list!");
+        return message.info(t("Competitor already added in the list!"));
 
       setCompetitors((prevData) => [...prevData, extractedDomain]);
       handleCompetitorCheckboxChange(domain, true);
-      message.info("Competitor added successfully!");
+      message.info(t("Competitor added successfully!"));
     } catch (error) {
       console.log(error);
     } finally {
@@ -221,7 +221,7 @@ export default function LinkfinderAi() {
       setCurrentStep(2);
     } catch (error) {
       console.log(error);
-      message.error("Something went wrong! Please try again.");
+      message.error(t("SomethingWentWrongPleaseTryAgain"));
     } finally {
       setIsLoadingKeywords(false);
     }
@@ -256,7 +256,7 @@ export default function LinkfinderAi() {
         };
       } else {
         if (keywords.length >= 5) {
-          message.warning("You can select a maximum of 5 keywords!");
+          message.warning(t("You can select a maximum of 5 keywords!"));
           return prevData;
         }
         return { ...prevData, keywords: [...keywords, keyword] };
@@ -278,7 +278,7 @@ export default function LinkfinderAi() {
         };
       } else {
         if (competitors.length >= 5) {
-          message.warning("You can select a maximum of 5 competitors!");
+          message.warning(t("You can select a maximum of 5 competitors!"));
           return prevData;
         }
         return { ...prevData, competitors: [...competitors, competitor] };
@@ -289,7 +289,7 @@ export default function LinkfinderAi() {
   const handleFindCompetitors = async () => {
     try {
       if (data?.keywords?.length > 5)
-        return message.warning("You can select a maximum of 5 keywords!");
+        return message.warning(t("You can select a maximum of 5 keywords!"));
       setIsLoadingCompetitors(true);
       setCurrentStep(3);
       const res = await Axios.post("/api/ai/get-competitors", {
@@ -299,7 +299,7 @@ export default function LinkfinderAi() {
       });
       setCompetitors(res.data.data);
     } catch (error) {
-      message.error("Something went wrong!");
+      message.error(t("Something went wrong!"));
     } finally {
       setIsLoadingCompetitors(false);
     }
@@ -308,7 +308,7 @@ export default function LinkfinderAi() {
   const handleFindBacklinks = async () => {
     try {
       if (data?.competitors?.length > 5)
-        return message.warning("You can select a maximum of 5 competitors!");
+        return message.warning(t("You can select a maximum of 5 competitors!"));
 
       setIsLoadingBacklinks(true);
 
@@ -317,10 +317,10 @@ export default function LinkfinderAi() {
         router.push("/linkfinder-ai/" + res.data?.ID);
         setIsSearchCompleted(true);
       } else {
-        return message.error("Something went wrong!");
+        return message.error(t("Something went wrong!"));
       }
     } catch (error) {
-      message.error("Something went wrong!");
+      message.error(t("Something went wrong!"));
     } finally {
       setIsLoadingBacklinks(false);
     }

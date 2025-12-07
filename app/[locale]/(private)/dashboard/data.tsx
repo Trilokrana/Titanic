@@ -73,7 +73,7 @@ export default function dashboard() {
     },
     {
       value: "EXPLICIT_DEALS",
-      label: t("Special Topics Deals"),
+      label: "Special Topics Deals",
     },
   ];
 

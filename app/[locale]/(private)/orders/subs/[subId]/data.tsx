@@ -2,7 +2,11 @@
 import Button from "@/components/Customized/Button";
 import { CopyIcon } from "@/components/Icons";
 import BasicMeta from "@/components/Others/BasicMeta";
-import { getTitle, PremiumContentMeetLinkDE, PremiumContentMeetLinkEN } from "@/data/premium-content";
+import {
+  getTitle,
+  PremiumContentMeetLinkDE,
+  PremiumContentMeetLinkEN,
+} from "@/data/premium-content";
 import {
   IContentSubscription,
   IContentSubscriptionFulfillments,
@@ -21,7 +25,7 @@ import clsx from "clsx";
 import copy from "copy-to-clipboard";
 import { Spin } from "antd";
 import moment from "moment";
-import  { useLocale, useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import styled from "styled-components";
@@ -115,7 +119,7 @@ export default function OrderDetailsPage() {
           SUBSCRIPTION_ID: subscription.ID,
         }).then((res) => {
           if (res.data?.success) {
-            message.success("Subscription cancelled successfully!");
+            message.success(t("Subscription cancelled successfully!"));
             setLoading(true);
             setSubscription((curr) => ({ ...curr, STATUS: "CANCELLED" }));
           }
@@ -369,5 +373,3 @@ const CopyContentBox = ({
     </div>
   );
 };
-
-

@@ -56,29 +56,29 @@ interface CustomizeOrderModalProps {
 const defaultValue = new Date();
 
 const TOPIC_CONTENT = () => {
-  const t = useTranslations("global");
+  const t = useTranslations("CustomizeOrder");
   const lang = useLocale();
 
   const topics = [
     {
-      title: t("co_topic_1_title"),
-      description: t("co_topic_1_description"),
+      title: t("coTopic1Title"),
+      description: t("coTopic1Description"),
     },
     {
-      title: t("co_topic_2_title"),
-      description: t("co_topic_2_description"),
+      title: t("coTopic2Title"),
+      description: t("coTopic2Description"),
     },
     {
-      title: t("co_topic_3_title"),
-      description: t("co_topic_3_description"),
+      title: t("coTopic3Title"),
+      description: t("coTopic3Description"),
     },
     {
-      title: t("co_topic_4_title"),
-      description: t("co_topic_4_description"),
+      title: t("coTopic4Title"),
+      description: t("coTopic4Description"),
     },
     {
-      title: t("co_topic_5_title"),
-      description: t("co_topic_5_description"),
+      title: t("coTopic5Title"),
+      description: t("coTopic5Description"),
     },
   ];
   return (
@@ -96,32 +96,32 @@ const TOPIC_CONTENT = () => {
 };
 
 const ANCHOR_TEXT_CONTENT = () => {
-  const t = useTranslations("Dashboard");
+  const t = useTranslations("CustomizeOrder");
 
   const tips = [
     {
-      label: t("co_anchor_naturalness_label"),
-      text: t("co_anchor_naturalness_text"),
+      label: t("coAnchorNaturalnessLabel"),
+      text: t("coAnchorNaturalnessText"),
     },
     {
-      label: t("co_anchor_context_label"),
-      text: t("co_anchor_context_text"),
+      label: t("coAnchorContextLabel"),
+      text: t("coAnchorContextText"),
     },
     {
-      label: t("co_anchor_relevance_label"),
-      text: t("co_anchor_relevance_text"),
+      label: t("coAnchorRelevanceLabel"),
+      text: t("coAnchorRelevanceText"),
     },
     {
-      label: t("co_anchor_variation_label"),
-      text: t("co_anchor_variation_text"),
+      label: t("coAnchorVariationLabel"),
+      text: t("coAnchorVariationText"),
     },
     {
-      label: t("co_anchor_balance_label"),
-      text: t("co_anchor_balance_text"),
+      label: t("coAnchorBalanceLabel"),
+      text: t("coAnchorBalanceText"),
     },
     {
-      label: t("co_anchor_brand_mentions_label"),
-      text: t("co_anchor_brand_mentions_text"),
+      label: t("coAnchorBrandMentionsLabel"),
+      text: t("coAnchorBrandMentionsText"),
     },
   ];
 
@@ -144,7 +144,7 @@ export default function CustomizeOrderModal({
   onCustomizeComplete,
   ...props
 }: CustomizeOrderModalProps) {
-  const t = useTranslations("global");
+  const t = useTranslations("CustomizeOrder");
   const lang = useLocale();
 
   const [autoAnchorText, setAutoAnchorText] = useState(false);
@@ -199,7 +199,7 @@ export default function CustomizeOrderModal({
     const orderId = order?.ID;
 
     if (!!!publisher || !!!target || !!!aiTopicKeyword) {
-      return message.error(t("Please enter Target link & Keyword first!"));
+      return message.error(t("pleaseEnterTargetLinkAndKeyword"));
     }
 
     try {
@@ -225,7 +225,7 @@ export default function CustomizeOrderModal({
     const orderId = order?.ID;
 
     if (!!!publisher || !!!target || !!!aiAnchorKeyword) {
-      return message.error(t("Please enter Target link & Keyword first!"));
+      return message.error(t("pleaseEnterTargetLinkAndKeyword"));
     }
 
     try {
@@ -261,7 +261,7 @@ export default function CustomizeOrderModal({
 
     // Pass the properly formatted string to the callback
     callback(
-      `${formattedStartDate}.-${formattedEndDate}.${formattedMonth}.${formattedYear}`,
+      `${formattedStartDate}.-${formattedEndDate}.${formattedMonth}.${formattedYear}`
     );
 
     setValue({ startDate, endDate });
@@ -287,7 +287,7 @@ export default function CustomizeOrderModal({
 
           if (!!error) {
             console.log(error);
-            message.error(`${t("UPLOAD_FAILED")}`);
+            message.error(`${t("uploadFailed")}`);
             break;
           }
 
@@ -299,7 +299,7 @@ export default function CustomizeOrderModal({
         }
       }
 
-      message.success(`${t("FILES_UPLOADED")}`);
+      message.success(`${t("filesUploaded")}`);
     }
 
     return publicUrls;
@@ -313,7 +313,7 @@ export default function CustomizeOrderModal({
       TARGET_LINK,
       ...values
     }: any,
-    { resetForm }: any,
+    { resetForm }: any
   ) => {
     let FILES = await handleUploadFiles();
 
@@ -336,15 +336,15 @@ export default function CustomizeOrderModal({
 
     let respOrder = await Axios.post(
       "/api/v2/orders/customize",
-      dataToSend,
+      dataToSend
     ).then((res) => res.data);
 
     if (!!!respOrder?.ID) {
-      return message.error(t("SOMETHING_WRONG"));
+      return message.error(t("somethingWrong"));
     } else {
       resetForm();
       onCustomizeComplete(respOrder);
-      message.success(`${t("ORDER_CUSTOMIZED")}`);
+      message.success(`${t("orderCustomized")}`);
       setValue(null);
       setUploadTextContent(false);
       setChooseDueOn(true);
@@ -390,7 +390,7 @@ export default function CustomizeOrderModal({
             <Form>
               <div>
                 <div className="text-14 mt-5 leading-20 font-medium text-gray-700">
-                  {t("Text creation")}
+                  {t("textCreation")}
                 </div>
 
                 <div className="mt-3 grid grid-cols-2 gap-5">
@@ -405,14 +405,14 @@ export default function CustomizeOrderModal({
                         "opacity-60": uploadTextContent,
                         "bg-secondary col-span-2 border-0":
                           order.EXTENDED_CONTENT,
-                      },
+                      }
                     )}
                   >
                     <span>
                       {t(
                         order.EXTENDED_CONTENT
                           ? "Extended text (1400 words)"
-                          : "Free content (700 words)",
+                          : "Free content (700 words)"
                       )}
                     </span>
                     <Checkbox
@@ -431,10 +431,10 @@ export default function CustomizeOrderModal({
                         "flex h-11 cursor-pointer items-center justify-between rounded-md border border-gray-200 px-4 text-[13px] text-[#667085] transition-all",
                         {
                           "opacity-60": !uploadTextContent,
-                        },
+                        }
                       )}
                     >
-                      <span>{t("Upload your own content")}</span>
+                      <span>{t("uploadYourOwnContent")}</span>
                       <Checkbox
                         name="UPLOAD_FILE"
                         checked={uploadTextContent}
@@ -457,9 +457,9 @@ export default function CustomizeOrderModal({
                       <>
                         <div className="text-14 text-content">
                           <span className="text-primary font-medium">
-                            {t("Select document")}
+                            {t("selectDocument")}
                           </span>{" "}
-                          {t("or drop here")}
+                          {t("orDropHere")}
                         </div>
                         <div className="text-14 text-content">
                           DOC, DOCX, PDF, PAGES
@@ -484,7 +484,7 @@ export default function CustomizeOrderModal({
                     htmlFor="TARGET_LINK"
                     className="text-14 leading-20 font-medium text-gray-700"
                   >
-                    {t("Link target")}*
+                    {t("linkTarget")}*
                   </label>
                 </div>
                 <Field
@@ -512,7 +512,7 @@ export default function CustomizeOrderModal({
                         htmlFor="ARTICLE_HEADLINE"
                         className="text-14 leading-20 font-medium text-gray-700"
                       >
-                        {t("Topic")}*
+                        {t("topic")}*
                       </label>
                       <Popover
                         content={<TOPIC_CONTENT />}
@@ -527,7 +527,7 @@ export default function CustomizeOrderModal({
                           type="text"
                           id="ARTICLE_HEADLINE"
                           name="ARTICLE_HEADLINE"
-                          placeholder={t("What topic should the text cover?")}
+                          placeholder={t("whatTopicShouldTextCover")}
                           className="border-outline-2 h-11 w-full rounded-lg border px-3.5 text-[15px] text-gray-500 focus:border-gray-500"
                         />
                       </Show>
@@ -572,7 +572,7 @@ export default function CustomizeOrderModal({
                           </button>
                         </div>
                       </Show>
-                      <Tooltip title={t("AI-generated topic")}>
+                      <Tooltip title={t("aiGeneratedTopic")}>
                         <Button
                           className="h-[44px]"
                           htmlType="button"
@@ -601,7 +601,7 @@ export default function CustomizeOrderModal({
                           }
                           className={cn(
                             values?.ARTICLE_HEADLINE !== item &&
-                              "bg-[#E9F4FE] font-medium text-[#0F48BA]",
+                              "bg-[#E9F4FE] font-medium text-[#0F48BA]"
                           )}
                           onClick={() =>
                             setFieldValue("ARTICLE_HEADLINE", item)
@@ -634,7 +634,7 @@ export default function CustomizeOrderModal({
                   <Popover
                     content={<ANCHOR_TEXT_CONTENT />}
                     title={t(
-                      "Anchor Text Optimization: The Most Important Tips",
+                      "Anchor Text Optimization: The Most Important Tips"
                     )}
                   >
                     <QuestionMarkCircleIcon className="mt-[1px] w-[16px]" />
@@ -647,12 +647,12 @@ export default function CustomizeOrderModal({
                       id="ANCHOR_TEXT"
                       name="ANCHOR_TEXT"
                       disabled={autoAnchorText}
-                      placeholder={t("Which anchor text should be used?")}
+                      placeholder={t("whichAnchorTextShouldBeUsed")}
                       className={cn(
                         "border-outline-2 h-11 w-full rounded-lg border px-3.5 text-[15px] text-gray-500 transition-all focus:border-gray-500",
                         {
                           "opacity-60": autoAnchorText,
-                        },
+                        }
                       )}
                     />
                   </Show>
@@ -700,7 +700,7 @@ export default function CustomizeOrderModal({
                   </Show>
 
                   <Show IF={!uploadTextContent}>
-                    <Tooltip title={t("AI-generated Anchortext")}>
+                    <Tooltip title={t("aiGeneratedAnchortext")}>
                       <Button
                         className="h-[44px]"
                         htmlType="button"
@@ -728,7 +728,7 @@ export default function CustomizeOrderModal({
                       onChange={() => setFieldValue("ANCHOR_TEXT", item)}
                       className={cn(
                         values?.ANCHOR_TEXT !== item &&
-                          "bg-[#E9F4FE] font-medium text-[#0F48BA]",
+                          "bg-[#E9F4FE] font-medium text-[#0F48BA]"
                       )}
                       onClick={() => setFieldValue("ANCHOR_TEXT", item)}
                     >
@@ -752,7 +752,7 @@ export default function CustomizeOrderModal({
                       setPreviousAnkerVal(values.ANCHOR_TEXT);
                       setFieldValue(
                         "ANCHOR_TEXT",
-                        t("Let linkbroker choose anchor text"),
+                        t("letLinkbrokerChooseAnchorText")
                       );
                     } else {
                       setFieldValue("ANCHOR_TEXT", previousAnkerVal);
@@ -774,7 +774,7 @@ export default function CustomizeOrderModal({
 
               <div>
                 <div className="text-14 mt-5 leading-20 font-medium text-gray-700">
-                  {t("Publication")}*
+                  {t("publication")}*
                 </div>
 
                 <div className="mt-3 grid grid-cols-2 gap-5">
@@ -788,10 +788,10 @@ export default function CustomizeOrderModal({
                       "flex h-11 cursor-pointer items-center justify-between rounded-md border border-gray-200 px-4 text-[13px] text-[#667085] transition-all",
                       {
                         "opacity-60": chooseDueOn,
-                      },
+                      }
                     )}
                   >
-                    <span>{t("As soon as possible")}</span>
+                    <span>{t("asSoonAsPossible")}</span>
                     <Checkbox
                       checked={!chooseDueOn}
                       className="bg-white h-[14px] w-[14px] rounded border border-gray-300 bg-gray-100 focus:ring-0 focus:ring-offset-0 text-primary"
@@ -811,7 +811,7 @@ export default function CustomizeOrderModal({
                           .click();
                       }}
                       className={cn(
-                        "flex h-11 cursor-pointer items-center justify-between rounded-md border border-gray-200 px-4 text-[13px] text-[#667085] transition-all",
+                        "flex h-11 cursor-pointer items-center justify-between rounded-md border border-gray-200 px-4 text-[13px] text-[#667085] transition-all"
                       )}
                     >
                       <div
@@ -834,17 +834,17 @@ export default function CustomizeOrderModal({
                               });
                             }
                           }}
-                          placeholder={t("Schedule publication")}
+                          placeholder={t("schedulePublication")}
                           inputClassName={cn(
                             "border-transparent focus:border-transparent focus:ring-0 flex-1 border-0 p-0 w-[180px] text-14 focus:outline-none outline-none border-none",
                             {
                               "opacity-60": !chooseDueOn,
-                            },
+                            }
                           )}
                           containerClassName="relative w-full text-gray-700 picker-container"
                           toggleIcon={() => <></>}
                           displayFormat={`${moment(value?.startDate).format(
-                            "DD",
+                            "DD"
                           )}.-${moment(value?.endDate).format("DD")}..${
                             moment(value?.startDate).format("MM") ===
                             moment(value?.endDate).format("MM")
@@ -893,7 +893,7 @@ export default function CustomizeOrderModal({
                   rows={3}
                   id="A_DDITIONAL_INFORMATION"
                   name="A_DDITIONAL_INFORMATION"
-                  placeholder={t("Do you have any wishes or comments to add?")}
+                  placeholder={t("doYouHaveAnyWishesOrComments")}
                   className="border-outline-2 min-h-11 w-full rounded-lg border px-3.5 text-[15px] text-gray-500 focus:border-gray-500"
                 />
                 <ErrorMessage
@@ -921,7 +921,7 @@ export default function CustomizeOrderModal({
                   className="h-[40px] min-h-[40px] w-full flex-1 rounded-md bg-[#4BC34B] text-[15px] font-semibold text-white hover:opacity-70"
                   loading={isSubmitting}
                 >
-                  {t("Send now!")}
+                  {t("sendNow")}
                 </FormButton>
               </div>
             </Form>

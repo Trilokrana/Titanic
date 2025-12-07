@@ -69,7 +69,7 @@ export default function linkpakete() {
       console.error(
         "Checkout URL not provided by API. Please ensure backend returns session.url"
       );
-      message.error("Unable to initialize checkout. Please try again.");
+      message.error(t("UnableToInitializeCheckout"));
       setLoadingStripe(false);
       return;
     }

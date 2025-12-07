@@ -31,7 +31,6 @@ export default function LinkExpired() {
           >
             <ArrowLeftIcon className="h-[24px]" />
             {t("back")}
-            zurück
           </button>
           <button
             id="launch-chat"

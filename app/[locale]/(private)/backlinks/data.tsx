@@ -234,7 +234,7 @@ export default function Backlinks() {
         NOTIFY: true,
       });
       setRequestDomain("");
-      message.success("Thank you! Your request has been submitted.");
+      message.success(t("Thank you! Your request has been submitted."));
     } catch (error: any) {
       console.log(error.message);
     } finally {
@@ -246,7 +246,7 @@ export default function Backlinks() {
     setIsPrimeBannerHidden(isBannerHidden("PRIME_BANNER_HIDDEN_UNTIL"));
     setIsExplicitBannerHidden(isBannerHidden("EXPLICIT_BANNER_HIDDEN_UNTIL"));
     setIsDomainBannerHidden(
-      isBannerHidden("DOMAIN_REQUEST_BANNER_HIDDEN_UNTIL"),
+      isBannerHidden("DOMAIN_REQUEST_BANNER_HIDDEN_UNTIL")
     );
     setIsPrBannerHidden(isBannerHidden("PR_BANNER_HIDDEN_UNTIL"));
     fetchData();
@@ -273,7 +273,7 @@ export default function Backlinks() {
     if (
       tabParam &&
       ["ALL", "PRIME", "DEALS", "NEW", "EXPLICIT", "SPECIAL_TOPICS"].includes(
-        tabParam,
+        tabParam
       )
     ) {
       let _tab = tabParam === "SPECIAL_TOPICS" ? "EXPLICIT" : tabParam;
@@ -737,7 +737,7 @@ export default function Backlinks() {
             "w-full bg-[#162145] text-white rounded-md mt-[25px] flex items-center overflow-hidden relative",
             {
               hidden: isPrBannerHidden || tab !== "PR",
-            },
+            }
           )}
         >
           <div className="min-w-[520px] space-y-[20px] px-[20px] py-[20px]">
@@ -833,7 +833,7 @@ export default function Backlinks() {
             "w-full bg-[#162145] text-white rounded-md mt-[25px] flex items-center overflow-hidden relative",
             {
               hidden: isDomainBannerHidden,
-            },
+            }
           )}
         >
           <div className="min-w-[520px] space-y-[20px] px-[20px] py-[20px]">

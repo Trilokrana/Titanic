@@ -123,7 +123,7 @@ export default function CartPage() {
             console.error(
               "Checkout URL not provided by API. Please ensure backend returns session.url"
             );
-            message.error("Unable to initialize checkout. Please try again.");
+            message.error(t("UnableToInitializeCheckout"));
             setcheckoutLoading(false);
             return;
           }

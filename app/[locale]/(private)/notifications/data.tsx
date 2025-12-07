@@ -78,7 +78,7 @@ export default function Notifications() {
       await Axios.put("/api/settings/update-notification-preferences", {
         emailPreferences,
       });
-      message.success("Notification preferences updated!");
+      message.success(t("Notification preferences updated!"));
     } catch (error: any) {
       message.error(error.message);
     } finally {

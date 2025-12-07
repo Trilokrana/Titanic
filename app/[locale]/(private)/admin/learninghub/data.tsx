@@ -14,6 +14,7 @@ import clsx from "clsx";
 import { Spinner } from "flowbite-react";
 import moment from "moment";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 
 interface IContent {
@@ -55,16 +56,16 @@ export default function AdminLearninghubPage() {
         try {
           const res = await Axios.post(
             "/api/admin/learninghub/delete-content",
-            content,
+            content
           );
           if (res.data?.success) {
-            message.success("Content deleted successfully!");
+            message.success(t("Content deleted successfully!"));
             setContents((curr) => [
               ...curr.filter((item) => item.ID !== content.ID),
             ]);
           }
         } catch {
-          message.error("Something went wrong!");
+          message.error(t("Something went wrong!"));
         }
       },
     });
@@ -102,7 +103,6 @@ export default function AdminLearninghubPage() {
 
   return (
     <>
-
       <AddLearningContentModal
         open={addModalVisible}
         onCancel={toggleAddModal}

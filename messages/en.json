@@ -126,6 +126,23 @@
     "Registration is now complete": "Registration is now complete",
     "Please complete the information": "Please complete the information",
     "SEO Experience": "SEO Experience",
+    "INVALID_PASSWORD": "Invalid password!",
+    "EMAIL_CHANGED": "Changed email successfully!",
+    "PASSWORD_CHANGED": "Changed password successfully!",
+    "PERSONAL_DETAILS_CHANGED": "Personal details updated successfully!",
+    "Personal data": "Personal data",
+    "Personal Information": "Personal Information",
+    "Address": "Address",
+    "Save": "Save",
+    "Account": "Account",
+    "Change email address": "Change email address",
+    "New e-mail address": "New e-mail address",
+    "Repeat new e-mail address": "Repeat new e-mail address",
+    "Password": "Password",
+    "Change password": "Change password",
+    "Current password": "Current password",
+    "New password": "New password",
+    "Confirm Password": "Confirm Password",
     "Please complete company details": "Please complete your company details. These will also be used for invoicing.",
     "First name": "First name",
     "Last name": "Last name",
@@ -259,7 +276,10 @@
     "Guyana": "Guyana",
     "Congo": "Congo",
     "Cuba": "Cuba",
-    "Phone": "Phone"
+    "Phone": "Phone",
+    "INVALID_PASSWORD": "Invalid password!",
+    "EMAIL_CHANGED": "Changed email successfully!",
+    "PERSONAL_DETAILS_CHANGED": "Personal details updated successfully!"
   },
   "ChooseIndustry": {
     "E-Commerce": "E-Commerce",
@@ -814,7 +834,12 @@
     "Acceptance Rate": "Acceptance Rate",
     "Product Info": "Product Info",
     "Read": "Read",
-    "Copied to clipboard!": "Copied to clipboard!"
+    "Copied to clipboard!": "Copied to clipboard!",
+    "Welcome to Linkbroker!": "Welcome to Linkbroker!",
+    "Paragraph 1": "If you have technical problems or find hidden bugs, use our chat and we'll reward you with a gift voucher!",
+    "Paragraph 2": "Here you will soon find the latest information on our roadmap and an overview of all the features we are currently developing for you. Do you have your own ideas and wishes? Write to us in the chat right away!",
+    "Do you have any questions?": "Do you have any questions?",
+    "Chat now!": "Chat now!"
   },
   "Sidebar": {
     "Dashboard": "Dashboard",
@@ -1510,10 +1535,15 @@
     "Company": "Company",
     "Address": "Address",
     "This field is mandatory": "This field is mandatory",
+    "INVALID_PASSWORD": "Invalid password!",
+    "EMAIL_CHANGED": "Changed email successfully!",
+    "PASSWORD_CHANGED": "Changed password successfully!",
     "Please enter a valid email": "Please enter a valid email",
     "Emails do not match": "Emails do not match",
     "The passwords do not match": "The passwords do not match",
-    "PERSONAL_DETAILS_CHANGED": "Personal details updated successfully!"
+    "PERSONAL_DETAILS_CHANGED": "Personal details updated successfully!",
+    "INVALID_PASSWORD": "Invalid password!",
+    "EMAIL_CHANGED": "Changed email successfully!"
   },
   "billing": {
     "Billing": "Billing",
@@ -1599,9 +1629,10 @@
     "stepsDetailsTitle": "Ordering Process Details",
     "stepsTitle": "Backlink order steps",
     "stepsContact": "Feel free to contact us via live chat or by phone - we will be happy to help you find the best backlinks for your project!",
-    "stepsDescription1": "Select a suitable publisher (site) and click on 'Add to Cart.' Then, click on the cart icon at the top right of the navigation bar. In the cart, you can adjust the quantity of desired backlinks. After that, click 'Next Step.'",
-    "stepsDescription2": "You will now be taken to the checkout and can finalise your booking using any payment method. After successful payment, you will receive an invoice and customisation email. You can then customise your booking under the 'Orders' tab. In addition to the URL and anchor text, you can also specify the text content or select a publication date of your choice. Then simply click on 'Send'.",
-    "stepsDescription3": "As soon as we receive your customisation, we create a high-quality editorial text in which we place your link according to your wishes. As soon as the text is finalised, we immediately contact the publisher and find out whether your link target and anchor text can be published. If the publisher gives us a 'GO', we confirm the publication. We will then send you your backlink by e-mail and in the 'Orders' tab under the corresponding booking."
+    "stepsDescription1": "Select a suitable <strong>publisher (site)</strong> and click on 'Add to Cart.' Then, click on the cart icon at the top right of the navigation bar. In the cart, you can adjust the <strong>quantity</strong> of desired backlinks. After that, click 'Next Step.'",
+    "stepsDescription2": "You will now be taken to the checkout and can finalise your booking using any payment method. After successful payment, you will receive an <strong>invoice and customisation email</strong>. You can then <strong>customise your booking</strong> under the 'Orders' tab. In addition to the <strong>URL</strong> and <strong>anchor text</strong>, you can also specify the text content or select a publication date of your choice. Then simply click on 'Send'.",
+    "stepsDescription3": "As soon as we receive your customisation, we create a high-quality editorial text in which we place your link according to your wishes. As soon as the text is finalised, we immediately contact the publisher and find out whether your link target and anchor text can be published. If the publisher gives us a 'GO', we confirm the publication. We will then <strong>send you your backlink by e-mail</strong> and in the 'Orders' tab under the corresponding booking.",
+    "UnableToInitializeCheckout": "Unable to initialize checkout. Please try again."
   },
   "pagination": {
     "Previous Page": "Previous Page",
@@ -1675,7 +1706,8 @@
     "A notification when an alternative option is confirmed": "A notification when an alternative option is confirmed.",
     "Content Subscription Update": "Content Subscription Update",
     "Updates related to your content subscription": "Updates related to your content subscription.",
-    "Check/uncheck which notification you would like to receive from Linkbroker platform": "Check/uncheck which notification you would like to receive from Linkbroker platform"
+    "Check/uncheck which notification you would like to receive from Linkbroker platform": "Check/uncheck which notification you would like to receive from Linkbroker platform",
+    "Notification preferences updated!": "Notification preferences updated!"
   },
   "faq": {
     "Do you have more questions?": "Do you have more questions?",
@@ -1913,7 +1945,8 @@
     "faq_regular_q": "Should I regularly upload a new disavow file?",
     "faq_regular_a": "Yes, it is advisable to check your backlink profile regularly. If new harmful links appear, you can upload an updated file.",
     "faq_mistake_q": "What happens if I accidentally disavow good links?",
-    "faq_mistake_a": "If a mistake happens, you can upload a new disavow file that removes the mistakenly disavowed links. The previous file will then be overwritten."
+    "faq_mistake_a": "If a mistake happens, you can upload a new disavow file that removes the mistakenly disavowed links. The previous file will then be overwritten.",
+    "UnableToInitializeCheckout": "Unable to initialize checkout. Please try again."
   },
   "Advertorial": {
     "meta_title": "Advertorials",
@@ -1988,7 +2021,9 @@
     "faq_a7": "You can actively participate in the creation of the text to ensure that the content is exactly what you want. After the first draft, you have the opportunity to make corrections and additions. We will work closely with you to create the perfect PR text.",
     "sidebar_title": "Any Questions?",
     "sidebar_desc": "Simply write to us in the live chat and we will be happy to answer all your questions about our link packages.",
-    "sidebar_btn": "Chat Now!"
+    "sidebar_btn": "Chat Now!",
+    "Performance": "Performance",
+    "Report": "Report"
   },
   "Projects": {
     "Projects": "Projects",
@@ -2003,7 +2038,21 @@
     "Create new project": "Create new project",
     "Enter the domain you would like to create as": "Enter the domain you would like to create as",
     "a project and click on Create project": "a project and click on Create project",
-    "Invalid URL": "Invalid URL"
+    "Invalid URL": "Invalid URL",
+    "Add new domains": "Add new domains",
+    "Delete link profile": "Delete link profile",
+    "Archive project": "Archive project",
+    "Unarchive project": "Unarchive project",
+    "Orders": "Orders",
+    "No orders available": "No orders available",
+    "There are no orders for this project yet": "There are no orders for this project yet. As soon as you have created the first order for this project, it will be displayed here.",
+    "Favorites": "Favorites",
+    "No favorites available": "No favorites available",
+    "There are no favorites available for this project yet": "There are no favorites available for this project yet. As soon as you mark the first favorites for this project, they will appear here.",
+    "Link profile": "Link profile",
+    "No link profile available": "No link profile available",
+    "Here you upload your link profile": "Here you upload your link profile. Backlinks that are already in your link profile will be marked with a \"!\" in the content link list. This way you avoid double postings.",
+    "Upload link profile!": "Upload link profile!"
   },
   "Orders": {
     "Orders": "Orders",
@@ -2078,7 +2127,42 @@
     "Disavow": "Disavow",
     "REGISTERED": "Registered",
     "CUSTOMER": "Customer",
-    "DEACTIVATED": "Deactivated"
+    "DEACTIVATED": "Deactivated",
+    "Cancel Subscription?": "Cancel Subscription?",
+    "Yes, Cancel!": "Yes, Cancel!",
+    "Cancel": "Cancel",
+    "Overview": "Overview",
+    "Information": "Information",
+    "Infographic Creation": "Infographic Creation",
+    "COPIED": "Copied to clipboard!",
+    "Customize Order": "Customize Order",
+    "Content creation": "Content creation",
+    "Content approval": "Content approval",
+    "action": "Action required!",
+    "Proceeding": "Proceeding",
+    "Finished": "Finished",
+    "Press Release": "Press Release",
+    "Delivery": "Delivery",
+    "PR Type": "PR Type",
+    "Industry/Category": "Industry/Category",
+    "Image": "Image",
+    "Order": "Order",
+    "Invoice": "Invoice",
+    "Disabled since paid with balance": "Disabled since paid with balance",
+    "How to use the Disavow File?": "How to use the Disavow File?",
+    "See here": "See here",
+    "Inquiry with Publisher": "Inquiry with Publisher",
+    "FEEDBACK_SENT": "Sent feedback successfully!",
+    "Leave a review": "Leave a review",
+    "Send": "Send",
+    "Backlink": "Backlink",
+    "Target URL": "Target URL",
+    "Anchor": "Anchor",
+    "Publishing Date": "Publishing Date",
+    "Uploaded Content": "Uploaded Content",
+    "Content": "Content",
+    "Text Approval": "Text Approval",
+    "No": "No"
   },
   "global": {
     "INVALID_DOMAIN": "Please enter a valid domain!",
@@ -2131,6 +2215,8 @@
     "Place order": "Place order",
     "publisherRejectionReason": "A publisher might reject a request for reasons such as unsuitable content, changed policies, limited capacity, or quality requirements. We are looking for alternatives or can offer a refund.",
     "publisherRejectionHelp": "If you would like to request alternatives or if you wish to cancel the order, you can do so here.",
+    "Subscription cancelled successfully!": "Subscription cancelled successfully!",
+    "UnableToInitializeCheckout": "Unable to initialize checkout. Please try again.",
     "Organic Traffic": "Organic Traffic",
     "Metrics": "Metrics",
     "Visibility index": "Visibility index",
@@ -2155,7 +2241,17 @@
     "Product Info": "Product Info",
     "Read": "Read",
     "Frequently bought with similar domains:": "Frequently bought with similar domains:",
-    "More info": "More info"
+    "More info": "More info",
+    "Cancel Subscription?": "Cancel Subscription?",
+    "Yes, Cancel!": "Yes, Cancel!",
+    "Cancel": "Cancel",
+    "Overview": "Overview",
+    "Infographic Creation": "Infographic Creation",
+    "Date": "Date",
+    "Price": "Price",
+    "This did not work": "This did not work :(",
+    "back": "Back",
+    "Start Live Chat!": "Start Live Chat!"
   },
   "BecomePublisher": {
     "This field is required": "This field is required",
@@ -2710,7 +2806,10 @@
     "Linkfinder AI is finding most relevant backlinks you should buy": "Linkfinder AI is finding most relevant backlinks you should buy...",
     "free searches": "free searches",
     "Back": "Back",
-    "Create project!": "Create project!"
+    "Create project!": "Create project!",
+    "Extended text (1400 words)": "Extended text (1400 words)",
+    "Payment Fee": "Payment Fee",
+    "19% VAT": "19% VAT"
   },
   "SeoContent": {
     "SEO Content": "SEO Content",
@@ -2818,7 +2917,8 @@
     "faq_approve_a": "Yes, you will receive a draft for approval and can request changes. The press release will only be published after your final confirmation.",
     "faq_diy_q": "Can I write my own press release?",
     "faq_diy_a": "Yes, you can provide your own text, and we will handle the distribution. If needed, we can review and optimize your content for maximum impact.",
-    "undefined": "undefined"
+    "undefined": "undefined",
+    "UnableToInitializeCheckout": "Unable to initialize checkout. Please try again."
   },
   "Backlinks": {
     "Portfolio": "Portfolio",
@@ -2862,14 +2962,16 @@
     "Request now!": "Request now!",
     "Desired site": " Desired site",
     "Portfolio_Line": "Let us know the URL of the website you'd like to see in our portfolio. We'll do our best to make it available for you. Once it's available, we'll notify you via email.",
+    "Thank you! Your request has been submitted.": "Thank you! Your request has been submitted.",
+    "Report": "Report",
     "Contentlinks": "Contentlinks",
-    "ExNew": "Neu",
-    "Publish PR & Advertorials!": "PR & Advertorials veröffentlichen!",
-    "Top placement on renowned media sites": "Top-Platzierung auf renommierten Medienseiten",
-    "ExNew:": "New:",
-    "Build brand awareness and trust": "Build brand awareness and trust",
-    "Strengthen your market position": "Strengthen your market position",
-    "Discover now!": "Discover now!"
+    "Product not available!": "Product not available!",
+    "Failed to fetch link packages.": "Failed to fetch link packages.",
+    "Failed to fetch forum links.": "Failed to fetch forum links.",
+    "Notification preferences updated!": "Notification preferences updated!",
+    "Subscription cancelled successfully!": "Subscription cancelled successfully!",
+    "UnableToInitializeCheckout": "Unable to initialize checkout. Please try again.",
+    "ExNew:": "New:"
   },
   "LinkPackages": {
     "Link-packages": "Link packages",
@@ -2953,7 +3055,8 @@
     "FAQ_WHICH_PACKAGE_QUESTION": "Which link package is right for me?",
     "FAQ_WHICH_PACKAGE_ANSWER": "This always depends heavily on your website. Simply send us your domain via live chat. Our support team will take a look at your site and will be happy to advise you free of charge and without obligation on choosing the right link package.",
     "FAQ_CHOOSE_LINKS_QUESTION": "Can I choose the links myself?",
-    "FAQ_CHOOSE_LINKS_ANSWER": "No - our SEO experts carefully research and handpick the best links for your project. This way, you get strong metrics, real traffic, and a hassle-free experience - everything fully managed for you. If you prefer to pick links individually, you can do so anytime via our Contentlink Table, where each link can be booked separately."
+    "FAQ_CHOOSE_LINKS_ANSWER": "No - our SEO experts carefully research and handpick the best links for your project. This way, you get strong metrics, real traffic, and a hassle-free experience - everything fully managed for you. If you prefer to pick links individually, you can do so anytime via our Contentlink Table, where each link can be booked separately.",
+    "Failed to fetch link packages.": "Failed to fetch link packages."
   },
   "ForumLinks": {
     "FORUMLINKS_TITLE": "Forumlinks",
@@ -3023,7 +3126,9 @@
     "FAQ_WHICH_PACKAGE_QUESTION": "Which package is right for me?",
     "FAQ_WHICH_PACKAGE_ANSWER": "It all depends on your needs and your website. If you have a lot of subpages, the larger packages are worthwhile. If you're unsure which one to choose, just write to us in the live chat.",
     "FAQ_CRITICAL_TOPICS_QUESTION": "Do you also link to critical topics/content?",
-    "FAQ_CRITICAL_TOPICS_ANSWER": "No, we do not accept critical topics such as gambling/casino/cannabis/CBD/crypto/eroticism in our forum links."
+    "FAQ_CRITICAL_TOPICS_ANSWER": "No, we do not accept critical topics such as gambling/casino/cannabis/CBD/crypto/eroticism in our forum links.",
+    "Failed to fetch forum links.": "Failed to fetch forum links.",
+    "Forumlinks": "Forumlinks"
   },
   "ManagedLinkbuilding": {
     "Outsource your link building": "Outsource your link building",
@@ -3100,7 +3205,16 @@
     "PUBLISHERS_INFO": "Publishers are websites and portals where you can book your backlinks. Here, the number of available publishers for the respective search is displayed.",
     "AVERAGE_DR_TITLE": "⌀ DR",
     "AVERAGE_RD_TITLE": "⌀ RD",
-    "PUBLISHER_TITLE": "Publisher"
+    "PUBLISHER_TITLE": "Publisher",
+    "Keyword added successfully!": "Keyword added successfully!",
+    "No such keyword found!": "No such keyword found!",
+    "Something went wrong! Try another keyword": "Something went wrong! Try another keyword",
+    "Please enter a valid domain!": "Please enter a valid domain!",
+    "Competitor already added in the list!": "Competitor already added in the list!",
+    "Competitor added successfully!": "Competitor added successfully!",
+    "SomethingWentWrongPleaseTryAgain": "Something went wrong! Please try again.",
+    "You can select a maximum of 5 keywords!": "You can select a maximum of 5 keywords!",
+    "You can select a maximum of 5 competitors!": "You can select a maximum of 5 competitors!"
   },
   "CommunityMentions": {
     "COMMUNITY_MENTIONS_TITLE": "Community Mentions",
@@ -3212,5 +3326,94 @@
     "TEAM_BENEFIT_3": "Full transparency & reports for all community mentions.",
     "TRAFFIC_CARD_VS_LAST_MTH": "vs last mth",
     "FETCH_ERROR": "Failed to fetch community mentions."
+  },
+  "DesktopOnly": {
+    "This is a desktop application!": "This is a desktop application!",
+    "DesktopOnlyMessage": "Please use a desktop computer or laptop to use Linkbroker. The mobile version is already in development and will be available soon.",
+    "Imprint": "Imprint",
+    "Privacy": "Privacy",
+    "T&C": "T&C"
+  },
+  "Admin": {
+    "Content deleted successfully!": "Content deleted successfully!",
+    "Something went wrong!": "Something went wrong!",
+    "PleaseSelectAtLeastOneRecord": "Please select at least one record."
+  },
+  "backlinks": {
+    "Information": "Information",
+    "Categories": "Categories",
+    "Ordering process": "Ordering process",
+    "Order Step one": "In the first step you select a suitable publisher and click on \"Add to cart\". Then click on the shopping cart icon in the upper left corner of the navigation bar. In the shopping cart you can adjust the amount of backlinks you want. Then click on \"Next step\".",
+    "Order Step two": "You will now be directed to the checkout and can complete your order with any payment method. After successful payment, you will receive an invoice and personalization e-mail. You can then personalize your order under the \"orders\" tab. In addition to the URL and the anchor text, you can also enter information about the text content or select any publication date. After that, simply click on \"send\".",
+    "Order Step three": "As soon as we receive your personalization, we immediately contact the publisher and find out whether your link target and anchor text can be published. If the publisher gives us a \"GO\", we create a high-quality editorial text in which we place your link according to your wishes. As soon as the text is finished, we send it to the publisher for publication. Afterwards, we will send you your backlink by e-mail and in the \"orders\" tab under the corresponding order.",
+    "Reviews": "Reviews",
+    "No reviews available": "No reviews available",
+    "Order": "Order",
+    "DISCOUNT!": "DISCOUNT!",
+    "Anchor": "Anchor",
+    "Your choice": "Your choice",
+    "Turnaround": "Turnaround",
+    "7 days": "7 days",
+    "Attribute": "Attribute",
+    "Language": "Language",
+    "Price": "Price",
+    "Order now!": "Order now!",
+    "Add To Basket": "Add To Cart",
+    "Find an appointment!": "Find an appointment!"
+  },
+  "CustomizeOrder": {
+    "title": "Customize Order",
+    "textCreation": "Text creation",
+    "freeContent": "Free content (700 words)",
+    "extendedText": "Extended text (1400 words)",
+    "uploadYourOwnContent": "Upload your own content",
+    "selectDocument": "Select document",
+    "orDropHere": "or drop here",
+    "linkTarget": "Link target",
+    "whichUrlShouldBeLinked": "Which URL should be linked?",
+    "topic": "Topic",
+    "topicOptimizationTips": "Topic Optimization: The Most Important Tips",
+    "whatTopicShouldTextCover": "What topic should the text cover?",
+    "aiGeneratedTopic": "AI-generated topic",
+    "anchorText": "Anchor text",
+    "whichAnchorTextShouldBeUsed": "Which anchor text should be used?",
+    "aiGeneratedAnchortext": "AI-generated Anchortext",
+    "letLinkbrokerChooseAnchorText": "Let linkbroker choose anchor text",
+    "publication": "Publication",
+    "asSoonAsPossible": "As soon as possible",
+    "schedulePublication": "Schedule publication",
+    "comments": "Comments",
+    "doYouHaveAnyWishesOrComments": "Do you have any wishes or comments to add?",
+    "cancel": "Cancel",
+    "sendNow": "Send now!",
+    "pleaseEnterTargetLinkAndKeyword": "Please enter Target link & Keyword first!",
+    "aiUnableToGenerateTopics": "AI is unable to generate the topics!",
+    "aiUnableToGenerateAnchorText": "AI is unable to generate the anchor text!",
+    "uploadFailed": "Files upload failed!",
+    "filesUploaded": "Files uploaded successfully!",
+    "somethingWrong": "Something went wrong! Please contact support",
+    "orderCustomized": "Customized order successfully!",
+    "coTopic1Title": "Relevance beats reach.",
+    "coTopic1Description": "Choose a topic that matches the target page's content – this makes the link appear natural and relevant. Better to be specific and relevant than broad and generic.",
+    "coTopic2Title": "Ask yourself: Does the link fit naturally into the topic?",
+    "coTopic2Description": "A thematically relevant article helps search engines better classify your link.",
+    "coTopic3Title": "Search engines love semantics.",
+    "coTopic3Description": "Relevant content convinces readers and strengthens your site's visibility in the long term.",
+    "coTopic4Title": "Helpful ≠ promotional.",
+    "coTopic4Description": "The closer the topic and the target page are aligned, the higher the link quality.",
+    "coTopic5Title": "Think like a publisher.",
+    "coTopic5Description": "Choose topics that would also make sense on a professional portal – this increases credibility.",
+    "coAnchorNaturalnessLabel": "Naturalness:",
+    "coAnchorNaturalnessText": "Write anchor texts naturally and fluently; avoid \"forced\" keywords.",
+    "coAnchorContextLabel": "Context:",
+    "coAnchorContextText": "Anchor texts should be phrased so they can be seamlessly integrated into a sentence.",
+    "coAnchorRelevanceLabel": "Relevance:",
+    "coAnchorRelevanceText": "Use related terms and synonyms – Google recognizes thematic connections.",
+    "coAnchorVariationLabel": "Variation:",
+    "coAnchorVariationText": "Use different anchor texts; too many identical phrases appear unnatural.",
+    "coAnchorBalanceLabel": "Balance:",
+    "coAnchorBalanceText": "Don't always use the same keyword; a healthy mix looks more natural and is safer.",
+    "coAnchorBrandMentionsLabel": "Brand Mentions:",
+    "coAnchorBrandMentionsText": "Also use brand mentions and neutral anchors like \"read here\" – this strengthens naturalness."
   }
 }

@@ -11,9 +11,11 @@ import { Checkbox, Empty, Modal, Select, message } from "antd";
 import clsx from "clsx";
 import { Spinner } from "flowbite-react";
 import moment from "moment";
+import { useTranslations } from "next-intl";
 import React, { useEffect, useState } from "react";
 
 export default function AdminDomainSubmissionPage() {
+  const t = useTranslations("Admin");
   const [domainList, setDomainList] = useState<TypeDomainSubmission[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadingID, setLoadingID] = useState<string | null>(null);
@@ -55,7 +57,7 @@ export default function AdminDomainSubmissionPage() {
         ID,
       });
       const index = domainList.findIndex(
-        (item) => item.ID === res.data?.data[0]?.ID,
+        (item) => item.ID === res.data?.data[0]?.ID
       );
       if (index !== -1) {
         const updatedList = [...domainList];
@@ -94,7 +96,7 @@ export default function AdminDomainSubmissionPage() {
 
   const handleSelectRow = (id: string) => {
     setSelectedIds((prev) =>
-      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id],
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
     );
   };
 
@@ -102,7 +104,7 @@ export default function AdminDomainSubmissionPage() {
     if (selectedIds?.length) {
       setModalOpen(true);
     } else {
-      message.info("Please select atleast one record.");
+      message.info(t("PleaseSelectAtLeastOneRecord"));
     }
   };
 
@@ -113,7 +115,6 @@ export default function AdminDomainSubmissionPage() {
 
   return (
     <>
-
       <div className="flex flex-col self-stretch bg-white rounded-xl border border-gray-200 shadow-sm">
         <div className="flex flex-col px-6 pt-6 pb-3 w-full whitespace-nowrap">
           <div className="flex gap-1 max-md:flex-wrap">
@@ -211,7 +212,7 @@ export default function AdminDomainSubmissionPage() {
                           {
                             "border-b": i !== expandedRowIndex,
                             "text-gray-400": !!item.SEEN_AT,
-                          },
+                          }
                         )}
                         onClick={() =>
                           expandedRowIndex !== i

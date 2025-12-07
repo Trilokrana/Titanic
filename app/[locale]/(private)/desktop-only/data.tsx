@@ -8,6 +8,7 @@ import React from "react";
 
 export default function SignInPage() {
   const lang = useLocale();
+  const t = useTranslations("DesktopOnly");
 
   return (
     <div>
@@ -21,12 +22,10 @@ export default function SignInPage() {
         <div className="px-[16px] flex flex-col justify-center items-center">
           <EmptyIllustration />
           <div className="text-center mt-8 text-[30px] leading-[38px] font-semibold text-content">
-            Dies ist eine Desktop Anwendung!
+            {t("This is a desktop application!")}
           </div>
           <div className="max-w-[506px] text-center mt-3 mb-2 text-16 leading-24 text-content">
-            Bitte nutze einen Desktop-Computer oder Laptop um Linkbroker zu
-            verwenden. Die mobile Version befindet sich bereits in der
-            Entwicklung und wird in Kürze bereit stehen.{" "}
+            {t("DesktopOnlyMessage")}
           </div>
         </div>
 
@@ -38,15 +37,15 @@ export default function SignInPage() {
 
           <div className="text-14 md:text-16">
             <a href={getLink("Imprint", lang)} className="hover:text-[#4C4CC3]">
-              Impressum
+              {t("Imprint")}
             </a>
             {" | "}
             <a href={getLink("Privacy", lang)} className="hover:text-[#4C4CC3]">
-              Datenschutz
+              {t("Privacy")}
             </a>
             {" | "}
             <a href={getLink("TC", lang)} className="hover:text-[#4C4CC3]">
-              {" AGB"}
+              {t("T&C")}
             </a>
           </div>
         </div>

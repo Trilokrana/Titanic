@@ -112,7 +112,7 @@ export default function Forumlinks() {
       });
       setData(data);
     } catch (error) {
-      message.error("Failed to fetch forum links.");
+      message.error(t("Failed to fetch forum links."));
     } finally {
       setLoading(false);
     }
@@ -122,7 +122,7 @@ export default function Forumlinks() {
     basePrice: number,
     links: number,
     price: number,
-    sale: number,
+    sale: number
   ) => {
     return (
       Math.round((links * basePrice) / 4 - price) +
@@ -140,7 +140,7 @@ export default function Forumlinks() {
       ?.filter((pkg) =>
         type === "BASE"
           ? !pkg.NAME.includes("ENTERPRISE")
-          : pkg.NAME.includes("ENTERPRISE"),
+          : pkg.NAME.includes("ENTERPRISE")
       )
       ?.map((pkg, index) => {
         // console.log(
@@ -153,7 +153,7 @@ export default function Forumlinks() {
             startPrice,
             pkg.ITEMS_COUNT,
             pkg.PRICE,
-            pkg.SALE,
+            pkg.SALE
           ),
         };
       });
@@ -400,7 +400,7 @@ export default function Forumlinks() {
                             {t(text)}
                           </span>
                         </div>
-                      ),
+                      )
                     )}
                   </div>
                 </div>
@@ -433,7 +433,7 @@ export default function Forumlinks() {
                         "h-[48px] !rounded-full !text-[#2B456B] font-medium",
                         {
                           "!bg-[#FFFFFF] !cursor-default": isInCart(pkg),
-                        },
+                        }
                       )}
                       onClick={() => {
                         if (isInCart(pkg)) return;
@@ -458,7 +458,7 @@ export default function Forumlinks() {
                           >
                             {
                               cart.ITEMS?.filter(
-                                (i) => i.OT_PRODUCT_ID == pkg.ID,
+                                (i) => i.OT_PRODUCT_ID == pkg.ID
                               )?.length
                             }
                           </span>
@@ -525,7 +525,7 @@ export default function Forumlinks() {
                     >
                       {t(text)}
                     </div>
-                  ),
+                  )
                 )}
               </div>
             </div>
@@ -580,9 +580,9 @@ export default function Forumlinks() {
                       {formatNumber(
                         Math.round(
                           selectedEnterprisePackage?.PRICE *
-                            (1 - selectedEnterprisePackage?.SALE / 100),
+                            (1 - selectedEnterprisePackage?.SALE / 100)
                         ),
-                        lang,
+                        lang
                       )}
                       ,- €
                     </div>
@@ -623,10 +623,10 @@ export default function Forumlinks() {
                     {
                       "!bg-[#FFFFFF] !cursor-default": isInCart(
                         enterprisePackages?.find(
-                          (pkg) => pkg.ITEMS_COUNT === value,
-                        )!,
+                          (pkg) => pkg.ITEMS_COUNT === value
+                        )!
                       ),
-                    },
+                    }
                   )}
                   onClick={() => {
                     if (
@@ -660,7 +660,7 @@ export default function Forumlinks() {
                         {selectedEnterprisePackage
                           ? cart.ITEMS?.filter(
                               (i) =>
-                                i.OT_PRODUCT_ID == selectedEnterprisePackage.ID,
+                                i.OT_PRODUCT_ID == selectedEnterprisePackage.ID
                             )?.length
                           : 0}
                       </span>

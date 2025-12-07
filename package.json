@@ -9,7 +9,9 @@
     "lint": "biome check",
     "format": "biome format --write",
     "format:prettier": "prettier --write \"**/*.{js,jsx,ts,tsx,json,css,scss,md}\"",
-    "type-check": "tsc --noEmit"
+    "type-check": "tsc --noEmit",
+    "check-translations": "node scripts/check-translations.js",
+    "list-translation-files": "node scripts/list-files-with-missing-translations.js"
   },
   "dependencies": {
     "@ant-design/cssinjs": "^1.24.0",

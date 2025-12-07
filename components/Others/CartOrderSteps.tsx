@@ -4,6 +4,7 @@ import { ChevronUpIcon } from "@heroicons/react/24/outline";
 import { Collapse, Steps } from "antd";
 import { cn } from "@/utils/cn";
 import { useTranslations } from "next-intl";
+import React from "react";
 import { useState } from "react";
 import styled from "styled-components";
 import Button from "../Customized/Button";
@@ -66,35 +67,23 @@ const CartOrderSteps = () => {
     {
       title: t("stepAddBacklink"),
       status: "process",
-      description: (
-        <div
-          dangerouslySetInnerHTML={{
-            __html: t("stepsDescription1"),
-          }}
-        ></div>
-      ),
+      description: t.rich("stepsDescription1", {
+        strong: (chunks) => <strong>{chunks}</strong>,
+      }),
     },
     {
       title: t("stepPayment"),
       status: "process",
-      description: (
-        <div
-          dangerouslySetInnerHTML={{
-            __html: t("stepsDescription2"),
-          }}
-        ></div>
-      ),
+      description: t.rich("stepsDescription2", {
+        strong: (chunks) => <strong>{chunks}</strong>,
+      }),
     },
     {
       title: t("stepFulfillment"),
       status: "process",
-      description: (
-        <div
-          dangerouslySetInnerHTML={{
-            __html: t("stepsDescription3"),
-          }}
-        ></div>
-      ),
+      description: t.rich("stepsDescription3", {
+        strong: (chunks) => <strong>{chunks}</strong>,
+      }),
     },
   ];
   const collapseItems = [
@@ -118,7 +107,7 @@ const CartOrderSteps = () => {
             <ChevronUpIcon
               className={cn(
                 "h-[16px] w-[16px] transition-all",
-                collapseOpen ? "rotate-0" : "rotate-180!",
+                collapseOpen ? "rotate-0" : "rotate-180!"
               )}
             />
           }
