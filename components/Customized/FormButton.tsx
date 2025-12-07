@@ -24,11 +24,11 @@ export default function FormButton({
         {
           "opacity-60": loading,
         },
-        className,
+        className
       )}
     >
       {loading ? (
-        <Spinner className="h-[16px] w-[16px] mr-3 -mt-[3px]" />
+        <Spinner className="h-[16px] w-[16px] mr-3 -mt-[3px] text-white" />
       ) : (
         <></>
       )}

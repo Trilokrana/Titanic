@@ -47,7 +47,7 @@ function AppWrapper({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<IUserSession | null>(null);
   const [customer, setCustomer] = useState<ICustomer>({} as ICustomer);
   const [internalUser, setInternalUser] = useState<IInternalUser>(
-    {} as IInternalUser,
+    {} as IInternalUser
   );
   const [cart, setCart] = useState<ICart>({} as ICart);
   const [activities, setActivities] = useState<IActivityLog[]>([]);
@@ -111,14 +111,14 @@ function AppWrapper({ children }: { children: React.ReactNode }) {
         !passwordAdded &&
         pathname !== "/sign-out" &&
         session?.data?.session?.user?.identities?.some(
-          (i) => i.provider === "google",
+          (i) => i.provider === "google"
         )
       ) {
         const email = session.data.session.user.email;
         if (nonWorkDomainsRegex.test(email as string)) {
           await supabase.auth.signOut();
           return router.replace(
-            "/register?errorType=non_work_email#error_description=Please+use+a+work+email!",
+            "/register?errorType=non_work_email#error_description=Please+use+a+work+email!"
           );
         }
         if (pathname !== "/choose-password") {
@@ -282,7 +282,7 @@ function AppWrapper({ children }: { children: React.ReactNode }) {
           ) {
             if (isInternalAccount) {
               const page = getFirstAccessiblePage(
-                _internalUser.PERMISSIONS as any[],
+                _internalUser.PERMISSIONS as any[]
               );
               redirectUrl = page;
             } else {
@@ -293,7 +293,7 @@ function AppWrapper({ children }: { children: React.ReactNode }) {
           // protected routes for internal users
           else if (isInternalAccount && routes.protected.includes(pathname)) {
             const page = getFirstAccessiblePage(
-              _internalUser.PERMISSIONS as any[],
+              _internalUser.PERMISSIONS as any[]
             );
             redirectUrl = page;
           }
@@ -301,7 +301,7 @@ function AppWrapper({ children }: { children: React.ReactNode }) {
           // onboarding or verify routes for internal users
           else if (isInternalAccount && routes.verify.includes(pathname)) {
             const page = getFirstAccessiblePage(
-              _internalUser.PERMISSIONS as any[],
+              _internalUser.PERMISSIONS as any[]
             );
             redirectUrl = page;
           }
@@ -440,7 +440,7 @@ function AppWrapper({ children }: { children: React.ReactNode }) {
 
   const updateCart = (
     action: "ADD" | "REMOVE" | "UPDATE",
-    items: ICartUpdateItem[],
+    items: ICartUpdateItem[]
   ) => {
     switch (action) {
       case "ADD":
@@ -509,7 +509,7 @@ function AppWrapper({ children }: { children: React.ReactNode }) {
 
   const switchIntAccMode = async (
     mode: "INTERNAL" | "CLIENT",
-    callback?: () => any,
+    callback?: () => any
   ) => {
     if (mode === internalUser.ACTIVE_MODE || !!!internalUser.ID) return;
     setLoading(true);
@@ -636,7 +636,7 @@ function AppWrapper({ children }: { children: React.ReactNode }) {
             await supabase.auth.signOut();
             router.push("/sign-in");
           }
-        },
+        }
       )
       .subscribe();
     supabase
@@ -656,7 +656,7 @@ function AppWrapper({ children }: { children: React.ReactNode }) {
               router.push("/sign-in");
             }
           }
-        },
+        }
       )
       .subscribe();
   }, []);
@@ -675,7 +675,8 @@ function AppWrapper({ children }: { children: React.ReactNode }) {
             ? {
                 algorithm: theme.darkAlgorithm,
                 token: {
-                  fontFamily: "'Euclid Circular B', sans-serif",
+                  fontFamily:
+                    "var(--font-euclid-circular), system-ui, sans-serif",
                 },
                 components: {
                   Button: {
@@ -687,7 +688,8 @@ function AppWrapper({ children }: { children: React.ReactNode }) {
             : {
                 token: {
                   colorPrimary: darkMode ? "rgb(225 255 0)" : "rgb(62 79 234)",
-                  fontFamily: "'Euclid Circular B', sans-serif",
+                  fontFamily:
+                    "var(--font-euclid-circular), system-ui, sans-serif",
                   colorBorder: "#EAECF0",
                   boxShadow: "none",
                   borderRadius: 8,
@@ -758,7 +760,7 @@ if (config.passwordProtect) {
     });
   } catch (e) {
     console.warn(
-      "next-password-protect not installed, password protection disabled",
+      "next-password-protect not installed, password protection disabled"
     );
   }
 }

@@ -68,12 +68,12 @@ const AiKeywordInput: React.FC<IAiKeywordInputProps> = ({
             {
               "shadow-custom-yellow": darkMode && inputFocused,
               "shadow-custom-blue": !darkMode && inputFocused,
-            },
+            }
           )}
         >
           <input
             ref={inputRef}
-            placeholder={t("z.B.: friseur hamburg")}
+            placeholder={t("keywordPlaceholderExample")}
             className="flex-1 text-14 font-medium bg-transparent text-content placeholder-gray-400 dark:placeholder-[#CECFD280] outline-0"
             value={keyword}
             onFocus={() => setInputFocused(true)}

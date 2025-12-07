@@ -3,7 +3,7 @@ import Axios from "@/utils/axios";
 import { LanguageIcon } from "@heroicons/react/24/outline";
 import { Select } from "antd";
 import { cn } from "@/utils/cn";
-import { Locale, useLocale, useTranslations }  from "next-intl";
+import { Locale, useLocale, useTranslations } from "next-intl";
 import PopupModal from "../Others/PopupModal";
 import { usePathname, useRouter } from "@/i18n/routing";
 import { useTransition } from "react";
@@ -30,8 +30,8 @@ export default function LanguageModal({ ...props }: LanguageModalProps) {
         // always match for the current route, we can skip runtime checks.
         { pathname, params },
         { locale: newLang as Locale }
-      )
-    })
+      );
+    });
 
     await Axios.post("/api/settings/change-language", {
       LANGUAGE: newLang,
@@ -63,7 +63,7 @@ export default function LanguageModal({ ...props }: LanguageModalProps) {
           <Select
             id="countries"
             size="large"
-            bordered={false}
+            variant="borderless"
             value={locale}
             onChange={(val: any) => handleLanguageChange(val)}
             className="border-0 bg-transparent text-gray-900 text-16 leading-24 font-medium rounded-lg outline-none shadow-none focus:border-0 focus:outline-none block w-full"

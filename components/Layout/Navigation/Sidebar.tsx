@@ -1,3 +1,5 @@
+"use client";
+
 import {
   AiBadgeIcon,
   AnnouncementIcon,
@@ -8,6 +10,7 @@ import {
   Home2Icon,
   LinkIcon,
   LinkSquareIcon,
+  MessageTextIcon,
   RocketIcon,
   SignoutIcon,
   SliderHorizontalIcon,
@@ -27,16 +30,14 @@ import {
   ShieldCheckIcon,
 } from "@heroicons/react/24/outline";
 import { Badge, Divider } from "antd";
-import { cn } from "@/utils/cn";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
-import { useRouter } from "@/i18n/routing";
 import { usePathname } from "@/i18n/routing";
 import React, { useMemo, useCallback, useRef, useState } from "react";
-import styled from "styled-components";
 import SidebarExtended from "./SidebarExtended";
 import Show from "@/components/Others/Show";
 import { UserSwitchOutlined } from "@ant-design/icons";
+import clsx from "clsx";
 
 // Reusable Sidebar Link
 interface SidebarLinkProps {
@@ -66,27 +67,30 @@ const SidebarLink: React.FC<SidebarLinkProps> = React.memo(
     const t = useTranslations("Sidebar");
     const linkContent = (
       <div
-        className={cn(
+        className={clsx(
           "hover:bg-opacity-80 flex min-h-[40px] items-center gap-3 overflow-hidden rounded-[6px] px-[12px] transition-all hover:bg-[#ffffff80] dark:hover:bg-[#1E2844]",
           {
             "bg-white": active && !darkMode,
             "bg-[#1E2844]": active && darkMode,
             hidden,
-          },
+          }
         )}
       >
         <Icon
-          className={cn("stroke-content transition-common h-[22px] w-[22px]", {
-            "!stroke-primary": active,
-          })}
+          className={clsx(
+            "stroke-content transition-common h-[22px] w-[22px]",
+            {
+              "stroke-primary!": active,
+            }
+          )}
         />
         <div
-          className={cn(
+          className={clsx(
             "text-content relative text-[14px] font-medium transition-all duration-20",
             {
               hidden: collapsed,
-              "!text-primary": active,
-            },
+              "text-primary!": active,
+            }
           )}
         >
           <Show IF={label === "Linkfinder"}>
@@ -112,7 +116,7 @@ const SidebarLink: React.FC<SidebarLinkProps> = React.memo(
         {linkContent}
       </Link>
     );
-  },
+  }
 );
 
 interface CollapseItem {
@@ -121,6 +125,7 @@ interface CollapseItem {
   active: boolean;
   icon: React.ComponentType<{ className?: string }>;
   hidden?: boolean;
+  badge?: string;
 }
 interface SidebarCollapsePanelProps {
   icon: React.ComponentType<{ className?: string }>;
@@ -133,6 +138,7 @@ interface SidebarCollapsePanelProps {
   onClick?: () => void;
   activePanel: string;
   setActivePanel: React.Dispatch<React.SetStateAction<string>>;
+  badge?: string;
 }
 const SidebarCollapsePanel: React.FC<SidebarCollapsePanelProps> = React.memo(
   ({
@@ -145,37 +151,39 @@ const SidebarCollapsePanel: React.FC<SidebarCollapsePanelProps> = React.memo(
     onClick,
     activePanel,
     setActivePanel,
+    badge,
   }) => {
     const isOpen = !collapsed && activePanel === label;
     const handleHeaderClick = () => {
       if (collapsed) return;
       setActivePanel(isOpen ? "" : label);
     };
-    return (
+
+    const panelContent = (
       <div className="w-full">
         {/* Always render header/icon with fixed height */}
         <div
-          className={cn(
-            "hover:bg-opacity-80 flex h-[40px] min-h-[40px] cursor-pointer items-center justify-center rounded-[6px] select-none hover:bg-[#ffffff80] dark:hover:bg-[#1E2844]",
-            { dark: darkMode },
+          className={clsx(
+            "h-[40px] min-h-[40px] flex items-center justify-center rounded-[6px] cursor-pointer select-none hover:bg-[#ffffff80] dark:hover:bg-[#1E2844] hover:bg-opacity-80",
+            { dark: darkMode }
           )}
           onClick={handleHeaderClick}
         >
           <div
-            className={cn("flex w-full items-center gap-3 px-[12px]", {
+            className={clsx("flex items-center gap-3 w-full px-[12px]", {
               "justify-center": collapsed,
             })}
           >
-            <Icon className="stroke-content transition-common h-[22px] w-[22px] stroke-[1.5]" />
+            <Icon className="h-[22px] w-[22px] stroke-[1.5] stroke-content transition-common" />
             {!collapsed && (
-              <span className="text-content transition-common relative text-[14px] font-medium whitespace-nowrap">
+              <span className="text-[14px] text-content font-medium transition-common relative whitespace-nowrap">
                 {t(label)}
               </span>
             )}
             {/* Expand/collapse icon */}
             {!collapsed && (
               <ChevronUpIcon
-                className={cn("ml-auto h-5 w-5 transition-all", {
+                className={clsx("h-5 w-5 transition-all ml-auto", {
                   "rotate-0": isOpen,
                   "rotate-180": !isOpen,
                 })}
@@ -187,55 +195,88 @@ const SidebarCollapsePanel: React.FC<SidebarCollapsePanelProps> = React.memo(
         {isOpen && (
           <div className="flex flex-col gap-1 py-1">
             {items.map(
-              ({ href, label: itemLabel, active, hidden, icon: ItemIcon }) => (
-                <Link href={href} key={href} onClick={onClick}>
+              ({
+                href,
+                label: itemLabel,
+                active,
+                hidden,
+                icon: ItemIcon,
+                badge: itemBadge,
+              }) => {
+                const itemContent = (
                   <div
-                    className={cn(
-                      "hover:bg-opacity-80 flex min-h-[40px] items-center gap-3 rounded-[6px] px-[12px] pl-[24px] transition-all hover:bg-[#ffffff80] dark:hover:bg-[#1E2844]",
+                    className={clsx(
+                      "min-h-[40px] rounded-[6px] flex items-center pl-[24px] px-[12px] gap-3 transition-all hover:bg-[#ffffff80] dark:hover:bg-[#1E2844] hover:bg-opacity-80",
                       {
                         "bg-white": active && !darkMode,
                         "bg-[#1E2844]": active && darkMode,
                         hidden,
-                      },
+                      }
                     )}
                   >
                     {ItemIcon && (
                       <ItemIcon
-                        className={cn(
-                          "stroke-content transition-common h-[20px] w-[20px]",
-                          {
-                            "stroke-primary": active,
-                          },
+                        className={clsx(
+                          "h-[20px] w-[20px] stroke-content transition-common",
+                          { "!stroke-primary": active }
                         )}
                       />
                     )}
                     <span
-                      className={cn(
-                        "text-content transition-common relative text-[14px] font-medium whitespace-nowrap",
+                      className={clsx(
+                        "text-[14px] text-content font-medium transition-common relative whitespace-nowrap",
                         {
                           "!text-primary": active,
-                        },
+                        }
                       )}
                     >
                       {t(itemLabel)}
                     </span>
+                    {itemBadge && (
+                      <span
+                        style={{
+                          display: "inline-block",
+                          width: "7px",
+                          height: "7px",
+                          borderRadius: "50%",
+                          backgroundColor: "#3E4FEA",
+                          marginTop: "2px",
+                        }}
+                      />
+                    )}
                   </div>
-                </Link>
-              ),
+                );
+                return (
+                  <Link href={href} key={href} onClick={onClick}>
+                    {itemContent}
+                  </Link>
+                );
+              }
             )}
           </div>
         )}
       </div>
     );
-  },
+
+    return badge ? (
+      <Badge.Ribbon text={badge}>{panelContent}</Badge.Ribbon>
+    ) : (
+      panelContent
+    );
+  }
 );
 
 const Sidebar = () => {
   const { customer, darkMode, switchIntAccMode } = useShared();
   const t = useTranslations("Sidebar");
   const lang = useLocale();
-  const router = useRouter();
   const pathname = usePathname();
+  const normalizedPathname = useMemo(() => {
+    if (!pathname) return "";
+    return pathname.startsWith(`/${lang}`)
+      ? pathname.slice(lang.length + 1)
+      : pathname;
+  }, [lang, pathname]);
   const [collapsed, setCollapsed] = useState(true); // Sidebar collapsed by default
   const [activePanel, setActivePanel] = useState<string>("Linkbuilding"); // Only one panel open at a time
   const {
@@ -247,8 +288,8 @@ const Sidebar = () => {
   const collapseTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   const isActive = useCallback(
-    (path: string) => pathname.includes(path),
-    [pathname],
+    (path: string) => normalizedPathname.startsWith(path),
+    [normalizedPathname]
   );
 
   const handleMouseEnter = useCallback(() => {
@@ -292,10 +333,9 @@ const Sidebar = () => {
         icon: StarsIcon2,
         label: "Linkfinder",
         active: isActive("/linkfinder-ai"),
-        badge: "New",
       },
     ],
-    [isActive],
+    [isActive]
   );
 
   const linkbuildingItems = useMemo(
@@ -325,7 +365,7 @@ const Sidebar = () => {
         icon: BriefcaseIcon,
       },
     ],
-    [isActive],
+    [isActive]
   );
 
   const digitalPRItems = useMemo(
@@ -338,12 +378,19 @@ const Sidebar = () => {
       },
       {
         href: "/press-release",
-        label: "Press Release",
+        label: "Press Releases",
         active: isActive("/press-release"),
         icon: PresentationChartBarIcon,
       },
+      {
+        href: "/community-mentions",
+        label: "Community Mentions",
+        active: isActive("/community-mentions"),
+        icon: MessageTextIcon,
+        badge: "true",
+      },
     ],
-    [isActive],
+    [isActive]
   );
 
   const otherServicesItems = useMemo(
@@ -361,28 +408,28 @@ const Sidebar = () => {
         icon: ShieldCheckIcon,
       },
     ],
-    [isActive],
+    [isActive]
   );
   return (
     <div>
       <div
-        className={cn(
+        className={clsx(
           collapsed ? "w-[74px]" : "w-[256px] shadow-lg",
-          "bg-secondary border-outline-1 scrollbar-hidden fixed z-50 flex h-screen flex-col overflow-y-auto border-r transition-all duration-200",
+          "bg-secondary border-outline-1 scrollbar-hidden fixed z-50 flex h-screen flex-col overflow-y-auto border-r transition-all duration-200"
         )}
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
       >
         <div
-          className={cn(
-            "border-outline-1 flex min-h-[74px] items-center overflow-hidden border-b",
+          className={clsx(
+            "border-outline-1 flex min-h-[74px] items-center overflow-hidden border-b"
           )}
         >
           {/* Logo */}
           <Link href="/dashboard">
             <div
-              className={cn(
-                "flex min-h-[40px] items-center gap-2 rounded-[6px]",
+              className={clsx(
+                "flex min-h-[40px] items-center gap-2 rounded-[6px]"
               )}
             >
               <img
@@ -392,7 +439,7 @@ const Sidebar = () => {
                     : "/assets/svg/Linkbroker-Icon-Blue.svg"
                 }
                 alt=""
-                className={cn("ml-[28px] h-[22px] w-[22px] stroke-[1.5]")}
+                className={clsx("ml-[28px] h-[22px] w-[22px] stroke-[1.5]")}
               />
               <img
                 src={
@@ -401,7 +448,7 @@ const Sidebar = () => {
                     : "/assets/svg/logo-text-blue.svg"
                 }
                 alt=""
-                className={cn("ml-[3px] h-[20px]", { hidden: collapsed })}
+                className={clsx("ml-[3px] h-[20px]", { hidden: collapsed })}
               />
             </div>
           </Link>
@@ -417,9 +464,7 @@ const Sidebar = () => {
                 onClick={handleLinkClick}
               />
             ))}
-            <span className="px-[4px]">
-              <Divider className="my-[4px]" />
-            </span>
+            <Divider className="my-px! bg-gray-200" />
             <SidebarCollapsePanel
               icon={LinkSquareIcon}
               label="Linkbuilding"
@@ -441,10 +486,11 @@ const Sidebar = () => {
               t={t}
               activePanel={activePanel}
               setActivePanel={setActivePanel}
+              badge="New"
             />
             <SidebarCollapsePanel
               icon={DocumentIcon}
-              label="Other services"
+              label="SEO Services"
               items={otherServicesItems}
               collapsed={collapsed}
               darkMode={darkMode}
@@ -478,29 +524,29 @@ const Sidebar = () => {
                 }}
               >
                 <div
-                  className={cn(
+                  className={clsx(
                     "hover:bg-opacity-80 flex min-h-[40px] items-center gap-3 rounded-[6px] px-[12px] transition-all hover:bg-[#ffffff80] dark:hover:bg-[#1E2844]",
                     {
                       "bg-white": extendedSidebar === "support" && !darkMode,
                       "bg-[#1E2844]": extendedSidebar === "support" && darkMode,
-                    },
+                    }
                   )}
                 >
                   <ChatIcon
-                    className={cn(
+                    className={clsx(
                       "stroke-content transition-common h-[22px] w-[22px] stroke-[1.5]",
                       {
-                        "!stroke-primary": extendedSidebar === "support",
-                      },
+                        "stroke-primary!": extendedSidebar === "support",
+                      }
                     )}
                   />
                   <span
-                    className={cn(
+                    className={clsx(
                       "text-content transition-common relative text-[14px] font-medium whitespace-nowrap",
                       {
                         hidden: collapsed,
-                        "!text-primary": extendedSidebar === "support",
-                      },
+                        "text-primary!": extendedSidebar === "support",
+                      }
                     )}
                   >
                     {t("Support")}
@@ -508,8 +554,8 @@ const Sidebar = () => {
                 </div>
               </Link>
               <div
-                className={cn(
-                  "hover:bg-opacity-80 flex min-h-[40px] cursor-pointer items-center gap-3 rounded-[6px] px-[12px] transition-all hover:bg-[#ffffff80] dark:hover:bg-[#1E2844]",
+                className={clsx(
+                  "hover:bg-opacity-80 flex min-h-[40px] cursor-pointer items-center gap-3 rounded-[6px] px-[12px] transition-all hover:bg-[#ffffff80] dark:hover:bg-[#1E2844]"
                 )}
                 onClick={(e) => {
                   e.stopPropagation();
@@ -518,14 +564,14 @@ const Sidebar = () => {
                 }}
               >
                 <GlobeAltIcon
-                  className={cn(
-                    "stroke-content transition-common h-[22px] w-[22px] stroke-[1.5]",
+                  className={clsx(
+                    "stroke-content transition-common h-[22px] w-[22px] stroke-[1.5]"
                   )}
                 />
                 <span
-                  className={cn(
+                  className={clsx(
                     "text-content transition-common relative text-[14px] font-medium whitespace-nowrap",
-                    { hidden: collapsed },
+                    { hidden: collapsed }
                   )}
                 >
                   {t("Become publisher")}
@@ -538,29 +584,29 @@ const Sidebar = () => {
                   handleLinkClick();
                   setExtendedSidebar("settings");
                 }}
-                className={cn(
+                className={clsx(
                   "hover:bg-opacity-80 flex min-h-[40px] cursor-pointer items-center gap-3 rounded-[6px] px-[12px] transition-all hover:bg-[#ffffff80] dark:hover:bg-[#1E2844]",
                   {
                     "bg-white": extendedSidebar === "settings" && !darkMode,
                     "bg-[#1E2844]": extendedSidebar === "settings" && darkMode,
-                  },
+                  }
                 )}
               >
                 <Cog6ToothIcon
-                  className={cn(
+                  className={clsx(
                     "stroke-content transition-common h-[22px] w-[22px] stroke-[1.5]",
                     {
-                      "!stroke-primary": extendedSidebar === "settings",
-                    },
+                      "stroke-primary!": extendedSidebar === "settings",
+                    }
                   )}
                 />
                 <span
-                  className={cn(
+                  className={clsx(
                     "text-content transition-common relative text-[14px] font-medium",
                     {
                       hidden: collapsed,
-                      "!text-primary": extendedSidebar === "settings",
-                    },
+                      "text-primary!": extendedSidebar === "settings",
+                    }
                   )}
                 >
                   {t("Settings")}
@@ -572,8 +618,8 @@ const Sidebar = () => {
               IF={customer?.IS_INTERNAL && !!customer?.LINKED_INTERNAL_ACCOUNT}
             >
               <div
-                className={cn(
-                  "hover:bg-opacity-80 flex min-h-[40px] cursor-pointer items-center gap-3 overflow-hidden rounded-[6px] px-[14px] transition-all hover:bg-[#ffffff80] dark:hover:bg-[#1E2844]",
+                className={clsx(
+                  "hover:bg-opacity-80 flex min-h-[40px] cursor-pointer items-center gap-3 overflow-hidden rounded-[6px] px-[14px] transition-all hover:bg-[#ffffff80] dark:hover:bg-[#1E2844]"
                 )}
                 onClick={() => switchIntAccMode("INTERNAL")}
               >
@@ -582,16 +628,16 @@ const Sidebar = () => {
                     height: 22,
                     width: 22,
                   }}
-                  className={cn(
-                    "stroke-content transition-common h-[22px] w-[22px]",
+                  className={clsx(
+                    "stroke-content transition-common h-[22px] w-[22px]"
                   )}
                 />
                 <div
-                  className={cn(
+                  className={clsx(
                     "text-content relative text-[14px] font-medium transition-all duration-20",
                     {
                       hidden: collapsed,
-                    },
+                    }
                   )}
                 >
                   <span>{t("Switch Account")}</span>
@@ -600,24 +646,24 @@ const Sidebar = () => {
             </Show>
 
             <div
-              className={cn(
-                "hover:bg-opacity-80 mt-2 flex min-h-12 items-center gap-3 rounded-md px-3 transition-all hover:bg-[#ffffff80] dark:hover:bg-[#1E2844]",
+              className={clsx(
+                "hover:bg-opacity-80 mt-2 flex min-h-12 items-center gap-3 rounded-md px-3 transition-all hover:bg-[#ffffff80] dark:hover:bg-[#1E2844]"
               )}
             >
               <Link href={"/sign-out"}>
                 <SignoutIcon
-                  className={cn(
-                    "stroke-content transition-common h-[22px] w-[22px] stroke-[1.5]",
+                  className={clsx(
+                    "stroke-content transition-common h-[22px] w-[22px] stroke-[1.5]"
                   )}
                 />
               </Link>
               <Link
                 href="/settings"
-                className={cn(
+                className={clsx(
                   "text-14 transition-common relative leading-20 text-[#515D6A] dark:text-[#8A8D95]",
                   {
                     hidden: collapsed,
-                  },
+                  }
                 )}
               >
                 <div className="font-semibold">

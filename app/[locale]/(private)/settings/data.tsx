@@ -103,7 +103,6 @@ export default function Settings() {
 
     message.success(`${t("PERSONAL_DETAILS_CHANGED")}`);
   };
-  console.log("customer", customer);
 
   useEffect(() => {
     if (!!customer && loading) {
@@ -128,7 +127,7 @@ export default function Settings() {
                     {t("Personal Information")}
                   </div>
 
-                  {!initialData?.ID && (
+                  {!!initialData?.ID && (
                     <Formik
                       initialValues={initialData}
                       onSubmit={handlePersonalDetailsSubmit}
