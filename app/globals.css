@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+@import "flowbite";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -139,7 +140,7 @@
     padding: 0;
     background: var(--background);
     color: var(--foreground);
-    font-family: var(--font-euclid-circular);
+    font-family: var(--font-euclid-circular), Arial, Helvetica, sans-serif;
     overflow-x: hidden;
   }
 }

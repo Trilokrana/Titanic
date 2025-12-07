@@ -475,9 +475,7 @@ export default function ExpandableRow({
                   </button>
                 ) : order.STATUS === "CANCELLED" ? (
                   <button className="w-full min-h-[40px] py-2 px-2 text-16 rounded-xl font-semibold flex justify-center items-center bg-[#1A2742] text-white">
-                    {t(
-                      "We are sorry to inform you that the publisher has rejected your order. Your payment has already been refunded."
-                    )}
+                    {t("cancellationRefundedNotice")}
                   </button>
                 ) : order.STATUS === "PROCEEDING" ? (
                   <div>

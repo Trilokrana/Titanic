@@ -1,6 +1,5 @@
 "use client";
 import Button from "@/components/Customized/Button";
-import BasicMeta from "@/components/Others/BasicMeta";
 import {
   contentPublisherNotifications,
   financialNotifications,
@@ -92,8 +91,6 @@ export default function Notifications() {
   }, []);
   return (
     <>
-      <BasicMeta title="Settings" url="/settings" />
-
       <div className="bg-white rounded-[8px] w-full">
         <div className="p-6 flex gap-12">
           <div className="w-[360px]">
@@ -157,8 +154,7 @@ export default function Notifications() {
       </div>
     </>
   );
-};
-
+}
 
 const NotificationSection: React.FC<NotificationSectionProps> = ({
   title,

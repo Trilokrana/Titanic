@@ -2,7 +2,6 @@
 import AiSearchResult from "@/components/Linkfinder/AISearchResult";
 import StickyCartOverview from "@/components/Linkfinder/StickyCartOverview";
 import LottieLoader from "@/components/Loader/LottieLoader";
-import BasicMeta from "@/components/Others/BasicMeta";
 import Show from "@/components/Others/Show";
 import { useShared } from "@/context/SharedContext";
 import { useRouter } from "@/i18n/routing";
@@ -50,8 +49,6 @@ export default function SearchId({ params }: { params: { searchId: string } }) {
   if (loading) {
     return (
       <>
-        <BasicMeta title="Linkfinder" />
-
         <div
           className="pt-[65px] min-h-[calc(100vh-165px)] flex flex-col items-center justify-center"
           style={
@@ -76,7 +73,6 @@ export default function SearchId({ params }: { params: { searchId: string } }) {
 
   return (
     <>
-      <BasicMeta title="Linkfinder" />
       <Show IF={!!searchData?.ID}>
         <AiSearchResult
           searchData={searchData!}

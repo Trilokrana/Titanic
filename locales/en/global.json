@@ -73,7 +73,7 @@
   "Completed": "Completed",
   "Personalize!": "Personalize!",
   "Click here to submit personilzation": "To complete your order, we still need some details from you. Click here to submit them.",
-  "We are sorry to inform you that the publisher has rejected your order. Your payment has already been refunded.": "We are sorry to inform you that the publisher has rejected your order. Your payment has already been refunded.",
+  "cancellationRefundedNotice": "We are sorry to inform you that the publisher has rejected your order. Your payment has already been refunded.",
   "Order": "Order",
   "Payment successful": "Payment successful",
   "Order is being processed": "Order is being processed",
@@ -150,7 +150,6 @@
   "Send now!": "Send now!",
   "Confirming payment": "Confirming payment",
   "Please do not close the window": "Please do not close the window",
-
 
   "Open Orders!": "Open Orders!",
   "Give Feedback": "Give Feedback",
@@ -284,7 +283,7 @@
   "Nice to see you again!": "Nice to see you again!",
   "E-Mail Address": "E-Mail Address",
   "Work E-Mail Address": "Work E-Mail Address",
-  
+
   "Forgot Password?": "Forgot Password?",
   "Don't have an account yet?": "Don't have an account yet?",
   "Register now!": "Register now!",
@@ -297,25 +296,19 @@
   "Create an account": "Create an account",
   "Choose password": "Choose password",
   "Choose a strong password": "Choose a strong password",
-  
+
   "Select industry": "Select industry",
   "Choose what applies to you": "Choose what applies to you",
-  
+
   "Repeat password": "Repeat password",
   "Password must have at least 8 characters": "Password must have at least 8 characters",
 
-
   "We have sent you an email Open this email and click on the link to set a new password": "We have sent you an email. Open this email and click on the link to set a new password.",
- 
 
   "Send it again!": "Send it again!",
 
   "Accept register terms and conditions": "I have read and accept the <0>terms and conditions</0> as well as the <1>privacy policy</1>. I also confirm that I am a business customer.",
   "Let's go!": "Let's go!",
-
-
-
-
 
   "The passwords do not match": "The passwords do not match",
   "Please use a work email": "Please use a work email",
@@ -343,12 +336,9 @@
   "Your password has been reset successfully!": "Your password has been reset successfully!",
   "You can now log in with your new password": "You can now log in with your new password.",
   "Log in now!": "Log in now!",
- 
-  "Balance Account": "Balance Account",
-  
-  
 
-  
+  "Balance Account": "Balance Account",
+
   "Technical problems reported": "Technical problems reported:",
   "The user experience may be affected at the moment We are on it": "The user experience may be affected at the moment. We are on it!",
   "General": "General",
@@ -2070,8 +2060,6 @@
   "LINKFINDER_RECOMMMENDATION_TOOLTIP": "Tailored to your link profile - showing only opportunities not yet acquired.",
   "LINKFINDER_SUGGESTION_BADGE_TOOLTIP": "Smart recommendation based on a blend of content signals, competitive patterns, and performance indicators.",
   "LINKFINDER_TOPIC_RELEVANT_BADGE_TOOLTIP": "Identified as relevant based on matching tags and content categories.",
-
-
 
   "Free SEO tools (e.g., Google Analytics, Google Search Console)": "Free SEO tools (e.g., Google Analytics, Google Search Console)",
   "Paid SEO tools (e.g., Ahrefs, SEMrush, Moz, Screaming Frog)": "Paid SEO tools (e.g., Ahrefs, SEMrush, Moz, Screaming Frog)",

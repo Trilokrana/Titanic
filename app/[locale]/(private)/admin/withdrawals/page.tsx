@@ -1,27 +1,15 @@
-"use client";
+import { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
+import { generateMetadata as genMeta } from "@/utils/metadata";
+import AdminPage from "./data";
 
-import BasicMeta from "@/components/Others/BasicMeta";
-import WithdrawalList from "@/components/Others/WithdrawalList";
-import { useTranslations } from "next-intl";
 
-export default function AdminWithdrawalsPage() {
-  const t = useTranslations("AdminWithdrawals");
-
-  return (
-    <>
-      <BasicMeta title={t("metaTitle")} />
-
-      <div>
-        <div className="text-content text-22 font-medium leading-[38px]">
-          {t("title")}
-        </div>
-
-        <div className="border-[#DEE8F4] bg-white rounded-lg pb-5 mt-5">
-          <WithdrawalList />
-        </div>
-      </div>
-    </>
-  );
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("AdminWithdrawals");
+  return genMeta({
+    title: t("metaTitle"),
+  });
 }
-
-
+export default function Page() {
+  return <AdminPage />;
+}

@@ -1349,6 +1349,7 @@
     "Payment successful": "Payment successful",
     "Delivery": "Delivery",
     "Order published": "Order published",
+    "cancellationRefundedNotice": "We are sorry to inform you that the publisher has rejected your order. Your payment has already been refunded.",
     "errors": {
       "fetchFailed": "Failed to fetch orders"
     }
@@ -2040,6 +2041,8 @@
     "Use the search function to quickly find the right order": "Use the search function to quickly find the right order",
     "Generate": "Generate",
     "Generating": "Generating...",
+    "Cancelling": "Cancelling...",
+    "Loading": "Loading...",
     "Report downloaded!": "Report downloaded!",
     "Select the fields you want to export, arrange them in the desired order, and click Generate to create your report": "Select the fields you want to export, arrange them in the desired order, and click Generate to create your report",
     "Export as CSV": "Export as CSV",
@@ -2078,6 +2081,7 @@
     "INVALID_EMAIL": "Invalid email address!",
     "ASAP": "ASAP",
     "How can we help?": "How can we help?",
+    "z.B.: friseur hamburg": "Example: Buy classic cars",
     "Live Chat": "Live Chat",
     "Chat with our support team": "Chat with our support team",
     "Book Consultation": "Book Consultation",

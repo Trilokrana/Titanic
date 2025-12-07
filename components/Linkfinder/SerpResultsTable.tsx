@@ -87,7 +87,7 @@ const SerpResultsTable = ({
                   key={i}
                   className={clsx(
                     "text-content whitespace-nowrap",
-                    inter.className,
+                    inter.className
                   )}
                 >
                   <td className="text-14 text-left py-[16px] px-[24px]">
@@ -113,7 +113,7 @@ const SerpResultsTable = ({
                       <>
                         {lang !== "de" && "€ "}
                         {formatNumber(Math.round(r.TRAFFIC_VALUE), lang)}
-                        {lang === "de" && " € "} ({t("mo.")})
+                        {lang === "de" && " € "} ({t("mo")})
                       </>
                     )}
                   </td>

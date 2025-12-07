@@ -70,7 +70,7 @@
   "Cancelled": "Storniert",
   "Personalize!": "Personalisieren!",
   "Click here to submit personilzation": "Um deine Buchung auszuführen, benötigen wir noch einige Details von dir. Klicke hier um diese zu übermitteln.",
-  "We are sorry to inform you that the publisher has rejected your order. Your payment has already been refunded.": "Es tut uns leid dir mitteilen zu müssen, dass der Publisher deine Buchung abgelehnt hat. Deine Zahlung wurde bereits erstattet.",
+  "cancellationRefundedNotice": "Es tut uns leid dir mitteilen zu müssen, dass der Publisher deine Buchung abgelehnt hat. Deine Zahlung wurde bereits erstattet.",
   "Order": "Buchung",
   "Payment successful": "Zahlung erfolgreich",
   "Order is being processed": "Buchung wird bearbeitet",
@@ -1219,7 +1219,7 @@
   "No": "Nein.",
   "Yes (€50 extra)": "Ja (+ 50€)",
   "19% VAT": "zzgl. 19 % Umsatzsteuer",
-  
+
   "action": "Aktion erforderlich!",
   "COMPLETED": "Abgeschlossen",
   "PAID": "Bezahlt",

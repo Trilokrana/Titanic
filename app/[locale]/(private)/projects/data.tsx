@@ -3,7 +3,6 @@ import { EmptyIllustration } from "@/components/Customized/Illustrations";
 import Pagination from "@/components/Customized/Pagination";
 import SearchInput from "@/components/Customized/SearchInput";
 import CreateProjectModal from "@/components/Modals/Projects/CreateProjectModal";
-import BasicMeta from "@/components/Others/BasicMeta";
 import ProjectCard from "@/components/Others/ProjectCard";
 import Show from "@/components/Others/Show";
 import ProjectsTable from "@/components/Tables/ProjectsTable";
@@ -101,8 +100,6 @@ export default function projectspage() {
 
   return (
     <div>
-      <BasicMeta title={t("Projects")} url="/projects" />
-
       <CreateProjectModal
         open={showCreateProjectModal}
         onCancel={() => setShowCreateProjectModal(false)}
@@ -124,7 +121,7 @@ export default function projectspage() {
               <Button
                 className={clsx(
                   "!h-[40px]",
-                  view === "Board" ? "border-primary text-primary" : "",
+                  view === "Board" ? "border-primary text-primary" : ""
                 )}
                 icon={<Square2StackIcon className="w-5" />}
                 onClick={() => {
@@ -137,7 +134,7 @@ export default function projectspage() {
               <Button
                 className={clsx(
                   "!h-[40px]",
-                  view === "List" ? "border-primary text-primary" : "",
+                  view === "List" ? "border-primary text-primary" : ""
                 )}
                 icon={<ListBulletIcon className="w-5" />}
                 onClick={() => {
@@ -196,7 +193,7 @@ export default function projectspage() {
                   </div>
                   <div className="mt-3 text-gray-600 text-14 font-normal max-w-[480px] text-center mb-8">
                     {t(
-                      "As soon as you book a backlink for a domain for the first time",
+                      "As soon as you book a backlink for a domain for the first time"
                     )}
                   </div>
 

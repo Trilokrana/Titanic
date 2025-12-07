@@ -1,7 +1,6 @@
 "use client";
 import Button from "@/components/Customized/Button";
 import { CheckIcon5, HeadphoneIcon } from "@/components/Icons";
-import BasicMeta from "@/components/Others/BasicMeta";
 import NeedHelpPopoverContent from "@/components/Others/NeedHelpPopoverContent";
 import { ManagedLinkbuildingFaqs } from "@/data/managed-linkbuilding";
 import { CustomButton } from "@/styles/ProductTableStyles";
@@ -15,8 +14,6 @@ export default function Linkpakete() {
 
   return (
     <>
-      <BasicMeta title="Premium Content" />
-
       <div className="bg-white p-[32px] text-[#475467] rounded-[6px]">
         <div className="grid grid-cols-6 gap-[26px]">
           <div className="mb-[32px] col-span-6">

@@ -575,6 +575,7 @@ Use this checklist for each module:
 ## Important Notes
 
 - **For Transalation Always create a object for respective page an keep the transaltions there**
+- **Never use fullstop in tranlation keys**
 - **Always create data.tsx and keep page.tsx clean**
 - **Always check existing code**: Many components/utils may already be migrated
 - **Reuse existing patterns**: Follow patterns in already-migrated components

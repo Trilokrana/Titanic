@@ -66,7 +66,7 @@ export default function LinkPackageRow({
                   </div>
                   <Tooltip
                     content={t(
-                      "Which URL do you want your backlink to link to?",
+                      "Which URL do you want your backlink to link to?"
                     )}
                     placement="top-start"
                     theme={{
@@ -128,7 +128,7 @@ export default function LinkPackageRow({
                       </div>
                       <Tooltip
                         content={t(
-                          "Name a topic for the text in which your link will be placed",
+                          "Name a topic for the text in which your link will be placed"
                         )}
                         placement="top-start"
                         theme={{
@@ -146,7 +146,7 @@ export default function LinkPackageRow({
                         {details.ADDITIONAL_INFORMATION
                           ? truncate(
                               details.ADDITIONAL_INFORMATION,
-                              isAdmin ? 45 : 25,
+                              isAdmin ? 45 : 25
                             )
                           : "N/A"}
                       </div>
@@ -265,7 +265,7 @@ export default function LinkPackageRow({
           >
             {order.EK > 0
               ? `${Math.round(
-                  ((getPrice(order) - +order.EK) / getPrice(order)) * 100,
+                  ((getPrice(order) - +order.EK) / getPrice(order)) * 100
                 )}%`
               : " -"}
           </AntTooltip>
@@ -368,7 +368,7 @@ export default function LinkPackageRow({
                 {
                   "bg-gray-100": !expanded,
                   "active bg-white": expanded,
-                },
+                }
               )}
             >
               <svg
@@ -409,9 +409,7 @@ export default function LinkPackageRow({
                 </button>
               ) : order.STATUS === "CANCELLED" ? (
                 <button className="w-full min-h-[40px] py-2 px-2 text-16 rounded-xl font-semibold flex justify-center items-center bg-[#1A2742] text-white">
-                  {t(
-                    "We are sorry to inform you that the publisher has rejected your order. Your payment has already been refunded.",
-                  )}
+                  {t("cancellationRefundedNotice")}
                 </button>
               ) : (
                 <>

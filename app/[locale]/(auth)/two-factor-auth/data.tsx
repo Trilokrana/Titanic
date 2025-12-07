@@ -1,10 +1,9 @@
-'use client';
+"use client";
 import SignIn from "@/components/Auth/SignIn/SignIn";
 import TwoFactorAuth from "@/components/Auth/SignIn/TwoFactorAuth";
 import ErrorBanner from "@/components/Customized/ErrorBanner";
 import { MailIcon } from "@/components/Icons";
 import LanguageSelect from "@/components/Modals/Customer/LanguageSelect";
-import BasicMeta from "@/components/Others/BasicMeta";
 import { useShared } from "@/context/SharedContext";
 import { getLink } from "@/utils/functions";
 import { useLocale, useTranslations } from "next-intl";
@@ -16,8 +15,6 @@ export default function TwoFactorAuthPage() {
 
   return (
     <div className="dark">
-      <BasicMeta title="Einloggen bei Linkbroker" url="/sign-in" />
-
       <Link
         href={lang === "de" ? "https://linkbroker.de" : "https://linkbroker.io"}
       >

@@ -1,7 +1,6 @@
-'use client'
+"use client";
 import ChooseBudget from "@/components/Auth/Signup/ChooseBudget";
 import AuthLayout from "@/components/Layout/MainLayouts/AuthLayout";
-import BasicMeta from "@/components/Others/BasicMeta";
 import Stepper from "@/components/Customized/Stepper";
 import { RegisterSteps } from "@/data/auth-steps";
 import React, { useState } from "react";
@@ -12,8 +11,6 @@ export default function register() {
 
   return (
     <AuthLayout stepIndex={stepIndex} steps={RegisterSteps}>
-      <BasicMeta title="SEO Experience" />
-
       <Stepper activeIndex={0}>
         <SeoExperience />
       </Stepper>

@@ -93,13 +93,13 @@ const AiDomainInput = ({ data, onTarget, freeLimitExceeded }: any) => {
                 "bg-gray-100 h-[24px] w-[24px] p-[5px] rounded-full",
                 {
                   "dark:bg-[#FFFFFF1A]": true,
-                },
+                }
               )}
             />
             <div
               className={clsx(
                 "text-16 font-medium flex flex-1 justify-between dark:text-[#fff]",
-                inter.className,
+                inter.className
               )}
             >
               <span>{p}</span>
@@ -111,7 +111,7 @@ const AiDomainInput = ({ data, onTarget, freeLimitExceeded }: any) => {
 
   const getRegionOptions = () => {
     return AhrefSupportedCountries?.filter((c) =>
-      contains(c.country_name, regionSearch),
+      contains(c.country_name, regionSearch)
     ).map((c) => ({
       value: c.country_code,
       label: (
@@ -178,7 +178,7 @@ const AiDomainInput = ({ data, onTarget, freeLimitExceeded }: any) => {
 
     if (inputData.target?.includes(".") && extension?.length) {
       let country = Countries.find(
-        (c) => c.country_code.toLowerCase() === extension?.toLowerCase(),
+        (c) => c.country_code.toLowerCase() === extension?.toLowerCase()
       );
       if (!!country?.country_code) {
         if (country?.country_code === "IO") {
@@ -205,11 +205,11 @@ const AiDomainInput = ({ data, onTarget, freeLimitExceeded }: any) => {
     <div className="h-[48px] flex items-center gap-[12px]">
       <div
         className={clsx(
-          "h-[48px] w-[400px] rounded-[8px] border-[2px] border-[#3e4fea] dark:border-[#E1FF00] border-opacity-80 flex items-center backdrop-blur-[2px]",
+          "h-[48px] w-[400px] rounded-[8px] border-[2px] border-[#3e4fea] dark:text-brand dark:border-brand border-opacity-80 flex items-center backdrop-blur-[2px]",
           {
             "shadow-custom-yellow": darkMode && inputFocused,
             "shadow-custom-blue": !darkMode && inputFocused,
-          },
+          }
         )}
       >
         <CustomAutoComplete
@@ -246,7 +246,7 @@ const AiDomainInput = ({ data, onTarget, freeLimitExceeded }: any) => {
               "fade-in h-[24px] border-l border-content dark:border-[#DCDDDF] flex items-center w-[74px]",
               {
                 "!w-[200px]": typingRegion,
-              },
+              }
             )}
           >
             {!typingRegion ? (
@@ -312,7 +312,7 @@ const AiDomainInput = ({ data, onTarget, freeLimitExceeded }: any) => {
           "w-[145px] h-full px-[14px] rounded-[8px] text-white dark:text-[#161B26] text-14 font-bold bg-[#3e4fea] dark:bg-[#E1FF00]",
           {
             hidden: !showSubmitBtn,
-          },
+          }
         )}
         onClick={handleSubmit}
       >

@@ -24,7 +24,6 @@ import { useRouter } from "@/i18n/routing";
 import { useEffect, useState } from "react";
 import styled from "styled-components";
 import { useTranslations } from "next-intl";
-import BasicMeta from "@/components/Others/BasicMeta";
 import Show from "@/components/Others/Show";
 import AiDomainInput from "@/components/Linkfinder/AiDomainInput";
 import AiKeywordInput from "@/components/Linkfinder/AiKeywordInput";
@@ -96,7 +95,7 @@ export default function LinkfinderAi() {
   const [keywords, setKeywords] = useState<IKeyword[]>([]);
   const [competitors, setCompetitors] = useState<string[]>([]);
   const [hoveredProjectIndex, setHoveredProjectIndex] = useState<number | null>(
-    null,
+    null
   );
   const [showFreeLimit, setShowFreeLimit] = useState<boolean>(false);
   const [showFreeLimitExceeded, setShowFreeLimitExceeded] =
@@ -124,7 +123,7 @@ export default function LinkfinderAi() {
     setCustomer({
       ...customer,
       LINKFINDER_SUGGESTION: customer.LINKFINDER_SUGGESTION?.filter(
-        (i) => i !== project,
+        (i) => i !== project
       ),
     });
   };
@@ -133,7 +132,7 @@ export default function LinkfinderAi() {
     try {
       setIsLoadingAddKeyword(true);
       const iskeywordExists = keywords.some(
-        (item) => item.keyword.toLowerCase() === keyword.toLowerCase(),
+        (item) => item.keyword.toLowerCase() === keyword.toLowerCase()
       );
 
       if (iskeywordExists) {
@@ -174,7 +173,7 @@ export default function LinkfinderAi() {
 
   const handleAddCompetitor = async (
     domain: string,
-    clearInput: () => void,
+    clearInput: () => void
   ) => {
     try {
       setIsLoadingAddCompetitor(true);
@@ -265,7 +264,7 @@ export default function LinkfinderAi() {
 
   const handleCompetitorCheckboxChange = (
     competitor: string,
-    addOnly = false,
+    addOnly = false
   ) => {
     setData((prevData) => {
       const competitors = prevData.competitors || [];
@@ -363,8 +362,6 @@ export default function LinkfinderAi() {
 
   return (
     <>
-      <BasicMeta title="Linkfinder" />
-
       <div
         className={clsx(
           "min-h-[calc(100vh-165px)] flex flex-col items-center pb-[32px]",
@@ -374,7 +371,7 @@ export default function LinkfinderAi() {
               isLoadingCompetitors ||
               isLoadingBacklinks ||
               isSearchCompleted,
-          },
+          }
         )}
       >
         <Show
@@ -397,7 +394,7 @@ export default function LinkfinderAi() {
               <Show IF={isLoadingBacklinks || isSearchCompleted}>
                 <>
                   {t(
-                    "Linkfinder AI is finding most relevant backlinks you should buy",
+                    "Linkfinder AI is finding most relevant backlinks you should buy"
                   )}
                 </>
               </Show>
@@ -426,7 +423,7 @@ export default function LinkfinderAi() {
                   </div>
                   <div className="text-center text-16 text-content w-[780px]">
                     {t(
-                      "We'll find keywords, competitors, and backlink suggestions tailored to you",
+                      "We'll find keywords, competitors, and backlink suggestions tailored to you"
                     )}
                   </div>
                 </>
@@ -439,7 +436,7 @@ export default function LinkfinderAi() {
                   </h1>
                   <div className="text-center text-16 text-content w-[780px]">
                     {t(
-                      "Linkfinder AI has found keywords that match your website, Pick up to 5 keywords that are most relevant for your audience, You can also add your own keywords if something is missing",
+                      "Linkfinder AI has found keywords that match your website, Pick up to 5 keywords that are most relevant for your audience, You can also add your own keywords if something is missing"
                     )}
                   </div>
                 </>
@@ -452,7 +449,7 @@ export default function LinkfinderAi() {
                   </h1>
                   <div className="text-center text-16 text-content w-[670px]">
                     {t(
-                      "LinkFinder AI has found websites that compete with yours in organic search, Select up to 5 that matter most or add any others you know we missed",
+                      "LinkFinder AI has found websites that compete with yours in organic search, Select up to 5 that matter most or add any others you know we missed"
                     )}
                   </div>
                 </>
@@ -591,7 +588,7 @@ export default function LinkfinderAi() {
                         darkMode={darkMode}
                         key={i}
                         className={clsx(
-                          "relative py-[24px] w-[100px] rounded-[8px] flex flex-col items-center gap-[8px] cursor-pointer",
+                          "relative py-[24px] w-[100px] rounded-[8px] flex flex-col items-center gap-[8px] cursor-pointer"
                         )}
                         onMouseEnter={() => handleMouseEnter(i)}
                         onMouseLeave={handleMouseLeave}
@@ -621,11 +618,11 @@ export default function LinkfinderAi() {
                             {
                               "!opacity-80 hover:!opacity-100":
                                 hoveredProjectIndex === i && showDeleteIcon,
-                            },
+                            }
                           )}
                         />
                       </StyledDiv>
-                    ),
+                    )
                   )}
                 </div>
               </Show>
@@ -650,12 +647,12 @@ export default function LinkfinderAi() {
                                 <>
                                   <div>
                                     {t(
-                                      "Shows how hard it is to rank for this keyword in Google's top results, on a scale of 0 to 100",
+                                      "Shows how hard it is to rank for this keyword in Google's top results, on a scale of 0 to 100"
                                     )}
                                   </div>
                                   <div className="-ml-1">
                                     {t(
-                                      "💡 A lower KD means it's easier to rank, while a higher KD indicates more competition",
+                                      "💡 A lower KD means it's easier to rank, while a higher KD indicates more competition"
                                     )}
                                   </div>
                                 </>
@@ -672,12 +669,12 @@ export default function LinkfinderAi() {
                                 <>
                                   <div>
                                     {t(
-                                      "Average monthly search volume for this keyword in your selected country (eg, Germany)",
+                                      "Average monthly search volume for this keyword in your selected country (eg, Germany)"
                                     )}
                                   </div>
                                   <div className="-ml-1">
                                     {t(
-                                      "💡 A higher volume means more people are searching for this keyword",
+                                      "💡 A higher volume means more people are searching for this keyword"
                                     )}
                                   </div>
                                 </>

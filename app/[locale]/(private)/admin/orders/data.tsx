@@ -60,7 +60,7 @@ export default function AdminOrdersPage() {
         error,
         count: total,
       } = await Axios.post("/api/admin/general/get-orders", dataToSend).then(
-        (res) => res.data,
+        (res) => res.data
       );
 
       if (error) {
@@ -110,7 +110,7 @@ export default function AdminOrdersPage() {
             children: "p-0 pb-5",
           },
         }}
-        className="mt-5 shadow-none p-0"
+        className="mt-5 shadow-none p-0 dark:bg-white "
       >
         <div className="p-6">
           <AdminOrdersFilters onSearch={setSearch} onReset={handleReset} />

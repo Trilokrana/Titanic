@@ -416,6 +416,7 @@
     "Presets": "Voreinstellungen",
     "presets_desc": "Mit Voreinstellungen können Sie gespeicherte Filter, Spaltenanpassungen und Sortierungen schnell anwenden. Wählen Sie aus Ihren gespeicherten Voreinstellungen oder speichern Sie die aktuelle Konfiguration für die zukünftige Verwendung.",
     "Cancel": "Abbrechen",
+    "Close": "Schließen",
     "UPWARD": "Aufwärts",
     "DOWNWARD": "Abwärts",
     "SIDEWAYS": "Seitwärts",
@@ -1355,6 +1356,7 @@
     "Payment successful": "Zahlung erfolgreich",
     "Delivery": "Lieferung",
     "Order published": "Bestellung veröffentlicht",
+    "cancellationRefundedNotice": "Wir müssen Ihnen leider mitteilen, dass der Publisher Ihre Bestellung abgelehnt hat. Ihre Zahlung wurde bereits zurückerstattet.",
     "errors": {
       "fetchFailed": "Bestellungen konnten nicht geladen werden"
     }
@@ -2033,6 +2035,8 @@
     "Use the search function to quickly find the right order": "Nutzen Sie die Suchfunktion, um schnell die richtige Bestellung zu finden",
     "Generate": "Erstellen",
     "Generating": "Erstelle...",
+    "Cancelling": "Wird storniert...",
+    "Loading": "Wird geladen...",
     "Report downloaded!": "Bericht heruntergeladen!",
     "Select the fields you want to export, arrange them in the desired order, and click Generate to create your report": "Wählen Sie die Felder aus, die Sie exportieren möchten, ordnen Sie sie in der gewünschten Reihenfolge an und klicken Sie auf Erstellen, um Ihren Bericht zu generieren",
     "Export as CSV": "Als CSV exportieren",
@@ -2068,6 +2072,7 @@
     "INVALID_EMAIL": "Ungültige E-Mail-Adresse!",
     "ASAP": "Sofort",
     "How can we help?": "Wie können wir Ihnen helfen?",
+    "z.B.: friseur hamburg": "z.B.: friseur hamburg",
     "Search": "Suchen",
     "COPIED": "In die Zwischenablage kopiert!",
     "Target link": "Ziel-Link",

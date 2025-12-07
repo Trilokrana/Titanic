@@ -6,7 +6,7 @@ import ThemeProvider from "@/components/theme-provider";
 import { AntdRegistry } from "@ant-design/nextjs-registry";
 import { cookies } from "next/headers";
 import { ThemeKey } from "@/lib/theme-utils";
-import { euclidCircular } from "../fonts/euclid-circular-b";
+import { euclidCircular } from "@/app/fonts/euclid-circular-b";
 import "../globals.css";
 import "@ant-design/v5-patch-for-react-19";
 import "antd/dist/reset.css";
@@ -14,6 +14,43 @@ import { App } from "antd";
 import StyledComponentsRegistry from "@/utils/registry";
 import AppWrapper from "@/components/AppWrapper";
 import Script from "next/script";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  metadataBase: new URL("https://app.linkbroker.de"),
+  title: {
+    default: "Linkbroker",
+    template: `%s | Linkbroker`,
+  },
+  description:
+    "Entdecke tausende Publisher und buche Backlinks zu unschlagbaren Konditionen",
+  keywords: [
+    "Backlinks",
+    "Linkbroker",
+    "Publisher",
+    "Backlink",
+    "Backlink Tool",
+  ],
+  alternates: {
+    canonical: "https://app.linkbroker.de",
+  },
+  openGraph: {
+    title: "Linkbroker: Das ultimative Backlink-Tool",
+    description:
+      "Entdecke tausende Publisher und buche Backlinks zu unschlagbaren Konditionen",
+    type: "website",
+    images: [
+      {
+        url: "/opengraph-image.png",
+        width: 1200,
+        height: 630,
+      },
+    ],
+  },
+  icons: {
+    icon: "/favicon.ico",
+  },
+};
 
 export default async function LocaleLayout({
   children,
@@ -57,20 +94,6 @@ export default async function LocaleLayout({
               })();
             `,
           }}
-        />
-        {/* Meta tags from _document.tsx */}
-        <meta
-          property="og:title"
-          content="Linkbroker: Das ultimative Backlink-Tool"
-        />
-        <meta property="og:type" content="website" />
-        <meta
-          property="og:image"
-          content="/assets/png/LinkBroker-app-cover-image.png"
-        />
-        <meta
-          property="og:description"
-          content="Entdecke tausende Publisher und buche Backlinks zu unschlagbaren Konditionen"
         />
       </head>
       <body className={`${euclidCircular.className} antialiased`}>

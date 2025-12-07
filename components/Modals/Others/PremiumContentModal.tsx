@@ -159,7 +159,7 @@ export default function PremiumContentModal({
           "relative mt-[20px] cursor-pointer rounded-[12px] !border !border-[#E4E7EC] p-[16px] pr-[46px] transition-[border] select-none",
           {
             "!border-2 !border-[#1A73E8]": cmsUpload,
-          },
+          }
         )}
         onClick={() => setCmsUpload(!cmsUpload)}
       >
@@ -204,7 +204,7 @@ export default function PremiumContentModal({
       >
         <div className="text-14 leading-20">
           <span className="font-semibold">
-            {t("incl.")} {t("Infographic Creation")}
+            {t("incl")} {t("Infographic Creation")}
           </span>{" "}
           <span className="">
             {t("only")} {/* <span className="line-through">59€</span> */}

@@ -186,7 +186,7 @@ const AiResultTableView = ({
   });
 
   const [statFilters, setStatFilters] = useState<IStateRange[]>(
-    getInitialStatFilters(),
+    getInitialStatFilters()
   );
 
   const [categories, setCategories] = useState<string[]>([]);
@@ -198,7 +198,7 @@ const AiResultTableView = ({
   const COMPETITORS_ITEMS: MenuProps["items"] =
     competitors.map((item, i) => {
       const isChecked = suggestionFilters.COMPETITORS_LINK.includes(
-        item.DOMAIN,
+        item.DOMAIN
       );
 
       return {
@@ -215,7 +215,7 @@ const AiResultTableView = ({
                   const newLinks = e.target.checked
                     ? [...prev.COMPETITORS_LINK, item.DOMAIN]
                     : prev.COMPETITORS_LINK.filter(
-                        (domain) => domain !== item.DOMAIN,
+                        (domain) => domain !== item.DOMAIN
                       );
 
                   const updated = {
@@ -372,7 +372,7 @@ const AiResultTableView = ({
   };
 
   const handleSuggestionFilterChange = (
-    key: keyof typeof suggestionFilters,
+    key: keyof typeof suggestionFilters
   ) => {
     setSuggestionFilters((prev) => {
       return { ...prev, [key]: !prev[key] };
@@ -443,13 +443,13 @@ const AiResultTableView = ({
     if (!productsCount) return;
     downloadRecommendedProductsCSVNew(
       products,
-      `recommended-products-[${searchData?.PROJECT}].csv`,
+      `recommended-products-[${searchData?.PROJECT}].csv`
     );
   };
 
   const handleSetDisplayMinValue = (
     index: number,
-    value: string | number | null,
+    value: string | number | null
   ) => {
     setStatFilters((curr) => {
       curr[index]["displayMinVal"] = value;
@@ -459,7 +459,7 @@ const AiResultTableView = ({
 
   const handleSetDisplayMaxValue = (
     index: number,
-    value: string | number | null,
+    value: string | number | null
   ) => {
     setStatFilters((curr) => {
       curr[index]["displayMaxVal"] = value;
@@ -480,7 +480,7 @@ const AiResultTableView = ({
         <div className="px-[32px] py-[32px] flex items-center justify-between">
           <div className="text-16 font-semibold text-content flex gap-3">
             <Show IF={loading}>
-              <span>{t("Loading...")}</span>
+              <span>{t("Loading")}</span>
             </Show>
             <Show IF={!loading}>
               <div className="flex items-center gap-1">
@@ -516,7 +516,7 @@ const AiResultTableView = ({
                   "group border h-[40px] min-w-[40px] text-14  dark:hover:!border-[#e1ff00]",
                   {
                     "border-[#3D50EA] dark:border-[#e1ff00]": showStatFilters,
-                  },
+                  }
                 )}
                 icon={
                   <FilterIcon
@@ -525,7 +525,7 @@ const AiResultTableView = ({
                       {
                         "!stroke-[#3D50EA] dark:!stroke-[#e1ff00]":
                           showStatFilters,
-                      },
+                      }
                     )}
                   />
                 }
@@ -557,7 +557,7 @@ const AiResultTableView = ({
 
             <Tooltip
               title={t(
-                "If your search contains explcit keywords/domain. You must buy the products which accept these topics!",
+                "If your search contains explcit keywords/domain. You must buy the products which accept these topics!"
               )}
             >
               <Button
@@ -566,7 +566,7 @@ const AiResultTableView = ({
                   {
                     "border-[#3D50EA] dark:border-[#e1ff00] text-[#3D50EA] dark:text-[#e1ff00]":
                       showExplicitOnly,
-                  },
+                  }
                 )}
                 size="small"
                 onClick={() => {
@@ -592,7 +592,7 @@ const AiResultTableView = ({
                   transition: "width 0.5s ease-in forwards",
                 }}
                 className={clsx(
-                  "group border h-[40px] text-14 dark:hover:!border-[#e1ff00] dark:hover:!text-[#e1ff00]",
+                  "group border h-[40px] text-14 dark:hover:!border-[#e1ff00] dark:hover:!text-[#e1ff00]"
                 )}
                 icon={
                   <PhoneArrowUpRightIcon className="w-4 stroke-content group-hover:stroke-[#3D50EA] dark:group-hover:stroke-[#e1ff00]" />
@@ -608,7 +608,7 @@ const AiResultTableView = ({
                 transition: "width 0.5s ease-in forwards",
               }}
               className={clsx(
-                "group border h-[40px] text-14 dark:hover:!border-[#e1ff00] dark:hover:!text-[#e1ff00]",
+                "group border h-[40px] text-14 dark:hover:!border-[#e1ff00] dark:hover:!text-[#e1ff00]"
               )}
               icon={
                 <ChatBubbleLeftRightIcon className="w-4 stroke-content group-hover:stroke-[#3D50EA] dark:group-hover:stroke-[#e1ff00]" />
@@ -620,7 +620,7 @@ const AiResultTableView = ({
             <Button
               className={clsx(
                 "group border h-[40px] w-[100px] text-14 dark:hover:!border-[#e1ff00] dark:hover:!text-[#e1ff00]",
-                { "opacity-60": !productsCount },
+                { "opacity-60": !productsCount }
               )}
               onClick={handleExport}
               icon={
@@ -656,7 +656,7 @@ const AiResultTableView = ({
                         {
                           "border-[#3D50EA] dark:border-[#e1ff00] text-[#3D50EA] dark:!text-[#e1ff00]":
                             suggestionFilters.COMPETITORS_LINK.length > 0,
-                        },
+                        }
                       )}
                     >
                       {t("Competitor Links")}
@@ -680,7 +680,7 @@ const AiResultTableView = ({
                             suggestionFilters.IS_LINKFINDER_SUGGESTION ||
                             suggestionFilters.IS_TOPIC_RELEVANT ||
                             suggestionFilters.IS_COMPETITOR_LINK,
-                        },
+                        }
                       )}
                     >
                       {t("Filters")}
@@ -757,7 +757,7 @@ const AiResultTableView = ({
                         {
                           "border-[#3D50EA] dark:border-[#e1ff00] text-[#3D50EA] dark:!text-[#e1ff00]":
                             !!priceRange.min || !!priceRange.max,
-                        },
+                        }
                       )}
                     >
                       <div
@@ -913,7 +913,7 @@ const AiResultTableView = ({
                     variant="filled"
                     className={clsx(
                       "group border h-[40px] w-[130px] text-14 border-[#3D50EA] text-[#3D50EA] hover:!bg-[#3D50EA] dark:hover:!bg-[#e1ff00]  dark:!border-[#e1ff00] dark:!text-[#e1ff00] hover:!text-white dark:hover:!text-[#222]",
-                      { "opacity-60": !productsCount },
+                      { "opacity-60": !productsCount }
                     )}
                     onClick={() => {
                       setShowStatFilters(false);

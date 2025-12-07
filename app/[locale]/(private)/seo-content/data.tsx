@@ -1,15 +1,12 @@
-'use client'
+"use client";
 import { EmptyIllustration } from "@/components/Customized/Illustrations";
-import BasicMeta from "@/components/Others/BasicMeta";
-import { useTranslations }  from "next-intl";
+import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
 
 export default function SeoContent() {
   const t = useTranslations("SeoContent");
   return (
     <div>
-      <BasicMeta title="SEO Content" />
-
       <div className="text-content text-22 xl:text-24 font-medium leading-[38px]">
         SEO Content
       </div>
