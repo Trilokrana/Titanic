@@ -232,11 +232,14 @@ export default function Navbar({ glassmorphism = false }) {
           {showBack ? (
             darkMode ? (
               <Button
-                className="group text-16 h-[48px] w-[110px] rounded-[8px] border-0 bg-[#151A2A] font-semibold text-[#CECFD2]"
+                className="group text-16 !h-[40px] w-[110px] rounded-[8px] border-0 bg-[#151A2A] font-semibold text-[#CECFD2]"
                 $iconRight={false}
                 onClick={handleBack}
                 icon={
-                  <ArrowLeftIcon className="h-[12px] w-[12px] stroke-[#CECFD2] stroke-[4px] group-hover:stroke-[#3c89e8]" />
+                  <ArrowLeftIcon
+                    className="h-[12px] w-[12px] stroke-[#CECFD2] stroke-[4px]
+                   group-hover:stroke-[#3c89e8] dark:group-hover:stroke-brand"
+                  />
                 }
               >
                 {t("back")}

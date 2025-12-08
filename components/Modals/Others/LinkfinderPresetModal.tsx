@@ -410,11 +410,7 @@ export default function LinkfinderPresetModal({
       </div>
 
       <div className="text-content text-14 mt-[14px] leading-20 dark:text-[#c2c2c2]">
-        {parse(
-          t(
-            "Presets let you quickly apply saved filters and sorting. Choose from your saved presets or save the current setup for future use."
-          )
-        )}
+        {parse(t("presets_desc"))}
       </div>
 
       <CollapseWrapper show={!showPresetOptions}>

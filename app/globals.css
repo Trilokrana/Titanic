@@ -143,6 +143,8 @@
     color: var(--foreground);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+    overscroll-behavior: none;
   }
 
   /* Ensure all elements inherit the Euclid font from body */

@@ -573,9 +573,7 @@ export default function AiSearchResult({
                   content={
                     <div className="w-[300px] text-12 leading-18 normal-case">
                       <div className="font-normal">
-                        {t(
-                          "The target position is an estimate of the minimum Google position that can be achieved through pure link building. It is based on the domain rating (DR) and the number of referring domains (RD)"
-                        )}
+                        {t("target_position_info")}
                       </div>
                     </div>
                   }
@@ -607,14 +605,10 @@ export default function AiSearchResult({
           <div className="grid grid-cols-12">
             <div className="col-span-6 pb-[32px]">
               <h2 className="text-content text-[32px] font-semibold leading-[37px] mt-[32px]">
-                {t(
-                  "Are you unsure which backlinks are the right choice for your project?"
-                )}
+                {t("backlinks_choice_question")}
               </h2>
               <p className="text-[#94969C] mt-[32px] leading-[28px] text-[16px]">
-                {t(
-                  "Hello, my name is Julian! I'll help you discover the best backlink marketplace for your needs. Together we will develop a strategy that will successfully boost your website."
-                )}
+                {t("intro_julian")}
               </p>
               <div className="flex gap-[18px] mt-[32px]">
                 <Link
