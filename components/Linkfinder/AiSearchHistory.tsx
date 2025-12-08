@@ -22,40 +22,40 @@ import LinkfinderGuide from "./LinkfinderGuide";
 
 const inter = Inter({ subsets: ["latin"] });
 
-const ProjectSelect = styled(Select)<{ darkmode: boolean; focused: boolean }>`
+const ProjectSelect = styled(Select)<{ darkMode: boolean; focused: boolean }>`
   input {
     box-shadow: unset !important;
   }
 
   & .ant-select-selector {
     background: transparent !important;
-    border: ${({ focused, darkmode }: any) =>
+    border: ${({ focused, darkMode }: any) =>
       focused
-        ? darkmode
+        ? darkMode
           ? "1.5px solid #e1ff00 !important"
           : "1.5px solid #3D50EA !important"
-        : darkmode
+        : darkMode
           ? "1.5px solid #FFFFFF1A !important"
           : "1.5px solid #E5E7EB !important"};
   }
 `;
 
-const SearchInput = styled(Input)<{ darkmode: boolean }>`
+const SearchInput = styled(Input)<{ darkMode: boolean }>`
   .ant-input-prefix {
     margin-right: 8px;
   }
 `;
 
-const HistoryTable = styled.table<{ darkmode: boolean }>`
+const HistoryTable = styled.table<{ darkMode: boolean }>`
   th {
     font-weight: 500 !important;
   }
 
   th {
-    border-top: ${({ darkmode }: any) =>
-      darkmode ? "1px solid #FFFFFF1A" : "1px solid #E5E7EB"};
-    border-bottom: ${({ darkmode }: any) =>
-      darkmode ? "1px solid #FFFFFF1A" : "1px solid #E5E7EB"};
+    border-top: ${({ darkMode }: any) =>
+      darkMode ? "1px solid #FFFFFF1A" : "1px solid #E5E7EB"};
+    border-bottom: ${({ darkMode }: any) =>
+      darkMode ? "1px solid #FFFFFF1A" : "1px solid #E5E7EB"};
   }
 `;
 
@@ -96,7 +96,7 @@ export default function AiSearchHistory() {
   const t = useTranslations("LinkfinderAiHistory");
   const lang = useLocale();
   const { customer } = useShared();
-  const { darkmode } = useTheme();
+  const { darkMode } = useTheme();
   const router = useRouter();
   const [loading, setLoading] = useState(true);
   const [history, setHistory] = useState<TaiSearchHistory[]>([]);
@@ -181,15 +181,15 @@ export default function AiSearchHistory() {
 
         <div className="flex gap-4 items-center">
           <SearchInput
-            darkmode={darkmode}
+            darkMode={darkMode}
             variant="filled"
             prefix={<SearchIcon />}
             placeholder={t("SEARCH_BY_KEYWORD_PLACEHOLDER")}
             className={clsx("h-[44px] !bg-transparent border-[1.5px]", {
-              "!border-[#E5E7EB]": !darkmode,
-              "border-[#FFFFFF1A]": darkmode,
-              "!border-[#e1ff00]": searchFocused && darkmode,
-              "!border-[#3D50EA]": searchFocused && !darkmode,
+              "!border-[#E5E7EB]": !darkMode,
+              "border-[#FFFFFF1A]": darkMode,
+              "!border-[#e1ff00]": searchFocused && darkMode,
+              "!border-[#3D50EA]": searchFocused && !darkMode,
             })}
             value={searchKeyword}
             style={{ width: 250 }}
@@ -200,7 +200,7 @@ export default function AiSearchHistory() {
           />
 
           <ProjectSelect
-            darkmode={darkmode}
+            darkMode={darkMode}
             focused={projectFilterFocused}
             allowClear
             mode="multiple"
@@ -236,7 +236,7 @@ export default function AiSearchHistory() {
       </div>
 
       <HistoryTable
-        darkmode={darkmode}
+        darkMode={darkMode}
         className="table-auto w-full text-content dark:text-[#CECFD2]"
       >
         <colgroup>
