@@ -8,6 +8,7 @@ import { usePathname } from "@/i18n/routing";
 import { Link } from "@/i18n/routing";
 import { useState, useMemo } from "react";
 import { useDetectClickOutside } from "react-detect-click-outside";
+import { useTheme } from "@/components/theme-provider";
 
 const SidebarExtended = ({ collapsed }: { collapsed: boolean }) => {
   const t = useTranslations("Sidebar");
@@ -31,12 +32,14 @@ const SidebarExtended = ({ collapsed }: { collapsed: boolean }) => {
   const {
     extendedSidebar,
     setExtendedSidebar,
-    darkMode,
+
     setAppFeedbackModelOpen,
     setDomainRequestModelOpen,
     setBecomePublisherModelOpen,
     setFeatureRequestModelOpen,
   } = useShared();
+
+  const { darkMode } = useTheme();
 
   const sidebarRef = useDetectClickOutside({
     onTriggered: () => {

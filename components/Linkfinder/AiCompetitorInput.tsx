@@ -73,7 +73,7 @@ const AiCompetitorInput: React.FC<IAiCompetitorInputProps> = ({
         >
           <input
             ref={inputRef}
-            placeholder={t("Example: domain.com")}
+            placeholder={t("Example: domaincom")}
             className="flex-1 text-14 font-medium bg-transparent text-content placeholder-gray-400 dark:placeholder-[#CECFD280] outline-0"
             value={competitor}
             onFocus={() => setInputFocused(true)}

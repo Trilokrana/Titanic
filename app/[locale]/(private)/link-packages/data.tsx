@@ -248,7 +248,7 @@ export default function LinkPackage() {
       });
       setData(data);
     } catch (error) {
-      message.error(t("Failed to fetch link packages."));
+      message.error(t("Failed to fetch link packages"));
     } finally {
       setLoading(false);
     }

@@ -13,8 +13,8 @@ import { Modal, message } from "antd";
 import clsx from "clsx";
 import { Spinner } from "flowbite-react";
 import moment from "moment";
-import Image from "next/image";
 import { useTranslations } from "next-intl";
+import Image from "next/image";
 import { useEffect, useState } from "react";
 
 interface IContent {
@@ -31,6 +31,7 @@ interface IContent {
 
 export default function AdminLearninghubPage() {
   const [addModalVisible, setAddModalVisible] = useState(false);
+  const t = useTranslations("Admin");
 
   const [loading, setLoading] = useState(true);
   const [contents, setContents] = useState<IContent[]>([]);

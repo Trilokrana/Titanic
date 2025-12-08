@@ -210,7 +210,7 @@ export default function CancelOrderModal({
                       {t("Is the customer message grammatically correct?")}
                     </span>{" "}
                     <span className="font-semibold text-[#D63429]">
-                      {t("The customer sees this message.")}
+                      {t("The customer sees this message")}
                     </span>
                   </div>
                 </div>

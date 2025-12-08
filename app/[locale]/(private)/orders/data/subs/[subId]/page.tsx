@@ -108,7 +108,7 @@ export default function OrderDetailsPage() {
     Modal.confirm({
       title: t("Cancel Subscription?"),
       content: t(
-        "Are you sure you want to cancel your subscription? Your cancellation will take effect on {{date}}.",
+        "Are you sure you want to cancel your subscription? Your cancellation will take effect on {{date}}",
         { date: moment(END).format("DD.MM.YYYY") }
       ),
       okText: t("Yes, Cancel!"),

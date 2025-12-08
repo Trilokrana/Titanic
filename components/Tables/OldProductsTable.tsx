@@ -88,7 +88,7 @@ export default function OldProductsTable({
     message.open({
       key: "fav-sync-loading",
       type: "loading",
-      content: t("Removing product..."),
+      content: t("Removing product"),
       duration: 0,
     });
 
@@ -410,7 +410,7 @@ export default function OldProductsTable({
                     ) : (
                       <div className="text-center">
                         {t("There are no reviews for")}
-                        <br /> {t("this publisher.")}
+                        <br /> {t("this publisher")}
                       </div>
                     )
                   }

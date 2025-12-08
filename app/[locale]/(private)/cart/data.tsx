@@ -29,7 +29,6 @@ import { Link } from "@/i18n/routing";
 import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/routing";
 import { useEffect, useState } from "react";
-import getStripe from "@/utils/get-stripe";
 
 export default function CartPage() {
   const [checkoutLoading, setcheckoutLoading] = useState(false);

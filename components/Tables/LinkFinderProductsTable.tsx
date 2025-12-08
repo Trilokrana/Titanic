@@ -145,7 +145,7 @@ export default function LinkFinderProductsTable({
               sortDirection={
                 sorting?.col === "TRAFFIC" ? (sorting.asc ? "ASC" : "DESC") : ""
               }
-              content={t("Number of monthly visitors from Google search.")}
+              content={t("Number of monthly visitors from Google search")}
             />
           </th>
           <th

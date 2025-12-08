@@ -112,7 +112,7 @@ export default function Forumlinks() {
       });
       setData(data);
     } catch (error) {
-      message.error(t("Failed to fetch forum links."));
+      message.error(t("Failed to fetch forum links"));
     } finally {
       setLoading(false);
     }

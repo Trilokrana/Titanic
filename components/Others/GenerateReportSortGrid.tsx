@@ -109,7 +109,7 @@ const GenerateReportSortGrid: React.FC<Props> = ({
     data: IEditColumn[];
     increament?: number;
   }) => (
-    <Droppable droppableId={id}>
+    <Droppable droppableId={String(id)} isDropDisabled={false}>
       {(provided: any) => (
         <ul
           {...provided.droppableProps}

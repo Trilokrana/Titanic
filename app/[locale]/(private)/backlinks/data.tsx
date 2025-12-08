@@ -234,7 +234,7 @@ export default function Backlinks() {
         NOTIFY: true,
       });
       setRequestDomain("");
-      message.success(t("Thank you! Your request has been submitted."));
+      message.success(t("Thank you! Your request has been submitted"));
     } catch (error: any) {
       console.log(error.message);
     } finally {
