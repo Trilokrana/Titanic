@@ -136,7 +136,7 @@ const AppFeedbackModal = (props: ModalProps) => {
             <div className="space-y-[20px] leading-20">
               <div className="font-bold">
                 {t(
-                  "At Linkbroker, we are always striving to improve our marketplace to better meet your needs",
+                  "At Linkbroker, we are always striving to improve our marketplace to better meet your needs"
                 )}
               </div>
               <div>{t("feedbackIntro")}</div>
@@ -149,7 +149,7 @@ const AppFeedbackModal = (props: ModalProps) => {
               <div className="space-y-[8px]">
                 <div className="text-[14px] font-bold">
                   {t(
-                    "Would you recommend Linkbroker to your clients/acquaintances?",
+                    "Would you recommend Linkbroker to your clients/acquaintances?"
                   )}
                   *
                 </div>
@@ -187,12 +187,12 @@ const AppFeedbackModal = (props: ModalProps) => {
                 <div>
                   <p>
                     {t(
-                      "Here are some questions to help you structure your thoughts:",
+                      "Here are some questions to help you structure your thoughts:"
                     )}
                   </p>
                   <ol>
                     {feedbackQuestions.map((item, i) => (
-                      <li>
+                      <li key={i}>
                         {i + 1}. {t(item)}
                       </li>
                     ))}

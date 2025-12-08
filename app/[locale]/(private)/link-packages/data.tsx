@@ -67,16 +67,16 @@ const StyledSliderContainer = styled.div`
 `;
 
 interface IStyledAnsProps {
-  showMore: any;
+  showmore: any;
   index: number;
 }
 
 const StyledAns = styled.div<IStyledAnsProps>`
-  height: ${(props) => (props.showMore === props.index ? "auto" : "0px")};
+  height: ${(props) => (props.showmore === props.index ? "auto" : "0px")};
   transition:
     opacity 0.5s ease,
     visibility 0.5s linear;
-  opacity: ${(props) => (props.showMore === props.index ? 1 : 0)};
+  opacity: ${(props) => (props.showmore === props.index ? 1 : 0)};
 `;
 
 // Global style to target the Ant Design popover overlay which is rendered outside
@@ -217,16 +217,16 @@ export default function LinkPackage() {
   const [linktype, setLinktype] = React.useState("Regular");
   const [linkauthority, setLinkauthority] = React.useState("25+ DR");
   const [value, setValue] = useState(12);
-  const [showMore, setShowMore] = useState<any>(null);
+  const [showmore, setShowmore] = useState<any>(null);
   const [videoPopup, setVideoPopup] = useState(false);
   const [data, setData] = useState<any[]>([]);
   const [loading, setLoading] = useState(false);
 
-  const toggleShowMore = (index: any) => {
-    if (showMore === index) {
-      setShowMore(null);
+  const toggleShowmore = (index: any) => {
+    if (showmore === index) {
+      setShowmore(null);
     } else {
-      setShowMore(index);
+      setShowmore(index);
     }
   };
 
@@ -1220,7 +1220,7 @@ export default function LinkPackage() {
               <div
                 key={index}
                 className="py-[24px] flex gap-5 justify-between cursor-pointer"
-                onClick={() => toggleShowMore(index)}
+                onClick={() => toggleShowmore(index)}
               >
                 <div>
                   <div className="pb-2 text-[15px] font-semibold">
@@ -1228,7 +1228,7 @@ export default function LinkPackage() {
                   </div>
 
                   <StyledAns
-                    showMore={showMore}
+                    showmore={showmore}
                     index={index}
                     className="text-[15px]"
                   >
@@ -1236,7 +1236,7 @@ export default function LinkPackage() {
                   </StyledAns>
                 </div>
                 <div>
-                  {showMore === index ? (
+                  {showmore === index ? (
                     <button>
                       <MinusCircleIcon className="w-5 h-5 stroke-[#98A2B3]" />
                     </button>

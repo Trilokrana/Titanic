@@ -2101,6 +2101,7 @@
   "Orders": {
     "Orders": "Bestellungen",
     "ACTIVE": "AKTIV",
+
     "CANCELED": "STORNIERT",
     "INCOMPLETE": "UNVOLLSTÄNDIG",
     "INCOMPLETE_EXPIRED": "UNVOLLSTÄNDIG ABGELAUFEN",
@@ -2244,6 +2245,7 @@
     "Search Project": "Projekt suchen",
     "Add project": "Projekt hinzufügen",
     "Save without project": "Ohne Projekt speichern",
+    "Technology & Computing": "Technologie & Computer",
     "Remove favorites": "Favoriten entfernen",
     "SOMETHING_WRONG": "Etwas ist schief gelaufen! Bitte kontaktieren Sie den Support",
     "USER_NOT_FOUND": "Benutzer nicht gefunden!",

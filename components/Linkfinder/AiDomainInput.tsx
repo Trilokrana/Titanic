@@ -15,7 +15,7 @@ import { useTheme } from "../theme-provider";
 
 const inter = Inter({ subsets: ["latin"] });
 
-const CustomAutoComplete = styled(AutoComplete)<{ darkMode: boolean }>`
+const CustomAutoComplete = styled(AutoComplete)<{ darkmode: boolean }>`
   flex: 1;
   width: 100% !important;
 
@@ -33,14 +33,14 @@ const CustomAutoComplete = styled(AutoComplete)<{ darkMode: boolean }>`
     font-weight: 400 !important;
     box-shadow: none !important;
     &::placeholder {
-      color: ${({ darkMode }) =>
-        darkMode ? "#cecfd280 !important" : "#34405480 !important"};
+      color: ${({ darkmode }) =>
+        darkmode ? "#cecfd280 !important" : "#34405480 !important"};
     }
   }
   & .ant-select-selection-placeholder {
     padding-left: 14px !important;
-    color: ${({ darkMode }) =>
-      darkMode ? "#cecfd280 !important" : "#34405480 !important"};
+    color: ${({ darkmode }) =>
+      darkmode ? "#cecfd280 !important" : "#34405480 !important"};
   }
 `;
 
@@ -69,7 +69,7 @@ const AiDomainInput = ({ data, onTarget, freeLimitExceeded }: any) => {
   const t = useTranslations("LinkFinderAI");
   const { customer } = useShared();
   const { themeKey } = useTheme();
-  const darkMode = themeKey === "dark";
+  const darkmode = themeKey === "dark";
   const [inputFocused, setInputFocused] = useState<boolean>(false);
   const [inputStarted, setInputStarted] = useState(false);
   const [typingRegion, setTypingRegion] = useState(false);
@@ -87,7 +87,7 @@ const AiDomainInput = ({ data, onTarget, freeLimitExceeded }: any) => {
         value: p,
         label: (
           <div className="h-[34px] flex items-center gap-[8px]">
-            <Image
+            <img
               height={24}
               width={24}
               alt=""
@@ -210,13 +210,13 @@ const AiDomainInput = ({ data, onTarget, freeLimitExceeded }: any) => {
         className={clsx(
           "h-[48px] w-[400px] rounded-[8px] border-[2px] border-[#3e4fea] dark:text-brand dark:border-brand border-opacity-80 flex items-center backdrop-blur-[2px]",
           {
-            "shadow-custom-yellow": darkMode && inputFocused,
-            "shadow-custom-blue": !darkMode && inputFocused,
+            "shadow-custom-yellow": darkmode && inputFocused,
+            "shadow-custom-blue": !darkmode && inputFocused,
           }
         )}
       >
         <CustomAutoComplete
-          darkMode={darkMode}
+          darkmode={darkmode}
           className="h-full flex-1 text-14 font-medium text-content placeholder-content dark:placeholder-[#CECFD280] outline-0 "
           options={getTargetOptions()}
           searchValue={inputData.target}
@@ -277,7 +277,7 @@ const AiDomainInput = ({ data, onTarget, freeLimitExceeded }: any) => {
             ) : (
               <div className="w-full flex-1 flex items-center gap-[5px]">
                 <CustomAutoComplete
-                  darkMode={darkMode}
+                  darkmode={darkmode}
                   autoFocus
                   defaultOpen
                   onBlur={() => {
@@ -310,7 +310,7 @@ const AiDomainInput = ({ data, onTarget, freeLimitExceeded }: any) => {
       <StyledButton
         style={{
           boxShadow: showSubmitBtn
-            ? darkMode
+            ? darkmode
               ? "0px 0px 10px 1px #E1FF00B2"
               : "0px 0px 10px 1px #3E4FEAB2"
             : "none",

@@ -10,7 +10,7 @@ import { ICustomerProject } from "@/types/project";
 import Axios from "@/utils/axios";
 import { getPageCount } from "@/utils/functions";
 import { ListBulletIcon, Square2StackIcon } from "@heroicons/react/24/outline";
-import { Button } from "antd";
+import { Button, TabsProps } from "antd";
 import clsx from "clsx";
 import { Tabs, Spin } from "antd";
 import { useTranslations } from "next-intl";
@@ -98,6 +98,119 @@ export default function projectspage() {
     fetchProjects();
   }, [page, debouncedSearchVal, activeTab]);
 
+  const items: TabsProps["items"] = [
+    {
+      key: "1",
+      label: t("Active"),
+      children: (
+        <>
+          <Show IF={loading}>
+            <div className="h-[calc(100vh-260px)] flex justify-center items-center">
+              <Spin />
+            </div>
+          </Show>
+          <Show IF={!loading}>
+            {projects.length ? (
+              <>
+                <Show IF={view === "Board"}>
+                  <div className="py-5 px-6 grid grid-cols-3 gap-5">
+                    {projects.map((project, index) => (
+                      <ProjectCard key={index} project={project} />
+                    ))}
+                  </div>
+                </Show>
+                <Show IF={view === "List"}>
+                  <ProjectsTable projects={projects} />
+                </Show>
+                <div className="px-6 pt-6 pb-2 flex justify-end items-center">
+                  <div className="flex justify-end items-center">
+                    <Pagination
+                      activePage={page}
+                      maxPages={pageCount}
+                      onPageChange={setPage}
+                    />
+                  </div>
+                </div>
+              </>
+            ) : (
+              <div className="h-[calc(100vh-260px)] flex flex-col items-center justify-center">
+                <EmptyIllustration />
+                <div className="text-primary text-20 font-semibold mt-5">
+                  {t("You have not created any projects yet")}
+                </div>
+                <div className="mt-3 text-gray-600 text-14 font-normal max-w-[480px] text-center mb-8">
+                  {t(
+                    "As soon as you book a backlink for a domain for the first time"
+                  )}
+                </div>
+                <button
+                  onClick={() => setShowCreateProjectModal(true)}
+                  className="mt-8 w-[175px] !h-[40px] bg-[#4BC34B] !text-white font-semibold rounded-md cursor-pointer"
+                >
+                  {t("Create project!")}
+                </button>
+              </div>
+            )}
+          </Show>
+        </>
+      ),
+    },
+    {
+      key: "2",
+      label: t("Archived"),
+      children: (
+        <>
+          <Show IF={loading}>
+            <div className="h-[calc(100vh-260px)] flex justify-center items-center">
+              <Spin />
+            </div>
+          </Show>
+          <Show IF={!loading}>
+            {projects.length ? (
+              <>
+                <Show IF={view === "Board"}>
+                  <div className="py-5 px-6 grid grid-cols-3 gap-5">
+                    {projects.map((project, index) => (
+                      <ProjectCard key={index} project={project} />
+                    ))}
+                  </div>
+                </Show>
+                <Show IF={view === "List"}>
+                  <ProjectsTable projects={projects} />
+                </Show>
+                <div className="px-6 pt-6 pb-2 flex justify-end items-center">
+                  <div className="flex justify-end items-center">
+                    <Pagination
+                      activePage={page}
+                      maxPages={pageCount}
+                      onPageChange={setPage}
+                    />
+                  </div>
+                </div>
+              </>
+            ) : (
+              <div className="h-[calc(100vh-260px)] flex flex-col items-center justify-center">
+                <EmptyIllustration />
+                <div className="text-primary text-20 font-semibold mt-5">
+                  {t("You have not archived any projects yet")}
+                </div>
+                <div className="mt-3 text-gray-600 text-14 font-normal max-w-[480px] text-center mb-8">
+                  {t("As soon as you archive a project")}
+                </div>
+                <button
+                  onClick={() => setShowCreateProjectModal(true)}
+                  className="mt-8 w-[175px] h-[40px] bg-[#4BC34B] text-white font-semibold rounded-md"
+                >
+                  {t("Create project!")}
+                </button>
+              </div>
+            )}
+          </Show>
+        </>
+      ),
+    },
+  ];
+
   return (
     <div>
       <CreateProjectModal
@@ -111,6 +224,7 @@ export default function projectspage() {
           activeKey={activeTab}
           onChange={handleTabChange}
           tabBarStyle={{ padding: "0 32px", height: 70 }}
+          items={items} // <--- This prop replaces the children
           tabBarExtraContent={
             <div className="flex items-center gap-3">
               <SearchInput
@@ -152,114 +266,7 @@ export default function projectspage() {
               </Button>
             </div>
           }
-        >
-          <Tabs.TabPane key="1" tab={t("Active")}>
-            <Show IF={loading}>
-              <div className="h-[calc(100vh-260px)] flex justify-center items-center">
-                <Spin />
-              </div>
-            </Show>
-            <Show IF={!loading}>
-              {projects.length ? (
-                <>
-                  <Show IF={view === "Board"}>
-                    <div className="py-5 px-6 grid grid-cols-3 gap-5">
-                      {projects.map((project, index) => (
-                        <ProjectCard key={index} project={project} />
-                      ))}
-                    </div>
-                  </Show>
-                  <Show IF={view === "List"}>
-                    <ProjectsTable projects={projects} />
-                  </Show>
-                  {/* Pagination starts */}
-                  <div className="px-6 pt-6 pb-2 flex justify-end items-center">
-                    <div className="flex justify-end items-center">
-                      <Pagination
-                        activePage={page}
-                        maxPages={pageCount}
-                        onPageChange={setPage}
-                      />
-                    </div>
-                  </div>
-                  {/* Pagination ends*/}
-                </>
-              ) : (
-                <div className="h-[calc(100vh-260px)] flex flex-col items-center justify-center">
-                  <EmptyIllustration />
-
-                  <div className="text-primary text-20 font-semibold mt-5">
-                    {t("You have not created any projects yet")}
-                  </div>
-                  <div className="mt-3 text-gray-600 text-14 font-normal max-w-[480px] text-center mb-8">
-                    {t(
-                      "As soon as you book a backlink for a domain for the first time"
-                    )}
-                  </div>
-
-                  <button
-                    onClick={() => setShowCreateProjectModal(true)}
-                    className="mt-8 w-[175px] !h-[40px] bg-[#4BC34B] !text-white font-semibold rounded-md cursor-pointer"
-                  >
-                    {t("Create project!")}
-                  </button>
-                </div>
-              )}
-            </Show>
-          </Tabs.TabPane>
-          <Tabs.TabPane key="2" tab={t("Archived")}>
-            <Show IF={loading}>
-              <div className="h-[calc(100vh-260px)] flex justify-center items-center">
-                <Spin />
-              </div>
-            </Show>
-            <Show IF={!loading}>
-              {projects.length ? (
-                <>
-                  <Show IF={view === "Board"}>
-                    <div className="py-5 px-6 grid grid-cols-3 gap-5">
-                      {projects.map((project, index) => (
-                        <ProjectCard key={index} project={project} />
-                      ))}
-                    </div>
-                  </Show>
-                  <Show IF={view === "List"}>
-                    <ProjectsTable projects={projects} />
-                  </Show>
-                  {/* Pagination starts */}
-                  <div className="px-6 pt-6 pb-2 flex justify-end items-center">
-                    <div className="flex justify-end items-center">
-                      <Pagination
-                        activePage={page}
-                        maxPages={pageCount}
-                        onPageChange={setPage}
-                      />
-                    </div>
-                  </div>
-                  {/* Pagination ends*/}
-                </>
-              ) : (
-                <div className="h-[calc(100vh-260px)] flex flex-col items-center justify-center">
-                  <EmptyIllustration />
-
-                  <div className="text-primary text-20 font-semibold mt-5">
-                    {t("You have not archived any projects yet")}
-                  </div>
-                  <div className="mt-3 text-gray-600 text-14 font-normal max-w-[480px] text-center mb-8">
-                    {t("As soon as you archive a project")}
-                  </div>
-
-                  <button
-                    onClick={() => setShowCreateProjectModal(true)}
-                    className="mt-8 w-[175px] h-[40px] bg-[#4BC34B] text-white font-semibold rounded-md"
-                  >
-                    {t("Create project!")}
-                  </button>
-                </div>
-              )}
-            </Show>
-          </Tabs.TabPane>
-        </CustomTabs>
+        />
       </div>
     </div>
   );

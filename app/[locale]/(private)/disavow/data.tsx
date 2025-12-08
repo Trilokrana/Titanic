@@ -111,6 +111,7 @@ export default function linkpakete() {
   //     </div>
   //   );
   // }
+  console.log("data", data);
 
   return (
     <>
@@ -191,7 +192,7 @@ export default function linkpakete() {
               <div className="relative flex flex-col items-end lg:flex-row lg:gap-2.5">
                 <div className="flex items-end">
                   <div className="text-[56px] font-semibold leading-[58px] text-[#369F17] tracking-[-1.28px]">
-                    {Math.round(data.PRICE * (1 - data.SALE / 100))}
+                    {Math.round(data.PRICE * (1 - data.SALE / 100)) || 0}
                   </div>
                   <div className="text-14 mb-0.5 text-[#718096] font-medium leading-20">
                     €

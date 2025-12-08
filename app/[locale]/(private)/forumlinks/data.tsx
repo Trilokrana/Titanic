@@ -48,16 +48,16 @@ const StyledSliderContainer = styled.div`
 `;
 
 interface IStyledAnsProps {
-  showMore: any;
+  showmore: any;
   index: number;
 }
 
 const StyledAns = styled.div<IStyledAnsProps>`
-  height: ${(props) => (props.showMore === props.index ? "auto" : "0px")};
+  height: ${(props) => (props.showmore === props.index ? "auto" : "0px")};
   transition:
     opacity 0.5s ease,
     visibility 0.5s linear;
-  opacity: ${(props) => (props.showMore === props.index ? 1 : 0)};
+  opacity: ${(props) => (props.showmore === props.index ? 1 : 0)};
 `;
 
 // Global style to target the Ant Design popover overlay which is rendered outside
@@ -821,7 +821,7 @@ export default function Forumlinks() {
                   </div>
 
                   <StyledAns
-                    showMore={showMore}
+                    showmore={showMore}
                     index={index}
                     className="text-[15px]"
                   >

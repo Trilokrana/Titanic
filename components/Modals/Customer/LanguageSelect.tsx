@@ -1,25 +1,25 @@
-"use client"
+"use client";
 
-import React  from "react"
-import { LanguageIcon } from "@heroicons/react/24/outline"
-import { Select } from "antd"
-import { Locale, useLocale } from "next-intl"
-import { useSearchParams } from "next/navigation"
-import Axios from "@/utils/axios"
-import { usePathname, useRouter } from "@/i18n/routing"
+import React from "react";
+import { LanguageIcon } from "@heroicons/react/24/outline";
+import { Select } from "antd";
+import { Locale, useLocale } from "next-intl";
+import { useSearchParams } from "next/navigation";
+import Axios from "@/utils/axios";
+import { usePathname, useRouter } from "@/i18n/routing";
 
 export default function LanguageSelect() {
-  const [isPending, startTransition] = React.useTransition()
-  const locale = useLocale()
-  const router = useRouter()
-  const pathname = usePathname()
-  const params = useSearchParams()
+  const [isPending, startTransition] = React.useTransition();
+  const locale = useLocale();
+  const router = useRouter();
+  const pathname = usePathname();
+  const params = useSearchParams();
 
   const handleLanguageChange = async (newLang: string) => {
     await Axios.post("/api/settings/change-language", {
-      LANGUAGE: newLang
-    }).catch((err) => console.error(err))
-    console.log(newLang)
+      LANGUAGE: newLang,
+    }).catch((err) => console.error(err));
+    console.log(newLang);
     startTransition(() => {
       router.replace(
         // @ts-expect-error -- TypeScript will validate that only known `params`
@@ -27,9 +27,9 @@ export default function LanguageSelect() {
         // always match for the current route, we can skip runtime checks.
         { pathname, params },
         { locale: newLang as Locale }
-      )
-    })
-  }
+      );
+    });
+  };
 
   return (
     <Select
@@ -45,5 +45,5 @@ export default function LanguageSelect() {
         <span className="mr-3">English</span>
       </Select.Option>
     </Select>
-  )
+  );
 }

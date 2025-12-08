@@ -24,12 +24,13 @@ import { CustomButton } from "@/styles/ProductTableStyles";
 import { ITrafficData } from "@/types/product";
 import Axios from "@/utils/axios";
 import { formatNumber } from "@/utils/functions";
-import { message, ModalProps, Spin, Tooltip } from "antd";
+import { ModalProps, Spin, Tooltip } from "antd";
 import { cn } from "@/utils/cn";
 import copy from "copy-to-clipboard";
 import { useLocale, useTranslations } from "next-intl";
 import dynamic from "next/dynamic";
 import React, { useEffect, useState } from "react";
+import { useMessage } from "@/hooks/useMessage";
 
 const TrafficChart = dynamic(() => import("@/components/Chart/TrafficChart"), {
   ssr: false,
@@ -50,6 +51,7 @@ const SuggestedProductInfoModal = ({
 
   const [trafficData, setTrafficData] = useState<ITrafficData[]>([]);
   const [trafficLoading, setTrafficLoading] = useState(false);
+  const message = useMessage();
 
   const EXPLICIT_SUBJECTS =
     product?.EXPLICIT_SUBJECTS_TEMP?.split(", ")?.map((item: string) =>

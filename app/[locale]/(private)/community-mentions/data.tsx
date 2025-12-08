@@ -29,7 +29,7 @@ import {
   MinusIcon,
   PlusIcon,
 } from "@heroicons/react/24/outline";
-import { Badge, ConfigProvider, message, Popover, Slider, Spin } from "antd";
+import { Badge, ConfigProvider, Popover, Slider, Spin } from "antd";
 import clsx from "clsx";
 import { useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
@@ -38,6 +38,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import styled, { createGlobalStyle } from "styled-components";
 import CountUp from "react-countup";
 import { Area, AreaChart, ResponsiveContainer } from "recharts";
+import { useMessage } from "@/hooks/useMessage";
 
 const StyledSliderContainer = styled.div`
   .ant-slider-mark-text {
@@ -258,6 +259,7 @@ export default function CommunityMentions() {
   const [videoPopup, setVideoPopup] = useState(false);
   const [data, setData] = useState<any[]>([]);
   const [loading, setLoading] = useState(false);
+  const message = useMessage();
 
   const toggleShowMore = (index: any) => {
     if (showMore === index) {
