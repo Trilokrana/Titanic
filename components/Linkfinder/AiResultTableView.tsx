@@ -66,6 +66,7 @@ const StatFiltersConfigs = [
   {
     key: "DR",
     label: "Domain Rating",
+    translationKey: "linkfinder_stat_domain_rating",
     min: 0,
     max: 100,
     step: 5,
@@ -73,6 +74,7 @@ const StatFiltersConfigs = [
   {
     key: "DA",
     label: "Domain Authority",
+    translationKey: "linkfinder_stat_domain_authority",
     min: 0,
     max: 100,
     step: 5,
@@ -80,6 +82,7 @@ const StatFiltersConfigs = [
   {
     key: "SI",
     label: "Visibility index",
+    translationKey: "linkfinder_stat_visibility_index",
     min: 0,
     max: 1000,
     step: 1,
@@ -87,6 +90,7 @@ const StatFiltersConfigs = [
   {
     key: "RD",
     label: "Referring Domains",
+    translationKey: "linkfinder_stat_referring_domains",
     min: 0,
     max: 1000000,
     step: 100,
@@ -94,6 +98,7 @@ const StatFiltersConfigs = [
   {
     key: "TRAFFIC",
     label: "Traffic",
+    translationKey: "linkfinder_stat_traffic",
     min: 0,
     max: 300000000,
     step: 1000,
@@ -101,6 +106,7 @@ const StatFiltersConfigs = [
   {
     key: "LD",
     label: "Linked Domains",
+    translationKey: "linkfinder_stat_linked_domains",
     min: 0,
     max: 7000000,
     step: 1000,
@@ -108,6 +114,7 @@ const StatFiltersConfigs = [
   {
     key: "SS",
     label: "Spam Score",
+    translationKey: "linkfinder_stat_spam_score",
     min: 0,
     max: 100,
     step: 5,
@@ -115,6 +122,7 @@ const StatFiltersConfigs = [
   {
     key: "RL_RATIO",
     label: "R/L Ratio",
+    translationKey: "linkfinder_stat_rl_ratio",
     min: 0,
     max: 100000,
     step: 0.001,
@@ -150,6 +158,12 @@ const SUGGESTION_FILTERS: TSuggestionFilters = {
   IS_TOPIC_RELEVANT: false,
   IS_COMPETITOR_LINK: false,
 };
+
+const formatCategoryTranslationKey = (value: string) =>
+  `linkfinder_cat_${value
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "_")
+    .replace(/^_|_$/g, "")}`;
 
 type AiResultTableViewProps = {
   isExplicitSearch: boolean;
@@ -253,7 +267,7 @@ const AiResultTableView = ({
               className="flex gap-[2px] h-5 items-center whitespace-nowrap border border-orange-500 bg-orange-500 text-white text-10 font-semibold px-1.5 rounded-full"
             >
               <LightBulbIcon className="h-[12px] w-[12px] stroke-white" />
-              <span>Linkfinder Suggestion</span>
+              <span>{t("Linkfinder Suggestion")}</span>
             </div>
           </StyledCheckbox>
         </div>
@@ -274,7 +288,7 @@ const AiResultTableView = ({
           >
             <div className="flex gap-[2px] h-5 items-center whitespace-nowrap border border-blue-600 bg-blue-600 text-white text-10 font-semibold px-1.5 rounded-full">
               <ArrowTrendingUpIcon className="h-[12px] w-[12px] stroke-white" />
-              <span>Topic Relevant</span>
+              <span>{t("Topic Relevant")}</span>
             </div>
           </StyledCheckbox>
         </div>
@@ -295,7 +309,7 @@ const AiResultTableView = ({
           >
             <div className="flex gap-[2px] h-5 items-center whitespace-nowrap border border-green-600 bg-green-600 text-white text-10 font-semibold px-1.5 rounded-full">
               <LinkIcon className="h-[12px] w-[12px] stroke-white" />
-              <span>Competitor Link</span>
+              <span>{t("Competitor Link")}</span>
             </div>
           </StyledCheckbox>
         </div>
@@ -555,14 +569,10 @@ const AiResultTableView = ({
               />
             </Tooltip>
 
-            <Tooltip
-              title={t(
-                "If your search contains explcit keywords/domain. You must buy the products which accept these topics!"
-              )}
-            >
+            <Tooltip title={t("Explicit Warning")}>
               <Button
                 className={clsx(
-                  "h-[40px] hover:!border-[#3D50EA] dark:hover:!border-[#e1ff00] hover:!text-[#3D50EA] dark:hover:!text-[#e1ff00]",
+                  "h-[40px]! hover:!border-[#3D50EA] dark:hover:!border-[#e1ff00] hover:!text-[#3D50EA] dark:hover:!text-[#e1ff00]",
                   {
                     "border-[#3D50EA] dark:border-[#e1ff00] text-[#3D50EA] dark:text-[#e1ff00]":
                       showExplicitOnly,
@@ -592,7 +602,7 @@ const AiResultTableView = ({
                   transition: "width 0.5s ease-in forwards",
                 }}
                 className={clsx(
-                  "group border h-[40px] text-14 dark:hover:!border-[#e1ff00] dark:hover:!text-[#e1ff00]"
+                  "group border h-[40px]! text-14 dark:hover:!border-[#e1ff00] dark:hover:!text-[#e1ff00]"
                 )}
                 icon={
                   <PhoneArrowUpRightIcon className="w-4 stroke-content group-hover:stroke-[#3D50EA] dark:group-hover:stroke-[#e1ff00]" />
@@ -608,7 +618,7 @@ const AiResultTableView = ({
                 transition: "width 0.5s ease-in forwards",
               }}
               className={clsx(
-                "group border h-[40px] text-14 dark:hover:!border-[#e1ff00] dark:hover:!text-[#e1ff00]"
+                "group border h-[40px]! text-14 dark:hover:!border-[#e1ff00] dark:hover:!text-[#e1ff00]"
               )}
               icon={
                 <ChatBubbleLeftRightIcon className="w-4 stroke-content group-hover:stroke-[#3D50EA] dark:group-hover:stroke-[#e1ff00]" />
@@ -619,7 +629,7 @@ const AiResultTableView = ({
 
             <Button
               className={clsx(
-                "group border h-[40px] w-[100px] text-14 dark:hover:!border-[#e1ff00] dark:hover:!text-[#e1ff00]",
+                "group border h-[40px]! w-[100px] text-14 dark:hover:!border-[#e1ff00] dark:hover:!text-[#e1ff00]",
                 { "opacity-60": !productsCount }
               )}
               onClick={handleExport}
@@ -627,7 +637,7 @@ const AiResultTableView = ({
                 <CloudDownloadIcon className="w-4 stroke-content group-hover:stroke-[#3D50EA] dark:group-hover:stroke-[#e1ff00]" />
               }
             >
-              Export
+              {t("Export")}
             </Button>
           </div>
         </div>
@@ -697,7 +707,7 @@ const AiResultTableView = ({
                     style={{ height: 40, width: 180 }}
                     options={Categories.map((c) => ({
                       value: c.CATEGORY,
-                      label: t(c.CATEGORY),
+                      label: t(formatCategoryTranslationKey(c.CATEGORY)),
                     }))}
                     suffixIcon={<ChevronDownIcon className="w-[20px]" />}
                     maxTagCount="responsive"
@@ -795,7 +805,7 @@ const AiResultTableView = ({
                     <div key={index}>
                       <div className="pb-[10px]">
                         <div className="text-content text-12 text-[#475467]">
-                          {t(item.label)}
+                          {t(item.translationKey)}
                         </div>
                       </div>
 

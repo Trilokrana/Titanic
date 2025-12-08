@@ -5,7 +5,7 @@ import { ChevronDownIcon, ChevronUpIcon } from "@heroicons/react/24/outline";
 import { Popover } from "antd";
 import { cn } from "@/utils/cn";
 import { Spinner } from "flowbite-react";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import React from "react";
 import styled from "styled-components";
 import Show from "../Others/Show";
@@ -30,10 +30,12 @@ interface LinkFinderProductsTableProps {
 }
 
 interface TablePopoverProps {
-  title: string;
-  content: string;
+  title: React.ReactNode;
+  content: React.ReactNode;
   sortDirection?: string;
   titleContainerClass?: string;
+  showSort?: boolean;
+  emphasize?: boolean;
 }
 
 export const TablePopover: React.FC<TablePopoverProps> = ({
@@ -41,14 +43,15 @@ export const TablePopover: React.FC<TablePopoverProps> = ({
   content,
   sortDirection,
   titleContainerClass,
+  showSort = true,
+  emphasize = false,
 }) => {
-  const t = useTranslations("global");
   return (
     <Popover
       placement="bottom"
       content={
         <div className="w-[300px] text-12 leading-18 normal-case">
-          <div className="font-normal">{t(content)}</div>
+          <div className="font-normal">{content}</div>
         </div>
       }
     >
@@ -60,17 +63,17 @@ export const TablePopover: React.FC<TablePopoverProps> = ({
       >
         <div
           className={cn("relative text-14 font-medium", {
-            "!font-[700]": title === "Price",
+            "font-bold!": emphasize,
           })}
         >
-          {t(title)}
+          {title}
         </div>
-        <div className="relative flex items-center gap-1">
-          <QuestionMarkCircleIcon
-            className="w-[12px] h-[12px] ml-[2px]"
-            strokeWidth={2.5}
-          />
-          <Show IF={title !== "Publisher"}>
+        <Show IF={showSort}>
+          <div className="relative flex items-center gap-1">
+            <QuestionMarkCircleIcon
+              className="w-[12px] h-[12px] ml-[2px]"
+              strokeWidth={2.5}
+            />
             <div className="flex flex-col -mr-2">
               <ChevronUpIcon
                 className={cn("w-[9px] stroke-content -mb-[2px]", {
@@ -85,8 +88,8 @@ export const TablePopover: React.FC<TablePopoverProps> = ({
                 })}
               />
             </div>
-          </Show>
-        </div>
+          </div>
+        </Show>
       </div>
     </Popover>
   );
@@ -101,7 +104,7 @@ export default function LinkFinderProductsTable({
   onSort,
 }: LinkFinderProductsTableProps) {
   const { darkMode } = useTheme();
-  const t = useTranslations("global");
+  const t = useTranslations("LinkFinderProductsTable");
 
   return (
     <ProductsTable
@@ -126,11 +129,10 @@ export default function LinkFinderProductsTable({
         <tr className="text-[#94969C] dark:text-[#6B6B6C]">
           <th className="pl-[8px] transition-all cursor-pointer">
             <TablePopover
-              title="Publisher"
-              content={t(
-                "The website or portal where you can publish your backlink."
-              )}
+              title={t("publisher")}
+              content={t("publisherTooltip")}
               titleContainerClass="!justify-start"
+              showSort={false}
             />
           </th>
           <th className=" py-[12px]"></th>
@@ -141,11 +143,11 @@ export default function LinkFinderProductsTable({
             onClick={() => onSort("TRAFFIC")}
           >
             <TablePopover
-              title="Traffic"
+              title={t("traffic")}
               sortDirection={
                 sorting?.col === "TRAFFIC" ? (sorting.asc ? "ASC" : "DESC") : ""
               }
-              content={t("Number of monthly visitors from Google search")}
+              content={t("trafficTooltip")}
             />
           </th>
           <th
@@ -155,13 +157,11 @@ export default function LinkFinderProductsTable({
             onClick={() => onSort("DR")}
           >
             <TablePopover
-              title="DR"
+              title={t("dr")}
               sortDirection={
                 sorting?.col === "DR" ? (sorting.asc ? "ASC" : "DESC") : ""
               }
-              content={t(
-                "The Domain Rating describes how strong a publisher's link profile is on a scale from 0 to 100. The higher, the better."
-              )}
+              content={t("drTooltip")}
             />
           </th>
           <th
@@ -171,7 +171,7 @@ export default function LinkFinderProductsTable({
             onClick={() => onSort("RL_RATIO")}
           >
             <TablePopover
-              title="R/L"
+              title={t("rl")}
               sortDirection={
                 sorting?.col === "RL_RATIO"
                   ? sorting.asc
@@ -179,9 +179,7 @@ export default function LinkFinderProductsTable({
                     : "DESC"
                   : ""
               }
-              content={t(
-                "The Referring/Linked Domains Ratio describes the ratio of incoming to outgoing links of a publisher. The higher, the better. We do not recommend purchasing R/L values below 0.5!"
-              )}
+              content={t("rlRatioTooltip")}
             />
           </th>
           <th
@@ -192,7 +190,7 @@ export default function LinkFinderProductsTable({
             onClick={() => onSort("COMPETITORS_MATCHED")}
           >
             <TablePopover
-              title="X"
+              title={t("x")}
               sortDirection={
                 sorting?.col === "COMPETITORS_MATCHED"
                   ? sorting.asc
@@ -200,9 +198,7 @@ export default function LinkFinderProductsTable({
                     : "DESC"
                   : ""
               }
-              content={t(
-                "Number of competitors that already have this backlink. The more, the better."
-              )}
+              content={t("competitorsMatchedTooltip")}
             />
           </th>
           <th
@@ -212,13 +208,11 @@ export default function LinkFinderProductsTable({
             onClick={() => onSort("POINTS")}
           >
             <TablePopover
-              title="Score"
+              title={t("score")}
               sortDirection={
                 sorting?.col === "POINTS" ? (sorting.asc ? "ASC" : "DESC") : ""
               }
-              content={t(
-                "The score indicates how well the respective link can impact your website. The higher, the better!"
-              )}
+              content={t("scoreTooltip")}
             />
           </th>
           <th
@@ -228,22 +222,20 @@ export default function LinkFinderProductsTable({
             onClick={() => onSort("PRICE")}
           >
             <TablePopover
-              title={t("Price")}
+              title={t("price")}
               sortDirection={
                 sorting?.col === "PRICE" ? (sorting.asc ? "ASC" : "DESC") : ""
               }
-              content={t(
-                "One-time price for publishing an article including a dofollow backlink for an unlimited period."
-              )}
+              content={t("priceTooltip")}
+              emphasize
             />
           </th>
           <Show IF={showExplicitOnly}>
             <th className=" transition-all cursor-pointer whitespace-nowrap pr-[24px]">
               <TablePopover
-                title={t("Explcit Topics")}
-                content={t(
-                  "Topic of the pages the backlink can refer to. Move your cursor over the icon to view the category"
-                )}
+                title={t("explicitTopics")}
+                content={t("explicitTopicsTooltip")}
+                showSort={false}
               />
             </th>
           </Show>
@@ -276,9 +268,7 @@ export default function LinkFinderProductsTable({
                 <td colSpan={9}>
                   <div className="h-[200px] flex items-center justify-center">
                     <div className="max-w-[500px] text-center text-[#94969C] text-14 leading-24">
-                      Leider konnten wir für diese Suchanfrage keine passenden
-                      Backlinks finden. Ändere am besten das Keyword oder wende
-                      dich an unseren Support.
+                      {t("noResultsMessage")}
                     </div>
                   </div>
                 </td>

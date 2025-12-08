@@ -418,6 +418,10 @@ export default function CustomizeOrderModal({
                     <Checkbox
                       disabled={order.EXTENDED_CONTENT}
                       checked={!uploadTextContent}
+                      onChange={() => {
+                        setUploadTextContent(false);
+                        setFieldValue("UPLOAD_FILE", false);
+                      }}
                       className="bg-white h-[14px] w-[14px] rounded border border-gray-300 bg-gray-100 focus:ring-0 focus:ring-offset-0 text-primary"
                     />
                   </div>
@@ -674,12 +678,12 @@ export default function CustomizeOrderModal({
                       />
                       <button
                         type="button"
-                        className="absolute top-[8px] right-[6px] z-10 flex w-[32px] items-center justify-center"
+                        className="absolute !h-[44px] top-[8px] right-[6px] z-10 flex w-[32px] items-center justify-center"
                         onClick={() => generateAnchor(values?.TARGET_LINK)}
                       >
                         <Show IF={isGeneratingAnchorText}>
                           <Spin
-                            className="mt-[4px] !w-[28px]"
+                            className="!h-[44px] mt-[4px] !w-[28px]"
                             indicator={
                               <LoadingOutlined
                                 spin
@@ -763,6 +767,18 @@ export default function CustomizeOrderModal({
                   <Checkbox
                     name="AUTO_CONTENT"
                     checked={autoAnchorText}
+                    onChange={() => {
+                      setAutoAnchorText(!autoAnchorText);
+                      if (!autoAnchorText) {
+                        setPreviousAnkerVal(values.ANCHOR_TEXT);
+                        setFieldValue(
+                          "ANCHOR_TEXT",
+                          t("letLinkbrokerChooseAnchorText")
+                        );
+                      } else {
+                        setFieldValue("ANCHOR_TEXT", previousAnkerVal);
+                      }
+                    }}
                     className="bg-white h-[16px] w-[16px] rounded border border-gray-300 bg-gray-100 focus:ring-0 focus:ring-offset-0 text-primary"
                   />
 
@@ -794,6 +810,11 @@ export default function CustomizeOrderModal({
                     <span>{t("asSoonAsPossible")}</span>
                     <Checkbox
                       checked={!chooseDueOn}
+                      onChange={() => {
+                        setValue(null);
+                        setChooseDueOn(false);
+                        setFieldValue("DUE_ON", "today");
+                      }}
                       className="bg-white h-[14px] w-[14px] rounded border border-gray-300 bg-gray-100 focus:ring-0 focus:ring-offset-0 text-primary"
                     />
                   </div>
@@ -864,6 +885,16 @@ export default function CustomizeOrderModal({
                       </div>
                       <Checkbox
                         checked={chooseDueOn}
+                        onChange={() => {
+                          setChooseDueOn(true);
+                          if (values.DUE_ON === "today") {
+                            setFieldValue("DUE_ON", "");
+                          }
+                          document
+                            .getElementsByClassName("picker-toggle")[0]
+                            // @ts-ignore
+                            .click();
+                        }}
                         className="bg-white h-[14px] w-[14px] rounded border border-gray-300 bg-gray-100 focus:ring-0 focus:ring-offset-0 text-primary"
                       />
                     </div>
