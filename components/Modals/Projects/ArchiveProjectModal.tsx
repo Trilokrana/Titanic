@@ -1,47 +1,50 @@
-import { ProjectColorfulIcon, XIcon } from "@/components/Icons"
-import Axios from "@/utils/axios"
-import { message } from "antd"
-import { ModalProps } from "flowbite-react"
-import  { useTranslations } from "next-intl"
-import { useSearchParams } from "next/navigation"
-import { useRouter } from "@/i18n/routing"
-import { useEffect, useState } from "react"
-import FormButton from "../../Customized/FormButton"
-import DrawerModal from "../Others/DrawerModal"
+import { ProjectColorfulIcon, XIcon } from "@/components/Icons";
+import Axios from "@/utils/axios";
+import { message } from "antd";
+import { ModalProps } from "flowbite-react";
+import { useTranslations } from "next-intl";
+import { useParams, useSearchParams } from "next/navigation";
+import { useRouter } from "@/i18n/routing";
+import { useEffect, useState } from "react";
+import FormButton from "../../Customized/FormButton";
+import DrawerModal from "../Others/DrawerModal";
 
 interface ArchiveProjectModalProps extends ModalProps {}
 
-export default function ArchiveProjectModal({ ...props }: ArchiveProjectModalProps) {
-  const t = useTranslations("Dashboard")
-  const { get } = useSearchParams()
-  const router = useRouter()
+export default function ArchiveProjectModal({
+  ...props
+}: ArchiveProjectModalProps) {
+  const t = useTranslations("Dashboard");
+  const searchParams = useSearchParams();
+  const router = useRouter();
+  const { project: projectId } = useParams();
 
-  const [loading, setLoading] = useState(false)
+  const [loading, setLoading] = useState(false);
 
   const archiveProduct = async () => {
     let { error } = await (
       await Axios.post("/api/v2/projects/archive", {
-        project: get("project")
+        project: projectId,
       })
-    ).data
+    ).data;
 
     if (!!error) {
-      console.log(error)
-      return message.error(error.message)
+      console.log(error);
+      return message.error(error.message);
     }
 
-    router.push("/projects")
-    message.success(`${t("PROJECT_ARCHIVED")}`)
-    setLoading(false)
+    router.push("/projects");
+    message.success(`${t("PROJECT_ARCHIVED")}`);
+    setLoading(false);
     // @ts-ignore
-    props?.onClose()
-  }
+    props?.onClose();
+  };
 
   useEffect(() => {
     if (loading) {
-      archiveProduct()
+      archiveProduct();
     }
-  }, [loading])
+  }, [loading]);
 
   return (
     <DrawerModal open={props.show} onClose={props.onClose}>
@@ -55,7 +58,8 @@ export default function ArchiveProjectModal({ ...props }: ArchiveProjectModalPro
 
           <button
             onClick={props.onClose}
-            className="text-content text-16 bg-secondary flex h-[32px] w-[32px] items-center justify-center rounded-md font-medium hover:opacity-70">
+            className="text-content text-16 bg-secondary flex h-[32px] w-[32px] items-center justify-center rounded-md font-medium hover:opacity-70"
+          >
             <XIcon className="text-primary h-[16px] w-[16px]" />
           </button>
         </header>
@@ -63,7 +67,7 @@ export default function ArchiveProjectModal({ ...props }: ArchiveProjectModalPro
         <hr className="border-secondary mt-6 h-[1px]" />
 
         <div className="mt-5 text-[15px] leading-20 font-normal text-gray-700">
-          {t("Really archive project", { p: get("project") ?? "" })}
+          {t("Really archive project", { p: projectId as string })}
         </div>
 
         <hr className="border-secondary mt-5 mb-10 h-[1px]" />
@@ -73,7 +77,8 @@ export default function ArchiveProjectModal({ ...props }: ArchiveProjectModalPro
             type="button"
             // disabled={isSubmitting}
             onClick={props.onClose}
-            className="bg-secondary h-[40px] min-h-[40px] w-full flex-1 rounded-md text-[15px] font-normal text-[#667085] hover:opacity-70">
+            className="bg-secondary h-[40px] min-h-[40px] w-full flex-1 rounded-md text-[15px] font-normal text-[#667085] hover:opacity-70"
+          >
             {t("Cancel")}
           </button>
 
@@ -81,11 +86,12 @@ export default function ArchiveProjectModal({ ...props }: ArchiveProjectModalPro
             type="submit"
             className="h-[40px] min-h-[40px] w-full flex-1 rounded-md bg-[#B42318] text-[15px] font-semibold text-white hover:opacity-70"
             loading={loading}
-            onClick={() => setLoading(true)}>
+            onClick={() => setLoading(true)}
+          >
             {t("Archive project")}
           </FormButton>
         </div>
       </article>
     </DrawerModal>
-  )
+  );
 }

@@ -1,47 +1,51 @@
-import { OrdersColorfulIcon, XIcon } from "@/components/Icons"
-import Axios from "@/utils/axios"
-import { message } from "antd"
-import { ModalProps } from "flowbite-react"
-import  { useTranslations } from "next-intl"
-import { useSearchParams } from "next/navigation"
-import { useEffect, useState } from "react"
-import FormButton from "../../Customized/FormButton"
-import DrawerModal from "../Others/DrawerModal"
+import { OrdersColorfulIcon, XIcon } from "@/components/Icons";
+import Axios from "@/utils/axios";
+import { message } from "antd";
+import { ModalProps } from "flowbite-react";
+import { useTranslations } from "next-intl";
+import { useParams, useSearchParams } from "next/navigation";
+import { useEffect, useState } from "react";
+import FormButton from "../../Customized/FormButton";
+import DrawerModal from "../Others/DrawerModal";
 
 interface ClearLinkProfileModalProps extends ModalProps {
-  onSuccess: () => void
+  onSuccess: () => void;
 }
 
-export default function ClearLinkProfileModal({ onSuccess, ...props }: ClearLinkProfileModalProps) {
-  const t = useTranslations("Dashboard")
-  const { get } = useSearchParams()
+export default function ClearLinkProfileModal({
+  onSuccess,
+  ...props
+}: ClearLinkProfileModalProps) {
+  const t = useTranslations("Dashboard");
+  const { get } = useSearchParams();
+  const { project: projectId } = useParams();
 
-  const [loading, setLoading] = useState(false)
+  const [loading, setLoading] = useState(false);
 
   const clearProfile = async () => {
     let { error } = await (
       await Axios.post("/api/projects/clear-linkprofiles", {
-        PROJECT: get("project")
+        PROJECT: projectId,
       })
-    ).data
+    ).data;
 
     if (!!error) {
-      console.log(error)
-      return message.error(error.message)
+      console.log(error);
+      return message.error(error.message);
     }
 
-    message.success(`${t("LINKPROFILE_CLEARED")}`)
-    setLoading(false)
-    onSuccess()
+    message.success(`${t("LINKPROFILE_CLEARED")}`);
+    setLoading(false);
+    onSuccess();
     // @ts-ignore
-    props?.onClose()
-  }
+    props?.onClose();
+  };
 
   useEffect(() => {
     if (loading) {
-      clearProfile()
+      clearProfile();
     }
-  }, [loading])
+  }, [loading]);
 
   return (
     <DrawerModal open={props.show} onClose={props.onClose}>
@@ -50,12 +54,15 @@ export default function ClearLinkProfileModal({ onSuccess, ...props }: ClearLink
           <OrdersColorfulIcon className="h-[40px] w-[40px]" />
 
           <div className="text-content ml-5 flex-1 font-semibold">
-            <div className="text-20 leading-[30px]">{t("Delete link profile")}</div>
+            <div className="text-20 leading-[30px]">
+              {t("Delete link profile")}
+            </div>
           </div>
 
           <button
             onClick={props.onClose}
-            className="text-content text-16 bg-secondary flex h-[32px] w-[32px] items-center justify-center rounded-md font-medium hover:opacity-70">
+            className="text-content text-16 bg-secondary flex h-[32px] w-[32px] items-center justify-center rounded-md font-medium hover:opacity-70"
+          >
             <XIcon className="text-primary h-[16px] w-[16px]" />
           </button>
         </header>
@@ -75,7 +82,8 @@ export default function ClearLinkProfileModal({ onSuccess, ...props }: ClearLink
             type="button"
             // disabled={isSubmitting}
             onClick={props.onClose}
-            className="bg-secondary h-[40px] min-h-[40px] w-full flex-1 rounded-md text-[15px] font-normal text-[#667085] hover:opacity-70">
+            className="bg-secondary h-[40px] min-h-[40px] w-full flex-1 rounded-md text-[15px] font-normal text-[#667085] hover:opacity-70"
+          >
             {t("Cancel")}
           </button>
 
@@ -83,11 +91,12 @@ export default function ClearLinkProfileModal({ onSuccess, ...props }: ClearLink
             type="submit"
             className="h-[40px] min-h-[40px] w-full flex-1 rounded-md bg-[#B42318] text-[15px] font-semibold text-white hover:opacity-70"
             loading={loading}
-            onClick={() => setLoading(true)}>
+            onClick={() => setLoading(true)}
+          >
             {t("Yes, remove backlink!")}
           </FormButton>
         </div>
       </article>
     </DrawerModal>
-  )
+  );
 }

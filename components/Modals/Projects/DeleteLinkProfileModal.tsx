@@ -1,17 +1,17 @@
-import { OrdersColorfulIcon, XIcon } from "@/components/Icons"
-import { ILinkProfile } from "@/types/project"
-import Axios from "@/utils/axios"
-import { message } from "antd"
-import { ModalProps } from "flowbite-react"
-import  { useTranslations } from "next-intl"
-import { useSearchParams } from "next/navigation"
-import { useEffect, useState } from "react"
-import FormButton from "../../Customized/FormButton"
-import DrawerModal from "../Others/DrawerModal"
+import { OrdersColorfulIcon, XIcon } from "@/components/Icons";
+import { ILinkProfile } from "@/types/project";
+import Axios from "@/utils/axios";
+import { message } from "antd";
+import { ModalProps } from "flowbite-react";
+import { useTranslations } from "next-intl";
+import { useParams, useSearchParams } from "next/navigation";
+import { useEffect, useState } from "react";
+import FormButton from "../../Customized/FormButton";
+import DrawerModal from "../Others/DrawerModal";
 
 interface DeleteLinkProfileModalProps extends ModalProps {
-  linkProfile: ILinkProfile
-  onSuccess: () => void
+  linkProfile: ILinkProfile;
+  onSuccess: () => void;
 }
 
 export default function DeleteLinkProfileModal({
@@ -19,36 +19,36 @@ export default function DeleteLinkProfileModal({
   onSuccess,
   ...props
 }: DeleteLinkProfileModalProps) {
-  const t = useTranslations("Dashboard")
-  const { get } = useSearchParams()
-
-  const [loading, setLoading] = useState(false)
+  const t = useTranslations("Dashboard");
+  const { get } = useSearchParams();
+  const { project: projectId } = useParams();
+  const [loading, setLoading] = useState(false);
 
   const clearProfile = async () => {
     let { error } = await (
       await Axios.post("/api/projects/delete-linkprofile", {
         ID: linkProfile.ID,
-        PROJECT: get("project")
+        PROJECT: projectId,
       })
-    ).data
+    ).data;
 
     if (!!error) {
-      console.log(error)
-      return message.error(error.message)
+      console.log(error);
+      return message.error(error.message);
     }
 
-    message.success(`${t("LINK_PROFILE_DELETED")}`)
-    setLoading(false)
-    onSuccess()
+    message.success(`${t("LINK_PROFILE_DELETED")}`);
+    setLoading(false);
+    onSuccess();
     // @ts-ignore
-    props?.onClose()
-  }
+    props?.onClose();
+  };
 
   useEffect(() => {
     if (loading) {
-      clearProfile()
+      clearProfile();
     }
-  }, [loading])
+  }, [loading]);
 
   return (
     <DrawerModal open={props.show} onClose={props.onClose}>
@@ -62,7 +62,8 @@ export default function DeleteLinkProfileModal({
 
           <button
             onClick={props.onClose}
-            className="text-content text-16 bg-secondary flex h-[32px] w-[32px] items-center justify-center rounded-md font-medium hover:opacity-70">
+            className="text-content text-16 bg-secondary flex h-[32px] w-[32px] items-center justify-center rounded-md font-medium hover:opacity-70"
+          >
             <XIcon className="text-primary h-[16px] w-[16px]" />
           </button>
         </header>
@@ -70,9 +71,13 @@ export default function DeleteLinkProfileModal({
         <hr className="border-secondary mt-6 h-[1px]" />
 
         <div className="mt-5 text-[15px] leading-20 font-normal text-gray-700">
-          <span>{t("Do you want to remove this backlink from your link profile?")}</span>
+          <span>
+            {t("Do you want to remove this backlink from your link profile?")}
+          </span>
           <br />
-          <span className="mt-5 mb-1 block text-[32px]">{linkProfile.DOMAIN}</span>
+          <span className="mt-5 mb-1 block text-[32px]">
+            {linkProfile.DOMAIN}
+          </span>
         </div>
 
         <hr className="border-secondary mt-5 mb-10 h-[1px]" />
@@ -82,7 +87,8 @@ export default function DeleteLinkProfileModal({
             type="button"
             // disabled={isSubmitting}
             onClick={props.onClose}
-            className="bg-secondary h-[40px] min-h-[40px] w-full flex-1 rounded-md text-[15px] font-normal text-[#667085] hover:opacity-70">
+            className="bg-secondary h-[40px] min-h-[40px] w-full flex-1 rounded-md text-[15px] font-normal text-[#667085] hover:opacity-70"
+          >
             {t("Cancel")}
           </button>
 
@@ -90,11 +96,12 @@ export default function DeleteLinkProfileModal({
             type="submit"
             className="h-[40px] min-h-[40px] w-full flex-1 rounded-md bg-[#B42318] text-[15px] font-semibold text-white hover:opacity-70"
             loading={loading}
-            onClick={() => setLoading(true)}>
+            onClick={() => setLoading(true)}
+          >
             {t("Yes, remove backlink!")}
           </FormButton>
         </div>
       </article>
     </DrawerModal>
-  )
+  );
 }

@@ -1,53 +1,57 @@
-import { OrdersColorfulIcon, UploadIcon, XIcon } from "@/components/Icons"
-import Axios from "@/utils/axios"
-import { papaPromise } from "@/utils/functions"
-import { Input, Upload, UploadProps, message } from "antd"
+import { OrdersColorfulIcon, UploadIcon, XIcon } from "@/components/Icons";
+import Axios from "@/utils/axios";
+import { papaPromise } from "@/utils/functions";
+import { Input, Upload, UploadProps, message } from "antd";
 import { cn } from "@/utils/cn";
-import { ModalProps } from "flowbite-react"
-import  { useTranslations } from "next-intl"
-import { useSearchParams } from "next/navigation"
-import { useEffect, useState } from "react"
-import styled from "styled-components"
-import FormButton from "../../Customized/FormButton"
-import DrawerModal from "../Others/DrawerModal"
-const { Dragger } = Upload
+import { ModalProps } from "flowbite-react";
+import { useTranslations } from "next-intl";
+import { useParams, useSearchParams } from "next/navigation";
+import { useEffect, useState } from "react";
+import styled from "styled-components";
+import FormButton from "../../Customized/FormButton";
+import DrawerModal from "../Others/DrawerModal";
+const { Dragger } = Upload;
 
 const CustomDragger = styled(Dragger)`
   & .ant-upload {
     border: none !important;
     background: none !important;
   }
-`
+`;
 
-const defaultPastedPlaceholder = `domain1.de\ndomain2.de\nusw.`
+const defaultPastedPlaceholder = `domain1.de\ndomain2.de\nusw.`;
 
 interface AddLinkProfileModalProps extends ModalProps {
-  onSuccess: () => void
+  onSuccess: () => void;
 }
 
-export default function AddLinkProfileModal({ onSuccess, ...props }: AddLinkProfileModalProps) {
-  const t = useTranslations("Dashboard")
-  const { get } = useSearchParams()
+export default function AddLinkProfileModal({
+  onSuccess,
+  ...props
+}: AddLinkProfileModalProps) {
+  const t = useTranslations("Dashboard");
+  const searchParams = useSearchParams();
+  const { project: projectId } = useParams();
 
-  const [submitting, setSubmitting] = useState(false)
-  const [activeOption, setActiveOption] = useState<null | number>(null)
-  const [pastedInput, setPastedInput] = useState(defaultPastedPlaceholder)
-  const [csvData, setCsvData] = useState<string[]>([])
-  const [pastedData, setPastedData] = useState<string[]>([])
+  const [submitting, setSubmitting] = useState(false);
+  const [activeOption, setActiveOption] = useState<null | number>(null);
+  const [pastedInput, setPastedInput] = useState(defaultPastedPlaceholder);
+  const [csvData, setCsvData] = useState<string[]>([]);
+  const [pastedData, setPastedData] = useState<string[]>([]);
 
   const handlePastedINputChange = (e: any) => {
-    let val = e.target.value
+    let val = e.target.value;
 
     if (val.length) {
-      setPastedInput(val)
-      setPastedData(val.split("\n"))
-      setActiveOption(2)
+      setPastedInput(val);
+      setPastedData(val.split("\n"));
+      setActiveOption(2);
     } else {
-      setPastedInput(defaultPastedPlaceholder)
-      setPastedData([])
-      setActiveOption(null)
+      setPastedInput(defaultPastedPlaceholder);
+      setPastedData([]);
+      setActiveOption(null);
     }
-  }
+  };
 
   const UploadInputProps = (callback: (v: any) => void) => {
     let props: UploadProps = {
@@ -57,67 +61,68 @@ export default function AddLinkProfileModal({ onSuccess, ...props }: AddLinkProf
       // @ts-ignore
       customRequest: ({ onSuccess }) => onSuccess("ok"),
       beforeUpload: async (file) => {
-        let returnVal: any = true
+        let returnVal: any = true;
 
-        let results: any = await papaPromise(file)
+        let results: any = await papaPromise(file);
 
         if (results.meta.fields?.includes("A") && results?.data?.length) {
-          let arr = results.data?.map((i: any) => i?.A)
-          setCsvData(arr)
-          setActiveOption(1)
+          let arr = results.data?.map((i: any) => i?.A);
+          setCsvData(arr);
+          setActiveOption(1);
         } else {
-          returnVal = Upload.LIST_IGNORE
-          message.error(`${t("INVALID_CSV_UPLOAD")}`)
+          returnVal = Upload.LIST_IGNORE;
+          message.error(`${t("INVALID_CSV_UPLOAD")}`);
         }
 
-        return returnVal
+        return returnVal;
       },
       onRemove: () => {
-        setCsvData([])
-        setActiveOption(null)
-      }
-    }
-    return props
-  }
+        setCsvData([]);
+        setActiveOption(null);
+      },
+    };
+    return props;
+  };
 
   const uploadLinkProfile = async () => {
     try {
       const response = await Axios.post("/api/projects/add-linkprofiles", {
         DOMAINS: [...csvData, ...pastedData],
-        PROJECT: get("project")
-      })
+        PROJECT: projectId,
+      });
 
       // Extract data from the response
-      const { error } = response.data
+      const { error } = response.data;
 
       if (error) {
-        console.error("API error:", error) // Log for debugging
-        return message.error(error.message || "An unexpected error occurred.")
+        console.error("API error:", error); // Log for debugging
+        return message.error(error.message || "An unexpected error occurred.");
       }
 
       // Handle success
-      message.success(t("LINK_PROFILE_ADDED"))
-      setSubmitting(false)
-      setActiveOption(null)
-      setPastedInput(defaultPastedPlaceholder)
-      setCsvData([])
-      setPastedData([])
-      onSuccess()
+      message.success(t("LINK_PROFILE_ADDED"));
+      setSubmitting(false);
+      setActiveOption(null);
+      setPastedInput(defaultPastedPlaceholder);
+      setCsvData([]);
+      setPastedData([]);
+      onSuccess();
       // @ts-ignore
-      props?.onClose()
+      props?.onClose();
     } catch (err: any) {
       message.error(
-        err.response?.data?.message || "An unexpected error occurred. Please try again later."
-      )
-      setSubmitting(false) // Reset submitting state
+        err.response?.data?.message ||
+          "An unexpected error occurred. Please try again later."
+      );
+      setSubmitting(false); // Reset submitting state
     }
-  }
+  };
 
   useEffect(() => {
     if (submitting && !!activeOption) {
-      uploadLinkProfile()
+      uploadLinkProfile();
     }
-  }, [submitting])
+  }, [submitting]);
 
   return (
     <DrawerModal open={props.show} onClose={props.onClose}>
@@ -126,12 +131,15 @@ export default function AddLinkProfileModal({ onSuccess, ...props }: AddLinkProf
           <OrdersColorfulIcon className="h-[40px] w-[40px]" />
 
           <div className="text-content ml-5 flex-1 font-semibold">
-            <div className="text-20 leading-[30px]">{t("Upload link profile")}</div>
+            <div className="text-20 leading-[30px]">
+              {t("Upload link profile")}
+            </div>
           </div>
 
           <button
             onClick={props.onClose}
-            className="text-content text-16 bg-secondary flex h-[32px] w-[32px] items-center justify-center rounded-md font-medium hover:opacity-70">
+            className="text-content text-16 bg-secondary flex h-[32px] w-[32px] items-center justify-center rounded-md font-medium hover:opacity-70"
+          >
             <XIcon className="text-primary h-[16px] w-[16px]" />
           </button>
         </header>
@@ -139,7 +147,9 @@ export default function AddLinkProfileModal({ onSuccess, ...props }: AddLinkProf
         <hr className="border-secondary mt-6 h-[1px]" />
 
         <div className="mt-5 text-[15px] leading-20 font-normal text-gray-700">
-          <span className="font-medium">{t("Option 1: Upload link profile")}</span>
+          <span className="font-medium">
+            {t("Option 1: Upload link profile")}
+          </span>
           <br />
           <span>{t("Option 1 Description")}</span>
 
@@ -151,16 +161,19 @@ export default function AddLinkProfileModal({ onSuccess, ...props }: AddLinkProf
             className={cn(
               "mt-5 flex min-h-[125px] flex-col items-center justify-center rounded-lg border border-gray-200 px-[24px] py-[16px]",
               {
-                "bg-secondary opacity-80": activeOption === 2
+                "bg-secondary opacity-80": activeOption === 2,
               }
-            )}>
+            )}
+          >
             <div className="flex flex-col items-center">
               <div className="mb-[12px] flex h-[40px] w-[40px] items-center justify-between rounded-lg border border-gray-200 p-[10px] shadow-[0px_1px_2px_0px_rgba(16,24,40,0.05)]">
                 <UploadIcon />
               </div>
 
               <div className="text-14 text-content">
-                <span className="text-primary font-medium">{t("Select document")}</span>{" "}
+                <span className="text-primary font-medium">
+                  {t("Select document")}
+                </span>{" "}
                 {t("or drop here")}
               </div>
               <div className="text-14 text-content">.CSV</div>
@@ -181,12 +194,12 @@ export default function AddLinkProfileModal({ onSuccess, ...props }: AddLinkProf
             className="border-outline-2 mt-5 min-h-[44px] w-full rounded-lg border border-1 px-[14px] text-[15px] text-gray-500 focus:border-gray-500"
             onFocus={() => {
               if (pastedInput === defaultPastedPlaceholder) {
-                setPastedInput("")
+                setPastedInput("");
               }
             }}
             onBlur={() => {
               if (pastedInput === "") {
-                setPastedInput(defaultPastedPlaceholder)
+                setPastedInput(defaultPastedPlaceholder);
               }
             }}
           />
@@ -199,7 +212,8 @@ export default function AddLinkProfileModal({ onSuccess, ...props }: AddLinkProf
             type="button"
             // disabled={isSubmitting}
             onClick={props.onClose}
-            className="bg-secondary h-[40px] min-h-[40px] w-full flex-1 rounded-md text-[15px] font-normal text-[#667085] hover:opacity-70">
+            className="bg-secondary h-[40px] min-h-[40px] w-full flex-1 rounded-md text-[15px] font-normal text-[#667085] hover:opacity-70"
+          >
             {t("Cancel")}
           </button>
 
@@ -207,11 +221,12 @@ export default function AddLinkProfileModal({ onSuccess, ...props }: AddLinkProf
             disabled={activeOption === null}
             className="h-[40px] min-h-[40px] w-full flex-1 rounded-md bg-[#4BC34B] text-[15px] font-semibold text-white hover:opacity-70"
             loading={submitting}
-            onClick={() => setSubmitting(true)}>
+            onClick={() => setSubmitting(true)}
+          >
             {t("Upload link profile!")}
           </FormButton>
         </div>
       </article>
     </DrawerModal>
-  )
+  );
 }

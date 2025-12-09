@@ -745,19 +745,19 @@ function AppWrapper({ children }: { children: React.ReactNode }) {
 // Note: Install next-password-protect if you need password protection
 let WrappedApp: any = AppWrapper;
 
-if (config.passwordProtect) {
-  try {
-    const { withPasswordProtect } = require("next-password-protect");
-    WrappedApp = withPasswordProtect(AppWrapper, {
-      loginComponent: LoginComponent,
-      loginApiUrl: "/api/dev/login",
-      checkApiUrl: "/api/dev/password-check",
-    });
-  } catch (e) {
-    console.warn(
-      "next-password-protect not installed, password protection disabled"
-    );
-  }
-}
+// if (config.passwordProtect) {
+//   try {
+//     const { withPasswordProtect } = require("next-password-protect");
+//     WrappedApp = withPasswordProtect(AppWrapper, {
+//       loginComponent: LoginComponent,
+//       loginApiUrl: "/api/dev/login",
+//       checkApiUrl: "/api/dev/password-check",
+//     });
+//   } catch (e) {
+//     console.warn(
+//       "next-password-protect not installed, password protection disabled"
+//     );
+//   }
+// }
 
 export default WrappedApp;

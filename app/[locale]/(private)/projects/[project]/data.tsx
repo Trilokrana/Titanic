@@ -1,4 +1,4 @@
-'use client';
+"use client";
 import Button from "@/components/Customized/Button";
 import { EmptyIllustration } from "@/components/Customized/Illustrations";
 import { AiBadgeIcon } from "@/components/Icons";
@@ -16,7 +16,7 @@ import { ILinkProfile, ICustomerProject } from "@/types/project";
 import Axios from "@/utils/axios";
 import { Tabs, Spin } from "antd";
 import { useTranslations } from "next-intl";
-import { useSearchParams } from "next/navigation";
+import { useParams, useSearchParams } from "next/navigation";
 import { useRouter } from "@/i18n/routing";
 import { useEffect, useState } from "react";
 import styled from "styled-components";
@@ -38,14 +38,17 @@ const CustomTabs = styled(Tabs)`
 export default function Project() {
   const t = useTranslations("Projects");
   const { customer } = useShared();
-  const { get } = useSearchParams();
+  const searchParams = useSearchParams();
   const router = useRouter();
+  const { project: projectId } = useParams();
 
   const [loading, setLoading] = useState(true);
   const [linkprofileLoading, setLinkprofileLoading] = useState(true);
 
+  const tabParam = searchParams.get("tab");
+
   const [tab, setTab] = useState(
-    get("tab") === "linkprofile" ? "Linkprofile" : "Orders"
+    tabParam === "linkprofile" ? "Linkprofile" : "Orders"
   );
   const [archiveModalVisible, setArchiveModalVisible] = useState(false);
   const [unarchiveModalVisible, setUnarchiveModalVisible] = useState(false);
@@ -87,7 +90,7 @@ export default function Project() {
 
   const fetchInitialData = async () => {
     let response = await Axios.post("/api/v2/projects/get-project-details", {
-      project: get("project"),
+      project: projectId,
     });
 
     if (response.data?.data?.length) {
@@ -98,7 +101,7 @@ export default function Project() {
 
   const fetchLinkProfiles = async () => {
     let response = await Axios.post("/api/projects/get-linkprofiles", {
-      PROJECT: get("project"),
+      PROJECT: projectId,
     });
 
     console.log(response);
@@ -110,13 +113,13 @@ export default function Project() {
   };
 
   useEffect(() => {
-    if (loading && !!get("project")) {
+    if (loading && !!projectId) {
       fetchInitialData();
     }
   }, [loading]);
 
   useEffect(() => {
-    if (linkprofileLoading && !!get("project")) {
+    if (linkprofileLoading && !!projectId) {
       fetchLinkProfiles();
     }
   }, [linkprofileLoading]);
@@ -170,7 +173,7 @@ export default function Project() {
 
   return (
     <div>
-      <BasicMeta title={get("project") ?? ""} />
+      <BasicMeta title={projectId as string} />
 
       <ArchiveProjectModal show={archiveModalVisible} onClose={handleArchive} />
       <UnarchiveProjectModal
@@ -199,7 +202,7 @@ export default function Project() {
 
       <div className="text-content text-22 xl:text-24 font-medium leading-[38px] flex justify-between items-center">
         <div className="flex-1 ml-[28px] text-22 text-content font-medium">
-          {get("project")}
+          {projectId}
         </div>
       </div>
 
@@ -247,7 +250,7 @@ export default function Project() {
                       previewMode
                       apiUrl="/api/v2/projects/get-favorites"
                       apiParams={{
-                        project: get("project"),
+                        project: projectId,
                       }}
                       showFavoriteRemove={true}
                     />
@@ -260,7 +263,9 @@ export default function Project() {
                       {t("No favorites available")}
                     </div>
                     <div className="mt-3 text-gray-600 text-14 font-normal max-w-[480px] text-center">
-                      {t("There are no favorites available for this project yet")}
+                      {t(
+                        "There are no favorites available for this project yet"
+                      )}
                     </div>
                   </div>
                 )}
