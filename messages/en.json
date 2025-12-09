@@ -406,9 +406,12 @@
     "EXPLICIT_SUBJECTS_TOOLTIP": "Specific sensitive topics covered by this domain.",
     "INVALID_CSV_UPLOAD": "Please check the format of the CSV. Check instruction for the CSV file.",
     "LINK_PROFILE_ADDED": "Added Link Profile successfully!",
+    "Delete link profile confirm": "Are you sure you want to delete the whole link profile? This action cannot be undone!",
     "Upload link profile": "Upload link profile",
     "Option 1: Upload link profile": "Option 1: Upload link profile",
     "Option 1 Description": "Upload a CSV file by entering a capital 'A' in the first cell (A1), listing the referring domains below in column A (one per row), not adding any other data, and saving the file as CSV. Please avoid using umlauts or empty rows in the CSV.",
+    "Select document": "Select document",
+    "or drop here": "or drop here",
     "Option 2: Copy & Paste": "Option 2: Copy & Paste",
     "Option 2 Description": "Alternatively, you can simply paste your backlink profile into the following field. Please ensure that you insert one referring domain per line. Avoid using umlauts, empty rows, or special characters.",
     "Upload link profile!": "Upload link profile!",
@@ -2074,6 +2077,7 @@
     "Invalid URL": "Invalid URL",
     "Add new domains": "Add new domains",
     "Delete link profile": "Delete link profile",
+    "Delete link profile confirm": "Are you sure you want to delete the whole link profile? This action cannot be undone!",
     "Archive project": "Archive project",
     "Unarchive project": "Unarchive project",
     "Orders": "Orders",
@@ -2085,7 +2089,8 @@
     "Link profile": "Link profile",
     "No link profile available": "No link profile available",
     "Here you upload your link profile": "Here you upload your link profile. Backlinks that are already in your link profile will be marked with a \"!\" in the content link list. This way you avoid double postings.",
-    "Upload link profile!": "Upload link profile!"
+    "Upload link profile!": "Upload link profile!",
+    "Sync from Linkfinder": "Sync from Linkfinder"
   },
   "Orders": {
     "Orders": "Orders",

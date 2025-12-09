@@ -403,9 +403,12 @@
     "EXPLICIT_SUBJECTS_TOOLTIP": "Spezifische sensible Themen, die von dieser Domain abgedeckt werden.",
     "INVALID_CSV_UPLOAD": "Bitte überprüfen Sie das Format der CSV-Datei. Überprüfen Sie die Anweisungen für die CSV-Datei.",
     "LINK_PROFILE_ADDED": "Link Profil erfolgreich hinzugefügt!",
+    "Delete link profile confirm": "Sind Sie sicher, dass Sie das gesamte Linkprofil löschen möchten? Diese Aktion kann nicht rückgängig gemacht werden!",
     "Upload link profile": "Linkprofil Hochladen",
     "Option 1: Upload link profile": "Option 1: Linkprofil hochladen",
     "Option 1 Description": "Lade eine CSV-Datei hoch, indem du in der ersten Zelle (A1) ein großes 'A' einträgst, die verweisenden Domains darunter in Spalte A auflistest (jeweils eine pro Zeile), keine weiteren Daten hinzufügst und die Datei als CSV speicherst. Bitte keine Umlaute oder freien Zeilen im CSV.",
+    "Select document": "Dokument auswählen",
+    "or drop here": "oder hier ablegen",
     "Option 2: Copy & Paste": "Option 2: Copy & Paste",
     "Option 2 Description": "Alternativ können Sie Ihr Backlinkprofil auch einfach in das folgende Feld einfügen. Achten Sie dabei darauf, dass Sie pro Zeile eine verweisende Domain einfügen. Vermeiden Sie Umlaute, Leerzeilen und Sonderzeichen.",
     "Upload link profile!": "Linkprofil hochladen!",
@@ -2085,6 +2088,7 @@
     "Invalid URL": "Ungültige URL",
     "Add new domains": "Neue Domains hinzufügen",
     "Delete link profile": "Linkprofil löschen",
+    "Delete link profile confirm": "Sind Sie sicher, dass Sie das gesamte Linkprofil löschen möchten? Diese Aktion kann nicht rückgängig gemacht werden!",
     "Archive project": "Projekt archivieren",
     "Unarchive project": "Projekt entarchivieren",
     "Orders": "Buchungen",
@@ -2096,7 +2100,8 @@
     "Link profile": "Linkprofil",
     "No link profile available": "Kein Linkprofil verfügbar",
     "Here you upload your link profile": "Hier lädst du dein Linkprofil hoch. Backlinks die sich bereits in deinem Linkprofil befinden, werden anschließend in der Contentlink-Liste mit einem \"!\" gekennzeichnet. So vermeidest du doppelte Buchungen.",
-    "Upload link profile!": "Linkprofil hochladen!"
+    "Upload link profile!": "Linkprofil hochladen!",
+    "Sync from Linkfinder": "Mit Linkfinder synchronisieren"
   },
   "Orders": {
     "Orders": "Bestellungen",
