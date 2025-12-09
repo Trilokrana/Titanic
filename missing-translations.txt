@@ -1,0 +1,328 @@
+================================================================================
+📄 FILES WITH MISSING TRANSLATIONS (107 files)
+================================================================================
+
+📄 components\Modals\Customer\EditCustomerModal.tsx
+   31 missing translation(s)
+
+📄 app\[locale]\(private)\admin\products\[domain]\data.tsx
+   28 missing translation(s)
+
+📄 app\[locale]\(private)\admin\linkfinder-new\data.tsx
+   21 missing translation(s)
+
+📄 app\[locale]\(private)\forumlinks\data.tsx
+   17 missing translation(s)
+
+📄 app\[locale]\(private)\admin\customers\[customerId]\data.tsx
+   16 missing translation(s)
+
+📄 app\[locale]\(private)\link-packages\data.tsx
+   15 missing translation(s)
+
+📄 components\Modals\Customer\CustomerSettingsModal.tsx
+   15 missing translation(s)
+
+📄 app\[locale]\(private)\admin\batches\[batchId]\data.tsx
+   12 missing translation(s)
+
+📄 app\[locale]\(private)\orders\press-release\[orderId]\data.tsx
+   11 missing translation(s)
+
+📄 components\Modals\Others\CreateCustomerModal.tsx
+   11 missing translation(s)
+
+📄 components\Others\CustomersFilters.tsx
+   10 missing translation(s)
+
+📄 app\[locale]\(private)\backlinks\[product]\data.tsx
+   8 missing translation(s)
+
+📄 app\[locale]\(private)\orders\[orderId]\data.tsx
+   8 missing translation(s)
+
+📄 components\Layout\Navigation\Navbar.tsx
+   8 missing translation(s)
+
+📄 components\Modals\OrderFlow\CustomizePressReleaseOrderModal.tsx
+   8 missing translation(s)
+
+📄 app\[locale]\(private)\admin\dashboard\data.tsx
+   7 missing translation(s)
+
+📄 app\[locale]\(private)\orders\disavow\[orderId]\data.tsx
+   7 missing translation(s)
+
+📄 components\Linkfinder\AISearchResultAdminNew.tsx
+   7 missing translation(s)
+
+📄 app\[locale]\(private)\admin\products\popular\data.tsx
+   6 missing translation(s)
+
+📄 components\Linkfinder\AISearchResult.tsx
+   6 missing translation(s)
+
+📄 components\Modals\Others\SyncStripeCustomerModal.tsx
+   6 missing translation(s)
+
+📄 components\Tables\LinkFinderProductsTable.tsx
+   6 missing translation(s)
+
+📄 app\[locale]\(private)\orders\subs\[subId]\data.tsx
+   5 missing translation(s)
+
+📄 components\Modals\Customer\DeleteCustomerModal.tsx
+   5 missing translation(s)
+
+📄 app\[locale]\(private)\admin\fulfillments\data.tsx
+   4 missing translation(s)
+
+📄 app\[locale]\(private)\backlinks\data.tsx
+   4 missing translation(s)
+
+📄 components\Auth\SignIn\SignIn.tsx
+   4 missing translation(s)
+
+📄 components\Auth\Signup\EmailVerify.tsx
+   4 missing translation(s)
+
+📄 components\Modals\OrderFlow\CustomizeOrderModal.tsx
+   4 missing translation(s)
+
+📄 components\Modals\Others\GenerateProjectReportModal.tsx
+   4 missing translation(s)
+
+📄 components\Modals\Others\LinkfinderPresetModal.tsx
+   4 missing translation(s)
+
+📄 components\Modals\Portfolio\PresetModal.tsx
+   4 missing translation(s)
+
+📄 app\[locale]\(private)\admin\api-keys\data.tsx
+   3 missing translation(s)
+
+📄 components\Auth\Signup\AccountActivation.tsx
+   3 missing translation(s)
+
+📄 components\Customized\ErrorBanner.tsx
+   3 missing translation(s)
+
+📄 components\Layout\MainLayouts\NewPageLayout.tsx
+   3 missing translation(s)
+
+📄 components\Modals\OrderFlow\DeliverDisavowModal.tsx
+   3 missing translation(s)
+
+📄 components\Modals\OrderFlow\DeliverPressReleaseModal.tsx
+   3 missing translation(s)
+
+📄 components\Modals\Others\CreateIntAccModal.tsx
+   3 missing translation(s)
+
+📄 components\Others\AdminProductExpandedRow.tsx
+   3 missing translation(s)
+
+📄 components\Others\ProductExpandedRow.tsx
+   3 missing translation(s)
+
+📄 app\[locale]\(private)\admin\batch-submission\data.tsx
+   2 missing translation(s)
+
+📄 app\[locale]\(private)\admin\batches\data.tsx
+   2 missing translation(s)
+
+📄 app\[locale]\(private)\admin\learninghub\data.tsx
+   2 missing translation(s)
+
+📄 app\[locale]\(private)\admin\orders\data.tsx
+   2 missing translation(s)
+
+📄 app\[locale]\(private)\admin\products\[domain]\edit\data.tsx
+   2 missing translation(s)
+
+📄 app\[locale]\(private)\press-release\data.tsx
+   2 missing translation(s)
+
+📄 app\[locale]\(private)\support\data.tsx
+   2 missing translation(s)
+
+📄 components\Auth\SignIn\TwoFactorAuth.tsx
+   2 missing translation(s)
+
+📄 components\Auth\Signup\ChooseBudget.tsx
+   2 missing translation(s)
+
+📄 components\Auth\Signup\ChooseIndustry.tsx
+   2 missing translation(s)
+
+📄 components\Auth\Signup\PersonalInformation.tsx
+   2 missing translation(s)
+
+📄 components\Linkfinder\AiSearchInput.tsx
+   2 missing translation(s)
+
+📄 components\Linkfinder\ProductRow.tsx
+   2 missing translation(s)
+
+📄 components\Linkfinder\ProductRowAdminNew.tsx
+   2 missing translation(s)
+
+📄 components\Modals\Customer\DownloadInvoiceModal.tsx
+   2 missing translation(s)
+
+📄 components\Modals\OrderFlow\CustomizeDisavowOrderModal.tsx
+   2 missing translation(s)
+
+📄 components\Modals\Others\AddLearningContentModal.tsx
+   2 missing translation(s)
+
+📄 components\Modals\Others\ProductSettingsModal.tsx
+   2 missing translation(s)
+
+📄 components\Modals\Others\SuggestedProductInfoModal.tsx
+   2 missing translation(s)
+
+📄 components\Modals\Portfolio\AdminSuggestedProductInfoModal.tsx
+   2 missing translation(s)
+
+📄 components\Modals\Projects\CreateProjectModal.tsx
+   2 missing translation(s)
+
+📄 components\Others\InvoicesView.tsx
+   2 missing translation(s)
+
+📄 components\Tables\InvoicesTable.tsx
+   2 missing translation(s)
+
+📄 components\Tables\ProductsTable.tsx
+   2 missing translation(s)
+
+📄 app\[locale]\(private)\admin\access\data.tsx
+   1 missing translation(s)
+
+📄 app\[locale]\(private)\admin\app-feedbacks\data.tsx
+   1 missing translation(s)
+
+📄 app\[locale]\(private)\admin\configs\data.tsx
+   1 missing translation(s)
+
+📄 app\[locale]\(private)\admin\customers\data.tsx
+   1 missing translation(s)
+
+📄 app\[locale]\(private)\admin\domain-submission\data.tsx
+   1 missing translation(s)
+
+📄 app\[locale]\(private)\billing\data.tsx
+   1 missing translation(s)
+
+📄 app\[locale]\(private)\dashboard\data.tsx
+   1 missing translation(s)
+
+📄 app\[locale]\(private)\disavow\data.tsx
+   1 missing translation(s)
+
+📄 app\[locale]\(private)\linkfinder-ai\cart\data.tsx
+   1 missing translation(s)
+
+📄 app\[locale]\(private)\notifications\data.tsx
+   1 missing translation(s)
+
+📄 app\[locale]\(private)\orders\data.tsx
+   1 missing translation(s)
+
+📄 components\Auth\SignIn\ResetPassword.tsx
+   1 missing translation(s)
+
+📄 components\Auth\Signup\EmailPasswordVerify.tsx
+   1 missing translation(s)
+
+📄 components\Auth\Signup\ReferralSource.tsx
+   1 missing translation(s)
+
+📄 components\Auth\Signup\Register.tsx
+   1 missing translation(s)
+
+📄 components\Customized\CopyInput.tsx
+   1 missing translation(s)
+
+📄 components\Customized\FilterDropdown.tsx
+   1 missing translation(s)
+
+📄 components\Linkfinder\AiResultTableView.tsx
+   1 missing translation(s)
+
+📄 components\Linkfinder\AiResultTableViewAdminNew.tsx
+   1 missing translation(s)
+
+📄 components\Linkfinder\LinkfinderTableExpandedRowAdminNew.tsx
+   1 missing translation(s)
+
+📄 components\Linkfinder\StickyCartOverview.tsx
+   1 missing translation(s)
+
+📄 components\Modals\OrderFlow\OrderConfirmedModal.tsx
+   1 missing translation(s)
+
+📄 components\Modals\Others\BecomePublisherModal.tsx
+   1 missing translation(s)
+
+📄 components\Modals\Projects\AddLinkProfileModal.tsx
+   1 missing translation(s)
+
+📄 components\Orders\ActivitiesPopover.tsx
+   1 missing translation(s)
+
+📄 components\Orders\AdminBatchFilters.tsx
+   1 missing translation(s)
+
+📄 components\Orders\AdminOrdersFilters.tsx
+   1 missing translation(s)
+
+📄 components\Orders\ContentSubsView.tsx
+   1 missing translation(s)
+
+📄 components\Orders\ExpandableRow.tsx
+   1 missing translation(s)
+
+📄 components\Orders\LinkPackageRow.tsx
+   1 missing translation(s)
+
+📄 components\Orders\OrdersFilters.tsx
+   1 missing translation(s)
+
+📄 components\Orders\OrderStatusActivity.tsx
+   1 missing translation(s)
+
+📄 components\Orders\OrdersView.tsx
+   1 missing translation(s)
+
+📄 components\Others\AdminProductFilters.tsx
+   1 missing translation(s)
+
+📄 components\Others\LinkfinderTableExpandedRow.tsx
+   1 missing translation(s)
+
+📄 components\Others\ProductFilters.tsx
+   1 missing translation(s)
+
+📄 components\Others\ProductsView.tsx
+   1 missing translation(s)
+
+📄 components\Others\TrustpilotWidget.tsx
+   1 missing translation(s)
+
+📄 components\Tables\ContentSubTable.tsx
+   1 missing translation(s)
+
+📄 components\Tables\LinkFinderProductsTableAdmin.tsx
+   1 missing translation(s)
+
+📄 components\Tables\NewOrdersTable.tsx
+   1 missing translation(s)
+
+📄 components\Tables\TransactionTable.tsx
+   1 missing translation(s)
+
+================================================================================
+Total: 107 files with missing translations
+================================================================================

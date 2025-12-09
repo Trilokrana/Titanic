@@ -1,4 +1,5 @@
 "use client";
+
 import Button from "@/components/Customized/Button";
 import { EmptyIllustration } from "@/components/Customized/Illustrations";
 import { AiBadgeIcon } from "@/components/Icons";
@@ -14,7 +15,8 @@ import ProductsView from "@/components/Others/ProductsView";
 import { useShared } from "@/context/SharedContext";
 import { ILinkProfile, ICustomerProject } from "@/types/project";
 import Axios from "@/utils/axios";
-import { Tabs, Spin } from "antd";
+import { Tabs } from "antd";
+import { Spinner } from "flowbite-react";
 import { useTranslations } from "next-intl";
 import { useParams, useSearchParams } from "next/navigation";
 import { useRouter } from "@/i18n/routing";
@@ -38,18 +40,14 @@ const CustomTabs = styled(Tabs)`
 export default function Project() {
   const t = useTranslations("Projects");
   const { customer } = useShared();
+  const { project: projectId } = useParams();
   const searchParams = useSearchParams();
   const router = useRouter();
-  const { project: projectId } = useParams();
 
   const [loading, setLoading] = useState(true);
   const [linkprofileLoading, setLinkprofileLoading] = useState(true);
 
-  const tabParam = searchParams.get("tab");
-
-  const [tab, setTab] = useState(
-    tabParam === "linkprofile" ? "Linkprofile" : "Orders"
-  );
+  const [tab, setTab] = useState("Orders");
   const [archiveModalVisible, setArchiveModalVisible] = useState(false);
   const [unarchiveModalVisible, setUnarchiveModalVisible] = useState(false);
   const [addLinkprofilesModalVisible, setAddLinkprofilesModalVisible] =
@@ -104,7 +102,7 @@ export default function Project() {
       PROJECT: projectId,
     });
 
-    console.log(response);
+    console.log({ response });
 
     if (!!response.data?.data) {
       setLinkProfiles(response.data.data);
@@ -173,7 +171,7 @@ export default function Project() {
 
   return (
     <div>
-      <BasicMeta title={projectId as string} />
+      <BasicMeta title={(projectId as string) ?? ""} />
 
       <ArchiveProjectModal show={archiveModalVisible} onClose={handleArchive} />
       <UnarchiveProjectModal
@@ -206,7 +204,7 @@ export default function Project() {
         </div>
       </div>
 
-      <div className="mt-5 pb-422 bg-white rounded-[8px]">
+      <div className="mt-5 pb-4 bg-white rounded-[8px]">
         <CustomTabs
           activeKey={tab}
           onChange={setTab}
@@ -217,7 +215,7 @@ export default function Project() {
             <div className="min-h-[calc(100vh-280px)]">
               {loading ? (
                 <div className="h-[calc(100vh-280px)] flex justify-center items-center">
-                  <Spin />
+                  <Spinner />
                 </div>
               ) : project.ORDERS_COUNT > 0 ? (
                 <OrdersView project={project.PROJECT} />
@@ -236,82 +234,78 @@ export default function Project() {
             </div>
           </Tabs.TabPane>
           <Tabs.TabPane key="Favorites" tab={t("Favorites")}>
-            <Tabs.TabPane key="Favorites" tab={t("Favorites")}>
-              <div className="min-h-[calc(100vh-280px)]">
-                {loading ? (
-                  <div className="h-[calc(100vh-280px)] flex justify-center items-center">
-                    <Spin />
-                  </div>
-                ) : project.FAVORITES_COUNT > 0 ? (
-                  // @ts-ignore
-                  <div className="">
-                    <ProductsView
-                      noPagination
-                      previewMode
-                      apiUrl="/api/v2/projects/get-favorites"
-                      apiParams={{
-                        project: projectId,
-                      }}
-                      showFavoriteRemove={true}
-                    />
-                  </div>
-                ) : (
-                  <div className="h-[calc(100vh-250px)] flex flex-col items-center justify-center">
-                    <EmptyIllustration />
-
-                    <div className="text-primary text-20 font-semibold mt-5">
-                      {t("No favorites available")}
-                    </div>
-                    <div className="mt-3 text-gray-600 text-14 font-normal max-w-[480px] text-center">
-                      {t(
-                        "There are no favorites available for this project yet"
-                      )}
-                    </div>
-                  </div>
-                )}
-              </div>
-            </Tabs.TabPane>
-            <Tabs.TabPane key="Linkprofile" tab={t("Link profile")}>
-              <div className="min-h-[calc(100vh-280px)]">
-                {linkprofileLoading ? (
-                  <div className="h-[calc(100vh-280px)] flex justify-center items-center">
-                    <Spin />
-                  </div>
-                ) : linkProfiles.length > 0 ? (
-                  <LinkProfilesView
-                    profiles={linkProfiles}
-                    onDelete={handleDeleteClick}
+            <div className="min-h-[calc(100vh-280px)]">
+              {loading ? (
+                <div className="h-[calc(100vh-280px)] flex justify-center items-center">
+                  <Spinner />
+                </div>
+              ) : project.FAVORITES_COUNT > 0 ? (
+                // @ts-ignore
+                <div className="">
+                  <ProductsView
+                    noPagination
+                    previewMode
+                    apiUrl="/api/v2/projects/get-favorites"
+                    apiParams={{
+                      project: projectId,
+                    }}
+                    showFavoriteRemove={true}
                   />
-                ) : (
-                  <div className="h-[calc(100vh-250px)] flex flex-col items-center justify-center">
-                    <EmptyIllustration />
+                </div>
+              ) : (
+                <div className="h-[calc(100vh-250px)] flex flex-col items-center justify-center">
+                  <EmptyIllustration />
 
-                    <div className="text-primary text-20 font-semibold mt-5">
-                      {t("No link profile available")}
-                    </div>
-                    <div className="mt-3 text-gray-600 text-14 font-normal max-w-[480px] text-center">
-                      {t("Here you upload your link profile")}
-                    </div>
-
-                    <button
-                      onClick={toggleAddLinkProfile}
-                      className="mt-[20px] h-[40px] w-[280px] text-[15px] bg-[#4BC34B] text-white font-semibold rounded-lg"
-                    >
-                      {t("Upload link profile!")}
-                    </button>
-                    <Button
-                      onClick={() => router.push("/linkfinder-ai")}
-                      className="mt-[20px] h-[40px] w-[280px] text-[15px] text-primary rounded-lg border-primary"
-                    >
-                      <span className="relative font-medium">
-                        {t("Sync from Linkfinder")}
-                        <AiBadgeIcon className="absolute -right-[22px] top-[4px]" />
-                      </span>
-                    </Button>
+                  <div className="text-primary text-20 font-semibold mt-5">
+                    {t("No favorites available")}
                   </div>
-                )}
-              </div>
-            </Tabs.TabPane>
+                  <div className="mt-3 text-gray-600 text-14 font-normal max-w-[480px] text-center">
+                    {t("There are no favorites available for this project yet")}
+                  </div>
+                </div>
+              )}
+            </div>
+          </Tabs.TabPane>
+          <Tabs.TabPane key="Linkprofile" tab={t("Link profile")}>
+            <div className="min-h-[calc(100vh-280px)]">
+              {linkprofileLoading ? (
+                <div className="h-[calc(100vh-280px)] flex justify-center items-center">
+                  <Spinner />
+                </div>
+              ) : linkProfiles.length > 0 ? (
+                <LinkProfilesView
+                  profiles={linkProfiles}
+                  onDelete={handleDeleteClick}
+                />
+              ) : (
+                <div className="h-[calc(100vh-250px)] flex flex-col items-center justify-center">
+                  <EmptyIllustration />
+
+                  <div className="text-primary text-20 font-semibold mt-5">
+                    {t("No link profile available")}
+                  </div>
+                  <div className="mt-3 text-gray-600 text-14 font-normal max-w-[480px] text-center">
+                    {t("Here you upload your link profile")}
+                  </div>
+
+                  <button
+                    onClick={toggleAddLinkProfile}
+                    className="mt-[20px] h-[40px] w-[280px] text-[15px] bg-[#4BC34B] text-white font-semibold rounded-lg"
+                  >
+                    {t("Upload link profile!")}
+                  </button>
+                  <Button
+                    onClick={() => router.push("/linkfinder-ai")}
+                    className="mt-[20px] h-[40px] w-[280px] text-[15px] text-primary rounded-lg border-primary"
+                  >
+                    <span className="relative font-medium">
+                      {t("Sync from Linkfinder")}
+                      <AiBadgeIcon className="absolute -right-[22px] top-[4px]" />
+                    </span>
+                  </Button>
+                </div>
+              )}
+            </div>
           </Tabs.TabPane>
         </CustomTabs>
       </div>
