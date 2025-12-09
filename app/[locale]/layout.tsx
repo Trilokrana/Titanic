@@ -8,7 +8,6 @@ import { cookies } from "next/headers";
 import { ThemeKey } from "@/lib/theme-utils";
 import { euclidCircular } from "@/app/fonts/euclid-circular-b";
 import "../globals.css";
-import "@ant-design/v5-patch-for-react-19";
 import "antd/dist/reset.css";
 import { App } from "antd";
 import StyledComponentsRegistry from "@/utils/registry";

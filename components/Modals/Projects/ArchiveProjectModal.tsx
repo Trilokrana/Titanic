@@ -3,7 +3,7 @@ import Axios from "@/utils/axios";
 import { message } from "antd";
 import { ModalProps } from "flowbite-react";
 import { useTranslations } from "next-intl";
-import { useSearchParams } from "next/navigation";
+import { useParams, useSearchParams } from "next/navigation";
 import { useRouter } from "@/i18n/routing";
 import { useEffect, useState } from "react";
 import FormButton from "../../Customized/FormButton";
@@ -17,13 +17,14 @@ export default function ArchiveProjectModal({
   const t = useTranslations("Dashboard");
   const searchParams = useSearchParams();
   const router = useRouter();
+  const { project: projectId } = useParams();
 
   const [loading, setLoading] = useState(false);
 
   const archiveProduct = async () => {
     let { error } = await (
       await Axios.post("/api/v2/projects/archive", {
-        project: searchParams.get("project"),
+        project: projectId,
       })
     ).data;
 
@@ -66,9 +67,7 @@ export default function ArchiveProjectModal({
         <hr className="border-secondary mt-6 h-[1px]" />
 
         <div className="mt-5 text-[15px] leading-20 font-normal text-gray-700">
-          {t("Really archive project", {
-            p: searchParams.get("project") ?? "",
-          })}
+          {t("Really archive project", { p: projectId as string })}
         </div>
 
         <hr className="border-secondary mt-5 mb-10 h-[1px]" />

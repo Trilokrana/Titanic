@@ -38,18 +38,29 @@ const CustomTabs = styled(Tabs)`
 export default function Project() {
   const t = useTranslations("Projects");
   const { customer } = useShared();
+<<<<<<< HEAD
   const params = useParams();
   const searchParams = useSearchParams();
 
   const projectName = params.project as string;
 
+=======
+  const searchParams = useSearchParams();
+>>>>>>> origin/main
   const router = useRouter();
+  const { project: projectId } = useParams();
 
   const [loading, setLoading] = useState(true);
   const [linkprofileLoading, setLinkprofileLoading] = useState(true);
 
+  const tabParam = searchParams.get("tab");
+
   const [tab, setTab] = useState(
+<<<<<<< HEAD
     searchParams.get("tab") === "linkprofile" ? "Linkprofile" : "Orders"
+=======
+    tabParam === "linkprofile" ? "Linkprofile" : "Orders"
+>>>>>>> origin/main
   );
   const [archiveModalVisible, setArchiveModalVisible] = useState(false);
   const [unarchiveModalVisible, setUnarchiveModalVisible] = useState(false);
@@ -91,7 +102,11 @@ export default function Project() {
 
   const fetchInitialData = async () => {
     let response = await Axios.post("/api/v2/projects/get-project-details", {
+<<<<<<< HEAD
       project: projectName,
+=======
+      project: projectId,
+>>>>>>> origin/main
     });
 
     if (response.data?.data?.length) {
@@ -102,7 +117,11 @@ export default function Project() {
 
   const fetchLinkProfiles = async () => {
     let response = await Axios.post("/api/projects/get-linkprofiles", {
+<<<<<<< HEAD
       PROJECT: projectName,
+=======
+      PROJECT: projectId,
+>>>>>>> origin/main
     });
 
     console.log(response);
@@ -114,13 +133,21 @@ export default function Project() {
   };
 
   useEffect(() => {
+<<<<<<< HEAD
     if (loading && !!projectName) {
+=======
+    if (loading && !!projectId) {
+>>>>>>> origin/main
       fetchInitialData();
     }
   }, [loading]);
 
   useEffect(() => {
+<<<<<<< HEAD
     if (linkprofileLoading && !!projectName) {
+=======
+    if (linkprofileLoading && !!projectId) {
+>>>>>>> origin/main
       fetchLinkProfiles();
     }
   }, [linkprofileLoading]);
@@ -280,7 +307,11 @@ export default function Project() {
 
   return (
     <div>
+<<<<<<< HEAD
       <BasicMeta title={searchParams.get("project") ?? ""} />
+=======
+      <BasicMeta title={projectId as string} />
+>>>>>>> origin/main
 
       <ArchiveProjectModal show={archiveModalVisible} onClose={handleArchive} />
       <UnarchiveProjectModal
@@ -309,7 +340,11 @@ export default function Project() {
 
       <div className="text-content text-22 xl:text-24 font-medium leading-[38px] flex justify-between items-center">
         <div className="flex-1 ml-[28px] text-22 text-content font-medium">
+<<<<<<< HEAD
           {searchParams.get("project")}
+=======
+          {projectId}
+>>>>>>> origin/main
         </div>
       </div>
 
@@ -357,7 +392,11 @@ export default function Project() {
                       previewMode
                       apiUrl="/api/v2/projects/get-favorites"
                       apiParams={{
+<<<<<<< HEAD
                         project: searchParams.get("project"),
+=======
+                        project: projectId,
+>>>>>>> origin/main
                       }}
                       showFavoriteRemove={true}
                     />
