@@ -1,4 +1,4 @@
-'use client';
+"use client";
 import Button from "@/components/Customized/Button";
 import { EmptyIllustration } from "@/components/Customized/Illustrations";
 import { AiBadgeIcon } from "@/components/Icons";
@@ -16,7 +16,7 @@ import { ILinkProfile, ICustomerProject } from "@/types/project";
 import Axios from "@/utils/axios";
 import { Tabs, Spin } from "antd";
 import { useTranslations } from "next-intl";
-import { useSearchParams } from "next/navigation";
+import { useParams, useSearchParams } from "next/navigation";
 import { useRouter } from "@/i18n/routing";
 import { useEffect, useState } from "react";
 import styled from "styled-components";
@@ -38,14 +38,18 @@ const CustomTabs = styled(Tabs)`
 export default function Project() {
   const t = useTranslations("Projects");
   const { customer } = useShared();
-  const { get } = useSearchParams();
+  const params = useParams();
+  const searchParams = useSearchParams();
+
+  const projectName = params.project as string;
+
   const router = useRouter();
 
   const [loading, setLoading] = useState(true);
   const [linkprofileLoading, setLinkprofileLoading] = useState(true);
 
   const [tab, setTab] = useState(
-    get("tab") === "linkprofile" ? "Linkprofile" : "Orders"
+    searchParams.get("tab") === "linkprofile" ? "Linkprofile" : "Orders"
   );
   const [archiveModalVisible, setArchiveModalVisible] = useState(false);
   const [unarchiveModalVisible, setUnarchiveModalVisible] = useState(false);
@@ -87,7 +91,7 @@ export default function Project() {
 
   const fetchInitialData = async () => {
     let response = await Axios.post("/api/v2/projects/get-project-details", {
-      project: get("project"),
+      project: projectName,
     });
 
     if (response.data?.data?.length) {
@@ -98,7 +102,7 @@ export default function Project() {
 
   const fetchLinkProfiles = async () => {
     let response = await Axios.post("/api/projects/get-linkprofiles", {
-      PROJECT: get("project"),
+      PROJECT: projectName,
     });
 
     console.log(response);
@@ -110,13 +114,13 @@ export default function Project() {
   };
 
   useEffect(() => {
-    if (loading && !!get("project")) {
+    if (loading && !!projectName) {
       fetchInitialData();
     }
   }, [loading]);
 
   useEffect(() => {
-    if (linkprofileLoading && !!get("project")) {
+    if (linkprofileLoading && !!projectName) {
       fetchLinkProfiles();
     }
   }, [linkprofileLoading]);
@@ -168,9 +172,115 @@ export default function Project() {
     </>
   );
 
+  const items = [
+    {
+      key: "Orders",
+      label: t("Orders"),
+      children: (
+        <div className="min-h-[calc(100vh-280px)]">
+          {loading ? (
+            <div className="h-[calc(100vh-280px)] flex justify-center items-center">
+              <Spin />
+            </div>
+          ) : project.ORDERS_COUNT > 0 ? (
+            <OrdersView project={project.PROJECT} />
+          ) : (
+            <div className="h-[calc(100vh-250px)] flex flex-col items-center justify-center">
+              <EmptyIllustration />
+              <div className="text-primary text-20 font-semibold mt-5">
+                {t("No orders available")}
+              </div>
+              <div className="mt-3 text-gray-600 text-14 font-normal max-w-[480px] text-center">
+                {t("There are no orders for this project yet")}
+              </div>
+            </div>
+          )}
+        </div>
+      ),
+    },
+    {
+      key: "Favorites",
+      label: t("Favorites"),
+      children: (
+        <div className="min-h-[calc(100vh-280px)]">
+          {loading ? (
+            <div className="h-[calc(100vh-280px)] flex justify-center items-center">
+              <Spin />
+            </div>
+          ) : project.FAVORITES_COUNT > 0 ? (
+            <div className="">
+              <ProductsView
+                noPagination
+                previewMode
+                apiUrl="/api/v2/projects/get-favorites"
+                apiParams={{
+                  project: searchParams.get("project"),
+                }}
+                showFavoriteRemove={true}
+              />
+            </div>
+          ) : (
+            <div className="h-[calc(100vh-250px)] flex flex-col items-center justify-center">
+              <EmptyIllustration />
+              <div className="text-primary text-20 font-semibold mt-5">
+                {t("No favorites available")}
+              </div>
+              <div className="mt-3 text-gray-600 text-14 font-normal max-w-[480px] text-center">
+                {t("There are no favorites available for this project yet")}
+              </div>
+            </div>
+          )}
+        </div>
+      ),
+    },
+    {
+      key: "Linkprofile",
+      label: t("Link profile"),
+      children: (
+        <div className="min-h-[calc(100vh-280px)]">
+          {linkprofileLoading ? (
+            <div className="h-[calc(100vh-280px)] flex justify-center items-center">
+              <Spin />
+            </div>
+          ) : linkProfiles.length > 0 ? (
+            <LinkProfilesView
+              profiles={linkProfiles}
+              onDelete={handleDeleteClick}
+            />
+          ) : (
+            <div className="h-[calc(100vh-250px)] flex flex-col items-center justify-center">
+              <EmptyIllustration />
+              <div className="text-primary text-20 font-semibold mt-5">
+                {t("No link profile available")}
+              </div>
+              <div className="mt-3 text-gray-600 text-14 font-normal max-w-[480px] text-center">
+                {t("Here you upload your link profile")}
+              </div>
+              <button
+                onClick={toggleAddLinkProfile}
+                className="mt-[20px] h-[40px] w-[280px] text-[15px] bg-[#4BC34B] text-white font-semibold rounded-lg"
+              >
+                {t("Upload link profile!")}
+              </button>
+              <Button
+                onClick={() => router.push("/linkfinder-ai")}
+                className="mt-[20px] h-[40px] w-[280px] text-[15px] text-primary rounded-lg border-primary"
+              >
+                <span className="relative font-medium">
+                  {t("Sync from Linkfinder")}
+                  <AiBadgeIcon className="absolute -right-[22px] top-[4px]" />
+                </span>
+              </Button>
+            </div>
+          )}
+        </div>
+      ),
+    },
+  ];
+
   return (
     <div>
-      <BasicMeta title={get("project") ?? ""} />
+      <BasicMeta title={searchParams.get("project") ?? ""} />
 
       <ArchiveProjectModal show={archiveModalVisible} onClose={handleArchive} />
       <UnarchiveProjectModal
@@ -199,12 +309,12 @@ export default function Project() {
 
       <div className="text-content text-22 xl:text-24 font-medium leading-[38px] flex justify-between items-center">
         <div className="flex-1 ml-[28px] text-22 text-content font-medium">
-          {get("project")}
+          {searchParams.get("project")}
         </div>
       </div>
 
       <div className="mt-5 pb-422 bg-white rounded-[8px]">
-        <CustomTabs
+        {/* <CustomTabs
           activeKey={tab}
           onChange={setTab}
           tabBarStyle={{ padding: "0 32px", height: 70 }}
@@ -247,7 +357,7 @@ export default function Project() {
                       previewMode
                       apiUrl="/api/v2/projects/get-favorites"
                       apiParams={{
-                        project: get("project"),
+                        project: searchParams.get("project"),
                       }}
                       showFavoriteRemove={true}
                     />
@@ -260,7 +370,9 @@ export default function Project() {
                       {t("No favorites available")}
                     </div>
                     <div className="mt-3 text-gray-600 text-14 font-normal max-w-[480px] text-center">
-                      {t("There are no favorites available for this project yet")}
+                      {t(
+                        "There are no favorites available for this project yet"
+                      )}
                     </div>
                   </div>
                 )}
@@ -308,7 +420,14 @@ export default function Project() {
               </div>
             </Tabs.TabPane>
           </Tabs.TabPane>
-        </CustomTabs>
+        </CustomTabs> */}
+        <CustomTabs
+          activeKey={tab}
+          onChange={setTab}
+          tabBarStyle={{ padding: "0 32px", height: 70 }}
+          tabBarExtraContent={extraTabContent}
+          items={items}
+        />
       </div>
     </div>
   );

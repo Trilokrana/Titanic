@@ -354,6 +354,9 @@
   },
   "Dashboard": {
     "Media offers": "Media offers",
+    "Select document": "Select document",
+    "or drop here": "or drop here",
+    "Are you sure you want to delete the whole link profile? This action cannot be undone!": "Are you sure you want to delete the whole link profile? This action cannot be undone!",
     "ORDER_SUCCESS": "Order saved successfully!",
     "Search": "Search",
     "Quality Filter": "Quality Filter",
@@ -2060,6 +2063,7 @@
   },
   "Projects": {
     "Projects": "Projects",
+    "Sync from Linkfinder": "Sync from Linkfinder",
     "New Project": "New Project",
     "Active": "Active",
     "Archived": "Archived",
@@ -2228,6 +2232,8 @@
   "global": {
     "INVALID_DOMAIN": "Please enter a valid domain!",
     "Search Project": "Search Project",
+    "Travel": "Travel",
+    "global": "global",
     "Add project": "Add project",
     "Save without project": "Save without project",
     "Remove favorites": "Remove favorites",
