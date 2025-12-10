@@ -106,7 +106,7 @@ export default function linkpakete() {
     }
   }, [loading]);
 
-  if (!loading) {
+  if (loading) {
     return (
       <div className="w-full h-[90vh] flex items-center justify-center">
         <Spin />
