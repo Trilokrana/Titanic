@@ -875,7 +875,9 @@
     "Paragraph 1": "If you have technical problems or find hidden bugs, use our chat and we'll reward you with a gift voucher!",
     "Paragraph 2": "Here you will soon find the latest information on our roadmap and an overview of all the features we are currently developing for you. Do you have your own ideas and wishes? Write to us in the chat right away!",
     "Do you have any questions?": "Do you have any questions?",
-    "Chat now!": "Chat now!"
+    "Chat now!": "Chat now!",
+    "Technical problems reported": "Technical problems reported!",
+    "Error Message": "The user experience may be affected at the moment We are on it!"
   },
   "Sidebar": {
     "Dashboard": "Dashboard",
@@ -1132,32 +1134,25 @@
     "Max Price": "Max Price",
     "Enter min price": "Enter min price",
     "Enter max price": "Enter max price",
-    "Search": "Search",
+
     "Sort by": "Sort by",
     "Sort order": "Sort order",
     "Status": "Status",
-    "Project": "Project",
+
     "Min %": "Min %",
     "Max %": "Max %",
     "Margin %": "Margin %",
-    "Categories": "Categories",
+
     "Explicit Categories": "Explicit Categories",
-    "Country": "Country",
-    "Language": "Language",
-    "Min": "Min",
-    "Max": "Max",
-    "Price": "Price",
+
     "Publisher Package": "Publisher Package",
     "In Packages": "In Packages",
-    "Apply Filters": "Apply Filters",
+
     "Apply Filter": "Apply Filter",
     "Low Traffic": "Low Traffic",
-    "Domain Rating": "Domain Rating",
-    "Domain Authority": "Domain Authority",
+
     "Trust Flow": "Trust Flow",
-    "Referring Domains": "Referring Domains",
-    "Traffic": "Traffic",
-    "Visibility index": "Visibility index",
+
     "Germany": "Germany",
     "United States": "United States",
     "United Kingdom": "United Kingdom",
@@ -2523,7 +2518,7 @@
   },
   "Projects": {
     "Projects": "Projects",
-    "Sync from Linkfinder": "Sync from Linkfinder",
+
     "New Project": "New Project",
     "Active": "Active",
     "Archived": "Archived",
@@ -2718,8 +2713,7 @@
     "keywordPlaceholderExample": "Example: Buy classic cars",
     "Live Chat": "Live Chat",
     "Chat with our support team": "Chat with our support team",
-    "REFERRING DOMAINS": "Referring domains",
-    "STATUS": "Status",
+
     "No records": "No records",
     "Showing_range": "Showing {from}-{to} of {total}",
     "Prev": "Prev",

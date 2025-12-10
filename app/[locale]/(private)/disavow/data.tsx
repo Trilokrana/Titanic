@@ -111,7 +111,6 @@ export default function linkpakete() {
   //     </div>
   //   );
   // }
-  console.log("data", data);
 
   return (
     <>

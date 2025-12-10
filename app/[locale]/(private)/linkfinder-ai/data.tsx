@@ -33,9 +33,9 @@ import { DOMAIN_REGEX } from "@/utils/regex";
 import CustomTooltip from "@/components/Customized/Tooltip";
 import { useTheme } from "@/components/theme-provider";
 
-const StyledDiv = styled.div<{ darkMode: boolean }>`
+const StyledDiv = styled.div<{ $darkMode: boolean }>`
   .bg-hover {
-    background: ${({ darkMode }) => (darkMode ? "#FFFFFF0D" : "#e5e7eb")};
+    background: ${({ $darkMode }) => ($darkMode ? "#FFFFFF0D" : "#e5e7eb")};
     border: 1px solid transparent;
     transition: all 0.5s;
     opacity: 0;
@@ -586,7 +586,7 @@ export default function LinkfinderAi() {
                   {customer?.LINKFINDER_SUGGESTION?.slice(0, 5).map(
                     (project, i) => (
                       <StyledDiv
-                        darkMode={themeKey === "dark"}
+                        $darkMode={themeKey === "dark"}
                         key={i}
                         className={clsx(
                           "relative py-[24px] w-[100px] rounded-[8px] flex flex-col items-center gap-[8px] cursor-pointer"

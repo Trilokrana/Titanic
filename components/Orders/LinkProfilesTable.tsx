@@ -66,18 +66,20 @@ export default function LinkProfilesTable({
         </colgroup>
 
         <TableHead className="bg-white divide-y">
-          {Columns.map((col, index) => (
-            <HeadCell
-              key={index}
-              className={`rounded-none cursor-pointer ${
-                false ? "bg-secondary" : "bg-white"
-              }`}
-            >
-              <button className="flex items-center whitespace-nowrap">
-                <span className={!!col.key ? "" : "sr-only"}>{col.name}</span>
-              </button>
-            </HeadCell>
-          ))}
+          <TableRow>
+            {Columns.map((col, index) => (
+              <HeadCell
+                key={index}
+                className={`rounded-none cursor-pointer ${
+                  false ? "bg-secondary" : "bg-white"
+                }`}
+              >
+                <button className="flex items-center whitespace-nowrap">
+                  <span className={!!col.key ? "" : "sr-only"}>{col.name}</span>
+                </button>
+              </HeadCell>
+            ))}
+          </TableRow>
         </TableHead>
 
         <TableBody>

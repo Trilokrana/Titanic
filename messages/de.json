@@ -894,7 +894,9 @@
     "Paragraph 2": "Hier findest du in Kürze aktuelle Informationen zu unserer Roadmap sowie eine Übersicht aller Features, die wir zur Zeit für dich entwickeln. Du hast eigene Ideen und Wünsche? Schreib uns gleich im Chat!",
     "Do you have any questions?": "Hast du Fragen?",
     "happy to find you the best backlinks": "Wir zeigen dir gerne, wie du die besten Backlinks für deine Projekte findest!",
-    "Chat now!": "Jetzt chatten!"
+    "Chat now!": "Jetzt chatten!",
+    "Technical problems reported": "Technische Probleme gemeldet",
+    "Error Message": "Das Nutzererlebnis kann momentan beeinflusst sein. Wir sind dran!"
   },
   "Sidebar": {
     "Dashboard": "Dashboard",

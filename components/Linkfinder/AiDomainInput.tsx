@@ -15,7 +15,7 @@ import { useTheme } from "../theme-provider";
 
 const inter = Inter({ subsets: ["latin"] });
 
-const CustomAutoComplete = styled(AutoComplete)<{ darkmode: boolean }>`
+const CustomAutoComplete = styled(AutoComplete)<{ $darkmode: boolean }>`
   flex: 1;
   width: 100% !important;
 
@@ -33,14 +33,14 @@ const CustomAutoComplete = styled(AutoComplete)<{ darkmode: boolean }>`
     font-weight: 400 !important;
     box-shadow: none !important;
     &::placeholder {
-      color: ${({ darkmode }) =>
-        darkmode ? "#cecfd280 !important" : "#34405480 !important"};
+      color: ${({ $darkmode }) =>
+        $darkmode ? "#cecfd280 !important" : "#34405480 !important"};
     }
   }
   & .ant-select-selection-placeholder {
     padding-left: 14px !important;
-    color: ${({ darkmode }) =>
-      darkmode ? "#cecfd280 !important" : "#34405480 !important"};
+    color: ${({ $darkmode }) =>
+      $darkmode ? "#cecfd280 !important" : "#34405480 !important"};
   }
 `;
 
@@ -216,7 +216,7 @@ const AiDomainInput = ({ data, onTarget, freeLimitExceeded }: any) => {
         )}
       >
         <CustomAutoComplete
-          darkmode={darkmode}
+          $darkmode={darkmode}
           className="h-full flex-1 text-14 font-medium text-content placeholder-content dark:placeholder-[#CECFD280] outline-0 "
           options={getTargetOptions()}
           searchValue={inputData.target}
@@ -277,7 +277,7 @@ const AiDomainInput = ({ data, onTarget, freeLimitExceeded }: any) => {
             ) : (
               <div className="w-full flex-1 flex items-center gap-[5px]">
                 <CustomAutoComplete
-                  darkmode={darkmode}
+                  $darkmode={darkmode}
                   autoFocus
                   defaultOpen
                   onBlur={() => {

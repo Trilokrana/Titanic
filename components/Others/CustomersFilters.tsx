@@ -162,7 +162,7 @@ export default function CustomersFilters({
         },
         {
           responseType: "blob",
-        },
+        }
       );
 
       const blob = await response.data;
@@ -259,7 +259,7 @@ export default function CustomersFilters({
           value={searchVal}
           onChange={handleSearchChange}
           prefix={<SearchIcon />}
-          className="h-[40px] w-[240px]"
+          className="!h-[40px] !w-[240px]"
         />
         <FilterDropdown
           label="status"

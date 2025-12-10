@@ -419,27 +419,31 @@ export default function CustomersTable({
           </colgroup>
 
           <TableHead className="bg-white divide-y">
-            {filteredColumns.map((col, index) => (
-              <HeadCell
-                key={index}
-                onClick={handleSortClick(
-                  col.key ?? col.name,
-                  !!col?.allow_sort
-                )}
-                className={`rounded-none cursor-pointer whitespace-nowrap ${
-                  activeSortColumn === col.key ? "bg-secondary" : "bg-white"
-                }`}
-              >
-                <button className="flex items-center">
-                  <span className={!!col.key ? "" : "sr-only"}>{col.name}</span>
-                  {col?.allow_sort && (
-                    <div>
-                      <ChevronUpDownIcon className="h-3 w-4 ml-1" />
-                    </div>
+            <TableRow>
+              {filteredColumns.map((col, index) => (
+                <HeadCell
+                  key={index}
+                  onClick={handleSortClick(
+                    col.key ?? col.name,
+                    !!col?.allow_sort
                   )}
-                </button>
-              </HeadCell>
-            ))}
+                  className={`rounded-none cursor-pointer whitespace-nowrap ${
+                    activeSortColumn === col.key ? "bg-secondary" : "bg-white"
+                  }`}
+                >
+                  <button className="flex items-center">
+                    <span className={!!col.key ? "" : "sr-only"}>
+                      {col.name}
+                    </span>
+                    {col?.allow_sort && (
+                      <div>
+                        <ChevronUpDownIcon className="h-3 w-4 ml-1" />
+                      </div>
+                    )}
+                  </button>
+                </HeadCell>
+              ))}
+            </TableRow>
           </TableHead>
 
           <TableBody>
