@@ -123,9 +123,11 @@ const SuggestedProductInfoModal = ({
                   placement="top"
                   title={t("Gambling/Casino")}
                   color="#475467"
-                  overlayInnerStyle={{
-                    padding: "8px 12px",
-                    color: "#FFFFFF",
+                  styles={{
+                    body: {
+                      padding: "8px 12px",
+                      color: "#FFFFFF",
+                    },
                   }}
                 >
                   <DiceIcon
@@ -140,9 +142,11 @@ const SuggestedProductInfoModal = ({
                   placement="top"
                   title={t("CBD/Cannabis")}
                   color="#475467"
-                  overlayInnerStyle={{
-                    padding: "8px 12px",
-                    color: "#FFFFFF",
+                  styles={{
+                    body: {
+                      padding: "8px 12px",
+                      color: "#FFFFFF",
+                    },
                   }}
                 >
                   <CbdIcon
@@ -157,9 +161,11 @@ const SuggestedProductInfoModal = ({
                   placement="top"
                   title={t("Tobacco/Vape")}
                   color="#475467"
-                  overlayInnerStyle={{
-                    padding: "8px 12px",
-                    color: "#FFFFFF",
+                  styles={{
+                    body: {
+                      padding: "8px 12px",
+                      color: "#FFFFFF",
+                    },
                   }}
                 >
                   <TobaccoIcon
@@ -174,9 +180,11 @@ const SuggestedProductInfoModal = ({
                   placement="top"
                   title={t("Crypto/Forex")}
                   color="#475467"
-                  overlayInnerStyle={{
-                    padding: "8px 12px",
-                    color: "#FFFFFF",
+                  styles={{
+                    body: {
+                      padding: "8px 12px",
+                      color: "#FFFFFF",
+                    },
                   }}
                 >
                   <BtcIcon
@@ -191,9 +199,11 @@ const SuggestedProductInfoModal = ({
                   placement="top"
                   title={t("Adult/Dating")}
                   color="#475467"
-                  overlayInnerStyle={{
-                    padding: "8px 12px",
-                    color: "#FFFFFF",
+                  styles={{
+                    body: {
+                      padding: "8px 12px",
+                      color: "#FFFFFF",
+                    },
                   }}
                 >
                   <div>
@@ -440,9 +450,11 @@ const SuggestedProductInfoModal = ({
                     }
                     placement="bottomRight"
                     color="#475467"
-                    overlayInnerStyle={{
-                      padding: "8px 12px",
-                      color: "#FFFFFF",
+                    styles={{
+                      body: {
+                        padding: "8px 12px",
+                        color: "#FFFFFF",
+                      },
                     }}
                   >
                     <div className="text-14 font-bold cursor-pointer underline">

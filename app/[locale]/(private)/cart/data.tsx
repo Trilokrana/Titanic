@@ -322,9 +322,11 @@ export default function CartPage() {
                             }
                             placement="bottomRight"
                             color="#475467"
-                            overlayInnerStyle={{
-                              padding: "8px 12px",
-                              color: "#FFFFFF",
+                            styles={{
+                              body: {
+                                padding: "8px 12px",
+                                color: "#FFFFFF",
+                              },
                             }}
                           >
                             <Button

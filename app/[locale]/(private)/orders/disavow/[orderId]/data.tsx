@@ -194,7 +194,120 @@ export default function OrderDetailsPage() {
       return <PendingStepDotIcon />;
     }
   };
+  const tabItems = [
+    {
+      key: "1",
+      label: t("Overview"),
+      children: (
+        <div>
+          <div className="px-[32px] pb-[32px] pt-[16px]">
+            <div className="border border-[#EEF0F3] rounded-[8px]">
+              <div className="text-content p-[32px]">
+                <div className="mb-[20px] text-16 font-semibold">
+                  {t("Delivery")}
+                </div>
 
+                <div className="flex items-center gap-3">
+                  <CopyContentBox
+                    label={t("Disavow File")}
+                    value={
+                      order.FILE_LINK?.length ? `${order.ID}-DISAVOW.txt` : null
+                    }
+                  />
+                  {order.FILE_LINK && (
+                    <FileDownloadButton
+                      fileLink={order.FILE_LINK}
+                      fileName={`${order.ID}-DISAVOW.txt`}
+                    />
+                  )}
+                </div>
+                <div className="mt-[12px]">
+                  {t("How to use the Disavow File?")}{" "}
+                  <a
+                    className="text-primary"
+                    target="_blank"
+                    href={
+                      customer.LANGUAGE == "de"
+                        ? "https://api.linkbroker.de/storage/v1/object/public/public_files//Disavow%20Tool%20-%20Anleitung.pdf"
+                        : "https://api.linkbroker.de/storage/v1/object/public/public_files//%20Disavow%20Tool%20-%20Step%20by%20Step.pdf"
+                    }
+                  >
+                    {t("See here")}
+                  </a>
+                </div>
+              </div>
+
+              <div className="border-b border-secondary"></div>
+
+              <div className="p-[32px]">
+                <div className="mb-[14px] text-16 text-content font-semibold">
+                  {t("Information")}
+                </div>
+
+                {order.STATUS === "PLACED" ? (
+                  <div className="text-14">
+                    {t.rich("please customize your order now", {
+                      link: (chunks) => (
+                        <span
+                          className="font-semibold text-[#B54708] hover:opacity-70 cursor-pointer"
+                          onClick={toggleCustomizeOrderModal}
+                        >
+                          {chunks}
+                        </span>
+                      ),
+                    })}
+                  </div>
+                ) : (
+                  <div className="grid gap-[14px]">
+                    <CopyContentBox
+                      copyBtn
+                      label={t("Project")}
+                      value={order.DOMAIN}
+                    />
+                    {order.RD_LINK?.length ? (
+                      <div className="flex items-center gap-3">
+                        <CopyContentBox
+                          label={t("RD Domains")}
+                          value={
+                            order.RD_LINK?.length
+                              ? `${order.ID}-RD.${
+                                  order.RD_LINK?.split("/")
+                                    ?.find((i) => i?.includes(order.ID))
+                                    ?.split(".")[1] ?? "csv"
+                                }`
+                              : null
+                          }
+                        />
+                        <FileDownloadButton
+                          fileLink={order.RD_LINK}
+                          fileName={`${order.ID}-RD.${
+                            order.RD_LINK?.split("/")
+                              ?.find((i) => i?.includes(order.ID))
+                              ?.split(".")[1] ?? "csv"
+                          }`}
+                        />
+                      </div>
+                    ) : (
+                      <CopyContentBox
+                        copyBtn
+                        label={t("RD Domains")}
+                        value={order.RD_LINK ?? ""}
+                      />
+                    )}
+                    <CopyContentBox
+                      large
+                      label={t("Notes")}
+                      value={order.ADDITIONAL_INFORMATION}
+                    />
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+      ),
+    },
+  ];
   if (loading) {
     return (
       <div className="h-[80vh] w-full flex items-center justify-center">
@@ -226,116 +339,10 @@ export default function OrderDetailsPage() {
 
             <div className="border-b border-secondary"></div>
 
-            <CustomTabs tabBarStyle={{ padding: "0 32px", height: 70 }}>
-              <Tabs.TabPane key="1" tab={t("Overview")}>
-                <div>
-                  <div className="px-[32px] pb-[32px] pt-[16px]">
-                    <div className="border border-[#EEF0F3] rounded-[8px]">
-                      <div className="text-content p-[32px]">
-                        <div className="mb-[20px] text-16 font-semibold">
-                          {t("Delivery")}
-                        </div>
-
-                        <div className="flex items-center gap-3">
-                          <CopyContentBox
-                            label={t("Disavow File")}
-                            value={
-                              order.FILE_LINK?.length
-                                ? `${order.ID}-DISAVOW.txt`
-                                : null
-                            }
-                          />
-                          {order.FILE_LINK && (
-                            <FileDownloadButton
-                              fileLink={order.FILE_LINK}
-                              fileName={`${order.ID}-DISAVOW.txt`}
-                            />
-                          )}
-                        </div>
-                        <div className="mt-[12px]">
-                          {t("How to use the Disavow File?")}{" "}
-                          <a
-                            className="text-primary"
-                            target="_blank"
-                            href={
-                              customer.LANGUAGE == "de"
-                                ? "https://api.linkbroker.de/storage/v1/object/public/public_files//Disavow%20Tool%20-%20Anleitung.pdf"
-                                : "https://api.linkbroker.de/storage/v1/object/public/public_files//%20Disavow%20Tool%20-%20Step%20by%20Step.pdf"
-                            }
-                          >
-                            {t("See here")}
-                          </a>
-                        </div>
-                      </div>
-
-                      <div className="border-b border-secondary"></div>
-
-                      <div className="p-[32px]">
-                        <div className="mb-[14px] text-16 text-content font-semibold">
-                          {t("Information")}
-                        </div>
-
-                        {order.STATUS === "PLACED" ? (
-                          <div className="text-14">
-                            {t.rich("please customize your order now", {
-                              link: (chunks) => (
-                                <span
-                                  className="font-semibold text-[#B54708] hover:opacity-70 cursor-pointer"
-                                  onClick={toggleCustomizeOrderModal}
-                                >
-                                  {chunks}
-                                </span>
-                              )
-                            })}
-                          </div>
-                        ) : (
-                          <div className="grid gap-[14px]">
-                            <CopyContentBox
-                              copyBtn
-                              label={t("Project")}
-                              value={order.DOMAIN}
-                            />
-                            {order.RD_LINK?.length ? (
-                              <div className="flex items-center gap-3">
-                                <CopyContentBox
-                                  label={t("RD Domains")}
-                                  value={
-                                    order.RD_LINK?.length
-                                      ? `${order.ID}-RD.${order.RD_LINK?.split("/")
-                                        ?.find((i) => i?.includes(order.ID))
-                                        ?.split(".")[1] ?? "csv"
-                                      }`
-                                      : null
-                                  }
-                                />
-                                <FileDownloadButton
-                                  fileLink={order.RD_LINK}
-                                  fileName={`${order.ID}-RD.${order.RD_LINK?.split("/")
-                                      ?.find((i) => i?.includes(order.ID))
-                                      ?.split(".")[1] ?? "csv"
-                                    }`}
-                                />
-                              </div>
-                            ) : (
-                              <CopyContentBox
-                                copyBtn
-                                label={t("RD Domains")}
-                                value={order.RD_LINK ?? ""}
-                              />
-                            )}
-                            <CopyContentBox
-                              large
-                              label={t("Notes")}
-                              value={order.ADDITIONAL_INFORMATION}
-                            />
-                          </div>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </Tabs.TabPane>
-            </CustomTabs>
+            <CustomTabs
+              tabBarStyle={{ padding: "0 32px", height: 70 }}
+              items={tabItems}
+            />
           </div>
 
           <div className="col-span-1 flex flex-col gap-[28px]">
@@ -419,9 +426,11 @@ export default function OrderDetailsPage() {
                   </div>
                 }
                 color="#475467"
-                overlayInnerStyle={{
-                  padding: "8px 12px",
-                  color: "#FFFFFF",
+                styles={{
+                  body: {
+                    padding: "8px 12px",
+                    color: "#FFFFFF",
+                  },
                 }}
                 placement="left"
               >
@@ -510,5 +519,3 @@ const CopyContentBox = ({
     </div>
   );
 };
-
-
