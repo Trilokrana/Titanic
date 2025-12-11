@@ -206,49 +206,6 @@ export default function dashboard() {
             />
           </div>
 
-          {/* <div className="col-span-8 pb-[20px] bg-white rounded-[8px]">
-          <div className="py-5 px-6 text-16 font-semibold text-dark1">
-            Hey {customer?.FNAME}, {t("Welcome to Linkbroker!")}
-          </div>
-          <hr className="w-full border-gray-100" />
-          <div className="py-5 pt-8 px-6">
-            <div className="pl-4 text-[15px] leading-24 text-content">
-              <ul className="list-disc">
-                <li className="pb-5">{t("Paragraph 1")}</li>
-                <li>{t("Paragraph 2")}</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <div className="col-span-4 bg-white rounded-[8px] relative">
-          <div className="py-5 px-6 text-16 font-semibold text-content">
-            {t("Do you have any questions?")}
-          </div>
-          <hr className="w-full border-gray-100" />
-          <div className="py-5 px-6">
-            <div className="z-[2] absolute text-[15px] leading-24 text-content">
-              <div className="max-w-[180px]">
-                {t("happy to find you the best backlinks")}
-              </div>
-              <Button
-                id="launch-chat"
-                type="primary"
-                $color="#369F17"
-                className="mt-5 w-[160px] h-[36px] text-14 font-semibold"
-              >
-                {t("Chat now!")}
-              </Button>
-            </div>
-
-            <img
-              src="/assets/png/man-image.png"
-              alt="man-smiling"
-              className="w-[45%] max-h-full z-0 absolute bottom-0 right-0"
-            />
-          </div>
-        </div> */}
-
           <div className="col-span-12 bg-white min-h-[50px] px-[16px] py-[8px] rounded-[6px] flex items-center">
             <StyledSegmented
               options={TabsList.map((i) => ({

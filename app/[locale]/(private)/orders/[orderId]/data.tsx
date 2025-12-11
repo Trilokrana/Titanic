@@ -2,7 +2,6 @@
 import Button from "@/components/Customized/Button";
 import FormButton from "@/components/Customized/FormButton";
 import Ratings from "@/components/Customized/Ratings";
-import CustomTooltip from "@/components/Customized/Tooltip";
 import {
   CancelledStepDotIcon,
   CheckMarkIcon,
@@ -54,6 +53,7 @@ import { useParams, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import styled from "styled-components";
 import { useRouter } from "@/i18n/routing";
+import CommunityMentionsOrderCustomizeModal from "@/components/Modals/OrderFlow/CommunityMentionsOrderCustomizeModal";
 
 const isDateAfterApril11_2024 = (dateStr: string): boolean =>
   moment(dateStr).isAfter(moment("2024-04-11 23:59:59"));
@@ -456,6 +456,14 @@ export default function OrderDetailsPage() {
             onClose={toggleCustomizeOrderModal}
             onCustomizeComplete={handleCustomizeOrderComplete}
           />
+        ) : order.IS_COMMUNITY_MENTIONS ? (
+          <CommunityMentionsOrderCustomizeModal
+            // show={true}
+            show={customizeModalVisible}
+            order={order}
+            onClose={toggleCustomizeOrderModal}
+            onCustomizeComplete={handleCustomizeOrderComplete}
+          />
         ) : (
           <CustomizeOrderModal
             show={customizeModalVisible}
@@ -497,7 +505,9 @@ export default function OrderDetailsPage() {
             <div className="border-b border-secondary"></div>
 
             <CustomTabs tabBarStyle={{ padding: "0 32px", height: 70 }}>
-              {!order.IS_LINK_PACKAGE && !order.IS_FORENLINK ? (
+              {!order.IS_LINK_PACKAGE &&
+              !order.IS_FORENLINK &&
+              !order.IS_COMMUNITY_MENTIONS ? (
                 <Tabs.TabPane key="1" tab={t("Overview")}>
                   <div>
                     {/* Leave a review */}
@@ -572,7 +582,7 @@ export default function OrderDetailsPage() {
                                         placeholder={t(
                                           "Let us know how satisfied you were with your order here."
                                         )}
-                                        className="min-h-11 px-3.5 w-full rounded-lg border border-secondary text-[15px] text-gray-500 focus:border-gray-500 shadow-[0_1px_1px_0px_rgba(16,24,40,0.1)]"
+                                        className="min-h-11 px-4 w-full rounded-lg border border-secondary text-[15px] text-gray-500 focus:border-gray-500 shadow-[0_1px_1px_0px_rgba(16,24,40,0.1)]"
                                       />
                                       <div className="flex justify-end items-center gap-5 absolute bottom-3 right-2">
                                         {/* <FaceSmileIcon /> */}
@@ -615,13 +625,13 @@ export default function OrderDetailsPage() {
 
                     {/* Review feedback */}
                     {visibleBanner === "ORDER_RATED" && (
-                      <div className="px-[32px] pb-[16px] pt-[16px]">
-                        <div className="border border-[#6CE9A6] rounded-[8px] px-[16px] pb-[16px] flex gap-4">
-                          <div className="mt-[20px]">
+                      <div className="px-8 pb-4 pt-4">
+                        <div className="border border-[#6CE9A6] rounded-lg px-4 pb-4 flex gap-4">
+                          <div className="mt-5">
                             <FeaturedIconCorrect />
                           </div>
                           <div className="flex-1">
-                            <div className="mt-[20px]">
+                            <div className="mt-5">
                               <p className="text-[15px] leading-20 text-gray-700 font-semibold">
                                 {t(
                                   "Thank you very much for your review! It's great that you took the time to provide feedback."
@@ -668,7 +678,7 @@ export default function OrderDetailsPage() {
                       />
                     )}
 
-                    <div className="px-[32px] pb-[32px] pt-[16px]">
+                    <div className="px-8 pb-8 pt-4">
                       <Show IF={order.COMMON_STATUS === "CANCELLED"}>
                         <OrderCancelReason
                           cancelReason={order?.CANCEL_REASON ?? null}
@@ -676,9 +686,9 @@ export default function OrderDetailsPage() {
                         />
                       </Show>
 
-                      <div className="border border-[#EEF0F3] rounded-[8px] mt-[20px]">
-                        <div className="text-content p-[32px]">
-                          <div className="mb-[20px] text-16 font-semibold">
+                      <div className="border border-[#EEF0F3] rounded-lg mt-5">
+                        <div className="text-content p-8">
+                          <div className="mb-5 text-16 font-semibold">
                             {t("Delivery")}
                           </div>
 
@@ -693,8 +703,8 @@ export default function OrderDetailsPage() {
 
                         <div className="border-b border-secondary"></div>
 
-                        <div className="p-[32px]">
-                          <div className="mb-[14px] text-16 text-content font-semibold">
+                        <div className="p-8">
+                          <div className="mb-3.5 text-16 text-content font-semibold">
                             {t("Information")}
                           </div>
 
@@ -712,7 +722,7 @@ export default function OrderDetailsPage() {
                               })}
                             </div>
                           ) : (
-                            <div className="grid gap-[14px]">
+                            <div className="grid gap-3.5">
                               <CopyContentBox
                                 copyBtn
                                 label={t("Project")}
@@ -894,7 +904,9 @@ export default function OrderDetailsPage() {
                                       label={`${index + 1}. ${
                                         order.IS_LINK_PACKAGE
                                           ? "Backlink"
-                                          : "Forumlink"
+                                          : order.IS_COMMUNITY_MENTIONS
+                                            ? "Comm. Mentions"
+                                            : "Forumlink"
                                       }`}
                                       value={item.ORDER_BACKLINK}
                                     />
@@ -909,15 +921,49 @@ export default function OrderDetailsPage() {
                                   />
                                   <CopyContentBox
                                     copyBtn
-                                    label={t("Anchor")}
+                                    label={
+                                      order?.IS_COMMUNITY_MENTIONS
+                                        ? t("Brand name")
+                                        : t("Anchor")
+                                    }
                                     value={item.ANCHOR_TEXT}
                                   />
-                                  {!order.IS_FORENLINK && (
+
+                                  <Show IF={order.IS_COMMUNITY_MENTIONS}>
+                                    <>
+                                      <CopyContentBox
+                                        copyBtn
+                                        label={t("USPs / Key Messages")}
+                                        value={item.KEY_MESSAGES}
+                                      />
+
+                                      {/* <CopyContentBox
+                                        copyBtn
+                                        label={t("Topic")}
+                                        value={item.ARTICLE_HEADLINE}
+                                      /> */}
+                                    </>
+                                  </Show>
+
+                                  <Show
+                                    IF={
+                                      !order.IS_COMMUNITY_MENTIONS &&
+                                      !order.IS_FORENLINK
+                                    }
+                                  >
                                     <CopyContentBox
                                       label={t("Notes")}
                                       value={item.ADDITIONAL_INFORMATION}
                                     />
-                                  )}
+                                  </Show>
+
+                                  {/* {!order.IS_FORENLINK &&
+                                    !order.IS_COMMUNITY_MENTIONS && (
+                                      <CopyContentBox
+                                        label={t("Notes")}
+                                        value={item.ADDITIONAL_INFORMATION}
+                                      />
+                                    )} */}
                                 </div>
                               </Collapse.Panel>
                             ))}
@@ -998,7 +1044,7 @@ export default function OrderDetailsPage() {
                   <span className="text-24 font-bold">
                     {addCurrency(
                       formatNumber(
-                        order?.PRICE + order.EXTRAS_PRICE,
+                        Number(order?.PRICE) + Number(order?.EXTRAS_PRICE),
                         lang,
                         true
                       ),
