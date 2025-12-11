@@ -58,7 +58,6 @@ export default function AdminConfigsPage() {
 
   return (
     <>
-
       <div className="text-content text-22 xl:text-24 font-medium leading-[38px]">
         {t("title")}
       </div>
@@ -79,4 +78,3 @@ export default function AdminConfigsPage() {
     </>
   );
 }
-

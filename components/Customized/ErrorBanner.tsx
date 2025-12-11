@@ -1,37 +1,43 @@
-"use client"
-import Axios from "@/utils/axios"
-import { Alert } from "antd"
+"use client";
+import Axios from "@/utils/axios";
+import { Alert } from "antd";
 import { cn } from "@/utils/cn";
-import { useTranslations } from "next-intl"
-import { Inter } from "next/font/google"
-import { useEffect, useState } from "react"
-import Marquee from "react-fast-marquee"
+import { useTranslations } from "next-intl";
+import { Inter } from "next/font/google";
+import { useEffect, useState } from "react";
+import Marquee from "react-fast-marquee";
 
-const inter = Inter({ subsets: ["latin"] })
+const inter = Inter({ subsets: ["latin"] });
 
-export default function ErrorBanner({ containerProps = {} }: { containerProps?: any }) {
-  const t = useTranslations("Dashboard")
-  const [loading, setLoading] = useState(true)
-  const [showError, setShowError] = useState(false)
+export default function ErrorBanner({
+  containerProps = {},
+}: {
+  containerProps?: any;
+}) {
+  const t = useTranslations("Dashboard");
+  const [loading, setLoading] = useState(true);
+  const [showError, setShowError] = useState(false);
 
   const checkError = async () => {
-    const resp = await Axios.get("/api/configs/show-error").then((res) => res.data)
+    const resp = await Axios.get("/api/configs/show-error").then(
+      (res) => res.data
+    );
 
     if (resp?.data?.length) {
-      setShowError(resp?.data?.[0]?.BOOL_VALUE)
+      setShowError(resp?.data?.[0]?.BOOL_VALUE);
     }
 
-    setLoading(false)
-  }
+    setLoading(false);
+  };
 
   useEffect(() => {
     if (loading) {
-      checkError()
+      checkError();
     }
-  }, [loading])
+  }, [loading]);
 
   if (!showError) {
-    return null
+    return null;
   }
 
   return (
@@ -44,12 +50,29 @@ export default function ErrorBanner({ containerProps = {} }: { containerProps?: 
             height={38}
             viewBox="0 0 38 38"
             fill="none"
-            xmlns="http://www.w3.org/2000/svg">
+            xmlns="http://www.w3.org/2000/svg"
+          >
             <g opacity="0.3">
-              <rect x={6} y={6} width={26} height={26} rx={13} stroke="#DC6803" strokeWidth={2} />
+              <rect
+                x={6}
+                y={6}
+                width={26}
+                height={26}
+                rx={13}
+                stroke="#DC6803"
+                strokeWidth={2}
+              />
             </g>
             <g opacity="0.1">
-              <rect x={1} y={1} width={36} height={36} rx={18} stroke="#DC6803" strokeWidth={2} />
+              <rect
+                x={1}
+                y={1}
+                width={36}
+                height={36}
+                rx={18}
+                stroke="#DC6803"
+                strokeWidth={2}
+              />
             </g>
             <g clipPath="url(#clip0_3939_4456)">
               <path
@@ -62,7 +85,12 @@ export default function ErrorBanner({ containerProps = {} }: { containerProps?: 
             </g>
             <defs>
               <clipPath id="clip0_3939_4456">
-                <rect width={20} height={20} fill="white" transform="translate(9 9)" />
+                <rect
+                  width={20}
+                  height={20}
+                  fill="white"
+                  transform="translate(9 9)"
+                />
               </clipPath>
             </defs>
           </svg>
@@ -74,18 +102,14 @@ export default function ErrorBanner({ containerProps = {} }: { containerProps?: 
               <span className="mr-1 ml-10 font-semibold text-[#B54708]">
                 {t("Technical problems reported")}
               </span>{" "}
-              <span className="text-[#DC6803]">
-                {t("The user experience may be affected at the moment We are on it")}
-              </span>
+              <span className="text-[#DC6803]">{t("Error Message")}</span>
             </Marquee>
           ) : (
             <div className="whitespace-nowrap">
               <span className="mr-1 font-bold text-[#B54708]">
                 {t("Technical problems reported")}
               </span>{" "}
-              <span className="text-[#DC6803]">
-                {t("The user experience may be affected at the moment We are on it")}
-              </span>
+              <span className="text-[#DC6803]">{t("Error Message")}</span>
             </div>
           )
         }
@@ -93,5 +117,5 @@ export default function ErrorBanner({ containerProps = {} }: { containerProps?: 
         closable
       />
     </div>
-  )
+  );
 }

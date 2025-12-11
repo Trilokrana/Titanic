@@ -70,9 +70,7 @@ export default function ClearLinkProfileModal({
         <hr className="border-secondary mt-6 h-[1px]" />
 
         <div className="mt-5 text-[15px] leading-20 font-normal text-gray-700">
-          {t(
-            "Are you sure you want to delete the whole link profile? This action cannot be undone!"
-          )}
+          {t("Delete link profile confirm")}
         </div>
 
         <hr className="border-secondary mt-5 mb-10 h-[1px]" />

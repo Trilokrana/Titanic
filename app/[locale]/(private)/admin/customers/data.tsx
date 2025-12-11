@@ -42,7 +42,7 @@ export default function AdminCustomersPage() {
   const [createCustomer, setCreateCustomer] = useState(false);
 
   const [selectedCustomer, setSelectedCustomer] = useState<ICustomer>(
-    {} as ICustomer,
+    {} as ICustomer
   );
 
   const [search, setSearch] = useState("");
@@ -136,7 +136,7 @@ export default function AdminCustomersPage() {
         internalUser.PERMISSIONS?.includes("CUSTOMERS-ALL-view")
           ? "/api/admin/customer/get-customers"
           : "/api/admin/customer/get-customers-mini",
-        dataToSend,
+        dataToSend
       );
 
       setCount(res.data.count ?? 0);
@@ -221,7 +221,7 @@ export default function AdminCustomersPage() {
           <IUProtected permissions={["CUSTOMERS-ALL-manage"]}>
             <Button
               icon={<SyncOutlined className="stroke-content w-5" />}
-              className="h-[40px] !text-content border-content opacity-60 hover:opacity-100"
+              className="!h-[40px] !text-content !border-content !opacity-60 !hover:opacity-100"
               onClick={toggleSyncStripeCustomer}
             >
               {t("syncStripeCustomer")}
@@ -230,7 +230,7 @@ export default function AdminCustomersPage() {
           <IUProtected permissions={["CUSTOMERS-ALL-create_customer"]}>
             <Button
               icon={<UserAddOutlined className="stroke-content w-5" />}
-              className="h-[40px] !text-content border-content opacity-60 hover:opacity-100"
+              className="!h-[40px] !text-content !border-content !opacity-60 !hover:opacity-100"
               onClick={toggleCreateCustomer}
             >
               {t("createUser")}

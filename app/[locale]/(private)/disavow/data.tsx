@@ -111,7 +111,6 @@ export default function linkpakete() {
   //     </div>
   //   );
   // }
-  console.log("data", data);
 
   return (
     <>
@@ -242,7 +241,7 @@ export default function linkpakete() {
               >
                 {t("Buy now!")}
               </Button>
-              <Button
+              {/* <Button
                 block
                 type={isInCart(data) ? "text" : "default"}
                 size="large"
@@ -290,7 +289,57 @@ export default function linkpakete() {
                 ) : (
                   <>{t("Add To Cart")}</>
                 )}
-              </Button>
+              </Button> */}
+              {isInCart(data) ? (
+                // 1. IF IN CART: Render a DIV (not a button) to hold the controls
+                <div
+                  className={clsx(
+                    "!h-[44px] !px-[18px] !rounded-[8px] text-14 !font-semibold !shadow-none !border-0 mt-[14px] text-primary",
+                    "!bg-[#fff] !cursor-default flex items-center justify-center"
+                  )}
+                >
+                  <Button
+                    type="text"
+                    onClick={() => handleProductRemove(data.ID)}
+                    className="flex items-center justify-center"
+                  >
+                    <MinusIcon className="h-5 w-5" />
+                  </Button>
+
+                  <span
+                    style={{
+                      margin: "0 8px",
+                      minWidth: "2rem",
+                      textAlign: "center",
+                    }}
+                  >
+                    {
+                      cart.ITEMS?.filter((i) => i.OT_PRODUCT_ID == data.ID)
+                        ?.length
+                    }
+                  </span>
+
+                  <Button
+                    type="text"
+                    onClick={() => handleProductAdd(data.ID)}
+                    className="flex items-center justify-center"
+                  >
+                    <PlusIcon className="h-5 w-5" />
+                  </Button>
+                </div>
+              ) : (
+                // 2. IF NOT IN CART: Render the "Add to Cart" Button
+                <Button
+                  block
+                  type="default"
+                  size="large"
+                  $color="#fff"
+                  className="!h-[44px] !px-[18px] !rounded-[8px] text-14 !font-semibold !shadow-none !border-0 mt-[14px] text-primary"
+                  onClick={() => handleProductAdd(data.ID)}
+                >
+                  {t("Add To Cart")}
+                </Button>
+              )}
             </div>
           </div>
         </div>

@@ -403,6 +403,7 @@ function AppWrapper({ children }: { children: React.ReactNode }) {
   };
 
   const fetchCart = async () => {
+    if (!customer?.ID) return;
     try {
       const res = await Axios.get("/api/v2/cart/get");
       // console.log("fetchCart res:", res);

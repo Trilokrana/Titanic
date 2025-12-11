@@ -28,7 +28,7 @@ export default function FormButton({
       )}
     >
       {loading ? (
-        <Spinner className="h-[16px] w-[16px] mr-3 -mt-[3px] text-gray-200 fill-white" />
+        <Spinner className="h-[16px] w-[16px] mr-3 -mt-[3px] !text-white fill-primary/70" />
       ) : null}
       <span>{children}</span>
     </button>

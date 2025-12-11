@@ -73,15 +73,15 @@ export default function AdminSwitchAccountPage() {
       <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
         <Card
           className={clsx(
-            "transition-all duration-200 border-2 rounded-xl p-5 cursor-pointer hover:shadow-md",
+            "transition-all duration-200 !border-2 rounded-xl !p-5 cursor-pointer !hover:shadow-md",
             activeMode === "INTERNAL"
-              ? "border-blue-500 bg-blue-50"
-              : "border-gray-200"
+              ? "!border-blue-500 !bg-blue-50"
+              : "!border-gray-200"
           )}
           onClick={() => handleSwitch("INTERNAL")}
         >
           <div className="flex items-center gap-4">
-            <UserSwitchOutlined className="text-3xl text-primary" />
+            <UserSwitchOutlined className="text-3xl !text-primary" />
             <div>
               <div className="text-lg font-semibold">
                 {t("internalAccountTitle")}
@@ -91,22 +91,22 @@ export default function AdminSwitchAccountPage() {
               </div>
             </div>
             {activeMode === "INTERNAL" && (
-              <CheckCircleIcon className="w-6 h-6 text-primary ml-auto" />
+              <CheckCircleIcon className="w-6 h-6 !text-primary ml-auto" />
             )}
           </div>
         </Card>
 
         <Card
           className={clsx(
-            "transition-all duration-200 border-2 rounded-xl p-5 cursor-pointer hover:shadow-md",
+            "transition-all duration-200 !border-2 rounded-xl !p-5 cursor-pointer !hover:shadow-md",
             activeMode === "CLIENT"
-              ? "border-green-500 bg-green-50"
-              : "border-gray-200"
+              ? "!border-green-500 !bg-green-50"
+              : "!border-gray-200"
           )}
           onClick={() => handleSwitch("CLIENT")}
         >
           <div className="flex items-center gap-4">
-            <UserSwitchOutlined className="text-3xl text-green-600" />
+            <UserSwitchOutlined className="text-3xl !text-green-600" />
             <div className="flex-1">
               <div className="text-lg font-semibold">
                 {t("clientAccountTitle")}
@@ -125,7 +125,7 @@ export default function AdminSwitchAccountPage() {
               )}
             </div>
             {activeMode === "CLIENT" && (
-              <CheckCircleIcon className="w-6 h-6 text-green-600" />
+              <CheckCircleIcon className="w-6 h-6 !text-green-600" />
             )}
           </div>
 

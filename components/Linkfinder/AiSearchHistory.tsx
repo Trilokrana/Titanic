@@ -22,40 +22,40 @@ import LinkfinderGuide from "./LinkfinderGuide";
 
 const inter = Inter({ subsets: ["latin"] });
 
-const ProjectSelect = styled(Select)<{ darkMode: boolean; focused: boolean }>`
+const ProjectSelect = styled(Select)<{ $darkMode: boolean; $focused: boolean }>`
   input {
     box-shadow: unset !important;
   }
 
   & .ant-select-selector {
     background: transparent !important;
-    border: ${({ focused, darkMode }: any) =>
-      focused
-        ? darkMode
+    border: ${({ $focused, $darkMode }: any) =>
+      $focused
+        ? $darkMode
           ? "1.5px solid #e1ff00 !important"
           : "1.5px solid #3D50EA !important"
-        : darkMode
+        : $darkMode
           ? "1.5px solid #FFFFFF1A !important"
           : "1.5px solid #E5E7EB !important"};
   }
 `;
 
-const SearchInput = styled(Input)<{ darkMode: boolean }>`
+const SearchInput = styled(Input)<{ $darkMode: boolean }>`
   .ant-input-prefix {
     margin-right: 8px;
   }
 `;
 
-const HistoryTable = styled.table<{ darkMode: boolean }>`
+const HistoryTable = styled.table<{ $darkMode: boolean }>`
   th {
     font-weight: 500 !important;
   }
 
   th {
-    border-top: ${({ darkMode }: any) =>
-      darkMode ? "1px solid #FFFFFF1A" : "1px solid #E5E7EB"};
-    border-bottom: ${({ darkMode }: any) =>
-      darkMode ? "1px solid #FFFFFF1A" : "1px solid #E5E7EB"};
+    border-top: ${({ $darkMode }: any) =>
+      $darkMode ? "1px solid #FFFFFF1A" : "1px solid #E5E7EB"};
+    border-bottom: ${({ $darkMode }: any) =>
+      $darkMode ? "1px solid #FFFFFF1A" : "1px solid #E5E7EB"};
   }
 `;
 
@@ -181,7 +181,7 @@ export default function AiSearchHistory() {
 
         <div className="flex gap-4 items-center">
           <SearchInput
-            darkMode={darkMode}
+            $darkMode={darkMode}
             variant="filled"
             prefix={<SearchIcon />}
             placeholder={t("SEARCH_BY_KEYWORD_PLACEHOLDER")}
@@ -200,12 +200,16 @@ export default function AiSearchHistory() {
           />
 
           <ProjectSelect
-            darkMode={darkMode}
-            focused={projectFilterFocused}
+            $darkMode={darkMode}
+            $focused={projectFilterFocused}
             allowClear
             mode="multiple"
             className="w-[250px] h-[44px] !bg-transparent"
-            popupClassName="linkfinder-dropdown"
+            classNames={{
+              popup: {
+                root: "linkfinder-dropdown",
+              },
+            }}
             placeholder={
               <div className="flex gap-2 items-center">
                 <SearchIcon className="w-3.5 stroke-current stroke-2" />
@@ -236,7 +240,7 @@ export default function AiSearchHistory() {
       </div>
 
       <HistoryTable
-        darkMode={darkMode}
+        $darkMode={darkMode}
         className="table-auto w-full text-content dark:text-[#CECFD2]"
       >
         <colgroup>
