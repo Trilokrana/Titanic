@@ -20,13 +20,6 @@ import FormButton from "../../Customized/FormButton";
 import { getFirstAccessiblePage } from "@/hooks/admin-sidebar";
 import Axios from "@/utils/axios";
 import { usePathname, useRouter } from "@/i18n/routing";
-import { useTransition } from "react";
-
-// Language Menu UI Items
-const items: MenuProps["items"] = [
-  { key: "en", label: "English" },
-  { key: "de", label: "Deutsch" },
-];
 
 export default function SignIn() {
   const t = useTranslations("SignIn");
@@ -75,7 +68,7 @@ export default function SignIn() {
       if (user?.user_metadata?.internal_account === true) {
         // Audit log
         await Axios.post("/api/admin/audits/log/login").catch((err: any) =>
-          console.log(err),
+          console.log(err)
         );
 
         let intUserResp = await Axios.post("/api/admin/internal-user/get");
@@ -88,10 +81,14 @@ export default function SignIn() {
             const { data } = await Axios.get("/api/mfa/check");
             const trusted = data?.trusted;
             if (trusted) {
-              let _page = intUserResp.data?.PERMISSIONS
-                ? getFirstAccessiblePage(intUserResp.data.PERMISSIONS)
-                : "/admin/dashboard";
-              return router.push(_page);
+              if (intUserResp.data?.ACTIVE_MODE === "INTERNAL") {
+                let _page = intUserResp.data?.PERMISSIONS
+                  ? getFirstAccessiblePage(intUserResp.data.PERMISSIONS)
+                  : "/admin/dashboard";
+                return router.push(_page);
+              }
+              router.push("/dashboard");
+              return;
             }
           }
         }

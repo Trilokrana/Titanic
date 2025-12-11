@@ -285,7 +285,7 @@ export default function ProductsTable({
     max: number | null;
   }>({ min: null, max: null });
   const [statFilters, setStatFilters] = useState<IStateRange[]>(
-    getInitialStatFilters(),
+    getInitialStatFilters()
   );
   const normalizeTypeFilter = (value: any) => {
     if (Array.isArray(value)) {
@@ -334,7 +334,7 @@ export default function ProductsTable({
 
   const filterAndOrderColumns = (
     allColumns: any[],
-    columnsConfig: IEditColumn[],
+    columnsConfig: IEditColumn[]
   ) => {
     // Create a mapping of keys from columnsConfig to their order
     const orderMap = columnsConfig.reduce((acc, config, index) => {
@@ -356,10 +356,10 @@ export default function ProductsTable({
 
     // Find the indices of the objects with dataIndex "EXPLICIT_SUBJECTS_TEMP" and "PRICE"
     const explicitIndex = sortedColumns.findIndex(
-      (col) => col.dataIndex === "EXPLICIT_SUBJECTS_TEMP",
+      (col) => col.dataIndex === "EXPLICIT_SUBJECTS_TEMP"
     );
     const priceIndex = sortedColumns.findIndex(
-      (col) => col.dataIndex === "PRICE",
+      (col) => col.dataIndex === "PRICE"
     );
 
     // Swap if both indices are valid
@@ -381,7 +381,7 @@ export default function ProductsTable({
 
     let isFavorite =
       customer?.PROJECT_FAVORITES?.find(
-        (i) => i.PROJECT === project,
+        (i) => i.PROJECT === project
       )?.PRODUCTS?.includes(product) ?? false;
 
     let dataToSend = {
@@ -470,7 +470,7 @@ export default function ProductsTable({
   const handleTableChange = (
     pagination: TablePaginationConfig,
     _filters: any,
-    sorter: SorterResult<any>,
+    sorter: SorterResult<any>
   ) => {
     if (
       pagination?.current !== page.current &&
@@ -576,7 +576,7 @@ export default function ProductsTable({
 
   const handleSetDisplayMinValue = (
     index: number,
-    value: string | number | null,
+    value: string | number | null
   ) => {
     setStatFilters((curr) => {
       curr[index]["displayMinVal"] = value;
@@ -586,7 +586,7 @@ export default function ProductsTable({
 
   const handleSetDisplayMaxValue = (
     index: number,
-    value: string | number | null,
+    value: string | number | null
   ) => {
     setStatFilters((curr) => {
       curr[index]["displayMaxVal"] = value;
@@ -631,7 +631,7 @@ export default function ProductsTable({
       // console.log({response})
       if (error) {
         throw new Error(
-          error.message || "An error occurred while fetching data.",
+          error.message || "An error occurred while fetching data."
         );
       }
 
@@ -640,7 +640,7 @@ export default function ProductsTable({
     } catch (err: any) {
       console.error("Error fetching products:", err);
       message.error(
-        err?.message || "Failed to fetch products. Please try again.",
+        err?.message || "Failed to fetch products. Please try again."
       );
     } finally {
       setLoading(false);
@@ -904,7 +904,7 @@ export default function ProductsTable({
                   "!shadow-none !outline-none border-0 !h-[40px] min-w-[40px] text-[#475467]",
                   {
                     "!bg-[#369F1719]": showFavorites,
-                  },
+                  }
                 )}
                 icon={
                   <>
@@ -942,7 +942,7 @@ export default function ProductsTable({
           </div>
           <div
             className={cn(
-              "!font-medium flex items-center justify-end gap-x-[8px] gap-y-[12px] flex-wrap",
+              "!font-medium flex items-center justify-end gap-x-[8px] gap-y-[12px] flex-wrap"
             )}
           >
             <CustomSelect
@@ -1317,7 +1317,7 @@ export default function ProductsTable({
                     <Button
                       variant="filled"
                       className={cn(
-                        "group border h-[40px] w-[130px] text-14 border-[#3D50EA] text-[#3D50EA] hover:!bg-[#3D50EA] hover:!text-white",
+                        "group border h-[40px] w-[130px] text-14 border-[#3D50EA] text-[#3D50EA] hover:!bg-[#3D50EA] hover:!text-white"
                       )}
                       onClick={() => {
                         page.current = 1;
@@ -1347,7 +1347,7 @@ export default function ProductsTable({
           scroll={{ x: "max-content" }}
           rowClassName={(row: any) =>
             expandedKeys.includes(
-              section.startsWith("PR_") ? row.PR_ID : row.ID,
+              section.startsWith("PR_") ? row.PR_ID : row.ID
             )
               ? "expanded-row"
               : ""
@@ -1445,7 +1445,7 @@ export default function ProductsTable({
                             <Show
                               IF={
                                 moment(record.CREATED_AT).isAfter(
-                                  moment().subtract(21, "days"),
+                                  moment().subtract(21, "days")
                                 ) || section === "NEW"
                               }
                             >
@@ -1533,7 +1533,7 @@ export default function ProductsTable({
                             >
                               <Tag
                                 color="blue"
-                                className="!rounded-xl !h-[18px] flex items-center justify-center"
+                                className="!rounded-xl !h-[18px] flex items-center justify-center leading-4.5!"
                               >
                                 +{record.NEW_TAGS?.split(",").length}
                               </Tag>
@@ -1554,7 +1554,7 @@ export default function ProductsTable({
                             <CopyIcon2 className="stroke-[#475467BF] h-[18px] w-[18px] " />
                           }
                           className={cn(
-                            "hover-icon-75 border-0 !h-[38px] !w-[38px] !p-0  hover:!bg-white ",
+                            "hover-icon-75 border-0 !h-[38px] !w-[38px] !p-0  hover:!bg-white "
                           )}
                           onClick={(e) => {
                             e?.stopPropagation();
@@ -1569,7 +1569,7 @@ export default function ProductsTable({
                           target="_blank"
                           href={`https://${record?.DOMAIN}`}
                           className={cn(
-                            "hover-icon-75 border-0 !h-[38px] !w-[38px] !p-0  hover:!bg-white ",
+                            "hover-icon-75 border-0 !h-[38px] !w-[38px] !p-0  hover:!bg-white "
                           )}
                           onClick={(e) => {
                             e?.stopPropagation();
@@ -1611,7 +1611,7 @@ export default function ProductsTable({
                     <img
                       className="h-[16px] min-w-[22px] w-[22px] rounded-[2.5px] shadow-[0px_2px_3px_0px rgba(0,0,0,0.10)]"
                       src={`/assets/svg/flags-icons/${Countries?.find(
-                        (i) => i.country_name === value,
+                        (i) => i.country_name === value
                       )?.country_code?.toLowerCase()}.svg`}
                     />
                   ) : (
@@ -2049,14 +2049,14 @@ export default function ProductsTable({
                           <AdultIcon
                             stroke={
                               !!!EXPLICIT_SUBJECTS?.some((subject: string) =>
-                                ["EROTIC", "Adult/Dating"].includes(subject),
+                                ["EROTIC", "Adult/Dating"].includes(subject)
                               )
                                 ? "#C5CBD4"
                                 : "#475467"
                             }
                             fill={
                               !!!EXPLICIT_SUBJECTS?.some((subject: string) =>
-                                ["EROTIC", "Adult/Dating"].includes(subject),
+                                ["EROTIC", "Adult/Dating"].includes(subject)
                               )
                                 ? "#C5CBD4"
                                 : "#475467"
@@ -2290,9 +2290,9 @@ export default function ProductsTable({
                         Math.round(
                           section === "EXPLICIT_DEALS"
                             ? record.EXPLICIT_SALE
-                            : record.SALE,
+                            : record.SALE
                         ),
-                        lang,
+                        lang
                       )}
                       %
                     </div>
@@ -2329,7 +2329,7 @@ export default function ProductsTable({
                               "border-0 h-[38px] min-w-[38px] text-[#475467] relative group",
                               {
                                 "!bg-[#369F1719]": isFav,
-                              },
+                              }
                             )}
                             icon={
                               <>
@@ -2352,7 +2352,7 @@ export default function ProductsTable({
                         customer.PROJECT_FAVORITES?.findIndex(
                           (i) =>
                             i.PROJECT === project &&
-                            i.PRODUCTS.includes(record.DOMAIN),
+                            i.PRODUCTS.includes(record.DOMAIN)
                         ) > -1
                       }
                     >
@@ -2380,7 +2380,7 @@ export default function ProductsTable({
                         customer.PROJECT_FAVORITES?.findIndex(
                           (i) =>
                             i.PROJECT === project &&
-                            i.PRODUCTS.includes(record.DOMAIN),
+                            i.PRODUCTS.includes(record.DOMAIN)
                         ) === -1
                       }
                     >
@@ -2452,7 +2452,7 @@ export default function ProductsTable({
                 ),
               },
             ],
-            columns,
+            columns
           )}
         />
       </div>
