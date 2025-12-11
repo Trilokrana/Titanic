@@ -38,7 +38,7 @@ import {
 } from "antd";
 import { IStateRange } from "@/types/filter";
 import { Link } from "@/i18n/routing";
-import { useSearchParams } from "next/navigation";
+import { useParams, useSearchParams } from "next/navigation";
 import { useTheme } from "@/components/theme-provider";
 import Categories from "@/data/categories";
 import LinkfinderPresetModal from "../Modals/Others/LinkfinderPresetModal";
@@ -177,8 +177,10 @@ const AiResultTableView = ({
   const t = useTranslations("global");
   const lang = useLocale();
   const { darkMode } = useTheme();
-  const searchParams = useSearchParams();
-  const searchId = searchParams.get("searchId");
+  // const searchParams = useSearchParams();
+  // const searchId = searchParams.get("searchId");
+  const params = useParams();
+  const searchId = params.searchId;
 
   const [showPresetModal, setShowPresetModal] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -480,6 +482,7 @@ const AiResultTableView = ({
       return [...curr];
     });
   };
+  console.log("searchId", searchId);
 
   useEffect(() => {
     pageRef.current = 1;
