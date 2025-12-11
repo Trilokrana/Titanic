@@ -589,7 +589,7 @@ export default function LinkfinderAi() {
                         $darkMode={themeKey === "dark"}
                         key={i}
                         className={clsx(
-                          "relative py-[24px] w-[100px] rounded-[8px] flex flex-col items-center gap-[8px] cursor-pointer"
+                          "relative py-[24px] dark:hover:bg-[#FFFFFF1A] w-[100px] rounded-[8px] flex flex-col items-center gap-[8px] cursor-pointer"
                         )}
                         onMouseEnter={() => handleMouseEnter(i)}
                         onMouseLeave={handleMouseLeave}
@@ -600,7 +600,6 @@ export default function LinkfinderAi() {
                           });
                         }}
                       >
-                        <div className="bg-hover absolute top-0 left-0 w-full h-full rounded-[8px] z-0"></div>
                         <Favicon
                           target={project}
                           className="bg-gray-100 dark:bg-[#FFFFFF1A] h-[48px] w-[48px] p-[12px] rounded-full z-10 text-content"
@@ -612,10 +611,10 @@ export default function LinkfinderAi() {
                           shape="circle"
                           onClick={handleRecentProjectRemove(project)}
                           icon={
-                            <XMarkIcon className="h-[14px] w-[14px] stroke-content " />
+                            <XMarkIcon className="!h-[14px] !w-[14px] stroke-content " />
                           }
                           className={clsx(
-                            "h-[20px] !w-[20px] !min-w-[20px] border-0 absolute top-[6px] right-[6px] bg-none rounded-full p-1 opacity-0 transition-all",
+                            "!h-[20px] !w-[20px] !min-w-[20px] !border-0 !absolute top-[6px] right-[6px] !bg-none rounded-full p-1 opacity-0 transition-all",
                             {
                               "!opacity-80 hover:!opacity-100":
                                 hoveredProjectIndex === i && showDeleteIcon,
