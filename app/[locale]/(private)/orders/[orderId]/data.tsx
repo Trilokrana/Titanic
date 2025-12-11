@@ -291,11 +291,21 @@ export default function OrderDetailsPage() {
   };
 
   const fetchActivityLogs = async () => {
-    await Axios.post("/api/v2/orders/activities/get", {
-      orderId: orderId,
-    }).then((res) => {
-      setActivities(res.data?.data ?? []);
-    });
+    try {
+      const res = await Axios.post("/api/v2/orders/activities/get", {
+        orderId: orderId,
+      });
+      // console.log("API RAW RESPONSE:", res.data);
+
+      if (Array.isArray(res.data)) {
+        setActivities(res.data);
+      } else {
+        setActivities(res.data?.data ?? []);
+      }
+    } catch (error) {
+      console.error("Error fetching activities:", error);
+      setActivities([]);
+    }
   };
 
   const fetchOrder = async () => {

@@ -2549,6 +2549,7 @@
     "Sync from Linkfinder": "Sync from Linkfinder"
   },
   "Orders": {
+    "please customize your order now": "To fulfill your order we need more informations, please <link>customize your order now</link>!",
     "Orders": "Orders",
     "ACTIVE": "ACTIVE",
     "of": "of",
@@ -2681,12 +2682,39 @@
     "Content": "Content",
     "Text Approval": "Text Approval",
     "No": "No",
-    "please customize your order now": "please customize your order now",
+
     "Upload (no fees) / 700 words (no fees)": "Upload (no fees) / 700 words (no fees)",
     "Explicit Content": "Explicit Content",
     "Digital PR": "Digital PR"
   },
   "global": {
+    "Order Placement": "Order Placement",
+    "Personalization": "Personalization",
+    "Customize order": "Customize order",
+    "Content creation": "Content creation",
+    "Content approval": "Content approval",
+    "Text is ready for your approval": "Text is ready for your approval",
+    "Inquiry with Publisher": "Inquiry with Publisher",
+    "Publisher does not respond": "Publisher does not respond",
+    "Publisher: Request rejected": "Publisher: Request rejected",
+    "ACTION_REQUIRED": "ACTION REQUIRED",
+    "COMPLETED": "COMPLETED",
+
+    "Quality control": "Quality control",
+    "Delivery": "Delivery",
+    "Cancelled": "Cancelled",
+    "Alternative offered": "Alternative offered",
+
+    "Alternative confirmed": "Alternative confirmed",
+    "TOOLTIP_INQUIRY_RECEIVED": "Your inquiry has been received.",
+    "TOOLTIP_CUSTOMIZE_ORDER": "Customize your order so we can begin with the assignment.",
+    "TOOLTIP_CREATING_CONTENT": "Our team is creating a high-quality text that integrates your backlink.",
+    "TOOLTIP_TEXT_APPROVAL": "Have you ordered content approval? From now on, here you can release the text.",
+    "TOOLTIP_PUBLISHER_COORDINATION": "Your request is now being coordinated with the publisher to find the appropriate place for your article.",
+    "TOOLTIP_PUBLISHER_ACTION": "It happens that a publisher may not be able to publish. From now on, in this step, you can decide what you would like to do in this situation.",
+    "TOOLTIP_PUBLISHED_SUCCESS": "Your backlink has been successfully published on the selected website.",
+    "TOOLTIP_QUALITY_CHECK": "We are checking the quality of the content and the backlink to ensure everything meets your requirements.",
+    "TOOLTIP_ORDER_COMPLETED": "Order completed and delivered.",
     "INVALID_DOMAIN": "Please enter a valid domain!",
     "Search Project": "Search Project",
     "Travel": "Travel",

@@ -28,21 +28,15 @@ export const ActivitySteps = {
 };
 
 export const ActivityTooltips = {
-  ORDER_PLACED: "Your inquiry has been received.",
-  CUSTOMIZATION: "Customize your order so we can begin with the assignment.",
-  CONTENT_CREATION:
-    "Our team is creating a high-quality text that integrates your backlink.",
-  TEXT_APPROVAL:
-    "Have you ordered content approval? From now on, here you can release the text.",
-  CONTACTING_PUBLISHER:
-    "Your request is now being coordinated with the publisher to find the appropriate place for your article.",
-  CONTACTING_PUBLISHER_ACTION_REQUIRED:
-    "It happens that a publisher may not be able to publish. From now on, in this step, you can decide what you would like to do in this situation.",
-  PUBLISHED:
-    "Your backlink has been successfully published on the selected website.",
-  QUALITY_CONTROL:
-    "We are checking the quality of the content and the backlink to ensure everything meets your requirements.",
-  ORDER_COMPLETED: "Order completed and delivered.",
+  ORDER_PLACED: "TOOLTIP_INQUIRY_RECEIVED",
+  CUSTOMIZATION: "TOOLTIP_CUSTOMIZE_ORDER",
+  CONTENT_CREATION: "TOOLTIP_CREATING_CONTENT",
+  TEXT_APPROVAL: "TOOLTIP_TEXT_APPROVAL",
+  CONTACTING_PUBLISHER: "TOOLTIP_PUBLISHER_COORDINATION",
+  CONTACTING_PUBLISHER_ACTION_REQUIRED: "TOOLTIP_PUBLISHER_ACTION",
+  PUBLISHED: "TOOLTIP_PUBLISHED_SUCCESS",
+  QUALITY_CONTROL: "TOOLTIP_QUALITY_CHECK",
+  ORDER_COMPLETED: "TOOLTIP_ORDER_COMPLETED",
 };
 
 export const ActivityConfigs = {

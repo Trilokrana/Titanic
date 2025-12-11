@@ -1153,32 +1153,25 @@
     "Max Price": "Höchstpreis",
     "Enter min price": "Mindestpreis eingeben",
     "Enter max price": "Höchstpreis eingeben",
-    "Search": "Suche",
+
     "Sort by": "Sortieren nach",
     "Sort order": "Sortierreihenfolge",
     "Status": "Status",
-    "Project": "Projekt",
+
     "Min %": "Min %",
     "Max %": "Max %",
     "Margin %": "Marge %",
-    "Categories": "Kategorien",
+
     "Explicit Categories": "Explizite Kategorien",
-    "Country": "Land",
-    "Language": "Sprache",
-    "Min": "Min",
-    "Max": "Max",
-    "Price": "Preis",
+
     "Publisher Package": "Publisher-Paket",
     "In Packages": "In Paketen",
-    "Apply Filters": "Filter anwenden",
+
     "Apply Filter": "Filter anwenden",
     "Low Traffic": "Niedriger Traffic",
-    "Domain Rating": "Domain Rating",
-    "Domain Authority": "Domain Authority",
+
     "Trust Flow": "Trust Flow",
-    "Referring Domains": "Verweisende Domains",
-    "Traffic": "Traffic",
-    "Visibility index": "Sichtbarkeitsindex",
+
     "Germany": "Deutschland",
     "United States": "Vereinigte Staaten",
     "United Kingdom": "Vereinigtes Königreich",
@@ -2574,8 +2567,7 @@
     "Link profile": "Linkprofil",
     "No link profile available": "Kein Linkprofil verfügbar",
     "Here you upload your link profile": "Hier lädst du dein Linkprofil hoch. Backlinks die sich bereits in deinem Linkprofil befinden, werden anschließend in der Contentlink-Liste mit einem \"!\" gekennzeichnet. So vermeidest du doppelte Buchungen.",
-    "Upload link profile!": "Linkprofil hochladen!",
-    "Sync from Linkfinder": "Mit Linkfinder synchronisieren"
+    "Upload link profile!": "Linkprofil hochladen!"
   },
   "Orders": {
     "Orders": "Bestellungen",
@@ -2714,12 +2706,39 @@
     "Text Approval": "Textabnahme",
     "No": "Nein.",
     "Yes": "Ja, bitte!",
-    "please customize your order now": "Bitte personalisiere deine Bestellung jetzt",
+
+    "please customize your order now": "Um Ihre Bestellung auszuführen, benötigen wir weitere Informationen. Bitte <link>passen Sie Ihre Bestellung jetzt an</link>!",
     "Upload (no fees) / 700 words (no fees)": "Upload (kostenlos) / 700 Wörter (kostenlos)",
     "Explicit Content": "Explizite Inhalte",
     "Digital PR": "Digitale PR"
   },
   "global": {
+    "Order Placement": "Auftragserteilung",
+    "Personalization": "Personalisierung",
+    "Customize order": "Bestellung anpassen",
+    "Content creation": "Content Erstellung",
+    "Content approval": "Content Freigabe",
+    "Text is ready for your approval": "Text ist bereit zur Freigabe",
+    "Inquiry with Publisher": "Anfrage beim Publisher",
+    "Publisher does not respond": "Publisher antwortet nicht",
+    "Publisher: Request rejected": "Publisher: Anfrage abgelehnt",
+    "ACTION_REQUIRED": "AKTION ERFORDERLICH",
+    "COMPLETED": "ABGESCHLOSSEN",
+    "Quality control": "Qualitätskontrolle",
+    "Delivery": "Lieferung",
+
+    "Alternative offered": "Alternative angeboten",
+
+    "Alternative confirmed": "Alternative bestätigt",
+    "TOOLTIP_INQUIRY_RECEIVED": "Ihre Anfrage ist eingegangen.",
+    "TOOLTIP_CUSTOMIZE_ORDER": "Passen Sie Ihre Bestellung an, damit wir mit dem Auftrag beginnen können.",
+    "TOOLTIP_CREATING_CONTENT": "Unser Team erstellt einen hochwertigen Text, der Ihren Backlink integriert.",
+    "TOOLTIP_TEXT_APPROVAL": "Haben Sie eine Content-Freigabe bestellt? Ab jetzt können Sie hier den Text freigeben.",
+    "TOOLTIP_PUBLISHER_COORDINATION": "Ihre Anfrage wird nun mit dem Publisher koordiniert, um den passenden Platz für Ihren Artikel zu finden.",
+    "TOOLTIP_PUBLISHER_ACTION": "Es kann vorkommen, dass ein Publisher nicht veröffentlichen kann. In diesem Schritt können Sie entscheiden, wie Sie vorgehen möchten.",
+    "TOOLTIP_PUBLISHED_SUCCESS": "Ihr Backlink wurde erfolgreich auf der gewählten Website veröffentlicht.",
+    "TOOLTIP_QUALITY_CHECK": "Wir prüfen die Qualität des Inhalts und des Backlinks, um sicherzustellen, dass alles Ihren Anforderungen entspricht.",
+    "TOOLTIP_ORDER_COMPLETED": "Auftrag abgeschlossen und geliefert.",
     "INVALID_DOMAIN": "Bitte geben Sie eine gültige Domain ein!",
     "Search Project": "Projekt suchen",
     "Travel": "Reisen",
@@ -2746,7 +2765,7 @@
     "keywordPlaceholderExample": "z.B.: friseur hamburg",
     "Live Chat": "Live-Chat",
     "Chat with our support team": "Chatte mit unserem Support-Team",
-    "REFERRING DOMAINS": "Verweisende Domains",
+
     "STATUS": "Status",
     "No records": "Keine Einträge",
     "Showing_range": "Zeige {from}-{to} von {total}",
