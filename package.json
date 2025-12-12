@@ -39,7 +39,6 @@
     "formik": "^2.4.9",
     "generate-password": "^1.7.1",
     "html-react-parser": "^5.2.10",
-    "i": "^0.3.7",
     "json2csv": "^6.0.0-alpha.2",
     "jwt-decode": "^4.0.0",
     "lottie-react": "^2.4.1",
