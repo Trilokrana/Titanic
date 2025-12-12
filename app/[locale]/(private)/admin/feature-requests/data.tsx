@@ -39,9 +39,7 @@ export default function AdminFeatureRequestsPage() {
       });
       setFeatureRequests(res?.data?.data ?? []);
       setCount(res?.data?.count ?? 0);
-      setPageCount(
-        res?.data?.count ? Math.ceil(res.data.count / pageSize) : 0,
-      );
+      setPageCount(res?.data?.count ? Math.ceil(res.data.count / pageSize) : 0);
     } catch (error: any) {
       message.error(error.message);
     } finally {
@@ -56,7 +54,6 @@ export default function AdminFeatureRequestsPage() {
 
   return (
     <>
-
       <div className="flex flex-col self-stretch bg-white rounded-xl border border-gray-200 shadow-sm">
         <div className="flex flex-col px-6 pt-6 pb-3 w-full whitespace-nowrap">
           <div className="flex gap-1 max-md:flex-wrap">
@@ -100,16 +97,10 @@ export default function AdminFeatureRequestsPage() {
                     >
                       Feature
                     </th>
-                    <th
-                      scope="col"
-                      className="px-6 py-3 font-normal w-[200px]"
-                    >
+                    <th scope="col" className="px-6 py-3 font-normal w-[200px]">
                       Reason
                     </th>
-                    <th
-                      scope="col"
-                      className="px-6 py-3 font-normal w-[200px]"
-                    >
+                    <th scope="col" className="px-6 py-3 font-normal w-[200px]">
                       Example
                     </th>
                   </tr>
@@ -117,34 +108,61 @@ export default function AdminFeatureRequestsPage() {
                 <tbody>
                   {featureRequests.map((item, i) => (
                     // eslint-disable-next-line react/no-array-index-key
-                    <tr
-                      key={i}
-                      className={clsx("bg-white cursor-pointer hover:bg-gray-50", {
-                        "border-b": i !== expandedRowIndex,
-                      })}
-                      onClick={() =>
-                        expandedRowIndex !== i
-                          ? setExpandedRowIndex(i)
-                          : setExpandedRowIndex(null)
-                      }
-                    >
-                      <td className="px-6 py-4 whitespace-nowrap">
-                        {moment(item.CREATED_AT).format("dddd, DD.MM.YYYY")}
-                      </td>
-                      <td className="px-6 py-4 whitespace-nowrap">
-                        {item.CUSTOMER_ID}
-                      </td>
-                      <td className="px-6 py-4">{item.customers?.EMAIL}</td>
-                      <td className="px-6 py-4 whitespace-nowrap truncate max-w-[200px]">
-                        {item.FEATURE}
-                      </td>
-                      <td className="px-6 py-4 whitespace-nowrap truncate max-w-[200px]">
-                        {item.REASON}
-                      </td>
-                      <td className="px-6 py-4 truncate max-w-[200px]">
-                        {item.EXAMPLE}
-                      </td>
-                    </tr>
+                    <>
+                      <tr
+                        key={i}
+                        className={clsx(
+                          "bg-white cursor-pointer hover:bg-gray-50",
+                          {
+                            "border-b": i !== expandedRowIndex,
+                          }
+                        )}
+                        onClick={() =>
+                          expandedRowIndex !== i
+                            ? setExpandedRowIndex(i)
+                            : setExpandedRowIndex(null)
+                        }
+                      >
+                        <td className="px-6 py-4 whitespace-nowrap">
+                          {moment(item.CREATED_AT).format("dddd, DD.MM.YYYY")}
+                        </td>
+                        <td className="px-6 py-4 whitespace-nowrap">
+                          {item.CUSTOMER_ID}
+                        </td>
+                        <td className="px-6 py-4">{item.customers?.EMAIL}</td>
+                        <td className="px-6 py-4 whitespace-nowrap truncate max-w-[200px]">
+                          {item.FEATURE}
+                        </td>
+                        <td className="px-6 py-4 whitespace-nowrap truncate max-w-[200px]">
+                          {item.REASON}
+                        </td>
+                        <td className="px-6 py-4 truncate max-w-[200px]">
+                          {item.EXAMPLE}
+                        </td>
+                      </tr>
+                      {expandedRowIndex === i ? (
+                        <tr className="bg-white border-b">
+                          <td className="px-6 py-4" colSpan={5}>
+                            <div className="space-y-2">
+                              <div>
+                                <div className="font-semibold">Feature:</div>
+                                <div> {item.FEATURE}</div>
+                              </div>
+                              <div>
+                                <div className="font-semibold">Reason:</div>
+                                <div> {item.REASON}</div>
+                              </div>
+                              <div>
+                                <div className="font-semibold">Example:</div>
+                                <div> {item.EXAMPLE}</div>
+                              </div>
+                            </div>
+                          </td>
+                        </tr>
+                      ) : (
+                        <></>
+                      )}
+                    </>
                   ))}
                 </tbody>
               </table>
@@ -171,4 +189,3 @@ export default function AdminFeatureRequestsPage() {
     </>
   );
 }
-
