@@ -706,3 +706,30 @@ export const FeaturedIcon2 = (props: any) => (
     />
   </svg>
 );
+
+export const ArrowRightIcon = (props: any) => (
+  <svg
+    width={22}
+    height={22}
+    viewBox="0 0 22 22"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    stroke="#2B456B"
+    strokeWidth="1.5"
+  >
+    <path
+      d="M4.66797 17.3322L17.333 4.66772"
+      stroke="inherit"
+      strokeWidth="inherit"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+    <path
+      d="M17.3337 16.1579V4.66797H5.84375"
+      stroke="inherit"
+      strokeWidth="inherit"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>
+);
