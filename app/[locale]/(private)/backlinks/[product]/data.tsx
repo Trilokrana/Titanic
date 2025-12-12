@@ -179,6 +179,82 @@ export default function ProductPage() {
     }
   }, [addingBundle]);
 
+  const tabItems = [
+    {
+      key: "Information",
+      label: t("Information"),
+      children: (
+        <div className="pt-[10px] pb-[18px] px-[32px]">
+          <div>
+            <div className="text-16 leading-[38px] text-content font-medium">
+              {t("Categories")}
+            </div>
+            <div className="mt-1.5 flex flex-wrap gap-x-2 gap-y-2">
+              <Pills data={product.CATEGORIES} />
+            </div>
+          </div>
+
+          <div>
+            <div className="mt-5 text-16 leading-[38px] text-content font-medium">
+              {t("Ordering process")}
+            </div>
+            <div className="mt-1.5 pl-5 text-content text-14 leading-24">
+              <ol className="list-decimal">
+                <li className="mb-6">{t("Order Step one")}</li>
+                <li className="mb-6">{t("Order Step two")}</li>
+                <li className="mb-6">{t("Order Step three")}</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      ),
+    },
+    {
+      key: "Reviews",
+      label: t("Reviews"),
+      children: (
+        <div className="max-h-[calc(100vh-200px)] overflow-auto p-[20px] flex flex-col gap-3">
+          {product.FEEDBACKS?.length ? (
+            product.FEEDBACKS.map((feedback, index) => (
+              <div
+                key={index}
+                className="p-[20px] rounded-md border border-[#DEE8F4]"
+              >
+                <div className="flex justify-between items-center gap-2">
+                  <Ratings
+                    rating={feedback.RATING}
+                    starClasses={
+                      "h-[16px!important] w-[16px!important] mr-[0.5rem!important]"
+                    }
+                  />
+                  <span className="flex-1 text-14 text-content font-medium">
+                    {feedback.NAME}
+                  </span>
+                  <span className="text-right text-14 text-content font-medium">
+                    {moment(feedback.CREATED_AT).format("DD.MM.YYYY")}
+                  </span>
+                </div>
+                {feedback.REVIEW && (
+                  <div className="mt-[20px] text-14 leading-22 text-content font-normal">
+                    {feedback.REVIEW}
+                  </div>
+                )}
+              </div>
+            ))
+          ) : (
+            <div className="h-full flex flex-col items-center justify-center">
+              <EmptyIllustration className="w-[150px]" />
+
+              <div className="text-primary text-16 font-semibold mt-2">
+                {t("No reviews available")}
+              </div>
+            </div>
+          )}
+        </div>
+      ),
+    },
+  ];
+
   return (
     <div>
       <BasicMeta title={decodeURIComponent(get("product") ?? "") ?? ""} />
@@ -267,6 +343,7 @@ export default function ProductPage() {
             <div className="bg-white rounded-[8px]">
               <CustomTabs
                 tabBarStyle={{ padding: "0 32px", height: 70 }}
+                items={tabItems}
                 tabBarExtraContent={{
                   right: (
                     <Ratings
@@ -277,74 +354,7 @@ export default function ProductPage() {
                     />
                   ),
                 }}
-              >
-                <Tabs.TabPane key={"Information"} tab={t("Information")}>
-                  <div className="pt-[10px] pb-[18px] px-[32px]">
-                    <div>
-                      <div className="text-16 leading-[38px] text-content font-medium">
-                        {t("Categories")}
-                      </div>
-                      <div className="mt-1.5 flex flex-wrap gap-x-2 gap-y-2">
-                        <Pills data={product.CATEGORIES} />
-                      </div>
-                    </div>
-
-                    <div>
-                      <div className="mt-5 text-16 leading-[38px] text-content font-medium">
-                        {t("Ordering process")}
-                      </div>
-                      <div className="mt-1.5 pl-5 text-content text-14 leading-24">
-                        <ol className="list-decimal">
-                          <li className="mb-6">{t("Order Step one")}</li>
-                          <li className="mb-6">{t("Order Step two")}</li>
-                          <li className="mb-6">{t("Order Step three")}</li>
-                        </ol>
-                      </div>
-                    </div>
-                  </div>
-                </Tabs.TabPane>
-
-                <Tabs.TabPane key={"Reviews"} tab={t("Reviews")}>
-                  <div className="max-h-[calc(100vh-200px)] overflow-auto p-[20px] flex flex-col gap-3">
-                    {product.FEEDBACKS?.length ? (
-                      product.FEEDBACKS.map((feedback, index) => (
-                        <div
-                          key={index}
-                          className="p-[20px] rounded-md border border-[#DEE8F4]"
-                        >
-                          <div className="flex justify-between items-center gap-2">
-                            <Ratings
-                              rating={feedback.RATING}
-                              starClasses={
-                                "h-[16px!important] w-[16px!important] mr-[0.5rem!important]"
-                              }
-                            />
-                            <span className="flex-1 text-14 text-content font-medium">
-                              {feedback.NAME}
-                            </span>
-                            <span className="text-right text-14 text-content font-medium">
-                              {moment(feedback.CREATED_AT).format("DD.MM.YYYY")}
-                            </span>
-                          </div>
-                          {feedback.REVIEW && (
-                            <div className="mt-[20px] text-14 leading-22 text-content font-normal">
-                              {feedback.REVIEW}
-                            </div>
-                          )}
-                        </div>
-                      ))
-                    ) : (
-                      <div className="h-full flex flex-col items-center justify-center">
-                        <EmptyIllustration className="w-[150px]" />
-
-                        <div className="text-primary text-16 font-semibold mt-2">
-                          {t("No reviews available")}
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                </Tabs.TabPane>
-              </CustomTabs>
+              />
             </div>
           </div>
 
