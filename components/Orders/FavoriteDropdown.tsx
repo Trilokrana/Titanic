@@ -12,7 +12,7 @@ import { HeartIcon } from "@heroicons/react/24/outline";
 import { message, Popover, Spin } from "antd";
 import clsx from "clsx";
 import { LoadingOutlined } from "@ant-design/icons";
-import { useTranslations,useLocale } from "next-intl";
+import { useTranslations, useLocale } from "next-intl";
 import { useEffect, useState } from "react";
 import styled from "styled-components";
 import SearchInput from "../Customized/SearchInput";
@@ -32,7 +32,7 @@ export default function FavoriteDropdown({
   buttonClassName?: string;
   render?: (isFav: boolean) => any;
 }) {
-  const  t  = useTranslations("global");
+  const t = useTranslations("global");
   const { customer, setCustomer } = useShared();
 
   const [typing, setTyping] = useState(false);
@@ -222,18 +222,22 @@ export default function FavoriteDropdown({
                       setSelectedProject(p?.PROJECT);
                       setFavLoading(true);
                     }}
-                    className="cursor-pointer py-[12px] px-[16px] font-normal hover:bg-secondary flex items-center justify-between"
+                    className="!cursor-pointer py-[12px] px-[16px] font-normal hover:bg-secondary flex items-center justify-between"
                   >
                     <span>{p?.PROJECT}</span>
 
                     {favLoading && selectedProject === p?.PROJECT ? (
-                      <Spin indicator={<LoadingOutlined style={{ fontSize: 15}} spin />} />
+                      <Spin
+                        indicator={
+                          <LoadingOutlined style={{ fontSize: 15 }} spin />
+                        }
+                      />
                     ) : customer.PROJECT_FAVORITES?.find(
                         (i) => i.PROJECT === p?.PROJECT
                       )?.PRODUCTS?.includes(product) ? (
-                      <HeartIconFilled className="h-[15px] w-[15px] text-[#c21e56]" />
+                      <HeartIconFilled className="!h-[15px] !w-[15px] !text-[#c21e56]" />
                     ) : (
-                      <HeartIcon className="h-[15px] w-[15px]" />
+                      <HeartIcon className="!h-[15px] !w-[15px]" />
                     )}
                   </div>
                   <hr className="dark:hidden" />
@@ -246,7 +250,9 @@ export default function FavoriteDropdown({
             )
           ) : (
             <div className="h-[100px] flex items-center justify-center">
-                <Spin indicator={<LoadingOutlined style={{ fontSize: 15 }} spin />} />
+              <Spin
+                indicator={<LoadingOutlined style={{ fontSize: 15 }} spin />}
+              />
             </div>
           )}
 
@@ -267,7 +273,9 @@ export default function FavoriteDropdown({
                 onChange={(e) => setNewProjectInput(e.target.value)}
               />
               {loading ? (
-                <Spin indicator={<LoadingOutlined style={{ fontSize: 15 }} spin />} />
+                <Spin
+                  indicator={<LoadingOutlined style={{ fontSize: 15 }} spin />}
+                />
               ) : (
                 <button onClick={() => setLoading(true)}>
                   <PlusSquareIcon />
@@ -292,7 +300,9 @@ export default function FavoriteDropdown({
             className="w-full py-[12px] px-[16px] font-medium flex gap-2 items-center hover:bg-secondary"
           >
             {overlallFavLoading ? (
-            <Spin indicator={<LoadingOutlined style={{ fontSize: 15 }} spin />} />
+              <Spin
+                indicator={<LoadingOutlined style={{ fontSize: 15 }} spin />}
+              />
             ) : customer?.FAVORITES?.includes(product) ? (
               <MinusSquareIcon />
             ) : (

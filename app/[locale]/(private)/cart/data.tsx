@@ -28,7 +28,7 @@ import clsx from "clsx";
 import { Link } from "@/i18n/routing";
 import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/routing";
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 
 export default function CartPage() {
   const [checkoutLoading, setcheckoutLoading] = useState(false);
@@ -529,7 +529,7 @@ export default function CartPage() {
                       {t("ctaDashboard")}
                     </Button>
                   </Link>
-                  <Link href="/contentlinks" className="flex-1">
+                  <Link href="/backlinks" className="flex-1">
                     <Button
                       type="primary"
                       $color="#369F17"
@@ -561,8 +561,8 @@ export default function CartPage() {
                       // @ts-ignore
                       (a, b) => new Date(b.CREATED_AT) - new Date(a.CREATED_AT)
                     ).map((item) => (
-                      <>
-                        <div key={item.ID} className="text-dark1 gap-2">
+                      <Fragment key={item.ID}>
+                        <div className="text-dark1 gap-2">
                           <div
                             className={clsx(
                               "text-14 whitespace-nowrap leading-22 flex justify-between",
@@ -728,7 +728,7 @@ export default function CartPage() {
                           </div>
                         </div>
                         <div className="w-full border-t border-[#E9EBEF]"></div>
-                      </>
+                      </Fragment>
                     ))}
                   </div>
 
