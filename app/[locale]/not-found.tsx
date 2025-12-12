@@ -1,4 +1,5 @@
 "use client";
+
 import FooterText from "@/components/Customized/FooterText";
 import PageLayout from "@/components/Layout/Others/PageLayout";
 import BasicMeta from "@/components/Others/BasicMeta";
@@ -27,7 +28,7 @@ export default function NotFound() {
 
         <div className="flex gap-5">
           <button
-            onClick={router?.back}
+            onClick={() => router?.back()}
             className="h-[40px] md:h-[60px] text-14 md:!text-18 leading-[28px] mt-10 font-semibold bg-white rounded-lg px-4 md:px-8 text-gray-700 border border-gray-300 flex items-center gap-[12px] shadow-sm-light"
           >
             <ArrowLeftIcon className="h-[24px]" />

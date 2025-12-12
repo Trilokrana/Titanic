@@ -11,6 +11,7 @@ import {
   useState,
 } from "react";
 import { ConfigProvider } from "antd";
+import { StyleProvider } from "@ant-design/cssinjs";
 
 type ThemeOption = { label: string; value: ThemeKey };
 
@@ -93,7 +94,9 @@ export default function ThemeProvider({
     <ThemeContext.Provider
       value={{ themeKey, setThemeKey, options: THEME_OPTIONS, darkMode }}
     >
-      <ConfigProvider theme={mergedAntdTheme}>{children}</ConfigProvider>
+      <StyleProvider hashPriority="low">
+        <ConfigProvider theme={mergedAntdTheme}>{children}</ConfigProvider>
+      </StyleProvider>
     </ThemeContext.Provider>
   );
 }
