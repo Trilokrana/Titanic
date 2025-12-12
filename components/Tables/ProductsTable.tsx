@@ -1653,9 +1653,9 @@ export default function ProductsTable({
                 render: (val: any, record: IProduct) =>
                   val ? (
                     <div className="flex text-[15px] items-center justify-end gap-[6px]">
-                      {/* {!!record.TRAFFIC_HISTORY_TREND && (
+                      {!!record.TRAFFIC_HISTORY_TREND && (
                         <TrendIcon trend={record.TRAFFIC_HISTORY_TREND} />
-                      )} */}
+                      )}
                       <span>{formatNumber(val, lang)}</span>
                     </div>
                   ) : (

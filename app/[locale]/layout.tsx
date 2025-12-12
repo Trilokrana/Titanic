@@ -6,9 +6,11 @@ import ThemeProvider from "@/components/theme-provider";
 import { AntdRegistry } from "@ant-design/nextjs-registry";
 import { cookies } from "next/headers";
 import { ThemeKey } from "@/lib/theme-utils";
+
 import { euclidCircular } from "@/app/fonts/euclid-circular-b";
-import "../globals.css";
 import "antd/dist/reset.css";
+import "../globals.css";
+
 import { App } from "antd";
 import StyledComponentsRegistry from "@/utils/registry";
 import AppWrapper from "@/components/AppWrapper";
