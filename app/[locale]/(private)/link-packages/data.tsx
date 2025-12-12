@@ -569,7 +569,7 @@ export default function LinkPackage() {
           >
             <Button
               icon={<LinkOutlined />}
-              className="right-[100px] absolute bg-[#FFFFFF] h-[60px] !rounded-[170px] px-4 font-medium text-[16px] text-[#475467]"
+              className="!right-[100px] !absolute bg-[#FFFFFF] !h-[60px] !rounded-[170px] !px-4 !font-medium !text-[16px] !text-[#475467]"
             >
               <span>{t("Example")}</span>
             </Button>
@@ -584,7 +584,7 @@ export default function LinkPackage() {
           >
             <Button
               icon={<QuestionCircleOutlined />}
-              className="right-0 absolute bg-[#FFFFFF] h-[60px] !rounded-[170px] px-4 font-medium text-[16px] text-[#475467]"
+              className="!right-0 !absolute bg-[#FFFFFF] !h-[60px] !rounded-[170px] !px-4 !font-medium !text-[16px] !text-[#475467]"
             >
               <span>{t("Help")}</span>
             </Button>
