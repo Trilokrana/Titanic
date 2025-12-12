@@ -293,7 +293,7 @@ export default function ActivitiesPopover(props: PopoverProps) {
                       prefix={<SearchIcon className="dark:stroke-content" />}
                       placeholder={t("Search")}
                       className="px-0 !bg-transparent"
-                      bordered={false}
+                      variant="borderless"
                       value={search}
                       onChange={(e) => setSearch(e.target.value)}
                     />

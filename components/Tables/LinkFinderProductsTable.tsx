@@ -11,12 +11,12 @@ import styled from "styled-components";
 import Show from "../Others/Show";
 import ProductRow from "../Linkfinder/ProductRow";
 
-const ProductsTable = styled.table<{ darkMode: boolean }>`
+const ProductsTable = styled.table<{ $darkMode: boolean }>`
   th {
-    border-top: ${({ darkMode }) =>
-      darkMode ? "1px solid #FFFFFF1A" : "1px solid #E5E7EB"};
-    border-bottom: ${({ darkMode }) =>
-      darkMode ? "1px solid #FFFFFF1A" : "1px solid #E5E7EB"};
+    border-top: ${({ $darkMode }) =>
+      $darkMode ? "1px solid #FFFFFF1A" : "1px solid #E5E7EB"};
+    border-bottom: ${({ $darkMode }) =>
+      $darkMode ? "1px solid #FFFFFF1A" : "1px solid #E5E7EB"};
   }
 `;
 
@@ -108,7 +108,7 @@ export default function LinkFinderProductsTable({
 
   return (
     <ProductsTable
-      darkMode={darkMode}
+      $darkMode={darkMode}
       className="table-auto w-full text-[#CECFD2]"
     >
       <colgroup>
@@ -126,8 +126,8 @@ export default function LinkFinderProductsTable({
         <col className="w-[100px]" />
       </colgroup>
       <thead>
-        <tr className="text-[#94969C] dark:text-[#6B6B6C]">
-          <th className="pl-[8px] transition-all cursor-pointer">
+        <tr className="!text-[#94969C] dark:!text-[#6B6B6C]">
+          <th className="!pl-[28px] !px-0  !mr-auto !transition-all !cursor-pointer">
             <TablePopover
               title={t("publisher")}
               content={t("publisherTooltip")}
@@ -135,9 +135,9 @@ export default function LinkFinderProductsTable({
               showSort={false}
             />
           </th>
-          <th className=" py-[12px]"></th>
+          <th className="!py-[12px]"></th>
           <th
-            className={cn(" transition-all cursor-pointer", {
+            className={cn(" !transition-all !cursor-pointer", {
               "bg-[#F4F7FA] dark:bg-gray-800": sorting?.col === "TRAFFIC",
             })}
             onClick={() => onSort("TRAFFIC")}

@@ -85,7 +85,7 @@ export default function StickyCartOverview() {
                 : "0px 0px 10px 1px #3E4FEAB2",
             }}
             className={clsx(
-              "h-[56px] w-[187px] rounded-[10px] text-white dark:text-[#0C111D] text-14 leading-[24px] font-bold bg-[#3e4fea] dark:bg-[#E1FF00] hover:scale-[1.05]"
+              "!h-[56px] !w-[187px] rounded-[10px] !text-white dark:!text-[#0C111D] text-14 leading-[24px] !font-bold !bg-[#3e4fea] dark:!bg-[#E1FF00] hover:!scale-[1.05]"
             )}
           >
             {t("Checkout")}

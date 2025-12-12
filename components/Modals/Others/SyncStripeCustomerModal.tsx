@@ -41,7 +41,7 @@ export default function SyncStripeCustomerModal({ ...props }: ModalProps) {
         </div>
       }
       okButtonProps={{
-        className: "bg-primary",
+        className: "!bg-grey",
         disabled: stripeId?.length < 10,
         loading: syncing,
       }}
@@ -58,7 +58,7 @@ export default function SyncStripeCustomerModal({ ...props }: ModalProps) {
       cancelText={t("cancel")}
       maskClosable={false}
     >
-      <div className="mb-1.5 text-16 font-medium">{t("stripeCustomerId")}</div>
+      <div className="mb-1.5 text-16  font-medium">{t("stripeCustomerId")}</div>
       <Input
         value={stripeId}
         onChange={(e) => setStripeId(e.target.value)}

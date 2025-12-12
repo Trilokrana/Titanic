@@ -23,7 +23,7 @@ import { useMessage } from "@/hooks/useMessage";
 import moment from "moment";
 import { Inter } from "next/font/google";
 import { useRouter } from "@/i18n/routing";
-import { useSearchParams } from "next/navigation";
+import { useParams, useSearchParams } from "next/navigation";
 import AdminTransactionsView from "@/components/Others/AdminTransactionsView";
 import LoginLinkModal from "@/components/Modals/Customer/LoginLinkModal";
 import { useShared } from "@/context/SharedContext";
@@ -37,7 +37,7 @@ export default function AdminCustomerDetailsPage() {
   const locale = useLocale();
   const { internalUser } = useShared();
   const router = useRouter();
-  const params = useSearchParams();
+  const params = useParams();
   const message = useMessage();
 
   const [customer, setCustomer] = useState({} as ICustomer);
@@ -59,24 +59,28 @@ export default function AdminCustomerDetailsPage() {
   const toggleLoginLinkModal = () =>
     setLoginLinkModalVisible(!loginLinkModalVisible);
 
-  const ID = params.get("customerId");
+  const ID = params.customerId as string;
 
   const fetchInitialData = async () => {
     try {
-      const { data, error } = await Axios.post(
+      const response = await Axios.post(
         "/api/admin/general/get-customer-by-id",
         {
           customerId: ID,
-        },
+        }
       ).then((res) => res.data);
 
-      if (error) {
-        // eslint-disable-next-line no-console
-        console.log(error);
-        return message.error(error.message);
+      console.log("API Response:", response);
+
+      if (Array.isArray(response)) {
+        setCustomer((response[0] ?? {}) as ICustomer);
+      } else if (response?.data && Array.isArray(response.data)) {
+        setCustomer((response.data[0] ?? {}) as ICustomer);
+      } else if (response?.error) {
+        console.log(response.error);
+        return message.error(response.error.message);
       }
 
-      setCustomer((data?.[0] ?? {}) as ICustomer);
       setLoading(false);
     } catch (err: any) {
       message.error(err?.message || t("errors.fetchFailed"));
@@ -90,6 +94,7 @@ export default function AdminCustomerDetailsPage() {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [loading, ID]);
+  //console.log("param", params);
 
   return (
     <>
@@ -172,7 +177,9 @@ export default function AdminCustomerDetailsPage() {
                   </button>
                 </IUProtected>
 
-                <IUProtected permissions={["CUSTOMERS-ALL-generate_login_link"]}>
+                <IUProtected
+                  permissions={["CUSTOMERS-ALL-generate_login_link"]}
+                >
                   <button
                     onClick={toggleLoginLinkModal}
                     className="h-[40px] w-[120px] rounded-md flex justify-center items-center text-content text-16 font-medium bg-secondary"
@@ -284,4 +291,3 @@ export default function AdminCustomerDetailsPage() {
     </>
   );
 }
-
