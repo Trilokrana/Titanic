@@ -2960,7 +2960,7 @@
     "Related Orders": "Related Orders",
     "Related Products": "Related Products",
     "TRAFFIC": "TRAFFIC",
-    "Technology & Computing ": "Technology & Computing ",
+    "Technology & Computing": "Technology & Computing",
     "Number of monthly visitors from Google search": "Number of monthly visitors from Google search.",
     "DR": "DR",
     "RL_RATIO": "R/L Ratio",
@@ -3772,7 +3772,7 @@
     "Build brand awareness and trust": "Build brand awareness and trust",
     "Strengthen your market position": "Strengthen your market position"
   },
-  "LinkPackages": {
+  "LinkPackage": {
     "Link-packages": "Link packages",
     "POWERFUL_BACKLINKS_ZERO_EFFORT": "Powerful backlinks. Zero effort.",
     "HIGHER_RANKINGS": "Higher rankings.",

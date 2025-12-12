@@ -39,7 +39,7 @@ export default function Pagination({
         <button
           key={page}
           className={cn(
-            `h-10 min-w-[2.5rem] px-[10px] mr-3 rounded-[8px] hover:text-gray-600 hover:bg-secondary hover:font-semibold`,
+            `h-10 min-w-[2.5rem] px-[10px] !mr-3 rounded-[8px] hover:text-gray-600 hover:bg-secondary hover:font-semibold`,
             {
               "text-gray-600 bg-secondary font-medium": page === activePage,
               "bg-transparent text-gray-600 border border-outline-2":
@@ -61,7 +61,7 @@ export default function Pagination({
     <div className="text-14 flex justify-end items-center">
       {activePage > 1 && (
         <button
-          className="h-10 px-4 mr-3 flex items-center justify-center bg-transparent border border-outline-2 text-gray-600 hover:bg-secondary hover:font-semibold hover:text-gray-600 rounded-[8px]"
+          className="h-10 px-4 !mr-3 flex items-center justify-center bg-transparent border border-outline-2 text-gray-600 hover:bg-secondary hover:font-semibold hover:text-gray-600 rounded-[8px]"
           onClick={handlePageChange(1)}
         >
           <ArrowLeftIcon className="h-4 w-4 mr-2" />
@@ -72,7 +72,7 @@ export default function Pagination({
       {activePage >= 4 && (
         <>
           <button
-            className={`text-gray-600 h-10 px-[10px] min-w-[2.5rem] mr-3 hover:bg-secondary hover:font-semibold hover:text-gray-600 ${
+            className={`text-gray-600 h-10 px-[10px] min-w-[2.5rem] !mr-3 hover:bg-secondary hover:font-semibold hover:text-gray-600 ${
               1 === activePage
                 ? "bg-secondary font-medium"
                 : "bg-transparent border border-outline-2"
@@ -82,7 +82,7 @@ export default function Pagination({
             1
           </button>
           <button
-            className={`h-10 px-[10px] min-w-[2.5rem] mr-3 bg-transparent border border-outline-2 rounded-[8px]`}
+            className={`h-10 px-[10px] min-w-[2.5rem] !mr-3 bg-transparent border border-outline-2 rounded-[8px]`}
           >
             ...
           </button>
@@ -93,14 +93,14 @@ export default function Pagination({
 
       {(activePage !== maxPages || maxPages < 5) && maxPages > 1 && (
         <button
-          className={`h-10 px-[10px] min-w-[2.5rem] mr-3 bg-transparent border border-outline-2 rounded-[8px]`}
+          className={`h-10 px-[10px] min-w-[2.5rem] !mr-3 bg-transparent border border-outline-2 rounded-[8px]`}
         >
           ...
         </button>
       )}
 
       <button
-        className={`h-10 px-[10px] min-w-[2.5rem] mr-3 hover:bg-secondary hover:font-semibold hover:text-gray-600 ${
+        className={`h-10 px-[10px] min-w-[2.5rem] !mr-3 hover:bg-secondary hover:font-semibold hover:text-gray-600 ${
           maxPages === activePage
             ? "text-gray-600 bg-secondary font-medium"
             : "text-gray-600 bg-transparent border border-outline-2"

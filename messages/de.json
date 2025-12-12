@@ -2714,6 +2714,10 @@
   },
   "global": {
     "Order Placement": "Auftragserteilung",
+    "Book Consultation": "Beratung buchen",
+    "Schedule a call with an expert": "Vereinbaren Sie einen Anruf mit einem Experten",
+    "FAQ Page": "FAQ-Seite",
+    "Browse frequently asked questions": "Durchsuchen Sie häufig gestellte Fragen",
     "Personalization": "Personalisierung",
     "Customize order": "Bestellung anpassen",
     "Content creation": "Content Erstellung",
@@ -3799,6 +3803,7 @@
     "Choose link authority": "Link-Autorität wählen",
     "Example": "Beispiel",
     "Help": "Hilfe",
+    "Failed to fetch link packages": "Linkpakete konnten nicht abgerufen werden.",
     "INCL_TEXT_CREATION": "Inkl. Texterstellung",
     "Topic relevant content": "Themenrelevanter Inhalt",
     "Permanent dofollow backlinks": "Permanente Dofollow-Backlinks",

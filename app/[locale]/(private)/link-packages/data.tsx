@@ -211,7 +211,7 @@ const OrganicTrafficCard = () => {
 
 export default function LinkPackage() {
   const router = useRouter();
-  const t = useTranslations("LinkPackages");
+  const t = useTranslations("LinkPackage");
   const lang = useLocale();
   const { customer, cart, updateCart } = useShared();
   const [linktype, setLinktype] = React.useState("Regular");
