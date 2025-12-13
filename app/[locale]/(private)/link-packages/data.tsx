@@ -688,12 +688,12 @@ export default function LinkPackage() {
                   </div>
                 </div>
                 <div className="mt-8 py-[24px] rounded-[6px] bg-[#F5F8FA] relative">
-                  <div className="text-center text-[#369F17] font-medium text-[36px] mt-4">
+                  <div className="text-center text-black/70 font-medium text-[36px] mt-4">
                     {Math.round(pkg.PRICE * (1 - pkg.SALE / 100))},- €
                   </div>
-                  <div className="text-center text-[#2B456B] font-medium text-[24px] line-through -mt-1 mb-1">
+                  {/* <div className="text-center text-[#2B456B] font-medium text-[24px] line-through -mt-1 mb-1">
                     {pkg.PRICE}€
-                  </div>
+                  </div> */}
                   <div className="text-center text-sm leading-[16px] font-[300]">
                     {t("One-time link building,")} <br />{" "}
                     {t("NO_LONG_TERM_CONTRACT")}

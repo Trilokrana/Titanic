@@ -53,7 +53,7 @@ type AiSearchResultProps = {
 };
 
 export const TablePopover: React.FC<TablePopoverProps> = ({ content }) => {
-  const t = useTranslations("LinkfinderAI");
+  const t = useTranslations("LinkFinderAI");
   return (
     <Popover
       placement="bottomLeft"

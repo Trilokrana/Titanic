@@ -65,7 +65,7 @@ const CompetitorsTable = ({ competitors }: CompetitorsTableProps) => {
                 #{i + 1}
               </td>
               <td className="text-14 py-[16px] pr-[24px]">
-                <Link href={item.DOMAIN} target="_blank">
+                <Link href={item.DOMAIN} target="_blank" className="text-black">
                   {extractDomain(item.DOMAIN)}
                 </Link>
               </td>

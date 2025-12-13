@@ -168,7 +168,7 @@ const ProductRowAdminNew = ({
             <Link
               target="_blank"
               href={"https://" + p.DOMAIN}
-              className="hover:opacity-80"
+              className="hover:opacity-80 text-black"
             >
               {p.DOMAIN}
             </Link>
