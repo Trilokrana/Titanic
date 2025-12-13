@@ -36,7 +36,7 @@ import {
 } from "antd";
 import { IStateRange } from "@/types/filter";
 import { Link } from "@/i18n/routing";
-import { useSearchParams } from "next/navigation";
+import { useParams, useSearchParams } from "next/navigation";
 import { useTheme } from "@/components/theme-provider";
 import Select from "../Customized/Select";
 import Categories from "@/data/categories";
@@ -289,8 +289,8 @@ const AiResultTableViewAdminNew = ({
   const t = useTranslations("global");
   const lang = useLocale();
   const { darkMode } = useTheme();
-  const searchParams = useSearchParams();
-  const searchId = searchParams.get("searchId");
+  const params = useParams();
+  const searchId = params.searchId as string;
 
   const [loading, setLoading] = useState(false);
   const [searchData, setSearchData] = useState<TSearchData | null>(null);
@@ -598,11 +598,7 @@ const AiResultTableViewAdminNew = ({
               />
             </Tooltip>
 
-            <Tooltip
-              title={t(
-                "If your search contains explcit keywords/domain. You must buy the products which accept these topics!"
-              )}
-            >
+            <Tooltip title={t("explicit keywords")}>
               <Button
                 className={clsx(
                   "h-[40px] hover:!border-[#3D50EA] dark:hover:!border-[#e1ff00] hover:!text-[#3D50EA] dark:hover:!text-[#e1ff00]",

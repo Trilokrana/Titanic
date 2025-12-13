@@ -221,6 +221,7 @@ export default function ProductsTable({
       checked: !section.startsWith("EXPLICIT") && !section.startsWith("PR_"),
     },
     { label: "R/L", value: "RL_RATIO", checked: !section.startsWith("PR_") },
+    //{ label: "Deal", value: "SALE", checked: true },
     ...(path.includes("adv") // if advertorial page table
       ? [
           {
@@ -2278,6 +2279,7 @@ export default function ProductsTable({
                 align: "right",
                 sorter: true,
                 width: 115,
+                // hidden: isHidden("SALE"),
                 hidden: section !== "DEALS" && section !== "EXPLICIT_DEALS",
                 sortOrder: getSortOrder("SALE"),
                 sortIcon: () => {},

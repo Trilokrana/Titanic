@@ -221,7 +221,7 @@ export default function Navbar({ glassmorphism = false }) {
   return (
     <NavbarWrapper
       className={cn(
-        "text-content border-outline-1 absolute top-0 right-0 left-0 z-20 flex h-[74px] w-full items-center justify-center border-b bg-[#f0f4f8] px-[40px] dark:bg-[#0c111ded]",
+        "text-content border-outline-1 absolute top-0 right-0 left-0 z-20 flex h-[74px] w-full items-center justify-center border-b bg-[#f0f4f8] px-[40px] dark:bg-[#0c111ded] dark:border-grey",
         {
           glassmorphism: glassmorphism && !darkMode,
         }

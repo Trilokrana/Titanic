@@ -52,7 +52,7 @@ type AiSearchResultProps = {
 };
 
 export const TablePopover: React.FC<TablePopoverProps> = ({ content }) => {
-  const t = useTranslations("LinkfinderAI");
+  const t = useTranslations("LinkFinderAI");
   return (
     <Popover
       placement="bottomLeft"
@@ -74,7 +74,7 @@ export default function AiSearchResultAdminNew({
   competitors,
   keywords,
 }: AiSearchResultProps) {
-  const t = useTranslations("LinkfinderAI");
+  const t = useTranslations("LinkFinderAI");
   const lang = useLocale();
   const { darkMode } = useTheme();
 
@@ -455,11 +455,10 @@ export default function AiSearchResultAdminNew({
                 size="small"
                 onClick={() => setActiveKeywordData(item)}
                 className={clsx(
-                  "text-content !font-semibold hover:!text-[#FFF] dark:hover:!text-[#333741] dark:border-[#333741] hover:!border-[#3D50EA] dark:hover:!border-[#e1ff00] hover:!bg-[#3D50EA] dark:hover:!bg-[#e1ff00] !rounded-md",
-                  {
-                    "border border-[#3D50EA] dark:border-[#e1ff00] !text-[#FFF] dark:!text-[#333741] bg-[#3D50EA] dark:bg-[#e1ff00] !font-semibold":
-                      activeKeywordData.KEYWORD === item.KEYWORD,
-                  }
+                  "!font-semibold !rounded-md transition-all",
+                  activeKeywordData.KEYWORD === item.KEYWORD
+                    ? "bg-[#3D50EA] border border-[#3D50EA] !text-white dark:bg-[#e1ff00] dark:border-[#e1ff00] dark:!text-[#333741]"
+                    : "text-content hover:bg-[#3D50EA] hover:border-[#3D50EA] hover:!text-white dark:hover:bg-[#e1ff00] dark:hover:border-[#e1ff00] dark:hover:!text-[#333741]"
                 )}
               >
                 <span className="text-12">{item.KEYWORD}</span>
@@ -578,9 +577,7 @@ export default function AiSearchResultAdminNew({
                 content={
                   <div className="w-[300px] text-12 leading-18 normal-case">
                     <div className="font-normal">
-                      {t(
-                        "The target position is an estimate of the minimum Google position that can be achieved through pure link building. It is based on the domain rating (DR) and the number of referring domains (RD)"
-                      )}
+                      {t("target position of google")}
                     </div>
                   </div>
                 }
