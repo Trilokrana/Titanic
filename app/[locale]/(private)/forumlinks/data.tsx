@@ -77,7 +77,7 @@ const PopoverGlobalStyles = createGlobalStyle`
 
 export default function Forumlinks() {
   const router = useRouter();
-  const t = useTranslations("ForumLinks");
+  const t = useTranslations("FormLinks");
   const lang = useLocale();
   const { customer, cart, updateCart } = useShared();
   const [value, setValue] = useState(24);
@@ -366,7 +366,7 @@ export default function Forumlinks() {
                   </h2>
                   <p className="text-[#2B456B] font-medium">
                     <span>
-                      {pkg.ITEMS_COUNT} {t("Forumlinks")}
+                      {pkg.ITEMS_COUNT} {t("FORUMLINKS_TITLE")}
                     </span>
                   </p>
                 </div>
