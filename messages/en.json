@@ -2010,7 +2010,9 @@
     "back": "back",
     "Search": "Search",
     "Customize order": "Customize order",
-    "ACTION_REQUIRED": "ACTION REQUIRED"
+    "ACTION_REQUIRED": "ACTION REQUIRED",
+    "Content creation": "Content creation",
+    "IN_PROGRESS": "In Progress"
   },
   "settings": {
     "Personal information": "Personal information",

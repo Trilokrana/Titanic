@@ -2034,7 +2034,9 @@
     "back": "zurück",
     "Search": "Suche",
     "Customize order": "Buchung personalisieren",
-    "ACTION_REQUIRED": "AKTION ERFORDERLICH"
+    "ACTION_REQUIRED": "AKTION ERFORDERLICH",
+    "Content creation": "Erstellung von Inhalten",
+    "IN_PROGRESS": "In Bearbeitung"
   },
   "settings": {
     "Personal information": "Persönliche Informationen",
