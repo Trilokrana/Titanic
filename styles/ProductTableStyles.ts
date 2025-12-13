@@ -44,7 +44,12 @@ export const CustomTable = styled(Table)`
   }
 
   .ant-table-container {
-    max-width: calc(100vw - 176px) !important;
+    width: 100% !important;
+    overflow-x: hidden !important;
+  }
+  
+  .ant-table-body {
+    overflow-x: hidden !important;
   }
 
   th.ant-table-cell {
