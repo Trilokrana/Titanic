@@ -2,7 +2,8 @@ import { TrashIcon } from "@/components/Icons";
 import { IInternalUser } from "@/types/internal-accounts";
 import { getPermissionTree } from "@/utils/functions";
 import { SafetyCertificateTwoTone } from "@ant-design/icons";
-import { Popover, Tooltip, Tree, Table } from "antd";
+import { Popover, Tooltip, Tree } from "antd";
+import { Table } from "flowbite-react";
 import moment from "moment";
 import {
   HeadCell,

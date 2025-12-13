@@ -997,9 +997,9 @@ export default function LinkPackage() {
                       )}
                       ,- €
                     </div>
-                    <div className="text-center text-[#2B456B] font-medium text-[20px] line-through mb-1">
+                    {/* <div className="text-center text-[#2B456B] font-medium text-[20px] line-through mb-1">
                       {selectedEnterprisePackage?.PRICE}€
-                    </div>
+                    </div> */}
                   </div>
                   <div className="bg-[#2B456B] absolute top-0 left-[160px] whitespace-nowrap text-white px-4 py-[4px] rounded-full text-xs font-medium">
                     <span className="text-[#27ff2d]">

@@ -164,7 +164,11 @@ export default async function LocaleLayout({
           strategy="afterInteractive"
           dangerouslySetInnerHTML={{
             __html: `
-              window.intercomSettings = { app_id: "n8b6b65l" };
+              window.intercomSettings = {
+                api_base: "https://api-iam.intercom.io",
+                app_id: "n8b6b65l",
+                custom_launcher_selector: "#launch-chat"
+              };
               (function(){
                 var w = window;
                 var ic = w.Intercom;

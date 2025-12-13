@@ -10,6 +10,7 @@ import React from "react";
 import styled from "styled-components";
 import Show from "../Others/Show";
 import ProductRow from "../Linkfinder/ProductRow";
+import clsx from "clsx";
 
 const ProductsTable = styled.table<{ $darkMode: boolean }>`
   th {
@@ -62,7 +63,7 @@ export const TablePopover: React.FC<TablePopoverProps> = ({
         )}
       >
         <div
-          className={cn("relative text-14 font-medium", {
+          className={clsx("relative text-14 font-medium", {
             "font-bold!": emphasize,
           })}
         >
@@ -76,13 +77,13 @@ export const TablePopover: React.FC<TablePopoverProps> = ({
             />
             <div className="flex flex-col -mr-2">
               <ChevronUpIcon
-                className={cn("w-[9px] stroke-content -mb-[2px]", {
+                className={clsx("w-[9px] stroke-content -mb-[2px]", {
                   "stroke-white": sortDirection === "DESC",
                   "stroke-slate-500": sortDirection === "ASC",
                 })}
               />
               <ChevronDownIcon
-                className={cn("w-[9px] stroke-content -mb-[2px]", {
+                className={clsx("w-[9px] stroke-content -mb-[2px]", {
                   "stroke-white": sortDirection === "ASC",
                   "stroke-slate-500": sortDirection === "DESC",
                 })}
@@ -131,7 +132,7 @@ export default function LinkFinderProductsTable({
             <TablePopover
               title={t("publisher")}
               content={t("publisherTooltip")}
-              titleContainerClass="!justify-start"
+              titleContainerClass="justify-start"
               showSort={false}
             />
           </th>

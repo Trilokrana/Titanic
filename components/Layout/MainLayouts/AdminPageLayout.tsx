@@ -43,7 +43,7 @@ export default function AdminPageLayout({
         <AdminSidebar />
         <NewPageLayoutBox
           {...props}
-          className="w-[95vw] h-screen overflow-y-auto overflow-x-hidden"
+          className="w-[calc(100vw-74px)] flex-1 h-screen overflow-y-auto overflow-x-hidden"
         >
           <div className="w-full relative">
             <div className="py-[25px] w-full min-h-[calc(100vh-100px)]">

@@ -52,7 +52,7 @@ export default function AdminPublishersPage() {
           page,
           pageSize,
           search,
-        },
+        }
       );
       setPublishers(res?.data.data ?? []);
       setPageCount(Math.ceil(res?.data?.count / pageSize) ?? 0);
@@ -92,7 +92,6 @@ export default function AdminPublishersPage() {
 
   return (
     <>
-
       <AddPublisherModal
         open={modalOpen}
         onCancel={() => setModalOpen(false)}
@@ -143,7 +142,10 @@ export default function AdminPublishersPage() {
               <table className="w-full text-sm text-left">
                 <thead className="text-xs text-[#475467] border-y">
                   <tr>
-                    <th scope="col" className="px-6 py-3 font-normal">
+                    <th
+                      scope="col"
+                      className="px-6 !max-w-[280px]! truncate! text-ellipsis! py-3 font-normal"
+                    >
                       Company
                     </th>
                     <th scope="col" className="px-6 py-3 font-normal">
@@ -179,8 +181,8 @@ export default function AdminPublishersPage() {
                 <tbody>
                   {publishers.map((p) => (
                     <tr key={p.ID} className="bg-white border-b">
-                      <td className="px-6 py-4 whitespace-nowrap">
-                        <div className="flex flex-col gap-1">
+                      <td className="px-6 py-4 whitespace-nowrap max-w-[280px] truncate text-ellipsis">
+                        <div className="flex flex-col gap-1 max-w-[280px] truncate !text-ellipsis">
                           {p?.COMPANY_NAME ?? "-"}
                         </div>
                       </td>
