@@ -24,7 +24,7 @@ import moment from "moment";
 
 import { useLocale, useTranslations } from "next-intl";
 import { usePathname, useRouter } from "@/i18n/routing";
-import { useSearchParams } from "next/navigation";
+import { useParams, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import styled from "styled-components";
 
@@ -91,7 +91,10 @@ export default function OrderDetailsPage() {
   const t = useTranslations("Orders");
   const lang = useLocale();
   const router = useRouter();
-  const { get } = useSearchParams();
+  const params = useParams();
+  const searchParams = useSearchParams();
+  const customize = searchParams.get("customize") === "true";
+  const orderId = params.orderId as string;
   const { customer } = useShared();
 
   const [order, setOrder] = useState<IPressReleaseOrder>(
@@ -166,7 +169,7 @@ export default function OrderDetailsPage() {
 
   const fetchOrder = async () => {
     const orderResp = await Axios.post("/api/v2/press-release/get-order", {
-      order_id: get("orderId"),
+      order_id: orderId,
     }).then((res) => res.data);
 
     if (!!orderResp.ID) {
@@ -183,11 +186,11 @@ export default function OrderDetailsPage() {
   }, [loading]);
 
   useEffect(() => {
-    if (get("customize") === "true" && !loading) {
+    if (customize && !loading) {
       toggleCustomizeOrderModal();
     }
-    console.log("Query parameters: ", get("customize"));
-  }, [get, loading]);
+    console.log("Query parameters: ", customize);
+  }, [customize, loading]);
 
   const customDot: StepsProps["progressDot"] = (
     dot,
