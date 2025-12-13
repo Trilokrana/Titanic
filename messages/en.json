@@ -4320,6 +4320,7 @@
   },
   "CustomizeOrder": {
     "title": "Customize Order",
+    "This field is mandatory": "This field is mandatory",
     "textCreation": "Text creation",
     "freeContent": "Free content (700 words)",
     "Free content (700 words)": "Free content (700 words)",
@@ -4426,7 +4427,29 @@
     "orderCustomized": "Customized order successfully!",
     "Industry/Category": "Industry/Category",
     "Detailed Topic": "Detailed Topic",
-    "Image": "Image"
+    "Image": "Image",
+    "Company": "Company",
+    "First name": "First name",
+    "Last name": "Last name",
+    "Address": "Address",
+    "Choose country": "Choose country",
+    "Cancel": "Cancel",
+    "Send now!": "Send now!",
+    "This field is mandatory": "This field is mandatory",
+    "Link target": "Link target",
+    "Anchor text": "Anchor text",
+    "Language": "Language",
+    "PR Type": "PR Type",
+    "YouTube Video Link (optional)": "YouTube Video Link (optional)",
+    "Notes (optional)": "Notes (optional)",
+    "City": "City",
+    "Postal code": "Postal code",
+    "Email": "Email",
+    "Website": "Website",
+    "Company Description": "Company Description",
+    "First Name": "First Name",
+    "Last Name": "Last Name",
+    "Postal Code": "Postal Code"
   },
 
   "LinkFinderProductsTable": {
