@@ -35,7 +35,8 @@
     "Forgot Password?": "Forgot Password?",
     "Don't have an account yet?": "Don't have an account yet?",
     "Register now!": "Register now!",
-    "This field is mandatory": "This field is mandatory"
+    "This field is mandatory": "This field is mandatory",
+    "Please enter a valid email": "Please enter a valid email"
   },
   "ResetPassword": {
     "Reset password": "Reset password",
@@ -354,6 +355,7 @@
   },
   "Dashboard": {
     "Media offers": "Media offers",
+    "Delete": "Delete",
     "Select document": "Select document",
     "or drop here": "or drop here",
     "Are you sure you want to delete the whole link profile? This action cannot be undone!": "Are you sure you want to delete the whole link profile? This action cannot be undone!",
@@ -2232,7 +2234,8 @@
   "premium_content": {
     "hero_line_1": "<blue>Premium content</blue> for maximum",
     "hero_line_2": " Visibility on Google",
-    "faq_intro": "Here's everything you need to know about our Premium Content. Didn't find your question? Ask <br/>",
+    "faq_intro": "Here's everything you need to know about our Premium Content. Didn't find your question?",
+    "ask": "Ask",
     "hero_desc_1": "<b>SEO texts</b> are more than just words on a website - they are the key to boosting your brand's visibility on Google and other search engines. By using the right mix of keywords and a smart structure, you ensure that your content is found exactly when potential customers are searching for your topics.",
     "hero_desc_2": "<b>Why is this important?</b> Because well-crafted SEO texts attract more visitors, who can then be converted into leads. The result? More revenue and greater brand awareness.",
     "feature_ai_title": "Next Level KI-Content",
@@ -2690,6 +2693,9 @@
   "global": {
     "Order Placement": "Order Placement",
     "Personalization": "Personalization",
+    "Law": "Law",
+    "& Politics": "& Politics",
+    "Government": "Government",
     "Customize order": "Customize order",
     "Content creation": "Content creation",
     "Content approval": "Content approval",

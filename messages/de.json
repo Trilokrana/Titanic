@@ -32,7 +32,8 @@
     "Forgot Password?": "Passwort vergessen?",
     "Don't have an account yet?": "Du hast noch keinen Account?",
     "Register now!": "Jetzt registrieren!",
-    "This field is mandatory": "Dieses Feld ist ein Pflichtfeld"
+    "This field is mandatory": "Dieses Feld ist ein Pflichtfeld",
+    "Please enter a valid email": "Bitte geben Sie eine gültige E-Mail-Adresse ein"
   },
   "ResetPassword": {
     "Reset password": "Passwort zurücksetzen",
@@ -352,6 +353,7 @@
     "This field is required": "Dieses Feld ist erforderlich",
     "Domain is required": "Domain ist erforderlich",
     "Media offers": "Medienangebote",
+    "Delete": "Löschen",
     "Are you sure you want to delete the whole link profile? This action cannot be undone!": "Möchten Sie das gesamte Link-Profil wirklich löschen? Diese Aktion kann nicht rückgängig gemacht werden!",
     "Search": "Suche",
     "Quality Filter": "Qualitätsfilter",
@@ -492,6 +494,9 @@
     "Health & Fitness": "Gesundheit & Fitness",
     "Hobbies & Interests": "Hobbys & Interessen",
     "Home & Garden": "Haus & Garten",
+    "Law": "Recht",
+    "& Politics": "Recht & Politik",
+    "Government": "Regierung",
     "Law, Government, & Politics": "Recht, Regierung & Politik",
     "News / Weather / Information": "Nachrichten / Wetter / Informationen",
     "Personal Finance": "Persönliche Finanzen",
@@ -2302,7 +2307,8 @@
     "content_plan_desc_2": "Sobald der Plan fertig ist, senden wir ihn Ihnen zur Freigabe – und dann kann es losgehen!",
     "content_creation_desc": "Jetzt können Sie sich zurücklehnen – unsere Content-Ersteller beginnen mit der Erstellung Ihrer Inhalte und senden Ihnen diese wöchentlich zu.",
     "publishing_desc": "Jetzt sind Sie dran: Sobald Sie Ihren frischen Content erhalten haben, ist der nächste Schritt, ihn so schnell wie möglich zu veröffentlichen, damit er schnell ranken kann – und das war's!",
-    "faq_intro": "Hier finden Sie alles, was Sie über unseren Premium Content wissen müssen. Haben Sie Ihre Frage nicht gefunden? Fragen Sie <br/>",
+    "faq_intro": "Hier erfährst du alles über unseren Premium Content. War deine Frage nicht dabei?",
+    "ask": "Stelle deine Frage",
     "faq_chat_link": "direkt im Live-Chat.",
     "consultation_title": "Haben Sie spezielle Content-Wünsche?",
     "consultation_desc": "Buchen Sie ein kostenloses Beratungsgespräch für unseren Premium Content.",

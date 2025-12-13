@@ -132,7 +132,7 @@
   *::before,
   *::after {
     box-sizing: border-box;
-    border-color: #e5e7eb;
+    border-color: var(--color-border-1);
   }
 
   html,
