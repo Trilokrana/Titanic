@@ -232,29 +232,34 @@ export default function FulfillmentsTable({
         </colgroup>
 
         <TableHead className="bg-white divide-y">
-          {bulkMode && (
-            <HeadCell className="bg-transparent">
-              <Checkbox disabled />
-            </HeadCell>
-          )}
-          {Columns.map((col, index) => (
-            <HeadCell
-              key={index}
-              onClick={handleSortClick(col.key ?? col.name, !!col?.allow_sort)}
-              className={`w-[20px] rounded-none cursor-pointer ${
-                activeSortColumn === col.key ? "bg-secondary" : "bg-white"
-              }`}
-            >
-              <button className="flex items-center whitespace-nowrap">
-                <span className={!!col.key ? "" : "sr-only"}>{col.name}</span>
-                {col?.allow_sort && (
-                  <div>
-                    <ChevronUpDownIcon className="h-3 w-4 ml-1" />
-                  </div>
+          <TableRow>
+            {bulkMode && (
+              <HeadCell className="bg-transparent">
+                <Checkbox disabled />
+              </HeadCell>
+            )}
+            {Columns.map((col, index) => (
+              <HeadCell
+                key={index}
+                onClick={handleSortClick(
+                  col.key ?? col.name,
+                  !!col?.allow_sort
                 )}
-              </button>
-            </HeadCell>
-          ))}
+                className={`w-[20px] rounded-none cursor-pointer ${
+                  activeSortColumn === col.key ? "bg-secondary" : "bg-white"
+                }`}
+              >
+                <button className="flex items-center whitespace-nowrap">
+                  <span className={!!col.key ? "" : "sr-only"}>{col.name}</span>
+                  {col?.allow_sort && (
+                    <div>
+                      <ChevronUpDownIcon className="h-3 w-4 ml-1" />
+                    </div>
+                  )}
+                </button>
+              </HeadCell>
+            ))}
+          </TableRow>
         </TableHead>
 
         <TableBody className={cn({ copyMode: copyMode })}>
@@ -266,19 +271,19 @@ export default function FulfillmentsTable({
                     disabled={order.STATUS === "FINISHED"}
                     checked={
                       selectedOrders?.findIndex(
-                        (i) => i.DETAIL_ID === order.DETAIL_ID,
+                        (i) => i.DETAIL_ID === order.DETAIL_ID
                       ) > -1
                     }
                     onChange={(e) => {
                       if (
                         selectedOrders?.findIndex(
-                          (i) => i.DETAIL_ID === order.DETAIL_ID,
+                          (i) => i.DETAIL_ID === order.DETAIL_ID
                         ) > -1
                       ) {
                         onSelectedOrdersChange(
                           selectedOrders?.filter(
-                            (i) => i.DETAIL_ID !== order.DETAIL_ID,
-                          ),
+                            (i) => i.DETAIL_ID !== order.DETAIL_ID
+                          )
                         );
                       } else {
                         onSelectedOrdersChange([...selectedOrders, order]);
@@ -315,7 +320,7 @@ export default function FulfillmentsTable({
               <TableCell
                 onClick={handleCopy(
                   "Order Date",
-                  moment(order.CREATED_AT).format("DD.MM.YY"),
+                  moment(order.CREATED_AT).format("DD.MM.YY")
                 )}
               >
                 {moment(order.CREATED_AT).format("DD.MM.YY")}
@@ -349,7 +354,7 @@ export default function FulfillmentsTable({
                 {format(
                   order.IS_LINK_PACKAGE || order.IS_FORENLINK
                     ? Math.round(order.PRICE / order.BACKLINKS_COUNT)
-                    : +order.PRICE,
+                    : +order.PRICE
                 )}{" "}
                 €
               </TableCell>
@@ -395,7 +400,7 @@ export default function FulfillmentsTable({
                               onClick={() =>
                                 onAction(
                                   "SEND_NOT_RESPONDING_MAIL_WITH_ALTERNATIVE",
-                                  order,
+                                  order
                                 )
                               }
                               className="min-w-[40px] w-[40px] h-[40px] text-16 rounded-lg font-semibold flex justify-center items-center bg-[#1A2742] text-white"
@@ -434,7 +439,7 @@ export default function FulfillmentsTable({
                                 onClick={() => {
                                   if (order.TEXT_APPROVAL_LINK?.length)
                                     return message.info(
-                                      "Content already sent!",
+                                      "Content already sent!"
                                     );
                                   onAction("APPROVE_CONTENT", order);
                                 }}
@@ -443,7 +448,7 @@ export default function FulfillmentsTable({
                                   {
                                     "opacity-60":
                                       order.TEXT_APPROVAL_LINK?.length,
-                                  },
+                                  }
                                 )}
                               >
                                 <DocumentArrowUpIcon className="h-6 w-6 stroke-white" />
@@ -501,7 +506,7 @@ export default function FulfillmentsTable({
                                 {
                                   "opacity-60":
                                     order.TEXT_APPROVAL && !order.TEXT_APPROVED,
-                                },
+                                }
                               )}
                             >
                               <CheckIcon2 className="h-5 w-5" />

@@ -538,7 +538,7 @@ export default function AdminBatchDetailsPage() {
                 <div className="flex justify-end items-center gap-2">
                   <div
                     hidden={!getTabData().selected}
-                    className="text-primary mr-2"
+                    className="text-black mr-2"
                   >
                     {getTabData().selected} {t("selected")}
                   </div>

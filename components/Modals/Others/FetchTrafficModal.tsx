@@ -165,7 +165,7 @@ export default function FetchTrafficModal({ ...props }: ModalProps) {
         </div>
       }
       okButtonProps={{
-        className: "bg-primary",
+        className: "bg-grey",
         disabled: !activateImport && !trafficData.length,
         loading: importing,
       }}

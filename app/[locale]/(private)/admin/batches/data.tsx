@@ -62,7 +62,7 @@ export default function AdminBatchesPage() {
       onOk: async () => {
         await Axios.post(
           "/api/admin/portfolio/batches/delete-batche",
-          batch,
+          batch
         ).then((res) => {
           if (res.data?.success) {
             message.success(t("deleteSuccess"));
@@ -94,7 +94,6 @@ export default function AdminBatchesPage() {
 
   return (
     <>
-
       <ImportProductsModal
         open={importModalVisible}
         onCancel={toggleImportModal}
@@ -145,7 +144,7 @@ export default function AdminBatchesPage() {
             <div className="grid lg:grid-cols-3 xxl:grid-cols-5 gap-6">
               {batches.map((batch, index) => (
                 <Link key={index} href={`/admin/batches/${batch.ID}`}>
-                  <div className="bg-[#F9FAFB] border-[#EAECF0] border rounded-xl">
+                  <div className="bg-[#F9FAFB] border-[#EAECF0] border rounded-xl text-black">
                     <div className="p-4 border-[#EAECF0] border-b gap-[20px] flex justify-between items-center">
                       <div className="flex gap-4  items-center">
                         <div className="rounded-full bg-[#F2F4F7] flex items-center justify-center h-[40px] min-w-[40px] w-[40px]">

@@ -16,15 +16,17 @@ import clsx from "clsx";
 import { Spinner } from "flowbite-react";
 import moment from "moment";
 import { Link } from "@/i18n/routing";
-import { useSearchParams } from "next/navigation";
+import { useParams, useSearchParams } from "next/navigation";
 import React, { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import Button from "@/components/Customized/Button";
 
 export default function AdminProductDetailsPage() {
   const t = useTranslations("AdminProductDetails");
-  const params = useSearchParams();
-  const domain = params.get("domain");
+  const params = useParams();
+  const domain = params?.domain
+    ? decodeURIComponent(params.domain as string)
+    : "";
   const message = useMessage();
 
   const [loading, setLoading] = useState<boolean>(true);
@@ -38,7 +40,7 @@ export default function AdminProductDetailsPage() {
         "/api/admin/product-management/get-product-details",
         {
           domain,
-        },
+        }
       );
       setProductDetails(res.data?.productDetails);
       setProductLogs(res.data?.productLogs?.[0]);
@@ -83,7 +85,7 @@ export default function AdminProductDetailsPage() {
                       {
                         "bg-green-500": productDetails?.AVAILABLE,
                         "bg-red-500": !productDetails?.AVAILABLE,
-                      },
+                      }
                     )}
                   />
                   <div className="self-stretch">{productDetails?.DOMAIN}</div>
@@ -134,7 +136,7 @@ export default function AdminProductDetailsPage() {
                 <div className="mt-1 text-slate-600">
                   {productDetails?.CREATED_AT
                     ? moment(productDetails?.LAST_UPDATED_AT).format(
-                        "DD MMM YY",
+                        "DD MMM YY"
                       )
                     : " -"}
                 </div>
@@ -152,15 +154,10 @@ export default function AdminProductDetailsPage() {
                 </div>
               </div>
               <div className="flex flex-col justify-center pr-6 pl-1 font-medium border-r border-gray-300 border-solid">
-                <div className="text-gray-400">
-                  {t("fields.explicitPrice")}
-                </div>
+                <div className="text-gray-400">{t("fields.explicitPrice")}</div>
                 <div className="mt-1 text-slate-600">
                   {productDetails?.EXPLICIT_PRICE
-                    ? `${formatNumber(
-                        productDetails?.EXPLICIT_PRICE,
-                        "en",
-                      )} €`
+                    ? `${formatNumber(productDetails?.EXPLICIT_PRICE, "en")} €`
                     : "-"}
                 </div>
               </div>
@@ -187,41 +184,25 @@ export default function AdminProductDetailsPage() {
               <div className="flex flex-col justify-center pr-6 pl-1 font-medium whitespace-nowrap border-r border-gray-300 border-solid">
                 <div className="text-gray-400">{t("fields.da")}</div>
                 <div className="mt-1 text-slate-600">
-                  {productDetails?.DA ? (
-                    <span>{productDetails?.DA}</span>
-                  ) : (
-                    "-"
-                  )}
+                  {productDetails?.DA ? <span>{productDetails?.DA}</span> : "-"}
                 </div>
               </div>
               <div className="flex flex-col justify-center pr-6 pl-1 font-medium whitespace-nowrap border-r border-gray-300 border-solid">
                 <div className="text-gray-400">{t("fields.dr")}</div>
                 <div className="mt-1 text-slate-600">
-                  {productDetails?.DR ? (
-                    <span>{productDetails?.DR}</span>
-                  ) : (
-                    "-"
-                  )}
+                  {productDetails?.DR ? <span>{productDetails?.DR}</span> : "-"}
                 </div>
               </div>
               <div className="flex flex-col justify-center pr-6 pl-1 font-medium whitespace-nowrap border-r border-gray-300 border-solid">
                 <div className="text-gray-400">{t("fields.rd")}</div>
                 <div className="mt-1 text-slate-600">
-                  {productDetails?.RD ? (
-                    <span>{productDetails?.RD}</span>
-                  ) : (
-                    "-"
-                  )}
+                  {productDetails?.RD ? <span>{productDetails?.RD}</span> : "-"}
                 </div>
               </div>
               <div className="flex flex-col justify-center pr-6 pl-1 font-medium whitespace-nowrap border-r border-gray-300 border-solid">
                 <div className="text-gray-400">{t("fields.ld")}</div>
                 <div className="mt-1 text-slate-600">
-                  {productDetails?.LD ? (
-                    <span>{productDetails?.LD}</span>
-                  ) : (
-                    "-"
-                  )}
+                  {productDetails?.LD ? <span>{productDetails?.LD}</span> : "-"}
                 </div>
               </div>
               <div className="flex flex-col justify-center pr-6 pl-1 font-medium whitespace-nowrap border-r border-gray-300 border-solid">
@@ -237,31 +218,19 @@ export default function AdminProductDetailsPage() {
               <div className="flex flex-col justify-center pr-6 pl-1 font-medium whitespace-nowrap border-r border-gray-300 border-solid">
                 <div className="text-gray-400">{t("fields.si")}</div>
                 <div className="mt-1 text-slate-600">
-                  {productDetails?.SI ? (
-                    <span>{productDetails?.SI}</span>
-                  ) : (
-                    "-"
-                  )}
+                  {productDetails?.SI ? <span>{productDetails?.SI}</span> : "-"}
                 </div>
               </div>
               <div className="flex flex-col justify-center pr-6 pl-1 font-medium whitespace-nowrap border-r border-gray-300 border-solid">
                 <div className="text-gray-400">{t("fields.tf")}</div>
                 <div className="mt-1 text-slate-600">
-                  {productDetails?.TF ? (
-                    <span>{productDetails?.TF}</span>
-                  ) : (
-                    "-"
-                  )}
+                  {productDetails?.TF ? <span>{productDetails?.TF}</span> : "-"}
                 </div>
               </div>
               <div className="flex flex-col justify-center pr-6 pl-1 font-medium whitespace-nowrap border-r border-gray-300 border-solid">
                 <div className="text-gray-400">{t("fields.ss")}</div>
                 <div className="mt-1 text-slate-600">
-                  {productDetails?.SS ? (
-                    <span>{productDetails?.SS}</span>
-                  ) : (
-                    "-"
-                  )}
+                  {productDetails?.SS ? <span>{productDetails?.SS}</span> : "-"}
                 </div>
               </div>
               <div className="flex flex-col justify-center pr-6 pl-1 font-medium whitespace-nowrap border-r border-gray-300 border-solid">
@@ -281,9 +250,7 @@ export default function AdminProductDetailsPage() {
                 </div>
               </div>
               <div className="flex flex-col justify-center pr-6 pl-1 font-medium whitespace-nowrap border-gray-300 border-solid">
-                <div className="text-gray-400">
-                  {t("fields.explicitSale")}
-                </div>
+                <div className="text-gray-400">{t("fields.explicitSale")}</div>
                 <div className="mt-1 text-slate-600">
                   {productDetails?.EXPLICIT_SALE
                     ? `${productDetails?.EXPLICIT_SALE} %`
@@ -359,4 +326,3 @@ export default function AdminProductDetailsPage() {
     </div>
   );
 }
-
