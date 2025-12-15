@@ -33,15 +33,21 @@ export default function ProceedOrderModal({
 
     message.success("Order Proceeded successfully!");
 
-    if (!order.IS_FORENLINK) {
-      let asanaTaskRes = await Axios.post("/api/asana/update-task", {
-        FULFILLMENT_ID: order.DETAIL_ID,
-        STATUS: "PROCEEDING",
-        TYPE: order.IS_LINK_PACKAGE ? "LINKPAKETE" : "CONTENTLINKS",
-      });
+    if (!order.IS_FORENLINK && !order.IS_COMMUNITY_MENTIONS) {
+      try {
+        const asanaTaskRes = await Axios.post("/api/asana/update-task", {
+          FULFILLMENT_ID: order.DETAIL_ID,
+          STATUS: "PROCEEDING",
+          TYPE: order.IS_LINK_PACKAGE ? "LINKPAKETE" : "CONTENTLINKS",
+        });
 
-      if (!!asanaTaskRes.data?.gid) {
-        message.success("Synced with Asana successfully!");
+        if (!!asanaTaskRes?.data?.gid) {
+          message.success("Synced with Asana successfully!");
+        }
+      } catch (asanaErr) {
+        // Don't fail the whole flow if Asana sync fails
+        console.error("Asana sync failed:", asanaErr);
+        // Optionally show a non-blocking warning
       }
     }
 
@@ -63,9 +69,7 @@ export default function ProceedOrderModal({
       onClose={props.onClose}
       className="max-w-[400px!important]"
       noDivider
-      header={
-        <div className={cn("text-18 font-semibold ")}>Proceed Order</div>
-      }
+      header={<div className={cn("text-18 font-semibold ")}>Proceed Order</div>}
     >
       <div className="mt-5 text-14 text-gray-600">
         Are you sure you want to proceed order? Only proceed order if Publisher

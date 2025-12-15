@@ -80,6 +80,7 @@ export type IFulfillment = {
   AAD_PRICE: number;
   IS_FORENLINK: boolean;
   IS_LINK_PACKAGE: boolean;
+  IS_COMMUNITY_MENTIONS: boolean;
   INDEX: number;
   BACKLINKS_COUNT: number;
   PRODUCT: string;

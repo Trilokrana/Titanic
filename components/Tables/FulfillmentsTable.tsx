@@ -29,6 +29,8 @@ import { truncate } from "@/utils/functions";
 import { Badge, Checkbox, message, Tooltip } from "antd";
 import Show from "../Others/Show";
 import IUProtected from "../Others/IUProtected";
+import clsx from "clsx";
+import Image from "next/image";
 
 const format = (amount: number) => {
   let str = Number(amount)?.toLocaleString("es-ES", {
@@ -232,37 +234,32 @@ export default function FulfillmentsTable({
         </colgroup>
 
         <TableHead className="bg-white divide-y">
-          <TableRow>
-            {bulkMode && (
-              <HeadCell className="bg-transparent">
-                <Checkbox disabled />
-              </HeadCell>
-            )}
-            {Columns.map((col, index) => (
-              <HeadCell
-                key={index}
-                onClick={handleSortClick(
-                  col.key ?? col.name,
-                  !!col?.allow_sort
+          {bulkMode && (
+            <HeadCell className="bg-transparent">
+              <Checkbox disabled />
+            </HeadCell>
+          )}
+          {Columns.map((col, index) => (
+            <HeadCell
+              key={index}
+              onClick={handleSortClick(col.key ?? col.name, !!col?.allow_sort)}
+              className={`w-[20px] rounded-none cursor-pointer ${
+                activeSortColumn === col.key ? "bg-secondary" : "bg-white"
+              }`}
+            >
+              <button className="flex items-center whitespace-nowrap">
+                <span className={!!col.key ? "" : "sr-only"}>{col.name}</span>
+                {col?.allow_sort && (
+                  <div>
+                    <ChevronUpDownIcon className="h-3 w-4 ml-1" />
+                  </div>
                 )}
-                className={`w-[20px] rounded-none cursor-pointer ${
-                  activeSortColumn === col.key ? "bg-secondary" : "bg-white"
-                }`}
-              >
-                <button className="flex items-center whitespace-nowrap">
-                  <span className={!!col.key ? "" : "sr-only"}>{col.name}</span>
-                  {col?.allow_sort && (
-                    <div>
-                      <ChevronUpDownIcon className="h-3 w-4 ml-1" />
-                    </div>
-                  )}
-                </button>
-              </HeadCell>
-            ))}
-          </TableRow>
+              </button>
+            </HeadCell>
+          ))}
         </TableHead>
 
-        <TableBody className={cn({ copyMode: copyMode })}>
+        <TableBody className={clsx({ copyMode: copyMode })}>
           {orders.map((order, index) => (
             <TableRow key={index}>
               {bulkMode && (
@@ -333,7 +330,10 @@ export default function FulfillmentsTable({
               </TableCell>
 
               <TableCell onClick={handleCopy("Product", order.PRODUCT)}>
-                {copyMode || order.IS_LINK_PACKAGE || order.IS_FORENLINK ? (
+                {copyMode ||
+                order.IS_LINK_PACKAGE ||
+                order.IS_FORENLINK ||
+                order.IS_COMMUNITY_MENTIONS ? (
                   <span className="whitespace-nowrap">
                     {order?.PRODUCT ?? order?.PACKAGE}{" "}
                   </span>
@@ -353,7 +353,7 @@ export default function FulfillmentsTable({
               >
                 {format(
                   order.IS_LINK_PACKAGE || order.IS_FORENLINK
-                    ? Math.round(order.PRICE / order.BACKLINKS_COUNT)
+                    ? Math.round(+order.PRICE / order.BACKLINKS_COUNT)
                     : +order.PRICE
                 )}{" "}
                 €
@@ -443,7 +443,7 @@ export default function FulfillmentsTable({
                                     );
                                   onAction("APPROVE_CONTENT", order);
                                 }}
-                                className={cn(
+                                className={clsx(
                                   "min-w-[40px] w-[40px] h-[40px] text-16 rounded-lg font-semibold flex justify-center items-center bg-primary text-content",
                                   {
                                     "opacity-60":
@@ -501,7 +501,7 @@ export default function FulfillmentsTable({
                                 order.TEXT_APPROVAL && !order.TEXT_APPROVED
                               }
                               onClick={() => onAction("FINISH", order)}
-                              className={cn(
+                              className={clsx(
                                 "min-w-[40px] w-[40px] h-[40px] text-16 rounded-lg font-semibold flex justify-center items-center bg-[#4BC34B] text-content",
                                 {
                                   "opacity-60":
@@ -594,10 +594,10 @@ export default function FulfillmentsTable({
 
       {!orders.length && (
         <div className="w-full h-[60vh] flex flex-col justify-center items-center">
-          <img
+          <Image
             src="/assets/svg/Illustration-1.svg"
             className="h-[150px]"
-            alt=""
+            alt="Illustration"
           />
 
           <div className="text-[#4C4CC3] text-20 leading-[58px]">
