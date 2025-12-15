@@ -177,8 +177,8 @@ export default function NewPageLayout({
         const errorMessage =
           error.response?.data?.message ||
           error.message ||
-          "SOMETHING_WENT_WRONG";
-        message.error(t(errorMessage));
+          "Something went wrong!";
+        message.error(errorMessage);
       });
   };
 
