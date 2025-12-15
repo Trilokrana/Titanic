@@ -27,7 +27,6 @@ interface ExpandableRowProps {
   order: IOrder;
   expanded: boolean;
   isAdmin?: boolean;
-  onCustomize: (order: IOrder) => void;
   onExpand: (index: number) => void;
   handleEKDC: (order: IOrder) => void;
   onStatusChange: () => void;
@@ -38,7 +37,6 @@ export default function ExpandableRow({
   index,
   expanded,
   isAdmin,
-  onCustomize,
   onExpand,
   handleEKDC,
   onStatusChange,
@@ -403,7 +401,6 @@ export default function ExpandableRow({
                 <button
                   onClick={(e) => {
                     e.preventDefault();
-                    onCustomize(order);
                   }}
                   className="w-[170px] h-[38px] text-14 rounded-lg font-semibold flex justify-center items-center bg-[#FEF3F2] text-[#B42318]"
                 >
@@ -467,15 +464,14 @@ export default function ExpandableRow({
             >
               <div className="p-[18px]">
                 {order.STATUS === "PLACED" ? (
-                  <button
-                    onClick={() => onCustomize(order)}
-                    className="w-full h-[40px] text-16 rounded-xl font-semibold flex justify-center items-center bg-[#C34B4B] text-white"
-                  >
+                  <button className="w-full h-[40px] text-16 rounded-xl font-semibold flex justify-center items-center bg-[#C34B4B] text-white">
                     {t("Click here to submit personilzation")}{" "}
                   </button>
                 ) : order.STATUS === "CANCELLED" ? (
                   <button className="w-full min-h-[40px] py-2 px-2 text-16 rounded-xl font-semibold flex justify-center items-center bg-[#1A2742] text-white">
-                    {t("cancellationRefundedNotice")}
+                    {t(
+                      "We are sorry to inform you that the publisher has rejected your order. Your payment has already been refunded."
+                    )}
                   </button>
                 ) : order.STATUS === "PROCEEDING" ? (
                   <div>

@@ -16,27 +16,25 @@ import copy from "copy-to-clipboard";
 import { Table, Tooltip } from "flowbite-react";
 import moment from "moment";
 import { useTranslations, useLocale } from "next-intl";
-import { Link } from "@/i18n/routing";
+import Link from "next/link";
 import { TableBody, TableCell } from "./OrdersTable.style";
 import Show from "../Others/Show";
 
-interface LinkPackageRowProps {
+interface PackageRowProps {
   index: number;
   order: IOrder;
   expanded: boolean;
   isAdmin?: boolean;
-  onCustomize: (order: IOrder) => void;
   onExpand: (index: number) => void;
 }
 
-export default function LinkPackageRow({
+export default function PackageRow({
   order,
   index,
   expanded,
   isAdmin,
-  onCustomize,
   onExpand,
-}: LinkPackageRowProps) {
+}: PackageRowProps) {
   const t = useTranslations("AdminOrders");
   const lang = useLocale();
 
@@ -57,12 +55,12 @@ export default function LinkPackageRow({
     return (
       <div className="grid gap-6">
         {order.DETAILS.map((details, index) => (
-          <div className="grid gap-4 text-content" key={index}>
+          <div className="grid gap-4 text-content">
             <div className="grid grid-cols-2 gap-4 text-16">
               <div className="h-[40px] bg-white rounded-lg w-full flex items-strecth">
                 <div className="px-3 w-[150px] border-r-3 border-secondary flex justify-between items-center">
                   <div className="text-14 font-semibold">
-                    {index + 1}. {t("Target link")}
+                    {index + 1}. {t('"Target link"')}
                   </div>
                   <Tooltip
                     content={t(
@@ -90,75 +88,78 @@ export default function LinkPackageRow({
                 </div>
               </div>
 
-              {order.IS_LINK_PACKAGE && (
-                <>
-                  <div className="h-[40px] bg-white rounded-lg w-full flex items-strecth">
-                    <div className="px-3 w-[150px] border-r-3 border-secondary flex justify-between items-center">
-                      <div className="text-14 font-semibold">
-                        {t("Anchor text")}
+              {order.IS_LINK_PACKAGE ||
+                (order.IS_COMMUNITY_MENTIONS && (
+                  <>
+                    <div className="h-[40px] bg-white rounded-lg w-full flex items-strecth">
+                      <div className="px-3 w-[150px] border-r-3 border-secondary flex justify-between items-center">
+                        <div className="text-14 font-semibold">
+                          {order.IS_COMMUNITY_MENTIONS
+                            ? t("Brand Name")
+                            : t("Anchor text")}
+                        </div>
+                        <Tooltip
+                          content={t("What should the linked keyword be?")}
+                          placement="top-start"
+                          theme={{
+                            base: "absolute inline-block z-10 rounded-lg py-2 px-3 text-14 font-semibold shadow-s bg-[rgba(26,39,66,0.80)]",
+                            arrow: {
+                              base: "absolute z-10 h-2 w-2 tooltip-arrow",
+                            },
+                          }}
+                        >
+                          <InfoCircleIcon />
+                        </Tooltip>
                       </div>
-                      <Tooltip
-                        content={t("What should the linked keyword be?")}
-                        placement="top-start"
-                        theme={{
-                          base: "absolute inline-block z-10 rounded-lg py-2 px-3 text-14 font-semibold shadow-s bg-[rgba(26,39,66,0.80)]",
-                          arrow: {
-                            base: "absolute z-10 h-2 w-2 tooltip-arrow",
-                          },
-                        }}
-                      >
-                        <InfoCircleIcon />
-                      </Tooltip>
-                    </div>
-                    <div className="px-3 flex flex-1 items-center justify-between">
-                      <div className="font-normal">
-                        {details.ANCHOR_TEXT ?? "N/A"}
-                      </div>
+                      <div className="px-3 flex flex-1 items-center justify-between">
+                        <div className="font-normal">
+                          {details.ANCHOR_TEXT ?? "N/A"}
+                        </div>
 
-                      <button onClick={handleCopy(details.ANCHOR_TEXT)}>
-                        <CopyIcon />
-                      </button>
+                        <button onClick={handleCopy(details.ANCHOR_TEXT)}>
+                          <CopyIcon />
+                        </button>
+                      </div>
                     </div>
-                  </div>
 
-                  <div className="h-[40px] bg-white rounded-lg w-full flex items-strecth">
-                    <div className="px-3 w-[150px] border-r-3 border-secondary flex justify-between items-center">
-                      <div className="text-14 font-semibold">
-                        {t("Comments")}
+                    <div className="h-[40px] bg-white rounded-lg w-full flex items-strecth">
+                      <div className="px-3 w-[150px] border-r-3 border-secondary flex justify-between items-center">
+                        <div className="text-14 font-semibold">
+                          {t("Comments")}
+                        </div>
+                        <Tooltip
+                          content={t(
+                            "Additional information or special requests for this backlink"
+                          )}
+                          placement="top-start"
+                          theme={{
+                            base: "absolute inline-block z-10 rounded-lg py-2 px-3 text-14 font-semibold shadow-s bg-[rgba(26,39,66,0.80)]",
+                            arrow: {
+                              base: "absolute z-10 h-2 w-2 tooltip-arrow",
+                            },
+                          }}
+                        >
+                          <InfoCircleIcon />
+                        </Tooltip>
                       </div>
-                      <Tooltip
-                        content={t(
-                          "Name a topic for the text in which your link will be placed"
-                        )}
-                        placement="top-start"
-                        theme={{
-                          base: "absolute inline-block z-10 rounded-lg py-2 px-3 text-14 font-semibold shadow-s bg-[rgba(26,39,66,0.80)]",
-                          arrow: {
-                            base: "absolute z-10 h-2 w-2 tooltip-arrow",
-                          },
-                        }}
-                      >
-                        <InfoCircleIcon />
-                      </Tooltip>
-                    </div>
-                    <div className="px-3 flex flex-1 items-center justify-between">
-                      <div className="font-normal">
-                        {details.ADDITIONAL_INFORMATION
-                          ? truncate(
-                              details.ADDITIONAL_INFORMATION,
-                              isAdmin ? 45 : 25
-                            )
-                          : "N/A"}
+                      <div className="px-3 flex flex-1 items-center justify-between">
+                        <div className="font-normal">
+                          {details.ADDITIONAL_INFORMATION
+                            ? truncate(
+                                details.ADDITIONAL_INFORMATION,
+                                isAdmin ? 45 : 25
+                              )
+                            : "N/A"}
+                        </div>
+                        <button
+                          onClick={handleCopy(details.ADDITIONAL_INFORMATION)}
+                        >
+                          <CopyIcon />
+                        </button>
                       </div>
-                      <button
-                        onClick={handleCopy(details.ADDITIONAL_INFORMATION)}
-                      >
-                        <CopyIcon />
-                      </button>
                     </div>
-                  </div>
-                </>
-              )}
+                  </>
+                ))}
 
               <div className="h-[40px] bg-white rounded-lg w-full flex items-strecth">
                 <div className="px-3 w-[150px] border-r-3 border-secondary flex justify-between items-center">
@@ -197,6 +198,80 @@ export default function LinkPackageRow({
                   </button>
                 </div>
               </div>
+
+              <Show IF={order.IS_COMMUNITY_MENTIONS}>
+                <>
+                  <div className="h-[40px] bg-white rounded-lg w-full flex items-strecth">
+                    <div className="px-3 w-[150px] border-r-3 border-secondary flex justify-between items-center">
+                      <div className="text-14 font-semibold">{t("Topic")}</div>
+                      <Tooltip
+                        content={t(
+                          "Here you can find topic entered by customer"
+                        )}
+                        placement="top-start"
+                        theme={{
+                          base: "absolute inline-block z-10 rounded-lg py-2 px-3 text-14 font-semibold shadow-s bg-[rgba(26,39,66,0.80)]",
+                          arrow: {
+                            base: "absolute z-10 h-2 w-2 tooltip-arrow",
+                          },
+                        }}
+                      >
+                        <InfoCircleIcon />
+                      </Tooltip>
+                    </div>
+                    <div className="px-3 flex flex-1 items-center justify-between">
+                      <div className="font-normal flex-1">
+                        {details.ARTICLE_HEADLINE
+                          ? truncate(
+                              details.ARTICLE_HEADLINE,
+                              isAdmin ? 45 : 25
+                            )
+                          : "N/A"}
+                      </div>
+                      <button
+                        disabled
+                        onClick={() => handleCopy(details.ARTICLE_HEADLINE)}
+                      >
+                        <CopyIcon />
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="h-[40px] bg-white rounded-lg w-full flex items-strecth">
+                    <div className="px-3 w-[150px] border-r-3 border-secondary flex justify-between items-center">
+                      <div className="text-14 font-semibold">{t("USPs")}</div>
+                      <Tooltip
+                        content={t(
+                          "Here you can find USPs/Key Messages entered by customer"
+                        )}
+                        placement="top-start"
+                        theme={{
+                          base: "absolute inline-block z-10 rounded-lg py-2 px-3 text-14 font-semibold shadow-s bg-[rgba(26,39,66,0.80)]",
+                          arrow: {
+                            base: "absolute z-10 h-2 w-2 tooltip-arrow",
+                          },
+                        }}
+                      >
+                        <InfoCircleIcon />
+                      </Tooltip>
+                    </div>
+                    <div className="px-3 flex flex-1 items-center justify-between">
+                      <div className="font-normal flex-1">
+                        {details.KEY_MESSAGES
+                          ? truncate(details.KEY_MESSAGES, isAdmin ? 45 : 25)
+                          : "N/A"}
+                      </div>
+
+                      <button
+                        disabled
+                        onClick={() => handleCopy(details.KEY_MESSAGES)}
+                      >
+                        <CopyIcon />
+                      </button>
+                    </div>
+                  </div>
+                </>
+              </Show>
             </div>
           </div>
         ))}
@@ -354,7 +429,6 @@ export default function LinkPackageRow({
               <button
                 onClick={(e) => {
                   e.preventDefault();
-                  onCustomize(order);
                 }}
                 className="w-[170px] h-[38px] text-14 rounded-lg font-semibold flex justify-center items-center bg-[#FEF3F2] text-[#B42318]"
               >
@@ -400,25 +474,21 @@ export default function LinkPackageRow({
           >
             <div className="p-[18px]">
               {order.STATUS === "PLACED" && order.DETAILS.length === 0 ? (
-                <button
-                  onClick={() => onCustomize(order)}
-                  className="w-full h-[40px] text-16 rounded-xl font-semibold flex justify-center items-center bg-[#FEF3F2] text-[#B42318] border border-white"
-                >
+                <button className="w-full h-[40px] text-16 rounded-xl font-semibold flex justify-center items-center bg-[#FEF3F2] text-[#B42318] border border-white">
                   {t("Personalize backlinks")}{" "}
                   <ChevronRightIcon className="h-5 w-5 ml-2" />
                 </button>
               ) : order.STATUS === "CANCELLED" ? (
                 <button className="w-full min-h-[40px] py-2 px-2 text-16 rounded-xl font-semibold flex justify-center items-center bg-[#1A2742] text-white">
-                  {t("cancellationRefundedNotice")}
+                  {t(
+                    "We are sorry to inform you that the publisher has rejected your order. Your payment has already been refunded."
+                  )}
                 </button>
               ) : (
                 <>
                   <OrderDetails />
                   {order.DETAILS.length !== order.BACKLINKS_COUNT && (
-                    <button
-                      onClick={() => onCustomize(order)}
-                      className="mt-8 w-full h-[40px] text-16 rounded-xl font-semibold flex justify-center items-center bg-[#FEF3F2] text-[#B42318] border border-white"
-                    >
+                    <button className="mt-8 w-full h-[40px] text-16 rounded-xl font-semibold flex justify-center items-center bg-[#FEF3F2] text-[#B42318] border border-white">
                       {t("Personalize another backlink available from", {
                         a: order.DETAILS.length,
                         b: order.BACKLINKS_COUNT,
