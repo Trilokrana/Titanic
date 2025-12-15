@@ -180,7 +180,7 @@ export default function AddPublisherPackageModal({
             <div className="flex items-center">Create Publisher Package</div>
           }
           okButtonProps={{
-            className: "bg-primary",
+            className: "bg-primary text-white",
             loading,
             disabled: !isValid || !dirty,
           }}

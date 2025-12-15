@@ -120,9 +120,14 @@ export default function AdminProductsPage() {
     setPortfolioModalVisible(!portfolioModalVisible);
   };
 
+  const tabItems = TabsList.map((item) => ({
+    key: item.value,
+    label: item.label,
+    children: <AdminProductsTableView section={item.value} />,
+  }));
+
   return (
     <>
-
       <FetchTrafficModal
         open={trafficModalVisible}
         onCancel={toggleTrafficModal}
@@ -208,26 +213,11 @@ export default function AdminProductsPage() {
             }}
           />
         </div>
-        <Tabs activeKey={tab} tabBarStyle={{ display: "none" }}>
-          <Tabs.TabPane key="ALL">
-            <AdminProductsTableView section="ALL" />
-          </Tabs.TabPane>
-          <Tabs.TabPane key="PRIME">
-            <AdminProductsTableView section="PRIME" />
-          </Tabs.TabPane>
-          <Tabs.TabPane key="DEALS">
-            <AdminProductsTableView section="DEALS" />
-          </Tabs.TabPane>
-          <Tabs.TabPane key="NEW">
-            <AdminProductsTableView section="NEW" />
-          </Tabs.TabPane>
-          <Tabs.TabPane key="EXPLICIT">
-            <AdminProductsTableView section="EXPLICIT" />
-          </Tabs.TabPane>
-          <Tabs.TabPane key="NOFOLLOW">
-            <AdminProductsTableView section="NOFOLLOW" />
-          </Tabs.TabPane>
-        </Tabs>
+        <Tabs
+          activeKey={tab}
+          tabBarStyle={{ display: "none" }}
+          items={tabItems}
+        />
       </div>
     </>
   );

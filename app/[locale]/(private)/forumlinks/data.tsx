@@ -77,7 +77,7 @@ const PopoverGlobalStyles = createGlobalStyle`
 
 export default function Forumlinks() {
   const router = useRouter();
-  const t = useTranslations("ForumLinks");
+  const t = useTranslations("FormLinks");
   const lang = useLocale();
   const { customer, cart, updateCart } = useShared();
   const [value, setValue] = useState(24);
@@ -366,7 +366,7 @@ export default function Forumlinks() {
                   </h2>
                   <p className="text-[#2B456B] font-medium">
                     <span>
-                      {pkg.ITEMS_COUNT} {t("Forumlinks")}
+                      {pkg.ITEMS_COUNT} {t("FORUMLINKS_TITLE")}
                     </span>
                   </p>
                 </div>
@@ -576,7 +576,7 @@ export default function Forumlinks() {
               <div className="mt-8 relative flex flex-col justify-center items-center">
                 <div className="flex relative gap-4 items-center justify-center max-w-min">
                   <div>
-                    <div className="text-center whitespace-nowrap text-[#369F17] font-medium text-[36px] leading-[40px]">
+                    <div className="text-center whitespace-nowrap text-black/70 font-medium text-[36px] leading-[40px]">
                       {formatNumber(
                         Math.round(
                           selectedEnterprisePackage?.PRICE *
@@ -586,9 +586,9 @@ export default function Forumlinks() {
                       )}
                       ,- €
                     </div>
-                    <div className="text-center text-[#2B456B] font-medium text-[20px] line-through mb-1">
+                    {/* <div className="text-center text-[#2B456B] font-medium text-[20px] line-through mb-1">
                       {selectedEnterprisePackage?.PRICE}€
-                    </div>
+                    </div> */}
                   </div>
                   <div className="bg-[#2B456B] absolute top-0 left-[160px] whitespace-nowrap text-white px-4 py-[4px] rounded-full text-xs font-medium">
                     <span className="text-[#27ff2d]">

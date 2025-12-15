@@ -90,15 +90,15 @@ export default function CustomerSettingsModal({
       open={props?.show}
       onClose={props.onClose}
       header={
-        <div className="flex items-center gap-5">
-          <div className="p-4 border rounded-lg">
+        <div className="!flex !items-center !gap-5">
+          <div className="!p-4 !border !rounded-lg">
             <UsersCheckedIcon />
           </div>
           <div>
-            <div className={cn("text-18 font-semibold text-gray-900")}>
+            <div className={cn("!text-18 !font-semibold !text-gray-900")}>
               {t("title")}
             </div>
-            <div className="text-14 text-gray-600 whitespace-nowrap">
+            <div className="!text-sm !text-gray-600 !whitespace-nowrap">
               {t("description")}
             </div>
           </div>
@@ -110,7 +110,7 @@ export default function CustomerSettingsModal({
             type="button"
             disabled={saving}
             onClick={props?.onClose}
-            className="h-[50px] text-16 w-full font-semibold rounded-lg flex justify-center items-center bg-white text-gray-700 border border-[#D0D5DD] shadow-[0_1px_2px_rgba(16,24,40,0.05)]"
+            className="h-[50px] text-16 w-full font-semibold rounded-lg flex justify-center items-center !bg-white text-gray-700 border border-[#D0D5DD] shadow-[0_1px_2px_rgba(16,24,40,0.05)]"
           >
             {t("cancel")}
           </button>
@@ -132,7 +132,9 @@ export default function CustomerSettingsModal({
       </div>
 
       <div className="text-14 leading-24 mt-4 mb-4">
-        <div className="font-semibold text-content mb-2">{t("customerStatus")}</div>
+        <div className="font-semibold text-content mb-2">
+          {t("customerStatus")}
+        </div>
 
         <div className="w-full h-[45px] flex justify-center items-center border border-gray-300 text-gray-900 rounded-lg">
           <div className="ml-4 mr-1">
@@ -149,7 +151,9 @@ export default function CustomerSettingsModal({
             <Select.Option value="SIGNED_UP">{t("signedUp")}</Select.Option>
             <Select.Option value="REGISTERED">{t("registered")}</Select.Option>
             <Select.Option value="CUSTOMER">{t("customer")}</Select.Option>
-            <Select.Option value="DEACTIVATED">{t("deactivated")}</Select.Option>
+            <Select.Option value="DEACTIVATED">
+              {t("deactivated")}
+            </Select.Option>
           </Select>
         </div>
       </div>

@@ -311,7 +311,7 @@ export default function Backlinks() {
     },
     {
       value: "EXPLICIT",
-      label: t("Special Topics"),
+      label: "Special Topics",
     },
     {
       value: "NOFOLLOW",

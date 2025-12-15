@@ -11,12 +11,12 @@ import styled from "styled-components";
 
 const inter = Inter({ subsets: ["latin"] });
 
-const StyledTable = styled.table<{ darkMode: boolean }>`
+const StyledTable = styled.table<{ $darkMode: boolean }>`
   th {
-    border-top: ${({ darkMode }) =>
-      darkMode ? "1px solid #FFFFFF1A" : "1px solid #E5E7EB"};
-    border-bottom: ${({ darkMode }) =>
-      darkMode ? "1px solid #FFFFFF1A" : "1px solid #E5E7EB"};
+    border-top: ${({ $darkMode }) =>
+      $darkMode ? "1px solid #FFFFFF1A" : "1px solid #E5E7EB"};
+    border-bottom: ${({ $darkMode }) =>
+      $darkMode ? "1px solid #FFFFFF1A" : "1px solid #E5E7EB"};
   }
 `;
 
@@ -31,7 +31,7 @@ const CompetitorsTable = ({ competitors }: CompetitorsTableProps) => {
   return (
     <div className="overflow-y-hidden overflow-x-auto -mt-4">
       <StyledTable
-        darkMode={darkMode}
+        $darkMode={darkMode}
         className="table-auto w-full text-content"
       >
         <colgroup>
@@ -65,7 +65,7 @@ const CompetitorsTable = ({ competitors }: CompetitorsTableProps) => {
                 #{i + 1}
               </td>
               <td className="text-14 py-[16px] pr-[24px]">
-                <Link href={item.DOMAIN} target="_blank">
+                <Link href={item.DOMAIN} target="_blank" className="text-black">
                   {extractDomain(item.DOMAIN)}
                 </Link>
               </td>

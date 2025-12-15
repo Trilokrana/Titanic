@@ -13,12 +13,12 @@ import { TKeywordData } from "@/types/search";
 
 const inter = Inter({ subsets: ["latin"] });
 
-const SerpTable = styled.table<{ darkMode: boolean }>`
+const SerpTable = styled.table<{ $darkMode: boolean }>`
   th {
-    border-top: ${({ darkMode }) =>
-      darkMode ? "1px solid #FFFFFF1A" : "1px solid #E5E7EB"};
-    border-bottom: ${({ darkMode }) =>
-      darkMode ? "1px solid #FFFFFF1A" : "1px solid #E5E7EB"};
+    border-top: ${({ $darkMode }) =>
+      $darkMode ? "1px solid #FFFFFF1A" : "1px solid #E5E7EB"};
+    border-bottom: ${({ $darkMode }) =>
+      $darkMode ? "1px solid #FFFFFF1A" : "1px solid #E5E7EB"};
   }
 `;
 
@@ -54,7 +54,7 @@ const SerpResultsTable = ({
       {/* SERP Table */}
       <div className="overflow-y-hidden overflow-x-auto -mt-2">
         <SerpTable
-          darkMode={darkMode}
+          $darkMode={darkMode}
           className="table-auto w-full text-content"
         >
           <colgroup>
@@ -94,7 +94,7 @@ const SerpResultsTable = ({
                     #{serpResult.indexOf(r) + 1}
                   </td>
                   <td className="text-14 py-[16px] pr-[24px]">
-                    <Link href={r.URL} target="_blank">
+                    <Link href={r.URL} target="_blank" className="text-black">
                       {extractDomain(r.URL)}
                     </Link>
                   </td>

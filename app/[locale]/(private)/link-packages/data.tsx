@@ -211,7 +211,7 @@ const OrganicTrafficCard = () => {
 
 export default function LinkPackage() {
   const router = useRouter();
-  const t = useTranslations("LinkPackages");
+  const t = useTranslations("LinkPackage");
   const lang = useLocale();
   const { customer, cart, updateCart } = useShared();
   const [linktype, setLinktype] = React.useState("Regular");
@@ -569,7 +569,7 @@ export default function LinkPackage() {
           >
             <Button
               icon={<LinkOutlined />}
-              className="right-[100px] absolute bg-[#FFFFFF] h-[60px] !rounded-[170px] px-4 font-medium text-[16px] text-[#475467]"
+              className="!right-[100px] !absolute bg-[#FFFFFF] !h-[60px] !rounded-[170px] !px-4 !font-medium !text-[16px] !text-[#475467]"
             >
               <span>{t("Example")}</span>
             </Button>
@@ -584,7 +584,7 @@ export default function LinkPackage() {
           >
             <Button
               icon={<QuestionCircleOutlined />}
-              className="right-0 absolute bg-[#FFFFFF] h-[60px] !rounded-[170px] px-4 font-medium text-[16px] text-[#475467]"
+              className="!right-0 !absolute bg-[#FFFFFF] !h-[60px] !rounded-[170px] !px-4 !font-medium !text-[16px] !text-[#475467]"
             >
               <span>{t("Help")}</span>
             </Button>
@@ -688,12 +688,12 @@ export default function LinkPackage() {
                   </div>
                 </div>
                 <div className="mt-8 py-[24px] rounded-[6px] bg-[#F5F8FA] relative">
-                  <div className="text-center text-[#369F17] font-medium text-[36px] mt-4">
+                  <div className="text-center text-black/70 font-medium text-[36px] mt-4">
                     {Math.round(pkg.PRICE * (1 - pkg.SALE / 100))},- €
                   </div>
-                  <div className="text-center text-[#2B456B] font-medium text-[24px] line-through -mt-1 mb-1">
+                  {/* <div className="text-center text-[#2B456B] font-medium text-[24px] line-through -mt-1 mb-1">
                     {pkg.PRICE}€
-                  </div>
+                  </div> */}
                   <div className="text-center text-sm leading-[16px] font-[300]">
                     {t("One-time link building,")} <br />{" "}
                     {t("NO_LONG_TERM_CONTRACT")}
@@ -997,9 +997,9 @@ export default function LinkPackage() {
                       )}
                       ,- €
                     </div>
-                    <div className="text-center text-[#2B456B] font-medium text-[20px] line-through mb-1">
+                    {/* <div className="text-center text-[#2B456B] font-medium text-[20px] line-through mb-1">
                       {selectedEnterprisePackage?.PRICE}€
-                    </div>
+                    </div> */}
                   </div>
                   <div className="bg-[#2B456B] absolute top-0 left-[160px] whitespace-nowrap text-white px-4 py-[4px] rounded-full text-xs font-medium">
                     <span className="text-[#27ff2d]">

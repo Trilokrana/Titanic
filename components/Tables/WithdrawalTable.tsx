@@ -1,3 +1,4 @@
+"use client";
 import { CheckIcon2 } from "@/components/Icons";
 import { IWithdrawal } from "@/types/withdrawal";
 import Axios from "@/utils/axios";
@@ -55,8 +56,9 @@ export default function WithdrawalTable({
   data,
   onUpdate,
 }: WithdrawalTableProps) {
+  const [modal, contextHolder] = Modal.useModal();
   const toggleConfirmModal = (item: IWithdrawal) => {
-    Modal.confirm({
+    modal.confirm({
       title: `Update the Withdrawal Payment Status to "PAID"?`,
       okText: "Confirm",
       okButtonProps: {
@@ -77,7 +79,7 @@ export default function WithdrawalTable({
   };
 
   const toggleRevertModal = (item: IWithdrawal) => {
-    Modal.confirm({
+    modal.confirm({
       title: `Revert the Withdrawal Payment Status to "PENDING"?`,
       okText: "Confirm",
       okButtonProps: {
@@ -99,19 +101,22 @@ export default function WithdrawalTable({
 
   return (
     <div className="px-[15px] overflow-y-hidden overflow-x-auto">
+      {contextHolder}
       <Table>
         <TableHead>
-          {TransactionColumns.map((col) => (
-            <HeadCell
-              key={col.key}
-              className="bg-transparent normal-case h-[44px!important] text-[12px!important] font-[500!important]"
-              style={{ fontSize: 14 }}
-            >
-              <button className="h-[44px] flex items-center text-[12px!important] font-[500!important]">
-                {col.name}
-              </button>{" "}
-            </HeadCell>
-          ))}
+          <TableRow>
+            {TransactionColumns.map((col) => (
+              <HeadCell
+                key={col.key}
+                className="bg-transparent normal-case h-[44px!important] text-[12px!important] font-[500!important]"
+                style={{ fontSize: 14 }}
+              >
+                <button className="h-[44px] flex items-center text-[12px!important] font-[500!important]">
+                  {col.name}
+                </button>{" "}
+              </HeadCell>
+            ))}
+          </TableRow>
         </TableHead>
         <TableBody>
           {data.map((item, index) => (

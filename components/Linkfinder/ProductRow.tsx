@@ -63,9 +63,11 @@ const ProductRow = ({
           placement="top"
           title={t("Gambling/Casino")}
           color="#475467"
-          overlayInnerStyle={{
-            padding: "8px 12px",
-            color: "#FFFFFF",
+          styles={{
+            body: {
+              padding: "8px 12px",
+              color: "#FFFFFF",
+            },
           }}
         >
           <DiceIcon
@@ -80,9 +82,11 @@ const ProductRow = ({
           placement="top"
           title={t("CBD/Cannabis")}
           color="#475467"
-          overlayInnerStyle={{
-            padding: "8px 12px",
-            color: "#FFFFFF",
+          styles={{
+            body: {
+              padding: "8px 12px",
+              color: "#FFFFFF",
+            },
           }}
         >
           <CbdIcon
@@ -96,9 +100,11 @@ const ProductRow = ({
           placement="top"
           title={t("Tobacco/Vape")}
           color="#475467"
-          overlayInnerStyle={{
-            padding: "8px 12px",
-            color: "#FFFFFF",
+          styles={{
+            body: {
+              padding: "8px 12px",
+              color: "#FFFFFF",
+            },
           }}
         >
           <TobaccoIcon
@@ -112,9 +118,11 @@ const ProductRow = ({
           placement="top"
           title={t("Crypto/Forex")}
           color="#475467"
-          overlayInnerStyle={{
-            padding: "8px 12px",
-            color: "#FFFFFF",
+          styles={{
+            body: {
+              padding: "8px 12px",
+              color: "#FFFFFF",
+            },
           }}
         >
           <BtcIcon
@@ -128,9 +136,11 @@ const ProductRow = ({
           placement="top"
           title={t("Adult/Dating")}
           color="#475467"
-          overlayInnerStyle={{
-            padding: "8px 12px",
-            color: "#FFFFFF",
+          styles={{
+            body: {
+              padding: "8px 12px",
+              color: "#FFFFFF",
+            },
           }}
         >
           <div>
@@ -275,7 +285,7 @@ const ProductRow = ({
             <Link
               target="_blank"
               href={"https://" + p.DOMAIN}
-              className="hover:opacity-80"
+              className="hover:opacity-80 text-black"
             >
               {p.DOMAIN}
             </Link>
@@ -462,7 +472,7 @@ const ProductRow = ({
               </div>
               <div className="text-[#156EF6]">
                 {p.COMPETITORS_MATCHED.map((tc, i, arr) => (
-                  <>
+                  <React.Fragment key={tc}>
                     <Link
                       target="blank"
                       href={"https://" + tc}
@@ -471,7 +481,7 @@ const ProductRow = ({
                       {tc}
                     </Link>
                     {i + 1 < arr?.length && ", "}
-                  </>
+                  </React.Fragment>
                 ))}
               </div>
             </div>

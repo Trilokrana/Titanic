@@ -1,9 +1,14 @@
 import { getLink } from "@/utils/functions";
-import { useLocale, useTranslations }  from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 
 export default function LayoutFooter() {
   const t = useTranslations("Dashboard");
   const lang = useLocale();
+
+  const tcs =
+    lang === "de"
+      ? "https://www.linkbroker.de/agb"
+      : "https://www.linkbroker.io/tcs";
 
   return (
     <div className="flex items-center justify-between">
@@ -27,11 +32,7 @@ export default function LayoutFooter() {
           {t("Privacy")}
         </a>
         {" | "}
-        <a
-          target="_blank"
-          href={getLink("T&C", lang)}
-          className="hover:text-[#4C4CC3]"
-        >
+        <a target="_blank" href={tcs} className="hover:text-[#4C4CC3]">
           {t("T&C")}
         </a>
       </div>

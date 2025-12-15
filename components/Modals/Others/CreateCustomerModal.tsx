@@ -77,7 +77,7 @@ export default function CreateCustomerModal({
           {...props}
           title={<div className="flex items-center">{t("title")}</div>}
           okButtonProps={{
-            className: "bg-primary",
+            className: "bg-gray",
             loading,
             disabled: !isValid || !dirty,
           }}
@@ -111,7 +111,9 @@ export default function CreateCustomerModal({
               className="text-red-500 text-xs mt-1"
             />
 
-            <div className="mt-4 mb-1.5 text-16 font-medium">{t("password")}</div>
+            <div className="mt-4 mb-1.5 text-16 font-medium">
+              {t("password")}
+            </div>
             <Field name="password">
               {({ field }: any) => (
                 <Input

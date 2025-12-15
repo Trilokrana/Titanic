@@ -11,15 +11,16 @@ import { Button, message } from "antd";
 import clsx from "clsx";
 import { Spinner } from "flowbite-react";
 import { Link } from "@/i18n/routing";
-import { useSearchParams } from "next/navigation";
+import { useParams, useSearchParams } from "next/navigation";
 import React, { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 
 export default function AdminProductEditPage() {
   const t = useTranslations("AdminProductEdit");
-  const params = useSearchParams();
-  const domain = params.get("domain");
-
+  const params = useParams();
+  const domain = params?.domain
+    ? decodeURIComponent(params.domain as string)
+    : "";
   const [loading, setLoading] = useState<boolean>(true);
   const [productDetails, setProductDetails] = useState<IProduct | null>(null);
 
@@ -65,7 +66,7 @@ export default function AdminProductEditPage() {
                         {
                           "bg-green-500": productDetails?.AVAILABLE,
                           "bg-red-500": !productDetails?.AVAILABLE,
-                        },
+                        }
                       )}
                     ></div>
                     <div className="self-stretch">
@@ -122,4 +123,3 @@ export default function AdminProductEditPage() {
     </>
   );
 }
-

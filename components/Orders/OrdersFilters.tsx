@@ -144,7 +144,7 @@ export default function OrdersFilters({
             setStatusFilters(opts);
             onStautsFilter(opts.filter((o) => o.checked).map((o) => o.value));
           }}
-            className="!h-[40px] !text-[14px]"
+          className="!h-[40px] !text-[14px]"
         />
         <FilterDropdown
           label="Projects"
@@ -169,7 +169,7 @@ export default function OrdersFilters({
             setDateFilters({ start: _start, end: _end });
             onDateFilter({ start: _start, end: _end });
           }}
-            className="!h-[40px] !text-[14px]"
+          className="!h-[40px] !text-[14px]"
         />
       </div>
 
@@ -185,7 +185,7 @@ export default function OrdersFilters({
         </Badge>
         <Link
           target="_blank"
-          href={`/api/v2/orders/export-orders?customer_id=${customer.ID}&project=${project}`}
+          href={`${process.env.NEXT_PUBLIC_BACKEND_URL}/api/v2/orders/export-orders?customer_id=${customer.ID}&project=${project}`}
         >
           <Button icon={<CloudDownloadOutlined />} className="!h-[40px]">
             Export

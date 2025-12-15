@@ -294,7 +294,7 @@ export default function AdminBatchDetailsPage() {
 
     const resp = await Axios.post(
       "/api/admin/portfolio/bulk-update-batch-products",
-      payload,
+      payload
     );
 
     message.destroy(msgId);
@@ -332,7 +332,7 @@ export default function AdminBatchDetailsPage() {
 
     const resp = await Axios.post(
       "/api/admin/portfolio/bulk-delete-batch-products",
-      payload,
+      payload
     );
 
     message.destroy(msgId);
@@ -390,7 +390,91 @@ export default function AdminBatchDetailsPage() {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [transferringBack]);
-
+  const tabItems = [
+    {
+      key: "OVERVIEW",
+      label: t("tabs.overview"),
+      children: (
+        <BatchOverviewProductsTable
+          forcedLoad={forcedLoading}
+          onFiltersChange={handleFiltersChange("OVERVIEW")}
+          onCheckedChange={handleCheckedChange("OVERVIEW")}
+          onUncheckedChange={handleUncheckedChange("OVERVIEW")}
+          onSelectedCountChange={handleSelectedCountChange("OVERVIEW")}
+          onSingleEdit={handleSingleEdit}
+        />
+      ),
+    },
+    {
+      key: "PRICING",
+      label: t("tabs.pricing"),
+      children: (
+        <BatchPricingProductsTable
+          forcedLoad={forcedLoading}
+          onFiltersChange={handleFiltersChange("PRICING")}
+          onCheckedChange={handleCheckedChange("PRICING")}
+          onUncheckedChange={handleUncheckedChange("PRICING")}
+          onSelectedCountChange={handleSelectedCountChange("PRICING")}
+          onSingleEdit={handleSingleEdit}
+        />
+      ),
+    },
+    // Conditionally add EXPLICIT tab
+    ...(batch.IS_EXPLICIT
+      ? [
+          {
+            key: "EXPLICIT",
+            label: t("tabs.explicit"),
+            children: (
+              <BatchExplicitProductsTable
+                forcedLoad={forcedLoading}
+                onFiltersChange={handleFiltersChange("EXPLICIT")}
+                onCheckedChange={handleCheckedChange("EXPLICIT")}
+                onUncheckedChange={handleUncheckedChange("EXPLICIT")}
+                onSelectedCountChange={handleSelectedCountChange("EXPLICIT")}
+                onSingleEdit={handleSingleEdit}
+              />
+            ),
+          },
+        ]
+      : []),
+    {
+      key: "REVIEW",
+      label: t("tabs.review"),
+      children: (
+        <>
+          {confirmSubmitModalOpen && (
+            <ConfirmSubmitModal
+              open={confirmSubmitModalOpen}
+              onCancel={() => setConfirmSubmitModalOpen(false)}
+              apiData={{
+                ...data?.REVIEW.filters,
+                currentStage: "REVIEW",
+                batchId: batch.ID,
+                checked: data.REVIEW.checked,
+              }}
+              onDone={handleSubmitDone}
+            />
+          )}
+          <div className="overflow-none">
+            <BatchReviewProductsTable
+              forcedLoad={forcedLoading}
+              onCheckedChange={handleCheckedChange("REVIEW")}
+              onUncheckedChange={handleUncheckedChange("REVIEW")}
+              onFiltersChange={handleFiltersChange("REVIEW")}
+              onSelectedCountChange={handleSelectedCountChange("REVIEW")}
+              onSingleEdit={handleSingleEdit}
+            />
+          </div>
+        </>
+      ),
+    },
+    {
+      key: "PUBLISHED",
+      label: t("tabs.published"),
+      children: <BatchUploadedProductsTable forcedLoad={forcedLoading} />,
+    },
+  ];
   if (loading) {
     return (
       <>
@@ -403,7 +487,6 @@ export default function AdminBatchDetailsPage() {
 
   return (
     <>
-
       <div className="flex justify-between items-center">
         <div className="text-content text-22 font-medium leading-[38px]">
           {t("titlePrefix")} {moment(batch.CREATED_AT).format("DD.MM.YYYY")}
@@ -445,6 +528,7 @@ export default function AdminBatchDetailsPage() {
           destroyOnHidden
           activeKey={tab}
           onChange={setTab}
+          items={tabItems}
           tabBarStyle={{ padding: "0 24px", height: 70 }}
           tabBarExtraContent={
             getTabData().disableActions ? (
@@ -454,7 +538,7 @@ export default function AdminBatchDetailsPage() {
                 <div className="flex justify-end items-center gap-2">
                   <div
                     hidden={!getTabData().selected}
-                    className="text-primary mr-2"
+                    className="text-black mr-2"
                   >
                     {getTabData().selected} {t("selected")}
                   </div>
@@ -516,68 +600,7 @@ export default function AdminBatchDetailsPage() {
               </IUProtected>
             )
           }
-        >
-          <Tabs.TabPane key="OVERVIEW" tab={t("tabs.overview")}>
-            <BatchOverviewProductsTable
-              forcedLoad={forcedLoading}
-              onFiltersChange={handleFiltersChange("OVERVIEW")}
-              onCheckedChange={handleCheckedChange("OVERVIEW")}
-              onUncheckedChange={handleUncheckedChange("OVERVIEW")}
-              onSelectedCountChange={handleSelectedCountChange("OVERVIEW")}
-              onSingleEdit={handleSingleEdit}
-            />
-          </Tabs.TabPane>
-          <Tabs.TabPane key="PRICING" tab={t("tabs.pricing")}>
-            <BatchPricingProductsTable
-              forcedLoad={forcedLoading}
-              onFiltersChange={handleFiltersChange("PRICING")}
-              onCheckedChange={handleCheckedChange("PRICING")}
-              onUncheckedChange={handleUncheckedChange("PRICING")}
-              onSelectedCountChange={handleSelectedCountChange("PRICING")}
-              onSingleEdit={handleSingleEdit}
-            />
-          </Tabs.TabPane>
-          {batch.IS_EXPLICIT ? (
-            <Tabs.TabPane key="EXPLICIT" tab={t("tabs.explicit")}>
-              <BatchExplicitProductsTable
-                forcedLoad={forcedLoading}
-                onFiltersChange={handleFiltersChange("EXPLICIT")}
-                onCheckedChange={handleCheckedChange("EXPLICIT")}
-                onUncheckedChange={handleUncheckedChange("EXPLICIT")}
-                onSelectedCountChange={handleSelectedCountChange("EXPLICIT")}
-                onSingleEdit={handleSingleEdit}
-              />
-            </Tabs.TabPane>
-          ) : null}
-          <Tabs.TabPane key="REVIEW" tab={t("tabs.review")}>
-            {confirmSubmitModalOpen && (
-              <ConfirmSubmitModal
-                open={confirmSubmitModalOpen}
-                onCancel={() => setConfirmSubmitModalOpen(false)}
-                apiData={{
-                  ...data?.REVIEW.filters,
-                  currentStage: "REVIEW",
-                  batchId: batch.ID,
-                  checked: data.REVIEW.checked,
-                }}
-                onDone={handleSubmitDone}
-              />
-            )}
-            <div className="overflow-none">
-              <BatchReviewProductsTable
-                forcedLoad={forcedLoading}
-                onCheckedChange={handleCheckedChange("REVIEW")}
-                onUncheckedChange={handleUncheckedChange("REVIEW")}
-                onFiltersChange={handleFiltersChange("REVIEW")}
-                onSelectedCountChange={handleSelectedCountChange("REVIEW")}
-                onSingleEdit={handleSingleEdit}
-              />
-            </div>
-          </Tabs.TabPane>
-          <Tabs.TabPane key="PUBLISHED" tab={t("tabs.published")}>
-            <BatchUploadedProductsTable forcedLoad={forcedLoading} />
-          </Tabs.TabPane>
-        </Tabs>
+        />
       </div>
 
       <div className="flex items-center gap-[10px] font-semibold mt-3 ml-[18px] text-12">
