@@ -10,6 +10,7 @@ import { useLocale, useTranslations } from "next-intl";
 import React, { useEffect, useRef, useState } from "react";
 import Input from "../../Customized/Input";
 import Modal from "../../Customized/Modal";
+import clsx from "clsx";
 
 interface DeliverOrderModalProps extends ModalProps {
   order: IFulfillment;
@@ -52,59 +53,103 @@ export default function DeliverLinkPackageOrderModal({
       return setShowPriceChangeConfirm(true);
     }
 
-    let { error } = await (
-      await Axios.post(
-        order.IS_LINK_PACKAGE || order.IS_FORENLINK
+    // mark saving; callers may also set this before invoking
+    setSaving(true);
+
+    try {
+      const url =
+        order.IS_LINK_PACKAGE ||
+        order.IS_FORENLINK ||
+        order.IS_COMMUNITY_MENTIONS
           ? "/api/admin/order/finish"
-          : "/api/v2/fulfillment/deliver-order",
-        {
-          ...values,
-          ORDER_ID: order.ID,
-          DETAIL_ID: order.DETAIL_ID,
-        },
-      )
-    ).data;
+          : "/api/v2/fulfillment/deliver-order";
 
-    if (!!error) {
-      console.log(error);
-      return message.error(error.message);
-    }
-
-    message.success("Order Finished successfully!");
-
-    if (!order.IS_FORENLINK) {
-      let asanaTaskRes = await Axios.post("/api/asana/update-task", {
+      const resp = await Axios.post(url, {
         ...values,
-        EK: order.IS_LINK_PACKAGE ? undefined : values.EK,
-        FULFILLMENT_ID: order.DETAIL_ID,
-        STATUS: "FINISHED",
-        ORDER_BACKLINK: values?.ORDER_BACKLINK,
-        TYPE: order.IS_LINK_PACKAGE ? "LINKPAKETE" : "CONTENTLINKS",
+        ORDER_ID: order.ID,
+        DETAIL_ID: order.DETAIL_ID,
       });
 
-      if (!!asanaTaskRes.data?.gid) {
-        message.success("Synced with Asana successfully!");
-      }
-    }
+      const data = resp?.data;
 
-    setSaving(false);
-    // @ts-ignore
-    props?.onCancel();
-    resetForm();
-    onDone({ ...order, ...values, STATUS: "FINISHED" });
+      if (!data) {
+        console.error("No response data from finish API", { url, resp });
+        return message.error("Server did not return a valid response.");
+      }
+
+      if (data.error) {
+        // API returned an error payload
+        console.error("Finish order API error:", data.error);
+        return message.error(data.error?.message ?? "Failed to finish order.");
+      }
+
+      message.success("Order Finished successfully!");
+
+      // Sync to Asana, but do not block the main flow if Asana fails
+      if (!order.IS_FORENLINK && !order.IS_COMMUNITY_MENTIONS) {
+        try {
+          const asanaTaskRes = await Axios.post("/api/asana/update-task", {
+            ...values,
+            EK: order.IS_LINK_PACKAGE ? undefined : values.EK,
+            FULFILLMENT_ID: order.DETAIL_ID,
+            STATUS: "FINISHED",
+            ORDER_BACKLINK: values?.ORDER_BACKLINK,
+            TYPE: order.IS_LINK_PACKAGE ? "LINKPAKETE" : "CONTENTLINKS",
+          });
+
+          if (asanaTaskRes?.data?.gid) {
+            message.success("Synced with Asana successfully!");
+          } else {
+            console.warn("Asana sync returned no gid", asanaTaskRes?.data);
+          }
+        } catch (asanaErr) {
+          console.error("Asana sync failed:", asanaErr);
+          // keep UX happy: non-blocking warning
+          message.warning("Order finished but syncing with Asana failed.");
+        }
+      }
+
+      // success finalization
+      // @ts-ignore
+      props?.onCancel();
+      if (typeof resetForm === "function") resetForm();
+      onDone({ ...order, ...values, STATUS: "FINISHED" });
+    } catch (err: any) {
+      // axios errors often have response.data
+      console.error("Deliver/finish order failed:", err);
+      const serverMessage =
+        err?.response?.data?.error?.message ?? err?.response?.data?.message;
+      const msg =
+        serverMessage ??
+        err?.message ??
+        "Something went wrong while finishing the order.";
+      message.error(msg);
+    } finally {
+      setSaving(false);
+    }
   };
 
   useEffect(() => {
     if (
       !!formikForm?.current?.values?.EK &&
-      !(order.IS_FORENLINK || order.IS_LINK_PACKAGE)
+      !(
+        order.IS_FORENLINK ||
+        order.IS_LINK_PACKAGE ||
+        order.IS_COMMUNITY_MENTIONS
+      )
     ) {
       let newSP = +formikForm?.current?.values?.EK;
       let oldSP = +order.PRICE;
       let _updated = !matchNumbersSoftly(newSP, oldSP);
       setSellingPriceChanged(_updated);
     }
-  }, [formikForm?.current?.values?.EK]);
+  }, [
+    formikForm?.current?.values?.EK,
+    order.IS_FORENLINK,
+    order.IS_LINK_PACKAGE,
+    order.IS_COMMUNITY_MENTIONS,
+    order.PRICE,
+  ]);
 
   if (showPriceChangeConfirm && sellingPriceChanged) {
     return (
@@ -147,7 +192,7 @@ export default function DeliverLinkPackageOrderModal({
               Alter Verkaufspreis
             </div>
             <div
-              className={cn("text-[36px] font-normal leading-[48px]", {
+              className={clsx("text-[36px] font-normal leading-[48px]", {
                 "text-[#B54708]":
                   +updatedValues?.PRICE - +updatedValues?.EK < 0,
                 "text-[#369F17]":
@@ -166,7 +211,7 @@ export default function DeliverLinkPackageOrderModal({
           </span>{" "}
           entspricht das einer{" "}
           <span
-            className={cn("font-semibold", {
+            className={clsx("font-semibold", {
               "text-[#B54708]": +updatedValues?.PRICE - +updatedValues?.EK < 0,
               "text-[#369F17]":
                 +updatedValues?.PRICE - +updatedValues?.EK > 199,
@@ -179,7 +224,7 @@ export default function DeliverLinkPackageOrderModal({
               ((+updatedValues?.PRICE - +updatedValues?.EK) /
                 +updatedValues?.EK) *
                 100,
-              locale,
+              locale
             )}
             %).
           </span>
@@ -188,7 +233,11 @@ export default function DeliverLinkPackageOrderModal({
     );
   }
 
-  if (order.IS_FORENLINK || order.IS_LINK_PACKAGE) {
+  if (
+    order.IS_FORENLINK ||
+    order.IS_LINK_PACKAGE ||
+    order.IS_COMMUNITY_MENTIONS
+  ) {
     return (
       <Modal
         {...props}
