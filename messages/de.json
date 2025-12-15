@@ -2189,6 +2189,8 @@
     "Completed": "Abgeschlossen",
     "Pending": "Ausstehend",
     "Withdrawn": "Ausgezahlt",
+    "WITHDRAWAL": "Ausgezahlt",
+    "PAID": "Bezahlt",
     "Deposit": "Einzahlung",
     "Withdrawal": "Auszahlung",
     "No transactions found": "Keine Transaktionen gefunden",

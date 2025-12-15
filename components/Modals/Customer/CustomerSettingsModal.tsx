@@ -8,12 +8,13 @@ import {
   UsersCheckedIcon,
   UsersPlainIcon,
 } from "@/components/Icons";
-import { message, Select } from "antd";
+import { Select } from "antd";
 import PopupModal from "../Others/PopupModal";
 import FormButton from "../../Customized/FormButton";
 import Axios from "@/utils/axios";
 import { toBoolean } from "@/utils/functions";
 import { useTranslations } from "next-intl";
+import { useMessage } from "@/hooks/useMessage";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -28,60 +29,69 @@ export default function CustomerSettingsModal({
   ...props
 }: CustomerSettingsModalProps) {
   const t = useTranslations("AdminCustomers.customerSettings");
-  const [selectedStatus, setSelectedStatus] = useState(customer.STATUS);
-  const [selectedVerification, setSelectedVerification] = useState(
-    customer.IS_VERIFIED + ""
-  );
+  const [selectedStatus, setSelectedStatus] = useState("");
+  const [selectedVerification, setSelectedVerification] = useState("");
   const [saving, setSaving] = useState(false);
 
-  const handleSaveClick = () => setSaving(true);
+  useEffect(() => {
+    if (customer) {
+      setSelectedVerification(customer.IS_VERIFIED + "");
+      console.log("selectedVerification", customer.IS_VERIFIED);
+    }
+    if (customer.STATUS) {
+      setSelectedStatus(customer.STATUS);
+    }
+  }, [customer]);
 
-  const handleSave = async () => {
-    if (
-      selectedStatus !== customer.STATUS ||
-      customer.IS_VERIFIED != toBoolean(selectedVerification)
-    ) {
-      let dataToUpdate: any = {};
+  const message = useMessage();
+  console.log({ selectedStatus, selectedVerification });
 
-      if (selectedStatus !== customer.STATUS) {
-        dataToUpdate.STATUS = selectedStatus;
+  const handleSaveClick = async () => {
+    setSaving(true);
+    try {
+      if (
+        selectedStatus !== customer.STATUS ||
+        customer.IS_VERIFIED != toBoolean(selectedVerification)
+      ) {
+        let dataToUpdate: any = {};
+
+        if (selectedStatus !== customer.STATUS) {
+          dataToUpdate.STATUS = selectedStatus;
+        }
+
+        if (customer.IS_VERIFIED != toBoolean(selectedVerification)) {
+          dataToUpdate.IS_VERIFIED = toBoolean(selectedVerification);
+        }
+
+        let { data, error } = await Axios.post("/api/admin/update-customer", {
+          ...dataToUpdate,
+          ID: customer.ID,
+        }).then((res) => res.data);
+
+        if (selectedStatus === "DEACTIVATED") {
+          await Axios.post("/api/admin/clear-cart", {
+            customerId: customer.ID,
+          });
+        }
+        message.success(t("updateSuccess"));
+
+        // @ts-ignore
+        onStatusChange(data as ICustomer);
+        // @ts-ignore
+        props?.onClose();
+
+        if (!!error) {
+          console.log(error);
+          return message.error(error.message);
+        }
       }
-
-      if (customer.IS_VERIFIED != toBoolean(selectedVerification)) {
-        dataToUpdate.IS_VERIFIED = toBoolean(selectedVerification);
-      }
-
-      let { data, error } = await Axios.post("/api/admin/update-customer", {
-        ...dataToUpdate,
-        ID: customer.ID,
-      }).then((res) => res.data);
-
-      if (selectedStatus === "DEACTIVATED") {
-        await Axios.post("/api/admin/clear-cart", {
-          customerId: customer.ID,
-        });
-      }
-
-      if (!!error) {
-        console.log(error);
-        return message.error(error.message);
-      }
-
-      message.success(t("updateSuccess"));
+    } catch (error: any) {
+      message.error(error.message);
+      console.log(error);
+    } finally {
       setSaving(false);
-
-      // @ts-ignore
-      onStatusChange(data[0]);
-      // @ts-ignore
-      props?.onClose();
     }
   };
-
-  useEffect(() => {
-    if (saving) {
-      handleSave();
-    }
-  }, [saving]);
 
   if (!!!customer.STATUS) return null;
 
@@ -117,7 +127,7 @@ export default function CustomerSettingsModal({
           <FormButton
             loading={saving}
             onClick={handleSaveClick}
-            className="h-[50px] text-16 w-full font-semibold rounded-lg flex justify-center items-center bg-primary text-white "
+            className="h-[50px] text-16 w-full font-semibold rounded-lg flex justify-center items-center bg-primary !text-white "
           >
             {t("save")}
           </FormButton>

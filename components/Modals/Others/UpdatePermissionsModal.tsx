@@ -1,10 +1,11 @@
 "use client";
 import Button from "@/components/Customized/Button";
 import Modal from "@/components/Customized/Modal";
-import { message, Spin, Tree } from "antd";
+import { Spin, Tree } from "antd";
 import { useEffect, useState } from "react";
 import Axios from "@/utils/axios";
 import { IInternalUser } from "@/types/internal-accounts";
+import { useMessage } from "@/hooks/useMessage";
 
 interface UpdatePermissionsModalProps {
   user: IInternalUser | null;
@@ -22,6 +23,8 @@ export default function UpdatePermissionsModal({
   const [loading, setLoading] = useState(false);
   const [permissionsTree, setPermissionsTree] = useState<any[]>([]);
   const [checkedKeys, setCheckedKeys] = useState<React.Key[]>([]);
+
+  const message = useMessage();
 
   const normalizeLabel = (text: string) =>
     text

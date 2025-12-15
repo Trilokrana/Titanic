@@ -73,12 +73,17 @@ export default function AdminCustomerDetailsPage() {
       console.log("API Response:", response);
 
       if (Array.isArray(response)) {
+        // Backend returned an array of customers
         setCustomer((response[0] ?? {}) as ICustomer);
       } else if (response?.data && Array.isArray(response.data)) {
+        // Backend returned a wrapped response like { data: [...] }
         setCustomer((response.data[0] ?? {}) as ICustomer);
-      } else if (response?.error) {
-        console.log(response.error);
-        return message.error(response.error.message);
+      } else if (response && (response as ICustomer).ID) {
+        // Backend returned a single customer object
+        setCustomer(response as ICustomer);
+      } else if ((response as any)?.error) {
+        console.log((response as any).error);
+        return message.error((response as any).error.message);
       }
 
       setLoading(false);
@@ -102,8 +107,8 @@ export default function AdminCustomerDetailsPage() {
         show={customerSettingsModalVisible}
         customer={customer}
         onClose={toggleCustomerSettingsModal}
-        onStatusChange={() => {
-          setLoading(true);
+        onStatusChange={(updatedCustomer) => {
+          setCustomer(updatedCustomer);
           toggleCustomerSettingsModal();
         }}
       />
@@ -140,17 +145,17 @@ export default function AdminCustomerDetailsPage() {
             <div className="flex justify-between items-center">
               <div className="flex gap-4">
                 {customer.STATUS === "CUSTOMER" ? (
-                  <button className="w-[170px] h-[40px] text-16 rounded-lg font-semibold flex justify-center items-center bg-[#4BC34B] text-white">
+                  <button className="w-[170px] h-[40px] text-16 rounded-lg font-semibold flex justify-center items-center bg-[#4BC34B] !text-white">
                     <CheckIcon2 className="h-[18px] w-[18px] mr-1.5" />
                     {t("status.customer")}
                   </button>
                 ) : customer.STATUS === "DEACTIVATED" ? (
-                  <button className="w-[170px] h-[40px] text-16 rounded-lg font-semibold flex justify-center items-center bg-[#C34B4B] text-white">
+                  <button className="w-[170px] h-[40px] text-16 rounded-lg font-semibold flex justify-center items-center bg-[#C34B4B] !text-white">
                     <ExclamationTriangleIcon className="h-[18px] w-[18px] mr-1.5" />
                     {t("status.deactivated")}
                   </button>
                 ) : (
-                  <button className="w-[170px] h-[40px] text-16 rounded-lg font-semibold flex justify-center items-center bg-[#4C4CC3] text-white">
+                  <button className="w-[170px] h-[40px] text-16 rounded-lg font-semibold flex justify-center items-center bg-[#4C4CC3] !text-white">
                     <HourGlassIcon className="h-[18px] w-[18px] mr-1.5" />
                     {t("status.registered")}
                   </button>

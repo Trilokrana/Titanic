@@ -1,35 +1,45 @@
-"use client"
-import Button from "@/components/Customized/Button"
-import Input from "@/components/Customized/Input"
-import InputSelect from "@/components/Customized/InputSelect"
-import Modal from "@/components/Customized/Modal"
-import { AdminCreateIntAccSchema } from "@/schema/admin"
-import { message, ModalProps, Select, Steps, Tree, Spin } from "antd"
-import { ErrorMessage, Field, Form, Formik } from "formik"
-import  { useTranslations } from "next-intl"
-import generatePassword from "generate-password"
-import Axios from "@/utils/axios"
-import { useEffect, useState } from "react"
-import { SuccessIllutstration } from "@/components/Customized/Illustrations"
-import { CopyTwoTone } from "@ant-design/icons"
-import copy from "copy-to-clipboard"
+"use client";
+import Button from "@/components/Customized/Button";
+import Input from "@/components/Customized/Input";
+import InputSelect from "@/components/Customized/InputSelect";
+import Modal from "@/components/Customized/Modal";
+import { AdminCreateIntAccSchema } from "@/schema/admin";
+import { message, ModalProps, Select, Steps, Tree, Spin } from "antd";
+import { ErrorMessage, Field, Form, Formik } from "formik";
+import { useTranslations } from "next-intl";
+import generatePassword from "generate-password";
+import Axios from "@/utils/axios";
+import { useEffect, useState } from "react";
+import { SuccessIllutstration } from "@/components/Customized/Illustrations";
+import { CopyTwoTone } from "@ant-design/icons";
+import copy from "copy-to-clipboard";
 
-const departments = ["General", "Fulfillment", "Development", "Sales", "Marketing", "Others"]
+const departments = [
+  "General",
+  "Fulfillment",
+  "Development",
+  "Sales",
+  "Marketing",
+  "Others",
+];
 
-const accountTypes = ["INTERNAL", "EXTERNAL", "GUEST"]
+const accountTypes = ["INTERNAL", "EXTERNAL", "GUEST"];
 
 interface CreateIntAccModalProps extends ModalProps {
-  onCreate: () => void
+  onCreate: () => void;
 }
 
-export default function CreateIntAccModal({ onCreate, ...props }: CreateIntAccModalProps) {
-  const t = useTranslations("Dashboard")
-  const [step, setStep] = useState<1 | 2>(1)
-  const [permissionsTree, setPermissionsTree] = useState<any[]>([])
-  const [loadingPerms, setLoadingPerms] = useState(false)
-  const [created, setCreated] = useState(false)
-  const [email, setEmail] = useState("")
-  const [password, setPassword] = useState("")
+export default function CreateIntAccModal({
+  onCreate,
+  ...props
+}: CreateIntAccModalProps) {
+  const t = useTranslations("AdminAccess");
+  const [step, setStep] = useState<1 | 2>(1);
+  const [permissionsTree, setPermissionsTree] = useState<any[]>([]);
+  const [loadingPerms, setLoadingPerms] = useState(false);
+  const [created, setCreated] = useState(false);
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
 
   // --- Normalize labels ---
   const normalizeLabel = (text: string) =>
@@ -38,29 +48,29 @@ export default function CreateIntAccModal({ onCreate, ...props }: CreateIntAccMo
           .replace(/_/g, " ")
           .toLowerCase()
           .replace(/\b\w/g, (c) => c.toUpperCase())
-      : ""
+      : "";
 
   // --- Fetch permissions when entering step 2 ---
   useEffect(() => {
     if (step === 2) {
-      setLoadingPerms(true)
+      setLoadingPerms(true);
       Axios.get("/api/super-admin/get-permissions")
         .then((res) => {
-          const rows = res.data?.data || []
+          const rows = res.data?.data || [];
           const grouped = rows.reduce((acc: any, row: any) => {
-            const module = row.MODULE
-            const submodule = row.SUBMODULE
-            const action = row.ACTION
-            if (!acc[module]) acc[module] = {}
+            const module = row.MODULE;
+            const submodule = row.SUBMODULE;
+            const action = row.ACTION;
+            if (!acc[module]) acc[module] = {};
             if (submodule) {
-              if (!acc[module][submodule]) acc[module][submodule] = []
-              acc[module][submodule].push(action)
+              if (!acc[module][submodule]) acc[module][submodule] = [];
+              acc[module][submodule].push(action);
             } else {
-              if (!acc[module]["__root__"]) acc[module]["__root__"] = []
-              acc[module]["__root__"].push(action)
+              if (!acc[module]["__root__"]) acc[module]["__root__"] = [];
+              acc[module]["__root__"].push(action);
             }
-            return acc
-          }, {})
+            return acc;
+          }, {});
 
           const treeData = Object.keys(grouped).map((module) => ({
             title: normalizeLabel(module),
@@ -73,41 +83,44 @@ export default function CreateIntAccModal({ onCreate, ...props }: CreateIntAccMo
               children: grouped[module][sub].map((a: string) => ({
                 title: normalizeLabel(a),
                 key: `${module}-${sub}-${a}`,
-                value: `${module}-${sub}-${a}`
-              }))
-            }))
-          }))
+                value: `${module}-${sub}-${a}`,
+              })),
+            })),
+          }));
 
-          setPermissionsTree(treeData)
+          setPermissionsTree(treeData);
         })
         .catch(() => message.error("Error fetching permissions"))
-        .finally(() => setLoadingPerms(false))
+        .finally(() => setLoadingPerms(false));
     }
-  }, [step])
+  }, [step]);
 
   // --- Create user ---
   const handleSubmit = async (values: any) => {
-    let resp = await Axios.post("/api/super-admin/create-internal-account", values)
+    let resp = await Axios.post(
+      "/api/super-admin/create-internal-account",
+      values
+    );
     if (resp.data?.error) {
-      return message.error(resp.data?.error ?? resp.data?.message)
+      return message.error(resp.data?.error ?? resp.data?.message);
     }
-    setCreated(true)
-    setEmail(values.EMAIL)
-    setPassword(values.PASSWORD)
-    onCreate()
-  }
+    setCreated(true);
+    setEmail(values.EMAIL);
+    setPassword(values.PASSWORD);
+    onCreate();
+  };
 
   return (
     <Modal
       {...props}
       footer={false}
       onCancel={() => {
-        setStep(1)
-        setCreated(false)
-        setEmail("")
-        setPassword("")
+        setStep(1);
+        setCreated(false);
+        setEmail("");
+        setPassword("");
         // @ts-ignore
-        props?.onCancel?.()
+        props?.onCancel?.();
       }}
       closeIcon={
         <svg width={24} height={24} viewBox="0 0 24 24" fill="none">
@@ -119,11 +132,14 @@ export default function CreateIntAccModal({ onCreate, ...props }: CreateIntAccMo
             strokeLinejoin="round"
           />
         </svg>
-      }>
+      }
+    >
       <div className="text-[#475467]">
-        <div className="text-18 leading-[28px] font-semibold">{t("Create Internal Account")}</div>
+        <div className="text-18 leading-[28px] font-semibold">
+          {"Create Internal Account"}
+        </div>
         <div className="text-14 mt-[4px] leading-[20px] font-normal text-[#718096]">
-          {t("Setup a new internal account through below")}
+          {"Setup a new internal account through below"}
         </div>
       </div>
 
@@ -143,7 +159,8 @@ export default function CreateIntAccModal({ onCreate, ...props }: CreateIntAccMo
           <SuccessIllutstration />
           <div className="text-18 mt-3 mb-2 font-semibold">Account Created</div>
           <div className="w-4/5 text-gray-600">
-            Share these credentials with the user. The password cannot be viewed later.
+            Share these credentials with the user. The password cannot be viewed
+            later.
           </div>
 
           <div className="text-16 mt-5 w-[260px] rounded-lg border px-5 py-3 text-left font-medium">
@@ -153,8 +170,8 @@ export default function CreateIntAccModal({ onCreate, ...props }: CreateIntAccMo
               <CopyTwoTone
                 className="cursor-pointer"
                 onClick={() => {
-                  copy(email)
-                  message.success("Copied Email!")
+                  copy(email);
+                  message.success("Copied Email!");
                 }}
               />
             </div>
@@ -164,8 +181,8 @@ export default function CreateIntAccModal({ onCreate, ...props }: CreateIntAccMo
               <CopyTwoTone
                 className="cursor-pointer"
                 onClick={() => {
-                  copy(password)
-                  message.success("Copied Password!")
+                  copy(password);
+                  message.success("Copied Password!");
                 }}
               />
             </div>
@@ -180,18 +197,19 @@ export default function CreateIntAccModal({ onCreate, ...props }: CreateIntAccMo
             LNAME: "",
             DEPARTMENT: "",
             TYPE: "",
-            PERMISSIONS: []
+            PERMISSIONS: [],
           }}
           validationSchema={step === 1 ? AdminCreateIntAccSchema : undefined}
           onSubmit={async (values, { setSubmitting }) => {
             if (step === 1) {
-              setStep(2)
-              setSubmitting(false)
+              setStep(2);
+              setSubmitting(false);
             } else {
-              await handleSubmit(values)
-              setSubmitting(false)
+              await handleSubmit(values);
+              setSubmitting(false);
             }
-          }}>
+          }}
+        >
           {({ values, setFieldValue, isSubmitting }) => (
             <Form>
               {/* Step 1 */}
@@ -202,7 +220,12 @@ export default function CreateIntAccModal({ onCreate, ...props }: CreateIntAccMo
                       <label className="text-14 mb-1.5 block font-semibold text-gray-700">
                         Email
                       </label>
-                      <Field as={Input} name="EMAIL" placeholder="Email" variant="outlined" />
+                      <Field
+                        as={Input}
+                        name="EMAIL"
+                        placeholder="Email"
+                        variant="outlined"
+                      />
                       <ErrorMessage
                         name="EMAIL"
                         component="div"
@@ -234,10 +257,11 @@ export default function CreateIntAccModal({ onCreate, ...props }: CreateIntAccMo
                                 uppercase: true,
                                 lowercase: true,
                                 symbols: true,
-                                strict: true
+                                strict: true,
                               })
                             )
-                          }>
+                          }
+                        >
                           Generate
                         </Button>
                       </div>
@@ -252,7 +276,12 @@ export default function CreateIntAccModal({ onCreate, ...props }: CreateIntAccMo
                       <label className="text-14 mb-1.5 block font-semibold text-gray-700">
                         First Name
                       </label>
-                      <Field as={Input} name="FNAME" placeholder="First Name" variant="outlined" />
+                      <Field
+                        as={Input}
+                        name="FNAME"
+                        placeholder="First Name"
+                        variant="outlined"
+                      />
                       <ErrorMessage
                         name="FNAME"
                         component="div"
@@ -264,7 +293,12 @@ export default function CreateIntAccModal({ onCreate, ...props }: CreateIntAccMo
                       <label className="text-14 mb-1.5 block font-semibold text-gray-700">
                         Last Name
                       </label>
-                      <Field as={Input} name="LNAME" placeholder="Last Name" variant="outlined" />
+                      <Field
+                        as={Input}
+                        name="LNAME"
+                        placeholder="Last Name"
+                        variant="outlined"
+                      />
                       <ErrorMessage
                         name="LNAME"
                         component="div"
@@ -281,7 +315,10 @@ export default function CreateIntAccModal({ onCreate, ...props }: CreateIntAccMo
                         name="DEPARTMENT"
                         className="rounded-[8px] border border-[#eaecf0]"
                         placeholder="Select Department"
-                        onChange={(val: any) => setFieldValue("DEPARTMENT", val)}>
+                        onChange={(val: any) =>
+                          setFieldValue("DEPARTMENT", val)
+                        }
+                      >
                         {departments.map((d) => (
                           <Select.Option key={d} value={d}>
                             {d}
@@ -304,7 +341,8 @@ export default function CreateIntAccModal({ onCreate, ...props }: CreateIntAccMo
                         name="TYPE"
                         className="rounded-[8px] border border-[#eaecf0]"
                         placeholder="Select Account Type"
-                        onChange={(val: any) => setFieldValue("TYPE", val)}>
+                        onChange={(val: any) => setFieldValue("TYPE", val)}
+                      >
                         {accountTypes.map((t) => (
                           <Select.Option key={t} value={t}>
                             {t}
@@ -325,14 +363,16 @@ export default function CreateIntAccModal({ onCreate, ...props }: CreateIntAccMo
                       type="primary"
                       className="h-[48px] flex-1 !text-[#475467]"
                       // @ts-ignore
-                      onClick={() => props?.onCancel?.()}>
+                      onClick={() => props?.onCancel?.()}
+                    >
                       {t("Cancel")}
                     </Button>
                     <Button
                       htmlType="submit"
                       $color="#1A73E8"
                       type="primary"
-                      className="h-[48px] flex-1">
+                      className="h-[48px] flex-1"
+                    >
                       Next
                     </Button>
                   </div>
@@ -364,7 +404,8 @@ export default function CreateIntAccModal({ onCreate, ...props }: CreateIntAccMo
                       $color="#F5F8FA"
                       type="primary"
                       className="h-[48px] flex-1 text-gray-700"
-                      onClick={() => setStep(1)}>
+                      onClick={() => setStep(1)}
+                    >
                       Back
                     </Button>
                     <Button
@@ -372,7 +413,8 @@ export default function CreateIntAccModal({ onCreate, ...props }: CreateIntAccMo
                       loading={isSubmitting}
                       $color="#1A73E8"
                       type="primary"
-                      className="h-[48px] flex-1">
+                      className="h-[48px] flex-1"
+                    >
                       Create Account
                     </Button>
                   </div>
@@ -383,5 +425,5 @@ export default function CreateIntAccModal({ onCreate, ...props }: CreateIntAccMo
         </Formik>
       )}
     </Modal>
-  )
+  );
 }
