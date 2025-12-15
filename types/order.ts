@@ -128,6 +128,7 @@ export type IOrderFulfillments = {
   CUSTOMIZED_AT: Date;
   CANCELLED_AT: Date;
   DUE_ON: string;
+  KEY_MESSAGES: string;
 };
 
 export type IOrderFeedback = {
@@ -166,6 +167,7 @@ export type IOrderDetails = {
   COMMON_STATUS: string;
   IS_FORENLINK: boolean;
   IS_LINK_PACKAGE: boolean;
+  IS_COMMUNITY_MENTIONS: boolean;
   FULFILLMENTS: IOrderFulfillments[];
   FEEDBACK?: IOrderFeedback;
   TEXT_APPROVED_AT: string;
