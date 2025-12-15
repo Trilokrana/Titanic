@@ -354,7 +354,11 @@
     "complete_registration": "Complete registration!"
   },
   "Dashboard": {
-    "Media offers": "Media offers",
+    "Music & Audio 1": "Music & Audio 1",
+    "& Politics": "& Politics",
+    "Government": "Government",
+    "Law":"Law",  
+    "Media offers": "Media offers", 
     "Delete": "Delete",
     "Select document": "Select document",
     "or drop here": "or drop here",
@@ -1991,7 +1995,7 @@
     "errors": {
       "loadFailed": "Failed to load Linkfinder stats"
     },
-    "loading": "Data is being analyzed..."
+    "loading": "Data is being analyzed"
   },
   "NavBar": {
     "Dashbaord": "Dashboard",
@@ -4458,7 +4462,7 @@
     "publisher": "Publisher",
     "publisherTooltip": "The website or portal where you can publish your backlink.",
     "traffic": "Traffic",
-    "trafficTooltip": "Number of monthly visitors from Google search.",
+    "trafficTooltip": "Number of monthly visitors from Google search",
     "dr": "DR",
     "drTooltip": "The Domain Rating describes how strong a publisher's link profile is on a scale from 0 to 100. The higher, the better",
     "rl": "R/L",
