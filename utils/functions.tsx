@@ -367,6 +367,10 @@ export const getProductName = (order: any) => {
     return `${order?.BACKLINKS_COUNT}x Forenlinks`;
   }
 
+  if (order?.IS_COMMUNITY_MENTIONS) {
+    return `${order?.BACKLINKS_COUNT}x Comm. Mentions`;
+  }
+
   return order?.PRODUCT ?? `-`;
 };
 
@@ -420,6 +424,12 @@ export const getCartProductName = (cartItem: ICartItem) => {
       )} (${cartItem.OT_PRODUCT_ITEMS_COUNT}x Forumlinks)`;
       break;
 
+    case "COMMUNITY_MENTIONS":
+      return `${capitalizeFirstLetter(
+        cartItem.OT_PRODUCT_NAME?.toLowerCase()
+      )} (${cartItem.OT_PRODUCT_ITEMS_COUNT}x Comm. Mentions)`;
+      break;
+
     default:
       return cartItem?.PRODUCT ?? cartItem.OT_PRODUCT_NAME ?? "-";
       break;
@@ -442,6 +452,10 @@ export const getProductLink = (cartItem: ICartItem) => {
 
     case "PRESS_RELEASE":
       return "/press-release";
+      break;
+
+    case "COMMUNITY_MENTIONS":
+      return "/community-mentions";
       break;
 
     default:
