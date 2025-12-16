@@ -7,11 +7,5 @@ export default async function PrivateLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const cookieStore = await cookies();
-  const locale = await getLocale();
-  const token = cookieStore.get("access_token")?.value ?? "";
-  if (!token) {
-    return redirect({ href: "/sign-in", locale: locale });
-  }
   return children;
 }

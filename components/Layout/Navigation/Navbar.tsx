@@ -81,7 +81,7 @@ export default function Navbar({ glassmorphism = false }) {
   const darkMode = themeKey === "dark";
   const t = useTranslations("NavBar");
   const lang = useLocale();
-  const { cart, updateCart, setCartOpen } = useShared();
+  const { cart, updateCart, setCartOpen, refreshCart } = useShared();
   const searchParams = useSearchParams();
 
   const [pageName, setPageName] = useState("");
@@ -111,6 +111,12 @@ export default function Navbar({ glassmorphism = false }) {
   const toggleDarkMode = () => {
     setThemeKey(themeKey === "dark" ? "light" : "dark");
   };
+
+  useEffect(() => {
+    if (!!customer?.ID) {
+      refreshCart();
+    }
+  }, [customer]);
 
   const cartPopoverContent = (
     <div className="min-w-[360px] py-[16px]">

@@ -274,7 +274,7 @@ export default function LinkPackageOrderModal({
                           setCollapseActive(key || "");
                         }
                       }}
-                      defaultActiveKey={order.FULFILLMENTS.length.toString()}
+                      defaultActiveKey={order?.FULFILLMENTS?.length?.toString()}
                     >
                       {values.FULFILLMENTS.map((item, index) => (
                         <Collapse.Panel

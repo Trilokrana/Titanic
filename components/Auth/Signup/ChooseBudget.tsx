@@ -1,13 +1,13 @@
-import Axios from "@/utils/axios"
-import { BanknotesIcon } from "@heroicons/react/24/outline"
-import { message, Slider } from "antd"
+import Axios from "@/utils/axios";
+import { BanknotesIcon } from "@heroicons/react/24/outline";
+import { message, Slider } from "antd";
 import { cn } from "@/utils/cn";
-import { useTranslations,useLocale } from "next-intl"
-import { useRouter } from "@/i18n/routing"
-import { useEffect, useState } from "react"
-import styled from "styled-components"
-import FormButton from "../../Customized/FormButton"
-import { useShared } from "@/context/SharedContext"
+import { useTranslations, useLocale } from "next-intl";
+import { useRouter } from "@/i18n/routing";
+import { useEffect, useState } from "react";
+import styled from "styled-components";
+import FormButton from "../../Customized/FormButton";
+import { useShared } from "@/context/SharedContext";
 
 const CustomSlider = styled(Slider)`
   width: 100%;
@@ -30,67 +30,72 @@ const CustomSlider = styled(Slider)`
       inset-block-start: -1px;
     }
   }
-`
+`;
 
 const budgetOptions = [
-  { label: "Up to €1,000", value: "UP_TO_1000" },
-  { label: "€1,000 – €3,000", value: "1000_TO_3000" },
-  { label: "€3,000 – €5,000", value: "3000_TO_5000" },
-  { label: "€5,000 – €10,000", value: "5000_TO_10000" },
-  { label: "€10,000 – €50,000", value: "10000_TO_50000" },
-  { label: "€50,000 – €100,000", value: "50000_TO_100000" },
-  { label: "More than €100,000", value: "MORE_THAN_100000" }
-]
+  { labelKey: "Up to €1,000", value: "UP_TO_1000" },
+  { labelKey: "€1,000 – €3,000", value: "1000_TO_3000" },
+  { labelKey: "€3,000 – €5,000", value: "3000_TO_5000" },
+  { labelKey: "€5,000 – €10,000", value: "5000_TO_10000" },
+  { labelKey: "€10,000 – €50,000", value: "10000_TO_50000" },
+  { labelKey: "€50,000 – €100,000", value: "50000_TO_100000" },
+  { labelKey: "More than €100,000", value: "MORE_THAN_100000" },
+];
 
 export default function ChooseBudget() {
-  const  t = useTranslations("ChooseIndustry")
-  const lang = useLocale()
-  const { customer, setCustomer } = useShared()
+  const t = useTranslations("ChooseIndustry");
+  const lang = useLocale();
+  const { customer, setCustomer } = useShared();
 
-  const router = useRouter()
-  const [budgetVal, setBudgetVal] = useState<string>("")
-  const [isSubmitting, setIsSubmitting] = useState<boolean>(false)
+  const budgetOptionsWithLabels = budgetOptions.map((opt) => ({
+    ...opt,
+    label: t(opt.labelKey),
+  }));
+
+  const router = useRouter();
+  const [budgetVal, setBudgetVal] = useState<string>("");
+  const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
 
   const handleSelect = (val: string) => {
-    setBudgetVal(val)
-  }
+    setBudgetVal(val);
+  };
 
   const handleSubmitClick = () => {
     if (!budgetVal?.length) {
-      return message.info("Please select an option before continuing.")
+      return message.info(t("Please select an option before continuing."));
     }
 
     if (!isSubmitting) {
-      setIsSubmitting(true)
+      setIsSubmitting(true);
     }
-  }
+  };
 
   const handleSubmit = async () => {
     try {
       let res = await Axios.post("/api/auth/set-budget", {
-        BUDGET: budgetVal
-      })
+        BUDGET: budgetVal,
+      });
 
       if (res.data?.success) {
         setCustomer({
           ...customer,
-          NEW_BUDGET: budgetVal
-        })
-        router.push("/seo-experience")
+          NEW_BUDGET: budgetVal,
+        });
+        router.push("/seo-experience");
       } else {
-        message.error(res.data?.message || "Failed to update budget")
+        message.error(res.data?.message || t("Failed to update budget"));
       }
     } catch (error: any) {
-      message.error(error.response?.data?.message || "An error occurred")
-      setIsSubmitting(false)
+      message.error(error.response?.data?.message || t("An error occurred"));
+      setIsSubmitting(false);
     }
-  }
+  };
 
   useEffect(() => {
     if (isSubmitting) {
-      handleSubmit()
+      handleSubmit();
     }
-  }, [isSubmitting])
+  }, [isSubmitting]);
 
   return (
     <div className="flex max-w-[655px] flex-col items-center justify-center text-center">
@@ -99,18 +104,17 @@ export default function ChooseBudget() {
       </div>
 
       <div className="text-content mt-8 text-[30px] leading-[38px] font-semibold">
-        {/* {t("Monthly Linkbuilding Budget")} */}
-        Monthly Marketing Budget
+        {t("Monthly Marketing Budget")}
       </div>
       <div className="text-16 text-content mt-3 mb-8 leading-5">
-        {/* {t("Please select what most closely applies to you:")} */}
-        How much do you invest in marketing and advertising monthly (including SEO, social media,
-        ads, etc.)?
+        {t(
+          "How much do you invest in marketing and advertising monthly (including SEO, social media, ads, etc.)?"
+        )}
       </div>
 
       <div className="w-full px-4 mb-15">
         <div className="flex flex-wrap justify-center gap-3">
-          {budgetOptions.map((opt) => (
+          {budgetOptionsWithLabels.map((opt) => (
             <button
               key={opt.value}
               type="button"
@@ -118,9 +122,10 @@ export default function ChooseBudget() {
               className={cn(
                 "cursor-pointer rounded-full border px-4 py-2 transition duration-200",
                 budgetVal === opt.value
-                  ? "border-primary bg-primary bg-opacity-5 shadow-sm"
+                  ? "border-primary bg-primary text-background bg-opacity-5 shadow-sm"
                   : "border-gray-300 hover:shadow-sm"
-              )}>
+              )}
+            >
               <span className="text-14">{opt.label}</span>
             </button>
           ))}
@@ -132,9 +137,10 @@ export default function ChooseBudget() {
         onClick={handleSubmitClick}
         className={cn(
           "text-14 bg-primary mt-12 flex h-[40px] w-full max-w-[360px] items-center justify-center rounded-lg font-semibold text-white"
-        )}>
+        )}
+      >
         {t("Continue")}
       </FormButton>
     </div>
-  )
+  );
 }

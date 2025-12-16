@@ -222,12 +222,12 @@ export default function CommunityMentionsOrderCustomizeModal({
                           setCollapseActive(key || "");
                         }
                       }}
-                      defaultActiveKey={order.FULFILLMENTS.length.toString()}
+                      defaultActiveKey={order?.FULFILLMENTS?.length?.toString()}
                     >
                       {values.FULFILLMENTS.map((item, index) => (
                         <Collapse.Panel
                           collapsible={
-                            index < order.FULFILLMENTS?.length
+                            index < order?.FULFILLMENTS?.length
                               ? "disabled"
                               : undefined
                           }
@@ -239,7 +239,7 @@ export default function CommunityMentionsOrderCustomizeModal({
                               <div className="text-14 font-medium text-[#475467]">
                                 {index + 1}. Community Mentions
                               </div>
-                              {index < order.FULFILLMENTS?.length ? (
+                              {index < order?.FULFILLMENTS?.length ? (
                                 <div className="h-[38px] w-[38px] rounded-md bg-[#E9F8EF] flex items-center justify-center">
                                   <CheckSquareIcon className="h-[18px] w-[18px]" />
                                 </div>
@@ -267,7 +267,7 @@ export default function CommunityMentionsOrderCustomizeModal({
                                 suffix={
                                   <CustomTooltip
                                     content={t(
-                                      "Which brand should be mentioned?"
+                                      "Which brand should be mentioned"
                                     )}
                                   >
                                     <InfoCircleIcon />
@@ -296,7 +296,7 @@ export default function CommunityMentionsOrderCustomizeModal({
                                 suffix={
                                   <CustomTooltip
                                     content={t(
-                                      "Which URL should be used for your brand? We will try to include this link where possible."
+                                      "Which URL should be used for your brand"
                                     )}
                                   >
                                     <InfoCircleIcon />
@@ -325,7 +325,7 @@ export default function CommunityMentionsOrderCustomizeModal({
                                 suffix={
                                   <CustomTooltip
                                     content={t(
-                                      "What should be highlighted about your brand? (e.g. market leader, sustainability, innovation, Product)"
+                                      "What should be highlighted about your brand"
                                     )}
                                   >
                                     <InfoCircleIcon />

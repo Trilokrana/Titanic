@@ -1337,7 +1337,7 @@ export default function ProductsTable({
       {/* Filters end */}
 
       {/* Table start */}
-      <div className="bg-white rounded-b-[6px] overflow-x-hidden w-full">
+      <div className="bg-white rounded-b-[6px] overflow-x-auto w-full">
         <CustomTable
           tableLayout="auto"
           bordered={false}

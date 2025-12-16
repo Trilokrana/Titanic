@@ -6,30 +6,31 @@ import {
 } from "@/components/Icons";
 import Axios from "@/utils/axios";
 import { ArrowLeftIcon } from "@heroicons/react/24/outline";
-import { message } from "antd";
-import {useLocale, useTranslations} from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Link, useRouter } from "@/i18n/routing";
+import { useMessage } from "@/hooks/useMessage";
 
 interface EmailVerifyProps {}
 
 export default function EmailVerify({}: EmailVerifyProps) {
   const t = useTranslations("Register");
-  const lang = useLocale()
+  const lang = useLocale();
   const router = useRouter();
+  const message = useMessage();
 
   const MailClients = [
     {
-      label: "Open Gmail",
+      label: t("Open Gmail"),
       url: "https://mail.google.com/mail",
       icon: <GmailIcon className="h-[20px]" />,
     },
     {
-      label: "Open Outlook Mail",
+      label: t("Open Outlook Mail"),
       url: "https://outlook.office.com/mail",
       icon: <OutlookIcon />,
     },
     {
-      label: "Open Apple Mail",
+      label: t("Open Apple Mail"),
       url: "https://www.icloud.com/mail",
       icon: <AppleMailIcon />,
     },
@@ -47,7 +48,9 @@ export default function EmailVerify({}: EmailVerifyProps) {
         });
         message.success(`${t("EMAIL_SENT")}`);
       } catch (error: any) {
-        message.error(error.response?.data?.message || "Failed to resend email");
+        message.error(
+          error.response?.data?.message || "Failed to resend email"
+        );
       }
     } else {
       message.error(`${t("REGISTER_WENT_WRONG")}`);

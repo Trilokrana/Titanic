@@ -1,13 +1,15 @@
-
-import Axios from "@/utils/axios"
-import { AdjustmentsHorizontalIcon, BanknotesIcon } from "@heroicons/react/24/outline"
-import { message } from "antd"
+import Axios from "@/utils/axios";
+import {
+  AdjustmentsHorizontalIcon,
+  BanknotesIcon,
+} from "@heroicons/react/24/outline";
+import { message } from "antd";
 import { cn } from "@/utils/cn";
-import { useTranslations } from "next-intl"
-import { useRouter } from "@/i18n/routing"
-import { useEffect, useState } from "react"
-import FormButton from "../../Customized/FormButton"
-import { useShared } from "@/context/SharedContext"
+import { useTranslations } from "next-intl";
+import { useRouter } from "@/i18n/routing";
+import { useEffect, useState } from "react";
+import FormButton from "../../Customized/FormButton";
+import { useShared } from "@/context/SharedContext";
 
 // Display labels with internal short codes
 const interestOptions = [
@@ -18,55 +20,57 @@ const interestOptions = [
   { label: "Custom SEO Support", value: "CUSTOM_SEO_SUPPORT" },
   { label: "SEO Analysis", value: "SEO_ANALYSIS" },
   { label: "GEO", value: "GEO" },
-  { label: "I am unsure / I don’t know", value: "UNSURE" }
-]
+  { label: "I am unsure / I don’t know", value: "UNSURE" },
+];
 
 export default function ChooseInterests() {
-  const  t  = useTranslations("ProductInterset")
-  const { customer, setCustomer } = useShared()
+  const t = useTranslations("ProductInterset");
+  const { customer, setCustomer } = useShared();
 
-  const router = useRouter()
-  const [interests, setInterests] = useState<string[]>([])
-  const [isSubmitting, setIsSubmitting] = useState<boolean>(false)
+  const router = useRouter();
+  const [interests, setInterests] = useState<string[]>([]);
+  const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
 
   const toggleSelection = (val: string) => {
-    setInterests((prev) => (prev.includes(val) ? prev.filter((v) => v !== val) : [...prev, val]))
-  }
+    setInterests((prev) =>
+      prev.includes(val) ? prev.filter((v) => v !== val) : [...prev, val]
+    );
+  };
 
   const handleSubmitClick = () => {
     if (interests.length === 0) {
-      message.info("Please select at least one interest before continuing.")
-      return
+      message.info("Please select at least one interest before continuing.");
+      return;
     }
-    setIsSubmitting(true)
-  }
+    setIsSubmitting(true);
+  };
 
   const handleSubmit = async () => {
     try {
       const res = await Axios.post("/api/auth/set-interests", {
-        INTERESTS: interests
-      })
+        INTERESTS: interests,
+      });
 
       if (res.data?.success) {
         setCustomer({
           ...customer,
-          INTERESTS: interests
-        })
-        router.push("/referral-source")
+          INTERESTS: interests,
+        });
+        router.push("/referral-source");
       } else {
-        message.error(res.data?.message || "Failed to update interests")
+        message.error(res.data?.message || "Failed to update interests");
       }
     } catch (error: any) {
-      message.error(error.response?.data?.message || "An error occurred")
-      setIsSubmitting(false)
+      message.error(error.response?.data?.message || "An error occurred");
+      setIsSubmitting(false);
     }
-  }
+  };
 
   useEffect(() => {
     if (isSubmitting) {
-      handleSubmit()
+      handleSubmit();
     }
-  }, [isSubmitting])
+  }, [isSubmitting]);
 
   return (
     <div className="flex max-w-[655px] flex-col items-center justify-center text-center">
@@ -91,9 +95,10 @@ export default function ChooseInterests() {
               className={cn(
                 "cursor-pointer rounded-full border px-4 py-2 text-left transition duration-200",
                 interests.includes(value)
-                  ? "border-primary bg-primary bg-opacity-5 shadow-sm"
+                  ? "border-primary bg-primary text-background bg-opacity-5 shadow-sm"
                   : "border-gray-300 hover:shadow-sm"
-              )}>
+              )}
+            >
               <span className="text-14">{t(label)}</span>
             </button>
           ))}
@@ -103,9 +108,10 @@ export default function ChooseInterests() {
       <FormButton
         loading={isSubmitting}
         onClick={handleSubmitClick}
-        className="text-14 bg-primary mt-12 flex h-[40px] w-full max-w-[360px] items-center justify-center rounded-lg font-semibold text-white">
+        className="text-14 bg-primary mt-12 flex h-[40px] w-full max-w-[360px] items-center justify-center rounded-lg font-semibold text-white"
+      >
         {t("Continue")}
       </FormButton>
     </div>
-  )
+  );
 }

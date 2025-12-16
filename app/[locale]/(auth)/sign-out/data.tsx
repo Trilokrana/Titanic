@@ -12,7 +12,7 @@ export default function Logout() {
   const logout = async () => {
     if (internalUser?.ID) {
       await Axios.post("/api/admin/audits/log/logout").catch((err) =>
-        console.log(err),
+        console.log(err)
       );
     }
     try {

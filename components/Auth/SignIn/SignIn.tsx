@@ -30,21 +30,6 @@ export default function SignIn() {
   const redirectUrl = searchParams.get("redirect");
   const message = useMessage();
 
-  useEffect(() => {
-    if (typeof window !== "undefined") {
-      const cookieNames = [
-        "access_token",
-        "refresh_token",
-        "ACCESS_TOKEN",
-        "REFRESH_TOKEN",
-      ];
-      cookieNames.forEach((name) => {
-        document.cookie = `${name}=; Max-Age=0; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT`;
-        document.cookie = `${name}=; Max-Age=0; path=/; domain=${window.location.hostname}; expires=Thu, 01 Jan 1970 00:00:00 GMT`;
-      });
-    }
-  }, []);
-
   const handleGoogleSignUp = async () => {
     await supabase.auth.signInWithOAuth({
       provider: "google",
