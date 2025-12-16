@@ -192,16 +192,26 @@ export default function Navbar({ glassmorphism = false }) {
       setShowBack(back);
     };
 
-    // Specific named sections
-    if (pathname === "/linkfinder-ai") return set("Linkfinder Ai");
-    if (pathname.startsWith("/linkfinder-ai/") && pathname !== "/linkfinder-ai")
-      return set("Linkfinder Ai", true);
+    // Specific named sections (localized)
+    if (pathname === "/orders") return set(t("Orders"));
 
-    if (pathname === "/premium-content") return set("Premium Content");
-    if (pathname === "/backlinks") return set("Contentlinks");
+    if (pathname === "/linkfinder-ai") return set(t("LinkfinderAI"));
+    if (pathname.startsWith("/linkfinder-ai/") && pathname !== "/linkfinder-ai")
+      return set(t("LinkfinderAI"), true);
+
+    if (pathname === "/premium-content") return set(t("PremiumContent"));
+    if (pathname === "/backlinks") return set(t("Backlinks"));
+    if (pathname === "/link-packages") return set(t("LinkPackages"));
+    if (pathname === "/forumlinks") return set(t("ForumLinks"));
+    if (pathname === "/managed-linkbuilding")
+      return set(t("ManagedLinkbuilding"));
     if (pathname === "/support") return set("FAQs");
-    if (pathname === "/advertorial") return set("Digital PR");
-    if (pathname === "/press-release") return set("Press Release");
+    if (pathname === "/advertorial") return set(t("DigitalPR"));
+    if (pathname === "/press-release") return set(t("PressRelease"));
+    if (pathname === "/community-mentions")
+      return set(t("CommunityMentions"));
+    if (pathname === "/disavow") return set(t("Disavow"));
+    if (pathname === "/projects") return set(t("Projects"));
 
     // Generic fallback
     const last = pathname.slice(1).split("/").pop();

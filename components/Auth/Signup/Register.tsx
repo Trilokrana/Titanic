@@ -86,13 +86,15 @@ export default function Register() {
         {({ isSubmitting, errors, handleChange }) => (
           <Form>
             <div className="min-h-[24px] text-center mt-3 leading-5 text-red-500">
-              {t(
-                errors.email?.length
+              {(() => {
+                const key = errors.email?.length
                   ? errors.email
                   : showWorkEmailError
                   ? "Please use your business email address only for the registration"
-                  : ""
-              )}
+                  : "";
+
+                return key ? t(key) : null;
+              })()}
             </div>
             <div className="mt-6">
               <Field
