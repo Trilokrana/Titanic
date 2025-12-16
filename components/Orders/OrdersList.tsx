@@ -86,7 +86,7 @@ export default function OrdersList({ orderType, status }: OrdersListProps) {
     });
   };
 
-  const handleCustomize = (action: string, order: IFulfillment) => {
+  const handleAction = (action: string, order: IFulfillment) => {
     setSelectedOrder(order);
 
     switch (action) {
@@ -101,10 +101,6 @@ export default function OrdersList({ orderType, status }: OrdersListProps) {
       case "CANCEL":
         toggle(setCancelOrderModalVisible)();
         break;
-
-      //   case "FINISH":
-      //     toggle(setDeliverOrderModalVisible)();
-      //     break;
 
       case "FINISH":
         toggle(setDeliverOrderModalsViewVisible)();
@@ -331,7 +327,7 @@ export default function OrdersList({ orderType, status }: OrdersListProps) {
               bulkMode={bulkMode}
               copyMode={copyMode}
               orders={orders}
-              onAction={handleCustomize}
+              onAction={handleAction}
               onSort={handleSort}
               activeSortColumn={sortColumn}
             />
