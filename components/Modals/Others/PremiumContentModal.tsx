@@ -151,7 +151,7 @@ export default function PremiumContentModal({
       }
     >
       <div className="!text-[#475467]">
-        <div className="!text-18 leading-[28px] !font-semibold">
+        <div className="text-18 leading-[28px] !font-semibold">
           {t("Customisation")}
         </div>
         <div className="!text-14 mt-[4px] leading-[20px] !font-normal !text-[#718096]">
