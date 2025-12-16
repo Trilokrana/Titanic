@@ -24,7 +24,7 @@ import { Link, useRouter, usePathname } from "@/i18n/routing";
 import { useEffect, useState } from "react";
 import styled from "styled-components";
 import { useTranslations, useLocale } from "next-intl";
-import { useSearchParams } from "next/navigation";
+import { useParams, useSearchParams } from "next/navigation";
 
 const CustomTabs = styled(Tabs)`
   & .ant-tabs-tab {
@@ -113,7 +113,8 @@ export default function ProductPage() {
   const lang = useLocale();
 
   const { customer } = useShared();
-  const { get } = useSearchParams();
+  //const { get } = useSearchParams();
+  const params = useParams();
   const { updateCart } = useShared();
   const router = useRouter();
   const [product, setProduct] = useState<IProduct>({} as IProduct);
@@ -136,7 +137,7 @@ export default function ProductPage() {
 
   const fetchProduct = async () => {
     let dataToSend = {
-      domain: decodeURIComponent(get("product") ?? ""),
+      domain: decodeURIComponent((params.product as string) ?? ""),
     };
 
     let { data } = await Axios.post(
@@ -179,14 +180,92 @@ export default function ProductPage() {
     }
   }, [addingBundle]);
 
+  const tabItems = [
+    {
+      key: "Information",
+      label: t("Information"),
+      children: (
+        <div className="!pt-[10px] !pb-[18px] !px-[32px]">
+          <div>
+            <div className="text-16 !leading-[38px] text-content font-medium">
+              {t("Categories")}
+            </div>
+            <div className="!mt-1.5 flex flex-wrap !gap-x-2 !gap-y-2">
+              <Pills data={product.CATEGORIES} />
+            </div>
+          </div>
+
+          <div>
+            <div className="!mt-5 text-16 leading-[38px] text-content font-medium">
+              {t("Ordering process")}
+            </div>
+            <div className="!mt-1.5 !pl-5 text-content text-14 leading-24">
+              <ol className="list-decimal">
+                <li className="mb-6">{t("Order Step one")}</li>
+                <li className="mb-6">{t("Order Step two")}</li>
+                <li className="mb-6">{t("Order Step three")}</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      ),
+    },
+    {
+      key: "Reviews",
+      label: t("Reviews"),
+      children: (
+        <div className="max-h-[calc(100vh-200px)] overflow-auto !p-[20px] flex flex-col gap-3">
+          {product.FEEDBACKS?.length ? (
+            product.FEEDBACKS.map((feedback, index) => (
+              <div
+                key={index}
+                className="!p-[20px] rounded-md border border-[#DEE8F4]"
+              >
+                <div className="flex justify-between items-center gap-2">
+                  <Ratings
+                    rating={feedback.RATING}
+                    starClasses={
+                      "h-[16px!important] w-[16px!important] mr-[0.5rem!important]"
+                    }
+                  />
+                  <span className="flex-1 text-14 text-content font-medium">
+                    {feedback.NAME}
+                  </span>
+                  <span className="text-right text-14 text-content font-medium">
+                    {moment(feedback.CREATED_AT).format("DD.MM.YYYY")}
+                  </span>
+                </div>
+                {feedback.REVIEW && (
+                  <div className="!mt-[20px] text-14 leading-22 text-content font-normal">
+                    {feedback.REVIEW}
+                  </div>
+                )}
+              </div>
+            ))
+          ) : (
+            <div className="h-full flex flex-col items-center justify-center">
+              <EmptyIllustration className="w-[150px]" />
+
+              <div className="text-primary text-16 font-semibold !mt-2">
+                {t("No reviews available")}
+              </div>
+            </div>
+          )}
+        </div>
+      ),
+    },
+  ];
+
   return (
     <div>
-      <BasicMeta title={decodeURIComponent(get("product") ?? "") ?? ""} />
+      <BasicMeta
+        title={decodeURIComponent((params.product as string) ?? "") ?? ""}
+      />
 
       {!loading ? (
         <div className="grid gap-5 grid-cols-[repeat(24,minmax(0,1fr))]">
           <div className="col-[span_16_/_span_16] flex flex-col gap-[18px]">
-            <div className="h-[65px] px-[28px] bg-white rounded-[8px] flex items-center">
+            <div className="!h-[65px] !px-[28px] bg-white rounded-[8px] flex items-center">
               <span className="flex-1 text-18 font-semibold whitespace-pre-wrap break-words text-content">
                 {product.DOMAIN}
               </span>
@@ -198,11 +277,11 @@ export default function ProductPage() {
                   className="flex justify-between items-center"
                 >
                   <Button
-                    className="shadow-none h-[40px] w-[40px] min-w-[40px] hover:bg-secondary !border-outline-2"
+                    className="shadow-none !h-[40px] !w-[40px] min-w-[40px] hover:bg-secondary !border-outline-2"
                     icon={
                       <ExportIcon
                         stroke="#475467"
-                        className="h-[24px] w-[24px]"
+                        className="!h-[24px] !w-[24px]"
                       />
                     }
                   />
@@ -210,7 +289,7 @@ export default function ProductPage() {
 
                 <FavoriteDropdown
                   product={product.DOMAIN}
-                  buttonClassName="h-[40px] w-[40px] flex justify-center items-center bg-transparent hover:bg-secondary border !border-outline-2"
+                  buttonClassName="!h-[40px] !w-[40px] flex justify-center items-center bg-transparent hover:bg-secondary border !border-outline-2"
                 />
               </div>
             </div>
@@ -218,12 +297,13 @@ export default function ProductPage() {
             <div className="grid grid-cols-3 gap-[18px]">
               {Stats.map((item, index) => (
                 <a
+                  key={index}
                   target="_blank"
                   href={`https://app.ahrefs.com/v2-site-explorer/overview?competitors=&countries=&dataMode=text&mode=subdomains&target=${product.DOMAIN}&volume_type=monthly`}
                 >
                   <div
                     key={index}
-                    className="h-[110px] px-[20px] py-[18px] bg-white text-content rounded-[8px] flex flex-col justify-between relative"
+                    className="!h-[110px] !px-[20px] !py-[18px] bg-white text-content rounded-[8px] flex flex-col justify-between relative"
                   >
                     <div className="flex items-center gap-[10px] whitespace-nowrap text-14 font-medium">
                       <span className="shrink-0">{item.icon}</span>
@@ -267,6 +347,7 @@ export default function ProductPage() {
             <div className="bg-white rounded-[8px]">
               <CustomTabs
                 tabBarStyle={{ padding: "0 32px", height: 70 }}
+                items={tabItems}
                 tabBarExtraContent={{
                   right: (
                     <Ratings
@@ -277,80 +358,13 @@ export default function ProductPage() {
                     />
                   ),
                 }}
-              >
-                <Tabs.TabPane key={"Information"} tab={t("Information")}>
-                  <div className="pt-[10px] pb-[18px] px-[32px]">
-                    <div>
-                      <div className="text-16 leading-[38px] text-content font-medium">
-                        {t("Categories")}
-                      </div>
-                      <div className="mt-1.5 flex flex-wrap gap-x-2 gap-y-2">
-                        <Pills data={product.CATEGORIES} />
-                      </div>
-                    </div>
-
-                    <div>
-                      <div className="mt-5 text-16 leading-[38px] text-content font-medium">
-                        {t("Ordering process")}
-                      </div>
-                      <div className="mt-1.5 pl-5 text-content text-14 leading-24">
-                        <ol className="list-decimal">
-                          <li className="mb-6">{t("Order Step one")}</li>
-                          <li className="mb-6">{t("Order Step two")}</li>
-                          <li className="mb-6">{t("Order Step three")}</li>
-                        </ol>
-                      </div>
-                    </div>
-                  </div>
-                </Tabs.TabPane>
-
-                <Tabs.TabPane key={"Reviews"} tab={t("Reviews")}>
-                  <div className="max-h-[calc(100vh-200px)] overflow-auto p-[20px] flex flex-col gap-3">
-                    {product.FEEDBACKS?.length ? (
-                      product.FEEDBACKS.map((feedback, index) => (
-                        <div
-                          key={index}
-                          className="p-[20px] rounded-md border border-[#DEE8F4]"
-                        >
-                          <div className="flex justify-between items-center gap-2">
-                            <Ratings
-                              rating={feedback.RATING}
-                              starClasses={
-                                "h-[16px!important] w-[16px!important] mr-[0.5rem!important]"
-                              }
-                            />
-                            <span className="flex-1 text-14 text-content font-medium">
-                              {feedback.NAME}
-                            </span>
-                            <span className="text-right text-14 text-content font-medium">
-                              {moment(feedback.CREATED_AT).format("DD.MM.YYYY")}
-                            </span>
-                          </div>
-                          {feedback.REVIEW && (
-                            <div className="mt-[20px] text-14 leading-22 text-content font-normal">
-                              {feedback.REVIEW}
-                            </div>
-                          )}
-                        </div>
-                      ))
-                    ) : (
-                      <div className="h-full flex flex-col items-center justify-center">
-                        <EmptyIllustration className="w-[150px]" />
-
-                        <div className="text-primary text-16 font-semibold mt-2">
-                          {t("No reviews available")}
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                </Tabs.TabPane>
-              </CustomTabs>
+              />
             </div>
           </div>
 
           <div className="col-span-8 flex flex-col gap-[28px]">
             <div className="bg-white rounded-[8px]">
-              <div className="h-[56px] px-[24px] font-medium border-b border-secondary flex items-center justify-between">
+              <div className="!h-[56px] !px-[24px] font-medium border-b border-secondary flex items-center justify-between">
                 <span>{t("Order")}</span>
 
                 {/* <div className="h-[24px] w-[112px] text-14 font-bold flex items-center justify-center text-[#369F17] border-[rgba(54,159,23,0.80)] bg-[rgba(54,159,23,0.15)]">
@@ -433,7 +447,7 @@ export default function ProductPage() {
                   size="large"
                   $color="#369F17"
                   type="primary"
-                  className="font-semibold mt-[16px]"
+                  className="font-semibold !mt-[16px]"
                   onClick={() => handleProductAdd(true)}
                 >
                   {t("Order now!")}
@@ -443,7 +457,7 @@ export default function ProductPage() {
                   block
                   size="large"
                   $color="#F5F8FA"
-                  className="border-0 font-semibold mt-[14px] text-[#369F17!important]"
+                  className="border-0 font-semibold !mt-[14px] text-[#369F17!important]"
                   onClick={() => handleProductAdd()}
                 >
                   {t("Add To Basket")}
@@ -452,15 +466,15 @@ export default function ProductPage() {
             </div>
 
             <div className="bg-white rounded-[8px]">
-              <div className="h-[65px] px-[24px] flex items-center justify-between">
-                <div className="text-content text-16 font-semibold">
+              <div className="h-[65px] !px-[24px] flex items-center justify-between">
+                <div className="text-content !text-16 font-semibold">
                   {t("Information")}
                 </div>
               </div>
 
               <div className="w-full border-t border-[#E9EBEF]"></div>
 
-              <div className="text-content p-[24px] text-14 leading-24">
+              <div className="text-content !p-[24px] text-14 leading-24">
                 <div>
                   {t(
                     "Contact us via live chat or by phone - we'll be happy to help you find the best backlinks for your project!"
@@ -471,7 +485,7 @@ export default function ProductPage() {
                   block
                   size="large"
                   $color="#F5F8FA"
-                  className="mt-[26px] border-0 font-semibold text-content"
+                  className="!mt-[26px] border-0 font-semibold text-content"
                   href={`tel:${
                     lang === "de" ? "02223 7960039" : "+49 (0) 2223 7960039"
                   }`}
@@ -484,7 +498,7 @@ export default function ProductPage() {
                   size="large"
                   $color="#F5F8FA"
                   id="launch-chat"
-                  className="mt-[14px] mb-[26px] border-0 font-semibold text-content"
+                  className="!mt-[14px] mb-[26px] border-0 font-semibold text-content"
                 >
                   Online Chat
                 </Button>
@@ -503,7 +517,7 @@ export default function ProductPage() {
                     block
                     size="large"
                     $color="#F5F8FA"
-                    className="mt-[16px] border-0 font-semibold text-content"
+                    className="!mt-[16px] border-0 font-semibold text-content"
                   >
                     {t("Find an appointment!")}
                   </Button>
@@ -536,7 +550,7 @@ const Pills = ({ data }: { data: any }) => {
         {data.slice(0, showMore ? 9999 : 10).map((i: any) => (
           <div
             key={i}
-            className="h-[28px] py-[4px] px-[14px] text-12 leading-20 text-content bg-secondary rounded-[6px]"
+            className="h-[28px] py-[4px] px-[14px] text-12 leading-20 !text-content !bg-secondary rounded-[6px]"
           >
             {t(i)}
           </div>
@@ -544,7 +558,7 @@ const Pills = ({ data }: { data: any }) => {
 
         <div
           onClick={() => setShowMore(!showMore)}
-          className="cursor-pointer py-[4px] px-[10px] text-12 leading-20 text-content bg-secondary rounded-[6px] opacity-60"
+          className="!cursor-pointer py-[4px] px-[10px] text-12 leading-20 !text-content !bg-secondary rounded-[6px] opacity-60"
         >
           {showMore ? "Show less" : `+${data.length - 10} More`}
         </div>

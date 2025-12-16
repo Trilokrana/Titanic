@@ -4,8 +4,8 @@ import { Link } from "@/i18n/routing";
 import { useState } from "react";
 import UpdateOrderEkModal from "../Modals/OrderFlow/UpdateOrderEkModal";
 import ExpandableRow from "../Orders/ExpandableRow";
-import LinkPackageRow from "../Orders/LinkPackageRow";
 import { HeadCell, OrderTable, TableHead } from "../Orders/OrdersTable.style";
+import PackageRow from "../Orders/PackageRow";
 
 const Columns = [
   {
@@ -134,18 +134,15 @@ export default function AdminOrdersTable({
           ))}
         </TableHead>
         {orders.map((order, index) =>
-          order.IS_LINK_PACKAGE || order.IS_FORENLINK ? (
-            <LinkPackageRow
+          order.IS_LINK_PACKAGE ||
+          order.IS_FORENLINK ||
+          order.IS_COMMUNITY_MENTIONS ||
+          order.IS_BRAND_MENTIONS ? (
+            <PackageRow
               isAdmin
               key={index}
               index={index}
               order={order}
-              onCustomize={(o) =>
-                onCustomize(
-                  o,
-                  order.IS_LINK_PACKAGE ? "LINK_PACKAGE" : "FORENLINK"
-                )
-              }
               expanded={expandedRowIndex === index}
               onExpand={setExpandedRowIndex}
             />
@@ -155,7 +152,6 @@ export default function AdminOrdersTable({
               key={index}
               index={index}
               order={order}
-              onCustomize={(o) => onCustomize(o, "REGULAR")}
               expanded={expandedRowIndex === index}
               onExpand={setExpandedRowIndex}
               handleEKDC={handleEKDC}

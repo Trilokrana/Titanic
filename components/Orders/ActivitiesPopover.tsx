@@ -293,7 +293,7 @@ export default function ActivitiesPopover(props: PopoverProps) {
                       prefix={<SearchIcon className="dark:stroke-content" />}
                       placeholder={t("Search")}
                       className="px-0 !bg-transparent"
-                      bordered={false}
+                      variant="borderless"
                       value={search}
                       onChange={(e) => setSearch(e.target.value)}
                     />
@@ -386,7 +386,7 @@ export default function ActivitiesPopover(props: PopoverProps) {
           icon={
             <BellIcon className="h-[22px] min-w-[22px] w-[22px] stroke-content" />
           }
-          className="!bg-transparent !shadow-none ring-offset-0 h-[40px] w-[40px] flex justify-between border !border-outline-2 hover:!border-white hover:!bg-white dark:hover:!bg-[#1E2844]"
+          className="!bg-transparent !shadow-none ring-offset-0 h-[40px] w-[40px] flex justify-center items-center border !border-outline-2 hover:!border-white hover:!bg-white dark:hover:!bg-[#1E2844]"
         ></Button>
         {count ? (
           <span

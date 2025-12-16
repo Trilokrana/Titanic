@@ -62,7 +62,7 @@ export default function AdminPopularProductsPage() {
         {
           startDate: dateRange?.[0] ?? null,
           endDate: dateRange?.[1] ?? null,
-        },
+        }
       );
       setProducts(data.products);
     } catch (error: any) {
@@ -86,7 +86,6 @@ export default function AdminPopularProductsPage() {
 
   return (
     <>
-
       <div className="flex flex-col self-stretch bg-white rounded-xl border border-gray-200 shadow-sm">
         <div className="flex justify-between px-6 pt-6 pb-3 w-full whitespace-nowrap">
           <div className="text-lg font-semibold leading-7 text-gray-900">

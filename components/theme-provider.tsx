@@ -11,6 +11,7 @@ import {
   useState,
 } from "react";
 import { ConfigProvider } from "antd";
+import { StyleProvider } from "@ant-design/cssinjs";
 
 type ThemeOption = { label: string; value: ThemeKey };
 
@@ -78,11 +79,21 @@ export default function ThemeProvider({
       hashed: false,
       cssVar: true,
       components: {
+        // Spread existing component config first so our overrides win
+        ...antdThemeConfig.components,
         Button: {
           boxShadow: "none",
           defaultShadow: "none",
         },
-        ...antdThemeConfig.components,
+        Checkbox: {
+          // Theme-level checkbox styling – driven by CSS variables from globals.css
+          colorBgContainer: "var(--color-cardBg)",
+          colorPrimary: "var(--color-primary)",
+          colorPrimaryHover: "var(--color-primary)",
+          colorBorder: "var(--color-border-1)",
+          borderRadiusSM: 4,
+          controlInteractiveSize: 16,
+        },
       },
     };
   }, [antdThemeConfig]);
@@ -93,7 +104,9 @@ export default function ThemeProvider({
     <ThemeContext.Provider
       value={{ themeKey, setThemeKey, options: THEME_OPTIONS, darkMode }}
     >
-      <ConfigProvider theme={mergedAntdTheme}>{children}</ConfigProvider>
+      <StyleProvider hashPriority="low">
+        <ConfigProvider theme={mergedAntdTheme}>{children}</ConfigProvider>
+      </StyleProvider>
     </ThemeContext.Provider>
   );
 }

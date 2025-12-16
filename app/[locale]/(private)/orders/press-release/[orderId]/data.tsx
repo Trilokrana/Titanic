@@ -24,7 +24,7 @@ import moment from "moment";
 
 import { useLocale, useTranslations } from "next-intl";
 import { usePathname, useRouter } from "@/i18n/routing";
-import { useSearchParams } from "next/navigation";
+import { useParams, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import styled from "styled-components";
 
@@ -91,7 +91,10 @@ export default function OrderDetailsPage() {
   const t = useTranslations("Orders");
   const lang = useLocale();
   const router = useRouter();
-  const { get } = useSearchParams();
+  const params = useParams();
+  const searchParams = useSearchParams();
+  const customize = searchParams.get("customize") === "true";
+  const orderId = params.orderId as string;
   const { customer } = useShared();
 
   const [order, setOrder] = useState<IPressReleaseOrder>(
@@ -166,7 +169,7 @@ export default function OrderDetailsPage() {
 
   const fetchOrder = async () => {
     const orderResp = await Axios.post("/api/v2/press-release/get-order", {
-      order_id: get("orderId"),
+      order_id: orderId,
     }).then((res) => res.data);
 
     if (!!orderResp.ID) {
@@ -183,11 +186,11 @@ export default function OrderDetailsPage() {
   }, [loading]);
 
   useEffect(() => {
-    if (get("customize") === "true" && !loading) {
+    if (customize && !loading) {
       toggleCustomizeOrderModal();
     }
-    console.log("Query parameters: ", get("customize"));
-  }, [get, loading]);
+    console.log("Query parameters: ", customize);
+  }, [customize, loading]);
 
   const customDot: StepsProps["progressDot"] = (
     dot,
@@ -203,7 +206,265 @@ export default function OrderDetailsPage() {
       return <PendingStepDotIcon />;
     }
   };
+  const tabItems = [
+    {
+      key: "1",
+      label: t("Overview"),
+      children: (
+        <div>
+          <div className="px-[32px] pb-[32px] pt-[16px]">
+            {order.CONTENT_LINK?.length && (
+              <PressReleaseOrderTextApproval
+                order={order}
+                onApprove={handleApprove}
+                expand={
+                  order.CONTENT_LINK?.length > 0 && !order.CONTENT_APPROVED
+                }
+              />
+            )}
 
+            <div className="border border-[#EEF0F3] rounded-[8px]">
+              <div className="text-content p-[32px]">
+                <div className="mb-[20px] text-16 font-semibold">
+                  {t("Delivery")}
+                </div>
+
+                <div className="flex items-center gap-3">
+                  <CopyContentBox
+                    label={t("Press Release Report")}
+                    value={
+                      order.REPORT_LINK?.length
+                        ? `${order.ID}-Report.pdf`
+                        : null
+                    }
+                  />
+                  {order.REPORT_LINK && (
+                    <FileDownloadButton
+                      fileLink={order.REPORT_LINK}
+                      fileName={`${order.ID}-Report.pdf`}
+                    />
+                  )}
+                </div>
+              </div>
+
+              <div className="border-b border-secondary"></div>
+
+              <div className="p-[32px]">
+                <div className="mb-[14px] text-16 text-content font-semibold">
+                  {t("Information")}
+                </div>
+
+                {order.STATUS === "PLACED" ? (
+                  <div className="text-14">
+                    {t.rich("please customize your order now", {
+                      link: (chunks) => (
+                        <span
+                          className="font-semibold text-[#B54708] hover:opacity-70 cursor-pointer"
+                          onClick={toggleCustomizeOrderModal}
+                        >
+                          {chunks}
+                        </span>
+                      ),
+                    })}
+                  </div>
+                ) : (
+                  <div className="grid gap-[14px]">
+                    <CopyContentBox
+                      copyBtn
+                      label={t("Link Target")}
+                      value={order.LINK_TARGET ?? ""}
+                    />
+                    <CopyContentBox
+                      copyBtn
+                      label={t("Anchor Text")}
+                      value={order.ANCHOR_TEXT}
+                    />
+                    <CopyContentBox
+                      copyBtn
+                      label={t("PR Type")}
+                      value={order.TYPE}
+                    />
+                    <CopyContentBox
+                      copyBtn
+                      label={t("Industry/Category")}
+                      value={order.TOPIC}
+                    />
+                    <CopyContentBox
+                      copyBtn
+                      label={t("Language")}
+                      value={order.LANGUAGE}
+                    />
+                    <CopyContentBox
+                      copyBtn
+                      label={t("Title")}
+                      value={order.TITLE}
+                    />
+                    <CopyContentBox
+                      copyBtn
+                      label={t("Notes")}
+                      value={order.NOTES}
+                    />
+                    <CopyContentBox
+                      copyBtn
+                      label={t("YouTube Video")}
+                      value={order.YOUTUBE_VIDEO}
+                    />
+                  </div>
+                )}
+              </div>
+
+              {order.COMPANY_NAME?.length && (
+                <>
+                  <div className="border-b border-secondary"></div>
+
+                  <div className="p-[32px]">
+                    <div className="mb-[14px] text-16 text-content font-semibold">
+                      {t("Company Information")}
+                    </div>
+
+                    <div className="grid gap-[14px]">
+                      <CopyContentBox
+                        copyBtn
+                        label={t("Company")}
+                        value={order.COMPANY_NAME}
+                      />
+                      <CopyContentBox
+                        copyBtn
+                        label={t("First Name")}
+                        value={order.COMPANY_FNAME}
+                      />
+                      <CopyContentBox
+                        copyBtn
+                        label={t("Last Name")}
+                        value={order.COMPANY_LNAME}
+                      />
+                      <CopyContentBox
+                        copyBtn
+                        label={t("Address")}
+                        value={order.COMPANY_ADDRESS}
+                      />
+                      <CopyContentBox
+                        copyBtn
+                        label={t("Country")}
+                        value={order.COMPANY_COUNTRY}
+                      />
+                      <CopyContentBox
+                        copyBtn
+                        label={t("City")}
+                        value={order.COMPANY_CITY}
+                      />
+                      <CopyContentBox
+                        copyBtn
+                        label={t("Postal Code")}
+                        value={order.COMPANY_POSTAL_CODE}
+                      />
+                      <CopyContentBox
+                        copyBtn
+                        label={t("Email")}
+                        value={order.COMPANY_EMAIL}
+                      />
+                      <CopyContentBox
+                        copyBtn
+                        label={t("Website")}
+                        value={order.COMPANY_WEBSITE}
+                      />
+                      <CopyContentBox
+                        copyBtn
+                        label={t("Company Description")}
+                        value={order.COMPANY_DESCRIPTION}
+                      />
+                    </div>
+                  </div>
+
+                  <div className="border-b border-secondary"></div>
+
+                  <div className="p-[32px]">
+                    <div className="mb-[14px] text-16 text-content font-semibold">
+                      {t("Press Contact Information")}
+                    </div>
+
+                    <div className="grid gap-[14px]">
+                      <CopyContentBox
+                        copyBtn
+                        label={t("Company")}
+                        value={order.PC_COMPANY}
+                      />
+                      <CopyContentBox
+                        copyBtn
+                        label={t("First Name")}
+                        value={order.PC_FNAME}
+                      />
+                      <CopyContentBox
+                        copyBtn
+                        label={t("Last Name")}
+                        value={order.PC_LNAME}
+                      />
+                      <CopyContentBox
+                        copyBtn
+                        label={t("Address")}
+                        value={order.PC_ADDRESS}
+                      />
+                      <CopyContentBox
+                        copyBtn
+                        label={t("Country")}
+                        value={order.PC_COUNTRY}
+                      />
+                      <CopyContentBox
+                        copyBtn
+                        label={t("City")}
+                        value={order.PC_CITY}
+                      />
+                      <CopyContentBox
+                        copyBtn
+                        label={t("Postal Code")}
+                        value={order.PC_POSTAL_CODE}
+                      />
+                      <CopyContentBox
+                        copyBtn
+                        label={t("Email")}
+                        value={order.PC_EMAIL}
+                      />
+
+                      {order.IMAGE?.length ? (
+                        <div className="flex items-center gap-3">
+                          <CopyContentBox
+                            label={t("Image")}
+                            value={
+                              order.IMAGE?.length
+                                ? `${order.ID}-THUMBNAIL.${
+                                    order.IMAGE?.split("/")
+                                      ?.find((i) => i?.includes(order.ID))
+                                      ?.split(".")[1] ?? "csv"
+                                  }`
+                                : null
+                            }
+                          />
+                          <FileDownloadButton
+                            fileLink={order.IMAGE}
+                            fileName={`${order.ID}-THUMBNAIL.${
+                              order.IMAGE?.split("/")
+                                ?.find((i) => i?.includes(order.ID))
+                                ?.split(".")[1] ?? "png"
+                            }`}
+                          />
+                        </div>
+                      ) : (
+                        <CopyContentBox
+                          copyBtn
+                          label={t("RD Domains")}
+                          value={order.IMAGE ?? ""}
+                        />
+                      )}
+                    </div>
+                  </div>
+                </>
+              )}
+            </div>
+          </div>
+        </div>
+      ),
+    },
+  ];
   if (loading) {
     return (
       <div className="h-[80vh] w-full flex items-center justify-center">
@@ -235,261 +496,10 @@ export default function OrderDetailsPage() {
 
             <div className="border-b border-secondary"></div>
 
-            <CustomTabs tabBarStyle={{ padding: "0 32px", height: 70 }}>
-              <Tabs.TabPane key="1" tab={t("Overview")}>
-                <div>
-                  <div className="px-[32px] pb-[32px] pt-[16px]">
-                    {order.CONTENT_LINK?.length && (
-                      <PressReleaseOrderTextApproval
-                        order={order}
-                        onApprove={handleApprove}
-                        expand={
-                          order.CONTENT_LINK?.length > 0 &&
-                          !order.CONTENT_APPROVED
-                        }
-                      />
-                    )}
-
-                    <div className="border border-[#EEF0F3] rounded-[8px]">
-                      <div className="text-content p-[32px]">
-                        <div className="mb-[20px] text-16 font-semibold">
-                          {t("Delivery")}
-                        </div>
-
-                        <div className="flex items-center gap-3">
-                          <CopyContentBox
-                            label={t("Press Release Report")}
-                            value={
-                              order.REPORT_LINK?.length
-                                ? `${order.ID}-Report.pdf`
-                                : null
-                            }
-                          />
-                          {order.REPORT_LINK && (
-                            <FileDownloadButton
-                              fileLink={order.REPORT_LINK}
-                              fileName={`${order.ID}-Report.pdf`}
-                            />
-                          )}
-                        </div>
-                      </div>
-
-                      <div className="border-b border-secondary"></div>
-
-                      <div className="p_[32px]">
-                        <div className="mb-[14px] text-16 text-content font-semibold">
-                          {t("Information")}
-                        </div>
-
-                        {order.STATUS === "PLACED" ? (
-                          <div className="text-14">
-                            {t.rich("please customize your order now", {
-                              link: (chunks) => (
-                                <span
-                                  className="font-semibold text-[#B54708] hover:opacity-70 cursor-pointer"
-                                  onClick={toggleCustomizeOrderModal}
-                                >
-                                  {chunks}
-                                </span>
-                              )
-                            })}
-                          </div>
-                        ) : (
-                          <div className="grid gap-[14px]">
-                            <CopyContentBox
-                              copyBtn
-                              label={t("Link Target")}
-                              value={order.LINK_TARGET ?? ""} />
-                            <CopyContentBox
-                              copyBtn
-                              label={t("Anchor Text")}
-                              value={order.ANCHOR_TEXT}
-                            />
-                            <CopyContentBox
-                              copyBtn
-                              label={t("PR Type")}
-                              value={order.TYPE}
-                            />
-                            <CopyContentBox
-                              copyBtn
-                              label={t("Industry/Category")}
-                              value={order.TOPIC}
-                            />
-                            <CopyContentBox
-                              copyBtn
-                              label={t("Language")}
-                              value={order.LANGUAGE}
-                            />
-                            <CopyContentBox
-                              copyBtn
-                              label={t("Title")}
-                              value={order.TITLE}
-                            />
-                            <CopyContentBox
-                              copyBtn
-                              label={t("Notes")}
-                              value={order.NOTES}
-                            />
-                            <CopyContentBox
-                              copyBtn
-                              label={t("YouTube Video")}
-                              value={order.YOUTUBE_VIDEO}
-                            />
-                          </div>
-                        )}
-                      </div>
-
-                      {order.COMPANY_NAME?.length && (
-                        <>
-                          <div className="border-b border-secondary"></div>
-
-                          <div className="p-[32px]">
-                            <div className="mb-[14px] text-16 text-content font-semibold">
-                              {t("Company Information")}
-                            </div>
-
-                            <div className="grid gap-[14px]">
-                              <CopyContentBox
-                                copyBtn
-                                label={t("Company")}
-                                value={order.COMPANY_NAME}
-                              />
-                              <CopyContentBox
-                                copyBtn
-                                label={t("First Name")}
-                                value={order.COMPANY_FNAME}
-                              />
-                              <CopyContentBox
-                                copyBtn
-                                label={t("Last Name")}
-                                value={order.COMPANY_LNAME}
-                              />
-                              <CopyContentBox
-                                copyBtn
-                                label={t("Address")}
-                                value={order.COMPANY_ADDRESS}
-                              />
-                              <CopyContentBox
-                                copyBtn
-                                label={t("Country")}
-                                value={order.COMPANY_COUNTRY}
-                              />
-                              <CopyContentBox
-                                copyBtn
-                                label={t("City")}
-                                value={order.COMPANY_CITY}
-                              />
-                              <CopyContentBox
-                                copyBtn
-                                label={t("Postal Code")}
-                                value={order.COMPANY_POSTAL_CODE}
-                              />
-                              <CopyContentBox
-                                copyBtn
-                                label={t("Email")}
-                                value={order.COMPANY_EMAIL}
-                              />
-                              <CopyContentBox
-                                copyBtn
-                                label={t("Website")}
-                                value={order.COMPANY_WEBSITE}
-                              />
-                              <CopyContentBox
-                                copyBtn
-                                label={t("Company Description")}
-                                value={order.COMPANY_DESCRIPTION}
-                              />
-                            </div>
-                          </div>
-
-                          <div className="border-b border-secondary"></div>
-
-                          <div className="p-[32px]">
-                            <div className="mb-[14px] text-16 text-content font-semibold">
-                              {t("Press Contact Information")}
-                            </div>
-
-                            <div className="grid gap-[14px]">
-                              <CopyContentBox
-                                copyBtn
-                                label={t("Company")}
-                                value={order.PC_COMPANY}
-                              />
-                              <CopyContentBox
-                                copyBtn
-                                label={t("First Name")}
-                                value={order.PC_FNAME}
-                              />
-                              <CopyContentBox
-                                copyBtn
-                                label={t("Last Name")}
-                                value={order.PC_LNAME}
-                              />
-                              <CopyContentBox
-                                copyBtn
-                                label={t("Address")}
-                                value={order.PC_ADDRESS}
-                              />
-                              <CopyContentBox
-                                copyBtn
-                                label={t("Country")}
-                                value={order.PC_COUNTRY}
-                              />
-                              <CopyContentBox
-                                copyBtn
-                                label={t("City")}
-                                value={order.PC_CITY}
-                              />
-                              <CopyContentBox
-                                copyBtn
-                                label={t("Postal Code")}
-                                value={order.PC_POSTAL_CODE}
-                              />
-                              <CopyContentBox
-                                copyBtn
-                                label={t("Email")}
-                                value={order.PC_EMAIL}
-                              />
-
-                              {order.IMAGE?.length ? (
-                                <div className="flex items-center gap-3">
-                                  <CopyContentBox
-                                    label={t("Image")}
-                                    value={
-                                      order.IMAGE?.length
-                                        ? `${order.ID}-THUMBNAIL.${order.IMAGE?.split("/")
-                                          ?.find((i) =>
-                                            i?.includes(order.ID)
-                                          )
-                                          ?.split(".")[1] ?? "csv"
-                                        }`
-                                        : null
-                                    }
-                                  />
-                                  <FileDownloadButton
-                                    fileLink={order.IMAGE}
-                                    fileName={`${order.ID}-THUMBNAIL.${order.IMAGE?.split("/")
-                                      ?.find((i) => i?.includes(order.ID))
-                                      ?.split(".")[1] ?? "png"
-                                      }`}
-                                  />
-                                </div>
-                              ) : (
-                                <CopyContentBox
-                                  copyBtn
-                                  label={t("RD Domains")}
-                                  value={order.IMAGE ?? ""}
-                                />
-                              )}
-                            </div>
-                          </div>
-                        </>
-                      )}
-                    </div>
-                  </div>
-                </div>
-              </Tabs.TabPane>
-            </CustomTabs>
+            <CustomTabs
+              tabBarStyle={{ padding: "0 32px", height: 70 }}
+              items={tabItems}
+            />
           </div>
 
           <div className="col-span-1 flex flex-col gap-[28px]">
@@ -573,9 +583,11 @@ export default function OrderDetailsPage() {
                   </div>
                 }
                 color="#475467"
-                overlayInnerStyle={{
-                  padding: "8px 12px",
-                  color: "#FFFFFF",
+                styles={{
+                  body: {
+                    padding: "8px 12px",
+                    color: "#FFFFFF",
+                  },
                 }}
                 placement="left"
               >
@@ -664,5 +676,3 @@ const CopyContentBox = ({
     </div>
   );
 };
-
-

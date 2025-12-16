@@ -1,6 +1,6 @@
-@import "tailwindcss";
-@import "tw-animate-css";
-@import "flowbite";
+@import "tailwindcss" important;
+@import "tw-animate-css" important;
+@import "flowbite" important;
 
 @custom-variant dark (&:is(.dark *));
 
@@ -31,6 +31,7 @@
   --color-card-bg: var(--color-cardBg);
   --color-border-1: var(--color-border-1);
   --color-border-2: var(--color-border-2);
+  --color-outline-2: var(--color-outline-2);
   --color-brand: #e1ff00;
 
   /* Background and Foreground - use --color-* prefix for Tailwind v4 color utilities */
@@ -99,6 +100,7 @@
   --color-content: rgba(52, 64, 84, 1);
   --color-border-1: rgba(26, 39, 66, 0.059);
   --color-border-2: rgb(234 236 240);
+  --color-outline-2: rgb(234 236 240);
   --color-cardBg: rgba(255, 255, 255, 1);
   /* --font-euclid-circular is set by Next.js localFont in layout.tsx */
 }
@@ -239,6 +241,7 @@
 
 .ant-checkbox-input {
   border-color: var(--color-border-1) !important;
+  background-color: var(--color-cardBg) !important;
 }
 
 :root .linkfinder-dropdown {

@@ -9,7 +9,7 @@ import {
   EyeTwoTone,
   GlobalOutlined,
 } from "@ant-design/icons";
-import { Divider, Input, message, Dropdown, MenuProps } from "antd";
+import { Divider, Input, Dropdown, MenuProps } from "antd";
 import { cn } from "@/utils/cn";
 import { ErrorMessage, Field, Form, Formik } from "formik";
 import { Locale, useTranslations } from "next-intl";
@@ -20,12 +20,30 @@ import FormButton from "../../Customized/FormButton";
 import { getFirstAccessiblePage } from "@/hooks/admin-sidebar";
 import Axios from "@/utils/axios";
 import { usePathname, useRouter } from "@/i18n/routing";
+import { useEffect } from "react";
+import { useMessage } from "@/hooks/useMessage";
 
 export default function SignIn() {
   const t = useTranslations("SignIn");
   const router = useRouter();
   const searchParams = useSearchParams();
   const redirectUrl = searchParams.get("redirect");
+  const message = useMessage();
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const cookieNames = [
+        "access_token",
+        "refresh_token",
+        "ACCESS_TOKEN",
+        "REFRESH_TOKEN",
+      ];
+      cookieNames.forEach((name) => {
+        document.cookie = `${name}=; Max-Age=0; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT`;
+        document.cookie = `${name}=; Max-Age=0; path=/; domain=${window.location.hostname}; expires=Thu, 01 Jan 1970 00:00:00 GMT`;
+      });
+    }
+  }, []);
 
   const handleGoogleSignUp = async () => {
     await supabase.auth.signInWithOAuth({

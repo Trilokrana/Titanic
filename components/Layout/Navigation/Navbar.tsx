@@ -221,7 +221,7 @@ export default function Navbar({ glassmorphism = false }) {
   return (
     <NavbarWrapper
       className={cn(
-        "text-content border-outline-1 absolute top-0 right-0 left-0 z-20 flex h-[74px] w-full items-center justify-center border-b bg-[#f0f4f8] px-[40px] dark:bg-[#0c111ded]",
+        "text-content border-outline-1 absolute top-0 right-0 left-0 z-20 flex h-[74px] w-full items-center justify-center border-b bg-[#f0f4f8] px-[40px] dark:bg-[#0c111ded] dark:border-grey",
         {
           glassmorphism: glassmorphism && !darkMode,
         }
@@ -266,7 +266,7 @@ export default function Navbar({ glassmorphism = false }) {
           {pathname.startsWith("/linkfinder-ai") && (
             <Button
               onClick={toggleDarkMode}
-              className="!bg-transparent flex !h-[40px] w-[40px] justify-between border !border-outline-2 !shadow-none hover:!border-white hover:!bg-white dark:hover:!bg-[#1E2844]"
+              className="!bg-transparent flex !h-[40px] w-[40px] justify-center items-center border !border-outline-2 !shadow-none hover:!border-white hover:!bg-white dark:hover:!bg-[#1E2844]"
             >
               {darkMode ? (
                 <SunIcon className="stroke-content !h-[22px] w-[22px] min-w-[22px]" />
@@ -297,7 +297,7 @@ export default function Navbar({ glassmorphism = false }) {
                 icon={
                   <QuestionmarkChatIcon className="stroke-content h-[22px] w-[22px] min-w-[22px] stroke-[1.5px]" />
                 }
-                className="!bg-transparent !border-outline-2 flex h-[40px] w-[40px] justify-between border !shadow-none hover:!border-white hover:!bg-white dark:hover:!bg-[#1E2844]"
+                className="!bg-transparent !border-outline-2 flex h-[40px] w-[40px] justify-center items-center border !shadow-none hover:!border-white hover:!bg-white dark:hover:!bg-[#1E2844]"
               ></Button>
             </Link>
           )}
@@ -312,7 +312,7 @@ export default function Navbar({ glassmorphism = false }) {
                 icon={
                   <CartIcon2 className="h-[22px] min-w-[22px] w-[22px] stroke-content" />
                 }
-                className="!bg-transparent !shadow-none h-[40px] w-[40px] flex justify-between border !border-outline-2 hover:!border-white hover:!bg-white dark:hover:!bg-[#1E2844]"
+                className="bg-transparent shadow-none h-[40px] w-[40px] flex justify-center items-center border !border-outline-2 hover:!border-white hover:!bg-white dark:hover:!bg-[#1E2844]"
               ></Button>
             </Link>
             {cart.ITEMS?.length ? (

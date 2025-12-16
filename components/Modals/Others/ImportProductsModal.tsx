@@ -217,7 +217,7 @@ export default function ImportProductsModal({
       {...props}
       title="Add sites"
       okButtonProps={{
-        className: "bg-primary",
+        className: "bg-grey",
         disabled: !activateImport && !importComplete,
         loading: importing,
       }}

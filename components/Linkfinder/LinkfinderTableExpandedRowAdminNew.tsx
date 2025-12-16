@@ -336,9 +336,11 @@ export default function LinkfinderTableExpandedRowAdminNew({
               }
               placement="bottomRight"
               color="#475467"
-              overlayInnerStyle={{
-                padding: "8px 12px",
-                color: "#FFFFFF",
+              styles={{
+                body: {
+                  padding: "8px 12px",
+                  color: "#FFFFFF",
+                },
               }}
             >
               <div className="text-14 font-bold cursor-pointer underline">

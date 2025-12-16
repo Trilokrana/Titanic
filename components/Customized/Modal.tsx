@@ -1,6 +1,6 @@
-import { Modal as AntModal, ModalProps } from "antd"
-import { useTranslations } from "next-intl"
-import styled from "styled-components"
+import { Modal as AntModal, ModalProps } from "antd";
+import { useTranslations } from "next-intl";
+import styled from "styled-components";
 
 const CustomModal = styled(AntModal)`
   & .ant-modal-close {
@@ -14,9 +14,18 @@ const CustomModal = styled(AntModal)`
     }
   }
 
+  //
   & .ant-modal-content {
     padding: 0 !important;
+    background-color: #ffffff !important; /* Ensures the main container is white */
+    border-radius: 12px; /* Matches your design screenshot */
   }
+
+  /* Explicitly set body to white to override any global grey themes */
+  & .ant-modal-body {
+    background-color: #ffffff !important;
+  }
+  /* --- FIX END --- */
 
   & .ant-modal-title {
     font-size: 20px;
@@ -28,6 +37,8 @@ const CustomModal = styled(AntModal)`
     border-bottom: 1px solid #eef0f3;
     display: flex;
     flex-direction: row;
+    background-color: #ffffff !important; /* Ensure header is white */
+    border-radius: 12px 12px 0 0; /* Keep rounded corners on top */
   }
 
   & .ant-modal-header,
@@ -40,7 +51,10 @@ const CustomModal = styled(AntModal)`
     padding: ${(props) => (props.footer === false ? "0px !important" : "30px")};
     display: flex;
     gap: 28px;
-    border-top: ${(props) => (props.footer === false ? "none" : "1px solid #eef0f3")};
+    background-color: #ffffff !important; /* Ensure footer is white */
+    border-radius: 0 0 12px 12px; /* Keep rounded corners on bottom */
+    border-top: ${(props) =>
+      props.footer === false ? "none" : "1px solid #eef0f3"};
 
     button {
       flex: 1;
@@ -50,10 +64,10 @@ const CustomModal = styled(AntModal)`
       margin: 0px !important;
     }
   }
-`
+`;
 
 export default function Modal(props: ModalProps) {
-  const t = useTranslations("billing")
+  const t = useTranslations("billing");
 
   return (
     <CustomModal
@@ -65,7 +79,8 @@ export default function Modal(props: ModalProps) {
             width={14}
             height={14}
             viewBox="0 0 14 14"
-            fill="none">
+            fill="none"
+          >
             <path
               d="M10.5 3.5L3.5 10.5M3.5 3.5L10.5 10.5"
               stroke="#354252"
@@ -78,5 +93,5 @@ export default function Modal(props: ModalProps) {
       }
       {...props}
     />
-  )
+  );
 }

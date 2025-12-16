@@ -221,6 +221,7 @@ export default function ProductsTable({
       checked: !section.startsWith("EXPLICIT") && !section.startsWith("PR_"),
     },
     { label: "R/L", value: "RL_RATIO", checked: !section.startsWith("PR_") },
+    //{ label: "Deal", value: "SALE", checked: true },
     ...(path.includes("adv") // if advertorial page table
       ? [
           {
@@ -1022,7 +1023,7 @@ export default function ProductsTable({
               mode="multiple"
               variant="filled"
               placeholder={t("Country")}
-              style={{ height: 40, width: 170 }}
+              style={{ height: 40, width: 100 }}
               options={CountriesFilters.map((c) => ({ value: c, label: t(c) }))}
               suffixIcon={
                 <ChevronDownIcon className="w-[20px] fill-[#667085]" />
@@ -1336,15 +1337,15 @@ export default function ProductsTable({
       {/* Filters end */}
 
       {/* Table start */}
-      <div className="bg-white rounded-b-[6px]">
+      <div className="bg-white rounded-b-[6px] overflow-x-hidden w-full">
         <CustomTable
+          tableLayout="auto"
           bordered={false}
           dataSource={products}
           loading={loading}
           sortDirections={["descend", "ascend"]}
           rowKey={section.startsWith("PR_") ? "PR_ID" : "ID"}
           sort
-          scroll={{ x: "max-content" }}
           rowClassName={(row: any) =>
             expandedKeys.includes(
               section.startsWith("PR_") ? row.PR_ID : row.ID
@@ -1604,7 +1605,7 @@ export default function ProductsTable({
                 ),
                 dataIndex: "COUNTRY",
                 key: "COUNTRY",
-                width: 60,
+                width: 80,
                 hidden: isHidden("COUNTRY"),
                 render: (value: any) =>
                   value ? (
@@ -1653,9 +1654,9 @@ export default function ProductsTable({
                 render: (val: any, record: IProduct) =>
                   val ? (
                     <div className="flex text-[15px] items-center justify-end gap-[6px]">
-                      {/* {!!record.TRAFFIC_HISTORY_TREND && (
+                      {!!record.TRAFFIC_HISTORY_TREND && (
                         <TrendIcon trend={record.TRAFFIC_HISTORY_TREND} />
-                      )} */}
+                      )}
                       <span>{formatNumber(val, lang)}</span>
                     </div>
                   ) : (
@@ -2278,6 +2279,7 @@ export default function ProductsTable({
                 align: "right",
                 sorter: true,
                 width: 115,
+                // hidden: isHidden("SALE"),
                 hidden: section !== "DEALS" && section !== "EXPLICIT_DEALS",
                 sortOrder: getSortOrder("SALE"),
                 sortIcon: () => {},

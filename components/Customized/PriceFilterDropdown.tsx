@@ -1,50 +1,57 @@
-import { ChevronDownIcon } from "@heroicons/react/24/outline"
-import { Button, InputNumber, Popover } from "antd"
-import { useTranslations } from "next-intl"
-import { useEffect, useState } from "react"
+import { ChevronDownIcon } from "@heroicons/react/24/outline";
+import { Button, InputNumber, Popover } from "antd";
+import { useTranslations } from "next-intl";
+import { useEffect, useState } from "react";
 
 type IOption = {
-  min: number
-  max: number
-}
+  min: number;
+  max: number;
+};
 
 interface PriceFilterDropdownProps {
-  label: string
-  options: IOption
-  onOptionsChange: (updatedOptions: IOption) => void
+  label: string;
+  options: IOption;
+  onOptionsChange: (updatedOptions: IOption) => void;
 }
 
 export default function PriceFilterDropdown({
   label,
   options,
-  onOptionsChange
+  onOptionsChange,
 }: PriceFilterDropdownProps) {
-  const t = useTranslations("Dashboard")
+  const t = useTranslations("Dashboard");
 
-  const [inputVal, setInputVal] = useState(options)
+  const [inputVal, setInputVal] = useState(options);
 
   const onChange = (key: "min" | "max") => (val: any) => {
     setInputVal((curr) => {
-      curr[key] = val
-      return { ...curr }
-    })
-  }
+      curr[key] = val;
+      return { ...curr };
+    });
+  };
 
   const handleApply = () => {
-    onOptionsChange(inputVal)
-  }
+    onOptionsChange(inputVal);
+  };
 
   useEffect(() => {
-    setInputVal(options)
-  }, [options])
+    setInputVal(options);
+  }, [options]);
 
   return (
     <Popover
       arrow
       placement="bottom"
       trigger={["click"]}
-      overlayInnerStyle={{ padding: 0, boxShadow: "none" }}
-      overlayClassName="shadow-md rounded-lg bg-white border border-gray-200 shadow whitespace-nowrap w-[240px] text-14 text-gray-700"
+      styles={{
+        body: {
+          padding: 0,
+          boxShadow: "none",
+        },
+      }}
+      classNames={{
+        body: "shadow-md rounded-lg bg-white border border-gray-200 shadow whitespace-nowrap w-[240px] text-14 text-gray-700",
+      }}
       content={
         <div className="flex flex-col gap-3 p-2">
           <div className="flex gap-2">
@@ -67,7 +74,8 @@ export default function PriceFilterDropdown({
             Apply
           </Button>
         </div>
-      }>
+      }
+    >
       <Button className="text-14 flex h-[40px] items-center justify-between overflow-hidden rounded-[8px] bg-white px-[14px]">
         <div className="mr-[10px] flex items-center">
           {options.min > 0 || options.max < 99999 ? (
@@ -81,5 +89,5 @@ export default function PriceFilterDropdown({
         <ChevronDownIcon className="text-content h-[16px] w-[16px] stroke-[2px]" />
       </Button>
     </Popover>
-  )
+  );
 }

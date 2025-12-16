@@ -154,6 +154,82 @@ export default function OrderDetailsPage() {
     }
   }, [loading]);
 
+  const tabItems = [
+    {
+      key: "1",
+      label: t("Overview"),
+      children: (
+        <div>
+          <div className="px-[32px] pb-[32px] pt-[16px]">
+            <div className="border border-[#EEF0F3] rounded-[8px]">
+              <div className="border-b border-secondary"></div>
+
+              <div className="p-[32px]">
+                <div className="mb-[14px] text-16 text-content font-semibold">
+                  {t("Information")}
+                </div>
+
+                <div className="grid gap-[14px]">
+                  {fulfillments.map((item, index) => (
+                    <CopyContentBox
+                      copyBtn
+                      key={index}
+                      label={index + 1 + ". Document"}
+                      value={item.DOC_LINK}
+                    />
+                  ))}
+                </div>
+              </div>
+
+              <div className="text-content p-[32px]">
+                <div className="mb-[20px] text-16 font-semibold">
+                  {t("Plan Details")}
+                </div>
+
+                <div className="grid gap-[14px]">
+                  <CopyContentBox
+                    label={t("Plan")}
+                    value={getTitle(subscription.PLAN, false, false)}
+                  />
+
+                  <CopyContentBox
+                    label={t("Texts Per Month")}
+                    value={subscription.TEXTS_PER_MONTH}
+                  />
+
+                  <CopyContentBox
+                    label={t("CMS Upload")}
+                    value={subscription.CMS_UPLOAD ? "Yes" : "N/A"}
+                  />
+
+                  <CopyContentBox
+                    label={t("Infographic Creation")}
+                    value={subscription.INFOGRAPHIC_CREATION ? "Yes" : "N/A"}
+                  />
+                </div>
+              </div>
+
+              <div className="border-b border-secondary"></div>
+
+              <div className="p-[32px]">
+                <div className="mb-[14px] text-16 text-content font-semibold">
+                  {t("Payment")}
+                </div>
+
+                <div className="grid gap-[14px]">
+                  <CopyContentBox
+                    label={t("Next Invoice")}
+                    value={subscription.NEXT_INVOICE}
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      ),
+    },
+  ];
+
   if (loading) {
     return (
       <div className="h-[80vh] w-full flex items-center justify-center">
@@ -174,79 +250,10 @@ export default function OrderDetailsPage() {
 
             <div className="border-b border-secondary"></div>
 
-            <CustomTabs tabBarStyle={{ padding: "0 32px", height: 70 }}>
-              <Tabs.TabPane key="1" tab={t("Overview")}>
-                <div>
-                  <div className="px-[32px] pb-[32px] pt-[16px]">
-                    <div className="border border-[#EEF0F3] rounded-[8px]">
-                      <div className="border-b border-secondary"></div>
-
-                      <div className="p-[32px]">
-                        <div className="mb-[14px] text-16 text-content font-semibold">
-                          {t("Information")}
-                        </div>
-
-                        <div className="grid gap-[14px]">
-                          {fulfillments.map((item, index) => (
-                            <CopyContentBox
-                              copyBtn
-                              key={index}
-                              label={index + 1 + ". Document"}
-                              value={item.DOC_LINK}
-                            />
-                          ))}
-                        </div>
-                      </div>
-
-                      <div className="text-content p-[32px]">
-                        <div className="mb-[20px] text-16 font-semibold">
-                          {t("Plan Details")}
-                        </div>
-
-                        <div className="grid gap-[14px]">
-                          <CopyContentBox
-                            label={t("Plan")}
-                            value={getTitle(subscription.PLAN, false, false)}
-                          />
-
-                          <CopyContentBox
-                            label={t("Texts Per Month")}
-                            value={subscription.TEXTS_PER_MONTH}
-                          />
-
-                          <CopyContentBox
-                            label={t("CMS Upload")}
-                            value={subscription.CMS_UPLOAD ? "Yes" : "N/A"}
-                          />
-
-                          <CopyContentBox
-                            label={t("Infographic Creation")}
-                            value={
-                              subscription.INFOGRAPHIC_CREATION ? "Yes" : "N/A"
-                            }
-                          />
-                        </div>
-                      </div>
-
-                      <div className="border-b border-secondary"></div>
-
-                      <div className="p-[32px]">
-                        <div className="mb-[14px] text-16 text-content font-semibold">
-                          {t("Payment")}
-                        </div>
-
-                        <div className="grid gap-[14px]">
-                          <CopyContentBox
-                            label={t("Next Invoice")}
-                            value={subscription.NEXT_INVOICE}
-                          />
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </Tabs.TabPane>
-            </CustomTabs>
+            <CustomTabs
+              tabBarStyle={{ padding: "0 32px", height: 70 }}
+              items={tabItems}
+            />
           </div>
 
           <div className="col-span-1 flex flex-col gap-[28px]">

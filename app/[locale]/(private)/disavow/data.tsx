@@ -197,9 +197,6 @@ export default function linkpakete() {
                     €
                   </div>
                 </div>
-                <div className=" text-center text-[#2B456B] font-medium text-[24px] line-through ">
-                  {data.PRICE}€
-                </div>
               </div>
             </div>
             <div className="p-[32px] border-y-[0.8px] border-[#E4E7EC]">

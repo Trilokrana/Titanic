@@ -6,9 +6,11 @@ import ThemeProvider from "@/components/theme-provider";
 import { AntdRegistry } from "@ant-design/nextjs-registry";
 import { cookies } from "next/headers";
 import { ThemeKey } from "@/lib/theme-utils";
+
 import { euclidCircular } from "@/app/fonts/euclid-circular-b";
-import "../globals.css";
 import "antd/dist/reset.css";
+import "../globals.css";
+
 import { App } from "antd";
 import StyledComponentsRegistry from "@/utils/registry";
 import AppWrapper from "@/components/AppWrapper";
@@ -162,7 +164,11 @@ export default async function LocaleLayout({
           strategy="afterInteractive"
           dangerouslySetInnerHTML={{
             __html: `
-              window.intercomSettings = { app_id: "n8b6b65l" };
+              window.intercomSettings = {
+                api_base: "https://api-iam.intercom.io",
+                app_id: "n8b6b65l",
+                custom_launcher_selector: "#launch-chat"
+              };
               (function(){
                 var w = window;
                 var ic = w.Intercom;

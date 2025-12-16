@@ -29,6 +29,8 @@ import { truncate } from "@/utils/functions";
 import { Badge, Checkbox, message, Tooltip } from "antd";
 import Show from "../Others/Show";
 import IUProtected from "../Others/IUProtected";
+import clsx from "clsx";
+import Image from "next/image";
 
 const format = (amount: number) => {
   let str = Number(amount)?.toLocaleString("es-ES", {
@@ -257,7 +259,7 @@ export default function FulfillmentsTable({
           ))}
         </TableHead>
 
-        <TableBody className={cn({ copyMode: copyMode })}>
+        <TableBody className={clsx({ copyMode: copyMode })}>
           {orders.map((order, index) => (
             <TableRow key={index}>
               {bulkMode && (
@@ -266,19 +268,19 @@ export default function FulfillmentsTable({
                     disabled={order.STATUS === "FINISHED"}
                     checked={
                       selectedOrders?.findIndex(
-                        (i) => i.DETAIL_ID === order.DETAIL_ID,
+                        (i) => i.DETAIL_ID === order.DETAIL_ID
                       ) > -1
                     }
                     onChange={(e) => {
                       if (
                         selectedOrders?.findIndex(
-                          (i) => i.DETAIL_ID === order.DETAIL_ID,
+                          (i) => i.DETAIL_ID === order.DETAIL_ID
                         ) > -1
                       ) {
                         onSelectedOrdersChange(
                           selectedOrders?.filter(
-                            (i) => i.DETAIL_ID !== order.DETAIL_ID,
-                          ),
+                            (i) => i.DETAIL_ID !== order.DETAIL_ID
+                          )
                         );
                       } else {
                         onSelectedOrdersChange([...selectedOrders, order]);
@@ -315,7 +317,7 @@ export default function FulfillmentsTable({
               <TableCell
                 onClick={handleCopy(
                   "Order Date",
-                  moment(order.CREATED_AT).format("DD.MM.YY"),
+                  moment(order.CREATED_AT).format("DD.MM.YY")
                 )}
               >
                 {moment(order.CREATED_AT).format("DD.MM.YY")}
@@ -328,7 +330,10 @@ export default function FulfillmentsTable({
               </TableCell>
 
               <TableCell onClick={handleCopy("Product", order.PRODUCT)}>
-                {copyMode || order.IS_LINK_PACKAGE || order.IS_FORENLINK ? (
+                {copyMode ||
+                order.IS_LINK_PACKAGE ||
+                order.IS_FORENLINK ||
+                order.IS_COMMUNITY_MENTIONS ? (
                   <span className="whitespace-nowrap">
                     {order?.PRODUCT ?? order?.PACKAGE}{" "}
                   </span>
@@ -348,8 +353,8 @@ export default function FulfillmentsTable({
               >
                 {format(
                   order.IS_LINK_PACKAGE || order.IS_FORENLINK
-                    ? Math.round(order.PRICE / order.BACKLINKS_COUNT)
-                    : +order.PRICE,
+                    ? Math.round(+order.PRICE / order.BACKLINKS_COUNT)
+                    : +order.PRICE
                 )}{" "}
                 €
               </TableCell>
@@ -395,7 +400,7 @@ export default function FulfillmentsTable({
                               onClick={() =>
                                 onAction(
                                   "SEND_NOT_RESPONDING_MAIL_WITH_ALTERNATIVE",
-                                  order,
+                                  order
                                 )
                               }
                               className="min-w-[40px] w-[40px] h-[40px] text-16 rounded-lg font-semibold flex justify-center items-center bg-[#1A2742] text-white"
@@ -434,16 +439,16 @@ export default function FulfillmentsTable({
                                 onClick={() => {
                                   if (order.TEXT_APPROVAL_LINK?.length)
                                     return message.info(
-                                      "Content already sent!",
+                                      "Content already sent!"
                                     );
                                   onAction("APPROVE_CONTENT", order);
                                 }}
-                                className={cn(
+                                className={clsx(
                                   "min-w-[40px] w-[40px] h-[40px] text-16 rounded-lg font-semibold flex justify-center items-center bg-primary text-content",
                                   {
                                     "opacity-60":
                                       order.TEXT_APPROVAL_LINK?.length,
-                                  },
+                                  }
                                 )}
                               >
                                 <DocumentArrowUpIcon className="h-6 w-6 stroke-white" />
@@ -496,12 +501,12 @@ export default function FulfillmentsTable({
                                 order.TEXT_APPROVAL && !order.TEXT_APPROVED
                               }
                               onClick={() => onAction("FINISH", order)}
-                              className={cn(
+                              className={clsx(
                                 "min-w-[40px] w-[40px] h-[40px] text-16 rounded-lg font-semibold flex justify-center items-center bg-[#4BC34B] text-content",
                                 {
                                   "opacity-60":
                                     order.TEXT_APPROVAL && !order.TEXT_APPROVED,
-                                },
+                                }
                               )}
                             >
                               <CheckIcon2 className="h-5 w-5" />
@@ -589,10 +594,10 @@ export default function FulfillmentsTable({
 
       {!orders.length && (
         <div className="w-full h-[60vh] flex flex-col justify-center items-center">
-          <img
+          <Image
             src="/assets/svg/Illustration-1.svg"
             className="h-[150px]"
-            alt=""
+            alt="Illustration"
           />
 
           <div className="text-[#4C4CC3] text-20 leading-[58px]">

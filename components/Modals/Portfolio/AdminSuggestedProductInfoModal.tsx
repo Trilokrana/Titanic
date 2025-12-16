@@ -53,7 +53,7 @@ const AdminSuggestedProductInfoModal = ({
 
   const EXPLICIT_SUBJECTS =
     product?.EXPLICIT_SUBJECTS_TEMP?.split(", ")?.map((item: string) =>
-      item.trim(),
+      item.trim()
     ) ?? [];
 
   const fetchTrafficData = React.useCallback(() => {
@@ -85,7 +85,7 @@ const AdminSuggestedProductInfoModal = ({
                 <CopyIcon2 className="stroke-[#475467BF] h-[18px] w-[18px] " />
               }
               className={cn(
-                "hover-icon-75 border-0 !h-[38px] !w-[38px] !p-0 !bg-white hover:!bg-[#F4F7FA]",
+                "hover-icon-75 border-0 !h-[38px] !w-[38px] !p-0 !bg-white hover:!bg-[#F4F7FA]"
               )}
               onClick={(e) => {
                 e?.stopPropagation();
@@ -100,7 +100,7 @@ const AdminSuggestedProductInfoModal = ({
               target="_blank"
               href={`https://${product?.DOMAIN}`}
               className={cn(
-                "hover-icon-75 border-0 !h-[38px] !w-[38px] !p-0  !bg-white hover:!bg-[#F4F7FA]",
+                "hover-icon-75 border-0 !h-[38px] !w-[38px] !p-0  !bg-white hover:!bg-[#F4F7FA]"
               )}
               onClick={(e) => {
                 e?.stopPropagation();
@@ -121,9 +121,11 @@ const AdminSuggestedProductInfoModal = ({
                   placement="top"
                   title={t("Gambling/Casino")}
                   color="#475467"
-                  overlayInnerStyle={{
-                    padding: "8px 12px",
-                    color: "#FFFFFF",
+                  styles={{
+                    body: {
+                      padding: "8px 12px",
+                      color: "#FFFFFF",
+                    },
                   }}
                 >
                   <DiceIcon
@@ -138,9 +140,11 @@ const AdminSuggestedProductInfoModal = ({
                   placement="top"
                   title={t("CBD/Cannabis")}
                   color="#475467"
-                  overlayInnerStyle={{
-                    padding: "8px 12px",
-                    color: "#FFFFFF",
+                  styles={{
+                    body: {
+                      padding: "8px 12px",
+                      color: "#FFFFFF",
+                    },
                   }}
                 >
                   <CbdIcon
@@ -155,9 +159,11 @@ const AdminSuggestedProductInfoModal = ({
                   placement="top"
                   title={t("Tobacco/Vape")}
                   color="#475467"
-                  overlayInnerStyle={{
-                    padding: "8px 12px",
-                    color: "#FFFFFF",
+                  styles={{
+                    body: {
+                      padding: "8px 12px",
+                      color: "#FFFFFF",
+                    },
                   }}
                 >
                   <TobaccoIcon
@@ -172,9 +178,11 @@ const AdminSuggestedProductInfoModal = ({
                   placement="top"
                   title={t("Crypto/Forex")}
                   color="#475467"
-                  overlayInnerStyle={{
-                    padding: "8px 12px",
-                    color: "#FFFFFF",
+                  styles={{
+                    body: {
+                      padding: "8px 12px",
+                      color: "#FFFFFF",
+                    },
                   }}
                 >
                   <BtcIcon
@@ -189,23 +197,25 @@ const AdminSuggestedProductInfoModal = ({
                   placement="top"
                   title={t("Adult/Dating")}
                   color="#475467"
-                  overlayInnerStyle={{
-                    padding: "8px 12px",
-                    color: "#FFFFFF",
+                  styles={{
+                    body: {
+                      padding: "8px 12px",
+                      color: "#FFFFFF",
+                    },
                   }}
                 >
                   <div>
                     <AdultIcon
                       stroke={
                         !!!EXPLICIT_SUBJECTS?.some((subject: string) =>
-                          ["EROTIC", "Adult/Dating"].includes(subject),
+                          ["EROTIC", "Adult/Dating"].includes(subject)
                         )
                           ? "#C5CBD4"
                           : "#475467"
                       }
                       fill={
                         !!!EXPLICIT_SUBJECTS?.some((subject: string) =>
-                          ["EROTIC", "Adult/Dating"].includes(subject),
+                          ["EROTIC", "Adult/Dating"].includes(subject)
                         )
                           ? "#C5CBD4"
                           : "#475467"
@@ -431,16 +441,18 @@ const AdminSuggestedProductInfoModal = ({
                                 <li>{o}</li>
                               ))
                             : product?.PRODUCT_NOTE_ENGLISH?.map(
-                                (o: string) => <li>{o}</li>,
+                                (o: string) => <li>{o}</li>
                               )}
                         </ul>
                       </div>
                     }
                     placement="bottomRight"
                     color="#475467"
-                    overlayInnerStyle={{
-                      padding: "8px 12px",
-                      color: "#FFFFFF",
+                    styles={{
+                      body: {
+                        padding: "8px 12px",
+                        color: "#FFFFFF",
+                      },
                     }}
                   >
                     <div className="text-14 font-bold cursor-pointer underline">

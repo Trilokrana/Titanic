@@ -358,6 +358,150 @@ export default function LinkfinderPresetModal({
   // ---------------------------------------------------------------------
   // ---------------------------------------------------------------------
   // ---------------------------------------------------------------------
+  const tabItems = [
+    {
+      key: "FILTERS",
+      label: "Filters",
+      destroyInactiveTabPane: true,
+      children: (
+        <div className="my-[30px] grid grid-cols-2 gap-[12px]">
+          <div className="col-span-2">
+            <div className="text-12 text-content mb-[5px] ml-[3px]">
+              Category
+            </div>
+            <StyledSelect
+              darkmode={darkMode}
+              allowClear
+              mode="multiple"
+              variant="outlined"
+              placeholder="Categories"
+              style={{ height: 40, width: "100%" }}
+              options={Categories.map((c) => ({
+                value: c.CATEGORY,
+                label: t(c.CATEGORY),
+              }))}
+              suffixIcon={
+                <ChevronDownIcon className="w-[20px] fill-[#667085]" />
+              }
+              maxTagCount="responsive"
+              value={filters.CATEGORY}
+              onChange={handleFiltersChange("CATEGORY")}
+              filterOption={(input, option) => {
+                if (typeof option?.label == "string") {
+                  return option?.label
+                    .toLowerCase()
+                    .includes(input.toLowerCase());
+                } else return true;
+              }}
+              filterSort={(optionA, optionB) =>
+                (optionA?.label ?? "")
+                  .toLowerCase()
+                  .localeCompare((optionB?.label ?? "").toLowerCase())
+              }
+            />
+          </div>
+        </div>
+      ),
+    },
+    {
+      key: "METRICS",
+      label: "Metrics",
+      destroyInactiveTabPane: true,
+      children: (
+        <div className="my-[30px] grid grid-cols-2 gap-[12px]">
+          {StatFiltersConfigs.map((item, index) => (
+            <div key={index}>
+              <div className="pb-[10px]">
+                <div className="text-12 text-content">{item.label}</div>
+              </div>
+
+              <JointInput darkMode={darkMode}>
+                <InputNumber
+                  min={0}
+                  max={item.max - 1}
+                  step={item.step}
+                  placeholder={t("Min")}
+                  value={statFilters[index]?.min}
+                  onChange={(value) =>
+                    handleStatInputChange(index, "min")(value)
+                  }
+                />
+                <InputNumber
+                  min={1}
+                  max={item.max}
+                  step={item.step}
+                  placeholder={t("Max")}
+                  value={statFilters[index]?.max}
+                  onChange={(value) =>
+                    handleStatInputChange(index, "max")(value)
+                  }
+                />
+              </JointInput>
+            </div>
+          ))}
+        </div>
+      ),
+    },
+    {
+      key: "SORTING",
+      label: "Sorting",
+      destroyInactiveTabPane: true,
+      children: (
+        <div className="my-[30px] grid grid-cols-2 gap-[12px]">
+          <div>
+            <div className="text-12 text-content mb-[5px] ml-[3px]">
+              Sort By
+            </div>
+            <StyledSelect
+              darkmode={darkMode}
+              allowClear
+              variant="outlined"
+              placeholder="Select"
+              style={{ height: 40, width: "100%" }}
+              options={[
+                { value: "TRAFFIC", label: "Traffic" },
+                { value: "DR", label: "DR" },
+                { value: "RL_RATIO", label: "R/L Ratio" },
+                {
+                  value: "COMPETITORS_MATCHED",
+                  label: "Competitors Matched",
+                },
+                { value: "POINTS", label: "POINTS" },
+                { value: "PRICE", label: "Price" },
+              ]}
+              value={sortColumn}
+              onChange={(v) => setSortColumn(v as string)}
+              suffixIcon={
+                <ChevronDownIcon className="w-[20px] fill-[#667085]" />
+              }
+            />
+          </div>
+
+          <div>
+            <div className="text-12 text-content mb-[5px] ml-[3px]">
+              Sort Order
+            </div>
+            <StyledSelect
+              darkmode={darkMode}
+              allowClear
+              variant="outlined"
+              placeholder="Select"
+              style={{ height: 40, width: "100%" }}
+              options={[
+                { value: "ASC", label: "Ascending (low to high)" },
+                { value: "DESC", label: "Ascending (high to low)" },
+              ]}
+              value={sortOrder}
+              onChange={(v) => setSortOrder(v as string)}
+              suffixIcon={
+                <ChevronDownIcon className="w-[20px] fill-[#667085]" />
+              }
+            />
+          </div>
+        </div>
+      ),
+    },
+  ];
 
   return (
     <StyledModal
@@ -497,137 +641,10 @@ export default function LinkfinderPresetModal({
             activeKey={tab}
             onChange={setTab}
             tabBarStyle={{ display: "none" }}
-            destroyInactiveTabPane
+            //destroyInactiveTabPane
             centered
-          >
-            <Tabs.TabPane tab="Filters" key="FILTERS">
-              <div className="my-[30px] grid grid-cols-2 gap-[12px]">
-                <div className="col-span-2">
-                  <div className="text-12 text-content mb-[5px] ml-[3px]">
-                    Category
-                  </div>
-                  <StyledSelect
-                    darkmode={darkMode}
-                    allowClear
-                    mode="multiple"
-                    variant="outlined"
-                    placeholder="Categories"
-                    style={{ height: 40, width: "100%" }}
-                    options={Categories.map((c) => ({
-                      value: c.CATEGORY,
-                      label: t(c.CATEGORY),
-                    }))}
-                    suffixIcon={
-                      <ChevronDownIcon className="w-[20px] fill-[#667085]" />
-                    }
-                    maxTagCount="responsive"
-                    value={filters.CATEGORY}
-                    onChange={handleFiltersChange("CATEGORY")}
-                    filterOption={(input, option) => {
-                      if (typeof option?.label == "string") {
-                        return option?.label
-                          .toLowerCase()
-                          .includes(input.toLowerCase());
-                      } else return true;
-                    }}
-                    filterSort={(optionA, optionB) =>
-                      (optionA?.label ?? "")
-                        .toLowerCase()
-                        .localeCompare((optionB?.label ?? "").toLowerCase())
-                    }
-                  />
-                </div>
-              </div>
-            </Tabs.TabPane>
-            <Tabs.TabPane tab="Metrics" key="METRICS">
-              <div className="my-[30px] grid grid-cols-2 gap-[12px]">
-                {StatFiltersConfigs.map((item, index) => (
-                  <div key={index}>
-                    <div className="pb-[10px]">
-                      <div className="text-12 text-content">{item.label}</div>
-                    </div>
-
-                    <JointInput darkMode={darkMode}>
-                      <InputNumber
-                        min={0}
-                        max={item.max - 1}
-                        step={item.step}
-                        placeholder={t("Min")}
-                        value={statFilters[index]?.min}
-                        onChange={(value) =>
-                          handleStatInputChange(index, "min")(value)
-                        }
-                      />
-                      <InputNumber
-                        min={1}
-                        max={item.max}
-                        step={item.step}
-                        placeholder={t("Max")}
-                        value={statFilters[index]?.max}
-                        onChange={(value) =>
-                          handleStatInputChange(index, "max")(value)
-                        }
-                      />
-                    </JointInput>
-                  </div>
-                ))}
-              </div>
-            </Tabs.TabPane>
-            <Tabs.TabPane tab="Sorting" key="SORTING">
-              <div className="my-[30px] grid grid-cols-2 gap-[12px]">
-                <div>
-                  <div className="text-12 text-content mb-[5px] ml-[3px]">
-                    Sort By
-                  </div>
-                  <StyledSelect
-                    darkmode={darkMode}
-                    allowClear
-                    variant="outlined"
-                    placeholder="Select"
-                    style={{ height: 40, width: "100%" }}
-                    options={[
-                      { value: "TRAFFIC", label: "Traffic" },
-                      { value: "DR", label: "DR" },
-                      { value: "RL_RATIO", label: "R/L Ratio" },
-                      {
-                        value: "COMPETITORS_MATCHED",
-                        label: "Competitors Matched",
-                      },
-                      { value: "POINTS", label: "POINTS" },
-                      { value: "PRICE", label: "Price" },
-                    ]}
-                    value={sortColumn}
-                    onChange={(v) => setSortColumn(v as string)}
-                    suffixIcon={
-                      <ChevronDownIcon className="w-[20px] fill-[#667085]" />
-                    }
-                  />
-                </div>
-
-                <div>
-                  <div className="text-12 text-content mb-[5px] ml-[3px]">
-                    Sort Order
-                  </div>
-                  <StyledSelect
-                    darkmode={darkMode}
-                    allowClear
-                    variant="outlined"
-                    placeholder="Select"
-                    style={{ height: 40, width: "100%" }}
-                    options={[
-                      { value: "ASC", label: "Ascending (low to high)" },
-                      { value: "DESC", label: "Ascending (high to low)" },
-                    ]}
-                    value={sortOrder}
-                    onChange={(v) => setSortOrder(v as string)}
-                    suffixIcon={
-                      <ChevronDownIcon className="w-[20px] fill-[#667085]" />
-                    }
-                  />
-                </div>
-              </div>
-            </Tabs.TabPane>
-          </Tabs>
+            items={tabItems}
+          />
         </div>
       </CollapseWrapper>
     </StyledModal>

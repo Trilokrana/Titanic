@@ -53,7 +53,7 @@ type AiSearchResultProps = {
 };
 
 export const TablePopover: React.FC<TablePopoverProps> = ({ content }) => {
-  const t = useTranslations("LinkfinderAI");
+  const t = useTranslations("LinkFinderAI");
   return (
     <Popover
       placement="bottomLeft"
@@ -75,7 +75,7 @@ export default function AiSearchResult({
   competitors,
   keywords,
 }: AiSearchResultProps) {
-  const t = useTranslations("LinkfinderAI");
+  const t = useTranslations("LinkFinderAI");
   const lang = useLocale();
   const { darkMode } = useTheme();
 
@@ -450,16 +450,16 @@ export default function AiSearchResult({
             </div>
 
             {/* Keyword Toggle Buttons */}
-            <div className="px-[24px] pb-[24px] flex flex-wrap gap-2 items-center text-content">
+            <div className="!px-[24px] !pb-[24px] flex flex-wrap gap-2 items-center text-content">
               {keywords.map((item, i) => (
                 <Button
                   key={i}
                   size="small"
                   onClick={() => setActiveKeywordData(item)}
                   className={clsx(
-                    "text-content !font-semibold hover:!text-[#FFF] dark:hover:!text-[#333741] dark:border-[#333741] hover:!border-[#3D50EA] dark:hover:!border-[#e1ff00] hover:!bg-[#3D50EA] dark:hover:!bg-[#e1ff00] !rounded-md",
+                    "!text-content !font-semibold hover:!text-[#FFF] dark:hover:!text-[#333741] dark:!border-[#333741] hover:!border-[#3D50EA] dark:hover:!border-[#e1ff00] hover:!bg-[#3D50EA] dark:hover:!bg-[#e1ff00] !rounded-md",
                     {
-                      "border border-[#3D50EA] dark:border-[#e1ff00] !text-[#FFF] dark:!text-[#333741] bg-[#3D50EA] dark:bg-[#e1ff00] !font-semibold":
+                      "border !border-[#3D50EA] dark:!border-[#e1ff00] !text-white dark:!text-[#333741] !bg-[#3D50EA] dark:!bg-[#e1ff00] !font-semibold":
                         activeKeywordData.KEYWORD === item.KEYWORD,
                     }
                   )}
@@ -579,7 +579,7 @@ export default function AiSearchResult({
                   }
                 >
                   <QuestionMarkCircleIcon
-                    className="w-[14px] h-[14x] absolute top-2 right-2 stroke-[#6B6B6C]"
+                    className="w-[14px] h-[14x] absolute top-2 right-2 !stroke-[#6B6B6C]"
                     strokeWidth={2.5}
                   />
                 </Popover>
@@ -601,13 +601,13 @@ export default function AiSearchResult({
         />
 
         {/* Julian Banner starts */}
-        <div className="mt-[32px] transition-common bg-white dark:bg-[#FFFFFF0D] border border-[#E5E7EB] dark:border-[#FFFFFF1A] rounded-[12px] pt-[32px] px-[32px]">
+        <div className="!mt-[32px] transition-common !bg-white dark:!bg-[#FFFFFF0D] border !border-[#E5E7EB] dark:!border-[#FFFFFF1A] rounded-[12px] !pt-[32px] !px-[32px]">
           <div className="grid grid-cols-12">
             <div className="col-span-6 pb-[32px]">
-              <h2 className="text-content text-[32px] font-semibold leading-[37px] mt-[32px]">
+              <h2 className="text-content text-[32px] font-semibold leading-[37px] !mt-[32px]">
                 {t("backlinks_choice_question")}
               </h2>
-              <p className="text-[#94969C] mt-[32px] leading-[28px] text-[16px]">
+              <p className="!text-[#94969C] !mt-[32px] !leading-[28px] !text-[16px]">
                 {t("intro_julian")}
               </p>
               <div className="flex gap-[18px] mt-[32px]">
@@ -624,7 +624,7 @@ export default function AiSearchResult({
                       transition: "width 0.5s ease-in forwards",
                     }}
                     className={clsx(
-                      "rounded-[10px] p-[18px] text-white dark:text-[#151E34]  font-bold bg-[#3e4fea] dark:bg-[#E1FF00] hover:scale-[1.05]"
+                      "rounded-[10px] !p-[18px] !text-white dark:!text-[#151E34]  !font-bold !bg-[#3e4fea] dark:!bg-[#E1FF00] hover:!scale-[1.05]"
                     )}
                   >
                     {t("bookConsultation")}

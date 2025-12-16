@@ -27,6 +27,8 @@ export type IOrder = {
   ADDITIONAL_INFORMATION: string;
   IS_LINK_PACKAGE: boolean;
   IS_FORENLINK: boolean;
+  IS_COMMUNITY_MENTIONS: boolean;
+  IS_BRAND_MENTIONS: boolean;
   BACKLINKS_COUNT: number;
   customers?: {
     FNAME: string;
@@ -53,6 +55,7 @@ export type IOrderDetail = {
   ADDITIONAL_INFORMATION: string;
   ORDER_BACKLINK: string;
   STATUS: string;
+  KEY_MESSAGES: string;
 };
 
 export type IFulfillment = {
@@ -77,6 +80,7 @@ export type IFulfillment = {
   AAD_PRICE: number;
   IS_FORENLINK: boolean;
   IS_LINK_PACKAGE: boolean;
+  IS_COMMUNITY_MENTIONS: boolean;
   INDEX: number;
   BACKLINKS_COUNT: number;
   PRODUCT: string;
@@ -128,6 +132,7 @@ export type IOrderFulfillments = {
   CUSTOMIZED_AT: Date;
   CANCELLED_AT: Date;
   DUE_ON: string;
+  KEY_MESSAGES: string;
 };
 
 export type IOrderFeedback = {
@@ -166,6 +171,7 @@ export type IOrderDetails = {
   COMMON_STATUS: string;
   IS_FORENLINK: boolean;
   IS_LINK_PACKAGE: boolean;
+  IS_COMMUNITY_MENTIONS: boolean;
   FULFILLMENTS: IOrderFulfillments[];
   FEEDBACK?: IOrderFeedback;
   TEXT_APPROVED_AT: string;

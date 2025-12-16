@@ -48,13 +48,13 @@ export const TablePopover: React.FC<TablePopoverProps> = ({
       placement="bottom"
       content={
         <div className="w-[300px] text-12 leading-18 normal-case">
-          <div className="font-normal">{t(content)}</div>
+          <div className="font-normal">{content}</div>
         </div>
       }
     >
       <div
         className={cn(
-          "py-[12px] px-[24px] dark:text-[#6B6B6C] flex items-center justify-end",
+          "py-[12px] px-[24px] dark:text-[#6B6B6C] flex items-center",
           titleContainerClass
         )}
       >
@@ -126,9 +126,7 @@ export default function LinkFinderProductsTableAdminNew({
           <th className="pl-[8px] transition-all cursor-pointer">
             <TablePopover
               title="Publisher"
-              content={t(
-                "The website or portal where you can publish your backlink."
-              )}
+              content={t("The website or portal backlink")}
               titleContainerClass="!justify-start"
             />
           </th>
@@ -158,9 +156,7 @@ export default function LinkFinderProductsTableAdminNew({
               sortDirection={
                 sorting?.col === "DR" ? (sorting.asc ? "ASC" : "DESC") : ""
               }
-              content={t(
-                "The Domain Rating describes how strong a publisher's link profile is on a scale from 0 to 100. The higher, the better."
-              )}
+              content={t("drTooltip")}
             />
           </th>
           <th
@@ -178,9 +174,7 @@ export default function LinkFinderProductsTableAdminNew({
                     : "DESC"
                   : ""
               }
-              content={t(
-                "The Referring/Linked Domains Ratio describes the ratio of incoming to outgoing links of a publisher. The higher, the better. We do not recommend purchasing R/L values below 0.5!"
-              )}
+              content={t("rlRatioTooltip")}
             />
           </th>
           <th
@@ -199,9 +193,7 @@ export default function LinkFinderProductsTableAdminNew({
                     : "DESC"
                   : ""
               }
-              content={t(
-                "Number of competitors that already have this backlink. The more, the better."
-              )}
+              content={t("competitorsMatchedTooltip")}
             />
           </th>
           <th
@@ -215,9 +207,7 @@ export default function LinkFinderProductsTableAdminNew({
               sortDirection={
                 sorting?.col === "POINTS" ? (sorting.asc ? "ASC" : "DESC") : ""
               }
-              content={t(
-                "The score indicates how well the respective link can impact your website. The higher, the better!"
-              )}
+              content={t("scoreTooltip")}
             />
           </th>
           <th
@@ -231,18 +221,14 @@ export default function LinkFinderProductsTableAdminNew({
               sortDirection={
                 sorting?.col === "PRICE" ? (sorting.asc ? "ASC" : "DESC") : ""
               }
-              content={t(
-                "One-time price for publishing an article including a dofollow backlink for an unlimited period."
-              )}
+              content={t("priceTooltip")}
             />
           </th>
           <Show IF={showExplicitOnly}>
             <th className=" transition-all cursor-pointer whitespace-nowrap pr-[24px]">
               <TablePopover
                 title={t("Explcit Topics")}
-                content={t(
-                  "Topic of the pages the backlink can refer to. Move your cursor over the icon to view the category"
-                )}
+                content={t("Topic of the page")}
               />
             </th>
           </Show>
@@ -273,9 +259,7 @@ export default function LinkFinderProductsTableAdminNew({
                 <td colSpan={9}>
                   <div className="h-[200px] flex items-center justify-center">
                     <div className="max-w-[500px] text-center text-[#94969C] text-14 leading-24">
-                      Leider konnten wir für diese Suchanfrage keine passenden
-                      Backlinks finden. Ändere am besten das Keyword oder wende
-                      dich an unseren Support.
+                      {t("noResultsMessage")}
                     </div>
                   </div>
                 </td>

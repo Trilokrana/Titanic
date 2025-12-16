@@ -632,7 +632,7 @@ const AiResultTableView = ({
 
             <Button
               className={clsx(
-                "group border h-[40px]! w-[100px] text-14 dark:hover:!border-[#e1ff00] dark:hover:!text-[#e1ff00]",
+                "group border h-[40px]! w-[100px]! text-14 dark:hover:!border-[#e1ff00] dark:hover:!text-[#e1ff00]",
                 { "opacity-60": !productsCount }
               )}
               onClick={handleExport}
@@ -650,295 +650,309 @@ const AiResultTableView = ({
             ghost
             activeKey={showStatFilters + ""}
             style={{ width: "100%" }}
-          >
-            <Collapse.Panel key="true" header={false}>
-              <div className="px-[28px] py-[28px] rounded-[4px] border dark:border-[#FFFFFF1A] border-outline-2 w-full">
-                <div className="flex gap-2">
-                  <Dropdown
-                    menu={{ items: COMPETITORS_ITEMS }}
-                    placement="bottomLeft"
-                  >
-                    <Button
-                      variant="filled"
-                      style={{ height: 40, width: 190 }}
-                      size="small"
-                      icon={<ChevronDownIcon className="w-[20px] " />}
-                      iconPosition="end"
-                      className={clsx(
-                        "text-[#ccc] border-[#ccc] dark:text-[#ffffff40] dark:!bg-[#0C111D] dark:border-[#333741] hover:text-[#3D50EA] dark:hover:!border-[#e1ff00] dark:hover:!text-[#e1ff00] !justify-between !px-[10px]",
-                        {
-                          "border-[#3D50EA] dark:border-[#e1ff00] text-[#3D50EA] dark:!text-[#e1ff00]":
-                            suggestionFilters.COMPETITORS_LINK.length > 0,
-                        }
-                      )}
-                    >
-                      {t("Competitor Links")}
-                    </Button>
-                  </Dropdown>
-
-                  <Dropdown
-                    menu={{ items: SUGGESTION_ITEMS }}
-                    placement="bottomLeft"
-                  >
-                    <Button
-                      variant="filled"
-                      style={{ height: 40, width: 140 }}
-                      size="small"
-                      icon={<ChevronDownIcon className="w-[20px] " />}
-                      iconPosition="end"
-                      className={clsx(
-                        "text-[#ccc] border-[#ccc] dark:text-[#ffffff40] dark:!bg-[#0C111D] dark:border-[#333741] hover:text-[#3D50EA] dark:hover:!border-[#e1ff00] dark:hover:!text-[#e1ff00] !justify-between !px-[10px]",
-                        {
-                          "border-[#3D50EA] dark:border-[#e1ff00] text-[#3D50EA] dark:!text-[#e1ff00]":
-                            suggestionFilters.IS_LINKFINDER_SUGGESTION ||
-                            suggestionFilters.IS_TOPIC_RELEVANT ||
-                            suggestionFilters.IS_COMPETITOR_LINK,
-                        }
-                      )}
-                    >
-                      {t("Filters")}
-                    </Button>
-                  </Dropdown>
-
-                  <StyledSelect
-                    darkMode={darkMode}
-                    isHighlighted={categories.length > 0}
-                    allowClear
-                    mode="multiple"
-                    variant="filled"
-                    placeholder={t("Categories")}
-                    style={{ height: 40, width: 180 }}
-                    options={Categories.map((c) => ({
-                      value: c.CATEGORY,
-                      label: t(formatCategoryTranslationKey(c.CATEGORY)),
-                    }))}
-                    suffixIcon={<ChevronDownIcon className="w-[20px]" />}
-                    maxTagCount="responsive"
-                    value={categories}
-                    onChange={(value) => {
-                      setCategories(value as string[]);
-                    }}
-                    filterOption={(input, option) =>
-                      option?.label.toLowerCase().includes(input.toLowerCase())
-                    }
-                    filterSort={(optionA, optionB) =>
-                      (optionA?.label ?? "")
-                        .toLowerCase()
-                        .localeCompare((optionB?.label ?? "").toLowerCase())
-                    }
-                  />
-
-                  {/* Price select starts */}
-                  <Popover
-                    placement="bottom"
-                    arrow={false}
-                    trigger={["click"]}
-                    overlayStyle={{ border: "none" }}
-                    content={
-                      <div className="max-w-[240px]">
-                        <JointInputPrice darkMode={darkMode}>
-                          <InputNumber
-                            min={0}
-                            step={100}
-                            placeholder={t("Min")}
-                            type="number"
-                            value={priceRange?.min}
-                            onChange={(value) =>
-                              handlePriceFilterChange("min")(value)
-                            }
-                          />
-                          <InputNumber
-                            min={0}
-                            step={100}
-                            placeholder={t("Max")}
-                            type="number"
-                            value={priceRange?.max}
-                            onChange={(value) =>
-                              handlePriceFilterChange("max")(value)
-                            }
-                          />
-                        </JointInputPrice>
-                      </div>
-                    }
-                  >
-                    <Button
-                      iconPosition="end"
-                      icon={<ChevronDownIcon className="w-[20px]" />}
-                      style={{ height: 40, minWidth: 140 }}
-                      className={clsx(
-                        "text-[#ccc] border-[#ccc] dark:text-[#ffffff40] dark:!bg-[#0C111D] dark:border-[#333741] hover:text-[#3D50EA] dark:hover:!border-[#e1ff00] dark:hover:!text-[#e1ff00] !justify-between !px-[10px]",
-                        {
-                          "border-[#3D50EA] dark:border-[#e1ff00] text-[#3D50EA] dark:!text-[#e1ff00]":
-                            !!priceRange.min || !!priceRange.max,
-                        }
-                      )}
-                    >
-                      <div
-                        className={clsx({
-                          "border dark:border-[#333741] ps-[8px] pe-[4px] rounded-[4px] flex items-center gap-[5px]":
-                            !!priceRange.min || !!priceRange.max,
-                        })}
+            items={[
+              {
+                key: "true",
+                label: null, // Replaces header={false}
+                showArrow: false, // Ensures no arrow is rendered
+                children: (
+                  <div className="px-[28px] py-[28px] rounded-[4px] border dark:border-[#FFFFFF1A] border-outline-2 w-full">
+                    <div className="flex gap-2">
+                      <Dropdown
+                        menu={{ items: COMPETITORS_ITEMS }}
+                        placement="bottomLeft"
                       >
-                        <div className="text-14 flex justify-between">
-                          {!!priceRange.min && !!priceRange.max
-                            ? `${priceRange.min} - ${priceRange.max}`
-                            : !!priceRange?.min
-                              ? `Min: ${priceRange?.min}`
-                              : !!priceRange?.max
-                                ? `Max: ${priceRange?.max}`
-                                : t("Price")}
-                        </div>
-
-                        {(!!priceRange.min || !!priceRange.max) && (
-                          <CloseOutlined
-                            className="h-[10px] w-[10px] cursor-pointer hover:opacity-80"
-                            onClick={() =>
-                              setPriceRange({ min: null, max: null })
+                        <Button
+                          variant="filled"
+                          style={{ height: 40, width: 190 }}
+                          size="small"
+                          icon={<ChevronDownIcon className="w-[20px] " />}
+                          iconPosition="end"
+                          className={clsx(
+                            "text-[#ccc] border-[#ccc] dark:text-[#ffffff40] dark:!bg-[#0C111D] dark:border-[#333741] hover:text-[#3D50EA] dark:hover:!border-[#e1ff00] dark:hover:!text-[#e1ff00] !justify-between !px-[10px]",
+                            {
+                              "border-[#3D50EA] dark:border-[#e1ff00] text-[#3D50EA] dark:!text-[#e1ff00]":
+                                suggestionFilters.COMPETITORS_LINK.length > 0,
                             }
-                          />
-                        )}
-                      </div>
-                    </Button>
-                  </Popover>
-                  {/* Price select ends */}
-                </div>
+                          )}
+                        >
+                          {t("Competitor Links")}
+                        </Button>
+                      </Dropdown>
 
-                <div className="mt-[28px] grid grid-cols-4 gap-x-[40px] gap-y-[30px]">
-                  {StatFiltersConfigs.map((item, index) => (
-                    <div key={index}>
-                      <div className="pb-[10px]">
-                        <div className="text-content text-12 text-[#475467]">
-                          {t(item.translationKey)}
-                        </div>
-                      </div>
-
-                      <JointInput darkMode={darkMode}>
-                        <Input
-                          placeholder={t("Min")}
-                          value={statFilters[index]?.displayMinVal ?? ""}
-                          onKeyDown={(e) => {
-                            const allowedKeys = [
-                              "Backspace",
-                              "Delete",
-                              "ArrowLeft",
-                              "ArrowRight",
-                              "Tab",
-                              ".",
-                              ",", // allow dot and comma
-                            ];
-
-                            const isNumber = /^[0-9]$/.test(e.key);
-
-                            if (!isNumber && !allowedKeys.includes(e.key)) {
-                              e.preventDefault(); // block all other keys
+                      <Dropdown
+                        menu={{ items: SUGGESTION_ITEMS }}
+                        placement="bottomLeft"
+                      >
+                        <Button
+                          variant="filled"
+                          style={{ height: 40, width: 140 }}
+                          size="small"
+                          icon={<ChevronDownIcon className="w-[20px] " />}
+                          iconPosition="end"
+                          className={clsx(
+                            "text-[#ccc] border-[#ccc] dark:text-[#ffffff40] dark:!bg-[#0C111D] dark:border-[#333741] hover:text-[#3D50EA] dark:hover:!border-[#e1ff00] dark:hover:!text-[#e1ff00] !justify-between !px-[10px]",
+                            {
+                              "border-[#3D50EA] dark:border-[#e1ff00] text-[#3D50EA] dark:!text-[#e1ff00]":
+                                suggestionFilters.IS_LINKFINDER_SUGGESTION ||
+                                suggestionFilters.IS_TOPIC_RELEVANT ||
+                                suggestionFilters.IS_COMPETITOR_LINK,
                             }
+                          )}
+                        >
+                          {t("Filters")}
+                        </Button>
+                      </Dropdown>
 
-                            // Prevent multiple commas or dots
-                            const current = e.currentTarget.value;
-                            if (
-                              (e.key === "." &&
-                                (current.includes(".") ||
-                                  current.includes(","))) ||
-                              (e.key === "," &&
-                                (current.includes(",") ||
-                                  current.includes(".")))
-                            ) {
-                              e.preventDefault();
+                      <StyledSelect
+                        darkMode={darkMode}
+                        isHighlighted={categories.length > 0}
+                        allowClear
+                        mode="multiple"
+                        variant="filled"
+                        placeholder={t("Categories")}
+                        style={{ height: 40, width: 180 }}
+                        options={Categories.map((c) => ({
+                          value: c.CATEGORY,
+                          label: t(formatCategoryTranslationKey(c.CATEGORY)),
+                        }))}
+                        suffixIcon={<ChevronDownIcon className="w-[20px]" />}
+                        maxTagCount="responsive"
+                        value={categories}
+                        onChange={(value) => {
+                          setCategories(value as string[]);
+                        }}
+                        filterOption={(input, option) =>
+                          option?.label
+                            .toLowerCase()
+                            .includes(input.toLowerCase())
+                        }
+                        filterSort={(optionA, optionB) =>
+                          (optionA?.label ?? "")
+                            .toLowerCase()
+                            .localeCompare((optionB?.label ?? "").toLowerCase())
+                        }
+                      />
+
+                      {/* Price select starts */}
+                      <Popover
+                        placement="bottom"
+                        arrow={false}
+                        trigger={["click"]}
+                        overlayStyle={{ border: "none" }}
+                        content={
+                          <div className="max-w-[240px]">
+                            <JointInputPrice darkMode={darkMode}>
+                              <InputNumber
+                                min={0}
+                                step={100}
+                                placeholder={t("Min")}
+                                type="number"
+                                value={priceRange?.min}
+                                onChange={(value) =>
+                                  handlePriceFilterChange("min")(value)
+                                }
+                              />
+                              <InputNumber
+                                min={0}
+                                step={100}
+                                placeholder={t("Max")}
+                                type="number"
+                                value={priceRange?.max}
+                                onChange={(value) =>
+                                  handlePriceFilterChange("max")(value)
+                                }
+                              />
+                            </JointInputPrice>
+                          </div>
+                        }
+                      >
+                        <Button
+                          iconPosition="end"
+                          icon={<ChevronDownIcon className="w-[20px]" />}
+                          style={{ height: 40, minWidth: 140 }}
+                          className={clsx(
+                            "text-[#ccc] border-[#ccc] dark:text-[#ffffff40] dark:!bg-[#0C111D] dark:border-[#333741] hover:text-[#3D50EA] dark:hover:!border-[#e1ff00] dark:hover:!text-[#e1ff00] !justify-between !px-[10px]",
+                            {
+                              "border-[#3D50EA] dark:border-[#e1ff00] text-[#3D50EA] dark:!text-[#e1ff00]":
+                                !!priceRange.min || !!priceRange.max,
                             }
-                          }}
-                          onChange={(e: any) => {
-                            const raw = e.target.value;
-                            handleSetDisplayMinValue(index, raw);
+                          )}
+                        >
+                          <div
+                            className={clsx({
+                              "border dark:border-[#333741] ps-[8px] pe-[4px] rounded-[4px] flex items-center gap-[5px]":
+                                !!priceRange.min || !!priceRange.max,
+                            })}
+                          >
+                            <div className="text-14 flex justify-between">
+                              {!!priceRange.min && !!priceRange.max
+                                ? `${priceRange.min} - ${priceRange.max}`
+                                : !!priceRange?.min
+                                  ? `Min: ${priceRange?.min}`
+                                  : !!priceRange?.max
+                                    ? `Max: ${priceRange?.max}`
+                                    : t("Price")}
+                            </div>
 
-                            // Allow only digits, . or ,
-                            const allowed = /^(\d+)?([.,]\d*)?$/;
-                            if (!allowed.test(raw) && raw !== "") return;
-
-                            const cleaned = raw.trim();
-                            const parsed = Number(cleaned.replace(",", "."));
-
-                            if (cleaned === "" || isNaN(parsed)) {
-                              handleStatInputChange(index, "min")(null);
-                            } else {
-                              handleStatInputChange(index, "min")(parsed);
-                            }
-                          }}
-                        />
-
-                        <Input
-                          placeholder={t("Max")}
-                          value={statFilters[index]?.displayMaxVal ?? undefined}
-                          onKeyDown={(e) => {
-                            const allowedKeys = [
-                              "Backspace",
-                              "Delete",
-                              "ArrowLeft",
-                              "ArrowRight",
-                              "Tab",
-                              ".",
-                              ",", // allow dot and comma
-                            ];
-
-                            const isNumber = /^[0-9]$/.test(e.key);
-
-                            if (!isNumber && !allowedKeys.includes(e.key)) {
-                              e.preventDefault(); // block all other keys
-                            }
-
-                            // Prevent multiple commas or dots
-                            const current = e.currentTarget.value;
-                            if (
-                              (e.key === "." &&
-                                (current.includes(".") ||
-                                  current.includes(","))) ||
-                              (e.key === "," &&
-                                (current.includes(",") ||
-                                  current.includes(".")))
-                            ) {
-                              e.preventDefault();
-                            }
-                          }}
-                          onChange={(e: any) => {
-                            const raw = e.target.value;
-                            handleSetDisplayMaxValue(index, raw);
-
-                            // Allow only digits, . or ,
-                            const allowed = /^(\d+)?([.,]\d*)?$/;
-                            if (!allowed.test(raw) && raw !== "") return;
-
-                            const cleaned = raw.trim();
-                            const parsed = Number(cleaned.replace(",", "."));
-
-                            if (cleaned === "" || isNaN(parsed)) {
-                              handleStatInputChange(index, "max")(null);
-                            } else {
-                              handleStatInputChange(index, "max")(parsed);
-                            }
-                          }}
-                        />
-                      </JointInput>
+                            {(!!priceRange.min || !!priceRange.max) && (
+                              <CloseOutlined
+                                className="h-[10px] w-[10px] cursor-pointer hover:opacity-80"
+                                onClick={() =>
+                                  setPriceRange({ min: null, max: null })
+                                }
+                              />
+                            )}
+                          </div>
+                        </Button>
+                      </Popover>
+                      {/* Price select ends */}
                     </div>
-                  ))}
-                </div>
 
-                <div className="flex justify-end mt-[32px]">
-                  <Button
-                    variant="filled"
-                    className={clsx(
-                      "group border h-[40px] w-[130px] text-14 border-[#3D50EA] text-[#3D50EA] hover:!bg-[#3D50EA] dark:hover:!bg-[#e1ff00]  dark:!border-[#e1ff00] dark:!text-[#e1ff00] hover:!text-white dark:hover:!text-[#222]",
-                      { "opacity-60": !productsCount }
-                    )}
-                    onClick={() => {
-                      setShowStatFilters(false);
-                      fetchProducts();
-                    }}
-                  >
-                    {t("Apply Filters")}
-                  </Button>
-                </div>
-              </div>
-            </Collapse.Panel>
-          </CustomCollapse>
+                    <div className="mt-[28px] grid grid-cols-4 gap-x-[40px] gap-y-[30px]">
+                      {StatFiltersConfigs.map((item, index) => (
+                        <div key={index}>
+                          <div className="pb-[10px]">
+                            <div className="text-content text-12 text-[#475467]">
+                              {t(item.translationKey)}
+                            </div>
+                          </div>
+
+                          <JointInput darkMode={darkMode}>
+                            <Input
+                              placeholder={t("Min")}
+                              value={statFilters[index]?.displayMinVal ?? ""}
+                              onKeyDown={(e) => {
+                                const allowedKeys = [
+                                  "Backspace",
+                                  "Delete",
+                                  "ArrowLeft",
+                                  "ArrowRight",
+                                  "Tab",
+                                  ".",
+                                  ",", // allow dot and comma
+                                ];
+
+                                const isNumber = /^[0-9]$/.test(e.key);
+
+                                if (!isNumber && !allowedKeys.includes(e.key)) {
+                                  e.preventDefault(); // block all other keys
+                                }
+
+                                // Prevent multiple commas or dots
+                                const current = e.currentTarget.value;
+                                if (
+                                  (e.key === "." &&
+                                    (current.includes(".") ||
+                                      current.includes(","))) ||
+                                  (e.key === "," &&
+                                    (current.includes(",") ||
+                                      current.includes(".")))
+                                ) {
+                                  e.preventDefault();
+                                }
+                              }}
+                              onChange={(e: any) => {
+                                const raw = e.target.value;
+                                handleSetDisplayMinValue(index, raw);
+
+                                // Allow only digits, . or ,
+                                const allowed = /^(\d+)?([.,]\d*)?$/;
+                                if (!allowed.test(raw) && raw !== "") return;
+
+                                const cleaned = raw.trim();
+                                const parsed = Number(
+                                  cleaned.replace(",", ".")
+                                );
+
+                                if (cleaned === "" || isNaN(parsed)) {
+                                  handleStatInputChange(index, "min")(null);
+                                } else {
+                                  handleStatInputChange(index, "min")(parsed);
+                                }
+                              }}
+                            />
+
+                            <Input
+                              placeholder={t("Max")}
+                              value={
+                                statFilters[index]?.displayMaxVal ?? undefined
+                              }
+                              onKeyDown={(e) => {
+                                const allowedKeys = [
+                                  "Backspace",
+                                  "Delete",
+                                  "ArrowLeft",
+                                  "ArrowRight",
+                                  "Tab",
+                                  ".",
+                                  ",", // allow dot and comma
+                                ];
+
+                                const isNumber = /^[0-9]$/.test(e.key);
+
+                                if (!isNumber && !allowedKeys.includes(e.key)) {
+                                  e.preventDefault(); // block all other keys
+                                }
+
+                                // Prevent multiple commas or dots
+                                const current = e.currentTarget.value;
+                                if (
+                                  (e.key === "." &&
+                                    (current.includes(".") ||
+                                      current.includes(","))) ||
+                                  (e.key === "," &&
+                                    (current.includes(",") ||
+                                      current.includes(".")))
+                                ) {
+                                  e.preventDefault();
+                                }
+                              }}
+                              onChange={(e: any) => {
+                                const raw = e.target.value;
+                                handleSetDisplayMaxValue(index, raw);
+
+                                // Allow only digits, . or ,
+                                const allowed = /^(\d+)?([.,]\d*)?$/;
+                                if (!allowed.test(raw) && raw !== "") return;
+
+                                const cleaned = raw.trim();
+                                const parsed = Number(
+                                  cleaned.replace(",", ".")
+                                );
+
+                                if (cleaned === "" || isNaN(parsed)) {
+                                  handleStatInputChange(index, "max")(null);
+                                } else {
+                                  handleStatInputChange(index, "max")(parsed);
+                                }
+                              }}
+                            />
+                          </JointInput>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div className="flex justify-end mt-[32px]">
+                      <Button
+                        variant="filled"
+                        className={clsx(
+                          "group border h-[40px] w-[130px] text-14 border-[#3D50EA] text-[#3D50EA] hover:!bg-[#3D50EA] dark:hover:!bg-[#e1ff00]  dark:!border-[#e1ff00] dark:!text-[#e1ff00] hover:!text-white dark:hover:!text-[#222]",
+                          { "opacity-60": !productsCount }
+                        )}
+                        onClick={() => {
+                          setShowStatFilters(false);
+                          fetchProducts();
+                        }}
+                      >
+                        {t("Apply Filters")}
+                      </Button>
+                    </div>
+                  </div>
+                ),
+              },
+            ]}
+          />
         </div>
 
         <LinkFinderProductsTable

@@ -1,10 +1,11 @@
 "use client";
 import Button from "@/components/Customized/Button";
 import Modal from "@/components/Customized/Modal";
-import { message, Spin, Tree } from "antd";
+import { Spin, Tree } from "antd";
 import { useEffect, useState } from "react";
 import Axios from "@/utils/axios";
 import { IInternalUser } from "@/types/internal-accounts";
+import { useMessage } from "@/hooks/useMessage";
 
 interface UpdatePermissionsModalProps {
   user: IInternalUser | null;
@@ -22,6 +23,8 @@ export default function UpdatePermissionsModal({
   const [loading, setLoading] = useState(false);
   const [permissionsTree, setPermissionsTree] = useState<any[]>([]);
   const [checkedKeys, setCheckedKeys] = useState<React.Key[]>([]);
+
+  const message = useMessage();
 
   const normalizeLabel = (text: string) =>
     text
@@ -102,7 +105,9 @@ export default function UpdatePermissionsModal({
       title={`Update Permissions for ${user?.FNAME || ""} ${user?.LNAME || ""}`}
     >
       {loading ? (
-        <Spin className="flex justify-center my-8" />
+        <div className="flex justify-center items-center my-8">
+          <Spin />
+        </div>
       ) : (
         <>
           <div className="max-h-[420px] overflow-y-auto border border-gray-200 rounded-lg p-3 bg-[#FAFBFC]">

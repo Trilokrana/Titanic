@@ -8,12 +8,13 @@ import {
   UsersCheckedIcon,
   UsersPlainIcon,
 } from "@/components/Icons";
-import { message, Select } from "antd";
+import { Select } from "antd";
 import PopupModal from "../Others/PopupModal";
 import FormButton from "../../Customized/FormButton";
 import Axios from "@/utils/axios";
 import { toBoolean } from "@/utils/functions";
 import { useTranslations } from "next-intl";
+import { useMessage } from "@/hooks/useMessage";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -28,60 +29,69 @@ export default function CustomerSettingsModal({
   ...props
 }: CustomerSettingsModalProps) {
   const t = useTranslations("AdminCustomers.customerSettings");
-  const [selectedStatus, setSelectedStatus] = useState(customer.STATUS);
-  const [selectedVerification, setSelectedVerification] = useState(
-    customer.IS_VERIFIED + ""
-  );
+  const [selectedStatus, setSelectedStatus] = useState("");
+  const [selectedVerification, setSelectedVerification] = useState("");
   const [saving, setSaving] = useState(false);
 
-  const handleSaveClick = () => setSaving(true);
+  useEffect(() => {
+    if (customer) {
+      setSelectedVerification(customer.IS_VERIFIED + "");
+      console.log("selectedVerification", customer.IS_VERIFIED);
+    }
+    if (customer.STATUS) {
+      setSelectedStatus(customer.STATUS);
+    }
+  }, [customer]);
 
-  const handleSave = async () => {
-    if (
-      selectedStatus !== customer.STATUS ||
-      customer.IS_VERIFIED != toBoolean(selectedVerification)
-    ) {
-      let dataToUpdate: any = {};
+  const message = useMessage();
+  console.log({ selectedStatus, selectedVerification });
 
-      if (selectedStatus !== customer.STATUS) {
-        dataToUpdate.STATUS = selectedStatus;
+  const handleSaveClick = async () => {
+    setSaving(true);
+    try {
+      if (
+        selectedStatus !== customer.STATUS ||
+        customer.IS_VERIFIED != toBoolean(selectedVerification)
+      ) {
+        let dataToUpdate: any = {};
+
+        if (selectedStatus !== customer.STATUS) {
+          dataToUpdate.STATUS = selectedStatus;
+        }
+
+        if (customer.IS_VERIFIED != toBoolean(selectedVerification)) {
+          dataToUpdate.IS_VERIFIED = toBoolean(selectedVerification);
+        }
+
+        let { data, error } = await Axios.post("/api/admin/update-customer", {
+          ...dataToUpdate,
+          ID: customer.ID,
+        }).then((res) => res.data);
+
+        if (selectedStatus === "DEACTIVATED") {
+          await Axios.post("/api/admin/clear-cart", {
+            customerId: customer.ID,
+          });
+        }
+        message.success(t("updateSuccess"));
+
+        // @ts-ignore
+        onStatusChange(data as ICustomer);
+        // @ts-ignore
+        props?.onClose();
+
+        if (!!error) {
+          console.log(error);
+          return message.error(error.message);
+        }
       }
-
-      if (customer.IS_VERIFIED != toBoolean(selectedVerification)) {
-        dataToUpdate.IS_VERIFIED = toBoolean(selectedVerification);
-      }
-
-      let { data, error } = await Axios.post("/api/admin/update-customer", {
-        ...dataToUpdate,
-        ID: customer.ID,
-      }).then((res) => res.data);
-
-      if (selectedStatus === "DEACTIVATED") {
-        await Axios.post("/api/admin/clear-cart", {
-          customerId: customer.ID,
-        });
-      }
-
-      if (!!error) {
-        console.log(error);
-        return message.error(error.message);
-      }
-
-      message.success(t("updateSuccess"));
+    } catch (error: any) {
+      message.error(error.message);
+      console.log(error);
+    } finally {
       setSaving(false);
-
-      // @ts-ignore
-      onStatusChange(data[0]);
-      // @ts-ignore
-      props?.onClose();
     }
   };
-
-  useEffect(() => {
-    if (saving) {
-      handleSave();
-    }
-  }, [saving]);
 
   if (!!!customer.STATUS) return null;
 
@@ -90,15 +100,15 @@ export default function CustomerSettingsModal({
       open={props?.show}
       onClose={props.onClose}
       header={
-        <div className="flex items-center gap-5">
-          <div className="p-4 border rounded-lg">
+        <div className="!flex !items-center !gap-5">
+          <div className="!p-4 !border !rounded-lg">
             <UsersCheckedIcon />
           </div>
           <div>
-            <div className={cn("text-18 font-semibold text-gray-900")}>
+            <div className={cn("!text-18 !font-semibold !text-gray-900")}>
               {t("title")}
             </div>
-            <div className="text-14 text-gray-600 whitespace-nowrap">
+            <div className="!text-sm !text-gray-600 !whitespace-nowrap">
               {t("description")}
             </div>
           </div>
@@ -110,14 +120,14 @@ export default function CustomerSettingsModal({
             type="button"
             disabled={saving}
             onClick={props?.onClose}
-            className="h-[50px] text-16 w-full font-semibold rounded-lg flex justify-center items-center bg-white text-gray-700 border border-[#D0D5DD] shadow-[0_1px_2px_rgba(16,24,40,0.05)]"
+            className="h-[50px] text-16 w-full font-semibold rounded-lg flex justify-center items-center !bg-white text-gray-700 border border-[#D0D5DD] shadow-[0_1px_2px_rgba(16,24,40,0.05)]"
           >
             {t("cancel")}
           </button>
           <FormButton
             loading={saving}
             onClick={handleSaveClick}
-            className="h-[50px] text-16 w-full font-semibold rounded-lg flex justify-center items-center bg-primary text-white "
+            className="h-[50px] text-16 w-full font-semibold rounded-lg flex justify-center items-center bg-primary !text-white "
           >
             {t("save")}
           </FormButton>
@@ -132,7 +142,9 @@ export default function CustomerSettingsModal({
       </div>
 
       <div className="text-14 leading-24 mt-4 mb-4">
-        <div className="font-semibold text-content mb-2">{t("customerStatus")}</div>
+        <div className="font-semibold text-content mb-2">
+          {t("customerStatus")}
+        </div>
 
         <div className="w-full h-[45px] flex justify-center items-center border border-gray-300 text-gray-900 rounded-lg">
           <div className="ml-4 mr-1">
@@ -149,7 +161,9 @@ export default function CustomerSettingsModal({
             <Select.Option value="SIGNED_UP">{t("signedUp")}</Select.Option>
             <Select.Option value="REGISTERED">{t("registered")}</Select.Option>
             <Select.Option value="CUSTOMER">{t("customer")}</Select.Option>
-            <Select.Option value="DEACTIVATED">{t("deactivated")}</Select.Option>
+            <Select.Option value="DEACTIVATED">
+              {t("deactivated")}
+            </Select.Option>
           </Select>
         </div>
       </div>

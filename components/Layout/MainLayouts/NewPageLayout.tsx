@@ -4,7 +4,7 @@ import DomainRequestModal from "@/components/Modals/Others/DomainRequestModal";
 import FeatureRequestModal from "@/components/Modals/Others/FeatureRequestModal";
 import { useShared } from "@/context/SharedContext";
 import Axios from "@/utils/axios";
-import { Alert, message } from "antd";
+import { Alert } from "antd";
 import { cn } from "@/utils/cn";
 import { useLocale, useTranslations } from "next-intl";
 import { usePathname } from "@/i18n/routing";
@@ -18,6 +18,7 @@ import LayoutFooter from "../Navigation/LayoutFooter";
 import Navbar from "../Navigation/Navbar";
 import Sidebar from "../Navigation/Sidebar";
 import { useTheme } from "@/components/theme-provider";
+import { useMessage } from "@/hooks/useMessage";
 
 declare global {
   interface Window {
@@ -59,6 +60,7 @@ export default function NewPageLayout({
 }: NewPageLayoutProps) {
   const t = useTranslations("Dashboard");
   const lang = useLocale();
+  const message = useMessage();
 
   const router = useRouter();
   const pathname = usePathname();
@@ -175,8 +177,8 @@ export default function NewPageLayout({
         const errorMessage =
           error.response?.data?.message ||
           error.message ||
-          "SOMETHING_WENT_WRONG";
-        message.error(t(errorMessage));
+          "Something went wrong!";
+        message.error(errorMessage);
       });
   };
 

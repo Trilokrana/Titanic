@@ -48,13 +48,13 @@ export default function OrderStatusActivity({
     },
     CONTACTING_PUBLISHER_ACTION_REQUIRED_PUBLISHER_REJECTED: {
       ...ActivityConfigs[
-      "CONTACTING_PUBLISHER_ACTION_REQUIRED_PUBLISHER_REJECTED"
+        "CONTACTING_PUBLISHER_ACTION_REQUIRED_PUBLISHER_REJECTED"
       ],
       onClick: onAction,
     },
     CONTACTING_PUBLISHER_ACTION_REQUIRED_PUBLISHER_NOT_RESPONDING: {
       ...ActivityConfigs[
-      "CONTACTING_PUBLISHER_ACTION_REQUIRED_PUBLISHER_NOT_RESPONDING"
+        "CONTACTING_PUBLISHER_ACTION_REQUIRED_PUBLISHER_NOT_RESPONDING"
       ],
       onClick: onAction,
     },
@@ -144,15 +144,18 @@ export default function OrderStatusActivity({
     <div className="flex flex-col gap-[16px] mb-[24px]">
       {generateLog().map((activity, i) => (
         <Tooltip
+          key={i}
           title={
             <div className="text-12 leading-18">
               {activity?.tooltip ? t(activity.tooltip) : ""}
             </div>
           }
           color="#475467"
-          overlayInnerStyle={{
-            padding: "8px 12px",
-            color: "#FFFFFF",
+          styles={{
+            body: {
+              padding: "8px 12px",
+              color: "#FFFFFF",
+            },
           }}
           placement="left"
           open={activity?.tooltip ? undefined : false}
@@ -211,7 +214,7 @@ export default function OrderStatusActivity({
 
       {order?.COMMON_STATUS === "FINISHED" &&
         moment().diff(order?.FULFILLMENTS?.[0].FULFILLED_AT, "minutes") >
-        15 && (
+          15 && (
           <Button
             id="launch-chat"
             $color="#F5F8FA"
