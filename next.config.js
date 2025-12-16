@@ -15,6 +15,12 @@ const nextConfig = {
         port: "",
         pathname: "/**", // Allow all paths from this domain
       },
+      {
+        protocol: "https",
+        hostname: "**",
+        port: "",
+        pathname: "/**", // Allow all paths from this domain
+      },
     ],
   },
 };

@@ -653,7 +653,7 @@ export default function CustomizeOrderModal({
                       disabled={autoAnchorText}
                       placeholder={t("whichAnchorTextShouldBeUsed")}
                       className={cn(
-                        "border-outline-2 h-11 w-full rounded-lg border px-3.5 text-[15px] text-gray-500 transition-all focus:border-gray-500",
+                        "border-outline-2 h-11 w-full rounded-lg border border-border-1 px-3.5 text-[15px] text-gray-500 transition-all focus:border-gray-500",
                         {
                           "opacity-60": autoAnchorText,
                         }
@@ -779,7 +779,7 @@ export default function CustomizeOrderModal({
                         setFieldValue("ANCHOR_TEXT", previousAnkerVal);
                       }
                     }}
-                    className="!bg-white !h-[16px] !w-[16px] !rounded !border !border-gray-300 !bg-gray-100 focus:!ring-0 focus:!ring-offset-0 !text-primary"
+                    className="!h-[16px] !w-[16px] !rounded !border !border-gray-300 !bg-white focus:!ring-0 focus:!ring-offset-0 !text-primary"
                   />
 
                   <span className="text-14 text-[#667085]">

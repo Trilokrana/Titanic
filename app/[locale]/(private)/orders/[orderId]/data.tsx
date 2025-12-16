@@ -803,10 +803,10 @@ export default function OrderDetailsPage() {
               </div>
 
               <CustomCollapse ghost>
-                {order.FULFILLMENTS.map((item, index) => (
+                {(order.FULFILLMENTS ?? []).map((item, index) => (
                   <Collapse.Panel
                     showArrow={false}
-                    key={item.FULFILLMENT_ID}
+                    key={item.FULFILLMENT_ID ?? index}
                     header={
                       <div className="w-full flex gap-[10px]">
                         <Button

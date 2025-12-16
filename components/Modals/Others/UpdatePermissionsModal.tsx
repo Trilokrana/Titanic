@@ -105,7 +105,9 @@ export default function UpdatePermissionsModal({
       title={`Update Permissions for ${user?.FNAME || ""} ${user?.LNAME || ""}`}
     >
       {loading ? (
-        <Spin className="flex justify-center my-8" />
+        <div className="flex justify-center items-center my-8">
+          <Spin />
+        </div>
       ) : (
         <>
           <div className="max-h-[420px] overflow-y-auto border border-gray-200 rounded-lg p-3 bg-[#FAFBFC]">

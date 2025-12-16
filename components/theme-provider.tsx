@@ -79,11 +79,21 @@ export default function ThemeProvider({
       hashed: false,
       cssVar: true,
       components: {
+        // Spread existing component config first so our overrides win
+        ...antdThemeConfig.components,
         Button: {
           boxShadow: "none",
           defaultShadow: "none",
         },
-        ...antdThemeConfig.components,
+        Checkbox: {
+          // Theme-level checkbox styling – driven by CSS variables from globals.css
+          colorBgContainer: "var(--color-cardBg)",
+          colorPrimary: "var(--color-primary)",
+          colorPrimaryHover: "var(--color-primary)",
+          colorBorder: "var(--color-border-1)",
+          borderRadiusSM: 4,
+          controlInteractiveSize: 16,
+        },
       },
     };
   }, [antdThemeConfig]);

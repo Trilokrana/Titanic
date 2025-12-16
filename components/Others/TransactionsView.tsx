@@ -60,7 +60,7 @@ export default function TransactionsView({}: TransactionsViewProps) {
       </div>
 
       <div>
-        {!loading ? (
+        {loading ? (
           <div className="h-[200px] flex justify-center items-center">
             <Spin />
           </div>

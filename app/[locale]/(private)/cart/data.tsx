@@ -38,7 +38,26 @@ export default function CartPage() {
   const t = useTranslations("Cart");
   const lang = useLocale();
   const { customer } = useShared();
-  const { cart, updateCart, updateUseBalance } = useShared();
+  const { cart, updateCart, updateUseBalance, setCart } = useShared();
+
+  const fetchCart = async () => {
+    if (!customer?.ID) return;
+    try {
+      const res = await Axios.get("/api/v2/cart/get");
+      // console.log("fetchCart res:", res);
+      if (res.data?.data?.ID) {
+        setCart(res.data.data);
+      }
+    } catch (error) {
+      console.error("Error in fetchCart:", error);
+    }
+  };
+
+  useEffect(() => {
+    if (customer?.ID) {
+      fetchCart();
+    }
+  }, [customer]);
 
   const toggleUseBalance = () => {
     updateUseBalance(!cart.USE_BALANCE);
