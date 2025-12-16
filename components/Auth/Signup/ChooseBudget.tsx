@@ -107,9 +107,7 @@ export default function ChooseBudget() {
         {t("Monthly Marketing Budget")}
       </div>
       <div className="text-16 text-content mt-3 mb-8 leading-5">
-        {t(
-          "How much do you invest in marketing and advertising monthly (including SEO, social media, ads, etc.)?"
-        )}
+        {t("How much do you invest in marketing and advertising monthly")}
       </div>
 
       <div className="w-full px-4 mb-15">
