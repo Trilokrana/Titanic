@@ -308,8 +308,8 @@ export default function NewPageLayout({
         <ChooseIndustryModal />
         <OrderConfirmedModal
           savingOrder={savingOrder}
-          // show={orderConfirmedModalVisible}
-          // onClose={handleOrderConfirmedClose}
+          show={orderConfirmedModalVisible}
+          onClose={handleOrderConfirmedClose}
         />
         <AppFeedbackModal
           open={appFeedbackModelOpen}

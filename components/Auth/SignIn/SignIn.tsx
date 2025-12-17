@@ -20,8 +20,8 @@ import FormButton from "../../Customized/FormButton";
 import { getFirstAccessiblePage } from "@/hooks/admin-sidebar";
 import Axios from "@/utils/axios";
 import { usePathname, useRouter } from "@/i18n/routing";
-import { useEffect } from "react";
 import { useMessage } from "@/hooks/useMessage";
+import { useState } from "react";
 
 export default function SignIn() {
   const t = useTranslations("SignIn");
@@ -29,6 +29,7 @@ export default function SignIn() {
   const searchParams = useSearchParams();
   const redirectUrl = searchParams.get("redirect");
   const message = useMessage();
+  const [loading, setLoading] = useState(false);
 
   const handleGoogleSignUp = async () => {
     await supabase.auth.signInWithOAuth({
@@ -49,9 +50,11 @@ export default function SignIn() {
     }
 
     try {
+      setLoading(true);
       const response = await Axios.post("/api/auth/login", values);
 
       if (!response.data?.success || !response.data?.data) {
+        setLoading(false);
         return message.error(response.data?.message ?? "Invalid credentials");
       }
 
@@ -62,8 +65,11 @@ export default function SignIn() {
           access_token: session.access_token,
           refresh_token: session.refresh_token,
         });
+
         if (error) {
           console.error("Failed to sync Supabase session", error);
+          setLoading(false);
+          return message.error("Failed to sync Supabase session");
         }
       }
       const { user } = response.data.data;
@@ -106,6 +112,7 @@ export default function SignIn() {
 
       router.push("/dashboard");
     } catch (error: any) {
+      setLoading(false);
       const errorMessage =
         error.response?.data?.message ||
         error?.message ||
@@ -214,7 +221,7 @@ export default function SignIn() {
             </div>
 
             <FormButton
-              loading={isSubmitting}
+              loading={isSubmitting || loading}
               type="submit"
               className="text-14 bg-primary mt-8 flex h-[40px] w-full items-center justify-center rounded-lg font-semibold !text-white shadow-md shadow-blue-500/20 transition-opacity hover:opacity-90"
             >
