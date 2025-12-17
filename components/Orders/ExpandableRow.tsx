@@ -21,6 +21,7 @@ import { TableBody, TableCell } from "./OrdersTable.style";
 import Button from "../Customized/Button";
 import AdminPrCustomizeModal from "../Modals/OrderFlow/AdminPrCustomizeModal";
 import { useState } from "react";
+import { useMessage } from "@/hooks/useMessage";
 
 interface ExpandableRowProps {
   index: number;
@@ -46,7 +47,7 @@ export default function ExpandableRow({
   const [showAdminPrCustomizeModal, setShowAdminPrCustomizeModal] =
     useState(false);
 
-  const [messageApi, contextHolder] = message.useMessage();
+  const messageApi = useMessage();
 
   const handleCopy = (content: string) => () => {
     try {

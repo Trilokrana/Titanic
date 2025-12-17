@@ -1115,7 +1115,8 @@
     "confirmDeletionContent": "Sind Sie sicher, dass Sie dieses Konto löschen möchten?",
     "confirm": "Bestätigen",
     "somethingWentWrong": "Etwas ist schief gelaufen!",
-    "accountDeleted": "Konto erfolgreich gelöscht!"
+    "accountDeleted": "Konto erfolgreich gelöscht!",
+    "Cancel": "Abbrechen"
   },
   "AdminAddProduct": {
     "metaTitle": "Produkt hinzufügen",
