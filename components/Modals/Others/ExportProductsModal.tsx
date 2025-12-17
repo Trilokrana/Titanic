@@ -253,56 +253,56 @@ export default function ExportProductsModal({ ...props }: ModalProps) {
     window.URL.revokeObjectURL(url); // Clean up
 
     message.success("CSV file downloaded successfully");
-  }
+  };
 
   const handleDownload = async () => {
     const selectedCols = columns
       .filter((column) => column.checked)
       .map((column) => column.value);
 
-      let offset = 0;
-      let limit = 10000;
-      let allData: any[] = [];
+    let offset = 0;
+    let limit = 5000;
+    let allData: any[] = [];
 
     try {
-        setLoading(true);
+      setLoading(true);
 
-        // Fetch the first batch to determine the total number of records
-        const initialRes = await Axios.post("/api/admin/export-products", {
+      // Fetch the first batch to determine the total number of records
+      const initialRes = await Axios.post("/api/admin/export-products", {
+        columns: selectedCols,
+        limit: limit,
+        offset: offset,
+      });
+
+      if (initialRes.data.data.length === 0) {
+        message.error("No data available to download");
+        return;
+      }
+
+      allData = allData.concat(initialRes.data.data);
+      const totalRecords = initialRes.data.totalRecords;
+
+      // Calculate the number of requests needed
+      const totalRequests = Math.ceil(totalRecords / limit);
+
+      const requests = [];
+      for (let i = 1; i < totalRequests; i++) {
+        requests.push(
+          Axios.post("/api/admin/export-products", {
             columns: selectedCols,
             limit: limit,
-            offset: offset,
-        });
+            offset: i * limit,
+          })
+        );
+      }
 
-        if (initialRes.data.data.length === 0) {
-            message.error("No data available to download");
-            return;
-        }
+      const responses = await Promise.all(requests);
 
-        allData = allData.concat(initialRes.data.data);
-        const totalRecords = initialRes.data.totalRecords; 
+      responses.forEach((response) => {
+        allData = allData.concat(response.data.data);
+      });
 
-        // Calculate the number of requests needed
-        const totalRequests = Math.ceil(totalRecords / limit);
-
-        const requests = [];
-        for (let i = 1; i < totalRequests; i++) {
-            requests.push(
-                Axios.post("/api/admin/export-products", {
-                    columns: selectedCols,
-                    limit: limit,
-                    offset: i * limit,
-                })
-            );
-        }
-
-        const responses = await Promise.all(requests);
-
-        responses.forEach((response) => {
-            allData = allData.concat(response.data.data);
-        });
-
-        generateCsv(allData);
+      generateCsv(allData);
     } catch (error: any) {
       console.log(error.message);
       message.error("Failed to download CSV");
