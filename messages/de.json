@@ -1882,6 +1882,13 @@
     }
   },
   "AdminOrders": {
+    "Additional information or special requests for this backlink": "Zusätzliche Informationen oder Sonderwünsche für diesen Backlink",
+    "Brand Name": "Markenname",
+    "USPs": "USPs",
+    "Here you can find topic entered by customer": " Hier finden Sie das vom Kunden eingegebene Thema.",
+    "Topic": "Thema",
+    "Personalize another backlink available from": "Weiteren Backlink personalisieren (verfügbar von",
+    "Here you can find USPs/Key Messages entered by customer": "Hier finden Sie USPs/Schlüsselbotschaften, die vom Kunden eingegeben wurden.",
     "metaTitle": "Bestellungen",
     "title": "Bestellungen",
     "of": "von",
