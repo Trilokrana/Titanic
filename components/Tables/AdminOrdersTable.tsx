@@ -6,6 +6,7 @@ import UpdateOrderEkModal from "../Modals/OrderFlow/UpdateOrderEkModal";
 import ExpandableRow from "../Orders/ExpandableRow";
 import { HeadCell, OrderTable, TableHead } from "../Orders/OrdersTable.style";
 import PackageRow from "../Orders/PackageRow";
+import { TableRow } from "flowbite-react";
 
 const Columns = [
   {
@@ -120,18 +121,20 @@ export default function AdminOrdersTable({
         </colgroup>
 
         <TableHead className="bg-white divide-y">
-          {Columns.map((col, index) => (
-            <HeadCell
-              key={index}
-              className={`rounded-none cursor-pointer ${
-                false ? "bg-secondary" : "bg-white"
-              }`}
-            >
-              <button className="flex items-center whitespace-nowrap">
-                <span className={!!col.key ? "" : "sr-only"}>{col.name}</span>
-              </button>
-            </HeadCell>
-          ))}
+          <TableRow>
+            {Columns.map((col, index) => (
+              <HeadCell
+                key={index}
+                className={`rounded-none cursor-pointer ${
+                  false ? "bg-secondary" : "bg-white"
+                }`}
+              >
+                <button className="flex items-center whitespace-nowrap">
+                  <span className={!!col.key ? "" : "sr-only"}>{col.name}</span>
+                </button>
+              </HeadCell>
+            ))}
+          </TableRow>
         </TableHead>
         {orders.map((order, index) =>
           order.IS_LINK_PACKAGE ||

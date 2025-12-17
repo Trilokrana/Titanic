@@ -1,4 +1,4 @@
-'use client'
+"use client";
 import { GoogleIcon, UserIcon2 } from "@/components/Icons";
 import { CreateAccountSchema } from "@/schema/auth";
 import Axios from "@/utils/axios";
@@ -7,7 +7,7 @@ import supabase from "@/utils/supabase";
 import config from "@/utils/config";
 import { Divider, message } from "antd";
 import { Field, Form, Formik } from "formik";
-import {useLocale, useTranslations} from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
 import { useRouter, usePathname } from "@/i18n/routing";
 import { useSearchParams } from "next/navigation";
@@ -18,7 +18,7 @@ import { cn } from "@/utils/cn";
 
 export default function Register() {
   const t = useTranslations("Register");
-  const lang = useLocale(); 
+  const lang = useLocale();
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -86,13 +86,15 @@ export default function Register() {
         {({ isSubmitting, errors, handleChange }) => (
           <Form>
             <div className="min-h-[24px] text-center mt-3 leading-5 text-red-500">
-              {t(
-                errors.email?.length
+              {(() => {
+                const key = errors.email?.length
                   ? errors.email
                   : showWorkEmailError
-                  ? "Please use your business email address only for the registration"
-                  : ""
-              )}
+                    ? "Please use your business email address only for the registration"
+                    : "";
+
+                return key ? t(key) : null;
+              })()}
             </div>
             <div className="mt-6">
               <Field
@@ -101,7 +103,7 @@ export default function Register() {
                 name="email"
                 placeholder={t("Work E-Mail Address")}
                 className={cn(
-                  "w-full h-[40px] rounded-lg pl-4 text-14 border-gray-300 focus:border-gray-500 shadow-none"
+                  "w-full h-[40px] rounded-lg pl-4 text-14 border-gray-300 !focus:border-gray-500 shadow-none"
                 )}
                 onChange={(e: any) => {
                   setShowWorkEmailError(false);
@@ -109,7 +111,6 @@ export default function Register() {
                 }}
               />
             </div>
-            
 
             <div className="my-6 mb-8 flex items-start">
               <input
@@ -118,26 +119,13 @@ export default function Register() {
                 onChange={(e) => setEnableSubmit(e.target.checked)}
               />
               <span className="text-12 leading-5 font-medium pl-3 text-content">
-                {/*<Trans
-
-                  ns="global"
-                  i18nKey="Accept register terms and conditions"
-                  components={[
-                    <a
-                      href={getLink("TC", lang)}
-                      className="!text-primary underline underline-offset-4"
-                    />,
-                    <aborder-gray-300 rounded items-start
-                      href={getLink("Privacy", lang)}
-                      className="!text-primary underline underline-offset-4"
-                    />,
-                  ]}
-                /> */}
                 {t.rich("Accept register terms and conditions", {
                   a: (chunks) => (
                     <a
                       href={getLink("TC", lang)}
-                      className={cn("!text-primary !underline underline-offset-4")}
+                      className={cn(
+                        "!text-primary !underline underline-offset-4"
+                      )}
                     >
                       {chunks}
                     </a>

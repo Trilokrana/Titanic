@@ -530,7 +530,7 @@ const AiResultTableViewAdminNew = ({
 
   return (
     <>
-      <div className="mt-[32px] transition-common bg-white dark:bg-[#FFFFFF0D] border border-[#E5E7EB] dark:border-[#FFFFFF1A] rounded-[12px]">
+      <div className="mt-[32px] transition-common dark:text-white bg-white dark:bg-[#FFFFFF0D] border border-[#E5E7EB] dark:border-[#FFFFFF1A] rounded-[12px]">
         <div className="px-[32px] py-[32px] flex items-center justify-between">
           <div className="text-16 font-semibold text-content flex gap-3">
             <Show IF={loading}>

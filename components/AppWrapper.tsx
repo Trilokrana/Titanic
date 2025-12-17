@@ -29,14 +29,7 @@ import config from "@/utils/config";
 import NextTopLoader from "nextjs-toploader";
 import { useRouter } from "@/i18n/routing";
 import { useTheme } from "./theme-provider";
-
-// const Analytics = dynamic(
-//   () =>
-//     import("@vercel/analytics/react")
-//       .then((mod) => mod.Analytics)
-//       .catch(() => () => null),
-//   { ssr: false }
-// )
+import { Analytics } from "@vercel/analytics/next";
 
 function AppWrapper({ children }: { children: React.ReactNode }) {
   const router = useRouter();
@@ -68,8 +61,6 @@ function AppWrapper({ children }: { children: React.ReactNode }) {
         setLoading(false);
         return;
       }
-      const { data: mfaData } = await Axios.get("/api/mfa/check");
-      const trusted = mfaData?.trusted;
 
       // --- Auth session and MFA level ---
       const aalLevel = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
@@ -135,6 +126,12 @@ function AppWrapper({ children }: { children: React.ReactNode }) {
         encodeURIComponent(pathname) +
         (queryString ? "&" + queryString : "");
 
+      // In the old app, this used router.asPath to detect the #access_token hash.
+      // usePathname() does NOT include the hash, so we must read it from window.location.hash.
+      const hasAccessTokenHash =
+        typeof window !== "undefined" &&
+        window.location.hash.includes("access_token");
+
       // --- No session and protected route access ---
       const needsAuth =
         !session.data.session?.access_token &&
@@ -154,7 +151,7 @@ function AppWrapper({ children }: { children: React.ReactNode }) {
           return pathname === route || pathname.startsWith(route + "/");
         }) &&
         !(
-          pathname.includes("#access_token") &&
+          hasAccessTokenHash &&
           containsAny(pathname, ["/reset-password", "/choose-password"])
         );
 
@@ -177,6 +174,11 @@ function AppWrapper({ children }: { children: React.ReactNode }) {
         !containsAny(pathname, ["/two-factor-auth"])
       ) {
         try {
+          if (
+            session.data.session.user.user_metadata.internal_account === false
+          ) {
+            return;
+          }
           const { data } = await Axios.get("/api/mfa/check");
           const trustedCheck = data?.trusted;
 
@@ -318,11 +320,11 @@ function AppWrapper({ children }: { children: React.ReactNode }) {
         }
       }
 
-      // --- Load cart if applicable ---
-      if (["REGISTERED", "CUSTOMER"].includes(_customer?.STATUS)) {
-        fetchCart();
-        // console.log("fetchCart called");
-      }
+      // // --- Load cart if applicable ---
+      // if (["REGISTERED", "CUSTOMER"].includes(_customer?.STATUS)) {
+      //   fetchCart();
+      //   // console.log("fetchCart called");
+      // }
 
       if (pathname === "/sign-out") {
         // no redirect
@@ -391,6 +393,7 @@ function AppWrapper({ children }: { children: React.ReactNode }) {
   };
 
   const fetchIntAccount = async (_user: User) => {
+    if (!_user?.user_metadata?.internal_account) return null;
     try {
       let res = await Axios.post("/api/admin/internal-user/get");
 
@@ -402,25 +405,11 @@ function AppWrapper({ children }: { children: React.ReactNode }) {
     }
   };
 
-  const fetchCart = async () => {
-    if (!customer?.ID) return;
-    try {
-      const res = await Axios.get("/api/v2/cart/get");
-      // console.log("fetchCart res:", res);
-
-      if (res.data?.data?.ID) {
-        setCart(res.data.data);
-      }
-    } catch (error) {
-      console.error("Error in fetchCart:", error);
-    }
-  };
-
   const refreshCart = async () => {
     let res = await Axios.get("/api/v2/cart/get");
-
-    if (res.data?.ID) {
-      setCart(res.data);
+    // console.log({ res });
+    if (res.data?.data?.ID) {
+      setCart(res.data.data);
     }
   };
 
@@ -737,7 +726,7 @@ function AppWrapper({ children }: { children: React.ReactNode }) {
           </SharedContext.Provider>
         </App>
       </ConfigProvider>
-      {/* <Analytics /> */}
+      <Analytics mode="production" />
     </>
   );
 }

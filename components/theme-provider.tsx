@@ -90,7 +90,7 @@ export default function ThemeProvider({
           colorBgContainer: "var(--color-cardBg)",
           colorPrimary: "var(--color-primary)",
           colorPrimaryHover: "var(--color-primary)",
-          colorBorder: "var(--color-border-1)",
+          colorBorder: "var(--color-border-2)",
           borderRadiusSM: 4,
           controlInteractiveSize: 16,
         },

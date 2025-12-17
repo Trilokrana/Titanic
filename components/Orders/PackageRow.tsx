@@ -55,12 +55,12 @@ export default function PackageRow({
     return (
       <div className="grid gap-6">
         {order.DETAILS.map((details, index) => (
-          <div className="grid gap-4 text-content">
+          <div key={index} className="grid gap-4 text-content">
             <div className="grid grid-cols-2 gap-4 text-16">
               <div className="h-[40px] bg-white rounded-lg w-full flex items-strecth">
                 <div className="px-3 w-[150px] border-r-3 border-secondary flex justify-between items-center">
                   <div className="text-14 font-semibold">
-                    {index + 1}. {t('"Target link"')}
+                    {index + 1}. {t("Target link")}
                   </div>
                   <Tooltip
                     content={t(
@@ -397,7 +397,7 @@ export default function PackageRow({
                   <span>{order.BACKLINKS_COUNT}</span>
                 </span>
               )}
-              strokeWidth={8}
+              size={{ height: 8 }}
             />
           </div>
         </TableCell>

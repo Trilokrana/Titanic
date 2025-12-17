@@ -94,7 +94,7 @@ const SerpResultsTable = ({
                     #{serpResult.indexOf(r) + 1}
                   </td>
                   <td className="text-14 py-[16px] pr-[24px]">
-                    <Link href={r.URL} target="_blank" className="text-black">
+                    <Link href={r.URL} target="_blank" className="">
                       {extractDomain(r.URL)}
                     </Link>
                   </td>
