@@ -23,7 +23,7 @@ export default function ChooseIndustry() {
 
   const handleSubmitClick = () => {
     if (!selectedIndustry?.length) {
-      return message.info(t("Please select an option before continuing."));
+      return message.info(t("Please select an option before continuing"));
     }
 
     if (!isSubmitting) {

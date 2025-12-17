@@ -142,7 +142,7 @@ export default function Backlinks() {
       children: <ProductsTable section="DEALS" />,
     },
     {
-      label: "New",
+      label: "New!",
       key: "NEW",
       children: <ProductsTable section="NEW" />,
     },

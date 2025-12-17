@@ -99,7 +99,7 @@
   --color-secondary: rgb(240 244 248);
   --color-content: rgba(52, 64, 84, 1);
   --color-border-1: rgba(26, 39, 66, 0.059);
-  --color-border-2: rgb(234 236 240);
+  --color-border-2: rgb(211, 211, 211);
   --color-outline-2: rgb(234 236 240);
   --color-cardBg: rgba(255, 255, 255, 1);
   /* --font-euclid-circular is set by Next.js localFont in layout.tsx */
@@ -242,6 +242,9 @@
 .ant-checkbox-input {
   border-color: var(--color-border-1) !important;
   background-color: var(--color-cardBg) !important;
+}
+input.ant-checkbox {
+  border-color: var(--color-border-2) !important;
 }
 
 :root .linkfinder-dropdown {

@@ -71,7 +71,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
   return (
     <ProjectCardWrapper
       href={`/projects/${project.PROJECT}`}
-      className="p-4 h-full rounded-[8px] border border-[#EEF0F3]"
+      className="group p-4 h-full rounded-[8px] border border-[#EEF0F3]"
     >
       {previewLink?.length ? (
         <img
@@ -80,14 +80,14 @@ export default function ProjectCard({ project }: ProjectCardProps) {
           className="object-cover object-left rounded-[8px]"
         />
       ) : (
-        <div className="pb-[56.25%] w-full bg-white flex items-baseline justify-center relative">
+        <div className="pb-[56.25%] w-full bg-white flex items-baseline justify-center relative ">
           {generatingPreview ? (
             <div className="text-14 absolute-center whitespace-nowrap flex items-end gap-3">
               <span>Generating preview...</span>
               <Spin size="small" className="mb-0.5" />
             </div>
           ) : (
-            <div className="text-14 absolute-center whitespace-nowrap flex items-end gap-3">
+            <div className="text-14 text-foreground absolute-center whitespace-nowrap flex items-end gap-3 group-hover:text-primary">
               <span>No preview available</span>
               <InfoCircleIcon className="mb-[2px]" />
             </div>

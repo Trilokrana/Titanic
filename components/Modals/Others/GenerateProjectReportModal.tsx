@@ -122,13 +122,13 @@ export default function GenerateProjectReportModal({
 
   const buildPayload = () => {
     const projects = projectFilters
-      .filter((o) => o.checked)
+      ?.filter((o) => o.checked)
       .map((o) => String(o.value));
     const products = productFilters
-      .filter((o) => o.checked)
+      ?.filter((o) => o.checked)
       .map((o) => String(o.value));
     const statuses = statusFilters
-      .filter((o) => o.checked)
+      ?.filter((o) => o.checked)
       .map((o) => String(o.value));
     const date =
       dateFilters?.start || dateFilters?.end

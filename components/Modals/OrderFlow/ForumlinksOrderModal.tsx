@@ -534,7 +534,7 @@ export default function ForumlinksOrderModal({
                                         );
                                       }
                                     }}
-                                    className="bg-white mt-0.5 h-[16px] w-[16px] rounded border border-gray-300 bg-gray-100 focus:ring-0 focus:ring-offset-0 text-primary"
+                                    className="bg-white mt-0.5 h-[16px] w-[16px] rounded border border-gray-300  focus:ring-0 focus:ring-offset-0 text-primary"
                                   />
 
                                   <span className="text-[13px] text-[#667085]">
@@ -594,7 +594,7 @@ export default function ForumlinksOrderModal({
                                       <span>{t("As soon as possible")}</span>
                                       <Checkbox
                                         checked={!chooseDueOnArr[index]}
-                                        className="bg-white h-[14px] w-[14px] rounded border border-gray-300 bg-gray-100 focus:ring-0 focus:ring-offset-0 text-primary"
+                                        className="bg-white h-[14px] w-[14px] rounded border border-gray-300  focus:ring-0 focus:ring-offset-0 text-primary"
                                       />
                                     </div>
                                     <div>
@@ -673,7 +673,7 @@ export default function ForumlinksOrderModal({
                                         </div>
                                         <Checkbox
                                           checked={chooseDueOnArr[index]}
-                                          className="bg-white h-[14px] w-[14px] rounded border border-gray-300 bg-gray-100 focus:ring-0 focus:ring-offset-0 text-primary"
+                                          className="bg-white h-[14px] w-[14px] rounded border border-gray-300  focus:ring-0 focus:ring-offset-0 text-primary"
                                         />
                                       </div>
                                       <ErrorMessage
