@@ -2021,6 +2021,13 @@
     }
   },
   "AdminOrders": {
+    "Additional information or special requests for this backlink": "Additional information or special requests for this backlink",
+    "Brand Name": "Brand Name",
+    "USPs": "USPs",
+    "Here you can find topic entered by customer": " Here you can find topic entered by customer.",
+    "Topic": "Topic",
+    "Personalize another backlink available from": "Personalize another backlink available from",
+    "Here you can find USPs/Key Messages entered by customer": " Here you can find USPs/Key Messages entered by customer.",
     "metaTitle": "Orders",
     "title": "Orders",
     "of": "of",
