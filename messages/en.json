@@ -4667,6 +4667,18 @@
     "Postal Code": "Postal Code"
   },
 
+  "CustomizeCommunityMentionsOrder": {
+    "Customize Order": "Customize Order",
+    "Brand name": "Brand name",
+    "Target link": "Target link",
+    "USPs / Key Messages": "USPs / Key Messages",
+    "As soon as possible": "As soon as possible",
+    "Schedule publication": "Schedule publication",
+    "Publication": "Publication",
+    "Cancel": "Cancel",
+    "Send now!": "Send now!"
+  },
+
   "LinkFinderProductsTable": {
     "publisher": "Publisher",
     "publisherTooltip": "The website or portal where you can publish your backlink.",

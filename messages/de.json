@@ -4748,6 +4748,17 @@
     "Last Name": "Nachname",
     "Postal Code": "Postleitzahl"
   },
+  "CustomizeCommunityMentionsOrder": {
+    "Customize Order": "Buchung personalisieren",
+    "Brand name": "Markenname",
+    "Target link": "Ziel-Link",
+    "USPs / Key Messages": "USPs / Hauptbotschaften",
+    "As soon as possible": "So schnell wie möglich",
+    "Schedule publication": "Veröffentlichung planen",
+    "Publication": "Veröffentlichung",
+    "Cancel": "Abbrechen",
+    "Send now!": "Jetzt senden!"
+  },
   "LinkFinderProductsTable": {
     "publisher": "Publisher",
     "publisherTooltip": "Die Website oder das Portal, auf dem du deinen Backlink veröffentlichen kannst.",
