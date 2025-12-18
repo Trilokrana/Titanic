@@ -618,3 +618,8 @@ iframe #video {
   display: none !important;
 }
 /* --------------------------------------- */
+
+.ant-table-wrapper .ant-table-thead > tr > th,
+.ant-table-wrapper .ant-table-thead > tr > td {
+  background: transparent !important;
+}

@@ -9,6 +9,7 @@ import { LoadingOutlined } from "@ant-design/icons";
 import { useEffect, useState } from "react";
 import Axios from "@/utils/axios";
 import Show from "@/components/Others/Show";
+import clsx from "clsx";
 
 interface ModalProps {
   show?: boolean;
@@ -17,6 +18,7 @@ interface ModalProps {
 
 interface OrderConfirmedModalProps extends ModalProps {
   savingOrder: boolean;
+  newyearBonus?: boolean;
 }
 
 type TOrder = {
@@ -25,6 +27,7 @@ type TOrder = {
 
 export default function OrderConfirmedModal({
   savingOrder,
+  newyearBonus,
   ...props
 }: OrderConfirmedModalProps) {
   const t = useTranslations("Dashboard");
@@ -58,7 +61,7 @@ export default function OrderConfirmedModal({
   }, [savingOrder]);
 
   return (
-    <DrawerModal open={props.show} onClose={props.onClose}>
+    <DrawerModal open={props.show} onClose={handleClose}>
       <article className="relative flex h-full w-full max-w-[695px] flex-col overflow-y-auto rounded-md bg-white px-10 py-8 pb-10">
         <header className="flex items-center">
           <button
@@ -82,6 +85,30 @@ export default function OrderConfirmedModal({
               {t("Please do not close the window")}
             </span>
           </div>
+        ) : newyearBonus ? (
+          <div className="h-[calc(100vh-100px)] flex flex-col justify-center items-center">
+            <div className="flex flex-col justify-center items-center">
+              <SuccessIllutstration />
+              <div className="text-primary text-20 font-semibold mt-5">
+                {t("Your order was successful!")}
+              </div>
+              <div className="mt-3 text-gray-600 text-14 font-normal max-w-[480px] text-center">
+                {t("NEW_YEAR_BONUS_ORDER_TEXT")}
+              </div>
+            </div>
+            <div className="w-full mt-10 grid grid-cols-4 ">
+              <div></div>
+              <button
+                onClick={props.onClose}
+                className={clsx(
+                  "col-span-2 text-[15px] w-full min-h-[40px] h-[40px] flex-1 bg-secondary text-[#10182880] font-normal rounded-md hover:opacity-70",
+                  { "col-offset-1": true }
+                )}
+              >
+                {t("Close")}
+              </button>
+            </div>
+          </div>
         ) : (
           <div className="flex h-[calc(100vh-100px)] flex-col items-center justify-center">
             <div className="flex flex-col items-center justify-center">
@@ -98,7 +125,7 @@ export default function OrderConfirmedModal({
                 onClick={props.onClose}
                 className={cn(
                   "bg-secondary col-span-2 h-[40px] min-h-[40px] w-full flex-1 rounded-md text-[15px] font-normal text-[#10182880] hover:opacity-70",
-                  { "col-offset-1": true },
+                  { "col-offset-1": true }
                 )}
               >
                 {t("Close")}
@@ -115,7 +142,7 @@ export default function OrderConfirmedModal({
                           : latestOrder?.ID?.startsWith("LBPO")
                             ? "/press-release"
                             : ""
-                      }/${latestOrder?.ID}?customize=true`,
+                      }/${latestOrder?.ID}?customize=true`
                     );
                   }}
                   className="col-span-2 h-[40px] min-h-[40px] w-full flex-1 rounded-md bg-[#4BC34B] text-[15px] font-semibold text-white hover:opacity-70"
