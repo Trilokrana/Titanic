@@ -42,7 +42,7 @@ export default function CommunityMentionsOrderCustomizeModal({
   // State for per-fulfillment publication scheduling
   const [chooseDueOnArr, setChooseDueOnArr] = useState<boolean[]>([]);
   const [dateValueArr, setDateValueArr] = useState<any[]>([]);
-  const t = useTranslations("Orders");
+  const t = useTranslations("CustomizeCommunityMentionsOrder");
   const [loading, setLoading] = useState(true);
   const [initialValue, setInitialValue] = useState<DetailObject[]>([]);
   const [collapseActive, setCollapseActive] = useState("");
@@ -125,6 +125,8 @@ export default function CommunityMentionsOrderCustomizeModal({
 
       // ✅ Handle `get_order()` Response
       let processedOrders = bulkResponse.data; // Now contains full order details
+
+      console.log("Customized Orders:", processedOrders);
 
       // ✅ Notify Completion with Full Order List
       resetForm();
