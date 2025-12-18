@@ -121,7 +121,7 @@ export default function ReferralSource() {
       <FormButton
         loading={isSubmitting}
         onClick={handleSubmit}
-        className="text-14 bg-primary mt-12 flex h-[40px] w-full max-w-[360px] items-center justify-center rounded-lg font-semibold !text-white"
+        className="text-14 bg-primary mt-0 flex h-[40px] w-full max-w-[360px] items-center justify-center rounded-lg font-semibold !text-white"
       >
         {t("complete_registration")}
       </FormButton>

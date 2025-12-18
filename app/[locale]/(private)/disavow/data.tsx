@@ -10,12 +10,15 @@ import { MinusIcon, PlusIcon } from "@heroicons/react/24/outline";
 import { Spin } from "antd";
 import { useMessage } from "@/hooks/useMessage";
 import clsx from "clsx";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 
 import { useEffect, useState } from "react";
+import { Link } from "@/i18n/routing";
 
 export default function linkpakete() {
   const t = useTranslations("disavow");
+  const lang = useLocale();
+
   const { customer, cart, updateCart } = useShared();
   const message = useMessage();
 
@@ -423,15 +426,23 @@ export default function linkpakete() {
             </div>
           </div>
 
-          <Button
+          <Link
             target="_blank"
-            id="launch-chat"
-            $color="#3D50EA"
-            type="primary"
-            className="!h-[48px] w-[230px] !px-[18px] !rounded-[8px] text-14 !font-semibold !shadow-none"
+            href={
+              lang === "de"
+                ? "https://calendly.com/d/cpnv-wzq-ztc/personliches-beratungsgesprach"
+                : "https://calendly.com/d/cqkv-txq-9p9/personal-consultation"
+            }
           >
-            {t("Book a Consultation!")}
-          </Button>
+            <Button
+              target="_blank"
+              $color="#3D50EA"
+              type="primary"
+              className="!h-[48px] w-[230px] !px-[18px] !rounded-[8px] text-14 !font-semibold !shadow-none"
+            >
+              {t("Book a Consultation!")}
+            </Button>
+          </Link>
         </div>
       </div>
     </>

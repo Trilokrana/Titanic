@@ -718,6 +718,9 @@ export const isProjectFavorite = (
   product: string,
   customer: ICustomer
 ) => {
+  if (product == "deavita.com") {
+    console.log(project, product, customer.PROJECT_FAVORITES);
+  }
   const foundProject = customer?.PROJECT_FAVORITES.find(
     (p) => p.PROJECT === project
   );

@@ -32,6 +32,7 @@ Axios.interceptors.response.use(
     if (error.response?.status === 401) {
       if (isBrowser) {
         const hostname = window.location.hostname || "";
+        console.log(hostname);
         if (hostname.includes("dev") || hostname.includes("localhost")) {
           // message.error("Authentication failed!");
           console.log("Authentication failed!");
@@ -40,7 +41,9 @@ Axios.interceptors.response.use(
       }
 
       const isOnSignInPage =
-        isBrowser && window.location.pathname.endsWith("/sign-in");
+        isBrowser &&
+        (window.location.pathname.endsWith("/sign-in") ||
+          window.location.pathname.endsWith("/choose-password"));
 
       if (isBrowser && !isOnSignInPage) {
         let signInPath = "/sign-in";

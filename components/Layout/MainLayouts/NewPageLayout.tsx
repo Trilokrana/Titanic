@@ -66,6 +66,8 @@ export default function NewPageLayout({
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const query = Object.fromEntries(searchParams.entries());
+  const payment = searchParams.get("payment");
+  const sessionId = searchParams.get("session_id");
 
   const {
     customer,
@@ -93,6 +95,7 @@ export default function NewPageLayout({
 
   const [superBanner, setSuperBanner] = useState(false);
   const [showFooter, setShowFooter] = useState(true);
+  const [newyearBonus, setNewYearBonus] = useState(false);
 
   const handleOrderConfirmedClose = () => {
     setOrderConfirmedModalVisible(false);
@@ -121,11 +124,8 @@ export default function NewPageLayout({
     let apiUri;
 
     if (newyear_bonus) {
-      setSavingOrder(false);
-      return;
-    }
-
-    if (is_press_release) {
+      apiUri = "/api/v2/others/credit-balance-package";
+    } else if (is_press_release) {
       apiUri = "/api/v2/press-release/create-order";
     } else if (is_disavow) {
       apiUri = "/api/v2/disavow/create-order";
@@ -199,37 +199,35 @@ export default function NewPageLayout({
   //   };
 
   useEffect(() => {
-    // Extract the "payment" and "pid" query parameters from the router object
-    const { payment, session_id } = query;
-    if (!!!customer || !!!payment) return;
+    console.log(customer, payment);
+    if (!customer || !payment) return;
 
-    // Use a switch statement to handle different payment statuses
     switch (payment) {
-      // If payment is "cancel", fetch the selected product and replace the URL without the query parameters
       case "cancel":
         message.error(`${t("PAYMENT_CANCEL")}`);
         router.replace(pathname);
-        Axios.post("/api/klaviyo/register-event", {
-          eventName: "Checkout Cancelled",
-        });
         break;
-      // If payment is "success", show the order confirmation modal and replace the URL without the query parameters
+
       case "success":
-        if (!!session_id) {
+        if (sessionId) {
+          let newyear_bonus = searchParams.get("newyear_bonus");
+          if (newyear_bonus) {
+            setNewYearBonus(true);
+          }
+
           setSavingOrder(true);
           setOrderConfirmedModalVisible(true);
         }
+
         let _pathname = pathname;
-        if (query?.is_premium_content == "true") {
+        if (searchParams.get("is_premium_content") === "true") {
           _pathname += "#CONTENT_SUBSCRIPTIONS";
         }
+
         router.replace(_pathname);
         break;
-      // For any other payment status, do nothing
-      default:
-        break;
     }
-  }, [query, customer]);
+  }, [payment, sessionId, customer]);
 
   useEffect(() => {
     if (savingOrder && orderConfirmedModalVisible) {
@@ -308,6 +306,7 @@ export default function NewPageLayout({
         <ChooseIndustryModal />
         <OrderConfirmedModal
           savingOrder={savingOrder}
+          newyearBonus={newyearBonus}
           show={orderConfirmedModalVisible}
           onClose={handleOrderConfirmedClose}
         />

@@ -75,7 +75,8 @@ export default function TransactionTable({
               "text-[#369F17]": !isNegative,
             })}
           >
-            {isNegative ? "-" : "+"} {formatNumber(Math.abs(amount), lang, true)} €
+            {isNegative ? "-" : "+"}{" "}
+            {formatNumber(Math.abs(amount), lang, true)} €
           </span>
         );
       },
@@ -126,7 +127,7 @@ export default function TransactionTable({
       <Table
         columns={columns}
         dataSource={transactions}
-        rowKey={(record) => record.ID || Math.random().toString()} // Ensure unique key
+        rowKey={(record, i) => record.ID} // Ensure unique key
         pagination={false} // Matches your previous design (no internal pagination)
         scroll={{ x: true }} // Enables horizontal scroll on small screens
         className="text-[14px]"

@@ -383,8 +383,8 @@ export default function ForumlinksOrderModal({
                                           setAiAnchorKeywordArr(arr);
                                         }}
                                         onKeyDown={(e) => {
-                                          e.preventDefault();
                                           if (e.key === "Enter") {
+                                            e.preventDefault();
                                             generateAnchor(
                                               values?.FULFILLMENTS[index]
                                                 ?.TARGET_LINK,

@@ -53,7 +53,7 @@ export default function CancelOrderModalClient({
   return (
     <Modal
       {...props}
-      okType="primary"
+      okType="danger"
       cancelButtonProps={{
         className: "bg-[#3646E7] text-white hover:!text-gray-300 border-0",
       }}
@@ -88,7 +88,8 @@ export default function CancelOrderModalClient({
               {t("Refund from order")} #{order.ID}
             </span>
             <span className="text-14 font-medium">
-              + {formatNumber(order.PRICE + order.EXTRAS_PRICE, locale, true)} €
+              + {formatNumber(+order.PRICE + +order.EXTRAS_PRICE, locale, true)}{" "}
+              €
             </span>
           </div>
           <div className="min-h-[44px] mt-[10px] flex justify-between items-center">
@@ -97,9 +98,9 @@ export default function CancelOrderModalClient({
             </span>
             <span className="text-20 font-semibold">
               {formatNumber(
-                order.PRICE + order.EXTRAS_PRICE + customer.BALANCE,
+                +order.PRICE + +order.EXTRAS_PRICE + +customer.BALANCE,
                 locale,
-                true,
+                true
               )}{" "}
               €
             </span>
@@ -109,7 +110,7 @@ export default function CancelOrderModalClient({
 
       <div className="mt-[20px] text-14 text-content">
         {t(
-          "After cancellation you can withdraw your balance at any time to your bank account!",
+          "After cancellation you can withdraw your balance at any time to your bank account!"
         )}
       </div>
     </Modal>
