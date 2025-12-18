@@ -2197,9 +2197,23 @@
     "PremiumContent": "Premium Content",
     "Disavow": "Disavow",
     "Customize order": "Customize order",
-    "ACTION_REQUIRED": "ACTION REQUIRED",
     "Content creation": "Content creation",
-    "IN_PROGRESS": "In Progress"
+    "COMPLETED": "Completed",
+    "ACTION_REQUIRED": "ACTION REQUIRED",
+    "IN_PROGRESS": "In Progress",
+
+    "Cancelled": "Cancelled",
+    "Personalization": "Personalization",
+    "Text is ready for your approval": "Text is ready for your approval",
+    "Content approval": "Content approval",
+    "Publisher: Request rejected": "Publisher: Request rejected",
+    "Publisher does not respond": "Publisher does not respond",
+    "Alternative offered": "Alternative offered",
+    "Alternative confirmed": "Alternative confirmed",
+    "Inquiry with Publisher": "Inquiry with Publisher",
+    "Publisher: no response": "Publisher: no response",
+    "Publication": "Publication",
+    "Quality control": "Quality control"
   },
   "settings": {
     "Personal information": "Personal information",

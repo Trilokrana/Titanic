@@ -7,6 +7,7 @@ import { Locale, useLocale } from "next-intl";
 import { useSearchParams } from "next/navigation";
 import Axios from "@/utils/axios";
 import { usePathname, useRouter } from "@/i18n/routing";
+import { useShared } from "@/context/SharedContext";
 
 export default function LanguageSelect() {
   const [isPending, startTransition] = React.useTransition();
@@ -14,12 +15,15 @@ export default function LanguageSelect() {
   const router = useRouter();
   const pathname = usePathname();
   const params = useSearchParams();
+  const { customer } = useShared();
 
   const handleLanguageChange = async (newLang: string) => {
-    await Axios.post("/api/settings/change-language", {
-      LANGUAGE: newLang,
-    }).catch((err) => console.error(err));
-    console.log(newLang);
+    if (customer?.ID) {
+      await Axios.post("/api/settings/change-language", {
+        LANGUAGE: newLang,
+      }).catch((err) => console.error(err));
+    }
+
     startTransition(() => {
       router.replace(
         // @ts-expect-error -- TypeScript will validate that only known `params`

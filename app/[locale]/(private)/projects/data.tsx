@@ -216,7 +216,7 @@ export default function projectspage() {
       <CreateProjectModal
         open={showCreateProjectModal}
         onCancel={() => setShowCreateProjectModal(false)}
-        onCreate={() => setLoading(true)}
+        onCreate={() => fetchProjects()}
       />
 
       <div className="bg-white rounded-lg w-full">

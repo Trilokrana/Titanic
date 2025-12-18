@@ -1,4 +1,5 @@
 "use client";
+
 import { useShared } from "@/context/SharedContext";
 import Axios from "@/utils/axios";
 import supabase from "@/utils/supabase";
@@ -9,30 +10,35 @@ export default function Logout() {
   const router = useRouter();
   const { internalUser } = useShared();
 
-  const logout = async () => {
-    if (internalUser?.ID) {
-      await Axios.post("/api/admin/audits/log/logout").catch((err) =>
-        console.log(err)
-      );
-    }
-    try {
-      Promise.all([
-        Axios.get("/api/auth/logout"),
-        // Axios.delete("/api/mfa/trust"),
-        supabase.auth.signOut(),
-        localStorage.removeItem("wishlist"),
-      ]).catch((err) => console.log(err));
-    } catch (err) {
-      console.log(err);
-    }
-    await supabase.auth.signOut();
-    localStorage.removeItem("wishlist");
-    router.replace("/sign-in");
-  };
-
   useEffect(() => {
+    const logout = async () => {
+      try {
+        // optional audit
+        if (internalUser?.ID) {
+          await Axios.post("/api/admin/audits/log/logout").catch(() => {});
+        }
+
+        // backend cookie logout
+        await Axios.get("/api/auth/logout").catch(() => {});
+
+        // supabase client logout (ONCE)
+        await supabase.auth.signOut();
+
+        Object.keys(localStorage).forEach((key) => {
+          if (key.startsWith("sb-")) {
+            localStorage.removeItem(key);
+          }
+        });
+
+        // local cleanup
+        localStorage.removeItem("wishlist");
+      } finally {
+        router.replace("/sign-in");
+      }
+    };
+
     logout();
   }, []);
 
-  return <div></div>;
+  return null;
 }

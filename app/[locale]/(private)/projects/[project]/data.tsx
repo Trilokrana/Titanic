@@ -102,8 +102,6 @@ export default function Project() {
       PROJECT: projectId,
     });
 
-    console.log({ response });
-
     if (!!response.data?.data) {
       setLinkProfiles(response.data.data);
     }

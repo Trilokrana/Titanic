@@ -623,3 +623,10 @@ iframe #video {
 .ant-table-wrapper .ant-table-thead > tr > td {
   background: transparent !important;
 }
+
+input:focus,
+textarea:focus,
+select:focus {
+  --tw-ring-color: transparent;
+  box-shadow: none !important;
+}
