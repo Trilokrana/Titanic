@@ -94,8 +94,8 @@ const NewYearBonus = () => {
       };
 
       // Send a POST request to the server to create a payment intent, extract the session ID and public key from the response
-      let { sessionId, publicKey } = (
-        await Axios.post("/api/others/create-bonus-intent", data)
+      let { sessionId, publicKey, sessionUrl } = (
+        await Axios.post("/api/v2/others/create-bonus-intent", data)
       ).data;
 
       // fire event
@@ -117,10 +117,11 @@ const NewYearBonus = () => {
       });
 
       // Load the Stripe library and create a Stripe instance
-      const stripe = await loadStripe(publicKey);
+      // const stripe = await loadStripe(publicKey);
 
       // Redirect the user to the Stripe checkout page with the session ID
-      await stripe?.redirectToCheckout({ sessionId });
+      // await stripe?.redirectToCheckout({ sessionId });
+      window.location.href = sessionUrl ?? "/";
     } catch (error) {
       console.log(error);
     } finally {
