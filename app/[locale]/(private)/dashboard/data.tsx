@@ -149,6 +149,9 @@ export default function dashboard() {
               padding: 16,
               itemHeight: 34,
             },
+            Checkbox: {
+              colorBorder: "var(--color-border-2) !important",
+            },
           },
         }}
       >

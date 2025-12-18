@@ -27,7 +27,6 @@ import {
   Space,
   Spin,
   Tabs,
-  message,
 } from "antd";
 import { cn } from "@/utils/cn";
 import moment from "moment";
@@ -36,6 +35,7 @@ import { useEffect, useState } from "react";
 import styled from "styled-components";
 import parse from "html-react-parser";
 import { CountriesFilters } from "@/data/countries";
+import { useMessage } from "@/hooks/useMessage";
 
 const StatFiltersConfigs = [
   {
@@ -219,6 +219,7 @@ interface PresetModal extends ModalProps {
 export default function PresetModal({ data, onLoad, ...props }: PresetModal) {
   const t = useTranslations("Dashboard");
   const { customer } = useShared();
+  const message = useMessage();
 
   const [tab, setTab] = useState("FILTERS");
   const [loading, setLoading] = useState(true);
@@ -322,37 +323,42 @@ export default function PresetModal({ data, onLoad, ...props }: PresetModal) {
     });
   };
 
-  const handleSavePreset = async () => {
-    if (!presetName?.length) return;
-
-    let resp = await Axios.post("/api/v2/backlinks/create-preset", {
-      name: presetName,
-      project,
-      filters,
-      priceRange,
-      statFilters,
-      selectedCols,
-      sortColumn,
-      sortOrder,
-    });
-
-    if (resp?.data?.error === null) {
-      fetchPresets();
-      message.success("Preset created successfully!");
-      setPresetName("");
-      setShowPresetOptions(false);
-      // @ts-ignore
-      props?.onCancel();
-    }
-    setSaving(false);
-  };
-
   const fetchPresets = async () => {
     let resp = await Axios.get("/api/v2/backlinks/get-presets");
     if (resp?.data?.data?.length) {
       setPresets(resp.data.data);
     }
     setLoadingPresets(false);
+  };
+
+  const handleSavePreset = async () => {
+    if (!presetName?.length) return;
+
+    try {
+      let resp = await Axios.post("/api/v2/backlinks/create-preset", {
+        name: presetName,
+        project,
+        filters,
+        priceRange,
+        statFilters,
+        selectedCols,
+        sortColumn,
+        sortOrder,
+      });
+
+      if (resp?.data?.error === null) {
+        fetchPresets();
+        message.success("Preset created successfully!");
+        setPresetName("");
+        setShowPresetOptions(false);
+        // @ts-ignore
+        props?.onCancel();
+      }
+    } catch (error: any) {
+      message.error(error.message);
+    } finally {
+      setSaving(false);
+    }
   };
 
   // ---------------------------------------------------------------------

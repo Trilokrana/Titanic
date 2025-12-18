@@ -84,17 +84,17 @@
 import { useShared } from "@/context/SharedContext";
 import Axios from "@/utils/axios";
 // 1. Import Switch from antd instead of flowbite
-import { message, Spin, Switch } from "antd";
+import { Spin, Switch } from "antd";
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
+import { useMessage } from "@/hooks/useMessage";
 
 export default function AdminConfigsPage() {
   const t = useTranslations("AdminConfigs");
   const { internalUser } = useShared();
 
   // 2. Use the hook for messages to fix the console warning
-  const [messageApi, contextHolder] = message.useMessage();
-
+  const messageApi = useMessage();
   const [loading, setLoading] = useState(true);
   const [showError, setShowError] = useState(false);
 
@@ -164,9 +164,6 @@ export default function AdminConfigsPage() {
 
   return (
     <>
-      {/* 4. Render the contextHolder for the messages to appear */}
-      {contextHolder}
-
       <div className="text-content text-22 xl:text-24 font-medium leading-[38px]">
         {t("title")}
       </div>
@@ -176,7 +173,6 @@ export default function AdminConfigsPage() {
         {loading ? (
           <Spin />
         ) : (
-          /* 5. Replaced ToggleSwitch with Antd Switch */
           <Switch
             disabled={!canManage}
             checked={showError}

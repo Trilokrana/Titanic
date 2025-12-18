@@ -2576,7 +2576,7 @@ export const Countries: ICountry[] = [
   {
     object: "country",
     country_code: "UM",
-    country_name: "U.S. Minor Outlying Islands",
+    country_name: "US Minor Outlying Islands",
     latitude: 19.2833,
     longitude: 166.6,
     vat: false,
@@ -2587,7 +2587,7 @@ export const Countries: ICountry[] = [
   {
     object: "country",
     country_code: "VI",
-    country_name: "U.S. Virgin Islands",
+    country_name: "US Virgin Islands",
     latitude: 18.3333,
     longitude: -64.8333,
     vat: false,
@@ -3311,7 +3311,7 @@ export const RegionsWiseCountryFilters = {
   vc: ["Saint Vincent and the Grenadines"],
   ve: ["Venezuela"],
   vg: ["British Virgin Islands"],
-  vi: ["U.S. Virgin Islands"],
+  vi: ["US Virgin Islands"],
   vn: ["Vietnam"],
   vu: ["Vanuatu"],
   ws: ["Samoa"],

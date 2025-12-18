@@ -1,16 +1,16 @@
 import { redirect } from "@/i18n/routing";
+import supabaseAdmin from "@/utils/supabase-admin";
 import { getLocale } from "next-intl/server";
-import { cookies } from "next/headers";
 
 export default async function PrivateLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const cookieStore = await cookies();
   const locale = await getLocale();
-  const token = cookieStore.get("access_token")?.value ?? "";
-  if (!token) {
+  const { data, error } = await supabaseAdmin.auth.getClaims();
+  // console.log(data, error);
+  if (error) {
     return redirect({ href: "/sign-in", locale: locale });
   }
   return children;

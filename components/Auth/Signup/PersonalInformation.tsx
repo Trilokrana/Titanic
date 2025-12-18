@@ -1,28 +1,28 @@
-import { PersonalInformationSchema } from "@/schema/auth"
-import { useRouter } from "@/i18n/routing"
-import { useEffect, useState } from "react"
+import { PersonalInformationSchema } from "@/schema/auth";
+import { useRouter } from "@/i18n/routing";
+import { useEffect, useState } from "react";
 
 import { cn } from "@/utils/cn";
-import FormButton from "../../Customized/FormButton"
+import FormButton from "../../Customized/FormButton";
 
-import { StarsIcon } from "@/components/Icons"
-import { Countries } from "@/data/countries"
-import Axios from "@/utils/axios"
-import { CheckCircleIcon, XCircleIcon } from "@heroicons/react/24/outline"
-import { Input, Select, Space, message } from "antd"
+import { StarsIcon } from "@/components/Icons";
+import { Countries } from "@/data/countries";
+import Axios from "@/utils/axios";
+import { CheckCircleIcon, XCircleIcon } from "@heroicons/react/24/outline";
+import { Input, Select, Space, message } from "antd";
 // import { Spinner } from "flowbite-react";
-import { ErrorMessage, Field, Form, Formik } from "formik"
-import { useTranslations } from "next-intl"
-import InputSelect from "../../Customized/InputSelect"
-import styled from "styled-components"
-const { Option } = Select
+import { ErrorMessage, Field, Form, Formik } from "formik";
+import { useTranslations } from "next-intl";
+import InputSelect from "../../Customized/InputSelect";
+import styled from "styled-components";
+const { Option } = Select;
 
 const CustomPhoneInput = styled(Input)`
   input#phone {
     border-radius: 0px 8px 8px 0px !important;
     border-color: #d1d5db !important;
   }
-  input#phone:hover {
+  input:hover {
     border-color: #6b7280 !important;
   }
   .ant-input-group-addon {
@@ -37,82 +37,82 @@ const CustomPhoneInput = styled(Input)`
   .ant-select-selection-search-input:focus {
     box-shadow: none !important;
   }
-`
+`;
 
 export default function PersonalInformation() {
-  const t = useTranslations("PersonalInformation")
-  const router = useRouter()
-  const [vatId, setVatId] = useState("")
-  const [vatIdChecking, setVatIdChecking] = useState(false)
-  const [vatIdValid, setVatIdValid] = useState(false)
+  const t = useTranslations("PersonalInformation");
+  const router = useRouter();
+  const [vatId, setVatId] = useState("");
+  const [vatIdChecking, setVatIdChecking] = useState(false);
+  const [vatIdValid, setVatIdValid] = useState(false);
 
   const SaveCustomer = async (values: any) => {
     try {
       let res = await Axios.post("/api/auth/set-information", {
-        ...values
-      })
+        ...values,
+      });
 
       if (res.data?.success) {
-        router.push("/choose-industry")
+        router.push("/choose-industry");
       } else {
-        message.error(res.data?.message || "Failed to save information")
+        message.error(res.data?.message || "Failed to save information");
       }
     } catch (error: any) {
-      message.error(error.response?.data?.message || "An error occurred")
+      message.error(error.response?.data?.message || "An error occurred");
     }
-  }
+  };
 
   const handleSubmit = async (
     { A_DDRESS, phone, dial_code, ...values }: any,
     { resetForm }: any
   ) => {
-    let formattedPhone = null
+    let formattedPhone = null;
 
     if (phone.trim().length) {
       // Remove any leading '+' or spaces from the phone number for comparison
-      let cleanedPhone = phone.replace(/^\+/, "").trim()
+      let cleanedPhone = phone.replace(/^\+/, "").trim();
 
       // Check if the entered phone number starts with the selected dial code
       if (cleanedPhone.startsWith(dial_code.replace("+", ""))) {
         // Remove the duplicate country code
-        cleanedPhone = cleanedPhone.substring(dial_code.length - 1).trim()
+        cleanedPhone = cleanedPhone.substring(dial_code.length - 1).trim();
       }
 
       // Reformat the phone number
-      formattedPhone = `${dial_code} ${cleanedPhone}`
+      formattedPhone = `${dial_code} ${cleanedPhone}`;
     }
     await SaveCustomer({
       ...values,
       ADDRESS: A_DDRESS,
-      PHONE: formattedPhone
-    })
-  }
+      PHONE: formattedPhone,
+    });
+  };
 
   const validateVatId = async () => {
     let res = await Axios.post("/api/general/validate-vat", {
-      VAT_ID: vatId
-    })
+      VAT_ID: vatId,
+    });
 
     if (res.data?.success) {
-      setVatIdValid(res.data?.data?.valid)
+      setVatIdValid(res.data?.data?.valid);
     }
 
-    setVatIdChecking(false)
-  }
+    setVatIdChecking(false);
+  };
 
   useEffect(() => {
     if (vatIdChecking) {
-      validateVatId()
+      validateVatId();
     }
-  }, [vatIdChecking])
+  }, [vatIdChecking]);
 
   useEffect(() => {
     if (vatId?.length >= 8 && vatId?.length <= 13 && !vatIdChecking) {
       setTimeout(() => {
-        setVatIdChecking(true)
-      }, 2000)
+        setVatIdChecking(true);
+      }, 2000);
     }
-  }, [vatId])
+  }, [vatId]);
 
   return (
     <div className="flex flex-col items-center justify-center">
@@ -137,16 +137,20 @@ export default function PersonalInformation() {
           A_DDRESS: "",
           CITY: "",
           POSTAL_CODE: "",
-          dial_code: "+49"
+          dial_code: "+49",
         }}
         validationSchema={PersonalInformationSchema}
-        onSubmit={handleSubmit}>
+        onSubmit={handleSubmit}
+      >
         {({ isSubmitting, setFieldValue, values, handleBlur, errors }) => (
           <Form>
             <div className="grid grid-cols-1 gap-x-6 gap-y-5 md:grid-cols-2">
               <div>
                 <div className="mb-1.5 block">
-                  <label htmlFor="FNAME" className="text-14 font-semibold text-gray-700">
+                  <label
+                    htmlFor="FNAME"
+                    className="text-14 font-semibold text-gray-700"
+                  >
                     {t("First name")}*
                   </label>
                 </div>
@@ -158,7 +162,9 @@ export default function PersonalInformation() {
                   className="text-14 w-[315px] h-[40px] rounded-lg border-gray-300 pl-4 shadow-none focus:border-gray-500"
                 />
                 <ErrorMessage
-                  render={(m) => <div className="text-14 p-1 text-red-500">{t(m)}</div>}
+                  render={(m) => (
+                    <div className="text-14 p-1 text-red-500">{t(m)}</div>
+                  )}
                   name="FNAME"
                   component="div"
                   className="text-14 p-1 text-red-500"
@@ -167,7 +173,10 @@ export default function PersonalInformation() {
 
               <div>
                 <div className="mb-1.5 block">
-                  <label htmlFor="LNAME" className="text-14 font-semibold text-gray-700">
+                  <label
+                    htmlFor="LNAME"
+                    className="text-14 font-semibold text-gray-700"
+                  >
                     {t("Last name")}*
                   </label>
                 </div>
@@ -179,7 +188,9 @@ export default function PersonalInformation() {
                   className="text-14 w-[315px] h-[40px] rounded-lg border-gray-300 pl-4 shadow-none focus:border-gray-500"
                 />
                 <ErrorMessage
-                  render={(m) => <div className="text-14 p-1 text-red-500">{t(m)}</div>}
+                  render={(m) => (
+                    <div className="text-14 p-1 text-red-500">{t(m)}</div>
+                  )}
                   name="LNAME"
                   component="div"
                   className="text-14 p-1 text-red-500"
@@ -188,7 +199,10 @@ export default function PersonalInformation() {
 
               <div>
                 <div className="mb-1.5 block">
-                  <label htmlFor="COMPANY" className="text-14 font-semibold text-gray-700">
+                  <label
+                    htmlFor="COMPANY"
+                    className="text-14 font-semibold text-gray-700"
+                  >
                     {t("Company")}*
                   </label>
                 </div>
@@ -200,7 +214,9 @@ export default function PersonalInformation() {
                   className="text-14 w-[315px] h-[40px] rounded-lg border-gray-300 pl-4 shadow-none focus:border-gray-500"
                 />
                 <ErrorMessage
-                  render={(m) => <div className="text-14 p-1 text-red-500">{t(m)}</div>}
+                  render={(m) => (
+                    <div className="text-14 p-1 text-red-500">{t(m)}</div>
+                  )}
                   name="COMPANY"
                   component="div"
                   className="text-14 p-1 text-red-500"
@@ -209,7 +225,10 @@ export default function PersonalInformation() {
 
               <div>
                 <div className="mb-1.5 block">
-                  <label htmlFor="COUNTRY" className="text-14 font-semibold text-gray-700">
+                  <label
+                    htmlFor="COUNTRY"
+                    className="text-14 font-semibold text-gray-700"
+                  >
                     {t("Country")}*
                   </label>
                 </div>
@@ -220,7 +239,7 @@ export default function PersonalInformation() {
                   filterOption={(input: string, option: any) => {
                     return (option?.value ? `${t(option?.value)}` : "")
                       .toLowerCase()
-                      .includes(input.toLowerCase())
+                      .includes(input.toLowerCase());
                   }}
                   as={InputSelect}
                   id="COUNTRY"
@@ -229,12 +248,15 @@ export default function PersonalInformation() {
                   placeholder={t("Country")}
                   className="text-14 w-[315px] h-[40px] rounded-lg border-gray-300 pl-4 shadow-none focus:border-gray-500"
                   onChange={(val: any) => {
-                    setFieldValue("COUNTRY", val)
-                    const countryObj = Countries.find((c) => c.country_name === val)
+                    setFieldValue("COUNTRY", val);
+                    const countryObj = Countries.find(
+                      (c) => c.country_name === val
+                    );
                     if (countryObj?.dial_code) {
-                      setFieldValue("dial_code", countryObj.dial_code)
+                      setFieldValue("dial_code", countryObj.dial_code);
                     }
-                  }}>
+                  }}
+                >
                   <Select.Option value="">{t("Choose country")}</Select.Option>
                   {Countries.map((c, i) => (
                     <Select.Option key={i} value={c.country_name}>
@@ -243,7 +265,9 @@ export default function PersonalInformation() {
                   ))}
                 </Field>
                 <ErrorMessage
-                  render={(m) => <div className="text-14 p-1 text-red-500">{t(m)}</div>}
+                  render={(m) => (
+                    <div className="text-14 p-1 text-red-500">{t(m)}</div>
+                  )}
                   name="COUNTRY"
                   component="div"
                   className="text-14 p-1 text-red-500"
@@ -252,7 +276,10 @@ export default function PersonalInformation() {
 
               <div>
                 <div className="mb-1.5 block">
-                  <label htmlFor="phone" className="text-14 font-semibold text-gray-700">
+                  <label
+                    htmlFor="phone"
+                    className="text-14 font-semibold text-gray-700"
+                  >
                     {t("Phone")}*
                   </label>
                 </div>
@@ -264,9 +291,8 @@ export default function PersonalInformation() {
                   autoComplete="tel"
                   placeholder={t("Phone")}
                   onChange={(e: any) => {
-                    setFieldValue("phone", e.target.value)
+                    setFieldValue("phone", e.target.value);
                   }}
-    
                   addonBefore={
                     <Select
                       showSearch
@@ -274,8 +300,9 @@ export default function PersonalInformation() {
                       id="dial_code"
                       className="w-[80px] "
                       onChange={(val: any) => {
-                        setFieldValue("dial_code", val)
-                      }}>
+                        setFieldValue("dial_code", val);
+                      }}
+                    >
                       {Countries.map(
                         (c, i) =>
                           c.dial_code && (
@@ -289,7 +316,9 @@ export default function PersonalInformation() {
                 />
 
                 <ErrorMessage
-                  render={(m) => <div className="text-14 p-1 text-red-500">{t(m)}</div>}
+                  render={(m) => (
+                    <div className="text-14 p-1 text-red-500">{t(m)}</div>
+                  )}
                   name="phone"
                   component="div"
                   className="text-14 p-1 text-red-500"
@@ -298,7 +327,10 @@ export default function PersonalInformation() {
 
               <div className="relative">
                 <div className="mb-1.5 block">
-                  <label htmlFor="VAT_ID" className="text-14 font-semibold text-gray-700">
+                  <label
+                    htmlFor="VAT_ID"
+                    className="text-14 font-semibold text-gray-700"
+                  >
                     {t("VAT ID")}
                   </label>
                 </div>
@@ -307,9 +339,10 @@ export default function PersonalInformation() {
                   className={cn(
                     "text-14 flex w-[315px] items-center justify-between rounded-lg border border-gray-300 pr-3 pl-4 shadow-none focus:border-gray-500",
                     {
-                      "opacity-70": vatIdChecking
+                      "opacity-70": vatIdChecking,
                     }
-                  )}>
+                  )}
+                >
                   <Field
                     id="VAT_ID"
                     type="text"
@@ -318,8 +351,8 @@ export default function PersonalInformation() {
                     placeholder={t("VAT ID")}
                     disabled={vatIdChecking}
                     onBlur={(e: any) => {
-                      handleBlur(e)
-                      validateVatId()
+                      handleBlur(e);
+                      validateVatId();
                     }}
                     className={
                       "text-14  h-[40px] border-none border-transparent pl-0 shadow-none focus:border-none focus:border-transparent focus:ring-0"
@@ -327,8 +360,8 @@ export default function PersonalInformation() {
                     onChange={(e: any) => {
                       // if (e.target.value?.trim()?.length > 11) return;
 
-                      setFieldValue("VAT_ID", e.target.value?.trim())
-                      setVatId(e.target.value?.trim())
+                      setFieldValue("VAT_ID", e.target.value?.trim());
+                      setVatId(e.target.value?.trim());
                     }}
                   />
                   <div className="">
@@ -347,21 +380,29 @@ export default function PersonalInformation() {
                 </div>
 
                 <ErrorMessage
-                  render={(m) => <div className="text-14 p-1 text-red-500">{t(m)}</div>}
+                  render={(m) => (
+                    <div className="text-14 p-1 text-red-500">{t(m)}</div>
+                  )}
                   name="VAT_ID"
                   component="div"
                   className="text-14 p-1 text-red-500"
                 />
-                {vatId?.length >= 8 && vatId?.length <= 13 && !vatIdChecking && !vatIdValid && (
-                  <div className="text-14 p-1 text-red-500">
-                    {t("Please enter a valid VAT Address")}
-                  </div>
-                )}
+                {vatId?.length >= 8 &&
+                  vatId?.length <= 13 &&
+                  !vatIdChecking &&
+                  !vatIdValid && (
+                    <div className="text-14 p-1 text-red-500">
+                      {t("Please enter a valid VAT Address")}
+                    </div>
+                  )}
               </div>
 
               <div>
                 <div className="mb-1.5 block">
-                  <label htmlFor="A_DDRESS" className="text-14 font-semibold text-gray-700">
+                  <label
+                    htmlFor="A_DDRESS"
+                    className="text-14 font-semibold text-gray-700"
+                  >
                     {t("Street and number")}
                   </label>
                 </div>
@@ -373,7 +414,9 @@ export default function PersonalInformation() {
                   className="text-14 w-[315px] h-[40px] rounded-lg border-gray-300 pl-4 shadow-none focus:border-gray-500"
                 />
                 <ErrorMessage
-                  render={(m) => <div className="text-14 p-1 text-red-500">{t(m)}</div>}
+                  render={(m) => (
+                    <div className="text-14 p-1 text-red-500">{t(m)}</div>
+                  )}
                   name="A_DDRESS"
                   component="div"
                   className="text-14 p-1 text-red-500"
@@ -382,7 +425,10 @@ export default function PersonalInformation() {
 
               <div>
                 <div className="mb-1.5 block">
-                  <label htmlFor="CITY" className="text-14 font-semibold text-gray-700">
+                  <label
+                    htmlFor="CITY"
+                    className="text-14 font-semibold text-gray-700"
+                  >
                     {t("City")}*
                   </label>
                 </div>
@@ -394,7 +440,9 @@ export default function PersonalInformation() {
                   className="text-14 w-[315px] h-[40px] rounded-lg border-gray-300 pl-4 shadow-none focus:border-gray-500"
                 />
                 <ErrorMessage
-                  render={(m) => <div className="text-14 p-1 text-red-500">{t(m)}</div>}
+                  render={(m) => (
+                    <div className="text-14 p-1 text-red-500">{t(m)}</div>
+                  )}
                   name="CITY"
                   component="div"
                   className="text-14 p-1 text-red-500"
@@ -403,7 +451,10 @@ export default function PersonalInformation() {
 
               <div>
                 <div className="mb-1.5 block">
-                  <label htmlFor="POSTAL_CODE" className="text-14 font-semibold text-gray-700">
+                  <label
+                    htmlFor="POSTAL_CODE"
+                    className="text-14 font-semibold text-gray-700"
+                  >
                     {t("Postal code")}*
                   </label>
                 </div>
@@ -415,7 +466,9 @@ export default function PersonalInformation() {
                   className="text-14 w-[315px] h-[40px] rounded-lg border-gray-300 pl-4 shadow-none focus:border-gray-500"
                 />
                 <ErrorMessage
-                  render={(m) => <div className="text-14 p-1 text-red-500">{t(m)}</div>}
+                  render={(m) => (
+                    <div className="text-14 p-1 text-red-500">{t(m)}</div>
+                  )}
                   name="POSTAL_CODE"
                   component="div"
                   className="text-14 p-1 text-red-500"
@@ -429,7 +482,8 @@ export default function PersonalInformation() {
                 type="submit"
                 className={cn(
                   "text-14 bg-primary mt-8 flex h-[40px] w-[315px] items-center justify-center rounded-lg font-semibold text-white"
-                )}>
+                )}
+              >
                 {t("Continue")}
               </FormButton>
             </div>
@@ -437,5 +491,5 @@ export default function PersonalInformation() {
         )}
       </Formik>
     </div>
-  )
+  );
 }

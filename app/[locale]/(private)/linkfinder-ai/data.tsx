@@ -589,7 +589,7 @@ export default function LinkfinderAi() {
                         $darkMode={themeKey === "dark"}
                         key={i}
                         className={clsx(
-                          "relative py-[24px] dark:hover:bg-[#FFFFFF1A] w-[100px] rounded-[8px] flex flex-col items-center gap-[8px] cursor-pointer"
+                          "relative py-[24px] group dark:hover:bg-[#FFFFFF1A] w-[100px] rounded-[8px] flex flex-col items-center gap-[8px] cursor-pointer"
                         )}
                         onMouseEnter={() => handleMouseEnter(i)}
                         onMouseLeave={handleMouseLeave}
@@ -614,11 +614,7 @@ export default function LinkfinderAi() {
                             <XMarkIcon className="!h-[14px] !w-[14px] stroke-content " />
                           }
                           className={clsx(
-                            "!h-[20px] !w-[20px] !min-w-[20px] !border-0 !absolute top-[6px] right-[6px] !bg-none rounded-full p-1 opacity-0 transition-all",
-                            {
-                              "!opacity-80 hover:!opacity-100":
-                                hoveredProjectIndex === i && showDeleteIcon,
-                            }
+                            "!h-[20px] opacity-0 group-hover:!opacity-100 !w-[20px] !min-w-[20px] !border-0 !absolute top-[6px] right-[6px] !bg-none rounded-full p-1 opacity-0 transition-all"
                           )}
                         />
                       </StyledDiv>

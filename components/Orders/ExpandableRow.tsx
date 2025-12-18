@@ -21,6 +21,7 @@ import { TableBody, TableCell } from "./OrdersTable.style";
 import Button from "../Customized/Button";
 import AdminPrCustomizeModal from "../Modals/OrderFlow/AdminPrCustomizeModal";
 import { useState } from "react";
+import { useMessage } from "@/hooks/useMessage";
 
 interface ExpandableRowProps {
   index: number;
@@ -46,10 +47,12 @@ export default function ExpandableRow({
   const [showAdminPrCustomizeModal, setShowAdminPrCustomizeModal] =
     useState(false);
 
+  const messageApi = useMessage();
+
   const handleCopy = (content: string) => () => {
     try {
       copy(content);
-      message.success(`${t("COPIED")}`);
+      messageApi.success(`${t("COPIED")}`);
     } catch (error) {
       console.log(error);
     }
@@ -109,7 +112,9 @@ export default function ExpandableRow({
             </Tooltip>
           </div>
           <div className="px-3 flex flex-1 items-center justify-between">
-            <div className="font-normal">{order.ANCHOR_TEXT}</div>
+            <div className="font-normal">
+              {truncate(order.ANCHOR_TEXT, isAdmin ? 45 : 25)}
+            </div>
 
             <button onClick={handleCopy(order.ANCHOR_TEXT)}>
               <CopyIcon />
@@ -329,7 +334,7 @@ export default function ExpandableRow({
                   ? `/admin/products?search=${order.PRODUCT}`
                   : `/contentlinks?search=${order.PRODUCT}`
               }
-              className="flex items-center"
+              className="flex items-center "
             >
               <ExportIcon
                 stroke="#475467"
