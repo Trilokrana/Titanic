@@ -93,7 +93,7 @@ export default function UpdateInternalUserModal({
     try {
       setResettingMFA(true);
       const res = await Axios.post("/api/super-admin/reset-internal-mfa", {
-        USER_ID: user?.UUID,
+        USER_ID: user?.ID,
       });
       if (res.data?.error) throw new Error(res.data.error);
       message.success("MFA reset successfully!");
