@@ -34,15 +34,7 @@ import {
 } from "@/utils/functions";
 import supabase from "@/utils/supabase";
 import { ChevronUpIcon } from "@heroicons/react/24/outline";
-import {
-  Collapse,
-  Steps,
-  StepsProps,
-  Tabs,
-  Tooltip,
-  message,
-  Spin,
-} from "antd";
+import { Collapse, Steps, StepsProps, Tabs, Tooltip, Spin } from "antd";
 import clsx from "clsx";
 import copy from "copy-to-clipboard";
 import { ErrorMessage, Field, Form, Formik } from "formik";
@@ -54,6 +46,7 @@ import { useEffect, useState } from "react";
 import styled from "styled-components";
 import { useRouter } from "@/i18n/routing";
 import CommunityMentionsOrderCustomizeModal from "@/components/Modals/OrderFlow/CommunityMentionsOrderCustomizeModal";
+import { useMessage } from "@/hooks/useMessage";
 
 const isDateAfterApril11_2024 = (dateStr: string): boolean =>
   moment(dateStr).isAfter(moment("2024-04-11 23:59:59"));
@@ -175,6 +168,7 @@ const CustomSteps = styled(Steps)`
 `;
 
 export default function OrderDetailsPage() {
+  const message = useMessage();
   const t = useTranslations("Orders");
   const lang = useLocale();
 
@@ -1142,7 +1136,7 @@ const CopyContentBox = ({
   large?: boolean;
 }) => {
   const t = useTranslations("Orders");
-
+  const message = useMessage();
   return (
     <div
       className={clsx(

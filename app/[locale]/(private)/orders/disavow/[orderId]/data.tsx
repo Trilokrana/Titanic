@@ -20,7 +20,7 @@ import {
   truncate,
 } from "@/utils/functions";
 import { DownloadOutlined } from "@ant-design/icons";
-import { Steps, StepsProps, Tabs, Tooltip, message } from "antd";
+import { Steps, StepsProps, Tabs, Tooltip } from "antd";
 import clsx from "clsx";
 import copy from "copy-to-clipboard";
 import { Spin } from "antd";
@@ -32,7 +32,8 @@ import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import styled from "styled-components";
 import { useRouter } from "@/i18n/routing";
-
+import { useMessage } from "@/hooks/useMessage";
+import { message } from "antd";
 const CustomTabs = styled(Tabs)`
   & .ant-tabs-tab {
     font-size: 14px !important;
@@ -470,7 +471,7 @@ const CopyContentBox = ({
   large?: boolean;
 }) => {
   const t = useTranslations("Orders");
-
+  const message = useMessage();
   return (
     <div
       className={clsx(

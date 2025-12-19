@@ -10,7 +10,7 @@ import {
 import { IOrder } from "@/types/order";
 import { formatNumber, getProductName, truncate } from "@/utils/functions";
 import { ChevronRightIcon } from "@heroicons/react/20/solid";
-import { Progress, message, Tooltip as AntTooltip } from "antd";
+import { Progress, Tooltip as AntTooltip } from "antd";
 import clsx from "clsx";
 import copy from "copy-to-clipboard";
 import { Table, Tooltip } from "flowbite-react";
@@ -19,6 +19,7 @@ import { useTranslations, useLocale } from "next-intl";
 import Link from "next/link";
 import { TableBody, TableCell } from "./OrdersTable.style";
 import Show from "../Others/Show";
+import { useMessage } from "@/hooks/useMessage";
 
 interface PackageRowProps {
   index: number;
@@ -37,7 +38,7 @@ export default function PackageRow({
 }: PackageRowProps) {
   const t = useTranslations("AdminOrders");
   const lang = useLocale();
-
+  const message = useMessage();
   const handleCopy = (content: string) => () => {
     copy(content);
     message.success(`${t("COPIED")}`);

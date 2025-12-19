@@ -715,6 +715,7 @@
     "Bolivia": "Bolivien",
     "Senegal": "Senegal",
     "Uruguay": "Uruguay",
+    "COPIED": "In die Zwischenablage kopiert!",
     "Zambia": "Sambia",
     "Sri Lanka": "Sri Lanka",
     "Belarus": "Weißrussland",
@@ -4687,6 +4688,7 @@
   },
   "CustomizePressReleaseOrder": {
     "title": "Buchung personalisieren",
+    "Ungültige URL": "Ungültige URL",
     "information": "Informationen",
     "companyDetails": "Unternehmen",
     "pressContact": "Presse Kontakt",
@@ -4748,7 +4750,9 @@
     "Company Description": "Unternehmensbeschreibung",
     "First Name": "Vorname",
     "Last Name": "Nachname",
-    "Postal Code": "Postleitzahl"
+    "Postal Code": "Postleitzahl",
+    "Please enter a valid email!": "Bitte geben Sie eine gültige E-Mail-Adresse ein!",
+    "Company Details": "Unternehmensdetails"
   },
   "CustomizeCommunityMentionsOrder": {
     "Customize Order": "Buchung personalisieren",

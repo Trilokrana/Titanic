@@ -20,7 +20,7 @@ import {
   truncate,
 } from "@/utils/functions";
 import { ChevronUpIcon } from "@heroicons/react/24/outline";
-import { Collapse, Modal, Tabs, message } from "antd";
+import { Collapse, Modal, Tabs } from "antd";
 import clsx from "clsx";
 import copy from "copy-to-clipboard";
 import { Spin } from "antd";
@@ -29,6 +29,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import styled from "styled-components";
+import { useMessage } from "@/hooks/useMessage";
 
 const CustomTabs = styled(Tabs)`
   & .ant-tabs-tab {
@@ -93,7 +94,7 @@ export default function OrderDetailsPage() {
   const t = useTranslations("Orders");
   const lang = useLocale();
   const { get } = useSearchParams();
-
+  const message = useMessage();
   const [subscription, setSubscription] = useState<IContentSubscription>(
     {} as IContentSubscription
   );
@@ -340,7 +341,7 @@ const CopyContentBox = ({
   large?: boolean;
 }) => {
   const t = useTranslations("global");
-
+  const message = useMessage();
   return (
     <div
       className={clsx(

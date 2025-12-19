@@ -534,6 +534,7 @@
     "Need Help?": "Need Help?",
     "Favorites Filter": "Favorites Filter",
     "Reset all filters": "Reset all filters",
+    "COPIED": "Copied to clipboard!",
     "Project": "Project",
     "Categories": "Categories",
     "Explicit Topics": "Explicit Topics",
@@ -4672,7 +4673,9 @@
     "Company Description": "Company Description",
     "First Name": "First Name",
     "Last Name": "Last Name",
-    "Postal Code": "Postal Code"
+    "Postal Code": "Postal Code",
+    "Please enter a valid email!": "Please enter a valid email!",
+    "Ungültige URL": "Invalid URL"
   },
 
   "CustomizeCommunityMentionsOrder": {
