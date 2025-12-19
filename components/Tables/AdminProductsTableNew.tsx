@@ -495,14 +495,14 @@ const AdminProductsTableNew: React.FC<AdminProductsTableNewProps> = ({
                   </td>
                   <td className="px-3 py-4 whitespace-nowrap text-[13px] flex gap-2">
                     <Link
-                      href={`/admin/products/${item.DOMAIN}`}
+                      href={`/admin/products/${encodeURIComponent(item.DOMAIN)}`}
                       onClick={(e) => e.stopPropagation()}
                     >
                       <Button icon={<ArrowRightIcon className="w-4 h-4" />} />
                     </Link>
                     <IUProtected permissions={["PRODUCTS-ALL-manage"]}>
                       <Link
-                        href={`/admin/products/${item.DOMAIN}/edit`}
+                        href={`/admin/products/${encodeURIComponent(item.DOMAIN)}/edit`}
                         onClick={(e) => e.stopPropagation()}
                       >
                         <Button

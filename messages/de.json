@@ -89,6 +89,7 @@
   },
   "Register": {
     "Register": "Registrieren",
+    "A user with this email address has already been registered!": "Es wurde bereits ein Benutzer mit dieser E-Mail-Adresse registriert!",
     "Create your account with Linkbroker now": "Erstelle jetzt deinen kostenlosen Account!",
     "This field is mandatory": "Dieses Feld ist ein Pflichtfeld",
     "Please enter a valid email": "Bitte geben Sie eine gültige E-Mail-Adresse ein",

@@ -51,8 +51,8 @@ type ITabData = {
 export default function AdminBatchDetailsPage() {
   const t = useTranslations("AdminBatchDetails");
   const router = useRouter();
-  const params = useParams();
-  const batchId = (params as any)?.batchId as string | undefined;
+  const { batchId: encodedBatchId } = useParams<{ batchId: string }>();
+  const batchId = decodeURIComponent(encodedBatchId as string);
 
   const [batch, setBatch] = useState<IBatch>({} as IBatch);
   const [loading, setLoading] = useState(true);

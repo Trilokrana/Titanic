@@ -328,7 +328,7 @@ export default function DeliverOrderModal({
                       </Tooltip>
                     </label>
                     <Link
-                      href={`/admin/products/${order?.PRODUCT}`}
+                      href={`/admin/products/${encodeURIComponent(order?.PRODUCT || "")}`}
                       target="_blank"
                     >
                       <span className="text-sm text-blue-600">
@@ -675,7 +675,7 @@ export default function DeliverOrderModal({
 
                   <div className="flex justify-center">
                     <Link
-                      href={`/admin/products/${order?.PRODUCT}/edit`}
+                      href={`/admin/products/${encodeURIComponent(order?.PRODUCT || "")}/edit`}
                       target="_blank"
                     >
                       <button type="button" className="text-sm text-blue-600">
