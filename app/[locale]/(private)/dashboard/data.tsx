@@ -27,10 +27,12 @@ import {
   ExportIcon2,
   PlusCircleIcon,
   PrimeIcon,
+  TrendUpIcon,
 } from "@/components/Icons";
 import Image from "next/image";
 import BlackWeekBanner from "@/components/Others/BlackWeekBanner";
 import NewYearBonus from "@/components/Others/NewYearBonus";
+import ProjectTabs from "./ProjectTabs";
 const inter = Inter({ subsets: ["latin"] });
 
 const HeadingText = styled.div`
@@ -298,7 +300,41 @@ export default function dashboard() {
 
           {/* Project */}
           <div className="col-span-12 grid grid-cols-2 gap-8">
-            <div className="p-8 rounded-[20px] bg-white"></div>
+            {/* Projects */}
+            <div className="p-8 rounded-[20px] bg-white space-y-8">
+              <div className="flex justify-between items-center">
+                <div className="font-medium text-[24px] leading-[100%]">
+                  <div className="relative">
+                    <span className="mr-0.5">{"Projects"}</span>
+                  </div>
+                </div>
+
+                <div className="flex gap-2">
+                  <Button
+                    type="primary"
+                    shape="round"
+                    $color="#F5F8FA"
+                    className="h-[42px]! flex items-center justify-center z-1 text-[#2B456B]"
+                  >
+                    <div className="flex gap-1 items-center">
+                      <TrendUpIcon />
+                      <span className="text-[16px] font-medium">
+                        {" "}
+                        Detailed Analytics
+                      </span>
+                    </div>
+                  </Button>
+                  <Button
+                    type="primary"
+                    shape="circle"
+                    $color="#F5F8FA"
+                    className="w-[42px]! h-[42px]! flex items-center justify-center z-1"
+                    icon={<ArrowRightIcon className="w-3" />}
+                  />
+                </div>
+              </div>
+              <ProjectTabs />
+            </div>
             <div className="flex flex-col gap-8">
               {/* Linkfinder */}
               <div className="p-8 rounded-[20px] bg-[#0C111D] h-[324px] relative">
