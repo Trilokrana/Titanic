@@ -1,25 +1,30 @@
 "use client";
-import InputSelect from "@/components/Customized/InputSelect";
+import Button from "@/components/Customized/Button";
 import { UserIcon2 } from "@/components/Icons";
 import { useShared } from "@/context/SharedContext";
-import { TwoFactorAuthSchema } from "@/schema/auth";
-import supabase from "@/utils/supabase";
-import { Checkbox, Input, Modal, QRCode, Select, Tooltip } from "antd";
-import { useMessage } from "@/hooks/useMessage";
-import { cn } from "@/utils/cn";
-import { ErrorMessage, Field, Form, Formik } from "formik";
-import { useTranslations } from "next-intl";
-import { useRouter } from "@/i18n/routing";
-import FormButton from "../../Customized/FormButton";
-import { useEffect, useState } from "react";
-import Button from "@/components/Customized/Button";
-import moment from "moment";
 import { getFirstAccessiblePage } from "@/hooks/admin-sidebar";
+import { useMessage } from "@/hooks/useMessage";
+import { useRouter } from "@/i18n/routing";
+import { TwoFactorAuthSchema } from "@/schema/auth";
 import Axios from "@/utils/axios";
-import {
-  ExclamationCircleIcon,
-  InformationCircleIcon,
-} from "@heroicons/react/24/outline";
+import { cn } from "@/utils/cn";
+import supabase from "@/utils/supabase";
+import { InformationCircleIcon } from "@heroicons/react/24/outline";
+import { Checkbox, Input, QRCode, Tooltip } from "antd";
+import { ErrorMessage, Field, Form, Formik } from "formik";
+import moment from "moment";
+import { useTranslations } from "next-intl";
+import { useEffect, useState } from "react";
+import styled from "styled-components";
+import FormButton from "../../Customized/FormButton";
+
+const InputOTP = styled(Input.OTP)`
+  justify-content: space-between;
+
+  & .ant-input {
+    flex: 1;
+  }
+`;
 
 export default function TwoFactorAuth() {
   const t = useTranslations("TwoFactorAuth");
@@ -124,20 +129,19 @@ export default function TwoFactorAuth() {
   }, [internalUser.MFA_ENROLLED]);
 
   useEffect(() => {
-    // if (user?.isAdmin || user?.isSuperAdmin) {
-    //   router.push("/admin/customers");
-    // } else if (user?.user_metadata?.internal_account != true) {
-    //   router.push("/dashboard");
-    // } else if (user?.user_metadata?.internal_account == true) {
-    //   verifyTrustedMfa();
-    // }
+    if (user?.isAdmin || user?.isSuperAdmin) {
+      router.push("/admin/customers");
+    } else if (user?.user_metadata?.internal_account != true) {
+      router.push("/dashboard");
+    } else if (user?.user_metadata?.internal_account == true) {
+      verifyTrustedMfa();
+    }
   }, [user]);
-  console.log({ user });
 
   if (!qrDone) {
     return (
       <div className="flex max-w-[360px] flex-col items-center justify-center">
-        <div className="bg-secondary flex h-[56px] w-[56px] items-center justify-center rounded-lg">
+        <div className="bg-[] flex h-[56px] w-[56px] items-center justify-center rounded-lg">
           <UserIcon2 className="h-[28px] w-[28px]" />
         </div>
 
@@ -208,11 +212,12 @@ export default function TwoFactorAuth() {
                 </label>
               </div>
 
-              <Input.OTP
+              <InputOTP
                 autoFocus
                 size="large"
                 className="w-full"
                 style={{ width: "100%" }}
+                rootClassName="w-full space-between"
                 formatter={(val) => (Number.isInteger(+val) ? val : "")}
                 onChange={(val) => setFieldValue("otp", val)}
               />

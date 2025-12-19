@@ -14,7 +14,7 @@ export default function TwoFactorAuthPage() {
   const lang = useLocale();
 
   return (
-    <div className="dark">
+    <div className="">
       <Link
         href={lang === "de" ? "https://linkbroker.de" : "https://linkbroker.io"}
       >
