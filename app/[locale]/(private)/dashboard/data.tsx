@@ -29,6 +29,8 @@ import {
   PrimeIcon,
 } from "@/components/Icons";
 import Image from "next/image";
+import BlackWeekBanner from "@/components/Others/BlackWeekBanner";
+import NewYearBonus from "@/components/Others/NewYearBonus";
 const inter = Inter({ subsets: ["latin"] });
 
 const HeadingText = styled.div`
@@ -163,6 +165,16 @@ export default function dashboard() {
             }}
           />
           {/* <div className="col-span-12 bg-[#151E34] rounded-[8px] p-[35px] flex items-center justify-between gap-[32px] relative overflow-hidden">
+
+          <div className="col-span-12">
+            <BlackWeekBanner />
+          </div>
+
+          <div className="col-span-12">
+            <NewYearBonus />
+          </div>
+
+          <div className="col-span-12 bg-[#151E34] rounded-[8px] p-[35px] flex items-center justify-between gap-[32px] relative overflow-hidden">
             <div>
               <HeadingText>
                 {lang === "de" ? (

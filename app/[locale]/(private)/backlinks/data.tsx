@@ -842,6 +842,7 @@ export default function Backlinks() {
                 <span className="text-[#E1FF00] font-bold">
                   {t("Can't find a match?")}{" "}
                 </span>
+                <br />
                 <span className="font-normal">
                   {t("Request tailored media for your needs!")}
                 </span>

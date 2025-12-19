@@ -6,6 +6,7 @@ import { Spin } from "antd";
 import { Link } from "@/i18n/routing";
 import { useEffect, useState } from "react";
 import styled from "styled-components";
+import axios from "axios";
 
 // @ts-ignore
 const ProjectCardWrapper = styled(Link)`
@@ -22,8 +23,10 @@ const ProjectCardWrapper = styled(Link)`
   }
   &:hover img {
     transform: scale(1.16) translateY(-10px);
-    box-shadow: rgba(0, 0, 0, 0) 0px 0px 0px 0px,
-      rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 10px 15px -3px,
+    box-shadow:
+      rgba(0, 0, 0, 0) 0px 0px 0px 0px,
+      rgba(0, 0, 0, 0) 0px 0px 0px 0px,
+      rgba(0, 0, 0, 0.1) 0px 10px 15px -3px,
       rgba(0, 0, 0, 0.1) 0px 4px 6px -4px;
   }
 `;
@@ -57,11 +60,20 @@ export default function ProjectCard({ project }: ProjectCardProps) {
   }, [generatingPreview]);
 
   useEffect(() => {
-    if (project?.THUMBNAIL?.length) {
-      setPreviewLink(project.THUMBNAIL);
-    } else if (!project?.THUMBNAIL_FETCHED) {
-      setGeneratingPreview(true);
-    }
+    const checkAndSetPreview = async () => {
+      if (project?.THUMBNAIL?.length) {
+        try {
+          await axios.head(project.THUMBNAIL);
+          setPreviewLink(project.THUMBNAIL);
+        } catch (err: any) {
+          setGeneratingPreview(true);
+        }
+      } else if (!project?.THUMBNAIL_FETCHED) {
+        setGeneratingPreview(true);
+      }
+    };
+
+    checkAndSetPreview();
   }, [project]);
 
   if (!project?.PROJECT) {

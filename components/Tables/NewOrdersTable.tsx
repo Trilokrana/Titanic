@@ -85,7 +85,7 @@ export default function NewOrdersTable({
               </TableCell>
               <TableCell>{order.ID}</TableCell>
               <TableCell>
-                {formatNumber(+order.PRICE + order.EXTRAS_PRICE, lang, true)}€
+                {formatNumber(+order.PRICE + +order.EXTRAS_PRICE, lang, true)}€
               </TableCell>
               <TableCell>{getProductName(order)}</TableCell>
               <TableCell>{order.PROJECT ?? "-"}</TableCell>
@@ -103,9 +103,9 @@ export default function NewOrdersTable({
                             order.COMMON_STATUS === "CUSTOMIZED" ||
                             (order.COMMON_STATUS === "FINISHED" &&
                               order.LAST_ORDER_ACTIVITY_TYPE !==
-                              "ORDER_COMPLETED")) &&
+                                "ORDER_COMPLETED")) &&
                           order.LAST_ORDER_ACTIVITY_STATUS !==
-                          "ACTION_REQUIRED",
+                            "ACTION_REQUIRED",
 
                         "!text-[#B54708] !border-[#FEDF89] !bg-[#FFFAEB]":
                           order.COMMON_STATUS === "PLACED" ||
@@ -113,7 +113,7 @@ export default function NewOrdersTable({
                             order.TEXT_APPROVAL_LINK?.length &&
                             !order.TEXT_APPROVED) ||
                           order.LAST_ORDER_ACTIVITY_STATUS ===
-                          "ACTION_REQUIRED",
+                            "ACTION_REQUIRED",
                         "text-content border-outline-2 bg-[#F9FAFB]":
                           order.COMMON_STATUS === "CANCELLED",
                       }
@@ -123,7 +123,7 @@ export default function NewOrdersTable({
                       ((order.TEXT_APPROVAL &&
                         order.TEXT_APPROVAL_LINK?.length &&
                         !order.TEXT_APPROVED) ||
-                        order.LAST_ORDER_ACTIVITY_STATUS === "ACTION_REQUIRED"
+                      order.LAST_ORDER_ACTIVITY_STATUS === "ACTION_REQUIRED"
                         ? "action"
                         : order.COMMON_STATUS === "FINISHED"
                           ? order.LAST_ORDER_ACTIVITY_TYPE === "ORDER_COMPLETED"

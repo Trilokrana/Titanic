@@ -17,6 +17,12 @@ const nextConfig = {
       },
       {
         protocol: "https",
+        hostname: "storage.screenshotapi.net",
+        port: "",
+        pathname: "/**", // Allow all paths from this domain
+      },
+      {
+        protocol: "https",
         hostname: "**",
         port: "",
         pathname: "/**", // Allow all paths from this domain

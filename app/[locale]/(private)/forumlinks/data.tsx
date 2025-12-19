@@ -261,9 +261,9 @@ export default function Forumlinks() {
               <div className="rounded-[20px] h-[38px] bg-[#F5F8FA] max-w-fit px-[22px] py-[7px] font-medium text-[#2B456B] text-[14px] leading-[24px]">
                 {t("FORUMLINKS_TITLE")}
               </div>
-              <div className="rounded-[20px] bg-[#2B456B] max-w-fit h-[34px] px-[18px] flex items-center font-medium text-[#fff] text-[14px]">
+              {/* <div className="rounded-[20px] bg-[#2B456B] max-w-fit h-[34px] px-[18px] flex items-center font-medium text-[#fff] text-[14px]">
                 <span className="text-[#27ff2d]">20% OFF</span>
-              </div>
+              </div> */}
             </div>
             <div className="space-y-[24px]">
               <h1 className="text-[#2B456B] font-medium text-[36px] leading-[120%] max-w-[515px]">

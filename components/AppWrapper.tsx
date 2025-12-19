@@ -57,10 +57,10 @@ function AppWrapper({ children }: { children: React.ReactNode }) {
   const fetchUser = async () => {
     try {
       const session = await supabase.auth.getSession();
-      if (!session.data.session?.user) {
-        setLoading(false);
-        return;
-      }
+      // if (!session.data.session?.user) {
+      //   setLoading(false);
+      //   return;
+      // }
 
       // --- Auth session and MFA level ---
       const aalLevel = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
@@ -91,8 +91,6 @@ function AppWrapper({ children }: { children: React.ReactNode }) {
         sourceAdded,
         customerRegistered,
       } = extractData(_customer, _internalUser, session.data?.session?.user);
-
-      console.log(isInternalAccountClientMode);
 
       if (isInternalAccountClientMode) {
         isInternalAccount = false;
@@ -138,6 +136,7 @@ function AppWrapper({ children }: { children: React.ReactNode }) {
         [
           ...routes.protected,
           ...routes.verify,
+          ...routes.recovery,
           ...routes.mfa_auth,
           ...routes.dashboard,
           ...routes.admin,
@@ -149,14 +148,16 @@ function AppWrapper({ children }: { children: React.ReactNode }) {
             return regex.test(pathname);
           }
           return pathname === route || pathname.startsWith(route + "/");
-        }) &&
-        !(
-          hasAccessTokenHash &&
-          containsAny(pathname, ["/reset-password", "/choose-password"])
-        );
+        });
 
       if (needsAuth) {
         redirectUrl = "/sign-in" + redirectFrom;
+        if (
+          containsAny(pathname, ["/reset-password", "/choose-password"]) &&
+          hasAccessTokenHash
+        ) {
+          redirectUrl = null;
+        }
       }
 
       // --- MFA enforcement for admin routes ---
@@ -685,6 +686,9 @@ function AppWrapper({ children }: { children: React.ReactNode }) {
                   Button: {
                     boxShadow: "none",
                     defaultShadow: "none",
+                  },
+                  Modal: {
+                    contentBg: "#ffffff",
                   },
                 },
               }

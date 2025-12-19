@@ -68,7 +68,7 @@ export default function TransactionsView({}: TransactionsViewProps) {
           <div className="relative">
             <div className="absolute w-full z-[2] top-0">
               <hr className="w-full absolute -top-[1px] border-outline-2" />
-              <hr className="w-full absolute top-[42px] border-outline-2" />
+              {/* <hr className="w-full absolute top-[42px] border-outline-2" /> */}
             </div>
             <div className="overflow-x-hidden w-full max-w-[1380px]">
               <TransactionTable transactions={filteredTransactions} />
