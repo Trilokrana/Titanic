@@ -153,7 +153,7 @@ export default function dashboard() {
             <NewYearBonus />
           </div>
 
-          <div className="col-span-12 bg-[#151E34] rounded-[8px] p-[35px] flex items-center justify-between gap-[32px] relative overflow-hidden">
+          {/* <div className="col-span-12 bg-[#151E34] rounded-[8px] p-[35px] flex items-center justify-between gap-[32px] relative overflow-hidden">
             <div>
               <HeadingText>
                 {lang === "de" ? (
@@ -193,14 +193,6 @@ export default function dashboard() {
             </div>
 
             <div className="flex-1 w-full h-full relative">
-              {/* <iframe
-              src="https://player.vimeo.com/video/913053460?badge=0&autopause=0&player_id=0&app_id=58479"
-              className="w-full h-full absolute z-[2] top-0 left-0"
-              frameBorder={0}
-              allow="autoplay; fullscreen; picture-in-picture"
-              allowFullScreen
-            /> */}
-
               <iframe
                 width={480}
                 height={270}
@@ -218,7 +210,7 @@ export default function dashboard() {
               alt="background"
               className="absolute -top-[80px] -right-[160px]"
             />
-          </div>
+          </div> */}
 
           <div className="col-span-12 bg-white min-h-[50px] px-[16px] py-[8px] rounded-[6px] flex items-center">
             <StyledSegmented

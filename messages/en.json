@@ -2245,6 +2245,7 @@
   "billing": {
     "Billing": "Billing",
     "Invalid email address": "Invalid email address",
+    "Please select at least one invoice to download": "Please select at least one invoice to download",
     "Invoice email": "Invoice email",
     "Save": "Save",
     "Information": "Information",
@@ -2831,6 +2832,7 @@
     "Cancelling": "Cancelling...",
     "Loading": "Loading...",
     "Report downloaded!": "Report downloaded!",
+    "Report generation failed": "Report generation failed",
     "Select the fields you want to export, arrange them in the desired order, and click Generate to create your report": "Select the fields you want to export, arrange them in the desired order, and click Generate to create your report",
     "Export as CSV": "Export as CSV",
     "Export as Excel": "Export as Excel",
