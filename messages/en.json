@@ -92,6 +92,7 @@
   },
   "Register": {
     "Register": "Register",
+    "A user with this email address has already been registered!": "A user with this email address has already been registered!",
     "Create your account with Linkbroker now": "Create your account with Linkbroker now",
     "This field is mandatory": "This field is mandatory",
     "Please enter a valid email": "Please enter a valid email",

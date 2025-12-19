@@ -14,7 +14,7 @@ export default function AdminLinkfinderSearchIdPage() {
   const [loading, setLoading] = useState(true);
   const [result, setResult] = useState<ISearchAiResult>({} as ISearchAiResult);
 
-  const searchId = params?.searchId;
+  const searchId = decodeURIComponent(params?.searchId ?? "");
 
   const fetchResult = async () => {
     if (!searchId) return;

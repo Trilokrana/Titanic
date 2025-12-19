@@ -23,7 +23,7 @@ import { useEffect, useRef, useState } from "react";
 export default function AdminPublisherDetailsPage() {
   const router = useRouter();
   const params = useParams<{ publisherId: string }>();
-  const publisherId = params.publisherId;
+  const publisherId = decodeURIComponent(params.publisherId ?? "");
 
   // pagination for domain list
   const domainListPageSize = 10;
@@ -88,7 +88,7 @@ export default function AdminPublisherDetailsPage() {
         "/api/admin/publisher-management/get-publisher-by-id",
         {
           publisherId,
-        },
+        }
       );
       setPublisherInfo(res.data.data);
     } catch (error: any) {
@@ -108,13 +108,13 @@ export default function AdminPublisherDetailsPage() {
           search: domainsSearch,
           page: domainListCurrentPageRef.current,
           pageSize: domainListPageSize,
-        },
+        }
       );
       const { data, ...rest } = res.data;
       setDomains(data);
       setDomainsMeta(rest);
       setPageCountDomainList(
-        Math.ceil(res?.data?.count / domainListPageSize) ?? 0,
+        Math.ceil(res?.data?.count / domainListPageSize) ?? 0
       );
     } catch (error: any) {
       message.error(error.message);
@@ -133,13 +133,13 @@ export default function AdminPublisherDetailsPage() {
           search: ordersSearch,
           page: orderListCurrentPageRef.current,
           pageSize: orderListPageSize,
-        },
+        }
       );
       const { data, ...rest } = res.data;
       setOrders(data);
       setOrdersMeta(rest);
       setPageCountOrderList(
-        Math.ceil(res?.data?.count / orderListPageSize) ?? 0,
+        Math.ceil(res?.data?.count / orderListPageSize) ?? 0
       );
     } catch (error: any) {
       message.error(error.message);
@@ -158,13 +158,13 @@ export default function AdminPublisherDetailsPage() {
           search: packagesSearch,
           page: packageListCurrentPageRef.current,
           pageSize: packageListPageSize,
-        },
+        }
       );
       const { data, ...rest } = res.data;
       setPackages(data);
       setPackagesMeta(rest);
       setPageCountPackageList(
-        Math.ceil(res?.data?.count / packageListPageSize) ?? 0,
+        Math.ceil(res?.data?.count / packageListPageSize) ?? 0
       );
     } catch (error: any) {
       message.error(error.message);
@@ -180,7 +180,7 @@ export default function AdminPublisherDetailsPage() {
         "/api/admin/publisher-management/get-domain-by-offerId",
         {
           publisherOfferId: editSite,
-        },
+        }
       );
       const { data } = res.data;
       setDomainInfo(data);
@@ -236,7 +236,6 @@ export default function AdminPublisherDetailsPage() {
 
   return (
     <>
-
       <div className="flex flex-col gap-6 max-w-[1600px] mx-auto">
         <div className="flex gap-5 justify-between">
           <div className="flex gap-4 text-gray-900">

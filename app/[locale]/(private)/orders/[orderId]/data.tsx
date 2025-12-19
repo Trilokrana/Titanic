@@ -179,7 +179,8 @@ export default function OrderDetailsPage() {
   const lang = useLocale();
 
   const router = useRouter();
-  const { orderId } = useParams();
+  const params = useParams<{ orderId: string }>();
+  const orderId = decodeURIComponent(params?.orderId ?? "");
   const searchParams = useSearchParams();
   const { customer } = useShared();
 
