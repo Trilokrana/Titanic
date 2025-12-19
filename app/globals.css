@@ -630,3 +630,12 @@ select:focus {
   --tw-ring-color: transparent;
   box-shadow: none !important;
 }
+
+/* temporary */
+.ant-otp {
+  justify-content: space-between;
+}
+.ant-otp .ant-otp-input-wrapper {
+  flex: 1;
+  max-width: 45px;
+}
