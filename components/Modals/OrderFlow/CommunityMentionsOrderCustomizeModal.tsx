@@ -497,7 +497,7 @@ export default function CommunityMentionsOrderCustomizeModal({
                                               !chooseDueOnArr[index],
                                           }
                                         )}
-                                        containerClassName="relative w-full text-gray-700 picker-container"
+                                        containerClassName="relative w-[300px] text-gray-700 picker-container"
                                         toggleIcon={() => <></>}
                                         minDate={new Date()}
                                       />
