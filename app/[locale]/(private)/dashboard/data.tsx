@@ -26,6 +26,7 @@ import {
   ExportIcon,
   ExportIcon2,
   PlusCircleIcon,
+  PrimeIcon,
 } from "@/components/Icons";
 import Image from "next/image";
 const inter = Inter({ subsets: ["latin"] });
@@ -347,7 +348,34 @@ export default function dashboard() {
                     <div className="font-medium text-[24px] leading-[100%]">
                       Backlinks
                     </div>
-                    <ArrowRightIcon className="w-3" />
+                    <Button
+                      type="primary"
+                      shape="circle"
+                      size="small"
+                      $color="#F5F8FA"
+                      icon={
+                        <ArrowRightIcon className="w-5 stroke-[#2B456B]!" />
+                      }
+                    />
+                  </div>
+                  <div className="mt-6 space-y-3 space-x-3 flex flex-wrap">
+                    {[
+                      "Gesamtes Portfolio",
+                      <PrimeIcon className="h-[17px] w-[50px]" />,
+                      "Deals",
+                      "New",
+                      "Special Topics",
+                      "Nofollow",
+                    ].map((item, index) => (
+                      <div
+                        className="py-[5px] px-3 flex gap-[3px] bg-[#F5F8FA] rounded-[30px] max-w-min max-h-[34px]"
+                        key={index}
+                      >
+                        <div className="text-[#2B456B] text-[12px] leading-6 font-medium whitespace-nowrap flex items-center">
+                          {item}
+                        </div>
+                      </div>
+                    ))}
                   </div>
                 </div>
                 {/* Deals */}
@@ -356,18 +384,31 @@ export default function dashboard() {
                     <div className="font-medium text-[24px] leading-[100%]">
                       Deals
                     </div>
-                    <ChevronDownIcon className="w-5" />
+                    <Button
+                      type="primary"
+                      shape="circle"
+                      size="small"
+                      $color="#F5F8FA"
+                      icon={
+                        <ChevronDownIcon className="w-5 stroke-[#2B456B]!" />
+                      }
+                    />
                   </div>
-                  <div className="mt-6 space-y-3">
-                    {[0, 1, 2, 3].map((_, index) => (
+                  <div className="mt-6 space-y-3 space-x-3 flex flex-wrap">
+                    {[
+                      "rhein-lahn-info.de",
+                      "arzttermine.de",
+                      "justeo.fr",
+                      "moneycab.com",
+                    ].map((item, index) => (
                       <div
-                        className="py-[9px] px-[18px] flex gap-2.5 bg-[#F5F8FA] rounded-[30px] max-w-min"
+                        className="py-[5px] px-3 flex gap-[3px] bg-[#F5F8FA] rounded-[30px] max-w-min max-h-[34px]"
                         key={index}
                       >
-                        <div className="text-[#2B456B] text-[16px] leading-6 whitespace-nowrap">
-                          rhein-lahn-info.de
+                        <div className="text-[#2B456B] text-[12px] leading-6 font-medium whitespace-nowrap">
+                          {item}
                         </div>
-                        <div className="text-[#079455] whitespace-nowrap">
+                        <div className="text-[#079455] text-[12px] leading-6 font-normal whitespace-nowrap">
                           -15%
                         </div>
                       </div>
