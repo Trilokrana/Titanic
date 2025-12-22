@@ -19,16 +19,18 @@ import {
   HourglassOutlined,
   SyncOutlined,
 } from "@ant-design/icons";
-import { Modal, message } from "antd";
+import { App } from "antd";
 import { Spinner } from "flowbite-react";
 import moment from "moment";
 import { Link } from "@/i18n/routing";
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
+import { useMessage } from "@/hooks/useMessage";
 
 export default function AdminBatchesPage() {
   const t = useTranslations("AdminBatches");
-
+  const { modal } = App.useApp();
+  const message = useMessage();
   const [importModalVisible, setImportModalVisible] = useState(false);
   const [trafficModalVisible, setTrafficModalVisible] = useState(false);
 
@@ -52,7 +54,7 @@ export default function AdminBatchesPage() {
     e?.preventDefault();
     e?.stopPropagation();
 
-    Modal.confirm({
+    modal.confirm({
       title: t("confirmDeleteTitle"),
       content: t("confirmDeleteContent", {
         title: batch.TITLE?.length ? `(${batch.TITLE})` : "",
@@ -61,7 +63,7 @@ export default function AdminBatchesPage() {
       okText: t("delete"),
       onOk: async () => {
         await Axios.post(
-          "/api/admin/portfolio/batches/delete-batche",
+          "/api/admin/portfolio/batches/delete-batch",
           batch
         ).then((res) => {
           if (res.data?.success) {
@@ -143,98 +145,87 @@ export default function AdminBatchesPage() {
           {!loading ? (
             <div className="grid lg:grid-cols-3 xxl:grid-cols-5 gap-6">
               {batches.map((batch, index) => (
-                <Link key={index} href={`/admin/batches/${batch.ID}`}>
-                  <div className="bg-[#F9FAFB] border-[#EAECF0] border rounded-xl text-black">
-                    <div className="p-4 border-[#EAECF0] border-b gap-[20px] flex justify-between items-center">
-                      <div className="flex gap-4  items-center">
-                        <div className="rounded-full bg-[#F2F4F7] flex items-center justify-center h-[40px] min-w-[40px] w-[40px]">
-                          {batch.PROCESSED !== batch.TOTAL_SITES ? (
-                            <HourglassOutlined className="w-[16px] text-blue-800 animate-spin" />
-                          ) : batch.TOTAL_SITES === batch.PUBLISHED ? (
-                            <CheckMarkIcon className="w-[16px]" />
-                          ) : (
-                            <AlertCircleIcon className="w-[16px]" />
-                          )}
+                <div className="bg-[#F9FAFB] border-[#EAECF0] border rounded-xl text-black">
+                  <Link key={index} href={`/admin/batches/${batch.ID}`}>
+                    <div className="g-[#F9FAFB] border-[#EAECF0] border rounded-xl text-black">
+                      <div className="p-4 border-[#EAECF0] border-b gap-[20px] flex justify-between items-center">
+                        <div className="flex gap-4  items-center">
+                          <div className="rounded-full bg-[#F2F4F7] flex items-center justify-center h-[40px] min-w-[40px] w-[40px]">
+                            {batch.PROCESSED !== batch.TOTAL_SITES ? (
+                              <HourglassOutlined className="w-[16px] text-blue-800 animate-spin" />
+                            ) : batch.TOTAL_SITES === batch.PUBLISHED ? (
+                              <CheckMarkIcon className="w-[16px]" />
+                            ) : (
+                              <AlertCircleIcon className="w-[16px]" />
+                            )}
+                          </div>
+                          <div className="text-16 font-medium leading-[28px]">
+                            {moment(batch.CREATED_AT).format("DD.MM.YYYY")}
+                          </div>
                         </div>
-                        <div className="text-16 font-medium leading-[28px]">
-                          {moment(batch.CREATED_AT).format("DD.MM.YYYY")}
-                        </div>
-                      </div>
 
-                      <div className="text-right text-16 whitespace-nowrap overflow-hidden text-ellipsis">
-                        {truncate(batch.TITLE, 150)}
+                        <div className="text-right text-16 whitespace-nowrap overflow-hidden text-ellipsis">
+                          {truncate(batch.TITLE, 150)}
+                        </div>
                       </div>
-                    </div>
-                    <div className="flex p-4 gap-2 border-[#EAECF0] border-b items-end">
-                      {batch.PROCESSED !== batch.TOTAL_SITES ? (
-                        <div>
-                          <span className="font-medium text-blue-800 text-[36px] leading-[44px]">
-                            {formatNumber(batch.PROCESSED, "en")}
+                      <div className="flex p-4 gap-2 border-[#EAECF0] border-b items-end">
+                        {batch.PROCESSED !== batch.TOTAL_SITES ? (
+                          <div>
+                            <span className="font-medium text-blue-800 text-[36px] leading-[44px]">
+                              {formatNumber(batch.PROCESSED, "en")}
+                            </span>
+                            <span className="font-medium text-[18px]">
+                              / {formatNumber(batch.TOTAL_SITES, "en")}
+                            </span>
+                          </div>
+                        ) : (
+                          <span className="font-medium text-[36px] leading-[44px]">
+                            {formatNumber(batch.TOTAL_SITES, "en")}
                           </span>
-                          <span className="font-medium text-[18px]">
-                            / {formatNumber(batch.TOTAL_SITES, "en")}
+                        )}
+                        <span className="text-[16px] leading-[24px] mb-1">
+                          {t("sites")}
+                        </span>
+                      </div>
+                      <div className="flex flex-col p-4 gap-3 border-[#EAECF0] border-b items-end">
+                        <div className="flex w-full justify-between text-[#475467] font-medium text-[14px]">
+                          <span>{t("newProducts")}</span>
+                          <span>{formatNumber(batch.NEW_SITES, "en")}</span>
+                        </div>
+                        <div className="flex w-full justify-between text-[#475467] font-medium text-[14px]">
+                          <span>{t("alreadyInPortfolio")}</span>
+                          <span>
+                            {formatNumber(batch.DUPLICATE_SITES, "en")}
                           </span>
                         </div>
-                      ) : (
-                        <span className="font-medium text-[36px] leading-[44px]">
-                          {formatNumber(batch.TOTAL_SITES, "en")}
-                        </span>
-                      )}
-                      <span className="text-[16px] leading-[24px] mb-1">
-                        {t("sites")}
-                      </span>
-                    </div>
-                    <div className="flex flex-col p-4 gap-3 border-[#EAECF0] border-b items-end">
-                      <div className="flex w-full justify-between text-[#475467] font-medium text-[14px]">
-                        <span>{t("newProducts")}</span>
-                        <span>{formatNumber(batch.NEW_SITES, "en")}</span>
-                      </div>
-                      <div className="flex w-full justify-between text-[#475467] font-medium text-[14px]">
-                        <span>{t("alreadyInPortfolio")}</span>
-                        <span>{formatNumber(batch.DUPLICATE_SITES, "en")}</span>
-                      </div>
-                      <div className="flex w-full justify-between text-[#475467] font-medium text-[14px]">
-                        <span>{t("readyToPublish")}</span>
-                        <span>
-                          {formatNumber(batch.READY_TO_PUBLISH, "en")}
-                        </span>
-                      </div>
-                      <div className="flex w-full justify-between text-[#475467] font-medium text-[14px]">
-                        <span>{t("published")}</span>
-                        <span>{formatNumber(batch.PUBLISHED, "en")}</span>
+                        <div className="flex w-full justify-between text-[#475467] font-medium text-[14px]">
+                          <span>{t("readyToPublish")}</span>
+                          <span>
+                            {formatNumber(batch.READY_TO_PUBLISH, "en")}
+                          </span>
+                        </div>
+                        <div className="flex w-full justify-between text-[#475467] font-medium text-[14px]">
+                          <span>{t("published")}</span>
+                          <span>{formatNumber(batch.PUBLISHED, "en")}</span>
+                        </div>
                       </div>
                     </div>
-                    <div className="flex justify-between items-center p-4 gap-2">
-                      <span className="text-[16px] leading-[24px]">
-                        {batch.FROM}
-                      </span>
+                  </Link>
+                  <div className="flex justify-between items-center p-4 gap-2">
+                    <span className="text-[16px] leading-[24px]">
+                      {batch.FROM}
+                    </span>
 
-                      <IUProtected permissions={["BATCH_UPLOAD-ALL-manage"]}>
-                        <span
-                          onClick={(e) => {
-                            e.preventDefault();
-                            e.stopPropagation();
-                          }}
-                          onMouseDown={(e) => {
-                            e.preventDefault();
-                            e.stopPropagation();
-                          }}
-                          onPointerDown={(e) => {
-                            e.preventDefault();
-                            e.stopPropagation();
-                          }}
-                        >
-                          <Button
-                            icon={<DeleteOutlined />}
-                            type="text"
-                            aria-label={t("delete")}
-                            onClick={handleBatchDelete(batch)}
-                          />
-                        </span>
-                      </IUProtected>
-                    </div>
+                    <IUProtected permissions={["BATCH_UPLOAD-ALL-manage"]}>
+                      <Button
+                        icon={<DeleteOutlined />}
+                        type="text"
+                        aria-label={t("delete")}
+                        onClick={handleBatchDelete(batch)}
+                      />
+                    </IUProtected>
                   </div>
-                </Link>
+                </div>
               ))}
             </div>
           ) : (
