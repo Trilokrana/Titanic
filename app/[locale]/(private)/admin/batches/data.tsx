@@ -210,11 +210,27 @@ export default function AdminBatchesPage() {
                       </span>
 
                       <IUProtected permissions={["BATCH_UPLOAD-ALL-manage"]}>
-                        <Button
-                          icon={<DeleteOutlined />}
-                          type="text"
-                          onClick={handleBatchDelete(batch)}
-                        />
+                        <span
+                          onClick={(e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+                          }}
+                          onMouseDown={(e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+                          }}
+                          onPointerDown={(e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+                          }}
+                        >
+                          <Button
+                            icon={<DeleteOutlined />}
+                            type="text"
+                            aria-label={t("delete")}
+                            onClick={handleBatchDelete(batch)}
+                          />
+                        </span>
                       </IUProtected>
                     </div>
                   </div>
