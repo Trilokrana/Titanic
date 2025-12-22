@@ -9,7 +9,7 @@ import {
   generateUniqueCode,
   getCurrencySymbol,
 } from "@/utils/functions";
-import { Checkbox, Popover, Spin, Tooltip, message } from "antd";
+import { Checkbox, Popover, Spin, Tooltip } from "antd";
 import { cn } from "@/utils/cn";
 import { Inter } from "next/font/google";
 import { useParams, useSearchParams } from "next/navigation";
@@ -22,6 +22,7 @@ import Button from "../Customized/Button";
 import Input from "../Customized/Input";
 import { SettingOutlined, WarningOutlined } from "@ant-design/icons";
 import { ArrowUturnLeftIcon } from "@heroicons/react/24/outline";
+import { useMessage } from "@/hooks/useMessage";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -60,6 +61,7 @@ export default function BatchPricingProductsTable({
   onSingleEdit: (record: IBatchProduct) => void;
 }) {
   const { batchId } = useParams();
+  const message = useMessage();
 
   const [loading, setLoading] = useState(true);
   const [products, setProducts] = useState<IBatchProduct[]>([]);
@@ -118,7 +120,7 @@ export default function BatchPricingProductsTable({
     debounce((searchValue) => {
       fetchBatchProducts(searchValue);
     }, 500),
-    [],
+    []
   );
   const getCompetitorsAverage = (product: IBatchProduct) => {
     if (!product.COMPETITOR_PRICES?.length) return 0;
@@ -126,7 +128,7 @@ export default function BatchPricingProductsTable({
     let count = product.COMPETITOR_PRICES.length;
     let sum = product.COMPETITOR_PRICES.reduce(
       (prev, curr) => prev + curr.PRICE,
-      0,
+      0
     );
 
     return Math.ceil(sum / count);
@@ -158,7 +160,7 @@ export default function BatchPricingProductsTable({
 
       if (p.COMPETITOR_PRICES?.length) {
         let sortedPrices = p.COMPETITOR_PRICES.sort(
-          (a: any, b: any) => a.PRICE - b.PRICE,
+          (a: any, b: any) => a.PRICE - b.PRICE
         ).reverse();
 
         _products[i] = {
@@ -171,7 +173,7 @@ export default function BatchPricingProductsTable({
         _products[i] = {
           ..._products[i],
           BUYING_PRICE_EUR_CONVERTED: Math.round(
-            p.BUYING_PRICE * p.BUYING_PRICE_EUR_CONVERSION_RATE,
+            p.BUYING_PRICE * p.BUYING_PRICE_EUR_CONVERSION_RATE
           ),
         };
       }
@@ -204,7 +206,7 @@ export default function BatchPricingProductsTable({
 
       let resp = await Axios.post(
         "/api/admin/portfolio/update-batch-product",
-        data,
+        data
       );
 
       message.destroy(msgId);
@@ -469,7 +471,7 @@ export default function BatchPricingProductsTable({
         <div
           className={cn(
             "overflow-x-auto scrollbar-always text-[#475467]",
-            inter.className,
+            inter.className
           )}
         >
           <Table className="table-auto w-full">
@@ -547,7 +549,7 @@ export default function BatchPricingProductsTable({
                               <div
                                 key={i}
                                 className={cn(
-                                  "flex justify-between gap-[25px]",
+                                  "flex justify-between gap-[25px]"
                                 )}
                               >
                                 <div className="flex items-center gap-1 text-14 leading-20 font-medium">
@@ -557,14 +559,14 @@ export default function BatchPricingProductsTable({
                                   <div className="max-w-[10px] text-right text-14 leading-20 font-medium">
                                     {o?.BUYING_PRICE_CURRENCY
                                       ? getCurrencySymbol(
-                                          o?.BUYING_PRICE_CURRENCY ?? "",
+                                          o?.BUYING_PRICE_CURRENCY ?? ""
                                         )
                                       : " -"}
                                   </div>
                                 </div>
                                 <span>{o.GUARANTEED_ONLINE_FOR}</span>
                               </div>
-                            ),
+                            )
                           )}
                         >
                           <div className="flex flex-col items-end">
@@ -572,7 +574,7 @@ export default function BatchPricingProductsTable({
                               {p?.DUPLICATE_DATA?.OFFERS?.length > 1 && (
                                 <div
                                   className={cn(
-                                    "mr-1 h-[8px] w-[8px] rounded-full bg-[#34A853]",
+                                    "mr-1 h-[8px] w-[8px] rounded-full bg-[#34A853]"
                                   )}
                                 />
                               )}
@@ -584,7 +586,7 @@ export default function BatchPricingProductsTable({
                                   ?.BUYING_PRICE_CURRENCY
                                   ? getCurrencySymbol(
                                       p.DUPLICATE_DATA?.OFFERS?.[0]
-                                        ?.BUYING_PRICE_CURRENCY ?? "",
+                                        ?.BUYING_PRICE_CURRENCY ?? ""
                                     )
                                   : " -"}
                               </div>
@@ -617,7 +619,7 @@ export default function BatchPricingProductsTable({
                             displayValue={
                               p.BUYING_PRICE_CURRENCY
                                 ? getCurrencySymbol(
-                                    p.BUYING_PRICE_CURRENCY ?? "",
+                                    p.BUYING_PRICE_CURRENCY ?? ""
                                   )
                                 : " -"
                             }
@@ -648,7 +650,7 @@ export default function BatchPricingProductsTable({
                             <div className="max-w-[50px] text-right text-14 leading-20 font-medium">
                               {formatNumber(
                                 Math.round(p.DUPLICATE_DATA?.SELLING_PRICE),
-                                "en",
+                                "en"
                               )}
                             </div>
                             <div className="max-w-[10px] text-right text-14 leading-20 font-medium">
@@ -673,7 +675,7 @@ export default function BatchPricingProductsTable({
                               ? `${Math.round(
                                   p.DUPLICATE_DATA?.SELLING_PRICE -
                                     p.DUPLICATE_DATA?.OFFERS?.[0]
-                                      ?.BUYING_PRICE_EUR_CONVERTED,
+                                      ?.BUYING_PRICE_EUR_CONVERTED
                                 )} €`
                               : ""}
                             ,{" "}
@@ -686,7 +688,7 @@ export default function BatchPricingProductsTable({
                                       ?.BUYING_PRICE_EUR_CONVERTED) /
                                     p.DUPLICATE_DATA?.OFFERS?.[0]
                                       ?.BUYING_PRICE_EUR_CONVERTED) *
-                                    100,
+                                    100
                                 )} %`
                               : ""}
                           </div>
@@ -721,11 +723,11 @@ export default function BatchPricingProductsTable({
                                   onClick={() => {
                                     handleUpdate(
                                       "SELLING_PRICE",
-                                      p,
+                                      p
                                     )(
                                       Math.round(
-                                        p.DUPLICATE_DATA?.SELLING_PRICE,
-                                      ),
+                                        p.DUPLICATE_DATA?.SELLING_PRICE
+                                      )
                                     );
                                   }}
                                 >
@@ -752,7 +754,7 @@ export default function BatchPricingProductsTable({
                               >
                                 <div
                                   className={cn(
-                                    "cursor-pointer h-[6px] w-[6px] rounded-full bg-[#FF8800]",
+                                    "cursor-pointer h-[6px] w-[6px] rounded-full bg-[#FF8800]"
                                   )}
                                 />
                               </Tooltip>
@@ -768,7 +770,7 @@ export default function BatchPricingProductsTable({
                             {p.SELLING_PRICE && p.BUYING_PRICE_EUR_CONVERTED
                               ? `${Math.round(
                                   p?.SELLING_PRICE -
-                                    p?.BUYING_PRICE_EUR_CONVERTED,
+                                    p?.BUYING_PRICE_EUR_CONVERTED
                                 )} €`
                               : ""}
                             ,{" "}
@@ -777,7 +779,7 @@ export default function BatchPricingProductsTable({
                                   ((p?.SELLING_PRICE -
                                     p?.BUYING_PRICE_EUR_CONVERTED) /
                                     p?.BUYING_PRICE_EUR_CONVERTED) *
-                                    100,
+                                    100
                                 )} %`
                               : ""}
                           </div>
@@ -807,7 +809,7 @@ export default function BatchPricingProductsTable({
                               ? `${Math.round(
                                   p?.SELLING_PRICE -
                                     p.DUPLICATE_DATA?.OFFERS?.[0]
-                                      ?.BUYING_PRICE_EUR_CONVERTED,
+                                      ?.BUYING_PRICE_EUR_CONVERTED
                                 )} €`
                               : ""}
                             ,{" "}
@@ -820,7 +822,7 @@ export default function BatchPricingProductsTable({
                                       ?.BUYING_PRICE_EUR_CONVERTED) /
                                     p.DUPLICATE_DATA?.OFFERS?.[0]
                                       ?.BUYING_PRICE_EUR_CONVERTED) *
-                                    100,
+                                    100
                                 )} %`
                               : ""}
                           </div>
@@ -840,9 +842,9 @@ export default function BatchPricingProductsTable({
                               {formatNumber(
                                 Math.round(
                                   p.SELLING_PRICE -
-                                    p.DUPLICATE_DATA?.SELLING_PRICE,
+                                    p.DUPLICATE_DATA?.SELLING_PRICE
                                 ),
-                                "en",
+                                "en"
                               )}
                             </div>
                             <div className="max-w-[10px] text-right text-14 leading-20 font-medium">
@@ -865,7 +867,7 @@ export default function BatchPricingProductsTable({
                                       ?.BUYING_PRICE_EUR_CONVERTED) -
                                 (p.DUPLICATE_DATA?.SELLING_PRICE -
                                   p.DUPLICATE_DATA?.OFFERS?.[0]
-                                    ?.BUYING_PRICE_EUR_CONVERTED),
+                                    ?.BUYING_PRICE_EUR_CONVERTED)
                             )} €`}
                             ,{" "}
                             {`${Math.round(
@@ -884,7 +886,7 @@ export default function BatchPricingProductsTable({
                                     ?.BUYING_PRICE_EUR_CONVERTED) /
                                   p.DUPLICATE_DATA?.OFFERS?.[0]
                                     ?.BUYING_PRICE_EUR_CONVERTED) *
-                                  100,
+                                  100
                             )} %`}
                           </div>
                         </div>
@@ -908,7 +910,7 @@ export default function BatchPricingProductsTable({
                                       "font-bold":
                                         i === 0 ||
                                         p.COMPETITOR_PRICES.length - 1 === i,
-                                    },
+                                    }
                                   )}
                                 >
                                   <span>{cp.COMPETITOR}</span>
@@ -932,10 +934,10 @@ export default function BatchPricingProductsTable({
                                   ? `${formatNumber(
                                       p?.HIGHEST_COMPETITOR_PRICE
                                         ? Math.round(
-                                            p?.HIGHEST_COMPETITOR_PRICE,
+                                            p?.HIGHEST_COMPETITOR_PRICE
                                           )
                                         : 0,
-                                      "en",
+                                      "en"
                                     )} €`
                                   : " -"}
                               </span>
@@ -947,7 +949,7 @@ export default function BatchPricingProductsTable({
                                   p?.LOWEST_COMPETITOR_PRICE
                                     ? Math.round(p?.LOWEST_COMPETITOR_PRICE)
                                     : 0,
-                                  "en",
+                                  "en"
                                 )}{" "}
                                 €
                               </span>
@@ -987,7 +989,7 @@ export default function BatchPricingProductsTable({
                                     p.IS_OWNER_SOURCE === "MATCHING",
                                   "bg-[#FDB022]":
                                     p.IS_OWNER_SOURCE === "UPLOAD",
-                                },
+                                }
                               )}
                             />
                           </Tooltip>

@@ -172,10 +172,14 @@ export default function ImportProductsModal({
       chunks.length
     ) {
       if (mode === "NEW") {
-        Axios.get(
-          "https://faas-fra1-afec6ce7.doserverless.co/api/v1/web/fn-3da09dbc-dfc7-40aa-b361-6a921df18bd5/batch/batch-processing?blocking=true&batchId=" +
-            createBatchResp?.data?.data?.ID
-        );
+        try {
+          await Axios.get(
+            `/api/admin/portfolio/batches/trigger-batch-processing?batchId=${createBatchResp?.data?.data?.ID}&blocking=true`
+          );
+        } catch (error) {
+          console.error("Failed to trigger batch processing:", error);
+          // Continue with the flow even if this fails
+        }
       }
       message.open({
         key: "batch-upload-loading",
