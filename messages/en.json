@@ -128,8 +128,8 @@
   "PersonalInformation": {
     "Personal information": "Personal information",
     "Company information": "Company information",
-    "Your SEO expertise": "Ihre SEO-Erfahrung",
-    "Interests": "Interessen",
+    "Your SEO expertise": "Your SEO expertise",
+    "Interests": "Interests",
     "Services you are interested in": "Your desired services",
     "Done": "Done",
     "Registration is now complete": "Registration is now complete",
@@ -4712,5 +4712,12 @@
     "explicitTopics": "Explicit Topics",
     "explicitTopicsTooltip": "Topic of the pages the backlink can refer to. Move your cursor over the icon to view the category.",
     "noResultsMessage": "We couldn't find any suitable backlinks for this search query. Try changing the keyword or contact our support."
+  },
+  "Send-Invite": {
+    "Your account is being prepared": "Your account is being prepared",
+    "We process your entry and prepare your account": "We process your entry and prepare your account",
+    "Do you have any questions": "Do you have any questions",
+    "We are here for you": "We are here for you",
+    "A user with this email address has already been registered!": "A user with this email address has already been registered!"
   }
 }

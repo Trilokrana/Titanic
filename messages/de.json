@@ -4785,5 +4785,12 @@
     "explicitTopics": "Explizite Themen",
     "explicitTopicsTooltip": "Thema der Seiten, auf die sich der Backlink beziehen kann. Bewege den Cursor über das Icon, um die Kategorie zu sehen.",
     "noResultsMessage": "Leider konnten wir für diese Suchanfrage keine passenden Backlinks finden. Ändere das Keyword oder kontaktiere unseren Support."
+  },
+  "Send-Invite": {
+    "Your account is being prepared": "Dein Konto wird vorbereitet",
+    "We process your entry and prepare your account": "Wir verarbeiten deine Angaben und bereiten dein Konto vor.",
+    "Do you have any questions": "Hast du Fragen?",
+    "We are here for you": "Wir sind f\u00fcr dich da",
+    "A user with this email address has already been registered!": "Ein Benutzer mit dieser E-Mail-Adresse wurde bereits registriert!"
   }
 }
