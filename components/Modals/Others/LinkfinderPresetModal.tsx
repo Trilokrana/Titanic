@@ -11,14 +11,13 @@ import {
   Divider,
   Input,
   InputNumber,
-  Modal,
   ModalProps,
   Segmented,
   Select,
   Space,
   Spin,
   Tabs,
-  message,
+  App,
 } from "antd";
 import moment from "moment";
 import { useTranslations } from "next-intl";
@@ -28,6 +27,7 @@ import parse from "html-react-parser";
 import Show from "@/components/Others/Show";
 import { useShared } from "@/context/SharedContext";
 import { useTheme } from "@/components/theme-provider";
+import { useMessage } from "@/hooks/useMessage";
 
 const StatFiltersConfigs = [
   {
@@ -185,6 +185,8 @@ export default function LinkfinderPresetModal({
   const t = useTranslations("Dashboard");
   const { themeKey } = useTheme();
   const darkMode = themeKey === "dark";
+  const { modal: AntModal } = App.useApp();
+  const message = useMessage();
 
   const [tab, setTab] = useState("FILTERS");
   const [loadingPresets, setLoadingPresets] = useState(false);
@@ -237,7 +239,7 @@ export default function LinkfinderPresetModal({
   // ---------------------------------------------------------------------
 
   const handleDeletePreset = (preset: IProductTablePreset) => {
-    Modal.confirm({
+    AntModal.confirm({
       title: "Confirm Deletion",
       content: t("Confirm delete preset", { preset: preset.NAME || "" }),
       okText: t("Delete"),
@@ -253,7 +255,7 @@ export default function LinkfinderPresetModal({
   };
 
   const handleLoadPreset = (preset: IProductTablePreset) => {
-    Modal.info({
+    AntModal.info({
       closable: true,
       title: t("Confirm Load"),
       content: parse(t("Confirm load preset", { preset: preset.NAME || "" })),

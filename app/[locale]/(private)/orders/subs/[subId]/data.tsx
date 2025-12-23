@@ -20,7 +20,7 @@ import {
   truncate,
 } from "@/utils/functions";
 import { ChevronUpIcon } from "@heroicons/react/24/outline";
-import { Collapse, Modal, Tabs } from "antd";
+import { App, Collapse, Modal, Tabs } from "antd";
 import clsx from "clsx";
 import copy from "copy-to-clipboard";
 import { Spin } from "antd";
@@ -95,6 +95,7 @@ export default function OrderDetailsPage() {
   const lang = useLocale();
   const { get } = useSearchParams();
   const message = useMessage();
+  const { modal } = App.useApp();
   const [subscription, setSubscription] = useState<IContentSubscription>(
     {} as IContentSubscription
   );
@@ -106,7 +107,7 @@ export default function OrderDetailsPage() {
   const handleCancelSubscriptionClick = () => {
     let { END } = getCurrentSubscriptionPeriod(subscription.CREATED_AT);
 
-    Modal.confirm({
+    modal.confirm({
       title: t("Cancel Subscription?"),
       content: t(
         "Are you sure you want to cancel your subscription? Your cancellation will take effect on {{date}}",

@@ -5,15 +5,7 @@ import Button from "@/components/Customized/Button";
 import Input from "@/components/Customized/Input";
 import Modal from "@/components/Customized/Modal";
 import { SearchIcon, TrashIcon } from "@/components/Icons";
-import {
-  Checkbox,
-  message,
-  Tooltip,
-  Popover,
-  Spin,
-  Select,
-  Modal as AntModal,
-} from "antd";
+import { Checkbox, message, Tooltip, Popover, Spin, Select, App } from "antd";
 import { PlusOutlined, CopyOutlined } from "@ant-design/icons";
 import { Table } from "flowbite-react";
 import moment from "moment";
@@ -26,6 +18,7 @@ import {
   TableRow,
 } from "@/components/Customized/Table";
 import { useTranslations } from "next-intl";
+import { useMessage } from "@/hooks/useMessage";
 
 interface ApiKey {
   ID: string;
@@ -49,7 +42,8 @@ interface EndpointGroup {
 
 export default function AdminApiKeysPage() {
   const t = useTranslations("AdminApiKeys");
-
+  const { modal: AntModal } = App.useApp();
+  const message = useMessage();
   const [loading, setLoading] = useState(true);
   const [apiKeys, setApiKeys] = useState<ApiKey[]>([]);
   const [searchVal, setSearchVal] = useState("");
@@ -89,7 +83,7 @@ export default function AdminApiKeysPage() {
             name: ep.endpoint,
             description: ep.desc,
           })),
-        })) || [],
+        })) || []
       );
     } catch {
       message.error(t("loadEndpointsError"));
@@ -117,9 +111,7 @@ export default function AdminApiKeysPage() {
       setKeyName("");
       setSelectedEndpoints([]);
     } catch (err: any) {
-      message.error(
-        err?.response?.data?.message || t("createError"),
-      );
+      message.error(err?.response?.data?.message || t("createError"));
     } finally {
       setCreating(false);
     }
@@ -171,9 +163,7 @@ export default function AdminApiKeysPage() {
       setIsNewGroup(false);
       fetchEndpoints();
     } catch (err: any) {
-      message.error(
-        err?.response?.data?.message || t("endpointCreateError"),
-      );
+      message.error(err?.response?.data?.message || t("endpointCreateError"));
     } finally {
       setAddingEndpoint(false);
     }
@@ -187,7 +177,7 @@ export default function AdminApiKeysPage() {
   const filteredData = apiKeys.filter(
     (k) =>
       k.NAME?.toLowerCase().includes(searchVal.toLowerCase()) ||
-      k.KEY?.toLowerCase().includes(searchVal.toLowerCase()),
+      k.KEY?.toLowerCase().includes(searchVal.toLowerCase())
   );
 
   const columns = [
@@ -202,7 +192,6 @@ export default function AdminApiKeysPage() {
 
   return (
     <>
-
       {/* --- Header --- */}
       <div className="flex items-center justify-between">
         <div className="text-content text-22 xl:text-24 font-medium leading-[38px]">
@@ -392,7 +381,7 @@ export default function AdminApiKeysPage() {
                             setSelectedEndpoints((prev) => [...prev, ep.id]);
                           } else {
                             setSelectedEndpoints((prev) =>
-                              prev.filter((id) => id !== ep.id),
+                              prev.filter((id) => id !== ep.id)
                             );
                           }
                         }}
@@ -541,4 +530,3 @@ export default function AdminApiKeysPage() {
     </>
   );
 }
-

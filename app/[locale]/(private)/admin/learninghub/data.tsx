@@ -9,13 +9,14 @@ import Axios from "@/utils/axios";
 import config from "@/utils/config";
 import { DeleteOutlined, EditOutlined } from "@ant-design/icons";
 import { EyeIcon } from "@heroicons/react/24/outline";
-import { Modal, message } from "antd";
+import { App, Modal, message } from "antd";
 import clsx from "clsx";
 import { Spinner } from "flowbite-react";
 import moment from "moment";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import { useMessage } from "@/hooks/useMessage";
 
 interface IContent {
   ID: string;
@@ -32,6 +33,8 @@ interface IContent {
 export default function AdminLearninghubPage() {
   const [addModalVisible, setAddModalVisible] = useState(false);
   const t = useTranslations("Admin");
+  const { modal } = App.useApp();
+  const message = useMessage();
 
   const [loading, setLoading] = useState(true);
   const [contents, setContents] = useState<IContent[]>([]);
@@ -48,7 +51,7 @@ export default function AdminLearninghubPage() {
   };
 
   const handleContentDelete = (content: IContent) => {
-    Modal.confirm({
+    modal.confirm({
       title: "Confirm Content Delete",
       content: "Are you sure you want to delete this content?",
       okType: "danger",
