@@ -5,7 +5,6 @@ import {
 } from "@/components/Icons";
 import { chunkArray, papaPromise } from "@/utils/functions";
 import {
-  message,
   ModalProps,
   Select,
   Tooltip,
@@ -18,6 +17,7 @@ import Modal from "../../Customized/Modal";
 import Axios from "@/utils/axios";
 import Input from "@/components/Customized/Input";
 import Switch from "@/components/Customized/Switch";
+import { useMessage } from "@/hooks/useMessage";
 const { Dragger } = Upload;
 
 interface ImportProductsModalProps extends ModalProps {
@@ -43,6 +43,7 @@ export default function ImportProductsModal({
   const [explicitBatch, setExplicitBatch] = useState(false);
   const [mode, setMode] = useState(null);
   const [format, setFormat] = useState(null);
+  const message = useMessage();
 
   const handleDownload = () => {
     const csvData =
@@ -116,6 +117,7 @@ export default function ImportProductsModal({
     if (!createBatchResp?.data?.data?.ID) {
       return message.error("Something went wrong!");
     }
+    console.log("createBatchResp", createBatchResp.data.data);
 
     for (let i = 0; i < csvData.length; i++) {
       if (typeof csvData[i] === "object" && csvData[i] !== null) {
@@ -133,6 +135,7 @@ export default function ImportProductsModal({
     let delayInMs = 5000;
 
     const chunks = chunkArray(csvData, chunkSize);
+    console.log({ chunks });
 
     let UploadingPromises = await Promise.all(
       chunks.map((products, index) =>
@@ -167,15 +170,23 @@ export default function ImportProductsModal({
       return [];
     });
 
+    console.log({ UploadingPromises });
+
     if (
       UploadingPromises.filter((p) => p?.success === true).length ===
       chunks.length
     ) {
       if (mode === "NEW") {
         try {
-          await Axios.get(
+          const triggerBatchProcessingResp = await Axios.get(
             `/api/admin/portfolio/batches/trigger-batch-processing?batchId=${createBatchResp?.data?.data?.ID}&blocking=true`
           );
+
+          // const triggerBatchProcessingResp = await Axios.get(
+          //   "https://faas-fra1-afec6ce7.doserverless.co/api/v1/web/fn-3da09dbc-dfc7-40aa-b361-6a921df18bd5/batch/batch-processing?blocking=true&batchId=" +
+          //     createBatchResp?.data?.data?.ID
+          // );
+          console.log({ triggerBatchProcessingResp });
         } catch (error) {
           console.error("Failed to trigger batch processing:", error);
           // Continue with the flow even if this fails
