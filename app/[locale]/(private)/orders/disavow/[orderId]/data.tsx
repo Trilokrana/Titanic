@@ -33,7 +33,6 @@ import { useEffect, useState } from "react";
 import styled from "styled-components";
 import { useRouter } from "@/i18n/routing";
 import { useMessage } from "@/hooks/useMessage";
-import { message } from "antd";
 const CustomTabs = styled(Tabs)`
   & .ant-tabs-tab {
     font-size: 14px !important;

@@ -1,6 +1,6 @@
 import Axios from "@/utils/axios";
 import { BanknotesIcon } from "@heroicons/react/24/outline";
-import { message, Slider } from "antd";
+import { Slider } from "antd";
 import { cn } from "@/utils/cn";
 import { useTranslations, useLocale } from "next-intl";
 import { useRouter } from "@/i18n/routing";
@@ -8,6 +8,7 @@ import { useEffect, useState } from "react";
 import styled from "styled-components";
 import FormButton from "../../Customized/FormButton";
 import { useShared } from "@/context/SharedContext";
+import { useMessage } from "@/hooks/useMessage";
 
 const CustomSlider = styled(Slider)`
   width: 100%;
@@ -55,6 +56,7 @@ export default function ChooseBudget() {
   const router = useRouter();
   const [budgetVal, setBudgetVal] = useState<string>("");
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
+  const message = useMessage();
 
   const handleSelect = (val: string) => {
     setBudgetVal(val);

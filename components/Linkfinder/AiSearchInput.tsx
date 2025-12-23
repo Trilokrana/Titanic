@@ -11,13 +11,14 @@ import {
 import { URL_REGEX } from "@/utils/regex";
 import { XMarkIcon } from "@heroicons/react/20/solid";
 import { GlobeAltIcon } from "@heroicons/react/24/outline";
-import { AutoComplete, Modal, Input, message } from "antd";
+import { AutoComplete, Modal, Input } from "antd";
 import clsx from "clsx";
 import { useLocale, useTranslations } from "next-intl";
 import { Inter } from "next/font/google";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import styled from "styled-components";
+import { useMessage } from "@/hooks/useMessage";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -92,6 +93,7 @@ export default function AiSearchInput({
     target: "",
   });
   const [inputFocused, setInputFocused] = useState<number | null>(null);
+  const message = useMessage();
 
   const getTargetOptions = () => {
     return [...(customer.PROJECTS ?? []), ...(customer.ARCHIVED_PROJECTS ?? [])]

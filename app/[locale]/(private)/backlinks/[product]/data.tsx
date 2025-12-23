@@ -16,7 +16,7 @@ import {
   formatNumber,
   isCustomerDiscount,
 } from "@/utils/functions";
-import { Spin, Tabs, message } from "antd";
+import { Spin, Tabs } from "antd";
 import clsx from "clsx";
 //import { Spinner } from "flowbite-react";
 import moment from "moment";
@@ -25,6 +25,7 @@ import { useEffect, useState } from "react";
 import styled from "styled-components";
 import { useTranslations, useLocale } from "next-intl";
 import { useParams, useSearchParams } from "next/navigation";
+import { useMessage } from "@/hooks/useMessage";
 
 const CustomTabs = styled(Tabs)`
   & .ant-tabs-tab {
@@ -120,6 +121,7 @@ export default function ProductPage() {
   const [product, setProduct] = useState<IProduct>({} as IProduct);
   const [loading, setLoading] = useState(true);
   const [addingBundle, setAddingBundle] = useState(false);
+  const message = useMessage();
 
   const handleProductAdd = (redirectToCart = false) => {
     updateCart("ADD", [{ PRODUCT: product.DOMAIN }]);

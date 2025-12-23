@@ -18,13 +18,13 @@ import {
   Upload,
   UploadFile,
   UploadProps,
-  message,
 } from "antd";
 import { cn } from "@/utils/cn";
 import styled from "styled-components";
 import DrawerModal from "../Others/DrawerModal";
 import { PR_LANGUAGE, PR_TOPICS, PR_TYPES } from "@/data/press-release";
 import { extractKeys } from "@/utils/functions";
+import { useMessage } from "@/hooks/useMessage";
 const { Dragger } = Upload;
 
 const safeTranslate = (t: any, keyOrMessage: unknown) => {
@@ -80,6 +80,7 @@ export default function CustomizePressReleaseOrderModal({
   onCustomizeComplete,
   ...props
 }: CustomizePressReleaseOrderModalProps) {
+  const message = useMessage();
   const t = useTranslations("CustomizePressReleaseOrder");
   const tt = (v: unknown) => safeTranslate(t, v);
   const locale = useLocale();

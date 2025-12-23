@@ -9,12 +9,13 @@ import { StarsIcon } from "@/components/Icons";
 import { Countries } from "@/data/countries";
 import Axios from "@/utils/axios";
 import { CheckCircleIcon, XCircleIcon } from "@heroicons/react/24/outline";
-import { Input, Select, Space, message } from "antd";
+import { Input, Select, Space } from "antd";
 // import { Spinner } from "flowbite-react";
 import { ErrorMessage, Field, Form, Formik } from "formik";
 import { useTranslations } from "next-intl";
 import InputSelect from "../../Customized/InputSelect";
 import styled from "styled-components";
+import { useMessage } from "@/hooks/useMessage";
 const { Option } = Select;
 
 const CustomPhoneInput = styled(Input)`
@@ -42,6 +43,7 @@ const CustomPhoneInput = styled(Input)`
 export default function PersonalInformation() {
   const t = useTranslations("PersonalInformation");
   const router = useRouter();
+  const message = useMessage();
   const [vatId, setVatId] = useState("");
   const [vatIdChecking, setVatIdChecking] = useState(false);
   const [vatIdValid, setVatIdValid] = useState(false);

@@ -1,6 +1,5 @@
 import Axios from "@/utils/axios";
 import { MegaphoneIcon, UserGroupIcon } from "@heroicons/react/24/outline";
-import { message } from "antd";
 import { cn } from "@/utils/cn";
 import { useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/routing";
@@ -8,6 +7,7 @@ import { useEffect, useState } from "react";
 import FormButton from "../../Customized/FormButton";
 import Input from "@/components/Customized/Input";
 import { useShared } from "@/context/SharedContext";
+import { useMessage } from "@/hooks/useMessage";
 
 const referralOptions = [
   { label: "email", value: "EMAIL" },
@@ -26,6 +26,7 @@ export default function ReferralSource() {
   const t = useTranslations("ReferralSource");
   const { customer, setCustomer } = useShared();
   const router = useRouter();
+  const message = useMessage();
 
   const [sources, setSources] = useState<string[]>([]);
   const [otherText, setOtherText] = useState("");

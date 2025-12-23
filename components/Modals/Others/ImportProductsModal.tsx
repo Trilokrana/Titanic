@@ -117,7 +117,7 @@ export default function ImportProductsModal({
     if (!createBatchResp?.data?.data?.ID) {
       return message.error("Something went wrong!");
     }
-    console.log("createBatchResp", createBatchResp.data.data);
+    // console.log("createBatchResp", createBatchResp.data.data);
 
     for (let i = 0; i < csvData.length; i++) {
       if (typeof csvData[i] === "object" && csvData[i] !== null) {
@@ -135,7 +135,7 @@ export default function ImportProductsModal({
     let delayInMs = 5000;
 
     const chunks = chunkArray(csvData, chunkSize);
-    console.log({ chunks });
+    // console.log({ chunks });
 
     let UploadingPromises = await Promise.all(
       chunks.map((products, index) =>
@@ -170,7 +170,7 @@ export default function ImportProductsModal({
       return [];
     });
 
-    console.log({ UploadingPromises });
+    // console.log({ UploadingPromises });
 
     if (
       UploadingPromises.filter((p) => p?.success === true).length ===
@@ -186,7 +186,7 @@ export default function ImportProductsModal({
           //   "https://faas-fra1-afec6ce7.doserverless.co/api/v1/web/fn-3da09dbc-dfc7-40aa-b361-6a921df18bd5/batch/batch-processing?blocking=true&batchId=" +
           //     createBatchResp?.data?.data?.ID
           // );
-          console.log({ triggerBatchProcessingResp });
+          // console.log({ triggerBatchProcessingResp });
         } catch (error) {
           console.error("Failed to trigger batch processing:", error);
           // Continue with the flow even if this fails

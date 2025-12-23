@@ -3,7 +3,7 @@ import { useTheme } from "@/components/theme-provider";
 import { removeDomainProtocol } from "@/utils/functions";
 import { LoadingOutlined } from "@ant-design/icons";
 import { GlobeAltIcon, PlusIcon, XMarkIcon } from "@heroicons/react/24/outline";
-import { Button, message, Spin } from "antd";
+import { Button, Spin } from "antd";
 import clsx from "clsx";
 import { Spinner } from "flowbite-react";
 import { useLocale, useTranslations } from "next-intl";
@@ -11,6 +11,7 @@ import Image from "next/image";
 import React, { useEffect, useRef, useState } from "react";
 import styled from "styled-components";
 import Show from "../Others/Show";
+import { useMessage } from "@/hooks/useMessage";
 
 const StyledButton = styled.button`
   opacity: 0;
@@ -46,6 +47,7 @@ const AiKeywordInput: React.FC<IAiKeywordInputProps> = ({
   const inputRef = useRef<HTMLInputElement>(null);
   const [inputFocused, setInputFocused] = useState<boolean>(false);
   const [keyword, setKeyword] = useState("");
+  const message = useMessage();
 
   const handleAddKeyword = () => {
     if (keyword?.length) {

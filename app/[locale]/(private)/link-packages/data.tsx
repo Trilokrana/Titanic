@@ -33,7 +33,6 @@ import {
 import {
   Badge,
   ConfigProvider,
-  message,
   Popover,
   Slider,
   Spin,
@@ -54,6 +53,7 @@ import {
   ResponsiveContainer,
 } from "recharts";
 import styled, { createGlobalStyle } from "styled-components";
+import { useMessage } from "@/hooks/useMessage";
 
 const StyledSliderContainer = styled.div`
   .ant-slider-mark-text {
@@ -221,6 +221,7 @@ export default function LinkPackage() {
   const [videoPopup, setVideoPopup] = useState(false);
   const [data, setData] = useState<any[]>([]);
   const [loading, setLoading] = useState(false);
+  const message = useMessage();
 
   const toggleShowmore = (index: any) => {
     if (showmore === index) {

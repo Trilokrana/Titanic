@@ -1,6 +1,6 @@
 import { MailIcon } from "@/components/Icons";
 import { getLink } from "@/utils/functions";
-import { Button, message, Progress } from "antd";
+import { Button, Progress } from "antd";
 import { cn } from "@/utils/cn";
 import {useLocale, useTranslations} from "next-intl";
 import { Link } from "@/i18n/routing";

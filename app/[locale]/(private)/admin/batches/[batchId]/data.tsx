@@ -20,6 +20,7 @@ import { useRouter } from "@/i18n/routing";
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
+import { useMessage } from "@/hooks/useMessage";
 
 type ITabData = {
   OVERVIEW: {
@@ -51,7 +52,8 @@ type ITabData = {
 export default function AdminBatchDetailsPage() {
   const t = useTranslations("AdminBatchDetails");
   const router = useRouter();
-  const { modal, message } = App.useApp();
+  const { modal } = App.useApp();
+  const message = useMessage();
   const { batchId: encodedBatchId } = useParams<{ batchId: string }>();
   const batchId = decodeURIComponent(encodedBatchId as string);
 
