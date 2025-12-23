@@ -2224,7 +2224,6 @@
     "COMPLETED": "Abgeschlossen",
     "ACTION_REQUIRED": "AKTION ERFORDERLICH",
     "IN_PROGRESS": "In Bearbeitung",
-
     "Personalization": "Personalisierung",
     "Text is ready for your approval": "Text liegt zur deiner Freigabe vor",
     "Content approval": "Inhaltsfreigabe",
@@ -2940,6 +2939,7 @@
     "Send now!": "Jetzt senden!"
   },
   "global": {
+    "Which URL do you want your backlink to link to?": "Welche URL soll Ihr Backlink verlinken?",
     "Domain Rating": "Domain Rating",
     "Domain Authority": "Domain Authority",
     "Referring Domains": "Verweisende Domains",
@@ -4689,6 +4689,22 @@
     "Cancel": "Abbrechen"
   },
   "CustomizePressReleaseOrder": {
+    "This field is mandatory": "Dieses Feld ist ein Pflichtfeld",
+    "Unternehmensbeschreibung": "Unternehmensbeschreibung",
+    "E-Mail": "E-Mail",
+    "Postleitzahl": "Postleitzahl",
+    "Stadt": "Stadt",
+    "Adresse": "Adresse",
+    "Nachname": "Nachname",
+    "Vorname": "Vorname",
+    "Firma": "Firma",
+    "Anmerkungen (optional)": "Anmerkungen (optional)",
+    "Detailliertes Thema": "Detailliertes Thema",
+    "Art der Mitteilung": "Art der Mitteilung",
+    "Branche/Kategorie": "Branche/Kategorie",
+    "Sprache": "Sprache",
+    "Ankertext": "Ankertext",
+    "Linkziel": "Linkziel",
     "title": "Buchung personalisieren",
     "Ungültige URL": "Ungültige URL",
     "information": "Informationen",
