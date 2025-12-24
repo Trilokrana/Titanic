@@ -583,7 +583,6 @@
     "Upload link profile": "Upload link profile",
     "Option 1: Upload link profile": "Option 1: Upload link profile",
     "Option 1 Description": "Upload a CSV file by entering a capital 'A' in the first cell (A1), listing the referring domains below in column A (one per row), not adding any other data, and saving the file as CSV. Please avoid using umlauts or empty rows in the CSV.",
-
     "Option 2: Copy & Paste": "Option 2: Copy & Paste",
     "Option 2 Description": "Alternatively, you can simply paste your backlink profile into the following field. Please ensure that you insert one referring domain per line. Avoid using umlauts, empty rows, or special characters.",
     "Upload link profile!": "Upload link profile!",
@@ -1306,25 +1305,18 @@
     "Max Price": "Max Price",
     "Enter min price": "Enter min price",
     "Enter max price": "Enter max price",
-
     "Sort by": "Sort by",
     "Sort order": "Sort order",
     "Status": "Status",
-
     "Min %": "Min %",
     "Max %": "Max %",
     "Margin %": "Margin %",
-
     "Explicit Categories": "Explicit Categories",
-
     "Publisher Package": "Publisher Package",
     "In Packages": "In Packages",
-
     "Apply Filter": "Apply Filter",
     "Low Traffic": "Low Traffic",
-
     "Trust Flow": "Trust Flow",
-
     "Germany": "Germany",
     "United States": "United States",
     "United Kingdom": "United Kingdom",
@@ -1505,7 +1497,6 @@
     "Upload link profile": "Upload link profile",
     "Option 1: Upload link profile": "Option 1: Upload link profile",
     "Option 1 Description": "Upload a CSV file by entering a capital 'A' in the first cell (A1), listing the referring domains below in column A (one per row), not adding any other data, and saving the file as CSV. Please avoid using umlauts or empty rows in the CSV.",
-
     "Option 2: Copy & Paste": "Option 2: Copy & Paste",
     "Option 2 Description": "Alternatively, you can simply paste your backlink profile into the following field. Please ensure that you insert one referring domain per line. Avoid using umlauts, empty rows, or special characters.",
     "Upload link profile!": "Upload link profile!",
@@ -1803,7 +1794,6 @@
       "si": "SI",
       "tf": "TF",
       "ss": "SS",
-
       "traffic": "Traffic",
       "sale": "Sale %",
       "explicitSale": "Explicit Sale %",
@@ -2203,7 +2193,6 @@
     "COMPLETED": "Completed",
     "ACTION_REQUIRED": "ACTION REQUIRED",
     "IN_PROGRESS": "In Progress",
-
     "Cancelled": "Cancelled",
     "Personalization": "Personalization",
     "Text is ready for your approval": "Text is ready for your approval",
@@ -2906,7 +2895,6 @@
     "Content": "Content",
     "Text Approval": "Text Approval",
     "No": "No",
-
     "Upload (no fees) / 700 words (no fees)": "Upload (no fees) / 700 words (no fees)",
     "Explicit Content": "Explicit Content",
     "Digital PR": "Digital PR",
@@ -2935,7 +2923,6 @@
     "Uncategorized": "Uncategorized",
     "Non-Standard Content": "Non-Standard Content",
     "Topic of the page": "Topic of the pages the backlink can refer to. Move your cursor over the icon to view the category",
-
     "One-time price for publishing an article including a dofollow backlink for an unlimited period": "One-time price for publishing an article including a dofollow backlink for an unlimited period",
     "indication of score": "The score indicates how well the respective link can impact your website. The higher, the better!",
     "Description of Referring/linked domains": "The Referring/Linked Domains Ratio describes the ratio of incoming to outgoing links of a publisher. The higher, the better. We do not recommend purchasing R/L values below 0.5!",
@@ -2954,31 +2941,18 @@
     "competitorsMatchedTooltip": "Number of competitors that already have this backlink. The more, the better",
     "scoreTooltip": "The score indicates how well the respective link can impact your website. The higher, the better!",
     "priceTooltip": "One-time price for publishing an article including a dofollow backlink for an unlimited period",
-
     "Careers": "Careers",
-
     "Education": "Education",
-
     "Family & Parenting": "Family & Parenting",
-
     "General": "General",
-
     "Health & Fitness": "Health & Fitness",
-
     "Food & Drink": "Food & Drink",
-
     "Hobbies & Interests": "Hobbies & Interests",
-
     "Home & Garden": "Home & Garden",
-
     "Law, Government, & Politics": "Law, Government, & Politics",
-
     "News / Weather / Information": "News / Weather / Information",
-
     "Personal Finance": "Personal Finance",
-
     "Society": "Society",
-
     "Science": "Science",
     "explicit keywords": "If your search contains explcit keywords/domain. You must buy the products which accept these topics!",
     "Order Placement": "Order Placement",
@@ -2995,12 +2969,10 @@
     "Publisher: Request rejected": "Publisher: Request rejected",
     "ACTION_REQUIRED": "ACTION REQUIRED",
     "COMPLETED": "COMPLETED",
-
     "Quality control": "Quality control",
     "Delivery": "Delivery",
     "Cancelled": "Cancelled",
     "Alternative offered": "Alternative offered",
-
     "Alternative confirmed": "Alternative confirmed",
     "TOOLTIP_INQUIRY_RECEIVED": "Your inquiry has been received.",
     "TOOLTIP_CUSTOMIZE_ORDER": "Customize your order so we can begin with the assignment.",
@@ -3040,7 +3012,6 @@
     "keywordPlaceholderExample": "Example: Buy classic cars",
     "Live Chat": "Live Chat",
     "Chat with our support team": "Chat with our support team",
-
     "No records": "No records",
     "Showing_range": "Showing {from}-{to} of {total}",
     "Prev": "Prev",
@@ -3826,7 +3797,9 @@
     "Invalid phone number": "Invalid phone number"
   },
   "LinkFinderAI": {
-  "Keine CPC-Daten verfügbar, möglicherweise wegen Inhaltsrichtlinien": "No CPC data available, possibly due to content policies",
+    "web search": "Web Search",
+    "web design / html": "Web Design / HTML",
+    "Keine CPC-Daten verfügbar, möglicherweise wegen Inhaltsrichtlinien": "No CPC data available, possibly due to content policies",
     "Education": "Education",
     "7-12 education": "7-12 Education",
     "k-6 education": "K-6 Education",
@@ -3856,7 +3829,6 @@
     "si": "SI",
     "linkfinerTrafficTooltip": "Represents the estimated monthly number of visitors to a publisher's website. Higher monthly traffic generally indicates a more popular and potentially more valuable source",
     "traffic": "Traffic",
-
     "target_position_info": "The target position is an estimate of the minimum Google position that can be achieved through pure link building. It is based on the domain rating (DR) and the number of referring domains (RD)",
     "backlinks_choice_question": "Are you unsure which backlinks are the right choice for your project?",
     "intro_julian": "Hello, my name is Julian! I'll help you discover the best backlink marketplace for your needs. Together we will develop a strategy that will successfully boost your website.",
@@ -3876,7 +3848,6 @@
     "comparison": "Comparison",
     "Shopping": "Shopping",
     "Competitors": "Competitors",
-
     "bookConsultation": "Book a consultation",
     "startLiveChat": "Start a Live Chat",
     "Data is being analyzed": "Data is being analyzed...",
@@ -4686,7 +4657,6 @@
     "Please enter a valid email!": "Please enter a valid email!",
     "Ungültige URL": "Invalid URL"
   },
-
   "CustomizeCommunityMentionsOrder": {
     "Customize Order": "Customize Order",
     "Brand name": "Brand name",
@@ -4698,7 +4668,6 @@
     "Cancel": "Cancel",
     "Send now!": "Send now!"
   },
-
   "LinkFinderProductsTable": {
     "publisher": "Publisher",
     "publisherTooltip": "The website or portal where you can publish your backlink.",
@@ -4708,10 +4677,8 @@
     "drTooltip": "The Domain Rating describes how strong a publisher's link profile is on a scale from 0 to 100. The higher, the better",
     "rl": "R/L",
     "rlRatioTooltip": "The Referring/Linked Domains Ratio describes the ratio of incoming to outgoing links of a publisher. The higher, the better. We do not recommend purchasing R/L values below 0.5!",
-
     "x": "X",
     "competitorsMatchedTooltip": "Number of competitors that already have this backlink. The more, the better",
-
     "score": "Score",
     "scoreTooltip": "The score indicates how well the respective link can impact your website. The higher, the better!",
     "price": "Price",
