@@ -516,6 +516,9 @@
     "complete_registration": "Complete registration!"
   },
   "Dashboard": {
+    "PAYMENT_CANCEL": "Something went wrong with the payment!",
+    "Domain is required": "Domain is required",
+    "This field is required": "This field is required",
     "Music & Audio 1": "Music & Audio 1",
     "& Politics": "& Politics",
     "Government": "Government",
@@ -2350,7 +2353,8 @@
     "stepsDescription1": "Select a suitable <strong>publisher (site)</strong> and click on 'Add to Cart.' Then, click on the cart icon at the top right of the navigation bar. In the cart, you can adjust the <strong>quantity</strong> of desired backlinks. After that, click 'Next Step.'",
     "stepsDescription2": "You will now be taken to the checkout and can finalise your booking using any payment method. After successful payment, you will receive an <strong>invoice and customisation email</strong>. You can then <strong>customise your booking</strong> under the 'Orders' tab. In addition to the <strong>URL</strong> and <strong>anchor text</strong>, you can also specify the text content or select a publication date of your choice. Then simply click on 'Send'.",
     "stepsDescription3": "As soon as we receive your customisation, we create a high-quality editorial text in which we place your link according to your wishes. As soon as the text is finalised, we immediately contact the publisher and find out whether your link target and anchor text can be published. If the publisher gives us a 'GO', we confirm the publication. We will then <strong>send you your backlink by e-mail</strong> and in the 'Orders' tab under the corresponding booking.",
-    "UnableToInitializeCheckout": "Unable to initialize checkout. Please try again."
+    "UnableToInitializeCheckout": "Unable to initialize checkout. Please try again.",
+    "Internal server error": "Internal server error"
   },
   "pagination": {
     "Previous Page": "Previous Page",
