@@ -4,7 +4,7 @@ import { EditCustomerModalSchema } from "@/schema/auth";
 import { ICustomerAdmin as ICustomer } from "@/types/customer";
 import Axios from "@/utils/axios";
 import { CheckCircleIcon, XCircleIcon } from "@heroicons/react/24/outline";
-import { Modal as AntModal, Divider, ModalProps, Select, message } from "antd";
+import { App, Divider, ModalProps, Select } from "antd";
 import { cn } from "@/utils/cn";
 import { Spinner } from "flowbite-react";
 import { ErrorMessage, Field, Form, Formik } from "formik";
@@ -14,6 +14,7 @@ import Input from "../../Customized/Input";
 import InputSelect from "../../Customized/InputSelect";
 import Modal from "../../Customized/Modal";
 import { useTranslations } from "next-intl";
+import { useMessage } from "@/hooks/useMessage";
 
 interface EditCustomerModalModalProps extends ModalProps {
   customer: ICustomer;
@@ -26,6 +27,8 @@ export default function EditCustomerModal({
   ...props
 }: EditCustomerModalModalProps) {
   const t = useTranslations("AdminCustomers.editCustomer");
+  const { modal: AntModal } = App.useApp();
+  const message = useMessage();
   const [submitting, setSubmitting] = useState(false);
   const [vatId, setVatId] = useState("");
   const [vatIdChecking, setVatIdChecking] = useState(false);

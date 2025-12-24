@@ -1,13 +1,14 @@
 import { SearchIconWIthBars } from "@/components/Icons";
 import { New_Industries } from "@/data/industries";
 import Axios from "@/utils/axios";
-import { message, Radio, RadioChangeEvent } from "antd";
+import { Radio, RadioChangeEvent } from "antd";
 import { cn } from "@/utils/cn";
 import { useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/routing";
 import { useEffect, useState } from "react";
 import FormButton from "../../Customized/FormButton";
 import { useShared } from "@/context/SharedContext";
+import { useMessage } from "@/hooks/useMessage";
 
 export default function ChooseIndustry() {
   const t = useTranslations("ChooseIndustry");
@@ -16,6 +17,7 @@ export default function ChooseIndustry() {
   const router = useRouter();
   const [selectedIndustry, setSelectedIndustry] = useState<string>("");
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
+  const message = useMessage();
 
   const onIndustryChange = (e: RadioChangeEvent) => {
     setSelectedIndustry(e.target.value);

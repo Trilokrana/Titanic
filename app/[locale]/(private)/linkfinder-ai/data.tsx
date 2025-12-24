@@ -18,7 +18,7 @@ import {
   XMarkIcon,
 } from "@heroicons/react/24/outline";
 import { ExclamationIcon, XIcon as XMarkIcon2 } from "@/components/Icons";
-import { Alert, Checkbox, message } from "antd";
+import { Alert, Checkbox } from "antd";
 import clsx from "clsx";
 import { useRouter } from "@/i18n/routing";
 import { useEffect, useState } from "react";
@@ -32,6 +32,7 @@ import Image from "next/image";
 import { DOMAIN_REGEX } from "@/utils/regex";
 import CustomTooltip from "@/components/Customized/Tooltip";
 import { useTheme } from "@/components/theme-provider";
+import { useMessage } from "@/hooks/useMessage";
 
 const StyledDiv = styled.div<{ $darkMode: boolean }>`
   .bg-hover {
@@ -106,6 +107,7 @@ export default function LinkfinderAi() {
   const [data, setData] = useState({} as TSearchAiQuery);
   const [isSearchCompleted, setIsSearchCompleted] = useState(false);
   let timeoutId: ReturnType<typeof setTimeout>;
+  const message = useMessage();
 
   // console.log("data", data.keywords);
 

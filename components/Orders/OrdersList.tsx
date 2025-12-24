@@ -11,11 +11,12 @@ import { IFulfillment } from "@/types/order";
 import { ISort } from "@/types/sort";
 import Axios from "@/utils/axios";
 import { formatCommas } from "@/utils/functions";
-import { Modal, message } from "antd";
+import { App } from "antd";
 import ApproveContentModal from "../Modals/OrderFlow/ApproveContentModal";
 import UndoDeliveryModal from "../Modals/OrderFlow/UndoDeliveryModal";
 import AdminDeliverOrderModalsView from "../Others/AdminDeliverOrderModalsView";
 import SendNotRespondingMailModalVisible from "../Modals/OrderFlow/SendNotRespondingMailModalVisible";
+import { useMessage } from "@/hooks/useMessage";
 
 interface OrdersListProps {
   orderType: string;
@@ -31,6 +32,8 @@ interface OrdersListProps {
 }
 
 export default function OrdersList({ orderType, status }: OrdersListProps) {
+  const { modal } = App.useApp();
+  const message = useMessage();
   // orders
   const [orders, setOrders] = useState<IFulfillment[]>([]);
   const [loading, setLoading] = useState(true);
@@ -146,7 +149,7 @@ export default function OrdersList({ orderType, status }: OrdersListProps) {
   };
 
   const handleSendNotRespondingMail = async (order: IFulfillment) => {
-    Modal.confirm({
+    modal.confirm({
       title: "Send customer notification mail",
       content:
         "The Publisher has not responded for 7days+ since the Contacting Publisher step started. Do you want to send a notification mail about this to the customer?",

@@ -13,13 +13,14 @@ import BatchUploadedProductsTable from "@/components/Tables/BatchUploadedProduct
 import { IBatch, IBatchProduct } from "@/types/portfolio";
 import Axios from "@/utils/axios";
 import { generateUniqueCode } from "@/utils/functions";
-import { Modal, Spin, Tabs, message } from "antd";
+import { App, Modal, Spin, Tabs } from "antd";
 import clsx from "clsx";
 import moment from "moment";
 import { useRouter } from "@/i18n/routing";
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
+import { useMessage } from "@/hooks/useMessage";
 
 type ITabData = {
   OVERVIEW: {
@@ -51,6 +52,8 @@ type ITabData = {
 export default function AdminBatchDetailsPage() {
   const t = useTranslations("AdminBatchDetails");
   const router = useRouter();
+  const { modal } = App.useApp();
+  const message = useMessage();
   const { batchId: encodedBatchId } = useParams<{ batchId: string }>();
   const batchId = decodeURIComponent(encodedBatchId as string);
 
@@ -209,7 +212,7 @@ export default function AdminBatchDetailsPage() {
   };
 
   const handleTransferBackClick = () => {
-    Modal.confirm({
+    modal.confirm({
       title: t("confirmTransferTitle"),
       content:
         tab === "REVIEW" ? (
@@ -228,7 +231,7 @@ export default function AdminBatchDetailsPage() {
   const handleTransferClick = () => {
     if (tab === "REVIEW") return setConfirmSubmitModalOpen(true);
 
-    Modal.confirm({
+    modal.confirm({
       title: t("confirmTransferTitle"),
       content:
         tab === "OVERVIEW" ? (
@@ -255,7 +258,7 @@ export default function AdminBatchDetailsPage() {
   };
 
   const handleDeleteClick = () => {
-    Modal.confirm({
+    modal.confirm({
       title: t("confirmDeleteTitle"),
       content: t("confirmDeleteContent"),
       okText: t("delete"),

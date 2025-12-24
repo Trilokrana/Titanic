@@ -8,12 +8,15 @@ import UpdatePermissionsModal from "@/components/Modals/Others/UpdatePermissions
 import InternalAccountsTable from "@/components/Tables/InternalAccountsTable";
 import { IInternalUser } from "@/types/internal-accounts";
 import Axios from "@/utils/axios";
-import { Button, Modal, Spin, message } from "antd";
+import { App, Button, Spin } from "antd";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
+import { useMessage } from "@/hooks/useMessage";
 
 export default function AdminAccessPage() {
   const t = useTranslations("AdminAccess");
+  const { modal } = App.useApp();
+  const message = useMessage();
 
   const [loading, setLoading] = useState(true);
   const [showIntAccModal, setShowIntAccModal] = useState(false);
@@ -36,7 +39,7 @@ export default function AdminAccessPage() {
   };
 
   const handleDelete = (acc: IInternalUser) => {
-    Modal.confirm({
+    modal.confirm({
       title: t("confirmDeletionTitle"),
       content: t("confirmDeletionContent"),
       okText: t("confirm"),
@@ -48,7 +51,7 @@ export default function AdminAccessPage() {
             {
               ID: acc.ID,
               UUID: acc.UUID,
-            },
+            }
           );
 
           if (resp.data?.error) {
@@ -87,12 +90,11 @@ export default function AdminAccessPage() {
       i.EMAIL?.toLowerCase().includes(searchVal.toLowerCase()) ||
       i.FNAME?.toLowerCase().includes(searchVal.toLowerCase()) ||
       i.LNAME?.toLowerCase().includes(searchVal.toLowerCase()) ||
-      i.ID?.toLowerCase().includes(searchVal.toLowerCase()),
+      i.ID?.toLowerCase().includes(searchVal.toLowerCase())
   );
 
   return (
     <>
-
       <div className="flex items-center justify-between">
         <div className="text-content text-22 xl:text-24 font-medium leading-[38px]">
           {t("manageAccess")}

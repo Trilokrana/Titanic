@@ -144,9 +144,12 @@ export default function AdminBatchesPage() {
         <div className="p-6 min-h-[500px]">
           {!loading ? (
             <div className="grid lg:grid-cols-3 xxl:grid-cols-5 gap-6">
-              {batches.map((batch, index) => (
-                <div className="bg-[#F9FAFB] border-[#EAECF0] border rounded-xl text-black">
-                  <Link key={index} href={`/admin/batches/${batch.ID}`}>
+              {batches.map((batch) => (
+                <div
+                  key={batch.ID}
+                  className="bg-[#F9FAFB] border-[#EAECF0] border rounded-xl text-black"
+                >
+                  <Link href={`/admin/batches/${batch.ID}`}>
                     <div className="g-[#F9FAFB] border-[#EAECF0] border rounded-xl text-black">
                       <div className="p-4 border-[#EAECF0] border-b gap-[20px] flex justify-between items-center">
                         <div className="flex gap-4  items-center">

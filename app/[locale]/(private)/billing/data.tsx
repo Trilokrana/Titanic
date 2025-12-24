@@ -8,12 +8,13 @@ import BasicMeta from "@/components/Others/BasicMeta";
 import InvoicesView from "@/components/Others/InvoicesView";
 import { useShared } from "@/context/SharedContext";
 import { useTranslations } from "next-intl";
-import { message } from "antd";
 import Axios from "@/utils/axios";
+import { useMessage } from "@/hooks/useMessage";
 
 export default function Billing() {
   const  t  = useTranslations("billing");
   const { customer, setCustomer } = useShared();
+  const message = useMessage();
 
   const formik = useFormik({
     initialValues: {

@@ -72,7 +72,7 @@ export default function FilterDropdown({
 
     if (search.length) {
       return newData.filter((opt: any) =>
-        t(opt.value)?.toLowerCase().includes(search?.toLowerCase()),
+        t(opt.value)?.toLowerCase().includes(search?.toLowerCase())
       );
     }
     return newData;
@@ -135,7 +135,7 @@ export default function FilterDropdown({
       <Button
         className={cn(
           "overflow-hidden !h-[40px] text-14 bg-white px-[14px] rounded-[8px] flex justify-between items-center",
-          className,
+          className
         )}
       >
         <div className="flex items-center mr-[10px]">

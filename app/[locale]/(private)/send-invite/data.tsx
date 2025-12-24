@@ -5,12 +5,12 @@ import BasicMeta from "@/components/Others/BasicMeta";
 import { nonWorkDomainsRegex } from "@/data/non-work-mails";
 import { useRouter } from "@/i18n/routing";
 import Axios from "@/utils/axios";
-import { message } from "antd";
 import { Spinner } from "flowbite-react";
 import { useLocale, useTranslations } from "next-intl";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
+import { useMessage } from "@/hooks/useMessage";
 
 interface UtmParameters {
     UTM_SOURCE?: string;
@@ -58,6 +58,7 @@ export default function SendInvite() {
     const router = useRouter();
     const lang = useLocale();
     const searchParams = useSearchParams();
+  const message = useMessage();
 
     const email = searchParams.get("email") ?? "";
     const utmParameters = searchParams.get("utm-parameters") ?? "";

@@ -6,16 +6,17 @@ import {
 } from "@/components/Icons";
 import Axios from "@/utils/axios";
 import { ArrowLeftIcon } from "@heroicons/react/24/outline";
-import { message } from "antd";
 import {useLocale, useTranslations} from "next-intl";
 import { Link } from "@/i18n/routing";
 import { useRouter } from "@/i18n/routing"
 import { useEffect } from "react";
+import { useMessage } from "@/hooks/useMessage";
 
 export default function EmailPasswordVerify() {
   const t = useTranslations("ResetPasswordSent");
   const lang = useLocale();
   const Router = useRouter();
+  const message = useMessage();
 
   const MailClients = [
     {

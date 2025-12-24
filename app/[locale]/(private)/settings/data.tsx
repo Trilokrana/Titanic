@@ -6,10 +6,11 @@ import { useShared } from "@/context/SharedContext";
 import { ChangeEmailSchema, ChangePasswordSchema } from "@/schema/auth";
 import Axios from "@/utils/axios";
 import supabase from "@/utils/supabase";
-import { Tabs, message } from "antd";
+import { Tabs } from "antd";
 import { ErrorMessage, Field, Form, Formik } from "formik";
 import { useTranslations } from "next-intl";
 import styled from "styled-components";
+import { useMessage } from "@/hooks/useMessage";
 
 const CustomTabs = styled(Tabs)`
   width: 100%;
@@ -32,6 +33,7 @@ export default function Settings() {
 
   const [loading, setLoading] = useState(true);
   const [initialData, setInitialData] = useState<any>({});
+  const message = useMessage();
 
   const handleChangeEmailSubmit = async (values: any, { resetForm }: any) => {
     if (!!!customer) return;

@@ -96,14 +96,14 @@ export default function OrderPublisherRejected({
           message.success("Alternatives are ready!");
         } else {
           setKeywordInputError(
-            "No matches found! Please try with a different keyword."
+            "No matches found! Please try with a different keyword"
           );
         }
         setFindingAlternatives(false);
       })
       .catch(() => {
         setKeywordInputError(
-          "No matches found! Please try with a different keyword."
+          "No matches found! Please try with a different keyword"
         );
       });
     setFindingAlternatives(false);
@@ -282,9 +282,7 @@ export default function OrderPublisherRejected({
             >
               <div className="px-[40px]">
                 <div className="text-14">
-                  {t(
-                    "Our Linkfinder Ai has provided you with alternative suggestions. Please confirm one of these options. If neither is suitable, feel free to request another alternative or cancel the order."
-                  )}
+                  {t("alternatives_message_publisher_rejected")}
                 </div>
 
                 <div

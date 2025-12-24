@@ -20,6 +20,7 @@ export default function LoginLinkModal({
   const message = useMessage();
   const [loginLink, setLoginLink] = useState("");
   const [loading, setLoading] = useState(false);
+  const message = useMessage();
   const handleGenerate = async () => {
     // Axios call
     try {
@@ -39,6 +40,7 @@ export default function LoginLinkModal({
   };
   return (
     <PopupModal
+      width={"500px"}
       open={props?.show}
       onClose={props.onClose}
       header={

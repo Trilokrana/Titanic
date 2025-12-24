@@ -5,7 +5,7 @@ import Axios from "@/utils/axios";
 import { getLink } from "@/utils/functions";
 import supabase from "@/utils/supabase";
 import config from "@/utils/config";
-import { Divider, message } from "antd";
+import { Divider } from "antd";
 import { Field, Form, Formik } from "formik";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
@@ -15,6 +15,7 @@ import { useEffect, useState } from "react";
 import Button from "../../Customized/Button";
 import FormButton from "../../Customized/FormButton";
 import { cn } from "@/utils/cn";
+import { useMessage } from "@/hooks/useMessage";
 
 export default function Register() {
   const t = useTranslations("Register");
@@ -24,6 +25,7 @@ export default function Register() {
   const searchParams = useSearchParams();
   const [enableSubmit, setEnableSubmit] = useState(false);
   const [showWorkEmailError, setShowWorkEmailError] = useState(false);
+  const message = useMessage();
 
   const handleSubmit = async (values: any, { resetForm }: any) => {
     if (enableSubmit) {

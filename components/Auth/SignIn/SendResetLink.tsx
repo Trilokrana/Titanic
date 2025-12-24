@@ -3,18 +3,19 @@
 import { PasswordIcon } from "@/components/Icons";
 import { CreateAccountSchema } from "@/schema/auth";
 import Axios from "@/utils/axios";
-import { message } from "antd";
 import { cn } from "@/utils/cn";
 import { ErrorMessage, Field, Form, Formik } from "formik";
 import {useTranslations} from "next-intl";
 import { useRouter } from "@/i18n/routing";
 import FormButton from "../../Customized/FormButton";
 import Input from "antd/es/input/Input";
+import { useMessage } from "@/hooks/useMessage";
 
 export default function SendResetLink() {
   const router = useRouter();
   const t = useTranslations("ResetPassword");
   const lang = useTranslations("global");
+  const message = useMessage();
 
   const handleSubmit = async (values: any, { resetForm }: any) => {
     try {

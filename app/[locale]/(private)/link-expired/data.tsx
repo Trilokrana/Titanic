@@ -4,16 +4,17 @@ import FormButton from "@/components/Customized/FormButton";
 import PageLayout from "@/components/Layout/Others/PageLayout";
 import BasicMeta from "@/components/Others/BasicMeta";
 import Axios from "@/utils/axios";
-import { message } from "antd";
 import {useTranslations,  useLocale } from "next-intl";
 import { useRouter } from "@/i18n/routing";
 import { useEffect, useState } from "react";
+import { useMessage } from "@/hooks/useMessage";
 
 export default function LinkExpired() {
   const t = useTranslations("LinkExpired");
   const lang = useLocale();
   const [loading, setLoading] = useState(false);
   const router = useRouter();
+  const message = useMessage();
 
   const handleResend = async () => {
     let user_email = localStorage.getItem("user_email");

@@ -3,13 +3,14 @@ import {
   WrenchScrewdriverIcon,
   XCircleIcon,
 } from "@heroicons/react/24/outline";
-import { Button, Modal, Switch, Tooltip } from "antd";
+import { App, Button, Switch, Tooltip } from "antd";
 import { useRouter } from "@/i18n/routing";
 import { useSearchParams } from "next/navigation";
 import React, { useEffect, useState } from "react";
 import styled from "styled-components";
 import SearchInput from "../Customized/SearchInput";
 import BulkActionModal from "../Modals/OrderFlow/BulkActionModal";
+import { useMessage } from "@/hooks/useMessage";
 
 const FilterSwitch = styled(Switch)`
   background: #f2f4f7;
@@ -50,7 +51,8 @@ export default function OrdersFiltersAdmin({
   onCopyModeChange,
   onOverdueModeChange,
 }: OrdersFiltersAdminProps) {
-  const router = useRouter();
+  const { modal } = App.useApp();
+  const message = useMessage();
   const searchParams = useSearchParams();
   const [searchVal, setSearchVal] = useState("");
   const [overdueMode, setOverdueMode] = useState(false);
@@ -133,7 +135,7 @@ export default function OrdersFiltersAdmin({
                 type="text"
                 className="flex items-center justify-center"
                 onClick={() =>
-                  Modal.confirm({
+                  modal.confirm({
                     type: "info",
                     okType: "danger",
                     okText: "Confirm",

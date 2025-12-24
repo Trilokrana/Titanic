@@ -234,14 +234,14 @@ export default function OrderPublisherIssue({
           message.success("Alternatives are ready!");
         } else {
           setKeywordInputError(
-            "No matches found! Please try with a different keyword."
+            "No matches found! Please try with a different keyword"
           );
         }
         setFindingAlternatives(false);
       })
       .catch(() => {
         setKeywordInputError(
-          "No matches found! Please try with a different keyword."
+          "No matches found! Please try with a different keyword"
         );
       });
     setFindingAlternatives(false);
@@ -256,11 +256,12 @@ export default function OrderPublisherIssue({
     })
       .then(async (res) => {
         if (res.data?.payment_needed === true) {
-          // Load the Stripe library and create a Stripe instance
-          const stripe = await loadStripe(res.data.publicKey);
-
-          // Redirect the user to the Stripe checkout page with the session ID
-          // await stripe?.redirectToCheckout({ sessionId: res.data.sessionId });
+          const { sessionId, sessionUrl } = res.data;
+          if (sessionUrl) {
+            window.location.href = sessionUrl;
+          } else {
+            message.error("Unable to initialize checkout. Please try again.");
+          }
         } else if (res.data?.ID) {
           refreshCustomer();
           onAction(res.data);
@@ -456,9 +457,7 @@ export default function OrderPublisherIssue({
             >
               <div className="px-[40px]">
                 <div className="text-14">
-                  {t(
-                    "Our Linkfinder Ai has provided you with alternative suggestions. Please confirm one of these options. If neither is suitable, feel free to request another alternative or cancel the order."
-                  )}
+                  {t("alternatives_message_publisher_not_responding")}
                 </div>
 
                 <div
@@ -644,11 +643,7 @@ export default function OrderPublisherIssue({
               }
             >
               <div className="px-[40px]">
-                <div className="text-14">
-                  {t(
-                    "You've selected an alternative. Please confirm your choice. Alternatively, you can go back or cancel the order."
-                  )}
-                </div>
+                <div className="text-14">{t("select_the_alternative")}</div>
 
                 <div
                   className={clsx(

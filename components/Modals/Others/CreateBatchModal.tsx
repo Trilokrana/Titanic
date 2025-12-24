@@ -4,13 +4,14 @@ import {
   InfoCircleIcon,
 } from "@/components/Icons";
 import { chunkArray, papaPromise } from "@/utils/functions";
-import { message, ModalProps, Select, Tooltip } from "antd";
+import { ModalProps, Select, Tooltip } from "antd";
 import { useEffect, useState } from "react";
 import Modal from "../../Customized/Modal";
 import Axios from "@/utils/axios";
 import Input from "@/components/Customized/Input";
 import Switch from "@/components/Customized/Switch";
 import { TypeDomainSubmission } from "@/types/portfolio";
+import { useMessage } from "@/hooks/useMessage";
 
 interface ImportProductsModalProps extends ModalProps {
   onImportComplete: () => void;
@@ -24,6 +25,7 @@ export default function CreateBatchModal({
   domains,
   ...props
 }: ImportProductsModalProps) {
+  const message = useMessage();
   const [activateImport, setActivateImport] = useState(false);
   const [importing, setImporting] = useState(false);
   const [importComplete, setImportComplete] = useState(false);
