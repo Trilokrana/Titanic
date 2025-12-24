@@ -517,8 +517,8 @@
   },
   "Dashboard": {
     "PAYMENT_CANCEL": "Something went wrong with the payment!",
-    "Domain is required": "Domain is required",
-    "This field is required": "This field is required",
+    "Domain is required":"Domain is required",
+    "This field is required":"This field is required",
     "Music & Audio 1": "Music & Audio 1",
     "& Politics": "& Politics",
     "Government": "Government",
