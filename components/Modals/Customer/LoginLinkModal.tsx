@@ -17,7 +17,6 @@ export default function LoginLinkModal({
   customer,
   ...props
 }: LoginLinkModalProps) {
-  const message = useMessage();
   const [loginLink, setLoginLink] = useState("");
   const [loading, setLoading] = useState(false);
   const message = useMessage();
@@ -57,7 +56,7 @@ export default function LoginLinkModal({
             </div>
           </div>
         </div>
-      }  
+      }
       footer={null}
     >
       <div className="text-16 leading-24 space-y-4">
