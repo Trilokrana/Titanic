@@ -408,7 +408,7 @@ export default function AISearchResultAdmin({ data }: AiSearchResultProps) {
                         <td className="text-14 text-left py-[16px] px-[24px]">
                           #{i + 1}
                         </td>
-                        <td className="text-14 py-[16px] pr-[24px] text-white hover:underline">
+                        <td className="text-14 py-[16px] pr-[24px] dark:text-white text-gray-700 hover:underline">
                           {extractDomain(r.URL)}
                         </td>
                         <td className="text-14 text-right py-[16px] px-[24px]">

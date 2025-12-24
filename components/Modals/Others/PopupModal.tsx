@@ -31,14 +31,16 @@ export default function PopupModal({
   className,
   closable = true,
   centered = true,
+  ...rest
 }: PopupModalProps) {
   return (
     <CustomModal
+      width={500}
       centered={centered}
       open={open}
       closable={closable}
       className={cn(
-        "w-full max-w-[500px] shadow-[0_20px_24px_-4px_rgba(16,24,40,0.08),0_8px_8px_-4px_rgba(16,24,40,0.03)] bg-background rounded-lg",
+        "shadow-[0_20px_24px_-4px_rgba(16,24,40,0.08),0_8px_8px_-4px_rgba(16,24,40,0.03)] bg-background rounded-lg",
         className
       )}
       styles={{ body: { padding: 0 } }}
@@ -46,6 +48,7 @@ export default function PopupModal({
       title={<div className="px-6">{header}</div>}
       footer={footer ? <div className="px-6">{footer}</div> : false}
       onCancel={onCancel ?? onClose}
+      {...rest}
     >
       {!noDivider && <Divider />}
       <div className="px-6">{children}</div>

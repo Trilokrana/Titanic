@@ -97,7 +97,7 @@ const SerpResultsTable = ({
                     <Link
                       href={r.URL}
                       target="_blank"
-                      className="text-white hover:underline"
+                      className="dark:text-white text-gray-700 hover:underline"
                     >
                       {extractDomain(r.URL)}
                     </Link>
@@ -112,7 +112,7 @@ const SerpResultsTable = ({
 
                   <td className="text-14 text-right py-[16px] px-[24px]">
                     {Math.round(r.TRAFFIC_VALUE) === 0 ? (
-                      <TablePopover content="Keine CPC-Daten verfügbar, möglicherweise wegen Inhaltsrichtlinien." />
+                      <TablePopover content="Keine CPC-Daten verfügbar, möglicherweise wegen Inhaltsrichtlinien" />
                     ) : (
                       <>
                         {lang !== "de" && "€ "}

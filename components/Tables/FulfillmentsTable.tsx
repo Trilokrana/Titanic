@@ -340,7 +340,7 @@ export default function FulfillmentsTable({
                 ) : (
                   <Link
                     href={`/admin/old_products?search=${order.PRODUCT}`}
-                    className="flex items-center whitespace-nowrap"
+                    className="flex items-center whitespace-nowrap text-gray-700 hover:text-gray-800"
                   >
                     {order.PRODUCT}
                   </Link>
@@ -372,7 +372,7 @@ export default function FulfillmentsTable({
                 ) : (
                   <Link
                     href={`/admin/customers?search=${order.CUSTOMER_ID}`}
-                    className="flex items-center whitespace-nowrap"
+                    className="flex items-center whitespace-nowrap text-gray-700 hover:text-gray-800"
                   >
                     {truncate(order.EMAIL, 20)}
                   </Link>
