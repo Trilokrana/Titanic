@@ -1075,7 +1075,9 @@
     "happy to find you the best backlinks": "Wir zeigen dir gerne, wie du die besten Backlinks für deine Projekte findest!",
     "Chat now!": "Jetzt chatten!",
     "Technical problems reported": "Technische Probleme gemeldet",
-    "Error Message": "Das Nutzererlebnis kann momentan beeinflusst sein. Wir sind dran!"
+    "Error Message": "Das Nutzererlebnis kann momentan beeinflusst sein. Wir sind dran!",
+    "PAYMENT_CANCEL": "Bei der Zahlung ist etwas schief gelaufen!",
+    "Invalid URL format" : "Ungültiges URL-Format"
   },
   "Sidebar": {
     "Dashboard": "Dashboard",
@@ -2373,7 +2375,8 @@
     "stepsDescription1": "Wähle einen passenden <strong>Publisher (Seite)</strong> aus und klickst auf \"In den Warenkorb\". Anschließend klickst auf das Warenkorb-Icon, oben rechts in der Navigationsleiste. Im Warenkorb kannst du die <strong>Menge</strong> an gewünschten Backlinks anpassen. Anschließend klickst auf \"Nächster Schritt\".",
     "stepsDescription2": "Du wirst nun zur Kasse geleitet und kannst deine Buchung mit einer beliebigen Zahlungsmethode abschließen. Nach erfolgreicher Zahlung erhältst du eine <strong> Rechnungs- und Personalisierungs-E-Mail. </strong> Unter dem Reiter \"Buchungen\" kannst du anschließend deine <strong> Buchung personalisieren. </strong> Neben der <strong> URL </strong> und dem <strong> Ankertext, </strong> kannst du auch Angaben zum Textinhalt machen oder ein beliebiges Veröffentlichungsdatum auswählen. Danach klickst du einfach auf \"senden\".",
     "stepsDescription3": "Sobald wir deine Personalisierung erhalten, erstellen wir einen hochwertigen, redaktionellen Text, in dem wir deinen Link nach deinen Wünschen platzieren. Nachdem der Text fertiggestellt ist, kontaktieren wir umgehend den Publisher und bringen in Erfahrung, ob dein Linkziel und Ankertext veröffentlicht werden können. Gibt uns der Publisher ein \"GO\", bestätigen wir die Veröffentlichung. Anschließend <strong> übermitteln wir dir deinen Backlink per E-Mail </strong> und im Reiter \"Buchungen\" unter der entsprechenden Buchung.",
-    "UnableToInitializeCheckout": "Checkout konnte nicht initialisiert werden. Bitte versuchen Sie es erneut."
+    "UnableToInitializeCheckout": "Checkout konnte nicht initialisiert werden. Bitte versuchen Sie es erneut.",
+    "Internal server error": "Interner Serverfehler. Bitte versuchen Sie es erneut."
   },
   "pagination": {
     "Previous Page": "Zurück",
@@ -2461,7 +2464,8 @@
     "A notification when an alternative option is confirmed": "Eine Benachrichtigung, wenn eine alternative Option bestätigt wird.",
     "Content Subscription Update": "Inhalts-Abo Update",
     "Updates related to your content subscription": "Updates zu Ihrem Inhalts-Abonnement.",
-    "Check/uncheck which notification you would like to receive from Linkbroker platform": "Markieren Sie, welche Benachrichtigungen Sie von der Linkbroker-Plattform erhalten möchten"
+    "Check/uncheck which notification you would like to receive from Linkbroker platform": "Markieren Sie, welche Benachrichtigungen Sie von der Linkbroker-Plattform erhalten möchten",
+    "Balance Withdrawal":"Auszahlung durchgeführt"
   },
   "faq": {
     "Do you have more questions?": "Hast du weitere Fragen?",
