@@ -2212,6 +2212,8 @@
   "NavBar": {
     "Activities": "Aktivitäten",
     "CANCELLED": "Storniert",
+    "Confirm alternative": "Alternative bestätigen",
+    "Delivery": "Lieferung",
     "Cancelled": "Storniert",
     "Messages": "Nachrichten",
     "Account": "Konto",
@@ -2959,6 +2961,8 @@
     "Send now!": "Jetzt senden!"
   },
   "global": {
+    "alternatives_message_publisher_not_responding": "Du hast zwei Alternativorschläge von unseren Team erhalten. Bitte bestätige eine dieser Optionen. Falls keine davon passend is kannst du uns entweder um eine weitere Alternative bitten, oder die Bestellung stornieren.",
+    "alternatives_message_publisher_rejected": "Du hast zwei Alternativorschläge von unseren Team erhalten. Bitte bestätige eine dieser Optionen. Falls keine davon passend is kannst du uns entweder um eine weitere Alternative bitten, oder die Bestellung stornieren.",
     "Which URL do you want your backlink to link to?": "Welche URL soll Ihr Backlink verlinken?",
     "Domain Rating": "Domain Rating",
     "Domain Authority": "Domain Authority",
@@ -3130,6 +3134,8 @@
     "NO_VALID_ORDERS": "Keine gültigen Bestellungen",
     "AI-generated Anchortext": "KI-generierter Ankertext",
     "Publication": "Veröffentlichung",
+    "select_the_alternative": "Du hast eine Alternative ausgewählt. Bitte bestätige deine Auswahl. Alternativ kannst du zurückgehen, oder die Bestellung stornieren.",
+
     "As soon as possible": "So schnell wie möglich",
     "Schedule publication": "Veröffentlichung planen",
     "This order was cancelled": "Diese Bestellung wurde storniert",
@@ -3191,6 +3197,7 @@
     "Personalize another backlink available from": "Weiteren Backlink personalisieren (verfügbar von",
     "The sum of": "Die Summe von",
     "creditAdded": "wurde zu Ihrem Guthaben hinzugefügt.",
+    "No matches found! Please try with a different keyword": "Keine Treffer gefunden! Bitte versuche es mit einem anderen Stichwort.",
     "enjoyBrowsing": "Wir wünschen Ihnen viel Spaß beim Stöbern.",
     "confirmed as an alternative": "als Alternative bestätigt",
     "Choose alternative": "Alternative wählen",
