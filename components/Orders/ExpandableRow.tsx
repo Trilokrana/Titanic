@@ -321,8 +321,8 @@ export default function ExpandableRow({
             >
               {order.EK > 0
                 ? `${Math.round(
-                    ((getPrice(order) - +order.EK) / getPrice(order)) * 100
-                  )}%`
+                  ((getPrice(order) - +order.EK) / getPrice(order)) * 100
+                )}%`
                 : " -"}
             </AntTooltip>
           </TableCell>
@@ -334,7 +334,7 @@ export default function ExpandableRow({
                   ? `/admin/products?search=${order.PRODUCT}`
                   : `/contentlinks?search=${order.PRODUCT}`
               }
-              className="flex items-center "
+              className="flex items-center text-gray-500 hover:text-gray-600"
             >
               <ExportIcon
                 stroke="#475467"
@@ -348,7 +348,7 @@ export default function ExpandableRow({
               {!!order.PROJECT ? (
                 <Link
                   href={`/projects/${order.PROJECT}`}
-                  className="flex items-center"
+                  className="flex items-center text-gray-500 hover:text-gray-600"
                 >
                   <ExportIcon
                     stroke="#475467"
@@ -365,7 +365,7 @@ export default function ExpandableRow({
             <TableCell>
               <Link
                 href={`/admin/customers?search=${order.customers?.EMAIL}`}
-                className="flex items-center"
+                className="flex items-center text-gray-500 hover:text-gray-600"
               >
                 <ExportIcon
                   stroke="#475467"
@@ -475,7 +475,7 @@ export default function ExpandableRow({
                 ) : order.STATUS === "CANCELLED" ? (
                   <button className="w-full min-h-[40px] py-2 px-2 text-16 rounded-xl font-semibold flex justify-center items-center bg-[#1A2742] text-white">
                     {t(
-                      "We are sorry to inform you that the publisher has rejected your order. Your payment has already been refunded."
+                      "cancellationRefundedNotice"
                     )}
                   </button>
                 ) : order.STATUS === "PROCEEDING" ? (

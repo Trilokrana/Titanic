@@ -15,7 +15,7 @@ import {
 } from "@heroicons/react/24/outline";
 import { Table } from "flowbite-react";
 import moment from "moment";
-import { useRouter } from "@/i18n/routing";
+import { Link, useRouter } from "@/i18n/routing";
 import {
   HeadCell,
   TableBody,

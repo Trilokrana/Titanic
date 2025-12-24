@@ -3825,6 +3825,12 @@
     "Invalid phone number": "Ungültige Telefonnummer"
   },
   "LinkFinderAI": {
+    "Keine CPC-Daten verfügbar, möglicherweise wegen Inhaltsrichtlinien": "Keine CPC-Daten verfügbar, möglicherweise wegen Inhaltsrichtlinien",
+    "Education": "Bildung",
+    "7-12 education": "Schulbildung 7.-12. Klasse",
+    "k-6 education": "Schulbildung K-6",
+    "homework/study tips": "Hausaufgaben/Lerntipps",
+    "special education": "Sonderpädagogik",
     "Business": "Wirtschaft",
     "Traffic": "Traffic",
     "Shopping": "Einkaufen",

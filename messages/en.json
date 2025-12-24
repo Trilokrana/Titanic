@@ -3826,6 +3826,12 @@
     "Invalid phone number": "Invalid phone number"
   },
   "LinkFinderAI": {
+  "Keine CPC-Daten verfügbar, möglicherweise wegen Inhaltsrichtlinien": "No CPC data available, possibly due to content policies",
+    "Education": "Education",
+    "7-12 education": "7-12 Education",
+    "k-6 education": "K-6 Education",
+    "homework/study tips": "Homework/Study Tips",
+    "special education": "Special Education",
     "Total (net):": "Total (net):",
     "overview": "Overview",
     "advertising": "Advertising",

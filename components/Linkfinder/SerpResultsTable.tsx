@@ -94,7 +94,7 @@ const SerpResultsTable = ({
                     #{serpResult.indexOf(r) + 1}
                   </td>
                   <td className="text-14 py-[16px] pr-[24px]">
-                    <Link href={r.URL} target="_blank" className="">
+                    <Link href={r.URL} target="_blank" className="text-gray-700">
                       {extractDomain(r.URL)}
                     </Link>
                   </td>
@@ -108,7 +108,7 @@ const SerpResultsTable = ({
 
                   <td className="text-14 text-right py-[16px] px-[24px]">
                     {Math.round(r.TRAFFIC_VALUE) === 0 ? (
-                      <TablePopover content="Keine CPC-Daten verfügbar, möglicherweise wegen Inhaltsrichtlinien." />
+                      <TablePopover content="Keine CPC-Daten verfügbar, möglicherweise wegen Inhaltsrichtlinien" />
                     ) : (
                       <>
                         {lang !== "de" && "€ "}

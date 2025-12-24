@@ -3,11 +3,11 @@ import { ModalProps } from "flowbite-react";
 import { cn } from "@/utils/cn";
 import { ICustomerAdmin as ICustomer } from "@/types/customer";
 import { CopyIcon, EuroCircleIcon, LinkIcon } from "@/components/Icons";
-import { message } from "antd";
 import PopupModal from "../Others/PopupModal";
 import Axios from "@/utils/axios";
 import Button from "@/components/Customized/Button";
 import copy from "copy-to-clipboard";
+import { useMessage } from "@/hooks/useMessage";
 
 interface LoginLinkModalProps extends ModalProps {
   customer: ICustomer;
@@ -17,6 +17,7 @@ export default function LoginLinkModal({
   customer,
   ...props
 }: LoginLinkModalProps) {
+  const message = useMessage();
   const [loginLink, setLoginLink] = useState("");
   const [loading, setLoading] = useState(false);
   const handleGenerate = async () => {
@@ -54,7 +55,7 @@ export default function LoginLinkModal({
             </div>
           </div>
         </div>
-      }
+      }  
       footer={null}
     >
       <div className="text-16 leading-24 space-y-4">
