@@ -285,7 +285,7 @@ const ProductRow = ({
             <Link
               target="_blank"
               href={"https://" + p.DOMAIN}
-              className="hover:opacity-80"
+              className="hover:opacity-80 text-white hover:underline"
             >
               {p.DOMAIN}
             </Link>
