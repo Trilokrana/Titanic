@@ -84,7 +84,7 @@ export default function ArchiveProjectModal({
 
           <FormButton
             type="submit"
-            className="h-[40px] min-h-[40px] w-full flex-1 rounded-md bg-[#B42318] text-[15px] font-semibold text-white hover:opacity-70"
+            className="h-[40px] min-h-[40px] w-full flex-1 rounded-md bg-[#B42318] text-[15px] font-semibold !text-white hover:opacity-70"
             loading={loading}
             onClick={() => setLoading(true)}
           >

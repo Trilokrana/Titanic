@@ -191,7 +191,7 @@ export default function DisavowFulfillmentsTable({
                 ) : (
                   <Link
                     href={`/admin/customers?search=${order.CUSTOMER_ID}`}
-                    className="flex items-center whitespace-nowrap"
+                    className="flex items-center whitespace-nowrap text-gray-700 "
                   >
                     {truncate(order.EMAIL, 40)}
                   </Link>
