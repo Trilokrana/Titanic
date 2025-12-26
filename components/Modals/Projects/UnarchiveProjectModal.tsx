@@ -79,14 +79,14 @@ export default function UnarchiveProjectModal({
             type="button"
             // disabled={isSubmitting}
             onClick={props.onClose}
-            className="bg-secondary h-[40px] min-h-[40px] w-full flex-1 rounded-md text-[15px] font-normal text-[#667085] hover:opacity-70"
+            className="bg-secondary h-[40px] min-h-[40px] w-full flex-1 rounded-md text-[15px] font-normal !text-[#667085] hover:opacity-70"
           >
             {t("Cancel")}
           </button>
 
           <FormButton
             type="submit"
-            className="h-[40px] min-h-[40px] w-full flex-1 rounded-md bg-[#4BC34B] text-[15px] font-semibold text-white hover:opacity-70"
+            className="h-[40px] min-h-[40px] w-full flex-1 rounded-md bg-[#4BC34B] text-[15px] font-semibold !text-white hover:opacity-70"
             loading={loading}
             onClick={() => setLoading(true)}
           >

@@ -123,10 +123,10 @@ const GetProduct: React.FC<{ order: Order }> = ({ order }) => {
     name = `${order.PRODUCT} - ${t("Digital PR")}`;
   } else if (order?.IS_LINK_PACKAGE) {
     // @ts-ignore
-    name = `${t("Link Package")} - ${t(order.PACKAGE)}`;
+    name = `${t("Link Package")} - ${order.PACKAGE}`;
   } else if (order?.IS_FORENLINK) {
     // @ts-ignore
-    name = `${t("Forumlink")} - ${t(order.PACKAGE)}`;
+    name = `${t("Forumlink")} - ${order.PACKAGE}`;
   } else if (order?.IS_DISAVOW) {
     name = "Disavow";
   } else if (order?.IS_PRESS_RELEASE) {

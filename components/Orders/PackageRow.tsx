@@ -411,7 +411,7 @@ export default function PackageRow({
               </button>
             ) : */}
             {order.STATUS === "CANCELLED" ? (
-              <button className="w-[170px] h-[38px] text-14 rounded-lg font-semibold flex justify-center items-center bg-secondary text-gray-700">
+              <button className="w-[170px] h-[38px] text-14 rounded-lg font-semibold flex justify-center items-center bg-secondary text-gray-700 ">
                 <CloseHexagonIcon className="h-[18px] w-[18px] mr-1.5" />
                 {t("Cancellation/Rejected")}
               </button>

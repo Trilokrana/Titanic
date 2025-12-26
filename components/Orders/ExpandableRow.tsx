@@ -334,7 +334,7 @@ export default function ExpandableRow({
                   ? `/admin/products?search=${order.PRODUCT}`
                   : `/contentlinks?search=${order.PRODUCT}`
               }
-              className="flex items-center text-gray-500 hover:text-gray-600"
+              className="flex items-center  text-gray-500 "
             >
               <ExportIcon
                 stroke="#475467"
@@ -348,7 +348,7 @@ export default function ExpandableRow({
               {!!order.PROJECT ? (
                 <Link
                   href={`/projects/${order.PROJECT}`}
-                  className="flex items-center text-gray-500 hover:text-gray-600"
+                  className="flex items-center  text-gray-500 "
                 >
                   <ExportIcon
                     stroke="#475467"
@@ -365,7 +365,7 @@ export default function ExpandableRow({
             <TableCell>
               <Link
                 href={`/admin/customers?search=${order.customers?.EMAIL}`}
-                className="flex items-center text-gray-500 hover:text-gray-600"
+                className="flex items-center text-gray-500 "
               >
                 <ExportIcon
                   stroke="#475467"
@@ -387,7 +387,7 @@ export default function ExpandableRow({
               </button>
             ) : */}
               {order.STATUS === "CANCELLED" ? (
-                <button className="w-[170px] h-[38px] text-14 rounded-lg font-semibold flex justify-center items-center bg-secondary text-gray-700">
+                <button className="w-[170px] h-[38px] text-14 rounded-lg font-semibold flex justify-center items-center bg-secondary text-gray-700 ">
                   <CloseHexagonIcon className="h-[18px] w-[18px] mr-1.5" />
                   {t("Cancellation/Rejected")}
                 </button>
@@ -589,7 +589,7 @@ export default function ExpandableRow({
                             {t("In Process")}
                           </div>
                           <div className="font-normal">
-                            {t('Order is being processed"')}
+                            {t('Order is being processed')}
                           </div>
                         </div>
                         <div className="w-[200px] text-14 leading-20 ">

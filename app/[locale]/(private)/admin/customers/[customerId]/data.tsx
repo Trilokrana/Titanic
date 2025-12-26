@@ -144,7 +144,7 @@ export default function AdminCustomerDetailsPage() {
           <>
             <div className="flex justify-between items-center">
               <div className="flex gap-4">
-                {customer.STATUS === "CUSTOMER" ? (
+                {customer?.STATUS === "CUSTOMER" ? (
                   <button className="w-[170px] h-[40px] text-16 rounded-lg font-semibold flex justify-center items-center bg-[#4BC34B] !text-white">
                     <CheckIcon2 className="h-[18px] w-[18px] mr-1.5" />
                     {t("status.customer")}
