@@ -513,6 +513,9 @@
     "complete_registration": "Registrierung abschließen!"
   },
   "Dashboard": {
+    "Competitors prices": "Preise der Wettbewerber",
+    "Competitors": "Wettbewerber",
+    "PRODUCT_UPDATED": "Produkt erfolgreich aktualisiert!",
     "This field is mandatory": "Dieses Feld ist erforderlich",
     "The topic contradicts the publisher's guidelines": "Das Thema widerspricht den Richtlinien des Publishers",
     "This field is required": "Dieses Feld ist erforderlich",

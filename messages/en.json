@@ -516,6 +516,9 @@
     "complete_registration": "Complete registration!"
   },
   "Dashboard": {
+    "Competitors prices": "Competitors prices",
+    "Competitors": "Competitors",
+    "PRODUCT_UPDATED": "Product updated successfully!",
     "This field is mandatory": "This field is mandatory",
     "The topic contradicts the publisher's guidelines": "The topic contradicts the publisher's guidelines.",
     "PAYMENT_CANCEL": "Something went wrong with the payment!",
