@@ -3988,7 +3988,12 @@
     "Link Type": "Link Type",
     "Guarantee": "Guarantee",
     "Acceptance Rate": "Acceptance Rate",
-    "Cancel": "Cancel"
+    "Cancel": "Cancel",
+    "gardening":"Gardening",
+    "interior decorating":"Interior Decorating",
+    "landscaping":"Landscaping",
+    "Home & Garden":"Home & Garden",
+    "remodeling & construction":"Remodeling & Construction"
   },
   "SeoContent": {
     "SEO Content": "SEO Content",
