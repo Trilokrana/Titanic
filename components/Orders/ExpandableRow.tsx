@@ -334,7 +334,7 @@ export default function ExpandableRow({
                   ? `/admin/products?search=${order.PRODUCT}`
                   : `/contentlinks?search=${order.PRODUCT}`
               }
-              className="flex items-center  text-gray-500 "
+              className="flex items-center  text-gray-500! "
             >
               <ExportIcon
                 stroke="#475467"
@@ -348,7 +348,7 @@ export default function ExpandableRow({
               {!!order.PROJECT ? (
                 <Link
                   href={`/projects/${order.PROJECT}`}
-                  className="flex items-center  text-gray-500 "
+                  className="flex items-center  text-gray-500! "
                 >
                   <ExportIcon
                     stroke="#475467"
@@ -365,7 +365,7 @@ export default function ExpandableRow({
             <TableCell>
               <Link
                 href={`/admin/customers?search=${order.customers?.EMAIL}`}
-                className="flex items-center text-gray-500 "
+                className="flex items-center text-gray-500! "
               >
                 <ExportIcon
                   stroke="#475467"

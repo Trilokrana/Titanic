@@ -611,7 +611,7 @@ export default function Forumlinks() {
                   $color="#3E4FEA"
                   type="primary"
                   block
-                  className=" mx-auto text-white h-[48px] !rounded-full font-medium px-8"
+                  className=" mx-auto text-white! h-[48px] !rounded-full font-medium px-8"
                   onClick={() => handleBuyNow(selectedEnterprisePackage!)}
                 >
                   {t("Buy now!")}
@@ -692,10 +692,10 @@ export default function Forumlinks() {
             </div>
           </div>
           <div className="col-span-1 bg-[#0C111D] rounded-[20px] p-8 relative overflow-hidden">
-            <div className="text-white font-bold text-[36px]">
+            <div className="text-white! font-bold text-[36px]">
               {t("Any questions?")}
             </div>
-            <div className="text-white text-sm mt-1">
+            <div className="text-white! text-sm mt-1">
               {t("FORUMLINKS_CHAT_TEXT")}
             </div>
             <div className="mt-6 flex  gap-4">
@@ -850,7 +850,7 @@ export default function Forumlinks() {
         <div className="">
           <div className="flex rounded-[16px] py-[64px] px-[32px] bg-[#0C111D] relative overflow-hidden">
             <div className="w-full">
-              <div className="text-white font-medium text-[32px]">
+              <div className="text-white! font-medium text-[32px]">
                 {t("OUR_TEAM_IS_YOUR_TEAM")}
               </div>
               <div className="text-[#FFFFFFCC] text-[18px] mt-[32px] max-w-xl">

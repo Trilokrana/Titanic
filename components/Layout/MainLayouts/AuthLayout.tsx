@@ -62,7 +62,7 @@ export default function AuthLayout({
             <Button
               type="default"
               icon={<UserSwitchOutlined />}
-              className="text-white border-white/40 hover:border-white hover:text-[#E1FF00]"
+              className="text-white! border-white/40 hover:border-white hover:text-[#E1FF00]"
               onClick={() => switchIntAccMode("INTERNAL")}
             >
               Switch

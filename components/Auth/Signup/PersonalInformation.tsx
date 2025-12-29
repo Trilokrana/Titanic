@@ -483,7 +483,7 @@ export default function PersonalInformation() {
                 loading={isSubmitting}
                 type="submit"
                 className={cn(
-                  "text-14 bg-primary mt-8 flex h-[40px] w-[315px] items-center justify-center rounded-lg font-semibold text-white"
+                  "text-14 bg-primary mt-8 flex h-[40px] w-[315px] items-center justify-center rounded-lg font-semibold text-white!"
                 )}
               >
                 {t("Continue")}

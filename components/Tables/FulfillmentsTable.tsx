@@ -403,7 +403,7 @@ export default function FulfillmentsTable({
                                   order
                                 )
                               }
-                              className="min-w-[40px] w-[40px] h-[40px] text-16 rounded-lg font-semibold flex justify-center items-center bg-[#1A2742] !text-white"
+                              className="min-w-[40px] w-[40px] h-[40px] text-16 rounded-lg font-semibold flex justify-center items-center bg-[#1A2742] text-white!"
                             >
                               <AlternativeIcon className="h-6 w-6 stroke-white" />
                             </button>
@@ -414,7 +414,7 @@ export default function FulfillmentsTable({
                               onClick={() =>
                                 onAction("SEND_NOT_RESPONDING_MAIL", order)
                               }
-                              className="min-w-[40px] w-[40px] h-[40px] text-16 rounded-lg font-semibold flex justify-center items-center bg-[#1A2742] !text-white"
+                              className="min-w-[40px] w-[40px] h-[40px] text-16 rounded-lg font-semibold flex justify-center items-center bg-[#1A2742] text-white!"
                             >
                               <EnvelopeIcon className="h-6 w-6" />
                             </button>
@@ -427,7 +427,7 @@ export default function FulfillmentsTable({
                           <Tooltip title="Cancel Order">
                             <button
                               onClick={() => onAction("CANCEL", order)}
-                              className="min-w-[40px] w-[40px] h-[40px] text-16 rounded-lg font-semibold flex justify-center items-center bg-[#1A2742] !text-white"
+                              className="min-w-[40px] w-[40px] h-[40px] text-16 rounded-lg font-semibold flex justify-center items-center bg-[#1A2742] text-white!"
                             >
                               <XCircleIcon className="h-6 w-6" />
                             </button>
@@ -483,7 +483,7 @@ export default function FulfillmentsTable({
                           <Tooltip title="Cancel Order">
                             <button
                               onClick={() => onAction("CANCEL", order)}
-                              className="min-w-[40px] w-[40px] h-[40px] text-16 rounded-lg font-semibold flex justify-center items-center bg-[#1A2742] !text-white"
+                              className="min-w-[40px] w-[40px] h-[40px] text-16 rounded-lg font-semibold flex justify-center items-center bg-[#1A2742] text-white!"
                             >
                               <XCircleIcon className="h-6 w-6" />
                             </button>
@@ -519,7 +519,7 @@ export default function FulfillmentsTable({
                         <Tooltip title="Undo delivery">
                           <button
                             onClick={() => onAction("UNDO_DELIVERY", order)}
-                            className="min-w-[40px] w-[40px] h-[40px] text-16 rounded-lg font-semibold flex justify-center items-center bg-red-400 !text-white"
+                            className="min-w-[40px] w-[40px] h-[40px] text-16 rounded-lg font-semibold flex justify-center items-center bg-red-400 text-white!"
                           >
                             <ArrowUturnLeftIcon className="h-6 w-6" />
                           </button>
@@ -541,7 +541,7 @@ export default function FulfillmentsTable({
                         <button
                           disabled={!!order?.PR_PRODUCT_ID}
                           onClick={() => onAction("DETAILS", order)}
-                          className="w-full h-[40px] text-16 rounded-lg font-semibold flex justify-center items-center bg-[#C34B4B] !text-white"
+                          className="w-full h-[40px] text-16 rounded-lg font-semibold flex justify-center items-center bg-[#C34B4B] text-white!"
                         >
                           <ExclamationTriangleIcon className="h-[18px] w-[18px] mr-1.5" />
                           Customized!
@@ -561,7 +561,7 @@ export default function FulfillmentsTable({
                     {order.STATUS === "PROCEEDING" && (
                       <button
                         onClick={() => onAction("DETAILS", order)}
-                        className="w-full min-w-[180px] h-[40px] text-16 rounded-lg font-semibold flex justify-center items-center bg-primary text-white"
+                        className="w-full min-w-[180px] h-[40px] text-16 rounded-lg font-semibold flex justify-center items-center bg-primary text-white!"
                       >
                         <HourGlassIcon className="h-[18px] w-[18px] mr-1.5" />
                         Proceeding
@@ -569,7 +569,7 @@ export default function FulfillmentsTable({
                     )}
 
                     {order.STATUS === "CANCELLED" && (
-                      <button className="w-[280px] h-[40px] text-16 rounded-lg font-semibold flex justify-center items-center bg-[#1A2742] text-white">
+                      <button className="w-[280px] h-[40px] text-16 rounded-lg font-semibold flex justify-center items-center bg-[#1A2742] text-white!">
                         <XCircleIcon className="h-6 w-6 mr-1.5" />
                         Order Cancelled
                       </button>
@@ -578,7 +578,7 @@ export default function FulfillmentsTable({
                     {order.STATUS === "FINISHED" && (
                       <button
                         onClick={() => onAction("DETAILS", order)}
-                        className="w-full min-w-[230px] h-[40px] text-16 rounded-lg font-semibold flex justify-center items-center bg-[#4BC34B] text-white"
+                        className="w-full min-w-[230px] h-[40px] text-16 rounded-lg font-semibold flex justify-center items-center bg-[#4BC34B] text-white!"
                       >
                         <CheckIcon2 className="h-[18px] w-[18px] mr-1.5" />
                         Order Finished

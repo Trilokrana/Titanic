@@ -235,7 +235,7 @@ export default function DisavowFulfillmentsTable({
                       <Tooltip title="View Customisation">
                         <button
                           onClick={() => onAction("DETAILS", order)}
-                          className="w-full min-w-[180px] h-[40px] text-16 rounded-lg font-semibold flex justify-center items-center bg-[#C34B4B] text-white"
+                          className="w-full min-w-[180px] h-[40px] text-16 rounded-lg font-semibold flex justify-center items-center bg-[#C34B4B] text-white!"
                         >
                           <ExclamationTriangleIcon className="h-[18px] w-[18px] mr-1.5" />
                           Customized!
@@ -246,7 +246,7 @@ export default function DisavowFulfillmentsTable({
                     {order.STATUS === "FINISHED" && (
                       <button
                         onClick={() => onAction("DETAILS", order)}
-                        className="w-full min-w-[230px] h-[40px] text-16 rounded-lg font-semibold flex justify-center items-center bg-[#4BC34B] text-white"
+                        className="w-full min-w-[230px] h-[40px] text-16 rounded-lg font-semibold flex justify-center items-center bg-[#4BC34B] text-white!"
                       >
                         <CheckIcon2 className="h-[18px] w-[18px] mr-1.5" />
                         Order Finished
@@ -256,7 +256,7 @@ export default function DisavowFulfillmentsTable({
                     {order.STATUS !== "CUSTOMIZED" &&
                       order.STATUS !== "PROCEEDING" &&
                       order.STATUS !== "FINISHED" && (
-                        <button className="w-full min-w-[230px] h-[40px] text-16 rounded-lg font-semibold flex justify-center items-center bg-gray-500 text-white">
+                        <button className="w-full min-w-[230px] h-[40px] text-16 rounded-lg font-semibold flex justify-center items-center bg-gray-500 text-white!">
                           Order Placed
                         </button>
                       )}

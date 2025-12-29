@@ -223,7 +223,7 @@ export default function CancelOrderModal({
                     "text-16 mt-4 flex h-[45px] w-full items-center justify-center rounded-lg font-semibold",
                     isSubmitting
                       ? "cursor-not-allowed bg-gray-400"
-                      : "bg-[#D63429] text-white"
+                      : "bg-[#D63429] text-white!"
                   )}
                 >
                   {isSubmitting ? t("Cancelling") : t("Yes, cancel order")}

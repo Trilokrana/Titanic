@@ -116,7 +116,7 @@ const AiCompetitorInput: React.FC<IAiCompetitorInputProps> = ({
                 ? "0px 0px 10px 1px #E1FF00B2"
                 : "0px 0px 10px 1px #3E4FEAB2",
             }}
-            className="w-[145px] h-full px-[14px] flex gap-2 items-center justify-center rounded-[8px] text-white dark:text-[#161B26] text-14 font-bold bg-[#3e4fea] dark:bg-[#E1FF00]"
+            className="w-[145px] h-full px-[14px] flex gap-2 items-center justify-center rounded-[8px] text-white! dark:text-[#161B26] text-14 font-bold bg-[#3e4fea] dark:bg-[#E1FF00]"
             onClick={() => onFindBacklinks()}
             disabled={isLoadingBacklinks}
           >

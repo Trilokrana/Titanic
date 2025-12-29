@@ -266,7 +266,7 @@ const AiResultTableView = ({
           >
             <div
               onClick={(e) => e.stopPropagation()}
-              className="flex gap-[2px] h-5 items-center whitespace-nowrap border border-orange-500 bg-orange-500 text-white text-10 font-semibold px-1.5 rounded-full"
+              className="flex gap-[2px] h-5 items-center whitespace-nowrap border border-orange-500 bg-orange-500 text-white! text-10 font-semibold px-1.5 rounded-full"
             >
               <LightBulbIcon className="h-[12px] w-[12px] stroke-white" />
               <span>{t("Linkfinder Suggestion")}</span>
@@ -288,7 +288,7 @@ const AiResultTableView = ({
               handleSuggestionFilterChange("IS_TOPIC_RELEVANT");
             }}
           >
-            <div className="flex gap-[2px] h-5 items-center whitespace-nowrap border border-blue-600 bg-blue-600 text-white text-10 font-semibold px-1.5 rounded-full">
+            <div className="flex gap-[2px] h-5 items-center whitespace-nowrap border border-blue-600 bg-blue-600 text-white! text-10 font-semibold px-1.5 rounded-full">
               <ArrowTrendingUpIcon className="h-[12px] w-[12px] stroke-white" />
               <span>{t("Topic Relevant")}</span>
             </div>
@@ -309,7 +309,7 @@ const AiResultTableView = ({
               handleSuggestionFilterChange("IS_COMPETITOR_LINK");
             }}
           >
-            <div className="flex gap-[2px] h-5 items-center whitespace-nowrap border border-green-600 bg-green-600 text-white text-10 font-semibold px-1.5 rounded-full">
+            <div className="flex gap-[2px] h-5 items-center whitespace-nowrap border border-green-600 bg-green-600 text-white! text-10 font-semibold px-1.5 rounded-full">
               <LinkIcon className="h-[12px] w-[12px] stroke-white" />
               <span>{t("Competitor Link")}</span>
             </div>

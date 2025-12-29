@@ -629,7 +629,7 @@ export default function CommunityMentions() {
                       $color="#3E4FEA"
                       type="primary"
                       block
-                      className="text-white h-[48px] !rounded-full font-medium"
+                      className="text-white! h-[48px] !rounded-full font-medium"
                       onClick={() => handleBuyNow(pkg)}
                     >
                       {t("BUY_NOW")}
@@ -891,10 +891,10 @@ export default function CommunityMentions() {
             </div>
           </div>
           <div className="col-span-1 bg-[#0C111D] rounded-[20px] p-8 relative overflow-hidden">
-            <div className="text-white font-bold text-[36px]">
+            <div className="text-white! font-bold text-[36px]">
               {t("ANY_QUESTIONS")}
             </div>
-            <div className="text-white text-sm mt-1">
+            <div className="text-white! text-sm mt-1">
               {t("CHAT_SUPPORT_TEXT")}
             </div>
             <div className="mt-6 flex  gap-4">

@@ -355,7 +355,7 @@ export default function PackageRow({
           <TableCell>
             <Link
               href={`/admin/customers?search=${order.customers?.EMAIL}`}
-              className="flex items-center text-gray-500 hover:text-gray-600"
+              className="flex items-center text-gray-500! "
             >
               <ExportIcon
                 stroke="#475467"

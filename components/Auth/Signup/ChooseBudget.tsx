@@ -136,7 +136,7 @@ export default function ChooseBudget() {
         loading={isSubmitting}
         onClick={handleSubmitClick}
         className={cn(
-          "text-14 bg-primary mt-12 flex h-[40px] w-full max-w-[360px] items-center justify-center rounded-lg font-semibold text-white"
+          "text-14 bg-primary mt-12 flex h-[40px] w-full max-w-[360px] items-center justify-center rounded-lg font-semibold text-white!"
         )}
       >
         {t("Continue")}

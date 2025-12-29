@@ -250,7 +250,7 @@ export default function Cart() {
                     type="primary"
                     $color={darkMode ? "#E1FF00" : "#3e4fea"}
                     $darkMode={darkMode}
-                    className="h-[40px] text-14 text-white dark:text-[#151E34] w-full flex-1 font-semibold"
+                    className="h-[40px] text-14 text-white! dark:text-[#151E34] w-full flex-1 font-semibold"
                   >
                     {t("Go to Backlinks")}
                   </Button>
