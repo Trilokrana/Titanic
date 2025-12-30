@@ -34,7 +34,7 @@ import {
   Tooltip,
 } from "antd";
 import { cn } from "@/utils/cn";
-import { Spinner } from "flowbite-react";
+import Spinner from "@/components/Customized/Spinner";
 import { useLocale, useTranslations } from "next-intl";
 import React, { useEffect, useRef, useState } from "react";
 

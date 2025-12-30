@@ -5,7 +5,7 @@ import BasicMeta from "@/components/Others/BasicMeta";
 import { nonWorkDomainsRegex } from "@/data/non-work-mails";
 import { useRouter } from "@/i18n/routing";
 import Axios from "@/utils/axios";
-import { Spinner } from "flowbite-react";
+import Spinner from "@/components/Customized/Spinner";
 import { useLocale, useTranslations } from "next-intl";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -113,7 +113,7 @@ export default function SendInvite() {
             <div className="w-full h-[calc(100vh-65px)] flex flex-col items-center justify-evenly">
                 <div className="w-[450px] p-10 bg-white rounded-md shadow">
                     <div className="flex flex-col items-center justify-center">
-                        <Spinner size={"xl"} />
+                        <Spinner size={48} />
                         <div className="mt-6 text-[28px] text-center font-semibold">
                             {t("Your account is being prepared")}
                         </div>

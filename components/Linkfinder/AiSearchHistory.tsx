@@ -11,7 +11,7 @@ import Axios from "@/utils/axios";
 import { formatNumber } from "@/utils/functions";
 import { Empty, Input, Popover, Select, message } from "antd";
 import clsx from "clsx";
-import { Spinner } from "flowbite-react";
+import Spinner from "@/components/Customized/Spinner";
 import { useLocale, useTranslations } from "next-intl";
 import { Inter } from "next/font/google";
 import { useRouter } from "@/i18n/routing";

@@ -2,7 +2,7 @@
 
 import { ICustomerProject } from "@/types/project";
 import Axios from "@/utils/axios";
-import { Spinner } from "flowbite-react";
+import Spinner from "@/components/Customized/Spinner";
 import { Link } from "@/i18n/routing";
 import { useEffect, useState } from "react";
 import styled from "styled-components";

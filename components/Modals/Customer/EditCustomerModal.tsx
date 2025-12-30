@@ -6,7 +6,7 @@ import Axios from "@/utils/axios";
 import { CheckCircleIcon, XCircleIcon } from "@heroicons/react/24/outline";
 import { App, Divider, ModalProps, Select } from "antd";
 import { cn } from "@/utils/cn";
-import { Spinner } from "flowbite-react";
+import Spinner from "@/components/Customized/Spinner";
 import { ErrorMessage, Field, Form, Formik } from "formik";
 import { useEffect, useState } from "react";
 import Button from "../../Customized/Button";

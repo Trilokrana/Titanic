@@ -16,7 +16,7 @@ import { useShared } from "@/context/SharedContext";
 import { ILinkProfile, ICustomerProject } from "@/types/project";
 import Axios from "@/utils/axios";
 import { Tabs, TabsProps } from "antd";
-import { Spinner } from "flowbite-react";
+import Spinner from "@/components/Customized/Spinner";
 import { useTranslations } from "next-intl";
 import { useParams, useSearchParams } from "next/navigation";
 import { useRouter } from "@/i18n/routing";

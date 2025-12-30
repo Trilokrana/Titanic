@@ -9,7 +9,7 @@ import { TypeDomainSubmission } from "@/types/portfolio";
 import Axios from "@/utils/axios";
 import { App, Checkbox, Empty, Modal, Select } from "antd";
 import clsx from "clsx";
-import { Spinner } from "flowbite-react";
+import Spinner from "@/components/Customized/Spinner";
 import moment from "moment";
 import { useTranslations } from "next-intl";
 import React, { useEffect, useState } from "react";

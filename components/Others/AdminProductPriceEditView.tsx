@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { SaveIcon, SettingsIcon } from "../Icons";
 import Input from "../Customized/Input";
 import { ErrorMessage, Form, Formik } from "formik";
-import { Spinner } from "flowbite-react";
+import Spinner from "@/components/Customized/Spinner";
 import Axios from "@/utils/axios";
 import { Alert, Divider, message } from "antd";
 import * as Yup from "yup";
@@ -358,9 +358,9 @@ const AdminProductPriceEditView: React.FC<{
                             >
                               {item.EXPLICIT_PROFIT
                                 ? `${formatNumber(
-                                  item.EXPLICIT_PROFIT,
-                                  "en"
-                                )} €`
+                                    item.EXPLICIT_PROFIT,
+                                    "en"
+                                  )} €`
                                 : "-"}
                             </td>
 

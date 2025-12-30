@@ -11,7 +11,7 @@ import { DeleteOutlined, EditOutlined } from "@ant-design/icons";
 import { EyeIcon } from "@heroicons/react/24/outline";
 import { App, Modal, message } from "antd";
 import clsx from "clsx";
-import { Spinner } from "flowbite-react";
+import Spinner from "@/components/Customized/Spinner";
 import moment from "moment";
 import { useTranslations } from "next-intl";
 import Image from "next/image";

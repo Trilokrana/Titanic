@@ -3,7 +3,7 @@ import Input from "../Customized/Input";
 import { SearchIcon, SettingsIcon } from "../Icons";
 import Pagination from "../Customized/Pagination";
 import { format, parseISO } from "date-fns";
-import { Spinner } from "flowbite-react";
+import Spinner from "@/components/Customized/Spinner";
 import { cn } from "@/utils/cn";
 import { Link } from "@/i18n/routing";
 import { TPublisherPackage } from "@/types/publisher-package";

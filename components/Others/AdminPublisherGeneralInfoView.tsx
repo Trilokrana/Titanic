@@ -7,7 +7,7 @@ import {
   XIcon,
 } from "../Icons";
 import { TPublisher } from "@/types/publisher";
-import { Spinner } from "flowbite-react";
+import Spinner from "@/components/Customized/Spinner";
 import Button from "../Customized/Button";
 import Show from "./Show";
 import Input from "../Customized/Input";
