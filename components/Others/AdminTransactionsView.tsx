@@ -116,8 +116,8 @@ export default function AdminTransactionsView({
 
       <CustomerBalanceManagementModal
         customer={customer}
-        show={customerBalanceManagementModalVisible}
-        onClose={() => setCustomerBalanceManagementModalVisible(false)}
+        open={customerBalanceManagementModalVisible}
+        onCancel={() => setCustomerBalanceManagementModalVisible(false)}
         onSuccess={(updatedCustomer) => {
           setLoading(true);
           onCustomerUpdate(updatedCustomer);

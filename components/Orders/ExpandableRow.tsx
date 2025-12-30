@@ -249,8 +249,8 @@ export default function ExpandableRow({
   return (
     <>
       <AdminPrCustomizeModal
-        show={showAdminPrCustomizeModal}
-        onClose={() => setShowAdminPrCustomizeModal(false)}
+        open={showAdminPrCustomizeModal}
+        onCancel={() => setShowAdminPrCustomizeModal(false)}
         order={order}
         onStatusChange={() => onStatusChange()}
       />

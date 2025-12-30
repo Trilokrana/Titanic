@@ -53,13 +53,13 @@ interface FulfillmentsTableProps {
   onSort: (col: string) => void;
   activeSortColumn: string;
   status:
-    | "ALL"
-    | "CUSTOMIZED"
-    | "PROCEEDING"
-    | "FINISHED"
-    | "CANCELLED"
-    | "NOT RESPONDING"
-    | string;
+  | "ALL"
+  | "CUSTOMIZED"
+  | "PROCEEDING"
+  | "FINISHED"
+  | "CANCELLED"
+  | "NOT RESPONDING"
+  | string;
 }
 
 export default function FulfillmentsTable({
@@ -87,16 +87,16 @@ export default function FulfillmentsTable({
     ...[
       status === "FINISHED"
         ? {
-            name: "COMPLETED IN",
-            key: "COMPLETED IN",
-            width: "10%",
-          }
+          name: "COMPLETED IN",
+          key: "COMPLETED IN",
+          width: "10%",
+        }
         : {
-            name: "DAYS LEFT",
-            key: "DAYS LEFT",
-            width: "10%",
-            allow_sort: true,
-          },
+          name: "DAYS LEFT",
+          key: "DAYS LEFT",
+          width: "10%",
+          allow_sort: true,
+        },
     ],
     {
       name: "PRODUCT",
@@ -243,9 +243,8 @@ export default function FulfillmentsTable({
             <HeadCell
               key={index}
               onClick={handleSortClick(col.key ?? col.name, !!col?.allow_sort)}
-              className={`w-[20px] rounded-none cursor-pointer ${
-                activeSortColumn === col.key ? "bg-secondary" : "bg-white"
-              }`}
+              className={`w-[20px] rounded-none cursor-pointer ${activeSortColumn === col.key ? "bg-secondary" : "bg-white"
+                }`}
             >
               <button className="flex items-center whitespace-nowrap">
                 <span className={!!col.key ? "" : "sr-only"}>{col.name}</span>
@@ -331,9 +330,9 @@ export default function FulfillmentsTable({
 
               <TableCell onClick={handleCopy("Product", order.PRODUCT)}>
                 {copyMode ||
-                order.IS_LINK_PACKAGE ||
-                order.IS_FORENLINK ||
-                order.IS_COMMUNITY_MENTIONS ? (
+                  order.IS_LINK_PACKAGE ||
+                  order.IS_FORENLINK ||
+                  order.IS_COMMUNITY_MENTIONS ? (
                   <span className="whitespace-nowrap">
                     {order?.PRODUCT ?? order?.PACKAGE}{" "}
                   </span>
@@ -595,6 +594,8 @@ export default function FulfillmentsTable({
       {!orders.length && (
         <div className="w-full h-[60vh] flex flex-col justify-center items-center">
           <Image
+            height={150}
+            width={150}
             src="/assets/svg/Illustration-1.svg"
             className="h-[150px]"
             alt="Illustration"

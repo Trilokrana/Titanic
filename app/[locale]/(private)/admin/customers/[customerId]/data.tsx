@@ -104,9 +104,9 @@ export default function AdminCustomerDetailsPage() {
   return (
     <>
       <CustomerSettingsModal
-        show={customerSettingsModalVisible}
+        open={customerSettingsModalVisible}
         customer={customer}
-        onClose={toggleCustomerSettingsModal}
+        onCancel={toggleCustomerSettingsModal}
         onStatusChange={(updatedCustomer) => {
           setCustomer(updatedCustomer);
           toggleCustomerSettingsModal();
@@ -115,8 +115,8 @@ export default function AdminCustomerDetailsPage() {
 
       <DeleteCustomerModal
         customer={customer}
-        show={customerDeleteModalVisible}
-        onClose={toggleCustomerDeleteModal}
+        open={customerDeleteModalVisible}
+        onCancel={toggleCustomerDeleteModal}
         onDelete={() => {
           router.back();
         }}
@@ -124,8 +124,8 @@ export default function AdminCustomerDetailsPage() {
 
       <LoginLinkModal
         customer={customer}
-        show={loginLinkModalVisible}
-        onClose={toggleLoginLinkModal}
+        open={loginLinkModalVisible}
+        onCancel={toggleLoginLinkModal}
       />
 
       <Card

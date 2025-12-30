@@ -2,7 +2,7 @@ import { IFulfillment } from "@/types/order";
 import Axios from "@/utils/axios";
 import { message, Select, Input } from "antd";
 import { cn } from "@/utils/cn";
-import { ModalProps } from "flowbite-react";
+import { ModalProps } from "antd";;
 import { useTranslations } from "next-intl";
 import PopupModal from "../Others/PopupModal";
 import { Formik, Form, Field } from "formik";
@@ -44,10 +44,10 @@ export default function CancelOrderModal({
   // Formik reference to access resetForm
   const formikRef = useRef<any>(null);
 
-  const handleModalClose = () => {
+  const handleModalClose = (e?: any) => {
     setShowFinalSubmit(false); // Reset the final submit state
     formikRef.current?.resetForm(); // Reset the form to its initial values
-    props.onClose?.(); // Call the original onClose handler
+    props.onCancel?.(e); // Call the original onClose handler
   };
 
   const handleSubmit = async (values: {
@@ -72,8 +72,8 @@ export default function CancelOrderModal({
 
   return (
     <PopupModal
-      open={props?.show}
-      onClose={handleModalClose}
+      open={props?.open}
+      onCancel={handleModalClose}
       className="max-w-[460px!important]"
       noDivider
       header={

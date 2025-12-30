@@ -2,7 +2,7 @@ import { FinishOrderSchema } from "@/schema/order"
 import Axios from "@/utils/axios"
 import { message } from "antd"
 import { cn } from "@/utils/cn";
-import { ModalProps } from "flowbite-react"
+import { ModalProps } from "antd";
 import { ErrorMessage, Field, Form, Formik } from "formik"
 import  { useTranslations } from "next-intl"
 import FormButton from "../../Customized/FormButton"
@@ -40,8 +40,8 @@ export default function FinishOrderModal({ order, onDone, ...props }: FinishOrde
 
   return (
     <PopupModal
-      open={props?.show}
-      onClose={props.onClose}
+      open={props?.open}
+      onCancel={props.onCancel}
       className="max-w-[400px!important]"
       noDivider
       header={<div className={cn("text-18 font-semibold")}>Finish Order</div>}>
@@ -83,7 +83,7 @@ export default function FinishOrderModal({ order, onDone, ...props }: FinishOrde
               <button
                 type="button"
                 disabled={isSubmitting}
-                onClick={props.onClose}
+                onClick={props.onCancel}
                 className="text-16 flex h-[45px] w-full items-center justify-center rounded-lg border border-[#D0D5DD] bg-white font-semibold text-gray-700 shadow-[0_1px_2px_rgba(16,24,40,0.05)]">
                 Close
               </button>

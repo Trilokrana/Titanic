@@ -5,7 +5,7 @@ import Axios from "@/utils/axios"
 import { Checkbox, message } from "antd"
 import { ModalProps, ToggleSwitch } from "flowbite-react"
 import { ErrorMessage, Field, Form, Formik } from "formik"
-import  { useTranslations } from "next-intl"
+import { useTranslations } from "next-intl"
 import { useSearchParams } from "next/navigation"
 import { useEffect, useState } from "react"
 import FormButton from "../../Customized/FormButton"
@@ -135,7 +135,7 @@ export default function ProductSettingsModal({
                     { label: "Traffic", key: "TRAFFIC" },
                     { label: "Referring Domains", key: "RD" }
                   ].map((field, index) => (
-                    <div>
+                    <div key={index}>
                       <div className="mb-1.5 block">
                         <label
                           htmlFor={field.key}

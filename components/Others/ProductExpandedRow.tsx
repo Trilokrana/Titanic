@@ -456,10 +456,10 @@ export default function ProductExpandedRow({
                         <ul className="list-disc list-inside">
                           {lang === "de"
                             ? record.PRODUCT_NOTE_GERMAN?.map((o: string) => (
-                                <li>{o}</li>
+                                <li key={o}>{o}</li>
                               ))
                             : record.PRODUCT_NOTE_ENGLISH?.map((o: string) => (
-                                <li>{o}</li>
+                                <li key={o}>{o}</li>
                               ))}
                         </ul>
                       </div>

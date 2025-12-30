@@ -4,7 +4,7 @@ import { IFulfillment } from "@/types/order";
 import Axios from "@/utils/axios";
 import { Input, message } from "antd";
 import { cn } from "@/utils/cn";
-import { ModalProps } from "flowbite-react";
+import { ModalProps } from "antd";;
 import { ErrorMessage, Field, FieldArray, Form, Formik } from "formik";
 import FormButton from "../../Customized/FormButton";
 import DrawerModal from "../Others/DrawerModal";
@@ -73,7 +73,7 @@ export default function BulkActionModal({
   };
 
   return (
-    <DrawerModal open={props.show} onClose={props.onClose}>
+    <DrawerModal open={props.open} onClose={props.onCancel as any}>
       <article className="py-8 px-10 bg-white rounded-md relative w-full max-w-[695px] pb-10 flex flex-col overflow-y-auto h-full">
         <header className="flex items-center">
           <OrdersColorfulIcon className="h-[40px] w-[40px]" />
@@ -83,7 +83,7 @@ export default function BulkActionModal({
           </div>
 
           <button
-            onClick={props.onClose}
+            onClick={props.onCancel}
             className="h-[32px] w-[32px] rounded-md flex justify-center items-center text-content text-16 font-medium bg-secondary hover:opacity-70"
           >
             <XIcon className="h-[16px] w-[16px] text-primary" />
@@ -92,7 +92,7 @@ export default function BulkActionModal({
 
         <hr className="mb-6 h-[1px] mt-6 border-outline-2" />
 
-        {props.show && (
+        {props.open && (
           <Formik
             initialValues={{
               ORDERS: selectedOrders,
@@ -147,7 +147,7 @@ export default function BulkActionModal({
                   <button
                     type="button"
                     disabled={isSubmitting}
-                    onClick={props.onClose}
+                    onClick={props.onCancel}
                     className="text-[15px] w-full min-h-[40px] h-[40px] flex-1 bg-secondary text-[#667085] font-normal rounded-md hover:opacity-70"
                   >
                     Cancel
