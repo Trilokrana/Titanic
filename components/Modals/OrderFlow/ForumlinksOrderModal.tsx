@@ -15,7 +15,7 @@ import Axios from "@/utils/axios";
 import { generateArr } from "@/utils/functions";
 import { Button, Collapse, Input, message, Spin, Tag, Tooltip } from "antd";
 import { cn } from "@/utils/cn";
-import { Checkbox } from "flowbite-react";
+import { Checkbox } from "antd";
 import { ErrorMessage, Field, FieldArray, Form, Formik } from "formik";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";

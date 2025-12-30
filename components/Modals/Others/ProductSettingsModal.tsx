@@ -3,7 +3,8 @@ import { useShared } from "@/context/SharedContext"
 import { IProduct } from "@/types/product"
 import Axios from "@/utils/axios"
 import { Checkbox, message } from "antd"
-import { ModalProps, ToggleSwitch } from "flowbite-react"
+import { ModalProps } from "flowbite-react"
+import { Switch } from 'antd';
 import { ErrorMessage, Field, Form, Formik } from "formik"
 import  { useTranslations } from "next-intl"
 import { useSearchParams } from "next/navigation"
@@ -81,7 +82,7 @@ export default function ProductSettingsModal({
           </div>
 
           <div className="flex pr-4">
-            <ToggleSwitch label="Available" checked={available} onChange={setAvailable} />
+            <Switch checked={available} onChange={setAvailable} />
           </div>
 
           <button

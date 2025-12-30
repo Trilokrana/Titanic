@@ -15,7 +15,7 @@ import Axios from "@/utils/axios";
 import { generateArr } from "@/utils/functions";
 import { Collapse, Input, message, Spin } from "antd";
 import { cn } from "@/utils/cn";
-import { Checkbox } from "flowbite-react";
+import { Checkbox } from "antd";
 import Spinner from "@/components/Customized/Spinner";
 import { ErrorMessage, Field, FieldArray, Form, Formik } from "formik";
 import { useLocale, useTranslations } from "next-intl";

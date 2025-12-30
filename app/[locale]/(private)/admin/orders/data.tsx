@@ -1,6 +1,6 @@
 "use client";
 
-import { Card } from "flowbite-react";
+import { Card } from "antd";
 import Spinner from "@/components/Customized/Spinner";
 import { useEffect, useState } from "react";
 
@@ -106,12 +106,13 @@ export default function AdminOrdersPage() {
       </div>
 
       <Card
-        theme={{
-          root: {
-            children: "p-0 pb-5",
+        styles={{
+          body: {
+            padding: 0,
+            paddingBottom: 20,
           },
         }}
-        className="mt-5 shadow-none p-0 dark:bg-white "
+        className="mt-5 shadow-none p-0 dark:bg-white"
       >
         <div className="p-6">
           <AdminOrdersFilters onSearch={setSearch} onReset={handleReset} />

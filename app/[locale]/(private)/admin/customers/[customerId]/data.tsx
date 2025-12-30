@@ -11,7 +11,7 @@ import {
   ExclamationTriangleIcon,
   TrashIcon,
 } from "@heroicons/react/24/outline";
-import { Card } from "flowbite-react";
+import { Card } from "antd";
 import Spinner from "@/components/Customized/Spinner";
 import { useEffect, useState } from "react";
 import CustomerSettingsModal from "@/components/Modals/Customer/CustomerSettingsModal";
@@ -130,12 +130,12 @@ export default function AdminCustomerDetailsPage() {
       />
 
       <Card
-        theme={{
-          root: {
-            children: "p-6",
+        className="mt-8 shadow-none px-6 py-3"
+        styles={{
+          body: {
+            padding: 24,
           },
         }}
-        className="mt-8 shadow-none px-6 py-3"
       >
         {loading ? (
           <div className="h-[200px] -full flex justify-center items-center">
