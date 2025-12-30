@@ -1,5 +1,4 @@
 "use client";
-
 import { useEffect, useState } from "react";
 import Button from "@/components/Customized/Button";
 import Input from "@/components/Customized/Input";
@@ -7,18 +6,11 @@ import Modal from "@/components/Customized/Modal";
 import { SearchIcon, TrashIcon } from "@/components/Icons";
 import { Checkbox, message, Tooltip, Popover, Spin, Select, App } from "antd";
 import { PlusOutlined, CopyOutlined } from "@ant-design/icons";
-import { Table } from "flowbite-react";
 import moment from "moment";
 import Axios from "@/utils/axios";
-import {
-  HeadCell,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableRow,
-} from "@/components/Customized/Table";
 import { useTranslations } from "next-intl";
 import { useMessage } from "@/hooks/useMessage";
+import Table from "@/components/Customized/Table";
 
 interface ApiKey {
   ID: string;
@@ -180,14 +172,106 @@ export default function AdminApiKeysPage() {
       k.KEY?.toLowerCase().includes(searchVal.toLowerCase())
   );
 
-  const columns = [
-    t("tableId"),
-    t("tableDate"),
-    t("tableName"),
-    t("tableKey"),
-    t("tableEndpoints"),
-    t("tableCreatedBy"),
-    "",
+  // Define table columns for Ant Design Table
+  const tableColumns = [
+    {
+      title: t("tableId"),
+      key: "ID",
+      width: "10%",
+      render: (_: any, item: ApiKey) => <span>#{item.ID}</span>,
+    },
+    {
+      title: t("tableDate"),
+      key: "DATE",
+      width: "12%",
+      render: (_: any, item: ApiKey) => (
+        <span>{moment(item.CREATED_AT).format("DD.MM.YYYY")}</span>
+      ),
+    },
+    {
+      title: t("tableName"),
+      key: "NAME",
+      width: "15%",
+      render: (_: any, item: ApiKey) => <span>{item.NAME}</span>,
+    },
+    {
+      title: t("tableKey"),
+      key: "KEY",
+      width: "18%",
+      render: (_: any, item: ApiKey) => (
+        <div className="flex items-center gap-2">
+          <span className="font-mono text-gray-700">
+            {item.KEY.slice(0, 6) + "*****" + item?.KEY?.slice(-5)}
+          </span>
+          <Tooltip title={t("copyKeyTooltip")}>
+            <CopyOutlined
+              onClick={() => {
+                navigator.clipboard.writeText(item.KEY);
+                message.success(t("copiedMessage"));
+              }}
+              className="cursor-pointer text-[#1677ff]"
+            />
+          </Tooltip>
+        </div>
+      ),
+    },
+    {
+      title: t("tableEndpoints"),
+      key: "ENDPOINTS",
+      width: "18%",
+      render: (_: any, item: ApiKey) => (
+        <>
+          {item.ENDPOINTS?.length ? (
+            <Popover
+              placement="rightTop"
+              title={t("allowedEndpointsTitle")}
+              trigger="click"
+              content={
+                <div className="max-h-[300px] overflow-y-auto min-w-[280px]">
+                  {item.ENDPOINTS.map((ep) => (
+                    <div
+                      key={ep?.ENDPOINT}
+                      className="py-1 text-[13px] text-gray-700 border-b last:border-0"
+                    >
+                      {ep?.ENDPOINT}
+                    </div>
+                  ))}
+                </div>
+              }
+            >
+              <button className="underline">
+                {t("endpointsCountLabel", {
+                  count: item.ENDPOINTS.length,
+                })}
+              </button>
+            </Popover>
+          ) : (
+            "-"
+          )}
+        </>
+      ),
+    },
+    {
+      title: t("tableCreatedBy"),
+      key: "CREATED_BY",
+      width: "15%",
+      render: (_: any, item: ApiKey) => <span>{item.CREATED_BY || "-"}</span>,
+    },
+    {
+      title: "",
+      key: "actions",
+      width: "12%",
+      render: (_: any, item: ApiKey) => (
+        <Tooltip title={t("deleteKeyTooltip")}>
+          <button
+            onClick={() => handleDelete(item)}
+            className="w-[40px] h-[40px] text-16 rounded-lg font-semibold flex justify-center items-center bg-red-50 text-red-600"
+          >
+            <TrashIcon className="h-[18px] w-[18px]" />
+          </button>
+        </Tooltip>
+      ),
+    },
   ];
 
   return (
@@ -241,92 +325,14 @@ export default function AdminApiKeysPage() {
               <hr className="w-full absolute -top-[1px]" />
               <hr className="w-full absolute top-[42px] border-outline-2" />
             </div>
-            <div className="px-[15px] overflow-y-hidden overflow-x-auto">
-              <Table>
-                <TableHead>
-                  {columns.map((col) => (
-                    <HeadCell
-                      key={col}
-                      className="bg-transparent normal-case h-[44px!important] text-[12px!important] font-[500!important]"
-                      style={{ fontSize: 14 }}
-                    >
-                      <button className="h-[44px] flex items-center text-[12px!important] font-[500!important]">
-                        {col}
-                      </button>
-                    </HeadCell>
-                  ))}
-                </TableHead>
-
-                <TableBody>
-                  {filteredData.map((item, index) => (
-                    <TableRow key={index} className="whitespace-nowrap">
-                      <TableCell>#{item.ID}</TableCell>
-                      <TableCell>
-                        {moment(item.CREATED_AT).format("DD.MM.YYYY")}
-                      </TableCell>
-                      <TableCell>{item.NAME}</TableCell>
-                      <TableCell>
-                        <div className="flex items-center gap-2">
-                          <span className="font-mono text-gray-700">
-                            {item.KEY.slice(0, 6) +
-                              "*****" +
-                              item?.KEY?.slice(-5)}
-                          </span>
-                          <Tooltip title={t("copyKeyTooltip")}>
-                            <CopyOutlined
-                              onClick={() => {
-                                navigator.clipboard.writeText(item.KEY);
-                                message.success(t("copiedMessage"));
-                              }}
-                              className="cursor-pointer text-[#1677ff]"
-                            />
-                          </Tooltip>
-                        </div>
-                      </TableCell>
-                      <TableCell>
-                        {item.ENDPOINTS?.length ? (
-                          <Popover
-                            placement="rightTop"
-                            title={t("allowedEndpointsTitle")}
-                            trigger="click"
-                            content={
-                              <div className="max-h-[300px] overflow-y-auto min-w-[280px]">
-                                {item.ENDPOINTS.map((ep) => (
-                                  <div
-                                    key={ep?.ENDPOINT}
-                                    className="py-1 text-[13px] text-gray-700 border-b last:border-0"
-                                  >
-                                    {ep?.ENDPOINT}
-                                  </div>
-                                ))}
-                              </div>
-                            }
-                          >
-                            <button className=" underline">
-                              {t("endpointsCountLabel", {
-                                count: item.ENDPOINTS.length,
-                              })}
-                            </button>
-                          </Popover>
-                        ) : (
-                          "-"
-                        )}
-                      </TableCell>
-                      <TableCell>{item.CREATED_BY || "-"}</TableCell>
-                      <TableCell>
-                        <Tooltip title={t("deleteKeyTooltip")}>
-                          <button
-                            onClick={() => handleDelete(item)}
-                            className="w-[40px] h-[40px] text-16 rounded-lg font-semibold flex justify-center items-center bg-red-50 text-red-600"
-                          >
-                            <TrashIcon className="h-[18px] w-[18px]" />
-                          </button>
-                        </Tooltip>
-                      </TableCell>
-                    </TableRow>
-                  ))}
-                </TableBody>
-              </Table>
+            <div className="px-[15px]">
+              <Table<ApiKey>
+                columns={tableColumns}
+                data={filteredData}
+                rowKey="ID"
+                loading={false}
+                scrollX={true}
+              />
             </div>
           </div>
         )}

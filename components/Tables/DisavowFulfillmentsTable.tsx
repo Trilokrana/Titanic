@@ -15,18 +15,11 @@ import {
 import { Checkbox, message, Tooltip } from "antd";
 import { cn } from "@/utils/cn";
 import copy from "copy-to-clipboard";
-import { Table } from "flowbite-react";
 import moment from "moment";
 import { Link } from "@/i18n/routing";
-import {
-  HeadCell,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableRow,
-} from "../Customized/Table";
 import { IDisavowOrder } from "@/types/disavow";
 import IUProtected from "../Others/IUProtected";
+import Table from "@/components/Customized/Table";
 
 const format = (amount: number) => {
   let str = Number(amount)?.toLocaleString("es-ES", {
@@ -56,6 +49,59 @@ interface DisavowFulfillmentsTableProps {
     | string;
 }
 
+const Columns = [
+  {
+    name: "ID",
+    key: "ID",
+    width: "20%",
+  },
+  {
+    name: "DATE",
+    key: "DATE",
+    width: "10%",
+  },
+  {
+    name: "PRODUCT",
+    key: "PRODUCT",
+    width: "35%",
+  },
+  {
+    name: "DOMAIN",
+    key: "DOMAIN",
+    width: "35%",
+  },
+  {
+    name: "PRICE",
+    key: "PRICE",
+    width: "15%",
+  },
+  {
+    name: "CUSTOMER",
+    key: "CUSTOMER",
+    width: "15%",
+  },
+  {
+    name: "DUE ON",
+    key: "DUE ON",
+    width: "5%",
+  },
+  {
+    name: "RD_LINK",
+    key: "RD_LINK",
+    width: "20%",
+  },
+  {
+    name: "FILE_LINK",
+    key: "FILE_LINK",
+    width: "20%",
+  },
+  {
+    name: "STATUS",
+    key: "STATUS",
+    width: "20%",
+  },
+];
+
 export default function DisavowFulfillmentsTable({
   selectedOrders,
   onSelectedOrdersChange,
@@ -66,207 +112,207 @@ export default function DisavowFulfillmentsTable({
   onSort,
   activeSortColumn,
 }: DisavowFulfillmentsTableProps) {
-  const Columns = [
-    {
-      name: "ID",
-      key: "ID",
-      width: "20%",
-    },
-    {
-      name: "DATE",
-      key: "DATE",
-      width: "10%",
-    },
-
-    {
-      name: "PRODUCT",
-      key: "PRODUCT",
-      width: "35%",
-    },
-    {
-      name: "DOMAIN",
-      key: "DOMAIN",
-      width: "35%",
-    },
-    {
-      name: "PRICE",
-      key: "PRICE",
-      width: "15%",
-    },
-    {
-      name: "CUSTOMER",
-      key: "CUSTOMER",
-      width: "15%",
-    },
-    {
-      name: "DUE ON",
-      key: "DUE ON",
-      width: "5%",
-    },
-    {
-      name: "RD_LINK",
-      key: "RD_LINK",
-      width: "20%",
-    },
-    {
-      name: "FILE_LINK",
-      key: "FILE_LINK",
-      width: "20%",
-    },
-    {
-      name: "STATUS",
-      key: "STATUS",
-      width: "20%",
-    },
-  ];
-
-  const handleCopy = (label: string, value: string) => () => {
+  const handleCopy = (label: string, value: string) => {
     if (!copyMode) return;
 
     copy(value);
     message.success(`Copied ${label}!`);
   };
 
-  return (
-    <div className="px-[15px] overflow-y-hidden overflow-x-auto">
-      <Table>
-        <colgroup>
-          {Columns.map((col, index) => (
-            <col key={index} style={{ width: col.width ?? "auto" }} />
-          ))}
-        </colgroup>
+  // Create table columns
+  const tableColumns = Columns.map((col) => {
+    const columnKey = col.key || col.name;
+    
+    const column: any = {
+      title: (
+        <button className="flex items-center whitespace-nowrap">
+          <span className={!!col.key ? "" : "sr-only"}>{col.name}</span>
+        </button>
+      ),
+      key: columnKey,
+      width: col.width ?? "auto",
+      onHeaderCell: () => ({
+        className: `rounded-none cursor-pointer ${
+          activeSortColumn === columnKey ? "bg-secondary" : "bg-white"
+        }`,
+      }),
+    };
 
-        <TableHead className="bg-white divide-y">
-          {Columns.map((col, index) => (
-            <HeadCell
-              key={index}
-              className={`w-[20px] rounded-none cursor-pointer ${
-                activeSortColumn === col.key ? "bg-secondary" : "bg-white"
-              }`}
+    // Add render function based on column key
+    column.render = (_: any, order: IDisavowOrder) => {
+      switch (columnKey) {
+        case "ID":
+          return (
+            <div
+              onClick={() => handleCopy("Order ID", order.ID)}
+              className="whitespace-nowrap cursor-pointer"
             >
-              <button className="flex items-center whitespace-nowrap">
-                <span className={!!col.key ? "" : "sr-only"}>{col.name}</span>
-              </button>
-            </HeadCell>
-          ))}
-        </TableHead>
-
-        <TableBody className={cn({ copyMode: copyMode })}>
-          {orders.map((order, index) => (
-            <TableRow key={index}>
-              <TableCell
-                onClick={handleCopy("Order ID", order.ID)}
-                className="whitespace-nowrap"
-              >
-                {order.ID}
-              </TableCell>
-
-              <TableCell
-                onClick={handleCopy(
-                  "Order Date",
-                  moment(order.CREATED_AT).format("DD.MM.YY")
-                )}
-              >
-                {moment(order.CREATED_AT).format("DD.MM.YY")}
-              </TableCell>
-
-              <TableCell onClick={handleCopy("PRODUCT", "Google Disavow")}>
-                Google Disavow
-              </TableCell>
-
-              <TableCell onClick={handleCopy("DOMAIN", order.DOMAIN)}>
-                {order.DOMAIN ?? "-"}
-              </TableCell>
-
-              <TableCell
-                onClick={handleCopy("Price", format(+order.PRICE))}
-                className="whitespace-nowrap"
-              >
-                {format(+order.PRICE)} €
-              </TableCell>
-
-              <TableCell onClick={handleCopy("Email", order.EMAIL ?? "")}>
-                {copyMode ? (
-                  <span className="whitespace-nowrap">{order.EMAIL}</span>
-                ) : (
-                  <Link
-                    href={`/admin/customers?search=${order.CUSTOMER_ID}`}
-                    className="flex items-center whitespace-nowrap text-gray-700 "
+              {order.ID}
+            </div>
+          );
+        
+        case "DATE":
+          return (
+            <div
+              onClick={() => handleCopy(
+                "Order Date",
+                moment(order.CREATED_AT).format("DD.MM.YY")
+              )}
+              className="cursor-pointer"
+            >
+              {moment(order.CREATED_AT).format("DD.MM.YY")}
+            </div>
+          );
+        
+        case "PRODUCT":
+          return (
+            <div
+              onClick={() => handleCopy("PRODUCT", "Google Disavow")}
+              className="cursor-pointer"
+            >
+              Google Disavow
+            </div>
+          );
+        
+        case "DOMAIN":
+          return (
+            <div
+              onClick={() => handleCopy("DOMAIN", order.DOMAIN ?? "-")}
+              className="cursor-pointer"
+            >
+              {order.DOMAIN ?? "-"}
+            </div>
+          );
+        
+        case "PRICE":
+          return (
+            <div
+              onClick={() => handleCopy("Price", format(+order.PRICE))}
+              className="whitespace-nowrap cursor-pointer"
+            >
+              {format(+order.PRICE)} €
+            </div>
+          );
+        
+        case "CUSTOMER":
+          return (
+            <div
+              onClick={() => handleCopy("Email", order.EMAIL ?? "")}
+              className="cursor-pointer"
+            >
+              {copyMode ? (
+                <span className="whitespace-nowrap">{order.EMAIL}</span>
+              ) : (
+                <Link
+                  href={`/admin/customers?search=${order.CUSTOMER_ID}`}
+                  className="flex items-center whitespace-nowrap text-gray-700 "
+                >
+                  {truncate(order.EMAIL, 40)}
+                </Link>
+              )}
+            </div>
+          );
+        
+        case "DUE ON":
+          return (
+            <div
+              onClick={() => handleCopy("DUE ON", "Sofort")}
+              className="whitespace-nowrap cursor-pointer"
+            >
+              Sofort
+            </div>
+          );
+        
+        case "RD_LINK":
+          return (
+            <div
+              onClick={() => handleCopy("RD_LINK", order.RD_LINK ?? "-")}
+              className="cursor-pointer"
+            >
+              {order.RD_LINK ? truncate(order.RD_LINK, 40) : "-"}
+            </div>
+          );
+        
+        case "FILE_LINK":
+          return (
+            <div
+              onClick={() => handleCopy("FILE_LINK", order.FILE_LINK ?? "-")}
+              className="cursor-pointer"
+            >
+              {order.FILE_LINK ? truncate(order.FILE_LINK, 40) : "-"}
+            </div>
+          );
+        
+        case "STATUS":
+          return (
+            <div className="flex gap-x-[10px]">
+              {/* === ACTION BUTTONS === */}
+              <IUProtected permissions={["FULFILLMENTS-ALL-manage"]}>
+                {(order.STATUS === "CUSTOMIZED" ||
+                  order.STATUS === "PROCEEDING") && (
+                  <button
+                    onClick={() => onAction("FINISH", order)}
+                    className="min-w-[40px] w-[40px] h-[40px] text-16 rounded-lg font-semibold flex justify-center items-center bg-[#4BC34B] text-content"
                   >
-                    {truncate(order.EMAIL, 40)}
-                  </Link>
+                    <CheckIcon2 className="h-5 w-5" />
+                  </button>
                 )}
-              </TableCell>
+              </IUProtected>
 
-              <TableCell
-                onClick={handleCopy("DUE ON", "Sofort")}
-                className="whitespace-nowrap"
-              >
-                Sofort
-              </TableCell>
+              {/* === STATUS / DETAILS BUTTONS === */}
+              <>
+                {(order.STATUS === "CUSTOMIZED" ||
+                  order.STATUS === "PROCEEDING") && (
+                  <Tooltip title="View Customisation">
+                    <button
+                      onClick={() => onAction("DETAILS", order)}
+                      className="w-full min-w-[180px] h-[40px] text-16 rounded-lg font-semibold flex justify-center items-center bg-[#C34B4B] text-white!"
+                    >
+                      <ExclamationTriangleIcon className="h-[18px] w-[18px] mr-1.5" />
+                      Customized!
+                    </button>
+                  </Tooltip>
+                )}
 
-              <TableCell onClick={handleCopy("RD_LINK", order.RD_LINK)}>
-                {order.RD_LINK ? truncate(order.RD_LINK, 40) : "-"}
-              </TableCell>
+                {order.STATUS === "FINISHED" && (
+                  <button
+                    onClick={() => onAction("DETAILS", order)}
+                    className="w-full min-w-[230px] h-[40px] text-16 rounded-lg font-semibold flex justify-center items-center bg-[#4BC34B] text-white!"
+                  >
+                    <CheckIcon2 className="h-[18px] w-[18px] mr-1.5" />
+                    Order Finished
+                  </button>
+                )}
 
-              <TableCell onClick={handleCopy("FILE_LINK", order.FILE_LINK)}>
-                {order.FILE_LINK ? truncate(order.FILE_LINK, 40) : "-"}
-              </TableCell>
+                {order.STATUS !== "CUSTOMIZED" &&
+                  order.STATUS !== "PROCEEDING" &&
+                  order.STATUS !== "FINISHED" && (
+                    <button className="w-full min-w-[230px] h-[40px] text-16 rounded-lg font-semibold flex justify-center items-center bg-gray-500 text-white!">
+                      Order Placed
+                    </button>
+                  )}
+              </>
+            </div>
+          );
+        
+        default:
+          return <span>-</span>;
+      }
+    };
 
-              <TableCell>
-                <div className="flex gap-x-[10px]">
-                  {/* === ACTION BUTTONS === */}
-                  <IUProtected permissions={["FULFILLMENTS-ALL-manage"]}>
-                    {(order.STATUS === "CUSTOMIZED" ||
-                      order.STATUS === "PROCEEDING") && (
-                      <button
-                        onClick={() => onAction("FINISH", order)}
-                        className="min-w-[40px] w-[40px] h-[40px] text-16 rounded-lg font-semibold flex justify-center items-center bg-[#4BC34B] text-content"
-                      >
-                        <CheckIcon2 className="h-5 w-5" />
-                      </button>
-                    )}
-                  </IUProtected>
+    return column;
+  });
 
-                  {/* === STATUS / DETAILS BUTTONS === */}
-                  <>
-                    {(order.STATUS === "CUSTOMIZED" ||
-                      order.STATUS === "PROCEEDING") && (
-                      <Tooltip title="View Customisation">
-                        <button
-                          onClick={() => onAction("DETAILS", order)}
-                          className="w-full min-w-[180px] h-[40px] text-16 rounded-lg font-semibold flex justify-center items-center bg-[#C34B4B] text-white!"
-                        >
-                          <ExclamationTriangleIcon className="h-[18px] w-[18px] mr-1.5" />
-                          Customized!
-                        </button>
-                      </Tooltip>
-                    )}
-
-                    {order.STATUS === "FINISHED" && (
-                      <button
-                        onClick={() => onAction("DETAILS", order)}
-                        className="w-full min-w-[230px] h-[40px] text-16 rounded-lg font-semibold flex justify-center items-center bg-[#4BC34B] text-white!"
-                      >
-                        <CheckIcon2 className="h-[18px] w-[18px] mr-1.5" />
-                        Order Finished
-                      </button>
-                    )}
-
-                    {order.STATUS !== "CUSTOMIZED" &&
-                      order.STATUS !== "PROCEEDING" &&
-                      order.STATUS !== "FINISHED" && (
-                        <button className="w-full min-w-[230px] h-[40px] text-16 rounded-lg font-semibold flex justify-center items-center bg-gray-500 text-white!">
-                          Order Placed
-                        </button>
-                      )}
-                  </>
-                </div>
-              </TableCell>
-            </TableRow>
-          ))}
-        </TableBody>
-      </Table>
+  return (
+    <div className="px-[15px]">
+      <Table<IDisavowOrder>
+        columns={tableColumns}
+        data={orders}
+        rowKey={(record) => `${record.ID}-${record.CREATED_AT}`}
+        loading={false}
+        scrollX={true}
+        className={cn({ copyMode: copyMode })}
+      />
     </div>
   );
 }
