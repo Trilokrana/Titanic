@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
-import { ModalProps, Spinner } from "flowbite-react";
+import { ModalProps } from "flowbite-react";
+import Spinner from "@/components/Customized/Spinner";
 import { ErrorMessage, Field, FieldArray, Form, Formik } from "formik";
 import { IOrder } from "@/types/order";
 import { CustomizeForenlinkOrderSchema } from "@/schema/order";
