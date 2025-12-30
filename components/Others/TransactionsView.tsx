@@ -4,6 +4,7 @@ import Axios from "@/utils/axios";
 import TransactionTable from "../Tables/TransactionTable";
 import TransactionFilters from "./TransactionFilters";
 import { Spin } from "antd";
+import { useEffect, useState } from "react";
 
 interface TransactionsViewProps {}
 
