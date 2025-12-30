@@ -18,7 +18,8 @@ import {
 } from "@/utils/functions";
 import { Spin, Tabs } from "antd";
 import clsx from "clsx";
-//import Spinner from "@/components/Customized/Spinner";import moment from "moment";
+//import Spinner from "@/components/Customized/Spinner";
+import moment from "moment";
 import { Link, useRouter, usePathname } from "@/i18n/routing";
 import { useEffect, useState } from "react";
 import styled from "styled-components";
