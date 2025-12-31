@@ -1,5 +1,4 @@
-import { Spin } from "antd";
-import { LoadingOutlined } from "@ant-design/icons";
+import Spinner from "./Spinner";
 
 export default function LoadingScreen() {
   return (
@@ -9,31 +8,7 @@ export default function LoadingScreen() {
         className="h-[25px] mb-5"
         alt="JustScale Logo"
       />
-      <div
-        style={{
-          width: 24,
-          height: 24,
-          borderRadius: "50%",
-          border: "2px solid #f1f0f1",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          boxSizing: "border-box",
-        }}
-      >
-        <Spin
-          indicator={
-            <LoadingOutlined
-              spin
-              style={{
-                fontSize: 24,
-                color: "#7575E5",
-                lineHeight: 1,
-              }}
-            />
-          }
-        />
-      </div>
+      <Spinner size={24} color="#7575E5" />
     </div>
   );
 }
