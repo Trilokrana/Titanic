@@ -13,7 +13,6 @@ import {
   ExclamationTriangleIcon,
   PencilSquareIcon,
 } from "@heroicons/react/24/outline";
-import { Table } from "flowbite-react";
 import moment from "moment";
 import { Link, useRouter } from "@/i18n/routing";
 import {
@@ -22,6 +21,7 @@ import {
   TableCell,
   TableHead,
   TableRow,
+  Table
 } from "../Customized/Table";
 import { useShared } from "@/context/SharedContext";
 import Button from "../Customized/Button";

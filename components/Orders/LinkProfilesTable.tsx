@@ -1,6 +1,5 @@
 import { ExportIcon2, TrashIcon } from "@/components/Icons";
 import { ILinkProfile } from "@/types/project";
-import { Table } from "flowbite-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
 import {
@@ -9,6 +8,7 @@ import {
   TableCell,
   TableHead,
   TableRow,
+  Table
 } from "../Customized/Table";
 import { TrashButton } from "../Others/CustomHovers";
 

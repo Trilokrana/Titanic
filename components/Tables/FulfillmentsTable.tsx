@@ -1,12 +1,12 @@
 import React from "react";
 import { ChevronUpDownIcon, EnvelopeIcon } from "@heroicons/react/20/solid";
-import { Table } from "flowbite-react";
 import {
   HeadCell,
   TableCell,
   TableBody,
   TableHead,
   TableRow,
+  Table
 } from "../Customized/Table";
 import {
   ArrowUturnLeftIcon,

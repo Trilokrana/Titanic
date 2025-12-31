@@ -7,7 +7,6 @@ import {
 import { message, Tooltip } from "antd";
 import { cn } from "@/utils/cn";
 import copy from "copy-to-clipboard";
-import { Table } from "flowbite-react";
 import moment from "moment";
 import { Link } from "@/i18n/routing";
 import {
@@ -16,6 +15,7 @@ import {
   TableCell,
   TableHead,
   TableRow,
+  Table
 } from "../Customized/Table";
 import { IPressReleaseOrder } from "@/types/press-release";
 import IUProtected from "../Others/IUProtected";

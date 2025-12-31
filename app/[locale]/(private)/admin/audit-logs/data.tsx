@@ -3,13 +3,13 @@
 import { useEffect, useState } from "react";
 import Input from "@/components/Customized/Input";
 import { SearchIcon } from "@/components/Icons";
-import { Table } from "flowbite-react";
 import {
   HeadCell,
   TableBody,
   TableCell,
   TableHead,
   TableRow,
+  Table
 } from "@/components/Customized/Table";
 import { Spin, Tooltip, message } from "antd";
 import moment from "moment";

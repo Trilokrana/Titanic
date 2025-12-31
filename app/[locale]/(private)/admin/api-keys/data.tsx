@@ -7,7 +7,6 @@ import Modal from "@/components/Customized/Modal";
 import { SearchIcon, TrashIcon } from "@/components/Icons";
 import { Checkbox, message, Tooltip, Popover, Spin, Select, App } from "antd";
 import { PlusOutlined, CopyOutlined } from "@ant-design/icons";
-import { Table } from "flowbite-react";
 import moment from "moment";
 import Axios from "@/utils/axios";
 import {
@@ -16,6 +15,7 @@ import {
   TableCell,
   TableHead,
   TableRow,
+  Table
 } from "@/components/Customized/Table";
 import { useTranslations } from "next-intl";
 import { useMessage } from "@/hooks/useMessage";

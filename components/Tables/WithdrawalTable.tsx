@@ -4,7 +4,6 @@ import { IWithdrawal } from "@/types/withdrawal";
 import Axios from "@/utils/axios";
 import { ArrowUturnLeftIcon } from "@heroicons/react/24/outline";
 import { Modal } from "antd";
-import { Table } from "flowbite-react";
 import moment from "moment";
 import { Link } from "@/i18n/routing";
 import {
@@ -13,6 +12,7 @@ import {
   TableCell,
   TableHead,
   TableRow,
+  Table
 } from "../Customized/Table";
 import IUProtected from "../Others/IUProtected";
 import { useMessage } from "@/hooks/useMessage";

@@ -118,3 +118,8 @@ export const TableCell = styled.td`
   font-weight: 400;
   color: #344054;
 `;
+
+export const Table = styled.table`
+  width: 100%;
+  border-collapse: collapse;
+`;

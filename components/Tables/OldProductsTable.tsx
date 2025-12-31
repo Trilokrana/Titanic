@@ -22,7 +22,6 @@ import {
 import { ChevronUpDownIcon } from "@heroicons/react/20/solid";
 import { Popover, Skeleton, message } from "antd";
 import { cn } from "@/utils/cn";
-import { Table } from "flowbite-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/routing";
 import { useEffect, useState } from "react";
@@ -34,6 +33,7 @@ import {
   TableCell,
   TableHead,
   TableRow,
+  Table
 } from "../Customized/Table";
 import CustomTooltip from "../Customized/Tooltip";
 import FavoriteDropdown from "../Orders/FavoriteDropdown";
