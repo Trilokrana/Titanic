@@ -145,13 +145,9 @@ export default function dashboard() {
             }}
           />
 
-          <div className="col-span-12">
-            <BlackWeekBanner />
-          </div>
+          <BlackWeekBanner noMargin />
 
-          <div className="col-span-12">
-            <NewYearBonus />
-          </div>
+          <NewYearBonus />
 
           {/* <div className="col-span-12 bg-[#151E34] rounded-[8px] p-[35px] flex items-center justify-between gap-[32px] relative overflow-hidden">
             <div>
