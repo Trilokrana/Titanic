@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { ModalProps } from "antd";;
+import { ModalProps } from "antd";
 import { Inter } from "next/font/google";
 import { cn } from "@/utils/cn";
 import { ICustomerAdmin as ICustomer } from "@/types/customer";
@@ -34,7 +34,7 @@ export default function AdminPrCustomizeModal({
       // @ts-ignore
       onStatusChange();
       // @ts-ignore
-      props?.onClose();
+      props?.onCancel();
     } catch (error: any) {
       message.error(error.message);
     } finally {

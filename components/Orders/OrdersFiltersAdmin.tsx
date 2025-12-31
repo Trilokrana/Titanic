@@ -107,8 +107,8 @@ export default function OrdersFiltersAdmin({
         <BulkActionModal
           onDone={handleBulkActionDone}
           selectedOrders={selectedOrders}
-          show={bulkActionModalVisible}
-          onClose={toggleBulkActionModalClose}
+          open={bulkActionModalVisible}
+          onCancel={toggleBulkActionModalClose}
         />
       )}
 

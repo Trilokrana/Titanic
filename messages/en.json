@@ -4293,6 +4293,7 @@
     "INVALID_EMAIL": "Invalid email address!"
   },
   "TwoFactorAuth": {
+    "This field is mandatory": "This field is mandatory",
     "Setup 2FA": "Setup 2FA",
     "Scan the below QR code from your Authenticator App": "Scan the below QR code from your Authenticator App",
     "Re-Generate": "Re-Generate",

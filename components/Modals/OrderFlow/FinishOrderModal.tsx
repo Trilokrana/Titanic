@@ -5,7 +5,7 @@ import { message } from "antd"
 import { cn } from "@/utils/cn";
 import { ModalProps } from "antd";
 import { ErrorMessage, Field, Form, Formik } from "formik"
-import  { useTranslations } from "next-intl"
+import { useTranslations } from "next-intl"
 import FormButton from "../../Customized/FormButton"
 import PopupModal from "../Others/PopupModal"
 
@@ -46,7 +46,7 @@ export default function FinishOrderModal({ order, onDone, ...props }: FinishOrde
     }
 
     // @ts-ignore
-    props?.onClose()
+    props?.onCancel()
     resetForm()
     onDone({ ...order, ...values, STATUS: "FINISHED" })
   }

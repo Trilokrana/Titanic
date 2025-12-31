@@ -2,7 +2,7 @@ import { OrdersColorfulIcon, XIcon } from "@/components/Icons";
 import { ILinkProfile } from "@/types/project";
 import Axios from "@/utils/axios";
 import { message } from "antd";
-import { ModalProps } from "antd";;
+import { ModalProps } from "antd";
 import { useTranslations } from "next-intl";
 import { useParams, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";

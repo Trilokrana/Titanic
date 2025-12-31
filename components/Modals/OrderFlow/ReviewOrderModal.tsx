@@ -39,7 +39,7 @@ export default function ReviewOrderModal({
     }
 
     // @ts-ignore
-    props?.onClose()
+    props?.onCancel()
     resetForm()
     onFeedbackComplete({ ...order, FEEDBACK: data })
     message.success(`${t("FEEDBACK_SENT")}`)

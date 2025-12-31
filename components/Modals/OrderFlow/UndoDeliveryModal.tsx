@@ -54,7 +54,7 @@ export default function UndoDeliveryModal({
 
     setSubmitting(false);
     // @ts-ignore
-    props?.onClose();
+    props?.onCancel();
     onDone({ ...order, STATUS: "PROCEEDING" });
   };
 

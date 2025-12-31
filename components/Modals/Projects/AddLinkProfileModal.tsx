@@ -3,7 +3,7 @@ import Axios from "@/utils/axios";
 import { papaPromise } from "@/utils/functions";
 import { Input, Upload, UploadProps, message } from "antd";
 import { cn } from "@/utils/cn";
-import { ModalProps } from "antd";;
+import { ModalProps } from "antd";
 import { useTranslations } from "next-intl";
 import { useParams, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";

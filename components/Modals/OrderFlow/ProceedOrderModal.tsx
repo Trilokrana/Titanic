@@ -2,7 +2,7 @@ import { IFulfillment } from "@/types/order";
 import Axios from "@/utils/axios";
 import { message } from "antd";
 import { cn } from "@/utils/cn";
-import { ModalProps } from "antd";;
+import { ModalProps } from "antd";
 import { useEffect, useState } from "react";
 import FormButton from "../../Customized/FormButton";
 import PopupModal from "../Others/PopupModal";
@@ -53,7 +53,7 @@ export default function ProceedOrderModal({
 
     setSubmitting(false);
     // @ts-ignore
-    props?.onClose();
+    props?.onCancel();
     onDone({ ...order, STATUS: "PROCEEDING" }, true);
   };
 

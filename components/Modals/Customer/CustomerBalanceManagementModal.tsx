@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { ModalProps } from "antd";;
+import { ModalProps } from "antd";
 import { cn } from "@/utils/cn";
 import { ICustomerAdmin as ICustomer } from "@/types/customer";
 import { EuroCircleIcon } from "@/components/Icons";
@@ -128,7 +128,7 @@ export default function CustomerBalanceManagementModal({
         onSuccess(res.data?.customer);
         message.success("Balance updated successfully!");
         // @ts-ignore
-        props?.onClose();
+        props?.onCancel();
       } catch (error: any) {
         message.error(error.message);
       } finally {

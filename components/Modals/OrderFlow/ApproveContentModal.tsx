@@ -41,7 +41,7 @@ export default function ApproveContentModal({
     setDocLink("");
     setSubmitting(false);
     // @ts-ignore
-    props?.onClose();
+    props?.();
     onDone({ ...order, TEXT_APPROVAL_LINK: docLink });
   };
 

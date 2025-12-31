@@ -1,7 +1,7 @@
 import { OrdersColorfulIcon, XIcon } from "@/components/Icons";
 import Axios from "@/utils/axios";
 import supabase from "@/utils/supabase";
-import { ModalProps } from "antd";;
+import { ModalProps } from "antd";
 import { ErrorMessage, Field, Form, Formik } from "formik";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";

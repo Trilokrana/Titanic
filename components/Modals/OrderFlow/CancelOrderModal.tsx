@@ -2,7 +2,7 @@ import { IFulfillment } from "@/types/order";
 import Axios from "@/utils/axios";
 import { message, Select, Input } from "antd";
 import { cn } from "@/utils/cn";
-import { ModalProps } from "antd";;
+import { ModalProps } from "antd";
 import { useTranslations } from "next-intl";
 import PopupModal from "../Others/PopupModal";
 import { Formik, Form, Field } from "formik";

@@ -4,7 +4,7 @@ import { IFulfillment } from "@/types/order";
 import Axios from "@/utils/axios";
 import { Input, message } from "antd";
 import { cn } from "@/utils/cn";
-import { ModalProps } from "antd";;
+import { ModalProps } from "antd";
 import { ErrorMessage, Field, FieldArray, Form, Formik } from "formik";
 import FormButton from "../../Customized/FormButton";
 import DrawerModal from "../Others/DrawerModal";

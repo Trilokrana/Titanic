@@ -84,8 +84,8 @@ export default function AdminOldProductsPage() {
 
       <ProductSettingsModal
         product={selectedProduct}
-        show={settingsModalVisible}
-        onClose={() => setSettingsModalVisible(false)}
+        open={settingsModalVisible}
+        onCancel={() => setSettingsModalVisible(false)}
         onUpdate={() => refreshProduct()}
       />
       <ImportProductsModal
@@ -103,8 +103,8 @@ export default function AdminOldProductsPage() {
       />
       <AddReviewModal
         product={selectedProduct}
-        show={ratingsModalVisible}
-        onClose={() => setRatingsModalVisible(false)}
+        open={ratingsModalVisible}
+        onCancel={() => setRatingsModalVisible(false)}
         onFeedbackComplete={() => refreshProduct()}
       />
       <CheckMarginModal

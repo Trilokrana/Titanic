@@ -1,7 +1,7 @@
 import Axios from "@/utils/axios";
 import { message } from "antd";
 import { cn } from "@/utils/cn";
-import { ModalProps } from "antd";;
+import { ModalProps } from "antd";
 import { useEffect, useState } from "react";
 import FormButton from "../../Customized/FormButton";
 import Input from "../../Customized/Input";
@@ -40,7 +40,7 @@ export default function PressReleaseApproveContentModal({
     setDocLink("");
     setSubmitting(false);
     // @ts-ignore
-    props?.onClose();
+    props?.onCancel();
     onDone({ ...order, CONTENT_LINK: docLink });
   };
 
