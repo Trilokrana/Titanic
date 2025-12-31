@@ -1,12 +1,14 @@
+"use client";
+
 import { useShared } from "@/context/SharedContext";
 import Axios from "@/utils/axios";
 import { formatNumber } from "@/utils/functions";
-import { loadStripe } from "@stripe/stripe-js";
 import { useLocale, useTranslations } from "next-intl";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import styled from "styled-components";
 import Button from "../Customized/Button";
 import { CartIcon } from "../Icons";
+import moment from "moment-timezone";
 
 const StyledButton = styled(Button)`
   .ant-btn-icon {
@@ -22,9 +24,32 @@ const NewYearBonus = () => {
   const lang = useLocale();
   const { customer } = useShared();
 
-  const [loadingPackage, setLoadingPackage] = React.useState<string | null>(
-    null
-  );
+  const [hideBonus, setHideBonus] = useState(false);
+  const [loadingPackage, setLoadingPackage] = useState<string | null>(null);
+
+  useEffect(() => {
+    const checkBerlinTime = () => {
+      const berlinNow = moment().tz("Europe/Berlin");
+
+      const cutoff = moment
+        .tz("Europe/Berlin")
+        .year(berlinNow.year())
+        .month(11)
+        .date(31)
+        .endOf("day");
+
+      if (berlinNow.isAfter(cutoff)) {
+        setHideBonus(true);
+      }
+    };
+
+    checkBerlinTime();
+    const interval = setInterval(checkBerlinTime, 10_000);
+
+    return () => clearInterval(interval);
+  }, []);
+
+  if (hideBonus) return <></>;
 
   const bonuses = [
     {
@@ -74,31 +99,21 @@ const NewYearBonus = () => {
   const handleCheckout = async (packageKey: string) => {
     setLoadingPackage(packageKey);
     try {
-      // Get the current page URL and remove any query parameters
       let prefixUrl = window.location.href.split("?")[0];
-
-      // Convert the product price to a number
-      //   let price = 100;
-
       let customerId = customer?.ID;
-
       const package_price = bonuses.find((b) => b.key === packageKey)?.price;
 
-      // Construct an object with data to be sent to the server
       let data = {
         package_key: packageKey,
-        // amount: price, // Calculate the total amount including tax and convert to cents
         currency: "eur",
-        successUrl: `${prefixUrl}?payment=success&customer_id=${customerId}&newyear_bonus=${packageKey}&session_id={CHECKOUT_SESSION_ID}`, // URL to redirect to on successful payment
-        cancelUrl: `${prefixUrl}?payment=cancel&customer_id=${customerId}`, // URL to redirect to on cancelled payment
+        successUrl: `${prefixUrl}?payment=success&customer_id=${customerId}&newyear_bonus=${packageKey}&session_id={CHECKOUT_SESSION_ID}`,
+        cancelUrl: `${prefixUrl}?payment=cancel&customer_id=${customerId}`,
       };
 
-      // Send a POST request to the server to create a payment intent, extract the session ID and public key from the response
-      let { sessionId, publicKey, sessionUrl } = (
+      let { sessionUrl } = (
         await Axios.post("/api/v2/others/create-bonus-intent", data)
       ).data;
 
-      // fire event
       let pkgEventName = `NEWYEAR_BONUS_${packageKey}`;
 
       // @ts-ignore
@@ -116,11 +131,6 @@ const NewYearBonus = () => {
         ],
       });
 
-      // Load the Stripe library and create a Stripe instance
-      // const stripe = await loadStripe(publicKey);
-
-      // Redirect the user to the Stripe checkout page with the session ID
-      // await stripe?.redirectToCheckout({ sessionId });
       window.location.href = sessionUrl ?? "/";
     } catch (error) {
       console.log(error);
@@ -130,27 +140,26 @@ const NewYearBonus = () => {
   };
 
   return (
-    <div className="col-span-12 bg-white rounded-[8px] relative p-8">
-      {/* Bonus Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {bonuses.map((bonus, index) => (
-          <div
-            key={index}
-            className="bg-[#F5F8FA] p-4 rounded-xl justify-between flex items-center gap-4"
-          >
-            <div className="flex-1">
-              <div className="text-[14px] leading-[18px] flex justify-between">
-                <p className="text-[#475467]">{bonus.amount}</p>
-                <p className="text-[#369F17] font-[800]">{bonus.bonus}</p>
+    <div className="col-span-12">
+      <div className="col-span-12 bg-white rounded-[8px] relative p-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {bonuses.map((bonus, index) => (
+            <div
+              key={index}
+              className="bg-[#F5F8FA] p-4 rounded-xl justify-between flex items-center gap-4"
+            >
+              <div className="flex-1">
+                <div className="text-[14px] leading-[18px] flex justify-between">
+                  <p className="text-[#475467]">{bonus.amount}</p>
+                  <p className="text-[#369F17] font-[800]">{bonus.bonus}</p>
+                </div>
+                <div className="h-[7px] bg-[#369F1726] rounded-full mt-2">
+                  <div
+                    className="h-[7px] bg-[#369F17] rounded-full"
+                    style={{ width: bonus.progress }}
+                  />
+                </div>
               </div>
-              <div className="h-[7px] bg-[#369F1726] rounded-full mt-2">
-                <div
-                  className="h-[7px] bg-[#369F17] rounded-full"
-                  style={{ width: bonus.progress }}
-                ></div>
-              </div>
-            </div>
-            <div>
               <StyledButton
                 onClick={() => handleCheckout(bonus.key)}
                 loading={loadingPackage === bonus.key}
@@ -162,8 +171,8 @@ const NewYearBonus = () => {
                 }
               />
             </div>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
     </div>
   );

@@ -378,9 +378,7 @@ export default function Backlinks() {
           },
         }}
       >
-        <div className="col-span-12 mb-[25px]">
-          <BlackWeekBanner />
-        </div>
+        <BlackWeekBanner />
 
         <div className="bg-white min-h-[50px] px-[16px] py-[8px] rounded-[6px] flex items-center">
           <StyledSegmented
