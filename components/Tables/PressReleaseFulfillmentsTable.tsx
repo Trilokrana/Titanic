@@ -11,7 +11,7 @@ import moment from "moment";
 import { Link } from "@/i18n/routing";
 import { IPressReleaseOrder } from "@/types/press-release";
 import IUProtected from "../Others/IUProtected";
-import Table from "@/components/Customized/Table";
+import {Table} from "@/components/Customized/Table";
 
 const format = (amount: number) => {
   let str = Number(amount)?.toLocaleString("es-ES", {

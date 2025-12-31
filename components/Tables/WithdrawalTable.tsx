@@ -1,17 +1,18 @@
 "use client";
 
-import Table from "@/components/Customized/Table";
 import { CheckIcon2 } from "@/components/Icons";
 import { IWithdrawal } from "@/types/withdrawal";
 import Axios from "@/utils/axios";
 import { ArrowUturnLeftIcon } from "@heroicons/react/24/outline";
-import { Modal, Button } from "antd";
+import { Modal } from "antd";
 import moment from "moment";
 import { Link } from "@/i18n/routing";
+import { Table } from "@/components/Customized/Table";
 import IUProtected from "../Others/IUProtected";
 import { useMessage } from "@/hooks/useMessage";
 import type { ColumnsType } from "antd/es/table";
 import clsx from "clsx";
+import Button from "../Customized/Button";
 
 interface Props {
   data: IWithdrawal[];

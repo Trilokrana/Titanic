@@ -3,7 +3,7 @@ import { ILinkProfile } from "@/types/project";
 import { useTranslations } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
 import { TrashButton } from "../Others/CustomHovers";
-import Table from "@/components/Customized/Table";
+import { Table } from "@/components/Customized/Table";
 
 interface LinkProfilesTableProps {
   profiles: ILinkProfile[];
@@ -81,7 +81,7 @@ export default function LinkProfilesTable({
       <Table<ILinkProfile>
         columns={tableColumns}
         data={pageProfiles}
-        rowKey={(record) => record.DOMAIN}
+        rowKey={(record: any) => record.DOMAIN}
         loading={false}
         scrollX={true}
       />
@@ -90,10 +90,10 @@ export default function LinkProfilesTable({
           {profiles.length === 0
             ? t("No records")
             : t("Showing_range", {
-                from: start + 1,
-                to: Math.min(start + PAGE_SIZE, profiles.length),
-                total: profiles.length,
-              })}
+              from: start + 1,
+              to: Math.min(start + PAGE_SIZE, profiles.length),
+              total: profiles.length,
+            })}
         </span>
         <div className="flex items-center gap-2">
           <button

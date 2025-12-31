@@ -22,7 +22,7 @@ import { FlagIcon } from "../Customized/Illustrations";
 import Ratings from "../Customized/Ratings";
 import CustomTooltip from "../Customized/Tooltip";
 import FavoriteDropdown from "../Orders/FavoriteDropdown";
-import Table from "@/components/Customized/Table";
+import { Table } from "@/components/Customized/Table";
 
 const DailyDealsTableWrapper = styled.div`
   /* th,
@@ -90,11 +90,11 @@ export default function DailyDealsTable({
   // Create table columns from DailyDealsTableColumn
   const tableColumns = columns.map((col) => {
     const columnKey = col.key || col.name;
-    
+
     const column: any = {
       title: (
         <CustomTooltip hidden={!!!col.tooltip} content={col.tooltip}>
-          <button 
+          <button
             className="flex items-center"
             onClick={() => col?.allow_sort && onSort(columnKey)}
           >
@@ -108,9 +108,8 @@ export default function DailyDealsTable({
       width: col.width ?? "auto",
       onHeaderCell: () => ({
         onClick: () => col?.allow_sort && onSort(columnKey),
-        className: `rounded-none cursor-pointer ${
-          activeSortColumn === columnKey ? "bg-secondary" : "bg-white"
-        }`,
+        className: `rounded-none cursor-pointer ${activeSortColumn === columnKey ? "bg-secondary" : "bg-white"
+          }`,
       }),
     };
 
@@ -127,7 +126,7 @@ export default function DailyDealsTable({
       switch (columnKey) {
         case "DOMAIN":
           return (
-            <div 
+            <div
               className="whitespace-nowrap flex items-center text-gray-900 dark:text-white cursor-pointer"
               onClick={handleRowClick}
             >
@@ -139,14 +138,14 @@ export default function DailyDealsTable({
               </span>
             </div>
           );
-        
+
         case "COUNTRY":
           return (
             <div onClick={handleRowClick} className="cursor-pointer">
               <FlagIcon />
             </div>
           );
-        
+
         case "RATINGS":
           return (
             <div onClick={handleRowClick} className="cursor-pointer">
@@ -169,35 +168,35 @@ export default function DailyDealsTable({
               </CustomTooltip>
             </div>
           );
-        
+
         case "DR":
           return (
             <div onClick={handleRowClick} className="cursor-pointer">
               <span>{product.DR ?? "-"}</span>
             </div>
           );
-        
+
         case "DA":
           return (
             <div onClick={handleRowClick} className="w-[20px] cursor-pointer">
               <span>{product.DA ?? "-"}</span>
             </div>
           );
-        
+
         case "SI":
           return (
             <div onClick={handleRowClick} className="cursor-pointer">
               <span>{product.SI ?? "-"}</span>
             </div>
           );
-        
+
         case "RD":
           return (
             <div onClick={handleRowClick} className="cursor-pointer">
               <span>{product.RD ?? "-"}</span>
             </div>
           );
-        
+
         case "TRAFFIC":
           return (
             <div onClick={handleRowClick} className="cursor-pointer">
@@ -206,7 +205,7 @@ export default function DailyDealsTable({
               </span>
             </div>
           );
-        
+
         case "PRICE":
           return (
             <div onClick={handleRowClick} className="cursor-pointer">
@@ -242,7 +241,7 @@ export default function DailyDealsTable({
               </div>
             </div>
           );
-        
+
         case "SALE":
           return (
             <div onClick={handleRowClick} className="cursor-pointer">
@@ -255,10 +254,10 @@ export default function DailyDealsTable({
               </span>
             </div>
           );
-        
+
         case "ACTIONS":
           return (
-            <div 
+            <div
               className="flex justify-end items-center gap-3"
               onClick={(e) => e.stopPropagation()}
             >
@@ -278,7 +277,7 @@ export default function DailyDealsTable({
               />
             </div>
           );
-        
+
         default:
           return (
             <div onClick={handleRowClick} className="cursor-pointer">
@@ -295,7 +294,7 @@ export default function DailyDealsTable({
     // Create skeleton columns
     const skeletonColumns = columns.map((col) => {
       const columnKey = col.key || col.name;
-      
+
       return {
         title: (
           <CustomTooltip hidden={!!!col.tooltip} content={col.tooltip}>
@@ -321,7 +320,7 @@ export default function DailyDealsTable({
                   <Skeleton.Input active className="w-[200px!important]" />
                 </div>
               );
-            
+
             case "COUNTRY":
             case "RATINGS":
               return (
@@ -330,7 +329,7 @@ export default function DailyDealsTable({
                   className="rounded-[0.25rem!important] h-[18px!important] w-[24px!important] min-w-[24px!important]"
                 />
               );
-            
+
             case "DR":
             case "DA":
             case "SI":
@@ -342,7 +341,7 @@ export default function DailyDealsTable({
                   className="rounded-[0.5rem!important] h-[32px!important] w-[32px!important] min-w-[32px!important]"
                 />
               );
-            
+
             case "PRICE":
             case "SALE":
               return (
@@ -351,7 +350,7 @@ export default function DailyDealsTable({
                   className="rounded-[0.5rem!important] h-[32px!important] w-[64px!important] min-w-[64px!important]"
                 />
               );
-            
+
             case "ACTIONS":
               return (
                 <div className="flex justify-end items-center gap-3">
@@ -365,7 +364,7 @@ export default function DailyDealsTable({
                   />
                 </div>
               );
-            
+
             default:
               return (
                 <Skeleton.Button

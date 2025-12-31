@@ -23,7 +23,7 @@ import CustomTooltip from "../Customized/Tooltip";
 import moment from "moment";
 import CompetitorsPopup from "../Others/CompetitorsPopup";
 import IUProtected from "../Others/IUProtected";
-import Table from "@/components/Customized/Table";
+import { Table } from "@/components/Customized/Table";
 
 const format = (amount: number, addThreeZero?: boolean) => {
   let str = amount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
@@ -90,11 +90,11 @@ export default function AdminProductsTable({
   // Create table columns from AdminProductsTableColumns
   const tableColumns = columns.map((col) => {
     const columnKey = col.key || col.name;
-    
+
     const column: any = {
       title: (
         <CustomTooltip hidden={!!!col.tooltip} content={col.tooltip}>
-          <button 
+          <button
             className="flex items-center"
             onClick={() => col?.allow_sort && onSort(columnKey)}
           >
@@ -111,9 +111,8 @@ export default function AdminProductsTable({
       width: col.width ?? "auto",
       onHeaderCell: () => ({
         onClick: () => col?.allow_sort && onSort(columnKey),
-        className: `rounded-none cursor-pointer ${
-          activeSortColumn === columnKey ? "bg-secondary" : "bg-white"
-        }`,
+        className: `rounded-none cursor-pointer ${activeSortColumn === columnKey ? "bg-secondary" : "bg-white"
+          }`,
       }),
     };
 
@@ -127,7 +126,7 @@ export default function AdminProductsTable({
       switch (columnKey) {
         case "DOMAIN":
           return (
-            <div 
+            <div
               className="whitespace-nowrap flex items-center text-gray-900 dark:text-white cursor-pointer"
               onClick={handleCellClick}
             >
@@ -153,14 +152,14 @@ export default function AdminProductsTable({
               </Link>
             </div>
           );
-        
+
         case "COUNTRY":
           return (
             <div onClick={handleCellClick} className="cursor-pointer">
               <FlagIcon />
             </div>
           );
-        
+
         case "RATINGS":
           return (
             <div onClick={handleCellClick} className="cursor-pointer">
@@ -183,35 +182,35 @@ export default function AdminProductsTable({
               </CustomTooltip>
             </div>
           );
-        
+
         case "DR":
           return (
             <div onClick={handleCellClick} className="cursor-pointer">
               <span>{product.DR ?? "-"}</span>
             </div>
           );
-        
+
         case "DA":
           return (
             <div onClick={handleCellClick} className="w-[20px] cursor-pointer">
               <span>{product.DA ?? "-"}</span>
             </div>
           );
-        
+
         case "SI":
           return (
             <div onClick={handleCellClick} className="cursor-pointer">
               <span>{product.SI ?? "-"}</span>
             </div>
           );
-        
+
         case "TF":
           return (
             <div onClick={handleCellClick} className="cursor-pointer">
               <span>{product.TF ?? "-"}</span>
             </div>
           );
-        
+
         case "TRAFFIC":
           return (
             <div onClick={handleCellClick} className="cursor-pointer">
@@ -220,7 +219,7 @@ export default function AdminProductsTable({
               </span>
             </div>
           );
-        
+
         case "COMPETITORS":
           return (
             <div onClick={(e) => e.stopPropagation()}>
@@ -231,7 +230,7 @@ export default function AdminProductsTable({
               />
             </div>
           );
-        
+
         case "PRICE":
           return (
             <div onClick={handleCellClick} className="cursor-pointer">
@@ -240,7 +239,7 @@ export default function AdminProductsTable({
               </span>
             </div>
           );
-        
+
         case "EXPLICIT_PRICE":
           return (
             <div onClick={handleCellClick} className="cursor-pointer">
@@ -251,7 +250,7 @@ export default function AdminProductsTable({
               </span>
             </div>
           );
-        
+
         case "EK":
           return (
             <div onClick={handleCellClick} className="cursor-pointer">
@@ -260,34 +259,34 @@ export default function AdminProductsTable({
               </span>
             </div>
           );
-        
+
         case "MARGIN_EURO":
           return (
             <div onClick={handleCellClick} className="cursor-pointer">
               <span className="price font-semibold whitespace-nowrap text-[#6b7280]">
                 {product.EK
                   ? `${format(
-                      Math.ceil(+(product.PRICE - (product.EK ?? 0)))
-                    )} €`
+                    Math.ceil(+(product.PRICE - (product.EK ?? 0)))
+                  )} €`
                   : " -"}
-            </span>
+              </span>
             </div>
           );
-        
+
         case "MARGIN_PERCENT":
           return (
             <div onClick={handleCellClick} className="cursor-pointer">
               <span className="price font-semibold whitespace-nowrap text-[#6b7280]">
                 {product.EK
                   ? `${Math.round(
-                      (+(product.PRICE - (product.EK ?? 0)) / product.PRICE) *
-                        100
-                    )}%`
+                    (+(product.PRICE - (product.EK ?? 0)) / product.PRICE) *
+                    100
+                  )}%`
                   : " -"}
               </span>
             </div>
           );
-        
+
         case "CREATED_AT":
           return (
             <div onClick={handleCellClick} className="cursor-pointer">
@@ -298,7 +297,7 @@ export default function AdminProductsTable({
               </span>
             </div>
           );
-        
+
         case "PUBLISHER_EMAIL":
           return (
             <div onClick={handleCellClick} className="cursor-pointer">
@@ -307,7 +306,7 @@ export default function AdminProductsTable({
               </span>
             </div>
           );
-        
+
         case "LATEST_LOG_AT":
           return (
             <div onClick={handleCellClick} className="cursor-pointer">
@@ -318,7 +317,7 @@ export default function AdminProductsTable({
               </span>
             </div>
           );
-        
+
         case "LATEST_LOG_COLUMN":
           return (
             <div onClick={handleCellClick} className="cursor-pointer">
@@ -329,7 +328,7 @@ export default function AdminProductsTable({
               </span>
             </div>
           );
-        
+
         case "LATEST_LOG_PREVIOUS":
           return (
             <div onClick={handleCellClick} className="cursor-pointer">
@@ -340,7 +339,7 @@ export default function AdminProductsTable({
               </span>
             </div>
           );
-        
+
         case "LATEST_LOG_NEW":
           return (
             <div onClick={handleCellClick} className="cursor-pointer">
@@ -351,7 +350,7 @@ export default function AdminProductsTable({
               </span>
             </div>
           );
-        
+
         case "BATCH_UPLOAD":
           return (
             <div onClick={handleCellClick} className="cursor-pointer">
@@ -360,7 +359,7 @@ export default function AdminProductsTable({
               </span>
             </div>
           );
-        
+
         case "ORDER_COUNT":
           return (
             <div onClick={handleCellClick} className="cursor-pointer">
@@ -369,14 +368,14 @@ export default function AdminProductsTable({
               </span>
             </div>
           );
-        
+
         case "SALE":
           return (
             <div onClick={handleCellClick} className="cursor-pointer">
               <span className="whitespace-nowrap">{product.SALE}</span>
             </div>
           );
-        
+
         case "EXPLICIT_SALE":
           return (
             <div onClick={handleCellClick} className="cursor-pointer">
@@ -385,11 +384,11 @@ export default function AdminProductsTable({
               </span>
             </div>
           );
-        
+
         case "ACTIONS":
           return (
             <IUProtected permissions={["PRODUCTS-ALL-manage"]}>
-              <div 
+              <div
                 className="flex justify-end items-center gap-5"
                 onClick={(e) => e.stopPropagation()}
               >
@@ -423,7 +422,7 @@ export default function AdminProductsTable({
               </div>
             </IUProtected>
           );
-        
+
         default:
           return (
             <div onClick={handleCellClick} className="cursor-pointer">

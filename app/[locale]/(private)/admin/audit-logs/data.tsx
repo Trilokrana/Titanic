@@ -8,7 +8,7 @@ import moment from "moment";
 import Axios from "@/utils/axios";
 import { AUDIT_ACTIONS } from "@/data/audits";
 import { useTranslations } from "next-intl";
-import Table from "@/components/Customized/Table";
+import { Table } from "@/components/Customized/Table";
 
 export default function AdminAuditLogsPage() {
   const t = useTranslations("AdminAuditLogs");
@@ -89,15 +89,14 @@ export default function AdminAuditLogsPage() {
       width: "20%",
       render: (_: any, log: any) => (
         <span
-          className={`px-2 py-[3px] rounded-md text-[13px] font-medium ${
-            log.ACTION.includes("DELETE")
+          className={`px-2 py-[3px] rounded-md text-[13px] font-medium ${log.ACTION.includes("DELETE")
               ? "bg-red-50 text-red-600"
               : log.ACTION.includes("CREATE")
-              ? "bg-blue-50 text-blue-600"
-              : log.ACTION.includes("UPDATE")
-              ? "bg-yellow-50 text-yellow-600"
-              : "bg-green-50 text-green-600"
-          }`}
+                ? "bg-blue-50 text-blue-600"
+                : log.ACTION.includes("UPDATE")
+                  ? "bg-yellow-50 text-yellow-600"
+                  : "bg-green-50 text-green-600"
+            }`}
         >
           {log.ACTION}
         </span>

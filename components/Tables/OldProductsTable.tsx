@@ -32,7 +32,7 @@ import FavoriteDropdown from "../Orders/FavoriteDropdown";
 import Show from "../Others/Show";
 import { MinusCircleIcon, MinusIcon } from "@heroicons/react/24/outline";
 import Axios from "@/utils/axios";
-import Table from "@/components/Customized/Table";
+import { Table } from "@/components/Customized/Table";
 
 const CustomPopover = styled(Popover)``;
 
@@ -134,7 +134,7 @@ export default function OldProductsTable({
   // Create table columns
   const tableColumns = columns.map((col) => {
     const columnKey = col.key || col.name;
-    
+
     const column: any = {
       title: (
         <CustomTooltip
@@ -168,9 +168,8 @@ export default function OldProductsTable({
       width: col.width ?? "auto",
       onHeaderCell: () => ({
         onClick: () => col?.allow_sort && onSort(columnKey),
-        className: `w-[20px] rounded-none cursor-pointer ${
-          activeSortColumn === columnKey ? "bg-secondary" : "bg-white"
-        }`,
+        className: `w-[20px] rounded-none cursor-pointer ${activeSortColumn === columnKey ? "bg-secondary" : "bg-white"
+          }`,
       }),
     };
 
@@ -190,7 +189,7 @@ export default function OldProductsTable({
       switch (columnKey) {
         case "DOMAIN":
           return (
-            <div 
+            <div
               className="flex items-center text-gray-900 dark:text-white cursor-pointer"
               onClick={handleRowClick}
               onMouseOver={handleRowMouseOver}
@@ -237,7 +236,7 @@ export default function OldProductsTable({
               </div>
             </div>
           );
-        
+
         case "COUNTRY":
           return (
             <div onClick={handleRowClick} className="cursor-pointer">
@@ -254,7 +253,7 @@ export default function OldProductsTable({
               )}
             </div>
           );
-        
+
         case "RATINGS":
           return (
             <div onClick={handleRowClick} className="cursor-pointer">
@@ -281,28 +280,28 @@ export default function OldProductsTable({
               </CustomTooltip>
             </div>
           );
-        
+
         case "DR":
           return (
             <div onClick={handleRowClick} className="text-right cursor-pointer">
               <div className="pr-[6px]">{product.DR ?? "-"}</div>
             </div>
           );
-        
+
         case "DA":
           return (
             <div onClick={handleRowClick} className="text-right cursor-pointer">
               <div className="pr-[6px]">{product.DA ?? "-"}</div>
             </div>
           );
-        
+
         case "SI":
           return (
             <div onClick={handleRowClick} className="min-w-[80px] text-right cursor-pointer">
               <div className="pr-[6px]">{product.SI ?? "-"}</div>
             </div>
           );
-        
+
         case "RD":
           return (
             <div onClick={handleRowClick} className="min-w-[80px] text-right cursor-pointer">
@@ -311,7 +310,7 @@ export default function OldProductsTable({
               </div>
             </div>
           );
-        
+
         case "TRAFFIC":
           return (
             <div onClick={handleRowClick} className="min-w-[118px] text-right cursor-pointer">
@@ -322,7 +321,7 @@ export default function OldProductsTable({
               </div>
             </div>
           );
-        
+
         case "PRICE":
           return (
             <div onClick={handleRowClick} className="text-right cursor-pointer">
@@ -395,10 +394,10 @@ export default function OldProductsTable({
               )}
             </div>
           );
-        
+
         case "ACTIONS":
           return (
-            <div 
+            <div
               className="flex justify-end items-center gap-3"
               onClick={(e) => e.stopPropagation()}
             >
@@ -436,7 +435,7 @@ export default function OldProductsTable({
               </Show>
             </div>
           );
-        
+
         default:
           return (
             <div onClick={handleRowClick} className="cursor-pointer">
@@ -453,7 +452,7 @@ export default function OldProductsTable({
     // Create skeleton columns
     const skeletonColumns = columns.map((col) => {
       const columnKey = col.key || col.name;
-      
+
       return {
         title: (
           <CustomTooltip
@@ -492,7 +491,7 @@ export default function OldProductsTable({
                   <Skeleton.Input active className="w-[200px!important]" />
                 </div>
               );
-            
+
             case "COUNTRY":
             case "RATINGS":
               return (
@@ -501,7 +500,7 @@ export default function OldProductsTable({
                   className="rounded-[0.25rem!important] h-[18px!important] w-[24px!important] min-w-[24px!important]"
                 />
               );
-            
+
             case "DR":
             case "DA":
               return (
@@ -510,7 +509,7 @@ export default function OldProductsTable({
                   className="rounded-[0.5rem!important] h-[32px!important] w-[20px!important] min-w-[20px!important]"
                 />
               );
-            
+
             case "SI":
             case "RD":
               return (
@@ -519,7 +518,7 @@ export default function OldProductsTable({
                   className="rounded-[0.5rem!important] h-[32px!important] w-[52px!important] min-w-[52px!important]"
                 />
               );
-            
+
             case "TRAFFIC":
               return (
                 <Skeleton.Button
@@ -527,7 +526,7 @@ export default function OldProductsTable({
                   className="rounded-[0.5rem!important] h-[32px!important] w-[86px!important] min-w-[86px!important]"
                 />
               );
-            
+
             case "PRICE":
               return isCustomerDiscount(customer, true) ? (
                 <Skeleton.Button
@@ -540,7 +539,7 @@ export default function OldProductsTable({
                   className="rounded-[0.5rem!important] h-[32px!important] w-[52px!important] min-w-[52px!important]"
                 />
               );
-            
+
             case "ACTIONS":
               return (
                 <div className="flex justify-end items-center gap-3">
@@ -554,7 +553,7 @@ export default function OldProductsTable({
                   />
                 </div>
               );
-            
+
             default:
               return (
                 <Skeleton.Button

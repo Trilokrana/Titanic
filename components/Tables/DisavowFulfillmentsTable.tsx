@@ -19,7 +19,7 @@ import moment from "moment";
 import { Link } from "@/i18n/routing";
 import { IDisavowOrder } from "@/types/disavow";
 import IUProtected from "../Others/IUProtected";
-import Table from "@/components/Customized/Table";
+import { Table } from "@/components/Customized/Table";
 
 const format = (amount: number) => {
   let str = Number(amount)?.toLocaleString("es-ES", {
@@ -41,12 +41,12 @@ interface DisavowFulfillmentsTableProps {
   onSort: (col: string) => void;
   activeSortColumn: string;
   status:
-    | "ALL"
-    | "CUSTOMIZED"
-    | "PROCEEDING"
-    | "FINISHED"
-    | "CANCELLED"
-    | string;
+  | "ALL"
+  | "CUSTOMIZED"
+  | "PROCEEDING"
+  | "FINISHED"
+  | "CANCELLED"
+  | string;
 }
 
 const Columns = [
@@ -122,7 +122,7 @@ export default function DisavowFulfillmentsTable({
   // Create table columns
   const tableColumns = Columns.map((col) => {
     const columnKey = col.key || col.name;
-    
+
     const column: any = {
       title: (
         <button className="flex items-center whitespace-nowrap">
@@ -132,9 +132,8 @@ export default function DisavowFulfillmentsTable({
       key: columnKey,
       width: col.width ?? "auto",
       onHeaderCell: () => ({
-        className: `rounded-none cursor-pointer ${
-          activeSortColumn === columnKey ? "bg-secondary" : "bg-white"
-        }`,
+        className: `rounded-none cursor-pointer ${activeSortColumn === columnKey ? "bg-secondary" : "bg-white"
+          }`,
       }),
     };
 
@@ -150,7 +149,7 @@ export default function DisavowFulfillmentsTable({
               {order.ID}
             </div>
           );
-        
+
         case "DATE":
           return (
             <div
@@ -163,7 +162,7 @@ export default function DisavowFulfillmentsTable({
               {moment(order.CREATED_AT).format("DD.MM.YY")}
             </div>
           );
-        
+
         case "PRODUCT":
           return (
             <div
@@ -173,7 +172,7 @@ export default function DisavowFulfillmentsTable({
               Google Disavow
             </div>
           );
-        
+
         case "DOMAIN":
           return (
             <div
@@ -183,7 +182,7 @@ export default function DisavowFulfillmentsTable({
               {order.DOMAIN ?? "-"}
             </div>
           );
-        
+
         case "PRICE":
           return (
             <div
@@ -193,7 +192,7 @@ export default function DisavowFulfillmentsTable({
               {format(+order.PRICE)} €
             </div>
           );
-        
+
         case "CUSTOMER":
           return (
             <div
@@ -212,7 +211,7 @@ export default function DisavowFulfillmentsTable({
               )}
             </div>
           );
-        
+
         case "DUE ON":
           return (
             <div
@@ -222,7 +221,7 @@ export default function DisavowFulfillmentsTable({
               Sofort
             </div>
           );
-        
+
         case "RD_LINK":
           return (
             <div
@@ -232,7 +231,7 @@ export default function DisavowFulfillmentsTable({
               {order.RD_LINK ? truncate(order.RD_LINK, 40) : "-"}
             </div>
           );
-        
+
         case "FILE_LINK":
           return (
             <div
@@ -242,7 +241,7 @@ export default function DisavowFulfillmentsTable({
               {order.FILE_LINK ? truncate(order.FILE_LINK, 40) : "-"}
             </div>
           );
-        
+
         case "STATUS":
           return (
             <div className="flex gap-x-[10px]">
@@ -250,29 +249,29 @@ export default function DisavowFulfillmentsTable({
               <IUProtected permissions={["FULFILLMENTS-ALL-manage"]}>
                 {(order.STATUS === "CUSTOMIZED" ||
                   order.STATUS === "PROCEEDING") && (
-                  <button
-                    onClick={() => onAction("FINISH", order)}
-                    className="min-w-[40px] w-[40px] h-[40px] text-16 rounded-lg font-semibold flex justify-center items-center bg-[#4BC34B] text-content"
-                  >
-                    <CheckIcon2 className="h-5 w-5" />
-                  </button>
-                )}
+                    <button
+                      onClick={() => onAction("FINISH", order)}
+                      className="min-w-[40px] w-[40px] h-[40px] text-16 rounded-lg font-semibold flex justify-center items-center bg-[#4BC34B] text-content"
+                    >
+                      <CheckIcon2 className="h-5 w-5" />
+                    </button>
+                  )}
               </IUProtected>
 
               {/* === STATUS / DETAILS BUTTONS === */}
               <>
                 {(order.STATUS === "CUSTOMIZED" ||
                   order.STATUS === "PROCEEDING") && (
-                  <Tooltip title="View Customisation">
-                    <button
-                      onClick={() => onAction("DETAILS", order)}
-                      className="w-full min-w-[180px] h-[40px] text-16 rounded-lg font-semibold flex justify-center items-center bg-[#C34B4B] text-white!"
-                    >
-                      <ExclamationTriangleIcon className="h-[18px] w-[18px] mr-1.5" />
-                      Customized!
-                    </button>
-                  </Tooltip>
-                )}
+                    <Tooltip title="View Customisation">
+                      <button
+                        onClick={() => onAction("DETAILS", order)}
+                        className="w-full min-w-[180px] h-[40px] text-16 rounded-lg font-semibold flex justify-center items-center bg-[#C34B4B] text-white!"
+                      >
+                        <ExclamationTriangleIcon className="h-[18px] w-[18px] mr-1.5" />
+                        Customized!
+                      </button>
+                    </Tooltip>
+                  )}
 
                 {order.STATUS === "FINISHED" && (
                   <button
@@ -294,7 +293,7 @@ export default function DisavowFulfillmentsTable({
               </>
             </div>
           );
-        
+
         default:
           return <span>-</span>;
       }
@@ -308,7 +307,7 @@ export default function DisavowFulfillmentsTable({
       <Table<IDisavowOrder>
         columns={tableColumns}
         data={orders}
-        rowKey={(record) => `${record.ID}-${record.CREATED_AT}`}
+        rowKey={(record:any) => `${record.ID}-${record.CREATED_AT}`}
         loading={false}
         scrollX={true}
         className={cn({ copyMode: copyMode })}

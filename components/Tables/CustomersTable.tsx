@@ -20,7 +20,7 @@ import Button from "../Customized/Button";
 import { Empty, Popover } from "antd";
 import { CheckCircleFilled, CloseCircleOutlined } from "@ant-design/icons";
 import Show from "../Others/Show";
-import Table from "@/components/Customized/Table";
+import { Table } from "@/components/Customized/Table";
 
 const format = (amount: number) => {
   let str = amount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
@@ -523,11 +523,10 @@ export default function CustomersTable({
       onHeaderCell: () => ({
         onClick: () =>
           col?.allow_sort && handleSortClick(col.key ?? col.name, true),
-        className: `rounded-none cursor-pointer whitespace-nowrap ${
-          activeSortColumn === (col.key ?? col.name)
+        className: `rounded-none cursor-pointer whitespace-nowrap ${activeSortColumn === (col.key ?? col.name)
             ? "bg-secondary"
             : "bg-white"
-        }`,
+          }`,
       }),
     };
 
@@ -610,9 +609,9 @@ export default function CustomersTable({
             <span>
               {customer.STATUS !== "SIGNED_UP"
                 ? formatDurationBetweenDates(
-                    customer.CREATED_AT,
-                    customer.ACTIVATED_AT
-                  )
+                  customer.CREATED_AT,
+                  customer.ACTIVATED_AT
+                )
                 : " - "}
             </span>
           );

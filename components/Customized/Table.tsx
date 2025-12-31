@@ -1,10 +1,129 @@
 "use client";
 
-import { Table } from "antd";
+import { Table as AntTable } from "antd";
 import type { ColumnsType } from "antd/es/table";
-import clsx from "clsx";
+import styled from "styled-components";
 
-interface Table2Props<T> {
+// Change: styled(Table.Head) -> styled.thead
+export const TableHead = styled.thead`
+  position: sticky;
+  top: 0px;
+  z-index: 10;
+`;
+
+// Change: styled(Table.HeadCell) -> styled.th
+export const HeadCell = styled.th`
+  position: sticky;
+  top: 0px;
+  background: #fff !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  letter-spacing: 1.12px;
+  color: #344054 !important;
+  padding: 12px 24px !important;
+  border-radius: 0px !important;
+  border-bottom: 1px solid #EAECF0 !important;
+  text-transform: uppercase;
+  
+  &:first-child {
+    padding-left: 0.75rem !important;
+  }
+  
+  &::before {
+    display: none !important;
+  }
+`;
+
+// Change: styled(Table.Body) -> styled.tbody
+export const TableBody = styled.tbody`
+  padding: 15px;
+  &:before {
+    content: "@";
+    display: block;
+    line-height: 10px;
+    text-indent: -99999px;
+  }
+  &:after {
+    content: "@";
+    display: block;
+    line-height: 10px;
+    text-indent: -99999px;
+  }
+
+  & button:hover {
+    opacity: 0.7;
+  }
+`;
+
+// Change: styled(Table.Row) -> styled.tr
+export const TableRow = styled.tr`
+  padding: 15px;
+
+  &:hover .price {
+    color: #6e32ff;
+  }
+  &:hover td {
+    background: #4754670a;
+    & .hover-white {
+      background: #fff !important;
+    }
+  }
+  &:hover .option-btn,
+  &:hover .fav-btn {
+    background: #fff;
+  }
+  &:hover {
+    background: #fff;
+    &.btn:hover {
+      background: #ddf !important;
+    }
+  }
+  & .option-btn:hover {
+    background: #4c4cc3;
+  }
+  & .icon-btn svg .path {
+    stroke: #344054;
+    fill: transparent;
+  }
+  & .icon-btn:hover svg .path {
+    stroke: #fff;
+    fill: transparent;
+  }
+  & td:first-child {
+    padding-left: 0.75rem !important;
+  }
+  & td:last-child {
+    padding-right: 0.75rem !important;
+  }
+  &:hover td:first-child {
+    border-top-left-radius: 10px;
+    border-bottom-left-radius: 10px;
+  }
+  &:hover td:last-child {
+    border-top-right-radius: 10px;
+    border-bottom-right-radius: 10px;
+  }
+
+  & .option-btn:hover {
+    /* background: #4C4CC3; */
+    & svg {
+      color: #fff;
+      fill: #fff;
+    }
+  }
+`;
+
+// Change: styled(Table.Cell) -> styled.td
+export const TableCell = styled.td`
+  height: 72px;
+  min-height: 72px;
+  padding: 0 24px;
+  font-size: 15px;
+  font-weight: 400;
+  color: #344054;
+`;
+
+interface CustomTableProps<T> {
   columns: ColumnsType<T>;
   data: T[];
   rowKey: keyof T | ((record: T) => string);
@@ -15,33 +134,36 @@ interface Table2Props<T> {
   onTableChange?: (pagination: any, filters: any, sorter: any) => void;
 }
 
-export default function Table2<T extends object>({
+export const Table = <T extends object>({
   columns,
   data,
   rowKey,
-  loading = false,
+  loading,
   className,
-  scrollX = true,
+  scrollX,
   scrollY,
   onTableChange,
-}: Table2Props<T>) {
+}: CustomTableProps<T>) => {
   return (
-    <div className={clsx("ant-table-wrapper-custom", className)}>
-      <Table<T>
-        columns={columns}
-        dataSource={data}
-        rowKey={rowKey}
-        loading={loading}
-        pagination={false}
-        size="middle"
-        showHeader={true}
-        bordered={false}
-        onChange={onTableChange}
-        scroll={{
-          x: scrollX,
-          y: scrollY,
-        }}
-      />
-    </div>
+    <AntTable
+      columns={columns}
+      dataSource={data}
+      rowKey={rowKey}
+      loading={loading}
+      className={className}
+      onChange={onTableChange}
+      scroll={{ x: scrollX, y: scrollY }}
+      components={{
+        header: {
+          wrapper: TableHead,
+          cell: HeadCell,
+        },
+        body: {
+          wrapper: TableBody,
+          row: TableRow,
+          cell: TableCell,
+        },
+      }}
+    />
   );
-}
+};

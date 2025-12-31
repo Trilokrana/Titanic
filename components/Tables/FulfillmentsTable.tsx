@@ -23,7 +23,7 @@ import Show from "../Others/Show";
 import IUProtected from "../Others/IUProtected";
 import clsx from "clsx";
 import Image from "next/image";
-import Table from "@/components/Customized/Table";
+import { Table } from "@/components/Customized/Table";
 
 const format = (amount: number) => {
   let str = Number(amount)?.toLocaleString("es-ES", {
@@ -46,13 +46,13 @@ interface FulfillmentsTableProps {
   onSort: (col: string) => void;
   activeSortColumn: string;
   status:
-    | "ALL"
-    | "CUSTOMIZED"
-    | "PROCEEDING"
-    | "FINISHED"
-    | "CANCELLED"
-    | "NOT RESPONDING"
-    | string;
+  | "ALL"
+  | "CUSTOMIZED"
+  | "PROCEEDING"
+  | "FINISHED"
+  | "CANCELLED"
+  | "NOT RESPONDING"
+  | string;
 }
 
 export default function FulfillmentsTable({
@@ -254,9 +254,9 @@ export default function FulfillmentsTable({
           className="cursor-pointer"
         >
           {copyMode ||
-          order.IS_LINK_PACKAGE ||
-          order.IS_FORENLINK ||
-          order.IS_COMMUNITY_MENTIONS ? (
+            order.IS_LINK_PACKAGE ||
+            order.IS_FORENLINK ||
+            order.IS_COMMUNITY_MENTIONS ? (
             <span className="whitespace-nowrap">
               {order?.PRODUCT ?? order?.PACKAGE}{" "}
             </span>

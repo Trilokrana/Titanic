@@ -10,7 +10,7 @@ import moment from "moment";
 import Axios from "@/utils/axios";
 import { useTranslations } from "next-intl";
 import { useMessage } from "@/hooks/useMessage";
-import Table from "@/components/Customized/Table";
+import { Table } from "@/components/Customized/Table";
 
 interface ApiKey {
   ID: string;
@@ -321,12 +321,8 @@ export default function AdminApiKeysPage() {
           </div>
         ) : (
           <div className="relative">
-            <div className="absolute w-full z-[2] top-0">
-              <hr className="w-full absolute -top-[1px]" />
-              <hr className="w-full absolute top-[42px] border-outline-2" />
-            </div>
             <div className="px-[15px]">
-              <Table<ApiKey>
+              <Table
                 columns={tableColumns}
                 data={filteredData}
                 rowKey="ID"

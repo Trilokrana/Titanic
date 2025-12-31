@@ -4,8 +4,11 @@ import { getPermissionTree } from "@/utils/functions";
 import { SafetyCertificateTwoTone } from "@ant-design/icons";
 import { Popover, Tooltip, Tree } from "antd";
 import moment from "moment";
+import {
+  Table
+} from "@/components/Customized/Table";
 import { Cog6ToothIcon } from "@heroicons/react/24/outline";
-import Table from "@/components/Customized/Table";
+
 
 const TransactionColumns = [
   {
@@ -79,33 +82,33 @@ export default function InternalAccountsTable({
       switch (col.key) {
         case "ID":
           return <span>#{item.ID}</span>;
-        
+
         case "Date":
           return (
             <span>
               {moment(item.CREATED_AT).format("DD.MM.YYYY")}
             </span>
           );
-        
+
         case "Email":
           return <span>{item.EMAIL}</span>;
-        
+
         case "Name":
           return <span>{item.FNAME + " " + item.LNAME}</span>;
-        
+
         case "Level":
           return (
             <span>
               {item.TYPE ? item.TYPE.split("_").join(" ") : "-"}
             </span>
           );
-        
+
         case "Status":
           return <span>{item.STATUS ?? "-"}</span>;
-        
+
         case "Created By":
           return <span>{item.CREATED_BY ?? "-"}</span>;
-        
+
         case "Permissions":
           return (
             <Popover
@@ -141,7 +144,7 @@ export default function InternalAccountsTable({
               </Tooltip>
             </Popover>
           );
-        
+
         case "Action":
           return (
             <div className="flex gap-2">
@@ -174,7 +177,7 @@ export default function InternalAccountsTable({
               </Tooltip>
             </div>
           );
-        
+
         default:
           return <span>-</span>;
       }
