@@ -433,7 +433,7 @@ export default function EditCustomerModal({
                     />
                     <div className="">
                       {vatIdChecking ? (
-                        <Spinner size="sm" />
+                        <Spinner />
                       ) : vatId?.length >= 8 ? (
                         vatIdValid ? (
                           <CheckCircleIcon className="h-5 w-5 text-[#4BC34B]" />
