@@ -43,7 +43,7 @@ export default function WithdrawalList({}: WithdrawalListProps) {
             <hr className="w-full absolute -top-[1px]" />
             <hr className="w-full absolute top-[42px] border-outline-2" />
           </div>
-          <WithdrawalTable data={orders} onUpdate={() => setLoading(true)} />
+          <WithdrawalTable data={orders} onUpdate={() => fetchInitialData()} />
         </div>
       )}
     </div>

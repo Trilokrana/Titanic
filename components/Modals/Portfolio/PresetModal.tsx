@@ -19,7 +19,6 @@ import {
   Divider,
   Input,
   InputNumber,
-  Modal,
   ModalProps,
   Popover,
   Segmented,
@@ -27,6 +26,7 @@ import {
   Space,
   Spin,
   Tabs,
+  App,
 } from "antd";
 import { cn } from "@/utils/cn";
 import moment from "moment";
@@ -220,6 +220,7 @@ export default function PresetModal({ data, onLoad, ...props }: PresetModal) {
   const t = useTranslations("Dashboard");
   const { customer } = useShared();
   const message = useMessage();
+  const { modal } = App.useApp();
 
   const [tab, setTab] = useState("FILTERS");
   const [loading, setLoading] = useState(true);
@@ -289,7 +290,7 @@ export default function PresetModal({ data, onLoad, ...props }: PresetModal) {
   // ---------------------------------------------------------------------
 
   const handleDeletePreset = (preset: IProductTablePreset) => {
-    Modal.confirm({
+    modal.confirm({
       title: "Confirm Deletion",
       content: t("Confirm delete preset", { preset: preset.NAME || "Unnamed" }),
       okText: t("Delete"),
@@ -305,7 +306,7 @@ export default function PresetModal({ data, onLoad, ...props }: PresetModal) {
   };
 
   const handleLoadPreset = (preset: IProductTablePreset) => {
-    Modal.info({
+    modal.info({
       closable: true,
       title: t("Confirm Load"),
       content: parse(

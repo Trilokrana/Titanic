@@ -7,15 +7,18 @@ import CreateBatchModal from "@/components/Modals/Others/CreateBatchModal";
 import Show from "@/components/Others/Show";
 import { TypeDomainSubmission } from "@/types/portfolio";
 import Axios from "@/utils/axios";
-import { Checkbox, Empty, Modal, Select, message } from "antd";
+import { App, Checkbox, Empty, Modal, Select } from "antd";
 import clsx from "clsx";
 import { Spinner } from "flowbite-react";
 import moment from "moment";
 import { useTranslations } from "next-intl";
 import React, { useEffect, useState } from "react";
+import { useMessage } from "@/hooks/useMessage";
 
 export default function AdminDomainSubmissionPage() {
   const t = useTranslations("Admin");
+  const { modal } = App.useApp();
+  const message = useMessage();
   const [domainList, setDomainList] = useState<TypeDomainSubmission[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadingID, setLoadingID] = useState<string | null>(null);
@@ -72,18 +75,22 @@ export default function AdminDomainSubmissionPage() {
   };
 
   const handleDelete = (id: string) => {
-    Modal.confirm({
+    modal.confirm({
       title: "Confirm Delete",
       content: "Are you sure you want to delete this submission?",
       okType: "danger",
       okText: "Delete",
       onOk: async () => {
         try {
-          await Axios.post("/api/admin/delete-domain-submission", { id });
+          await Axios.post("/api/admin/delete-domain-submission", { ID: id });
+          message.success("Submission deleted successfully");
           fetchData();
         } catch (error: any) {
           message.error(error.message);
         }
+      },
+      onCancel: () => {
+        console.log("canceled");
       },
     });
   };
@@ -262,7 +269,10 @@ export default function AdminDomainSubmissionPage() {
                             />
                           )}
                         </td>
-                        <td className="px-6 py-4 whitespace-nowrap truncate">
+                        <td
+                          className="px-6 py-4 whitespace-nowrap truncate"
+                          onClick={(e) => e.stopPropagation()}
+                        >
                           <Button
                             onClick={() => handleDelete(item.ID)}
                             icon={<TrashIcon className="stroke-red-400" />}

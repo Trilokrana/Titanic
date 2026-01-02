@@ -197,9 +197,11 @@ export default function Navbar({ glassmorphism = false }) {
       setPageName(name);
       setShowBack(back);
     };
-
+    console.log(pathname);
     // Specific named sections (localized)
     if (pathname === "/orders") return set(t("Orders"));
+    if (pathname.startsWith("/orders/") && pathname !== "/orders")
+      return set(t("Orders"), true);
 
     if (pathname === "/linkfinder-ai") return set(t("LinkfinderAI"));
     if (pathname.startsWith("/linkfinder-ai/") && pathname !== "/linkfinder-ai")
@@ -214,8 +216,7 @@ export default function Navbar({ glassmorphism = false }) {
     if (pathname === "/support") return set("FAQs");
     if (pathname === "/advertorial") return set(t("DigitalPR"));
     if (pathname === "/press-release") return set(t("PressRelease"));
-    if (pathname === "/community-mentions")
-      return set(t("CommunityMentions"));
+    if (pathname === "/community-mentions") return set(t("CommunityMentions"));
     if (pathname === "/disavow") return set(t("Disavow"));
     if (pathname === "/projects") return set(t("Projects"));
 

@@ -1,6 +1,6 @@
 import { MailIcon } from "@/components/Icons";
 import { getLink } from "@/utils/functions";
-import { Button, message, Progress } from "antd";
+import { Button, Progress } from "antd";
 import { cn } from "@/utils/cn";
 import {useLocale, useTranslations} from "next-intl";
 import { Link } from "@/i18n/routing";
@@ -62,7 +62,7 @@ export default function AuthLayout({
             <Button
               type="default"
               icon={<UserSwitchOutlined />}
-              className="text-white border-white/40 hover:border-white hover:text-[#E1FF00]"
+              className="text-white! border-white/40 hover:border-white hover:text-[#E1FF00]"
               onClick={() => switchIntAccMode("INTERNAL")}
             >
               Switch

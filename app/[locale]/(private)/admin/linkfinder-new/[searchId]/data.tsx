@@ -23,7 +23,7 @@ export default function AdminLinkfinderNewResultPage() {
   const [competitors, setCompetitors] = useState<TCompetitor[]>([]);
   const [keywords, setKeywords] = useState<TKeywordData[]>([]);
 
-  const searchId = params?.searchId;
+  const searchId = decodeURIComponent(params?.searchId ?? "");
 
   const fetchResult = async () => {
     if (!searchId) return;

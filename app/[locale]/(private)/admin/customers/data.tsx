@@ -87,7 +87,7 @@ export default function AdminCustomersPage() {
 
   const handleStatusChange = (customer: ICustomer) => {
     setCustomers((curr) => {
-      let index = curr.findIndex((c) => c.ID === customer.ID);
+      let index = curr.findIndex((c) => c.ID === customer?.ID);
       if (index !== -1) {
         curr[index] = customer;
       }

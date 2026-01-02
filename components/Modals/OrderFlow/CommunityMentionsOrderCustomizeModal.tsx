@@ -497,7 +497,7 @@ export default function CommunityMentionsOrderCustomizeModal({
                                               !chooseDueOnArr[index],
                                           }
                                         )}
-                                        containerClassName="relative w-full text-gray-700 picker-container"
+                                        containerClassName="relative w-[300px] text-gray-700 picker-container"
                                         toggleIcon={() => <></>}
                                         minDate={new Date()}
                                       />
@@ -546,7 +546,7 @@ export default function CommunityMentionsOrderCustomizeModal({
 
                   <FormButton
                     type="submit"
-                    className="text-[15px] w-full min-h-[40px] h-[40px] flex-1 bg-[#4BC34B] font-semibold rounded-md text-white hover:opacity-70"
+                    className="text-[15px] w-full min-h-[40px] h-[40px] flex-1 bg-[#4BC34B] font-semibold rounded-md !text-white hover:opacity-70"
                     loading={isSubmitting}
                     // disabled={order.FULFILLMENTS?.length === order.BACKLINKS_COUNT}
                   >

@@ -13,10 +13,11 @@ import {
 } from "@/components/Icons";
 import Axios from "@/utils/axios";
 import { cn } from "@/utils/cn";
-import { Input, message } from "antd";
+import { Input } from "antd";
 import { generateArr } from "@/utils/functions";
 import DrawerModal from "../Others/DrawerModal";
 import { useLocale, useTranslations } from "next-intl";
+import { useMessage } from "@/hooks/useMessage";
 
 interface ForumlinksOrderModalProps extends ModalProps {
   order: IOrder;
@@ -28,6 +29,7 @@ export default function ForumlinksOrderModal({
   onCustomizeComplete,
   ...props
 }: ForumlinksOrderModalProps) {
+  const message = useMessage();
   const t = useTranslations("global");
   const locale = useLocale();
   const [loading, setLoading] = useState(true);
@@ -35,7 +37,7 @@ export default function ForumlinksOrderModal({
 
   const handleSubmit = async (
     { DETAILS, ...values }: any,
-    { resetForm }: any,
+    { resetForm }: any
   ) => {
     for (let i = 0; i < DETAILS.length; i++) {
       if (order.DETAILS.length > i || !DETAILS[i].length) {
@@ -175,7 +177,7 @@ export default function ForumlinksOrderModal({
 
                 <div
                   className={cn(
-                    "mt-5 w-full grid grid-cols-2 gap-3 absolute bottom-10 left-0 right-0 px-10",
+                    "mt-5 w-full grid grid-cols-2 gap-3 absolute bottom-10 left-0 right-0 px-10"
                   )}
                 >
                   <button
@@ -189,7 +191,7 @@ export default function ForumlinksOrderModal({
 
                   <FormButton
                     type="submit"
-                    className="text-[15px] w-full min-h-[40px] h-[40px] flex-1 bg-[#4BC34B] font-semibold rounded-md text-white hover:opacity-70"
+                    className="text-[15px] w-full min-h-[40px] h-[40px] flex-1 bg-[#4BC34B] font-semibold rounded-md !text-white hover:opacity-70"
                     loading={isSubmitting}
                     disabled={order.DETAILS?.length === order.BACKLINKS_COUNT}
                   >

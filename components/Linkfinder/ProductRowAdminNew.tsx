@@ -168,7 +168,7 @@ const ProductRowAdminNew = ({
             <Link
               target="_blank"
               href={"https://" + p.DOMAIN}
-              className="hover:opacity-80 text-black"
+              className="hover:opacity-80 dark:text-white text-gray-700 hover:underline"
             >
               {p.DOMAIN}
             </Link>
@@ -318,7 +318,7 @@ const ProductRowAdminNew = ({
               </div>
               <div className="text-[#156EF6]">
                 {p.COMPETITORS_MATCHED.map((tc, i, arr) => (
-                  <>
+                  <React.Fragment key={i}>
                     <Link
                       target="blank"
                       href={"https://" + tc}
@@ -327,7 +327,7 @@ const ProductRowAdminNew = ({
                       {tc}
                     </Link>
                     {i + 1 < arr?.length && ", "}
-                  </>
+                  </React.Fragment>
                 ))}
               </div>
             </div>

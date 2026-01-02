@@ -8,13 +8,14 @@ import {
 import Pagination from "../Customized/Pagination";
 import { TPublisherDomain } from "@/types/publisher";
 import { format, parseISO } from "date-fns";
-import { message, Modal, Popover } from "antd";
+import { App, Popover } from "antd";
 import { Spinner } from "flowbite-react";
 import Button from "../Customized/Button";
 import Axios from "@/utils/axios";
 import { cn } from "@/utils/cn";
 import { Link } from "@/i18n/routing";
 import IUProtected from "./IUProtected";
+import { useMessage } from "@/hooks/useMessage";
 
 const AdminPublisherDomainListsView = ({
   domains,
@@ -41,8 +42,10 @@ const AdminPublisherDomainListsView = ({
   onDeleted: () => void;
   setShowAddSiteModal: (show: boolean) => void;
 }) => {
+  const { modal } = App.useApp();
+  const message = useMessage();
   const handleRemoveSite = (OFFER_ID: string) => {
-    Modal.confirm({
+    modal.confirm({
       title: "Confirm Deletion",
       content: "Are you sure you want to delete this site?",
       okText: "Delete",

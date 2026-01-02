@@ -12,7 +12,7 @@ import {
   formatNumber,
   generateBreadcrumbs,
 } from "@/utils/functions";
-import { Breadcrumb, Popover, message } from "antd";
+import { Breadcrumb, Popover } from "antd";
 import clsx from "clsx";
 import copy from "copy-to-clipboard";
 import { useLocale, useTranslations } from "next-intl";
@@ -27,6 +27,7 @@ import SemiCircleProgressBar from "../Customized/SemiCircleProgressBar";
 import { useTheme } from "@/components/theme-provider";
 import CompetitorsTable from "./CompetitorsTable";
 import { TCompetitor, TKeywordData, TSearchData } from "@/types/search";
+import { useMessage } from "@/hooks/useMessage";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -82,6 +83,7 @@ export default function AiSearchResult({
   const [activeKeywordData, setActiveKeywordData] = useState(
     keywords[0] || null
   );
+  const message = useMessage();
 
   return (
     <>

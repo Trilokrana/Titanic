@@ -36,7 +36,7 @@ type PackageDetails = TPublisherPackage & {
 export default function AdminPublisherPackageDetailsPage() {
   const router = useRouter();
   const params = useParams<{ id: string }>();
-  const id = params.id;
+  const id = decodeURIComponent(params.id);
 
   const [loading, setLoading] = useState(false);
   const [domainsLoading, setDomainsLoading] = useState(false);
@@ -50,7 +50,7 @@ export default function AdminPublisherPackageDetailsPage() {
   const [editPackageModalVisible, setEditPackageModalVisible] = useState(false);
 
   const [packageDetails, setPackageDetails] = useState<PackageDetails | null>(
-    null,
+    null
   );
 
   const [domains, setDomains] = useState<any[]>([]);
@@ -72,7 +72,7 @@ export default function AdminPublisherPackageDetailsPage() {
         "/api/admin/publisher-package/get-package-details",
         {
           packageId: id,
-        },
+        }
       );
       setPackageDetails(res.data.data);
     } catch (error) {
@@ -93,7 +93,7 @@ export default function AdminPublisherPackageDetailsPage() {
           packageId: id,
           page: domainsTablePage.current,
           pageSize: domainsTablePageSize,
-        },
+        }
       );
       setDomains(res.data.data);
       setDomainsTotalCount(res.data.count);
@@ -114,7 +114,7 @@ export default function AdminPublisherPackageDetailsPage() {
           packageId: id,
           page: transactionsTablePage.current,
           pageSize: transactionsTablePageSize,
-        },
+        }
       );
       setTransactions(res.data.data);
       setTransactionsTotalCount(res.data.count);
@@ -313,7 +313,7 @@ export default function AdminPublisherPackageDetailsPage() {
                       <td>
                         {packageDetails?.CREATED_AT
                           ? moment(packageDetails.CREATED_AT).format(
-                              "MMMM D, YYYY h:mm A",
+                              "MMMM D, YYYY h:mm A"
                             )
                           : "-"}
                       </td>
@@ -325,7 +325,7 @@ export default function AdminPublisherPackageDetailsPage() {
                       <td>
                         {packageDetails?.UPDATED_AT
                           ? moment(packageDetails.UPDATED_AT).format(
-                              "MMMM D, YYYY h:mm A",
+                              "MMMM D, YYYY h:mm A"
                             )
                           : "-"}
                       </td>
@@ -368,10 +368,10 @@ export default function AdminPublisherPackageDetailsPage() {
                 <Show IF={!!packageDetails}>
                   <PublisherPackageChart
                     TOTAL_TRANSACTION_AMOUNT={Number(
-                      packageDetails?.TOTAL_TRANSACTION_AMOUNT!,
+                      packageDetails?.TOTAL_TRANSACTION_AMOUNT!
                     )}
                     TOTAL_TRANSACTION_COUNT={Number(
-                      packageDetails?.TOTAL_TRANSACTION_COUNT!,
+                      packageDetails?.TOTAL_TRANSACTION_COUNT!
                     )}
                     AMOUNT={Number(packageDetails?.AMOUNT ?? 0)}
                     QUANTITY={Number(packageDetails?.QUANTITY ?? 0)}
@@ -458,14 +458,14 @@ export default function AdminPublisherPackageDetailsPage() {
                             ((transactionObj.SELL_PRICE -
                               transactionObj.EFFECTIVE_COST) /
                               transactionObj.EFFECTIVE_COST) *
-                              100,
+                              100
                           ) + " %"
                         : "-"}
                     </td>
                     <td className="px-6 py-3">
                       {transactionObj.CREATED_AT
                         ? moment(transactionObj.CREATED_AT).format(
-                            "MMMM D, YYYY h:mm A",
+                            "MMMM D, YYYY h:mm A"
                           )
                         : "-"}
                     </td>
@@ -492,7 +492,7 @@ export default function AdminPublisherPackageDetailsPage() {
                 <Pagination
                   activePage={transactionsTablePage.current}
                   maxPages={Math.ceil(
-                    transactionsTotalCount / transactionsTablePageSize,
+                    transactionsTotalCount / transactionsTablePageSize
                   )}
                   onPageChange={(currentPage: number) => {
                     transactionsTablePage.current = currentPage;
@@ -560,7 +560,7 @@ export default function AdminPublisherPackageDetailsPage() {
                   <tr key={index} className="border-b hover:bg-gray-50">
                     <td className="w-[300px] truncate px-6 py-2">
                       <Link
-                        href={`/admin/products/${domainObj.DOMAIN}`}
+                        href={`/admin/products/${encodeURIComponent(domainObj.DOMAIN)}`}
                         target="_blank"
                         className="text-blue-600"
                       >

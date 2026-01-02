@@ -11,7 +11,7 @@ import {
   getCurrencySymbol,
 } from "@/utils/functions";
 import { SettingOutlined } from "@ant-design/icons";
-import { Button, Checkbox, Spin, Tooltip, message } from "antd";
+import { Button, Checkbox, Spin, Tooltip } from "antd";
 import { cn } from "@/utils/cn";
 import { Inter } from "next/font/google";
 import { useParams } from "next/navigation";
@@ -21,6 +21,7 @@ import EditableText from "../Customized/EditableText";
 import Input from "../Customized/Input";
 import Pagination from "../Customized/Pagination";
 import { SearchIcon, StarEmptyIcon, StarIcon, StarPlusIcon } from "../Icons";
+import { useMessage } from "@/hooks/useMessage";
 
 const calculateWidth = (email: string): string => {
   const baseFontSize = 14;
@@ -71,6 +72,7 @@ export default function BatchUploadedProductsTable({
   forcedLoad: boolean;
 }) {
   const { batchId } = useParams();
+  const message = useMessage();
 
   const [loading, setLoading] = useState(true);
   const [products, setProducts] = useState<IBatchProduct[]>([]);
@@ -90,7 +92,7 @@ export default function BatchUploadedProductsTable({
     debounce((searchValue) => {
       fetchBatchProducts(searchValue);
     }, 500),
-    [],
+    []
   );
 
   const onProductUpdate = (product: IBatchProduct) => {
@@ -122,7 +124,7 @@ export default function BatchUploadedProductsTable({
 
       if (p.COMPETITOR_PRICES?.length) {
         let sortedPrices = p.COMPETITOR_PRICES.sort(
-          (a: any, b: any) => a.PRICE - b.PRICE,
+          (a: any, b: any) => a.PRICE - b.PRICE
         ).reverse();
 
         _products[i] = {
@@ -135,7 +137,7 @@ export default function BatchUploadedProductsTable({
         _products[i] = {
           ..._products[i],
           BUYING_PRICE_EUR_CONVERTED: Math.round(
-            p.BUYING_PRICE * p.BUYING_PRICE_EUR_CONVERSION_RATE,
+            p.BUYING_PRICE * p.BUYING_PRICE_EUR_CONVERSION_RATE
           ),
         };
       }
@@ -181,7 +183,7 @@ export default function BatchUploadedProductsTable({
 
       let resp = await Axios.post(
         "/api/admin/portfolio/update-batch-product",
-        data,
+        data
       );
 
       message.destroy(msgId);
@@ -261,7 +263,7 @@ export default function BatchUploadedProductsTable({
       <div
         className={cn(
           "overflow-x-auto scrollbar-always text-[#475467]",
-          inter.className,
+          inter.className
         )}
       >
         <Table className="table-auto w-full">
@@ -373,7 +375,7 @@ export default function BatchUploadedProductsTable({
                               ((p?.SELLING_PRICE -
                                 p?.BUYING_PRICE_EUR_CONVERTED) /
                                 p?.BUYING_PRICE_EUR_CONVERTED) *
-                                100,
+                                100
                             )} %`
                           : ""}
                       </div>
@@ -428,7 +430,7 @@ export default function BatchUploadedProductsTable({
                                 "bg-[#34A853]":
                                   p.IS_OWNER_SOURCE === "MATCHING",
                                 "bg-[#FDB022]": p.IS_OWNER_SOURCE === "UPLOAD",
-                              },
+                              }
                             )}
                           />
                         </Tooltip>

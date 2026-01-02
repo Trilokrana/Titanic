@@ -20,6 +20,7 @@ export default function Logout() {
 
         // backend cookie logout
         await Axios.get("/api/auth/logout").catch(() => {});
+        await Axios.delete("/api/mfa/trust").catch(() => {});
 
         // supabase client logout (ONCE)
         await supabase.auth.signOut();

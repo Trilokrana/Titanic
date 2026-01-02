@@ -6,7 +6,7 @@ import { Empty, message } from "antd";
 import clsx from "clsx";
 import { Spinner } from "flowbite-react";
 import moment from "moment";
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 
 type TFeatureRequest = {
   ID: string;
@@ -108,9 +108,8 @@ export default function AdminFeatureRequestsPage() {
                 <tbody>
                   {featureRequests.map((item, i) => (
                     // eslint-disable-next-line react/no-array-index-key
-                    <>
+                    <React.Fragment key={i}>
                       <tr
-                        key={i}
                         className={clsx(
                           "bg-white cursor-pointer hover:bg-gray-50",
                           {
@@ -162,7 +161,7 @@ export default function AdminFeatureRequestsPage() {
                       ) : (
                         <></>
                       )}
-                    </>
+                    </React.Fragment>
                   ))}
                 </tbody>
               </table>

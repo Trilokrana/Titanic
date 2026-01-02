@@ -23,12 +23,14 @@ import {
   getProductLink,
   getCartProductName,
 } from "@/utils/functions";
-import { message, Popover, Tooltip } from "antd";
+import { Popover, Tooltip } from "antd";
 import clsx from "clsx";
 import { Link } from "@/i18n/routing";
 import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/routing";
 import { Fragment, useEffect, useState } from "react";
+import config from "@/utils/config";
+import { useMessage } from "@/hooks/useMessage";
 
 export default function CartPage() {
   const [checkoutLoading, setcheckoutLoading] = useState(false);
@@ -39,6 +41,7 @@ export default function CartPage() {
   const lang = useLocale();
   const { customer } = useShared();
   const { cart, updateCart, updateUseBalance, setCart } = useShared();
+  const message = useMessage();
 
   const fetchCart = async () => {
     if (!customer?.ID) return;
@@ -130,6 +133,7 @@ export default function CartPage() {
       try {
         const res = await Axios.post("/api/v2/cart/checkout", {
           customer_id: customer.ID,
+          cancelPath: `${config.host}/cart`,
         });
 
         if (res.data?.sessionUrl) {

@@ -863,7 +863,7 @@ export default function CustomizeOrderModal({
                               "opacity-60": !chooseDueOn,
                             }
                           )}
-                          containerClassName="relative w-full text-gray-700 picker-container"
+                          containerClassName="relative w-full! text-gray-700! picker-container!"
                           toggleIcon={() => <></>}
                           displayFormat={`${moment(value?.startDate).format(
                             "DD"

@@ -22,7 +22,7 @@ export default function SeoContent() {
         </div>
 
         <Link href="/contentlinks">
-          <button className="mt-8 w-[300px] h-[40px] bg-[#4BC34B] !text-white font-semibold rounded-md">
+          <button className="mt-8 w-[300px] h-[40px] bg-[#4BC34B] text-white! font-semibold rounded-md">
             {t("Show available backlinks!")}
           </button>
         </Link>

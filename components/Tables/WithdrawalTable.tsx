@@ -3,7 +3,7 @@ import { CheckIcon2 } from "@/components/Icons";
 import { IWithdrawal } from "@/types/withdrawal";
 import Axios from "@/utils/axios";
 import { ArrowUturnLeftIcon } from "@heroicons/react/24/outline";
-import { Modal, message } from "antd";
+import { Modal } from "antd";
 import { Table } from "flowbite-react";
 import moment from "moment";
 import { Link } from "@/i18n/routing";
@@ -15,6 +15,7 @@ import {
   TableRow,
 } from "../Customized/Table";
 import IUProtected from "../Others/IUProtected";
+import { useMessage } from "@/hooks/useMessage";
 
 let TransactionColumns = [
   {
@@ -56,6 +57,7 @@ export default function WithdrawalTable({
   data,
   onUpdate,
 }: WithdrawalTableProps) {
+  const message = useMessage();
   const [modal, contextHolder] = Modal.useModal();
   const toggleConfirmModal = (item: IWithdrawal) => {
     modal.confirm({
@@ -143,7 +145,7 @@ export default function WithdrawalTable({
                   {item.STATUS === "PAID" ? (
                     <button
                       onClick={() => toggleRevertModal(item)}
-                      className="w-[40px] h-[40px] text-16 rounded-lg font-semibold flex justify-center items-center bg-red-400 text-white"
+                      className="w-[40px] h-[40px] text-16 rounded-lg font-semibold flex justify-center items-center bg-red-400 !text-white"
                     >
                       <ArrowUturnLeftIcon className="h-6 w-6" />
                     </button>

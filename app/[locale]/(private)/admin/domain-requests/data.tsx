@@ -1,10 +1,11 @@
 "use client";
 
-import Pagination from "@/components/Customized/Pagination";
 import Button from "@/components/Customized/Button";
+import Pagination from "@/components/Customized/Pagination";
 import { TrashIcon } from "@/components/Icons";
+import { useMessage } from "@/hooks/useMessage";
 import Axios from "@/utils/axios";
-import { Empty, Modal, message } from "antd";
+import { App, Empty } from "antd";
 import clsx from "clsx";
 import { Spinner } from "flowbite-react";
 import moment from "moment";
@@ -24,7 +25,8 @@ type TDomainRequest = {
 export default function AdminDomainRequestsPage() {
   const [domainRequests, setDomainRequests] = useState<TDomainRequest[]>([]);
   const [loading, setLoading] = useState(true);
-
+  const { modal } = App.useApp();
+  const message = useMessage();
   const [pageSize] = useState(20);
   const [page, setPage] = useState(1);
   const [pageCount, setPageCount] = useState(0);
@@ -40,9 +42,7 @@ export default function AdminDomainRequestsPage() {
 
       setDomainRequests(res?.data?.data ?? []);
       setCount(res?.data?.count ?? 0);
-      setPageCount(
-        res?.data?.count ? Math.ceil(res.data.count / pageSize) : 0,
-      );
+      setPageCount(res?.data?.count ? Math.ceil(res.data.count / pageSize) : 0);
     } catch (error: any) {
       message.error(error.message);
     } finally {
@@ -51,14 +51,15 @@ export default function AdminDomainRequestsPage() {
   };
 
   const handleDelete = (id: string) => {
-    Modal.confirm({
+    modal.confirm({
       title: "Confirm Delete",
       content: "Are you sure you want to delete this request?",
       okType: "danger",
       okText: "Delete",
       onOk: async () => {
         try {
-          await Axios.post("/api/admin/delete-domain-requests", { id });
+          await Axios.post("/api/admin/delete-domain-requests", { ID: id });
+          message.success("Request deleted successfully");
           fetchData();
         } catch (error: any) {
           message.error(error.message);
@@ -81,7 +82,6 @@ export default function AdminDomainRequestsPage() {
 
   return (
     <>
-
       <div className="flex flex-col self-stretch bg-white rounded-xl border border-gray-200 shadow-sm">
         <div className="flex flex-col px-6 pt-6 pb-3 w-full whitespace-nowrap">
           <div className="flex gap-1 max-md:flex-wrap">
@@ -137,21 +137,15 @@ export default function AdminDomainRequestsPage() {
                   {domainRequests.map((item) => (
                     <tr
                       key={item.ID}
-                      className={clsx(
-                        "bg-white hover:bg-gray-50 border-b",
-                      )}
+                      className={clsx("bg-white hover:bg-gray-50 border-b")}
                     >
                       <td className="px-6 py-4 whitespace-nowrap">
-                        {moment(item.CREATED_AT).format(
-                          "dddd, DD.MM.YYYY",
-                        )}
+                        {moment(item.CREATED_AT).format("dddd, DD.MM.YYYY")}
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap">
                         {item.CUSTOMER_ID}
                       </td>
-                      <td className="px-6 py-4">
-                        {item.customers?.EMAIL}
-                      </td>
+                      <td className="px-6 py-4">{item.customers?.EMAIL}</td>
                       <td className="px-6 py-4 whitespace-nowrap truncate max-w-[400px]">
                         <a
                           href={item.URL}
@@ -197,4 +191,3 @@ export default function AdminDomainRequestsPage() {
     </>
   );
 }
-

@@ -8,7 +8,7 @@ import { Spinner } from "flowbite-react";
 import { useLocale, useTranslations }  from "next-intl";
 import { Inter } from "next/font/google";
 import { Link } from "@/i18n/routing";
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import styled from "styled-components";
 import Button from "../Customized/Button";
 
@@ -118,7 +118,7 @@ export default function LinkFinderProductsTableAdmin({
         {products?.length ? (
           getProducts()
             .slice(0, expandProducts ? undefined : 10)
-            .map((p) => <ProductRow data={data} p={p} />)
+            .map((p, i) => <ProductRow key={i} data={data} p={p} />)
         ) : (
           <tr>
             <td colSpan={8}>
@@ -254,8 +254,9 @@ const ProductRow = ({
 
                 <div className="mt-[18px]">
                   <div className="flex flex-wrap gap-[8px]">
-                    {p?.NEW_CATEGORIES?.split(", ").map((c) => (
+                    {p?.NEW_CATEGORIES?.split(", ").map((c, i) => (
                       <div
+                        key={i}
                         className={cn(
                           "h-[22px] px-[8px] rounded-full border border-[#94969C] text-10 font-semibold text-[#94969C] flex items-center justify-center",
                           inter.className
@@ -272,8 +273,8 @@ const ProductRow = ({
 
                 <div className="mt-[18px]">
                   <div className="flex flex-wrap gap-x-[8px]">
-                    {p?.NEW_TAGS?.split(", ").map((tag) => (
-                      <div className={"text-14 leading-24 text-[#94969C]"}>
+                    {p?.NEW_TAGS?.split(", ").map((tag, i) => (
+                      <div key={i} className={"text-14 leading-24 text-[#94969C]"}>
                         #{t(tag?.toLowerCase())}
                       </div>
                     ))}
@@ -292,7 +293,7 @@ const ProductRow = ({
                   </div>
                   <div className="text-[#156EF6]">
                     {p.COMPETITORS_MATCHED.map((tc, i, arr) => (
-                      <>
+                      <React.Fragment key={i}>
                         <Link
                           target="blank"
                           href={"https://" + tc}
@@ -301,7 +302,7 @@ const ProductRow = ({
                           {tc}
                         </Link>
                         {i + 1 < arr?.length && ", "}
-                      </>
+                      </React.Fragment>
                     ))}
                   </div>
                 </div>

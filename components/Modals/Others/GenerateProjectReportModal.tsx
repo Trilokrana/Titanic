@@ -1,7 +1,7 @@
 import CustomModal from "@/components/Customized/CustomModal";
 import GenerateReportSortGrid from "@/components/Others/GenerateReportSortGrid";
 import { IEditColumn } from "@/components/Others/SortableCheckboxGroup";
-import { Divider, message, ModalProps } from "antd";
+import { Divider, ModalProps } from "antd";
 import { useTranslations } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
 
@@ -24,6 +24,7 @@ import {
   CheckCircleFilled,
 } from "@ant-design/icons";
 import Show from "@/components/Others/Show";
+import { useMessage } from "@/hooks/useMessage";
 
 const BASE_COLUMNS: Array<{ value: string; i18n: string; checked: boolean }> = [
   { i18n: "Publisher", value: "DOMAIN", checked: true },
@@ -69,7 +70,7 @@ export default function GenerateProjectReportModal({
   ...props
 }: GenerateProjectReportModalProps) {
   const t = useTranslations("Orders");
-
+  const message = useMessage();
   const translatedItems = useMemo<IEditColumn[]>(
     () =>
       BASE_COLUMNS.map((c) => ({

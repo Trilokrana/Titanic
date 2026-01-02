@@ -106,7 +106,7 @@ export default function AdminProductDetailsPage() {
                 </Link>
                 <IUProtected permissions={["PRODUCTS-ALL-manage"]}>
                   <Link
-                    href={`/admin/products/${domain}/edit`}
+                    href={`/admin/products/${encodeURIComponent(domain)}/edit`}
                     className="flex items-center gap-1.5 text-sm font-semibold leading-5 text-indigo-700 whitespace-nowrap"
                   >
                     <Button

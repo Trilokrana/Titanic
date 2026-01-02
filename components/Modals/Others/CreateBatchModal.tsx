@@ -4,13 +4,14 @@ import {
   InfoCircleIcon,
 } from "@/components/Icons";
 import { chunkArray, papaPromise } from "@/utils/functions";
-import { message, ModalProps, Select, Tooltip } from "antd";
+import { ModalProps, Select, Tooltip } from "antd";
 import { useEffect, useState } from "react";
 import Modal from "../../Customized/Modal";
 import Axios from "@/utils/axios";
 import Input from "@/components/Customized/Input";
 import Switch from "@/components/Customized/Switch";
 import { TypeDomainSubmission } from "@/types/portfolio";
+import { useMessage } from "@/hooks/useMessage";
 
 interface ImportProductsModalProps extends ModalProps {
   onImportComplete: () => void;
@@ -24,6 +25,7 @@ export default function CreateBatchModal({
   domains,
   ...props
 }: ImportProductsModalProps) {
+  const message = useMessage();
   const [activateImport, setActivateImport] = useState(false);
   const [importing, setImporting] = useState(false);
   const [importComplete, setImportComplete] = useState(false);
@@ -117,10 +119,14 @@ export default function CreateBatchModal({
       chunks.length
     ) {
       if (mode === "NEW") {
-        Axios.get(
-          "https://faas-fra1-afec6ce7.doserverless.co/api/v1/web/fn-3da09dbc-dfc7-40aa-b361-6a921df18bd5/batch/batch-processing?blocking=true&batchId=" +
-            createBatchResp?.data?.data?.ID
-        );
+        try {
+          await Axios.get(
+            `/api/admin/portfolio/batches/trigger-batch-processing?batchId=${createBatchResp?.data?.data?.ID}&blocking=true`
+          );
+        } catch (error) {
+          console.error("Failed to trigger batch processing:", error);
+          // Continue with the flow even if this fails
+        }
       }
       // update batch transfer status of the domains
       await Axios.post("/api/admin/update-domain-submission-batch-status", {

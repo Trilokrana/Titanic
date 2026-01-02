@@ -4,7 +4,7 @@ import { EditCustomerModalSchema } from "@/schema/auth";
 import { ICustomerAdmin as ICustomer } from "@/types/customer";
 import Axios from "@/utils/axios";
 import { CheckCircleIcon, XCircleIcon } from "@heroicons/react/24/outline";
-import { Modal as AntModal, Divider, ModalProps, Select, message } from "antd";
+import { App, Divider, ModalProps, Select } from "antd";
 import { cn } from "@/utils/cn";
 import { Spinner } from "flowbite-react";
 import { ErrorMessage, Field, Form, Formik } from "formik";
@@ -14,6 +14,7 @@ import Input from "../../Customized/Input";
 import InputSelect from "../../Customized/InputSelect";
 import Modal from "../../Customized/Modal";
 import { useTranslations } from "next-intl";
+import { useMessage } from "@/hooks/useMessage";
 
 interface EditCustomerModalModalProps extends ModalProps {
   customer: ICustomer;
@@ -26,6 +27,8 @@ export default function EditCustomerModal({
   ...props
 }: EditCustomerModalModalProps) {
   const t = useTranslations("AdminCustomers.editCustomer");
+  const { modal: AntModal } = App.useApp();
+  const message = useMessage();
   const [submitting, setSubmitting] = useState(false);
   const [vatId, setVatId] = useState("");
   const [vatIdChecking, setVatIdChecking] = useState(false);
@@ -70,12 +73,16 @@ export default function EditCustomerModal({
       onOk: async () => {
         await Axios.post("/api/admin/sync-customer-stripe", {
           user_uuid: customer.UUID,
-        }).then((res) => {
-          if (res.data?.data?.ID) {
-            message.success(t("stripeSyncedSuccess"));
-            onUpdate({ ...customer, ...res.data?.data });
-          }
-        });
+        })
+          .then((res) => {
+            if (res.data?.ID) {
+              message.success(t("stripeSyncedSuccess"));
+              onUpdate({ ...customer, ...res.data });
+            }
+          })
+          .catch((err) => {
+            message.error(err.response?.data?.message || "An error occurred");
+          });
       },
     });
   };
@@ -90,12 +97,16 @@ export default function EditCustomerModal({
       onOk: async () => {
         await Axios.post("/api/admin/reset-customer-stripe", {
           user_uuid: customer.UUID,
-        }).then((res) => {
-          if (res.data?.data?.ID) {
-            message.success(t("stripeResettedSuccess"));
-            onUpdate({ ...customer, ...res.data?.data });
-          }
-        });
+        })
+          .then((res) => {
+            if (res.data?.ID) {
+              message.success(t("stripeResettedSuccess"));
+              onUpdate({ ...customer, ...res.data });
+            }
+          })
+          .catch((err) => {
+            message.error(err.response?.data?.message || "An error occurred");
+          });
       },
     });
   };
@@ -107,9 +118,9 @@ export default function EditCustomerModal({
       user_uuid: customer.UUID,
     }).then((res) => {
       console.log(res);
-      if (res.data?.data?.user?.id) {
+      if (res.data?.user?.id) {
         message.success(t("emailChangedSuccess"));
-        onUpdate({ ...customer, EMAIL: res.data?.data?.user?.email });
+        onUpdate({ ...customer, EMAIL: res.data?.user?.email });
       }
       setEmailLoading(false);
     });
@@ -121,7 +132,7 @@ export default function EditCustomerModal({
     });
 
     if (res.data?.success) {
-      setVatIdValid(res.data?.data?.valid);
+      setVatIdValid(res.data?.valid);
     }
 
     setVatIdChecking(false);
@@ -182,9 +193,12 @@ export default function EditCustomerModal({
 
     await Axios.post("/api/admin/change-customer-information", dataToSend).then(
       (res) => {
-        if (res.data?.data?.ID) {
+        if (res.data?.ID) {
+          // console.log(res.data);
           message.success(t("customerUpdatedSuccess"));
-          onUpdate(res.data.data);
+          onUpdate(res.data);
+          // @ts-ignore
+          props?.onCancel?.();
         }
       }
     );

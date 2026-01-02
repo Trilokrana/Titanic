@@ -10,7 +10,7 @@ import {
 import { IOrder } from "@/types/order";
 import { formatNumber, getProductName, truncate } from "@/utils/functions";
 import { ChevronRightIcon } from "@heroicons/react/20/solid";
-import { Progress, message, Tooltip as AntTooltip } from "antd";
+import { Progress, Tooltip as AntTooltip } from "antd";
 import clsx from "clsx";
 import copy from "copy-to-clipboard";
 import { Table, Tooltip } from "flowbite-react";
@@ -19,6 +19,7 @@ import { useTranslations, useLocale } from "next-intl";
 import Link from "next/link";
 import { TableBody, TableCell } from "./OrdersTable.style";
 import Show from "../Others/Show";
+import { useMessage } from "@/hooks/useMessage";
 
 interface PackageRowProps {
   index: number;
@@ -37,7 +38,7 @@ export default function PackageRow({
 }: PackageRowProps) {
   const t = useTranslations("AdminOrders");
   const lang = useLocale();
-
+  const message = useMessage();
   const handleCopy = (content: string) => () => {
     copy(content);
     message.success(`${t("COPIED")}`);
@@ -354,7 +355,7 @@ export default function PackageRow({
           <TableCell>
             <Link
               href={`/admin/customers?search=${order.customers?.EMAIL}`}
-              className="flex items-center"
+              className="flex items-center text-gray-500! "
             >
               <ExportIcon
                 stroke="#475467"
@@ -410,7 +411,7 @@ export default function PackageRow({
               </button>
             ) : */}
             {order.STATUS === "CANCELLED" ? (
-              <button className="w-[170px] h-[38px] text-14 rounded-lg font-semibold flex justify-center items-center bg-secondary text-gray-700">
+              <button className="w-[170px] h-[38px] text-14 rounded-lg font-semibold flex justify-center items-center bg-secondary text-gray-700 ">
                 <CloseHexagonIcon className="h-[18px] w-[18px] mr-1.5" />
                 {t("Cancellation/Rejected")}
               </button>
@@ -481,7 +482,7 @@ export default function PackageRow({
               ) : order.STATUS === "CANCELLED" ? (
                 <button className="w-full min-h-[40px] py-2 px-2 text-16 rounded-xl font-semibold flex justify-center items-center bg-[#1A2742] text-white">
                   {t(
-                    "We are sorry to inform you that the publisher has rejected your order. Your payment has already been refunded."
+                    "cancellationRefundedNotice"
                   )}
                 </button>
               ) : (

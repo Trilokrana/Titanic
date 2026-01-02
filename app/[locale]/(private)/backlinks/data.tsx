@@ -13,7 +13,7 @@ import BlackWeekBanner from "@/components/Others/BlackWeekBanner";
 import ProductsTable from "@/components/Tables/ProductsTable";
 import Axios from "@/utils/axios";
 import { CheckCircleIcon } from "@heroicons/react/24/outline";
-import { ConfigProvider, message, Segmented, Tabs } from "antd";
+import { ConfigProvider, Segmented, Tabs } from "antd";
 import clsx from "clsx";
 import { useLocale, useTranslations } from "next-intl";
 import { Inter } from "next/font/google";
@@ -22,6 +22,7 @@ import { useSearchParams } from "next/navigation";
 import { useRouter, usePathname } from "@/i18n/routing";
 import { useEffect, useRef, useState } from "react";
 import styled from "styled-components";
+import { useMessage } from "@/hooks/useMessage";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -125,6 +126,7 @@ export default function Backlinks() {
   const [isPrBannerHidden, setIsPrBannerHidden] = useState(true);
   const [requestDomain, setRequestDomain] = useState("");
   const [requestDomainLoading, setRequestDomainLoading] = useState(false);
+  const message = useMessage();
   const tabItems = [
     {
       label: "Portfolio",
@@ -376,9 +378,7 @@ export default function Backlinks() {
           },
         }}
       >
-        <div className="col-span-12 mb-[25px]">
-          <BlackWeekBanner />
-        </div>
+        {/* <BlackWeekBanner /> */}
 
         <div className="bg-white min-h-[50px] px-[16px] py-[8px] rounded-[6px] flex items-center">
           <StyledSegmented

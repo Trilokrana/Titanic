@@ -7,11 +7,12 @@ import {
   subscriptionNotifications,
 } from "@/data/notificationPreferences";
 import Axios from "@/utils/axios";
-import { message, Skeleton, Switch } from "antd";
+import { Skeleton, Switch } from "antd";
 import { useTranslations, useLocale } from "next-intl";
 
 import React, { useEffect, useState } from "react";
 import styled from "styled-components";
+import { useMessage } from "@/hooks/useMessage";
 
 interface PreferencesResponse {
   emailPreferences: Record<string, boolean>;
@@ -50,6 +51,7 @@ export default function Notifications() {
 
   const [loading, setLoading] = useState(false);
   const [saving, setSaving] = useState(false);
+  const message = useMessage();
 
   const fetchNotificationPreferences = async () => {
     setLoading(true);

@@ -1,12 +1,13 @@
 import Axios from "@/utils/axios";
 import { AcademicCapIcon, BanknotesIcon } from "@heroicons/react/24/outline";
-import { message, Radio } from "antd";
+import { Radio } from "antd";
 import { cn } from "@/utils/cn";
 import { useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/routing";
 import { useEffect, useState } from "react";
 import FormButton from "../../Customized/FormButton";
 import { useShared } from "@/context/SharedContext";
+import { useMessage } from "@/hooks/useMessage";
 
 const knowledgeLevels = [
   { label: "Very low knowledge", value: "LOW" },
@@ -32,7 +33,7 @@ const seoToolOptions = [
 
 export default function SeoExperience() {
   const t = useTranslations("SEO");
-  const [messageApi, contextHolder] = message.useMessage();
+  const message = useMessage();
   const { customer, setCustomer } = useShared();
   const router = useRouter();
 
@@ -42,7 +43,7 @@ export default function SeoExperience() {
 
   const handleSubmitClick = () => {
     if (!knowledgeLevel || !toolsUsed) {
-      messageApi.info("Please answer both SEO questions before continuing.");
+      message.info("Please answer both SEO questions before continuing.");
       return;
     }
     setIsSubmitting(true);
@@ -79,7 +80,6 @@ export default function SeoExperience() {
 
   return (
     <div className="flex max-w-[655px] flex-col items-center justify-center text-center">
-      {contextHolder}
       <div className="bg-secondary flex h-[56px] w-[56px] items-center justify-center rounded-lg">
         <AcademicCapIcon className="h-[28px] w-[28px]" />
       </div>

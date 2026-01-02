@@ -3,7 +3,7 @@ import { useTheme } from "@/components/theme-provider";
 import { removeDomainProtocol } from "@/utils/functions";
 import { LoadingOutlined } from "@ant-design/icons";
 import { GlobeAltIcon, PlusIcon, XMarkIcon } from "@heroicons/react/24/outline";
-import { Button, message, Spin } from "antd";
+import { Button, Spin } from "antd";
 import clsx from "clsx";
 import { Spinner } from "flowbite-react";
 import { useLocale, useTranslations } from "next-intl";
@@ -11,6 +11,7 @@ import Image from "next/image";
 import React, { useEffect, useRef, useState } from "react";
 import styled from "styled-components";
 import Show from "../Others/Show";
+import { useMessage } from "@/hooks/useMessage";
 
 const StyledButton = styled.button`
   opacity: 0;
@@ -46,6 +47,7 @@ const AiKeywordInput: React.FC<IAiKeywordInputProps> = ({
   const inputRef = useRef<HTMLInputElement>(null);
   const [inputFocused, setInputFocused] = useState<boolean>(false);
   const [keyword, setKeyword] = useState("");
+  const message = useMessage();
 
   const handleAddKeyword = () => {
     if (keyword?.length) {
@@ -114,7 +116,7 @@ const AiKeywordInput: React.FC<IAiKeywordInputProps> = ({
                 ? "0px 0px 10px 1px #E1FF00B2"
                 : "0px 0px 10px 1px #3E4FEAB2",
             }}
-            className="w-[175px] h-full px-[14px] flex gap-2 items-center justify-center rounded-[8px] text-white dark:text-[#161B26] text-14 font-bold bg-[#3e4fea] dark:bg-[#E1FF00]"
+            className="w-[175px] h-full px-[14px] flex gap-2 items-center justify-center rounded-[8px] text-white! dark:text-[#161B26] text-14 font-bold bg-[#3e4fea] dark:bg-[#E1FF00]"
             onClick={() => onFindCompetitors()}
             disabled={isLoadingCompetitors}
           >

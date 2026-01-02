@@ -16,7 +16,7 @@ import { useShared } from "@/context/SharedContext";
 import { IPressReleaseOrder } from "@/types/press-release";
 import Axios from "@/utils/axios";
 import { addCurrency, formatNumber, truncate } from "@/utils/functions";
-import { Steps, StepsProps, Tabs, Tooltip, message } from "antd";
+import { Steps, StepsProps, Tabs, Tooltip } from "antd";
 import clsx from "clsx";
 import copy from "copy-to-clipboard";
 import { Spin } from "antd";
@@ -27,6 +27,7 @@ import { usePathname, useRouter } from "@/i18n/routing";
 import { useParams, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import styled from "styled-components";
+import { useMessage } from "@/hooks/useMessage";
 
 const CustomTabs = styled(Tabs)`
   & .ant-tabs-tab {
@@ -627,7 +628,7 @@ const CopyContentBox = ({
   large?: boolean;
 }) => {
   const t = useTranslations("Orders");
-
+  const message = useMessage();
   return (
     <div
       className={clsx(

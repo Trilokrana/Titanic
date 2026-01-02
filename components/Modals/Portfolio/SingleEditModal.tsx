@@ -265,7 +265,7 @@ export default function SingleEditModal({
           <Form>
             <div className="grid grid-cols-3 gap-5">
               {formItems.map((item, index) => (
-                <div className="w-full">
+                <div key={index} className="w-full">
                   <div className="text-14 mb-[5px]">
                     {item.name
                       ?.split("_")

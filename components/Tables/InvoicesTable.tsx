@@ -1,7 +1,7 @@
 import { formatNumber } from "@/utils/functions";
 import { cn } from "@/utils/cn";
 import moment from "moment";
-import { useLocale, useTranslations }  from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
 import Button from "../Customized/Button";
 import { Badge, Checkbox, Spin, Tooltip } from "antd";
@@ -106,10 +106,7 @@ const GetProductType: React.FC<{ orders: Order[] }> = ({ orders }) => {
   }
 
   return more > 0 ? (
-    <StyledBadge
-      count={`+${more}`}
-      offset={[20, 6]}
-    >
+    <StyledBadge count={`+${more}`} offset={[20, 6]}>
       <div className="whitespace-nowrap">{type}</div>
     </StyledBadge>
   ) : (
@@ -126,10 +123,10 @@ const GetProduct: React.FC<{ order: Order }> = ({ order }) => {
     name = `${order.PRODUCT} - ${t("Digital PR")}`;
   } else if (order?.IS_LINK_PACKAGE) {
     // @ts-ignore
-    name = `${t("Link Package")} - ${t(order.PACKAGE)}`;
+    name = `${t("Link Package")} - ${order.PACKAGE}`;
   } else if (order?.IS_FORENLINK) {
     // @ts-ignore
-    name = `${t("Forumlink")} - ${t(order.PACKAGE)}`;
+    name = `${t("Forumlink")} - ${order.PACKAGE}`;
   } else if (order?.IS_DISAVOW) {
     name = "Disavow";
   } else if (order?.IS_PRESS_RELEASE) {
@@ -245,7 +242,7 @@ export default function InvoicesTable({
                     size="large"
                     type="link"
                     target="_blank"
-                    href={`/api/v2/orders/get-invoice-by-session-id?sessionId=${item.SESSION_ID}`}
+                    href={`${process.env.NEXT_PUBLIC_BACKEND_URL}/api/v2/orders/get-invoice-by-session-id?sessionId=${item.SESSION_ID}`}
                     className={cn(
                       "text-primary text-14 !p-0 !w-fit font-semibold "
                     )}

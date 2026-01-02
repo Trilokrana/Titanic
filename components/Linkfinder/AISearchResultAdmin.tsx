@@ -27,7 +27,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { Inter } from "next/font/google";
 import { Link, useRouter, usePathname } from "@/i18n/routing";
 import { useSearchParams } from "next/navigation";
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import styled from "styled-components";
 import LinkFinderProductsTableAdmin from "../Tables/LinkFinderProductsTableAdmin";
 
@@ -254,8 +254,9 @@ export default function AISearchResultAdmin({ data }: AiSearchResultProps) {
               Categories
             </div>
             <div className="mt-[16px] flex flex-wrap gap-[8px]">
-              {data?.TARGET_CATEGORIES?.split(", ").map((c) => (
+              {data?.TARGET_CATEGORIES?.split(", ").map((c, i) => (
                 <div
+                  key={i}
                   className={clsx(
                     "h-[22px] px-[8px] rounded-full border border-[#94969C] text-10 font-semibold text-[#94969C] flex items-center justify-center",
                     inter.className
@@ -272,8 +273,8 @@ export default function AISearchResultAdmin({ data }: AiSearchResultProps) {
               Tags
             </div>
             <div className="flex flex-wrap gap-y-[4px] gap-x-[8px]">
-              {data?.TARGET_TAGS?.split(", ").map((t) => (
-                <div className={"text-12 leading-24 text-[#94969C]"}>#{t}</div>
+              {data?.TARGET_TAGS?.split(", ").map((t, i) => (
+                <div key={i} className={"text-12 leading-24 text-[#94969C]"}>#{t}</div>
               ))}
             </div>
           </div>
@@ -284,7 +285,7 @@ export default function AISearchResultAdmin({ data }: AiSearchResultProps) {
             </div>
             <div className="text-[#156EF6]">
               {data?.TOP_COMPETITORS?.slice(0, 3).map((tc, i, arr) => (
-                <>
+                <React.Fragment key={i}>
                   <Link
                     target="blank"
                     href={"https://" + tc}
@@ -293,7 +294,7 @@ export default function AISearchResultAdmin({ data }: AiSearchResultProps) {
                     {tc}
                   </Link>
                   {i + 1 < arr?.length && ", "}
-                </>
+                </React.Fragment>
               ))}
             </div>
           </div>
@@ -401,6 +402,7 @@ export default function AISearchResultAdmin({ data }: AiSearchResultProps) {
                   {data.SERP_RESULT.slice(0, expandSerp ? 10 : 5).map(
                     (r, i) => (
                       <tr
+                        key={i}
                         className={
                           "text-content whitespace-nowrap " + inter.className
                         }
@@ -408,7 +410,7 @@ export default function AISearchResultAdmin({ data }: AiSearchResultProps) {
                         <td className="text-14 text-left py-[16px] px-[24px]">
                           #{i + 1}
                         </td>
-                        <td className="text-14 py-[16px] pr-[24px]">
+                        <td className="text-14 py-[16px] pr-[24px] dark:text-white text-gray-700 hover:underline">
                           {extractDomain(r.URL)}
                         </td>
                         <td className="text-14 text-right py-[16px] px-[24px]">
@@ -421,8 +423,8 @@ export default function AISearchResultAdmin({ data }: AiSearchResultProps) {
                           {formatNumber(
                             Math.round(
                               data.KEYWORD_VOLUME *
-                                (PosCTR[i + 1] / 100) *
-                                data.KEYWORD_CPC
+                              (PosCTR[i + 1] / 100) *
+                              data.KEYWORD_CPC
                             ),
                             locale
                           )}{" "}

@@ -1,19 +1,20 @@
 import { InvalidIcon, StarsIcon, ValidIcon } from "@/components/Icons"
 import { CompleteRegistrationSchema } from "@/schema/auth"
 import supabase from "@/utils/supabase"
-import { message } from "antd"
 import { cn } from "@/utils/cn";
 import { ErrorMessage, Field, Form, Formik } from "formik"
 import { useTranslations } from "next-intl"
 import { useState } from "react"
 import FormButton from "../../Customized/FormButton"
 import { useRouter } from "@/i18n/routing"
+import { useMessage } from "@/hooks/useMessage"
 
 export default function ResetPassword() {
   const t = useTranslations("ResetPasswordSent")
   const router = useRouter()
   const [minCharsCheck, setMinCharsCheck] = useState(false)
   const [specialCharCheck, setSpecialCharCheck] = useState(false)
+  const message = useMessage()
 
   const checks = (value: string) => {
     let regularExpression = /[-'/`~!#*$@_%+=.,^&(){}[\]|;:”<>?\\]/g

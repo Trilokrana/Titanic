@@ -108,8 +108,8 @@ export default async function LocaleLayout({
           />
         </noscript>
 
-        <StyledComponentsRegistry>
-          <AntdRegistry>
+        <AntdRegistry>
+          <StyledComponentsRegistry>
             <ThemeProvider _defaultThemeKey={themeKey}>
               <NextIntlClientProvider messages={messages} locale={locale}>
                 <App>
@@ -117,8 +117,8 @@ export default async function LocaleLayout({
                 </App>
               </NextIntlClientProvider>
             </ThemeProvider>
-          </AntdRegistry>
-        </StyledComponentsRegistry>
+          </StyledComponentsRegistry>
+        </AntdRegistry>
 
         {/* Scripts from _document.tsx */}
         <Script

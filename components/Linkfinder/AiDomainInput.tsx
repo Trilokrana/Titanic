@@ -1,7 +1,7 @@
 "use client";
 import { useShared } from "@/context/SharedContext";
 import { contains, extractDomainExtension } from "@/utils/functions";
-import { AutoComplete, Input, message, Modal } from "antd";
+import { AutoComplete, Input, Modal } from "antd";
 import clsx from "clsx";
 import Image from "next/image";
 import React, { useEffect, useState } from "react";
@@ -12,6 +12,7 @@ import { AhrefSupportedCountries, Countries } from "@/data/countries";
 import { SearchIcon } from "../Icons";
 import { URL_REGEX } from "@/utils/regex";
 import { useTheme } from "../theme-provider";
+import { useMessage } from "@/hooks/useMessage";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -79,6 +80,7 @@ const AiDomainInput = ({ data, onTarget, freeLimitExceeded }: any) => {
     region: "DE",
     target: "",
   });
+  const message = useMessage();
 
   const getTargetOptions = () => {
     return [...(customer.PROJECTS ?? []), ...(customer.ARCHIVED_PROJECTS ?? [])]
@@ -316,7 +318,7 @@ const AiDomainInput = ({ data, onTarget, freeLimitExceeded }: any) => {
             : "none",
         }}
         className={clsx(
-          "w-[145px] h-full px-[14px] rounded-[8px] text-white dark:text-[#161B26] text-14 font-bold bg-[#3e4fea] dark:bg-[#E1FF00]",
+          "w-[145px] h-full px-[14px] rounded-[8px] text-white! dark:text-[#161B26] text-14 font-bold bg-[#3e4fea] dark:bg-[#E1FF00]",
           {
             hidden: !showSubmitBtn,
           }

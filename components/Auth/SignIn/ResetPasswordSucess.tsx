@@ -21,7 +21,7 @@ export default function ResetPasswordSucess() {
 
       <button
         onClick={() => router.push("/dashboard")}
-        className=" flex h-[40px] w-[240px] items-center justify-center rounded-md bg-[#4BC34B] text-[15px] font-semibold text-white cursor-pointer">
+        className=" flex h-[40px] w-[240px] items-center justify-center rounded-md bg-[#4BC34B] text-[15px] font-semibold text-white! cursor-pointer">
         {t("Log in now!")}
       </button>
     </div>

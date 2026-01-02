@@ -195,7 +195,7 @@ export default function ChoosePassword() {
               type="submit"
               disabled={!specialCharCheck || !minCharsCheck}
               className={cn(
-                "text-14 !bg-primary mt-4 flex h-[40px] w-full items-center justify-center rounded-lg font-semibold text-white",
+                "text-14 !bg-primary mt-4 flex h-[40px] w-full items-center justify-center rounded-lg font-semibold text-white!",
                 {
                   "opacity-70": !specialCharCheck || !minCharsCheck,
                 }

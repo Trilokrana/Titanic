@@ -3,13 +3,13 @@ import {
   AdjustmentsHorizontalIcon,
   BanknotesIcon,
 } from "@heroicons/react/24/outline";
-import { message } from "antd";
 import { cn } from "@/utils/cn";
 import { useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/routing";
 import { useEffect, useState } from "react";
 import FormButton from "../../Customized/FormButton";
 import { useShared } from "@/context/SharedContext";
+import { useMessage } from "@/hooks/useMessage";
 
 // Display labels with internal short codes
 const interestOptions = [
@@ -30,6 +30,7 @@ export default function ChooseInterests() {
   const router = useRouter();
   const [interests, setInterests] = useState<string[]>([]);
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
+  const message = useMessage();
 
   const toggleSelection = (val: string) => {
     setInterests((prev) =>
@@ -108,7 +109,7 @@ export default function ChooseInterests() {
       <FormButton
         loading={isSubmitting}
         onClick={handleSubmitClick}
-        className="text-14 bg-primary mt-0 flex h-[40px] w-full max-w-[360px] items-center justify-center rounded-lg font-semibold text-white"
+        className="text-14 bg-primary mt-0 flex h-[40px] w-full max-w-[360px] items-center justify-center rounded-lg font-semibold text-white!"
       >
         {t("Continue")}
       </FormButton>

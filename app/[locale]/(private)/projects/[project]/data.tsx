@@ -254,7 +254,7 @@ export default function Project() {
               </div>
               <button
                 onClick={toggleAddLinkProfile}
-                className="mt-[20px] h-[40px] w-[280px] text-[15px] bg-[#4BC34B] text-white font-semibold rounded-lg"
+                className="mt-[20px] h-[40px] w-[280px] text-[15px] bg-[#4BC34B] text-white! font-semibold rounded-lg"
               >
                 {t("Upload link profile!")}
               </button>

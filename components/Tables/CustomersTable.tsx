@@ -15,7 +15,7 @@ import {
 } from "@heroicons/react/24/outline";
 import { Table } from "flowbite-react";
 import moment from "moment";
-import { useRouter } from "@/i18n/routing";
+import { Link, useRouter } from "@/i18n/routing";
 import {
   HeadCell,
   TableBody,
@@ -101,7 +101,7 @@ const Columns: CustomerTableColumn[] = [
     allow_sort: true,
   },
   {
-    name: "Total Orders",
+    name: "TOTAL ORDERS",
     key: "TOTAL_ORDERS",
     width: "500px",
     allow_sort: true,
@@ -124,12 +124,12 @@ const Columns: CustomerTableColumn[] = [
   },
   {
     name: "CART (C)",
-    key: "LAST_CART_ACTIVITY",
+    key: "CART (C)",
     width: "500px",
   },
   {
     name: "CART (T)",
-    key: "LAST_CART_ACTIVITY",
+    key: "CART (T)",
     width: "500px",
   },
   {
@@ -193,16 +193,94 @@ const AdAgencyCols: CustomerTableColumn[] = [
     width: "500px",
   },
   {
+    name: "NAME",
+    key: "NAME",
+    width: "500px",
+    allow_sort: true,
+  },
+  {
     name: "COMPANY",
     key: "COMPANY",
     width: "500px",
     allow_sort: true,
   },
   {
-    name: "BUDGET (OLD)",
+    name: "EMAIL",
+    key: "EMAIL",
+    width: "500px",
+    allow_sort: true,
+  },
+  {
+    name: "PHONE",
+    key: "PHONE",
+    width: "500px",
+    allow_sort: true,
+  },
+  {
+    name: "APPROVED IN",
+    key: "APPROVED IN",
+    width: "500px",
+  },
+  {
+    name: "BUDGET",
     key: "BUDGET",
     width: "500px",
     allow_sort: true,
+  },
+  {
+    name: "BALANCE",
+    key: "BALANCE",
+    width: "500px",
+    allow_sort: true,
+  },
+  {
+    name: "LTV",
+    key: "LTV",
+    width: "500px",
+    allow_sort: true,
+  },
+  {
+    name: "TOTAL ORDERS",
+    key: "TOTAL_ORDERS",
+    width: "500px",
+    allow_sort: true,
+  },
+  {
+    name: "LAST LOGIN",
+    key: "LAST_LOGGED_IN",
+    width: "500px",
+    allow_sort: true,
+  },
+  {
+    name: "CART ACTIVITY",
+    key: "LAST_CART_ACTIVITY",
+    width: "500px",
+  },
+  {
+    name: "CHECKOUT",
+    key: "LAST_CHECKOUT_SESSION",
+    width: "500px",
+  },
+  {
+    name: "CART (C)",
+    key: "CART (C)",
+    width: "500px",
+  },
+  {
+    name: "CART (T)",
+    key: "CART (T)",
+    width: "500px",
+  },
+  {
+    name: "FPV",
+    key: "FPV",
+    width: "500px",
+    allow_sort: true,
+  },
+  {
+    name: "COMPANY TYPE",
+    key: "COMPANY_TYPE",
+    width: "500px",
   },
   {
     name: "NEW BUDGET",
@@ -210,28 +288,88 @@ const AdAgencyCols: CustomerTableColumn[] = [
     width: "500px",
   },
   {
+    name: "SEO EXPERTISE",
+    key: "SEO_KNOWLEDGE",
+    width: "500px",
+  },
+  {
+    name: "SEO TOOLS USAGE",
+    key: "SEO_TOOLS_USED",
+    width: "500px",
+  },
+  {
+    name: "INTERESTS",
+    key: "INTERESTS",
+    width: "500px",
+  },
+  {
+    name: "REF SOURCES",
+    key: "SOURCES",
+    width: "500px",
+  },
+  {
+    name: "OTHER SOURCE",
+    key: "OTHER_SOURCE",
+    width: "500px",
+  },
+  {
+    name: "LEAD SCORE",
+    key: "LEAD_SCORE",
+    width: "500px",
+  },
+  {
     name: "UTM SOURCE",
     key: "UTM_SOURCE",
     width: "500px",
   },
+  // {
+  //   name: "UTM MEDIUM",
+  //   key: "UTM_MEDIUM",
+  //   width: "500px",
+  // },
+  // {
+  //   name: "UTM CAMPAIGN",
+  //   key: "UTM_CAMPAIGN",
+  //   width: "500px",
+  // },
+  // {
+  //   name: "UTM TERM",
+  //   key: "UTM_TERM",
+  //   width: "500px",
+  // },
+  // {
+  //   name: "UTM CONTENT",
+  //   key: "UTM_CONTENT",
+  //   width: "500px",
+  // },
+  // {
+  //   name: "REG SOURCE",
+  //   key: "SOURCE",
+  //   width: "500px",
+  // },
+  // {
+  //   name: "UTM",
+  //   key: "UTM",
+  //   width: "500px",
+  // },
   {
-    name: "UTM MEDIUM",
-    key: "UTM_SOURCE",
+    name: "SOURCE",
+    key: "SOURCE",
     width: "500px",
   },
   {
-    name: "UTM CAMPAIGN",
-    key: "UTM_SOURCE",
+    name: "VERIFICATION",
+    key: "VERIFICATION",
     width: "500px",
   },
   {
-    name: "UTM TERM",
-    key: "UTM_SOURCE",
+    name: "STATUS",
+    key: "STATUS",
     width: "500px",
   },
   {
-    name: "UTM CONTENT",
-    key: "UTM_SOURCE",
+    name: "ACTIONS",
+    key: "ACTIONS",
     width: "500px",
   },
 ];
@@ -244,28 +382,28 @@ const MarketingColumns: CustomerTableColumn[] = [
   },
   {
     name: "UTM MEDIUM",
-    key: "UTM_SOURCE",
+    key: "UTM_MEDIUM",
     width: "500px",
   },
   {
     name: "UTM CAMPAIGN",
-    key: "UTM_SOURCE",
+    key: "UTM_CAMPAIGN",
     width: "500px",
   },
   {
     name: "UTM TERM",
-    key: "UTM_SOURCE",
+    key: "UTM_TERM",
     width: "500px",
   },
   {
     name: "UTM CONTENT",
-    key: "UTM_SOURCE",
+    key: "UTM_CONTENT",
     width: "500px",
   },
 
   {
     name: "REG SOURCE",
-    key: "REG SOURCE",
+    key: "SOURCE",
     width: "500px",
   },
   {
@@ -729,7 +867,8 @@ export default function CustomersTable({
                 )}
                 <Show
                   IF={
-                    displayColumns?.includes("SOURCE") &&
+                    (displayColumns?.includes("SOURCE") ||
+                      displayColumns?.includes("REG SOURCE")) &&
                     internalUser.PERMISSIONS?.includes("CUSTOMERS-ALL-view")
                   }
                 >
