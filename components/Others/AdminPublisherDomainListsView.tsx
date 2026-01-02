@@ -9,7 +9,7 @@ import Pagination from "../Customized/Pagination";
 import { TPublisherDomain } from "@/types/publisher";
 import { format, parseISO } from "date-fns";
 import { App, Popover } from "antd";
-import { Spinner } from "flowbite-react";
+import Spinner from "@/components/Customized/Spinner";
 import Button from "../Customized/Button";
 import Axios from "@/utils/axios";
 import { cn } from "@/utils/cn";

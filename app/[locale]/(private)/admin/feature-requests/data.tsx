@@ -4,7 +4,7 @@ import Pagination from "@/components/Customized/Pagination";
 import Axios from "@/utils/axios";
 import { Empty, message } from "antd";
 import clsx from "clsx";
-import { Spinner } from "flowbite-react";
+import Spinner from "@/components/Customized/Spinner";
 import moment from "moment";
 import React, { useEffect, useState } from "react";
 

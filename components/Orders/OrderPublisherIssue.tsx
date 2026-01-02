@@ -34,8 +34,7 @@ import styled from "styled-components";
 import Button from "../Customized/Button";
 import Input from "../Customized/Input";
 import LottieLoader from "../Loader/LottieLoader";
-import { Spinner } from "flowbite-react";
-
+import Spinner from "@/components/Customized/Spinner";
 const formatBillionMillion = (num: number): string => {
   if (num >= 1e9) {
     return `${(num / 1e9).toFixed(2)} B`;

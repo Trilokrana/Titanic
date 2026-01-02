@@ -150,6 +150,7 @@ export default function AdminOrdersTable({
               onExpand={setExpandedRowIndex}
             />
           ) : (
+            <>
             <ExpandableRow
               isAdmin
               key={index}
@@ -159,7 +160,7 @@ export default function AdminOrdersTable({
               onExpand={setExpandedRowIndex}
               handleEKDC={handleEKDC}
               onStatusChange={() => onStatusChange()}
-            />
+            /></>
           )
         )}
       </OrderTable>
