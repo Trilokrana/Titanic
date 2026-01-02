@@ -9,6 +9,7 @@ export const TableHead = styled.thead`
   position: sticky;
   top: 0px;
   z-index: 10;
+  box-shadow: none !important;
 `;
 
 // Change: styled(Table.HeadCell) -> styled.th
@@ -22,8 +23,30 @@ export const HeadCell = styled.th`
   color: #344054 !important;
   padding: 12px 24px !important;
   border-radius: 0px !important;
-  border-bottom: 1px solid #EAECF0 !important;
+  border-top: 0px !important;
+  border-bottom: 0px !important;
   text-transform: uppercase;
+  white-space: nowrap;
+
+  &.head-compact {
+    height: 36px;
+    padding: 0 24px 2px !important;
+    display: flex;
+    align-items: flex-end;
+    line-height: 1;
+  }
+
+  &.no-bottom-border {
+    border-bottom: 0px !important;
+  }
+
+  &.head-bottom-touch {
+    height: 44px;
+    padding: 0 24px 2px 24px !important;
+    display: flex;
+    align-items: flex-end;
+    line-height: 1;
+  }
   
   &:first-child {
     padding-left: 0.75rem !important;
@@ -94,6 +117,10 @@ export const TableRow = styled.tr`
   }
   & td:last-child {
     padding-right: 0.75rem !important;
+  }
+  &.content-px-6 td {
+    padding-left: 1.5rem !important;
+    padding-right: 1.5rem !important;
   }
   &:hover td:first-child {
     border-top-left-radius: 10px;
