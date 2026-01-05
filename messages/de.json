@@ -4059,7 +4059,12 @@
     "Year": "Jahr",
     "included": "inklusive",
     "Acceptance Rate": "Annahmequote",
-    "Cancel": "Abbrechen"
+    "Cancel": "Abbrechen",
+    "data centers": "Rechenzentren",
+    "internet technology": "Internettechnologie",
+    "resume writing/advice": "Lebenslauf schreiben/Beratung",
+    "job search": "Jobsuche",
+    "career planning": "Karriereplanung"
   },
   "SeoContent": {
     "SEO Content": "SEO-Texte",
