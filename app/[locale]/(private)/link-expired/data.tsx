@@ -68,7 +68,7 @@ export default function LinkExpired() {
         <FormButton
           loading={loading}
           onClick={() => setLoading(true)}
-          className="h-[40px] md:h-[60px] w-[280px] md:w-[350px] text-14 md:text-18 leading-[28px] mt-10 font-semibold bg-primary rounded-lg px-5 text-white"
+          className="h-[40px] md:h-[60px] w-[280px] md:w-[350px] text-14 md:text-18 leading-[28px] mt-10 font-semibold bg-primary rounded-lg px-5 text-white!"
         >
           {t("Send new confirmation mail!")}
         </FormButton>

@@ -3,19 +3,12 @@
 import { useEffect, useState } from "react";
 import Input from "@/components/Customized/Input";
 import { SearchIcon } from "@/components/Icons";
-import { Table } from "flowbite-react";
-import {
-  HeadCell,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableRow,
-} from "@/components/Customized/Table";
 import { Spin, Tooltip, message } from "antd";
 import moment from "moment";
 import Axios from "@/utils/axios";
 import { AUDIT_ACTIONS } from "@/data/audits";
 import { useTranslations } from "next-intl";
+import { Table } from "@/components/Customized/Table";
 
 export default function AdminAuditLogsPage() {
   const t = useTranslations("AdminAuditLogs");
@@ -57,14 +50,6 @@ export default function AdminAuditLogsPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [searchVal]);
 
-  const columns = [
-    t("tableDate"),
-    t("tableModule"),
-    t("tableAction"),
-    t("tableUser"),
-    t("tableDescription"),
-  ];
-
   const getActionDescription = (log: any) => {
     const action = AUDIT_ACTIONS.find((a) => a.action === log.ACTION);
     if (action?.description_template) {
@@ -80,17 +65,76 @@ export default function AdminAuditLogsPage() {
     return log.ACTION.replaceAll("_", " ");
   };
 
+  //  table columns
+  const tableColumns = [
+    {
+      title: t("tableDate"),
+      key: "DATE",
+      width: "20%",
+      render: (_: any, log: any) => (
+        <span>
+          {moment(log.CREATED_AT).format("DD/MM/YYYY HH:mm A")}
+        </span>
+      ),
+    },
+    {
+      title: t("tableModule"),
+      key: "MODULE",
+      width: "15%",
+      render: (_: any, log: any) => <span>{log.MODULE}</span>,
+    },
+    {
+      title: t("tableAction"),
+      key: "ACTION",
+      width: "20%",
+      render: (_: any, log: any) => (
+        <span
+          className={`px-2 py-[3px] rounded-md text-[13px] font-medium ${log.ACTION.includes("DELETE")
+              ? "bg-red-50 text-red-600"
+              : log.ACTION.includes("CREATE")
+                ? "bg-blue-50 text-blue-600"
+                : log.ACTION.includes("UPDATE")
+                  ? "bg-yellow-50 text-yellow-600"
+                  : "bg-green-50 text-green-600"
+            }`}
+        >
+          {log.ACTION}
+        </span>
+      ),
+    },
+    {
+      title: t("tableUser"),
+      key: "USER",
+      width: "20%",
+      render: (_: any, log: any) => (
+        <span>{log.IU_EMAIL || "—"}</span>
+      ),
+    },
+    {
+      title: t("tableDescription"),
+      key: "DESCRIPTION",
+      width: "25%",
+      render: (_: any, log: any) => {
+        const description = getActionDescription(log);
+        return (
+          <Tooltip title={description}>
+            <span className="max-w-[400px] truncate block">
+              {description}
+            </span>
+          </Tooltip>
+        );
+      },
+    },
+  ];
+
   return (
     <>
-
-      {/* --- Header --- */}
       <div className="flex items-center justify-between">
         <div className="text-content text-22 xl:text-24 font-medium leading-[38px]">
           {t("title")}
         </div>
       </div>
 
-      {/* --- Search + Table --- */}
       <div className="border-[#DEE8F4] border bg-white rounded-lg pb-5 mt-5">
         <div className="p-6">
           <Input
@@ -107,6 +151,10 @@ export default function AdminAuditLogsPage() {
           <div className="h-[200px] flex justify-center items-center">
             <Spin />
           </div>
+        ) : logs.length === 0 ? (
+          <div className="h-[200px] flex justify-center items-center text-gray-500">
+            {t("emptyState")}
+          </div>
         ) : (
           <div className="relative">
             <div className="absolute w-full z-[2] top-0">
@@ -114,72 +162,14 @@ export default function AdminAuditLogsPage() {
               <hr className="w-full absolute top-[42px] border-outline-2" />
             </div>
 
-            <div className="px-[15px] overflow-y-hidden overflow-x-auto">
-              <Table>
-                <TableHead>
-                  {columns.map((col) => (
-                    <HeadCell
-                      key={col}
-                      className="bg-transparent normal-case h-[44px!important] text-[12px!important] font-[500!important]"
-                      style={{ fontSize: 14 }}
-                    >
-                      <button className="h-[44px] flex items-center text-[12px!important] font-[500!important]">
-                        {col}
-                      </button>
-                    </HeadCell>
-                  ))}
-                </TableHead>
-
-                <TableBody>
-                  {logs.length === 0 ? (
-                    <TableRow>
-                      <TableCell
-                        colSpan={6}
-                        className="text-center text-gray-500 py-6"
-                      >
-                        {t("emptyState")}
-                      </TableCell>
-                    </TableRow>
-                  ) : (
-                    logs.map((log, index) => {
-                      const description = getActionDescription(log);
-                      return (
-                        <TableRow key={index} className="whitespace-nowrap">
-                          <TableCell>
-                            {moment(log.CREATED_AT).format(
-                              "DD/MM/YYYY HH:mm A",
-                            )}
-                          </TableCell>
-                          <TableCell>{log.MODULE}</TableCell>
-
-                          <TableCell>
-                            <span
-                              className={`px-2 py-[3px] rounded-md text-[13px] font-medium ${
-                                log.ACTION.includes("DELETE")
-                                  ? "bg-red-50 text-red-600"
-                                  : log.ACTION.includes("CREATE")
-                                  ? "bg-blue-50 text-blue-600"
-                                  : log.ACTION.includes("UPDATE")
-                                  ? "bg-yellow-50 text-yellow-600"
-                                  : "bg-green-50 text-green-600"
-                              }`}
-                            >
-                              {log.ACTION}
-                            </span>
-                          </TableCell>
-                          <TableCell>{log.IU_EMAIL || "—"}</TableCell>
-
-                          <TableCell className="max-w-[400px] truncate">
-                            <Tooltip title={description}>
-                              <span>{description}</span>
-                            </Tooltip>
-                          </TableCell>
-                        </TableRow>
-                      );
-                    })
-                  )}
-                </TableBody>
-              </Table>
+            <div className="px-[15px]">
+              <Table<any>
+                columns={tableColumns}
+                data={logs}
+                rowKey={(record: any) => `${record.ID}-${record.CREATED_AT}`}
+                loading={loading}
+                scrollX={true}
+              />
             </div>
           </div>
         )}
@@ -187,4 +177,3 @@ export default function AdminAuditLogsPage() {
     </>
   );
 }
-

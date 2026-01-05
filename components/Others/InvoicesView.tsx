@@ -1,7 +1,6 @@
 "use client";
 
 import Axios from "@/utils/axios";
-//import { Spinner } from "flowbite-react"
 import { Spin } from "antd";
 import { useEffect, useState } from "react";
 import InvoicesTable from "../Tables/InvoicesTable";
@@ -80,7 +79,7 @@ export default function InvoicesView() {
                 `/api/v2/orders/get-invoice-by-session-id?sessionId=${sessionId}&download=true`,
                 {
                   responseType: "blob",
-                },
+                }
               );
 
               const blob = new Blob([response.data], {
@@ -99,11 +98,11 @@ export default function InvoicesView() {
             } catch (error) {
               console.error(
                 `Error downloading invoice for session ${sessionId}:`,
-                error,
+                error
               );
             }
           }
-        }),
+        })
       );
     } finally {
       setDownLoading(false);

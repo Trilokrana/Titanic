@@ -8,7 +8,7 @@ import AddPublisherModal from "@/components/Modals/Portfolio/AddPublisherModalNe
 import Show from "@/components/Others/Show";
 import Axios from "@/utils/axios";
 import { Empty } from "antd";
-import { Spinner } from "flowbite-react";
+import Spinner from "@/components/Customized/Spinner";
 import moment from "moment";
 import { Link } from "@/i18n/routing";
 import { useEffect, useState } from "react";

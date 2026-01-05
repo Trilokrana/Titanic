@@ -20,7 +20,7 @@ import {
   SyncOutlined,
 } from "@ant-design/icons";
 import { App } from "antd";
-import { Spinner } from "flowbite-react";
+import Spinner from "@/components/Customized/Spinner";
 import moment from "moment";
 import { Link } from "@/i18n/routing";
 import { useEffect, useState } from "react";

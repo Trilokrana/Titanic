@@ -1,14 +1,14 @@
-import { Spinner } from "flowbite-react";
+import Spinner from "./Spinner";
 
 export default function LoadingScreen() {
   return (
     <div className="h-screen w-screen flex flex-col items-center justify-center">
       <img
-        src={"/assets/svg/logo-light.svg"}
+        src="/assets/svg/logo-light.svg"
         className="h-[25px] mb-5"
         alt="JustScale Logo"
       />
-      <Spinner className="!fill-[#7575E5] size-6" />
+      <Spinner size={24} color="#7575E5" />
     </div>
   );
 }

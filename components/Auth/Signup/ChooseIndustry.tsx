@@ -106,7 +106,7 @@ export default function ChooseIndustry() {
         disabled={!selectedIndustry?.length}
         onClick={handleSubmitClick}
         className={cn(
-          "text-14 bg-primary mt-6 flex h-[40px] w-full max-w-[360px] items-center justify-center rounded-lg font-semibold text-white",
+          "text-14 bg-primary mt-6 flex h-[40px] w-full max-w-[360px] items-center justify-center rounded-lg font-semibold text-white!",
           {
             "opacity-70": !selectedIndustry?.length,
           }

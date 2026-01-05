@@ -1,4 +1,4 @@
-import { Spinner } from "flowbite-react";
+import Spinner from "@/components/Customized/Spinner";
 import { useEffect, useState } from "react";
 
 import Pagination from "@/components/Customized/Pagination";
@@ -160,9 +160,9 @@ export default function DisavowOrdersList({ status }: DisavowOrdersListProps) {
   return (
     <div>
       <DisavowOrderDetailsModal
-        show={orderDetailsModalVisible}
+        open={orderDetailsModalVisible}
         order={selectedOrder}
-        onClose={toggle(setOrderDetailsModalVisible)}
+        onCancel={toggle(setOrderDetailsModalVisible)}
       />
       {selectedOrder?.ID && (
         <DeliverDisavowModal

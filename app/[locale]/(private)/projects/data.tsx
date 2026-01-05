@@ -199,7 +199,7 @@ export default function projectspage() {
                 </div>
                 <button
                   onClick={() => setShowCreateProjectModal(true)}
-                  className="mt-8 w-[175px] h-[40px] bg-[#4BC34B] text-white font-semibold rounded-md"
+                  className="mt-8 w-[175px] h-[40px] bg-[#4BC34B] text-white! font-semibold rounded-md"
                 >
                   {t("Create project!")}
                 </button>
@@ -260,7 +260,7 @@ export default function projectspage() {
               </Button>
               <Button
                 onClick={() => setShowCreateProjectModal(true)}
-                className="!h-[40px] px-[20px] rounded-md !bg-primary !text-white text-14 font-medium hover:opacity-70"
+                className="!h-[40px] px-[20px] rounded-md !bg-primary text-white! text-14 font-medium hover:opacity-70"
               >
                 {t("New Project")}
               </Button>

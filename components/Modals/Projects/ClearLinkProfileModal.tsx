@@ -1,7 +1,7 @@
 import { OrdersColorfulIcon, XIcon } from "@/components/Icons";
 import Axios from "@/utils/axios";
 import { message } from "antd";
-import { ModalProps } from "flowbite-react";
+import { ModalProps } from "antd";
 import { useTranslations } from "next-intl";
 import { useParams, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -38,7 +38,7 @@ export default function ClearLinkProfileModal({
     setLoading(false);
     onSuccess();
     // @ts-ignore
-    props?.onClose();
+    props?.onCancel();
   };
 
   useEffect(() => {
@@ -48,7 +48,7 @@ export default function ClearLinkProfileModal({
   }, [loading]);
 
   return (
-    <DrawerModal open={props.show} onClose={props.onClose}>
+    <DrawerModal open={props.open} onClose={props.onCancel as any}>
       <article className="relative flex h-full w-full max-w-[695px] flex-col overflow-y-auto rounded-md bg-white px-10 py-8 pb-10">
         <header className="flex items-center">
           <OrdersColorfulIcon className="h-[40px] w-[40px]" />
@@ -60,7 +60,7 @@ export default function ClearLinkProfileModal({
           </div>
 
           <button
-            onClick={props.onClose}
+            onClick={props.onCancel}
             className="text-content text-16 bg-secondary flex h-[32px] w-[32px] items-center justify-center rounded-md font-medium hover:opacity-70"
           >
             <XIcon className="text-primary h-[16px] w-[16px]" />
@@ -79,15 +79,15 @@ export default function ClearLinkProfileModal({
           <button
             type="button"
             // disabled={isSubmitting}
-            onClick={props.onClose}
-            className="bg-secondary h-[40px] min-h-[40px] w-full flex-1 rounded-md text-[15px] font-normal text-[#667085] hover:opacity-70"
+            onClick={props.onCancel}
+            className="bg-secondary h-[40px] min-h-[40px] w-full flex-1 rounded-md text-[15px] font-normal text-[#667085]! hover:opacity-70"
           >
             {t("Cancel")}
           </button>
 
           <FormButton
             type="submit"
-            className="h-[40px] min-h-[40px] w-full flex-1 rounded-md bg-[#B42318] text-[15px] font-semibold text-white hover:opacity-70"
+            className="h-[40px] min-h-[40px] w-full flex-1 rounded-md bg-[#B42318] text-[15px] font-semibold text-white! hover:opacity-70"
             loading={loading}
             onClick={() => setLoading(true)}
           >

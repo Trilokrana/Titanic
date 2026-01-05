@@ -1,6 +1,6 @@
 import { IBalanceTransaction } from "@/types/balance";
 import Axios from "@/utils/axios";
-import { Spinner } from "flowbite-react";
+import Spinner from "@/components/Customized/Spinner";
 import { useEffect, useState } from "react";
 import TransactionTable from "../Tables/TransactionTable";
 import TransactionFilters from "./TransactionFilters";
@@ -116,8 +116,8 @@ export default function AdminTransactionsView({
 
       <CustomerBalanceManagementModal
         customer={customer}
-        show={customerBalanceManagementModalVisible}
-        onClose={() => setCustomerBalanceManagementModalVisible(false)}
+        open={customerBalanceManagementModalVisible}
+        onCancel={() => setCustomerBalanceManagementModalVisible(false)}
         onSuccess={(updatedCustomer) => {
           setLoading(true);
           onCustomerUpdate(updatedCustomer);

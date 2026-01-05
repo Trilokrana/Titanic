@@ -212,15 +212,10 @@ export default function PremiumContent() {
                   <div>
                     <div className="flex items-end gap-[8px]">
                       <span className="text-[40px] leading-[60px] font-semibold text-[#1A73E8]">
-                        {Math.round(279)}
+                        {Math.round(349)}
                       </span>
                       <span className="pb-[8px] text-14 font-semibold text-[#748195]">
                         {t("mo")}
-                      </span>
-                    </div>
-                    <div className="flex items-end gap-[8px] line-through">
-                      <span className="text-[16px] font-semibold ">
-                        349{t("mo")}
                       </span>
                     </div>
 
@@ -255,15 +250,10 @@ export default function PremiumContent() {
                   <div>
                     <div className="flex items-end gap-[8px]">
                       <span className="text-[40px] leading-[60px] font-semibold text-[#1A73E8]">
-                        {Math.round(419)}
+                        {Math.round(649)}
                       </span>
                       <span className="pb-[8px] text-14 font-semibold text-[#748195]">
                         {t("mo")}
-                      </span>
-                    </div>
-                    <div className="flex items-end gap-[8px] line-through">
-                      <span className="text-[16px] font-semibold ">
-                        649{t("mo")}
                       </span>
                     </div>
 
@@ -298,15 +288,10 @@ export default function PremiumContent() {
                   <div>
                     <div className="flex items-end gap-[8px]">
                       <span className="text-[40px] leading-[60px] font-semibold text-[#1A73E8]">
-                        {Math.round(959)}
+                        {Math.round(1199)}
                       </span>
                       <span className="pb-[8px] text-14 font-semibold text-[#748195]">
                         {t("mo")}
-                      </span>
-                    </div>
-                    <div className="flex items-end gap-[8px] line-through">
-                      <span className="text-[16px] font-semibold ">
-                        1199{t("mo")}
                       </span>
                     </div>
 
@@ -341,15 +326,10 @@ export default function PremiumContent() {
                   <div>
                     <div className="flex items-end gap-[4px]">
                       <span className="whitespace-nowrap text-[40px] leading-[60px] font-semibold text-[#475467]">
-                        {t("from")} {Math.round(1039)}€
+                        {t("from")} {Math.round(1299)}€
                       </span>
                       <span className="pb-[8px] text-14 font-semibold text-[#748195]">
                         {t("mo")}
-                      </span>
-                    </div>
-                    <div className="flex items-end gap-[8px] line-through">
-                      <span className="text-[16px] font-semibold ">
-                        {t("from")} 1299€ {t("mo")}
                       </span>
                     </div>
 

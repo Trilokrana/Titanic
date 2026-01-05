@@ -26,8 +26,8 @@ import copy from "copy-to-clipboard";
 import { Spin } from "antd";
 import moment from "moment";
 import { useLocale, useTranslations } from "next-intl";
-import { useSearchParams } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useParams } from "next/navigation";
+import { useEffect, useState, useCallback } from "react";
 import styled from "styled-components";
 import { useMessage } from "@/hooks/useMessage";
 
@@ -93,7 +93,8 @@ const CustomCollapse = styled(Collapse)`
 export default function OrderDetailsPage() {
   const t = useTranslations("Orders");
   const lang = useLocale();
-  const { get } = useSearchParams();
+  const params = useParams();
+  const subId = params.subId as string;
   const message = useMessage();
   const { modal } = App.useApp();
   const [subscription, setSubscription] = useState<IContentSubscription>(
@@ -122,7 +123,7 @@ export default function OrderDetailsPage() {
         }).then((res) => {
           if (res.data?.success) {
             message.success(t("Subscription cancelled successfully!"));
-            setLoading(true);
+            // setLoading(true);
             setSubscription((curr) => ({ ...curr, STATUS: "CANCELLED" }));
           }
         });
@@ -130,31 +131,40 @@ export default function OrderDetailsPage() {
     });
   };
 
-  const fetchSubscription = async () => {
-    const [subscriptionsResp, subscriptionFulfillments] = await Promise.all([
-      Axios.post("/api/v2/premium-content/get-subscriptions", {
-        subId: get("subId"),
-      }).then((res) => res.data),
-      Axios.post("/api/v2/premium-content/get-subscription-fulfillments", {
-        subId: get("subId"),
-      }).then((res) => res.data),
-    ]);
-
-    if (!!subscriptionsResp.ID) {
-      setSubscription({ ...subscriptionsResp });
-    }
-    if (subscriptionFulfillments?.data?.length) {
-      setFulfillments([...subscriptionFulfillments?.data]);
+  const fetchSubscription = useCallback(async () => {
+    if (!subId) {
+      setLoading(false);
+      return;
     }
 
-    setLoading(false);
-  };
+    try {
+      setLoading(true);
+      const [subscriptionsResp, subscriptionFulfillments] = await Promise.all([
+        Axios.post("/api/v2/premium-content/get-subscriptions", {
+          subId: subId,
+        }).then((res) => res.data),
+        Axios.post("/api/v2/premium-content/get-subscription-fulfillments", {
+          subId: subId,
+        }).then((res) => res.data),
+      ]);
+
+      if (!!subscriptionsResp.ID) {
+        setSubscription({ ...subscriptionsResp });
+      }
+      if (subscriptionFulfillments?.data?.length) {
+        setFulfillments([...subscriptionFulfillments?.data]);
+      }
+    } catch (error) {
+      console.error("Error fetching subscription:", error);
+      message.error(t("Failed to load subscription details"));
+    } finally {
+      setLoading(false);
+    }
+  }, [subId, message, t]);
 
   useEffect(() => {
-    if (loading) {
-      fetchSubscription();
-    }
-  }, [loading]);
+    fetchSubscription();
+  }, [fetchSubscription]);
 
   const tabItems = [
     {

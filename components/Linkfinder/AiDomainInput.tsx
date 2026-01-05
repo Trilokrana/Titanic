@@ -318,7 +318,7 @@ const AiDomainInput = ({ data, onTarget, freeLimitExceeded }: any) => {
             : "none",
         }}
         className={clsx(
-          "w-[145px] h-full px-[14px] rounded-[8px] text-white dark:text-[#161B26] text-14 font-bold bg-[#3e4fea] dark:bg-[#E1FF00]",
+          "w-[145px] h-full px-[14px] rounded-[8px] text-white! dark:text-[#161B26] text-14 font-bold bg-[#3e4fea] dark:bg-[#E1FF00]",
           {
             hidden: !showSubmitBtn,
           }

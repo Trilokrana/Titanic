@@ -425,6 +425,7 @@ export default function ExportProductsModal({ ...props }: ModalProps) {
             >
               {columns.slice(20).map((item, index) => (
                 <li
+                  key={index}
                   style={{
                     display: "flex",
                     alignItems: "center",

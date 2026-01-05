@@ -1077,7 +1077,7 @@
     "Technical problems reported": "Technische Probleme gemeldet",
     "Error Message": "Das Nutzererlebnis kann momentan beeinflusst sein. Wir sind dran!",
     "PAYMENT_CANCEL": "Bei der Zahlung ist etwas schief gelaufen!",
-    "Invalid URL format" : "Ungültiges URL-Format"
+    "Invalid URL format": "Ungültiges URL-Format"
   },
   "Sidebar": {
     "Dashboard": "Dashboard",
@@ -2465,7 +2465,7 @@
     "Content Subscription Update": "Inhalts-Abo Update",
     "Updates related to your content subscription": "Updates zu Ihrem Inhalts-Abonnement.",
     "Check/uncheck which notification you would like to receive from Linkbroker platform": "Markieren Sie, welche Benachrichtigungen Sie von der Linkbroker-Plattform erhalten möchten",
-    "Balance Withdrawal":"Auszahlung durchgeführt"
+    "Balance Withdrawal": "Auszahlung durchgeführt"
   },
   "faq": {
     "Do you have more questions?": "Hast du weitere Fragen?",
