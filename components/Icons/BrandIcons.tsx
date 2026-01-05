@@ -442,8 +442,6 @@ export const OpenAIIcon = (props: any) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 1024 1024"
-    width="48"
-    height="48"
     fill="#000000"
     style={{ opacity: 1 }}
     stroke="#222"
