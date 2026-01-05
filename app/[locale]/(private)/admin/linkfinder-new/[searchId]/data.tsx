@@ -84,7 +84,7 @@ export default function AdminLinkfinderNewResultPage() {
           keywords={keywords}
         />
       </Show>
-      <StickyCartOverview />
+      {/* <StickyCartOverview /> */}
     </>
   );
 }

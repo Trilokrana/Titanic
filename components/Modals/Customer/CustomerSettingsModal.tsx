@@ -63,10 +63,10 @@ export default function CustomerSettingsModal({
           dataToUpdate.IS_VERIFIED = toBoolean(selectedVerification);
         }
 
-        let { data, error } = await Axios.post("/api/admin/update-customer", {
+        let data = await Axios.post("/api/admin/update-customer", {
           ...dataToUpdate,
           ID: customer.ID,
-        }).then((res) => res.data);
+        });
 
         if (selectedStatus === "DEACTIVATED") {
           await Axios.post("/api/admin/clear-cart", {
@@ -76,14 +76,9 @@ export default function CustomerSettingsModal({
         message.success(t("updateSuccess"));
 
         // @ts-ignore
-        onStatusChange(data as ICustomer);
+        onStatusChange(data.data as ICustomer);
         // @ts-ignore
         props?.onCancel();
-
-        if (!!error) {
-          console.log(error);
-          return message.error(error.message);
-        }
       }
     } catch (error: any) {
       message.error(error.message);
@@ -93,7 +88,7 @@ export default function CustomerSettingsModal({
     }
   };
 
-  if (!!!customer.STATUS) return null;
+  if (!!!customer?.STATUS) return null;
 
   return (
     <PopupModal
