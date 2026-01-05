@@ -182,9 +182,9 @@ export default function AdminCustomersPage() {
     <>
       {selectedCustomer.STATUS && (
         <CustomerSettingsModal
-          show={customerSettingsModalVisible}
+          open={customerSettingsModalVisible}
           customer={selectedCustomer}
-          onClose={toggleCustomerSettingsModal}
+          onCancel={toggleCustomerSettingsModal}
           onStatusChange={handleStatusChange}
         />
       )}

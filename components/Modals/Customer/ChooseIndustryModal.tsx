@@ -3,7 +3,7 @@ import { Industries, New_Industries } from "@/data/industries"
 import Axios from "@/utils/axios"
 import { Radio, RadioChangeEvent, message } from "antd"
 import { cn } from "@/utils/cn";
-import { ModalProps } from "flowbite-react"
+import { ModalProps } from "antd";
 import  { useTranslations } from "next-intl"
 import { useEffect, useState } from "react"
 import FormButton from "../../Customized/FormButton"

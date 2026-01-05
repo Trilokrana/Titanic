@@ -480,9 +480,9 @@ export default function OrderDetailsPage() {
       <div>
         {!loading && !!order.ID && (
           <CustomizePressReleaseOrderModal
-            show={customizeModalVisible}
+            open={customizeModalVisible}
             order={order}
-            onClose={toggleCustomizeOrderModal}
+            onCancel={toggleCustomizeOrderModal}
             onCustomizeComplete={handleCustomizeOrderComplete}
           />
         )}

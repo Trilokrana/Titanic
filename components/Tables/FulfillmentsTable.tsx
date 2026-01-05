@@ -46,13 +46,13 @@ interface FulfillmentsTableProps {
   onSort: (col: string) => void;
   activeSortColumn: string;
   status:
-  | "ALL"
-  | "CUSTOMIZED"
-  | "PROCEEDING"
-  | "FINISHED"
-  | "CANCELLED"
-  | "NOT RESPONDING"
-  | string;
+    | "ALL"
+    | "CUSTOMIZED"
+    | "PROCEEDING"
+    | "FINISHED"
+    | "CANCELLED"
+    | "NOT RESPONDING"
+    | string;
 }
 
 export default function FulfillmentsTable({
@@ -160,9 +160,7 @@ export default function FulfillmentsTable({
                 ) > -1
               ) {
                 onSelectedOrdersChange(
-                  selectedOrders?.filter(
-                    (i) => i.DETAIL_ID !== order.DETAIL_ID
-                  )
+                  selectedOrders?.filter((i) => i.DETAIL_ID !== order.DETAIL_ID)
                 );
               } else {
                 onSelectedOrdersChange([...selectedOrders, order]);
@@ -254,9 +252,9 @@ export default function FulfillmentsTable({
           className="cursor-pointer"
         >
           {copyMode ||
-            order.IS_LINK_PACKAGE ||
-            order.IS_FORENLINK ||
-            order.IS_COMMUNITY_MENTIONS ? (
+          order.IS_LINK_PACKAGE ||
+          order.IS_FORENLINK ||
+          order.IS_COMMUNITY_MENTIONS ? (
             <span className="whitespace-nowrap">
               {order?.PRODUCT ?? order?.PACKAGE}{" "}
             </span>
@@ -501,7 +499,7 @@ export default function FulfillmentsTable({
                 <button
                   disabled={!!order?.PR_PRODUCT_ID}
                   onClick={() => onAction("DETAILS", order)}
-                  className="w-full h-[40px] text-16 rounded-lg font-semibold flex justify-center items-center bg-[#C34B4B] text-white!"
+                  className="w-full h-[40px] px-2 text-16 rounded-lg font-semibold flex justify-center items-center bg-[#C34B4B] text-white!"
                 >
                   <ExclamationTriangleIcon className="h-[18px] w-[18px] mr-1.5" />
                   Customized!

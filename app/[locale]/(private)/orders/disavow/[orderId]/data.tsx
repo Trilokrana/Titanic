@@ -322,9 +322,9 @@ export default function OrderDetailsPage() {
       <div>
         {!loading && !!order.ID && (
           <CustomizeDisavowOrderModal
-            show={customizeModalVisible}
+            open={customizeModalVisible}
             order={order}
-            onClose={toggleCustomizeOrderModal}
+            onCancel={toggleCustomizeOrderModal}
             onCustomizeComplete={handleCustomizeOrderComplete}
           />
         )}

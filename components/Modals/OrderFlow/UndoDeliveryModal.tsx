@@ -2,7 +2,7 @@ import { IFulfillment } from "@/types/order";
 import Axios from "@/utils/axios";
 import { message } from "antd";
 import { cn } from "@/utils/cn";
-import { ModalProps } from "flowbite-react";
+import { ModalProps } from "antd";;
 import { useEffect, useState } from "react";
 import FormButton from "../../Customized/FormButton";
 import PopupModal from "../Others/PopupModal";
@@ -54,7 +54,7 @@ export default function UndoDeliveryModal({
 
     setSubmitting(false);
     // @ts-ignore
-    props?.onClose();
+    props?.onCancel();
     onDone({ ...order, STATUS: "PROCEEDING" });
   };
 
@@ -66,8 +66,8 @@ export default function UndoDeliveryModal({
 
   return (
     <PopupModal
-      open={props?.show}
-      onClose={props.onClose}
+      open={props?.open}
+      onCancel={props.onCancel}
       className="max-w-[400px!important]"
       noDivider
       header={<div className={cn("text-18 font-semibold ")}>Undo Delivery</div>}
@@ -80,7 +80,7 @@ export default function UndoDeliveryModal({
       <div className="mt-8 grid grid-cols-2 gap-4">
         <button
           type="button"
-          onClick={props.onClose}
+          onClick={props.onCancel}
           className="h-[45px] text-16 w-full font-semibold rounded-lg flex justify-center items-center bg-white text-gray-700 border border-[#D0D5DD] shadow-[0_1px_2px_rgba(16,24,40,0.05)]"
         >
           Close

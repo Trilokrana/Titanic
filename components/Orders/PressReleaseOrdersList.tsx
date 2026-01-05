@@ -170,9 +170,9 @@ export default function PressReleaseOrdersList({
   return (
     <div>
       <PressReleaseOrderDetailsModal
-        show={orderDetailsModalVisible}
+        open={orderDetailsModalVisible}
         order={selectedOrder}
-        onClose={toggle(setOrderDetailsModalVisible)}
+        onCancel={toggle(setOrderDetailsModalVisible)}
       />
       {selectedOrder?.ID && (
         <DeliverPressReleaseModal
@@ -185,8 +185,8 @@ export default function PressReleaseOrdersList({
       <PressReleaseApproveContentModal
         order={selectedOrder}
         onDone={updateOrder}
-        show={contentApprovalModalVisible}
-        onClose={toggle(setContentApprovalModalVisible)}
+        open={contentApprovalModalVisible}
+        onCancel={toggle(setContentApprovalModalVisible)}
       />
 
       <div className="pt-3">

@@ -911,9 +911,9 @@ export default function OrderDetailsPage() {
         ) : order.IS_COMMUNITY_MENTIONS ? (
           <CommunityMentionsOrderCustomizeModal
             // show={true}
-            show={customizeModalVisible}
+            open={customizeModalVisible}
             order={order}
-            onClose={toggleCustomizeOrderModal}
+            onCancel={toggleCustomizeOrderModal}
             onCustomizeComplete={handleCustomizeOrderComplete}
           />
         ) : (
