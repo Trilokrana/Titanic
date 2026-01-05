@@ -159,7 +159,7 @@ export default function AdminPublisherPackageDetailsPage() {
           </div>
           <Button
             icon={<ArrowLeftCircleIcon className="w-4 h-4 stroke-gray-500" />}
-            onClick={() => router.push("/admin/publishers")}
+            onClick={() => router.push("/admin/publisher-packages")}
           >
             Back
           </Button>
@@ -375,7 +375,7 @@ export default function AdminPublisherPackageDetailsPage() {
                     )}
                     AMOUNT={Number(packageDetails?.AMOUNT ?? 0)}
                     QUANTITY={Number(packageDetails?.QUANTITY ?? 0)}
-                    TYPE={packageDetails?.TYPE === 2 ? "amount" : "quantity"}
+                    TYPE={packageDetails?.TYPE as any}
                   />
                 </Show>
               </div>
