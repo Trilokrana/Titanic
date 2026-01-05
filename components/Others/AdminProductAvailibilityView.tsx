@@ -10,7 +10,7 @@ import {
 import Pagination from "../Customized/Pagination";
 import Axios from "@/utils/axios";
 import { Empty, Popover, Tooltip, message, Popconfirm } from "antd";
-import { Spinner } from "flowbite-react";
+import Spinner from "@/components/Customized/Spinner";
 import CustomTooltip from "../Customized/Tooltip";
 import { formatNumber } from "@/utils/functions";
 import moment from "moment";
@@ -220,7 +220,8 @@ const AdminProductAvailibilityView: React.FC<Props> = ({
                               }
                             >
                               <div className="max-w-[150px] truncate text-ellipsis text-xs">
-                                {publisher.CONTACT_NAMES?.join(", ") ?? " -"}{" "}
+                                {publisher.CONTACT_NAMES?.join(", ") ??
+                                  " -"}{" "}
                               </div>
                             </Tooltip>
                           </div>

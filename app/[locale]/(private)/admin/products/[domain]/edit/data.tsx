@@ -9,7 +9,7 @@ import Axios from "@/utils/axios";
 import { ArrowTopRightOnSquareIcon } from "@heroicons/react/24/outline";
 import { Button, message } from "antd";
 import clsx from "clsx";
-import { Spinner } from "flowbite-react";
+import Spinner from "@/components/Customized/Spinner";
 import { Link } from "@/i18n/routing";
 import { useParams, useSearchParams } from "next/navigation";
 import React, { useEffect, useState } from "react";

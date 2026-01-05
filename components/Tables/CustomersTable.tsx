@@ -13,21 +13,14 @@ import {
   ExclamationTriangleIcon,
   PencilSquareIcon,
 } from "@heroicons/react/24/outline";
-import { Table } from "flowbite-react";
 import moment from "moment";
 import { Link, useRouter } from "@/i18n/routing";
-import {
-  HeadCell,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableRow,
-} from "../Customized/Table";
 import { useShared } from "@/context/SharedContext";
 import Button from "../Customized/Button";
 import { Empty, Popover } from "antd";
 import { CheckCircleFilled, CloseCircleOutlined } from "@ant-design/icons";
 import Show from "../Others/Show";
+import { Table } from "@/components/Customized/Table";
 
 const format = (amount: number) => {
   let str = amount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
@@ -322,36 +315,6 @@ const AdAgencyCols: CustomerTableColumn[] = [
     key: "UTM_SOURCE",
     width: "500px",
   },
-  // {
-  //   name: "UTM MEDIUM",
-  //   key: "UTM_MEDIUM",
-  //   width: "500px",
-  // },
-  // {
-  //   name: "UTM CAMPAIGN",
-  //   key: "UTM_CAMPAIGN",
-  //   width: "500px",
-  // },
-  // {
-  //   name: "UTM TERM",
-  //   key: "UTM_TERM",
-  //   width: "500px",
-  // },
-  // {
-  //   name: "UTM CONTENT",
-  //   key: "UTM_CONTENT",
-  //   width: "500px",
-  // },
-  // {
-  //   name: "REG SOURCE",
-  //   key: "SOURCE",
-  //   width: "500px",
-  // },
-  // {
-  //   name: "UTM",
-  //   key: "UTM",
-  //   width: "500px",
-  // },
   {
     name: "SOURCE",
     key: "SOURCE",
@@ -400,7 +363,6 @@ const MarketingColumns: CustomerTableColumn[] = [
     key: "UTM_CONTENT",
     width: "500px",
   },
-
   {
     name: "REG SOURCE",
     key: "SOURCE",
@@ -454,52 +416,48 @@ const UtmPopup = ({ customer }: { customer: ICustomer }) => {
     UTM_TERM: customer.UTM_TERM,
     UTM_CONTENT: customer.UTM_CONTENT,
   };
+
   const areAllValuesEmpty = () => {
     if (utmData) {
       const values = Object.values(utmData);
-      return values.every((val: any) => val === null || val.trim() === "");
+      return values.every((val: any) => val === null || val?.trim() === "");
     }
     return true;
   };
+
   return (
-    <>
-      <div className="text-14 mt-4 mb-4 space-y-4">
-        {areAllValuesEmpty() ? (
-          <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} />
-        ) : (
-          <>
-            <div>
-              <div className="text-xs font-medium text-gray-500">
-                UTM Source:
-              </div>
-              <div> {utmData?.UTM_SOURCE}</div>
+    <div className="text-14 mt-4 mb-4 space-y-4">
+      {areAllValuesEmpty() ? (
+        <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} />
+      ) : (
+        <>
+          <div>
+            <div className="text-xs font-medium text-gray-500">UTM Source:</div>
+            <div>{utmData?.UTM_SOURCE}</div>
+          </div>
+          <div>
+            <div className="text-xs font-medium text-gray-500">UTM Medium:</div>
+            <div>{utmData?.UTM_MEDIUM}</div>
+          </div>
+          <div>
+            <div className="text-xs font-medium text-gray-500">
+              UTM Campaign:
             </div>
-            <div>
-              <div className="text-xs font-medium text-gray-500">
-                UTM Medium:
-              </div>
-              <div> {utmData?.UTM_MEDIUM}</div>
+            <div>{utmData?.UTM_CAMPAIGN}</div>
+          </div>
+          <div>
+            <div className="text-xs font-medium text-gray-500">UTM Term:</div>
+            <div>{utmData?.UTM_TERM}</div>
+          </div>
+          <div>
+            <div className="text-xs font-medium text-gray-500">
+              UTM Content:
             </div>
-            <div>
-              <div className="text-xs font-medium text-gray-500">
-                UTM Campaign:
-              </div>
-              <div> {utmData?.UTM_CAMPAIGN}</div>
-            </div>
-            <div>
-              <div className="text-xs font-medium text-gray-500">UTM Term:</div>
-              <div> {utmData?.UTM_TERM}</div>
-            </div>
-            <div>
-              <div className="text-xs font-medium text-gray-500">
-                UTM Content:
-              </div>
-              <div> {utmData?.UTM_CONTENT}</div>
-            </div>
-          </>
-        )}
-      </div>
-    </>
+            <div>{utmData?.UTM_CONTENT}</div>
+          </div>
+        </>
+      )}
+    </div>
   );
 };
 
@@ -522,11 +480,7 @@ export default function CustomersTable({
   const { user, internalUser } = useShared();
   let filteredColumns: CustomerTableColumn[] = [];
 
-  if (
-    internalUser?.PERMISSIONS?.includes("CUSTOMERS-ALL-view")
-    // internalUser?.PERMISSIONS?.includes("CUSTOMERS-ALL-view_MINI") &&
-    // !internalUser?.PERMISSIONS?.includes("CUSTOMERS-ALL-view")
-  ) {
+  if (internalUser?.PERMISSIONS?.includes("CUSTOMERS-ALL-view")) {
     filteredColumns = [...AdAgencyCols];
   } else if (
     user?.isMarketingAdmin ||
@@ -541,432 +495,400 @@ export default function CustomersTable({
     displayColumns?.includes(item?.key)
   );
 
-  const handleSortClick = (col: string, allowSort: boolean) => () => {
+  const handleSortClick = (col: string, allowSort: boolean) => {
     if (!allowSort) return;
     onSort(col);
   };
 
-  return (
-    <>
-      <div className="px-[15px] overflow-x-auto overflow-y-hidden">
-        <Table>
-          <colgroup>
-            {filteredColumns.map((col, index) => (
-              <col key={index} style={{ width: col.width ?? "auto" }} />
-            ))}
-          </colgroup>
+  // Create table columns based on filteredColumns
+  const tableColumns = filteredColumns.map((col) => {
+    const column: any = {
+      title: (
+        <button
+          className="flex items-center whitespace-nowrap"
+          onClick={() =>
+            col?.allow_sort && handleSortClick(col.key ?? col.name, true)
+          }
+        >
+          <span className={!!col.key ? "" : "sr-only"}>{col.name}</span>
+          {col?.allow_sort && (
+            <div>
+              <ChevronUpDownIcon className="h-3 w-4 ml-1" />
+            </div>
+          )}
+        </button>
+      ),
+      key: col.key ?? col.name,
+      width: col.width ?? "auto",
+      onHeaderCell: () => ({
+        onClick: () =>
+          col?.allow_sort && handleSortClick(col.key ?? col.name, true),
+        className: `rounded-none cursor-pointer whitespace-nowrap ${activeSortColumn === (col.key ?? col.name)
+            ? "bg-secondary"
+            : "bg-white"
+          }`,
+      }),
+    };
 
-          <TableHead className="bg-white divide-y">
-            <TableRow>
-              {filteredColumns.map((col, index) => (
-                <HeadCell
-                  key={index}
-                  onClick={handleSortClick(
-                    col.key ?? col.name,
-                    !!col?.allow_sort
-                  )}
-                  className={`rounded-none cursor-pointer whitespace-nowrap ${
-                    activeSortColumn === col.key ? "bg-secondary" : "bg-white"
-                  }`}
-                >
-                  <button className="flex items-center">
-                    <span className={!!col.key ? "" : "sr-only"}>
-                      {col.name}
-                    </span>
-                    {col?.allow_sort && (
-                      <div>
-                        <ChevronUpDownIcon className="h-3 w-4 ml-1" />
-                      </div>
-                    )}
+    // Add render function based on column key
+    column.render = (_: any, customer: ICustomer) => {
+      const columnKey = col.key ?? col.name;
+
+      // Helper function to check if column should be shown
+      const shouldShowColumn = (key: string) => {
+        if (!displayColumns?.includes(key)) return false;
+
+        // Check permissions for sensitive columns
+        if (
+          [
+            "NAME",
+            "EMAIL",
+            "PHONE",
+            "APPROVED IN",
+            "BALANCE",
+            "LTV",
+            "TOTAL_ORDERS",
+            "LAST_LOGGED_IN",
+            "LAST_CART_ACTIVITY",
+            "LAST_CHECKOUT_SESSION",
+            "CART (C)",
+            "CART (T)",
+            "FPV",
+            "COMPANY_TYPE",
+            "SEO_KNOWLEDGE",
+            "SEO_TOOLS_USED",
+            "INTERESTS",
+            "SOURCES",
+            "OTHER_SOURCE",
+            "LEAD_SCORE",
+            "SOURCE",
+            "REG SOURCE",
+            "VERIFICATION",
+            "STATUS",
+          ].includes(key)
+        ) {
+          return internalUser.PERMISSIONS?.includes("CUSTOMERS-ALL-view");
+        }
+
+        return true;
+      };
+
+      if (!shouldShowColumn(columnKey)) {
+        return null;
+      }
+
+      switch (columnKey) {
+        case "CREATED_AT":
+          return <span>{moment(customer.CREATED_AT).format("DD.MM.YY")}</span>;
+
+        case "ID":
+          return <span className="whitespace-nowrap">{customer.ID}</span>;
+
+        case "NAME":
+          return (
+            <span className="whitespace-nowrap">
+              {customer.FNAME
+                ? `${customer.FNAME + " " + customer.LNAME}`
+                : " - "}
+            </span>
+          );
+
+        case "COMPANY":
+          return <span className="whitespace-nowrap">{customer.COMPANY}</span>;
+
+        case "EMAIL":
+          return <span>{customer.EMAIL}</span>;
+
+        case "PHONE":
+          return (
+            <span className="whitespace-nowrap">{customer.PHONE ?? " - "}</span>
+          );
+
+        case "APPROVED IN":
+          return (
+            <span>
+              {customer.STATUS !== "SIGNED_UP"
+                ? formatDurationBetweenDates(
+                  customer.CREATED_AT,
+                  customer.ACTIVATED_AT
+                )
+                : " - "}
+            </span>
+          );
+
+        case "BUDGET":
+          return (
+            <span className="whitespace-nowrap">
+              {format(Math.ceil(+customer.BUDGET))} €
+            </span>
+          );
+
+        case "BALANCE":
+          return (
+            <span className="whitespace-nowrap">
+              {format(Math.ceil(+customer.BALANCE))} €
+            </span>
+          );
+
+        case "LTV":
+          return (
+            <span className="font-semibold whitespace-nowrap">
+              {format(Math.ceil(+customer.LTV))} €
+            </span>
+          );
+
+        case "TOTAL_ORDERS":
+          return (
+            <span className="font-semibold whitespace-nowrap">
+              {format(Math.ceil(+customer.TOTAL_ORDERS))}
+            </span>
+          );
+
+        case "LAST_LOGGED_IN":
+          return (
+            <span className="whitespace-nowrap">
+              {customer.LAST_LOGGED_IN
+                ? moment(customer.LAST_LOGGED_IN).fromNow()
+                : "N/A"}
+            </span>
+          );
+
+        case "LAST_CART_ACTIVITY":
+          return (
+            <span className="whitespace-nowrap">
+              {customer.CART?.LAST_CART_ACTIVITY
+                ? moment(customer.CART?.LAST_CART_ACTIVITY).fromNow()
+                : "N/A"}
+            </span>
+          );
+
+        case "LAST_CHECKOUT_SESSION":
+          return (
+            <span className="whitespace-nowrap">
+              {customer.LAST_CHECKOUT_SESSION
+                ? moment(customer.LAST_CHECKOUT_SESSION).fromNow()
+                : "N/A"}
+            </span>
+          );
+
+        case "CART (C)":
+          return (
+            <span className="whitespace-nowrap">
+              {customer.CART?.ITEMS_COUNT ?? 0}
+            </span>
+          );
+
+        case "CART (T)":
+          return (
+            <span className="whitespace-nowrap">
+              {customer.CART?.TOTAL ?? 0} €
+            </span>
+          );
+
+        case "FPV":
+          return (
+            <span className="whitespace-nowrap">
+              {customer.FIRST_ORDER_VALUE ?? 0} €
+            </span>
+          );
+
+        case "COMPANY_TYPE":
+          return (
+            <span className="whitespace-nowrap">
+              {customer.COMPANY_TYPE ?? "N/A"}
+            </span>
+          );
+
+        case "NEW_BUDGET":
+          return (
+            <span className="whitespace-nowrap">
+              {customer.NEW_BUDGET ?? "N/A"}
+            </span>
+          );
+
+        case "SEO_KNOWLEDGE":
+          return (
+            <span className="whitespace-nowrap">
+              {customer.SEO_KNOWLEDGE ?? "N/A"}
+            </span>
+          );
+
+        case "SEO_TOOLS_USED":
+          return (
+            <span className="whitespace-nowrap">
+              {customer.SEO_TOOLS_USED ?? "N/A"}
+            </span>
+          );
+
+        case "INTERESTS":
+          return (
+            <span className="whitespace-nowrap">
+              {customer.INTERESTS ? customer.INTERESTS?.join(", ") : "N/A"}
+            </span>
+          );
+
+        case "SOURCES":
+          return (
+            <span className="whitespace-nowrap">
+              {customer.SOURCES ? customer.SOURCES?.join(", ") : "N/A"}
+            </span>
+          );
+
+        case "OTHER_SOURCE":
+          return (
+            <span className="whitespace-nowrap">
+              {customer.OTHER_SOURCE ?? "N/A"}
+            </span>
+          );
+
+        case "LEAD_SCORE":
+          return (
+            <span className="whitespace-nowrap">
+              {customer.LEAD_SCORE ?? "N/A"}
+            </span>
+          );
+
+        case "UTM_SOURCE":
+          return (
+            <span className="whitespace-nowrap">
+              {customer.UTM_SOURCE ?? "-"}
+            </span>
+          );
+
+        case "UTM_MEDIUM":
+          return (
+            <span className="whitespace-nowrap">
+              {customer.UTM_MEDIUM ?? "-"}
+            </span>
+          );
+
+        case "UTM_CAMPAIGN":
+          return (
+            <span className="whitespace-nowrap">
+              {customer.UTM_CAMPAIGN ?? "-"}
+            </span>
+          );
+
+        case "UTM_TERM":
+          return (
+            <span className="whitespace-nowrap">
+              {customer.UTM_TERM ?? "-"}
+            </span>
+          );
+
+        case "UTM_CONTENT":
+          return (
+            <span className="whitespace-nowrap">
+              {customer.UTM_CONTENT ?? "-"}
+            </span>
+          );
+
+        case "UTM":
+          return (
+            <Popover
+              content={<UtmPopup customer={customer} />}
+              title="Urchin Tracking Module"
+            >
+              <Button
+                className="!h-[40px] !w-[40px] bg-secondary"
+                icon={<ChartBarSquareIcon className="h-5" />}
+              />
+            </Popover>
+          );
+
+        case "SOURCE":
+        case "REG SOURCE":
+          return (
+            <span className="whitespace-nowrap">{customer.SOURCE ?? "-"}</span>
+          );
+
+        case "VERIFICATION":
+          return customer.IS_VERIFIED ? (
+            <div className="w-[120px] h-[40px] text-14 rounded-md font-medium flex justify-center items-center bg-secondary text-yellow-500">
+              <CheckCircleFilled className="h-[14px] w-[14px] mr-2" />
+              Verified
+            </div>
+          ) : (
+            <div className="w-[120px] h-[40px] text-14 rounded-md font-medium flex justify-center items-center bg-secondary text-red-700">
+              <CloseCircleOutlined className="h-[14px] w-[14px] mr-2" />
+              Unverified
+            </div>
+          );
+
+        case "STATUS":
+          return (
+            <div className="flex items-center gap-3">
+              {customer.STATUS === "CUSTOMER" ? (
+                <div className="w-[140px] h-[40px] text-14 rounded-md font-semibold flex justify-center items-center bg-[#4BC34B] text-white">
+                  <CheckIcon2 className="h-[14px] w-[14px] mr-2" />
+                  Customer
+                </div>
+              ) : customer.STATUS === "DEACTIVATED" ? (
+                <div className="w-[140px] h-[40px] text-14 rounded-md font-semibold flex justify-center items-center bg-[#C34B4B] text-white">
+                  <ExclamationTriangleIcon className="h-[14px] w-[14px] mr-2" />
+                  Deactivated
+                </div>
+              ) : customer.STATUS === "REGISTERED" ? (
+                <div className="w-[140px] h-[40px] text-14 rounded-md font-semibold flex justify-center items-center bg-[#4C4CC3] text-white">
+                  <HourGlassIcon className="h-[14px] w-[14px] mr-2" />
+                  Registered
+                </div>
+              ) : (
+                <div className="w-[140px] h-[40px] text-14 rounded-md font-semibold flex justify-center items-center bg-[#FBBC05] text-white">
+                  <MaiIcon className="h-[14px] w-[14px] mr-2" />
+                  Signed Up
+                </div>
+              )}
+            </div>
+          );
+
+        case "ACTIONS":
+          return (
+            <div className="flex items-center gap-3">
+              {internalUser?.PERMISSIONS?.includes("CUSTOMERS-ALL-manage") && (
+                <>
+                  <button
+                    onClick={() => onSettings(customer)}
+                    className="hover-white h-[40px] w-[40px] rounded-md flex justify-center items-center text-content text-16 font-medium bg-secondary"
+                  >
+                    <Cog8ToothIcon className="h-[24px] w-[24px]" />
                   </button>
-                </HeadCell>
-              ))}
-            </TableRow>
-          </TableHead>
+                  <button
+                    onClick={() => onEdit(customer)}
+                    className="hover-white h-[40px] w-[40px] rounded-md flex justify-center items-center text-content text-16 font-medium bg-secondary"
+                  >
+                    <PencilSquareIcon className="h-[24px] w-[24px]" />
+                  </button>
+                  <button
+                    onClick={() =>
+                      router.push(`/admin/customers/${customer.ID}`)
+                    }
+                    className="hover-white h-[40px] w-[40px] rounded-md flex justify-center items-center text-content text-16 font-medium bg-secondary"
+                  >
+                    <ArrowRightCirce className="h-[20px] w-[20px]" />
+                  </button>
+                </>
+              )}
+            </div>
+          );
 
-          <TableBody>
-            {customers.map((customer, index) => (
-              <TableRow key={index}>
-                <Show IF={displayColumns?.includes("CREATED_AT")}>
-                  <TableCell>
-                    {moment(customer.CREATED_AT).format("DD.MM.YY")}
-                  </TableCell>
-                </Show>
-                <Show IF={displayColumns?.includes("ID")}>
-                  <TableCell>
-                    <span className="whitespace-nowrap">{customer.ID}</span>
-                  </TableCell>
-                </Show>
-                <Show
-                  IF={
-                    displayColumns?.includes("NAME") &&
-                    internalUser.PERMISSIONS?.includes("CUSTOMERS-ALL-view")
-                  }
-                >
-                  <TableCell>
-                    <span className="whitespace-nowrap">
-                      {customer.FNAME
-                        ? `${customer.FNAME + " " + customer.LNAME}`
-                        : " - "}
-                    </span>
-                  </TableCell>
-                </Show>
-                <Show IF={displayColumns?.includes("COMPANY")}>
-                  <TableCell className="whitespace-nowrap">
-                    {customer.COMPANY}
-                  </TableCell>
-                </Show>
-                <Show
-                  IF={
-                    displayColumns?.includes("EMAIL") &&
-                    internalUser.PERMISSIONS?.includes("CUSTOMERS-ALL-view")
-                  }
-                >
-                  <TableCell>{customer.EMAIL}</TableCell>
-                </Show>
-                <Show
-                  IF={
-                    displayColumns?.includes("PHONE") &&
-                    internalUser.PERMISSIONS?.includes("CUSTOMERS-ALL-view")
-                  }
-                >
-                  <TableCell>
-                    <span className="whitespace-nowrap">
-                      {customer.PHONE ?? " - "}
-                    </span>
-                  </TableCell>
-                </Show>
-                <Show
-                  IF={
-                    displayColumns?.includes("APPROVED IN") &&
-                    internalUser.PERMISSIONS?.includes("CUSTOMERS-ALL-view")
-                  }
-                >
-                  <TableCell>
-                    {customer.STATUS !== "SIGNED_UP"
-                      ? formatDurationBetweenDates(
-                          customer.CREATED_AT,
-                          customer.ACTIVATED_AT
-                        )
-                      : " - "}
-                  </TableCell>
-                </Show>
-                <Show IF={displayColumns?.includes("BUDGET")}>
-                  <TableCell>
-                    <span className="whitespace-nowrap">
-                      {format(Math.ceil(+customer.BUDGET))} €
-                    </span>
-                  </TableCell>
-                </Show>
-                <Show
-                  IF={
-                    displayColumns?.includes("BALANCE") &&
-                    internalUser.PERMISSIONS?.includes("CUSTOMERS-ALL-view")
-                  }
-                >
-                  <TableCell>
-                    <span className="whitespace-nowrap">
-                      {format(Math.ceil(+customer.BALANCE))} €
-                    </span>
-                  </TableCell>
-                </Show>
-                <Show
-                  IF={internalUser.PERMISSIONS?.includes("CUSTOMERS-ALL-view")}
-                >
-                  <>
-                    <Show IF={displayColumns?.includes("LTV")}>
-                      <TableCell>
-                        <span className="font-semibold whitespace-nowrap">
-                          {format(Math.ceil(+customer.LTV))} €
-                        </span>
-                      </TableCell>
-                    </Show>
-                    <Show IF={displayColumns?.includes("TOTAL_ORDERS")}>
-                      <TableCell>
-                        <span className="font-semibold whitespace-nowrap">
-                          {format(Math.ceil(+customer.TOTAL_ORDERS))}
-                        </span>
-                      </TableCell>
-                    </Show>
-                    <Show IF={displayColumns?.includes("LAST_LOGGED_IN")}>
-                      <TableCell>
-                        <span className="whitespace-nowrap">
-                          {customer.LAST_LOGGED_IN
-                            ? moment(customer.LAST_LOGGED_IN).fromNow()
-                            : "N/A"}
-                        </span>
-                      </TableCell>
-                    </Show>
-                    <Show IF={displayColumns?.includes("LAST_CART_ACTIVITY")}>
-                      <TableCell>
-                        <span className="whitespace-nowrap">
-                          {customer.CART?.LAST_CART_ACTIVITY
-                            ? moment(
-                                customer.CART?.LAST_CART_ACTIVITY
-                              ).fromNow()
-                            : "N/A"}
-                        </span>
-                      </TableCell>
-                    </Show>
-                    <Show
-                      IF={displayColumns?.includes("LAST_CHECKOUT_SESSION")}
-                    >
-                      <TableCell>
-                        <span className="whitespace-nowrap">
-                          {customer.LAST_CHECKOUT_SESSION
-                            ? moment(customer.LAST_CHECKOUT_SESSION).fromNow()
-                            : "N/A"}
-                        </span>
-                      </TableCell>
-                    </Show>
-                    <Show IF={displayColumns?.includes("CART (C)")}>
-                      <TableCell>
-                        <span className="whitespace-nowrap">
-                          {customer.CART?.ITEMS_COUNT ?? 0}
-                        </span>
-                      </TableCell>
-                    </Show>
-                    <Show IF={displayColumns?.includes("CART (T)")}>
-                      <TableCell>
-                        <span className="whitespace-nowrap">
-                          {customer.CART?.TOTAL ?? 0} €
-                        </span>
-                      </TableCell>
-                    </Show>
-                    <Show IF={displayColumns?.includes("FPV")}>
-                      <TableCell>
-                        <span className="whitespace-nowrap">
-                          {customer.FIRST_ORDER_VALUE ?? 0} €
-                        </span>
-                      </TableCell>
-                    </Show>
-                    <Show IF={displayColumns?.includes("COMPANY_TYPE")}>
-                      <TableCell>
-                        <span className="whitespace-nowrap">
-                          {customer.COMPANY_TYPE ?? "N/A"}
-                        </span>
-                      </TableCell>
-                    </Show>
-                  </>
-                </Show>
-                <Show IF={displayColumns?.includes("NEW_BUDGET")}>
-                  <TableCell>
-                    <span className="whitespace-nowrap">
-                      {customer.NEW_BUDGET ?? "N/A"}
-                    </span>
-                  </TableCell>
-                </Show>
+        default:
+          return <span>-</span>;
+      }
+    };
 
-                <Show
-                  IF={internalUser.PERMISSIONS?.includes("CUSTOMERS-ALL-view")}
-                >
-                  <>
-                    <Show IF={displayColumns?.includes("SEO_KNOWLEDGE")}>
-                      <TableCell>
-                        <span className="whitespace-nowrap">
-                          {customer.SEO_KNOWLEDGE ?? "N/A"}
-                        </span>
-                      </TableCell>
-                    </Show>
-                    <Show IF={displayColumns?.includes("SEO_TOOLS_USED")}>
-                      <TableCell>
-                        <span className="whitespace-nowrap">
-                          {customer.SEO_TOOLS_USED ?? "N/A"}
-                        </span>
-                      </TableCell>
-                    </Show>
-                    <Show IF={displayColumns?.includes("INTERESTS")}>
-                      <TableCell>
-                        <span className="whitespace-nowrap">
-                          {customer.INTERESTS
-                            ? customer.INTERESTS?.join(", ")
-                            : "N/A"}
-                        </span>
-                      </TableCell>
-                    </Show>
-                    <Show IF={displayColumns?.includes("SOURCES")}>
-                      <TableCell>
-                        <span className="whitespace-nowrap">
-                          {customer.SOURCES
-                            ? customer.SOURCES?.join(", ")
-                            : "N/A"}
-                        </span>
-                      </TableCell>
-                    </Show>
-                    <Show IF={displayColumns?.includes("OTHER_SOURCE")}>
-                      <TableCell>
-                        <span className="whitespace-nowrap">
-                          {customer.OTHER_SOURCE ?? "N/A"}
-                        </span>
-                      </TableCell>
-                    </Show>
-                    <Show IF={displayColumns?.includes("LEAD_SCORE")}>
-                      <TableCell>
-                        <span className="whitespace-nowrap">
-                          {customer.LEAD_SCORE ?? "N/A"}
-                        </span>
-                      </TableCell>
-                    </Show>
-                  </>
-                </Show>
+    return column;
+  });
 
-                {/* For marketing users display the UTM params directly as columns */}
-                {user?.isMarketingAdmin ||
-                !internalUser?.PERMISSIONS?.includes("CUSTOMERS-ALL-manage") ? (
-                  <>
-                    <Show IF={displayColumns?.includes("UTM_SOURCE")}>
-                      <TableCell>
-                        <span className="whitespace-nowrap">
-                          {customer.UTM_SOURCE ?? "-"}
-                        </span>
-                      </TableCell>
-                    </Show>
-                    <Show IF={displayColumns?.includes("UTM_MEDIUM")}>
-                      <TableCell>
-                        <span className="whitespace-nowrap">
-                          {customer.UTM_MEDIUM ?? "-"}
-                        </span>
-                      </TableCell>
-                    </Show>
-                    <Show IF={displayColumns?.includes("UTM_CAMPAIGN")}>
-                      <TableCell>
-                        <span className="whitespace-nowrap">
-                          {customer.UTM_CAMPAIGN ?? "-"}
-                        </span>
-                      </TableCell>
-                    </Show>
-                    <Show IF={displayColumns?.includes("UTM_TERM")}>
-                      <TableCell>
-                        <span className="whitespace-nowrap">
-                          {customer.UTM_TERM ?? "-"}
-                        </span>
-                      </TableCell>
-                    </Show>
-                    <Show IF={displayColumns?.includes("UTM_CONTENT")}>
-                      <TableCell>
-                        <span className="whitespace-nowrap">
-                          {customer.UTM_CONTENT ?? "-"}
-                        </span>
-                      </TableCell>
-                    </Show>
-                  </>
-                ) : (
-                  <Show IF={displayColumns?.includes("UTM")}>
-                    <TableCell>
-                      <Popover
-                        content={<UtmPopup customer={customer} />}
-                        title="Urchin Tracking Module"
-                      >
-                        <Button
-                          className="!h-[40px] !w-[40px] bg-secondary"
-                          icon={<ChartBarSquareIcon className="h-5" />}
-                        />
-                      </Popover>
-                    </TableCell>
-                  </Show>
-                )}
-                <Show
-                  IF={
-                    (displayColumns?.includes("SOURCE") ||
-                      displayColumns?.includes("REG SOURCE")) &&
-                    internalUser.PERMISSIONS?.includes("CUSTOMERS-ALL-view")
-                  }
-                >
-                  <TableCell>
-                    <span className="whitespace-nowrap">
-                      {customer.SOURCE ?? "-"}
-                    </span>
-                  </TableCell>
-                </Show>
-                <Show
-                  IF={
-                    displayColumns?.includes("VERIFICATION") &&
-                    internalUser.PERMISSIONS?.includes("CUSTOMERS-ALL-view")
-                  }
-                >
-                  <TableCell>
-                    {customer.IS_VERIFIED ? (
-                      <div className="w-[120px] h-[40px] text-14 rounded-md font-medium flex justify-center items-center bg-secondary text-yellow-500">
-                        <CheckCircleFilled className="h-[14px] w-[14px] mr-2" />
-                        Verified
-                      </div>
-                    ) : (
-                      <div className="w-[120px] h-[40px] text-14 rounded-md font-medium flex justify-center items-center bg-secondary text-red-700">
-                        <CloseCircleOutlined className="h-[14px] w-[14px] mr-2" />
-                        Unverified
-                      </div>
-                    )}
-                  </TableCell>
-                </Show>
-                <Show
-                  IF={
-                    displayColumns?.includes("STATUS") &&
-                    internalUser.PERMISSIONS?.includes("CUSTOMERS-ALL-view")
-                  }
-                >
-                  <TableCell>
-                    <div className="flex items-center gap-3">
-                      {customer.STATUS === "CUSTOMER" ? (
-                        <div className="w-[140px] h-[40px] text-14 rounded-md font-semibold flex justify-center items-center bg-[#4BC34B] text-white">
-                          <CheckIcon2 className="h-[14px] w-[14px] mr-2" />
-                          Customer
-                        </div>
-                      ) : customer.STATUS === "DEACTIVATED" ? (
-                        <div className="w-[140px] h-[40px] text-14 rounded-md font-semibold flex justify-center items-center bg-[#C34B4B] text-white">
-                          <ExclamationTriangleIcon className="h-[14px] w-[14px] mr-2" />
-                          Deactivated
-                        </div>
-                      ) : customer.STATUS === "REGISTERED" ? (
-                        <div className="w-[140px] h-[40px] text-14 rounded-md font-semibold flex justify-center items-center bg-[#4C4CC3] text-white">
-                          <HourGlassIcon className="h-[14px] w-[14px] mr-2" />
-                          Registered
-                        </div>
-                      ) : (
-                        <div className="w-[140px] h-[40px] text-14 rounded-md font-semibold flex justify-center items-center bg-[#FBBC05] text-white">
-                          <MaiIcon className="h-[14px] w-[14px] mr-2" />
-                          Signed Up
-                        </div>
-                      )}
-                    </div>
-                  </TableCell>
-                </Show>
-                <Show IF={displayColumns?.includes("ACTIONS")}>
-                  <TableCell>
-                    <div className="flex items-center gap-3">
-                      {internalUser?.PERMISSIONS?.includes(
-                        "CUSTOMERS-ALL-manage"
-                      ) && (
-                        <>
-                          <button
-                            onClick={() => onSettings(customer)}
-                            className="hover-white h-[40px] w-[40px] rounded-md flex justify-center items-center text-content text-16 font-medium bg-secondary"
-                          >
-                            <Cog8ToothIcon className="h-[24px] w-[24px]" />
-                          </button>
-                          <button
-                            onClick={() => onEdit(customer)}
-                            className="hover-white h-[40px] w-[40px] rounded-md flex justify-center items-center text-content text-16 font-medium bg-secondary"
-                          >
-                            <PencilSquareIcon className="h-[24px] w-[24px]" />
-                          </button>
-                          <button
-                            onClick={() =>
-                              router.push(`/admin/customers/${customer.ID}`)
-                            }
-                            className="hover-white h-[40px] w-[40px] rounded-md flex justify-center items-center text-content text-16 font-medium bg-secondary"
-                          >
-                            <ArrowRightCirce className="h-[20px] w-[20px]" />
-                          </button>
-                        </>
-                      )}
-                    </div>
-                  </TableCell>
-                </Show>
-              </TableRow>
-            ))}
-          </TableBody>
-        </Table>
-      </div>
-    </>
+  return (
+    <div className="px-[15px]">
+      <Table<ICustomer>
+        columns={tableColumns}
+        data={customers}
+        rowKey="ID"
+        loading={false}
+        scrollX={true}
+      />
+    </div>
   );
 }

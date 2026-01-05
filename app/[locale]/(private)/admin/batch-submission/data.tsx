@@ -1,6 +1,6 @@
 "use client";
 
-import { Spinner } from "flowbite-react";
+import Spinner from "@/components/Customized/Spinner";
 import React, { useEffect, useState } from "react";
 import Pagination from "@/components/Customized/Pagination";
 import { CheckPlainIcon } from "@/components/Icons";

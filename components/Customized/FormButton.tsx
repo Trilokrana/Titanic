@@ -1,6 +1,5 @@
 import { cn } from "@/utils/cn";
-import { Spinner } from "flowbite-react";
-import React from "react";
+import Spinner from "@/components/Customized/Spinner";import React from "react";
 
 interface FormButtonProps extends React.DetailedHTMLProps<
   React.ButtonHTMLAttributes<HTMLButtonElement>,

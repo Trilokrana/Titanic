@@ -1,4 +1,4 @@
-import { Spinner } from "flowbite-react";
+import Spinner from "@/components/Customized/Spinner";
 import { useEffect, useState } from "react";
 
 import { IWithdrawal } from "@/types/withdrawal";

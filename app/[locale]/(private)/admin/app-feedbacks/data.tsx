@@ -1,6 +1,6 @@
 "use client";
 
-import { Spinner } from "flowbite-react";
+import Spinner from "@/components/Customized/Spinner";
 import { Fragment, useEffect, useState } from "react";
 import Pagination from "@/components/Customized/Pagination";
 import Axios from "@/utils/axios";

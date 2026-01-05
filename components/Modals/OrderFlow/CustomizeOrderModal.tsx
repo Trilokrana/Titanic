@@ -12,7 +12,7 @@ import { IOrderDetails } from "@/types/order";
 import Axios from "@/utils/axios";
 import supabase from "@/utils/supabase";
 import { cn } from "@/utils/cn";
-import { Checkbox } from "flowbite-react";
+import { Checkbox } from "antd";
 import { ErrorMessage, Field, Form, Formik } from "formik";
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";

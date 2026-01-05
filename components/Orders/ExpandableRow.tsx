@@ -9,10 +9,9 @@ import {
 } from "@/components/Icons";
 import { IOrder } from "@/types/order";
 import { formatNumber, truncate } from "@/utils/functions";
-import { message, Tooltip as AntTooltip } from "antd";
+import { Tooltip as AntTooltip } from "antd";
 import clsx from "clsx";
 import copy from "copy-to-clipboard";
-import { Table, Tooltip } from "flowbite-react";
 import moment from "moment";
 import { useTranslations, useLocale } from "next-intl";
 import { Link } from "@/i18n/routing";
@@ -72,18 +71,14 @@ export default function ExpandableRow({
         <div className="h-[40px] bg-white rounded-lg w-full flex items-strecth">
           <div className="px-3 w-[140px] border-r-3 border-secondary flex justify-between items-center">
             <div className="text-14 font-semibold">{t("Target link")}</div>
-            <Tooltip
-              content={t("Which URL do you want your backlink to link to?")}
-              placement="top-start"
-              theme={{
-                base: "absolute inline-block z-10 rounded-lg py-2 px-3 text-14 font-semibold shadow-s bg-[rgba(26,39,66,0.80)]",
-                arrow: {
-                  base: "absolute z-10 h-2 w-2 tooltip-arrow",
-                },
-              }}
+            <AntTooltip
+              title={t("Which URL do you want your backlink to link to?")}
+              placement="topLeft"
             >
-              <InfoCircleIcon />
-            </Tooltip>
+              <span className="cursor-pointer">
+                <InfoCircleIcon />
+              </span>
+            </AntTooltip>
           </div>
           <div className="px-3 flex flex-1 items-center justify-between">
             <div className="font-normal">
@@ -95,21 +90,18 @@ export default function ExpandableRow({
             </button>
           </div>
         </div>
+
         <div className="h-[40px] bg-white rounded-lg w-full flex items-strecth">
           <div className="px-3 w-[140px] border-r-3 border-secondary flex justify-between items-center">
             <div className="text-14 font-semibold">{t("Anchor text")}</div>
-            <Tooltip
-              content={t("What should the linked keyword be?")}
-              placement="top-start"
-              theme={{
-                base: "absolute inline-block z-10 rounded-lg py-2 px-3 text-14 font-semibold shadow-s bg-[rgba(26,39,66,0.80)]",
-                arrow: {
-                  base: "absolute z-10 h-2 w-2 tooltip-arrow",
-                },
-              }}
+            <AntTooltip
+              title={t("What should the linked keyword be?")}
+              placement="topLeft"
             >
-              <InfoCircleIcon />
-            </Tooltip>
+              <span className="cursor-pointer">
+                <InfoCircleIcon />
+              </span>
+            </AntTooltip>
           </div>
           <div className="px-3 flex flex-1 items-center justify-between">
             <div className="font-normal">
@@ -121,23 +113,20 @@ export default function ExpandableRow({
             </button>
           </div>
         </div>
+
         <div className="h-[40px] bg-white rounded-lg w-full flex items-strecth">
           <div className="px-3 w-[140px] border-r-3 border-secondary flex justify-between items-center">
             <div className="text-14 font-semibold">{t("Headline")}</div>
-            <Tooltip
-              content={t(
+            <AntTooltip
+              title={t(
                 "Name a topic for the text in which your link will be placed"
               )}
-              placement="top-start"
-              theme={{
-                base: "absolute inline-block z-10 rounded-lg py-2 px-3 text-14 font-semibold shadow-s bg-[rgba(26,39,66,0.80)]",
-                arrow: {
-                  base: "absolute z-10 h-2 w-2 tooltip-arrow",
-                },
-              }}
+              placement="topLeft"
             >
-              <InfoCircleIcon />
-            </Tooltip>
+              <span className="cursor-pointer">
+                <InfoCircleIcon />
+              </span>
+            </AntTooltip>
           </div>
           <div className="px-3 flex flex-1 items-center justify-between">
             <div className="font-normal">
@@ -152,20 +141,16 @@ export default function ExpandableRow({
         <div className="h-[40px] bg-white rounded-lg w-full flex items-strecth">
           <div className="px-3 w-[150px] border-r-3 border-secondary flex justify-between items-center">
             <div className="text-14 font-semibold">{t("Comments")}</div>
-            <Tooltip
-              content={t(
+            <AntTooltip
+              title={t(
                 "Name a topic for the text in which your link will be placed"
               )}
-              placement="top-start"
-              theme={{
-                base: "absolute inline-block z-10 rounded-lg py-2 px-3 text-14 font-semibold shadow-s bg-[rgba(26,39,66,0.80)]",
-                arrow: {
-                  base: "absolute z-10 h-2 w-2 tooltip-arrow",
-                },
-              }}
+              placement="topLeft"
             >
-              <InfoCircleIcon />
-            </Tooltip>
+              <span className="cursor-pointer">
+                <InfoCircleIcon />
+              </span>
+            </AntTooltip>
           </div>
           <div className="px-3 flex flex-1 items-center justify-between">
             <div className="font-normal">
@@ -189,18 +174,14 @@ export default function ExpandableRow({
         <div className="h-[40px] bg-white rounded-lg w-full flex items-strecth">
           <div className="px-3 w-[140px] border-r-3 border-secondary flex justify-between items-center">
             <div className="text-14 font-semibold">{t("Backlink")}</div>
-            <Tooltip
-              content={t("Here you can find the booked backlink")}
-              placement="top-start"
-              theme={{
-                base: "absolute inline-block z-10 rounded-lg py-2 px-3 text-14 font-semibold shadow-s bg-[rgba(26,39,66,0.80)]",
-                arrow: {
-                  base: "absolute z-10 h-2 w-2 tooltip-arrow",
-                },
-              }}
+            <AntTooltip
+              title={t("Here you can find the booked backlink")}
+              placement="topLeft"
             >
-              <InfoCircleIcon />
-            </Tooltip>
+              <span className="cursor-pointer">
+                <InfoCircleIcon />
+              </span>
+            </AntTooltip>
           </div>
           <div className="px-3 flex flex-1 items-center justify-between">
             <div className="font-normal flex-1">
@@ -249,8 +230,8 @@ export default function ExpandableRow({
   return (
     <>
       <AdminPrCustomizeModal
-        show={showAdminPrCustomizeModal}
-        onClose={() => setShowAdminPrCustomizeModal(false)}
+        open={showAdminPrCustomizeModal}
+        onCancel={() => setShowAdminPrCustomizeModal(false)}
         order={order}
         onStatusChange={() => onStatusChange()}
       />

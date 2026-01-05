@@ -1,4 +1,4 @@
-import { Spinner } from "flowbite-react";
+import Spinner from "@/components/Customized/Spinner";
 import { useEffect, useState } from "react";
 
 import Pagination from "@/components/Customized/Pagination";
@@ -256,28 +256,28 @@ export default function OrdersList({ orderType, status }: OrdersListProps) {
   return (
     <div>
       <CompleteOrderModal
-        show={orderModalVisible}
+        open={orderModalVisible}
         order={selectedOrder}
-        onClose={toggle(setOrderModalVisible)}
+        onCancel={toggle(setOrderModalVisible)}
         onCustomizeComplete={updateOrder}
       />
       <ProceedOrderModal
         order={selectedOrder}
         onDone={updateOrder}
-        show={proceedOrderModalVisible}
-        onClose={toggle(setProceedOrderModalVisible)}
+        open={proceedOrderModalVisible}
+        onCancel={toggle(setProceedOrderModalVisible)}
       />
       <ApproveContentModal
         order={selectedOrder}
         onDone={updateOrder}
-        show={contentApprovalModalVisible}
-        onClose={toggle(setContentApprovalModalVisible)}
+        open={contentApprovalModalVisible}
+        onCancel={toggle(setContentApprovalModalVisible)}
       />
       <CancelOrderModal
         order={selectedOrder}
         onDone={updateOrder}
-        show={cancelOrderModalVisible}
-        onClose={toggle(setCancelOrderModalVisible)}
+        open={cancelOrderModalVisible}
+        onCancel={toggle(setCancelOrderModalVisible)}
       />
       <SendNotRespondingMailModalVisible
         order={selectedOrder}
@@ -295,8 +295,8 @@ export default function OrdersList({ orderType, status }: OrdersListProps) {
       <UndoDeliveryModal
         order={selectedOrder}
         onDone={updateOrder}
-        show={undoDeliveryModalVisible}
-        onClose={toggle(setUndoDeliveryModalVisible)}
+        open={undoDeliveryModalVisible}
+        onCancel={toggle(setUndoDeliveryModalVisible)}
       />
 
       <div className="pt-3">

@@ -1,6 +1,6 @@
 "use client";
 
-import { Spinner } from "flowbite-react";
+import Spinner from "@/components/Customized/Spinner";
 import { useEffect, useRef, useState } from "react";
 
 import Pagination from "@/components/Customized/Pagination";
@@ -182,9 +182,9 @@ export default function AdminCustomersPage() {
     <>
       {selectedCustomer.STATUS && (
         <CustomerSettingsModal
-          show={customerSettingsModalVisible}
+          open={customerSettingsModalVisible}
           customer={selectedCustomer}
-          onClose={toggleCustomerSettingsModal}
+          onCancel={toggleCustomerSettingsModal}
           onStatusChange={handleStatusChange}
         />
       )}

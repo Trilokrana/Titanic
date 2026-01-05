@@ -1,7 +1,7 @@
 import { IFulfillment } from "@/types/order";
 import { truncate } from "@/utils/functions";
 import { cn } from "@/utils/cn";
-import { ModalProps } from "flowbite-react";
+import { ModalProps } from "antd";;
 import { Inter } from "next/font/google";
 import CopyInput from "../../Customized/CopyInput";
 import PopupModal from "../Others/PopupModal";
@@ -18,14 +18,14 @@ export default function CompleteOrderModal({
   onCustomizeComplete,
   ...props
 }: CompleteOrderModalProps) {
-  if (!props?.show) {
+  if (!props?.open) {
     return null;
   }
 
   return (
     <PopupModal
-      open={props?.show}
-      onClose={props.onClose}
+      open={props?.open}
+      onCancel={props.onCancel}
       header={
         <div className={cn("text-18 font-semibold ")}>Order Details</div>
       }
