@@ -152,7 +152,7 @@ export default function CustomerSettingsModal({
           </div>
           <Select
             id="countries"
-            bordered={false}
+            variant="borderless"
             value={selectedStatus}
             onChange={(val: any) => setSelectedStatus(val)}
             className="border-0 bg-transparent text-gray-900 text-16 leading-24 font-medium rounded-lg outline-none shadow-none focus:border-0 focus:outline-none block w-full"
@@ -179,7 +179,7 @@ export default function CustomerSettingsModal({
           </div>
           <Select
             id="countries"
-            bordered={false}
+            variant="borderless"
             value={selectedVerification}
             onChange={(val: any) => setSelectedVerification(val)}
             className="border-0 bg-transparent text-gray-900 text-16 leading-24 font-medium rounded-lg outline-none shadow-none focus:border-0 focus:outline-none block w-full"
