@@ -3,14 +3,36 @@ import Button from "@/components/Customized/Button";
 import ErrorBanner from "@/components/Customized/ErrorBanner";
 import BasicMeta from "@/components/Others/BasicMeta";
 import ProductsTable from "@/components/Tables/ProductsTable";
-import { ConfigProvider, Segmented, Tabs } from "antd";
+import { Alert, ConfigProvider, Segmented, Tabs } from "antd";
+import {
+  CaretDownOutlined,
+  CloseOutlined,
+  PlayCircleOutlined,
+  QuestionCircleOutlined,
+} from "@ant-design/icons";
 import { useLocale, useTranslations } from "next-intl";
 import { Inter } from "next/font/google";
 import { Link } from "@/i18n/routing";
 import { useState } from "react";
 import styled from "styled-components";
+import {
+  ArrowDownIcon,
+  ArrowUpRightIcon,
+  ChevronDownIcon,
+} from "@heroicons/react/24/outline";
+import {
+  AiBadgeIcon,
+  ArrowRightIcon,
+  ExportIcon,
+  ExportIcon2,
+  PlusCircleIcon,
+  PrimeIcon,
+  TrendUpIcon,
+} from "@/components/Icons";
+import Image from "next/image";
 import BlackWeekBanner from "@/components/Others/BlackWeekBanner";
 import NewYearBonus from "@/components/Others/NewYearBonus";
+import ProjectTabs from "./ProjectTabs";
 const inter = Inter({ subsets: ["latin"] });
 
 const HeadingText = styled.div`
@@ -138,12 +160,13 @@ export default function dashboard() {
           },
         }}
       >
-        <div className="grid grid-cols-12 gap-x-[34px] gap-y-[28px]">
+        <div className="grid grid-cols-12 gap-x-[34px]">
           <ErrorBanner
             containerProps={{
               className: "col-span-12 rounded-lg overflow-hidden",
             }}
           />
+          {/* <div className="col-span-12 bg-[#151E34] rounded-[8px] p-[35px] flex items-center justify-between gap-[32px] relative overflow-hidden">
 
           {/* <BlackWeekBanner noMargin /> */}
 
@@ -208,6 +231,240 @@ export default function dashboard() {
             />
           </div> */}
 
+          {/* CTA */}
+          <div className="col-span-12">
+            <Alert
+              message={
+                <div className="">
+                  <div className="text-[#3E4FEA] font-semibold leading-6 text-[16px]">
+                    {t("Stay up to date with the latest news and updates")}
+                  </div>
+                  <div className="font-normal text-[#2B456B] leading-6 text-[16px]">
+                    {t(
+                      "Lorem ipsum dolor sit amet consectetur odio nunc adipiscing viverra."
+                    )}
+                  </div>
+                </div>
+              }
+              type="success"
+              className="w-full border-[#3E4FEA]! bg-white! px-8! py-3! rounded-[100px]!"
+              action={
+                <Button
+                  type="primary"
+                  className="rounded-[42px]! h-12! text-[16px]"
+                >
+                  Call to action
+                </Button>
+              }
+              closeIcon={
+                <CloseOutlined className="text-[20px] pl-2! text-[#2B456B]!" />
+              }
+              closable
+            />
+          </div>
+
+          {/* Welcome */}
+          <div className="col-span-12 grid grid-cols-2 gap-8 py-8 mt-16">
+            <div className="font-medium text-[48px] leading-[120%] text-[#2B456B]">
+              Welcome Mats! Enjoy buying backlinks, more efficiently than ever.
+            </div>
+            <div className="p-8 space-y-6">
+              <div className="text-[16px]">
+                Eine neue Plattform kann überwältigend sein. Deshalb haben wir
+                ein Tour Video für dich aufgenommen. Oder buche dir jetzt ein
+                persönliches Einlaitungsgespräch.
+              </div>
+
+              <div className="flex gap-4">
+                <Button
+                  type="primary"
+                  icon={<PlayCircleOutlined />}
+                  className="rounded-[42px]! h-12! font-medium text-[16px]"
+                >
+                  View Marketplace Tour
+                </Button>
+                <Button
+                  type="default"
+                  icon={<QuestionCircleOutlined />}
+                  className="rounded-[42px]! h-12! text-[16px]"
+                >
+                  Book a call
+                </Button>
+              </div>
+            </div>
+          </div>
+
+          {/* Project */}
+          <div className="col-span-12 grid grid-cols-2 gap-8">
+            {/* Projects */}
+            <div className="p-8 rounded-[20px] bg-white space-y-8">
+              <div className="flex justify-between items-center">
+                <div className="font-medium text-[24px] leading-[100%]">
+                  <div className="relative">
+                    <span className="mr-0.5">{"Projects"}</span>
+                  </div>
+                </div>
+
+                <div className="flex gap-2">
+                  <Button
+                    type="primary"
+                    shape="round"
+                    $color="#F5F8FA"
+                    className="h-[42px]! flex items-center justify-center z-1 text-[#2B456B]"
+                  >
+                    <div className="flex gap-1 items-center">
+                      <TrendUpIcon />
+                      <span className="text-[16px] font-medium">
+                        {" "}
+                        Detailed Analytics
+                      </span>
+                    </div>
+                  </Button>
+                  <Button
+                    type="primary"
+                    shape="circle"
+                    $color="#F5F8FA"
+                    className="w-[42px]! h-[42px]! flex items-center justify-center z-1"
+                    icon={<ArrowRightIcon className="w-3" />}
+                  />
+                </div>
+              </div>
+              <ProjectTabs />
+            </div>
+            <div className="flex flex-col gap-8">
+              {/* Linkfinder */}
+              <div className="p-8 rounded-[20px] bg-[#0C111D] h-[324px] relative">
+                <div className="flex justify-between items-center">
+                  <div className="text-[#E1FF00] font-medium text-[24px] leading-[100%]">
+                    <div className="relative">
+                      <span className="mr-0.5">{"Linkfinder"}</span>
+                      <AiBadgeIcon
+                        darkMode
+                        className="absolute -right-[22px] top-[2px]"
+                      />
+                    </div>
+                  </div>
+                  <Button
+                    type="primary"
+                    shape="circle"
+                    $color="#E1FF00"
+                    className="w-[42px]! h-[42px]! flex items-center justify-center z-1"
+                    icon={<ArrowRightIcon className="w-3" />}
+                  />
+                </div>
+                <div className="text-[16px] leading-[120%] w-[242px] text-white mt-6">
+                  Best backlink recommendations in seconds
+                </div>
+                <Image
+                  width={316}
+                  height={272}
+                  src="/assets/svg/linkfinder-dashboard-illustration.svg"
+                  alt="illustration"
+                  className="absolute bottom-0 right-0"
+                />
+                <div
+                  style={{
+                    background:
+                      "radial-gradient(47.4% 47.4% at 50% 50%, rgba(62, 79, 234, 0.172) 50.22%, rgba(62, 79, 234, 0) 75.96%)",
+                  }}
+                  className="w-[642px] h-[578px] absolute -bottom-[142px] -right-[72px] rounded-full blur-[15px]"
+                ></div>
+                <div className="left-8 bottom-8 absolute w-[68px] flex flex-col items-center gap-2">
+                  <Button
+                    type="primary"
+                    shape="circle"
+                    $color="#FFFFFF4D"
+                    className="w-12! h-12! flex items-center justify-center"
+                    icon={
+                      <PlusCircleIcon className="w-[21.5px] h-[21.5px] stroke-white" />
+                    }
+                  />
+                  <div className="text-white text-12 leading-[18px]">
+                    Add project
+                  </div>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-8">
+                {/* Backlinks */}
+                <div className="bg-white p-8 rounded-[20px]">
+                  <div className="flex justify-between items-center">
+                    <div className="font-medium text-[24px] leading-[100%]">
+                      Backlinks
+                    </div>
+                    <Button
+                      type="primary"
+                      shape="circle"
+                      size="small"
+                      $color="#F5F8FA"
+                      icon={
+                        <ArrowRightIcon className="w-5 stroke-[#2B456B]!" />
+                      }
+                    />
+                  </div>
+                  <div className="mt-6 space-y-3 space-x-3 flex flex-wrap">
+                    {[
+                      "Gesamtes Portfolio",
+                      <PrimeIcon className="h-[17px] w-[50px]" />,
+                      "Deals",
+                      "New",
+                      "Special Topics",
+                      "Nofollow",
+                    ].map((item, index) => (
+                      <div
+                        className="py-[5px] px-3 flex gap-[3px] bg-[#F5F8FA] rounded-[30px] max-w-min max-h-[34px]"
+                        key={index}
+                      >
+                        <div className="text-[#2B456B] text-[12px] leading-6 font-medium whitespace-nowrap flex items-center">
+                          {item}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+                {/* Deals */}
+                <div className="bg-white p-8 rounded-[20px]">
+                  <div className="flex justify-between items-center">
+                    <div className="font-medium text-[24px] leading-[100%]">
+                      Deals
+                    </div>
+                    <Button
+                      type="primary"
+                      shape="circle"
+                      size="small"
+                      $color="#F5F8FA"
+                      icon={
+                        <ChevronDownIcon className="w-5 stroke-[#2B456B]!" />
+                      }
+                    />
+                  </div>
+                  <div className="mt-6 space-y-3 space-x-3 flex flex-wrap">
+                    {[
+                      "rhein-lahn-info.de",
+                      "arzttermine.de",
+                      "justeo.fr",
+                      "moneycab.com",
+                    ].map((item, index) => (
+                      <div
+                        className="py-[5px] px-3 flex gap-[3px] bg-[#F5F8FA] rounded-[30px] max-w-min max-h-[34px]"
+                        key={index}
+                      >
+                        <div className="text-[#2B456B] text-[12px] leading-6 font-medium whitespace-nowrap">
+                          {item}
+                        </div>
+                        <div className="text-[#079455] text-[12px] leading-6 font-normal whitespace-nowrap">
+                          -15%
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/*  
+
           <div className="col-span-12 bg-white min-h-[50px] px-[16px] py-[8px] rounded-[6px] flex items-center">
             <StyledSegmented
               options={TabsList.map((i) => ({
@@ -255,6 +512,8 @@ export default function dashboard() {
               ]}
             />
           </div>
+
+          */}
         </div>
       </ConfigProvider>
     </div>
