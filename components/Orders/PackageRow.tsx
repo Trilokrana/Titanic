@@ -19,6 +19,7 @@ import Link from "next/link";
 import { TableBody, TableCell } from "./OrdersTable.style";
 import Show from "../Others/Show";
 import { useMessage } from "@/hooks/useMessage";
+import { Tooltip } from "flowbite-react";
 
 interface PackageRowProps {
   index: number;
@@ -83,70 +84,83 @@ export default function PackageRow({
                 </div>
               </div>
 
-              {order.IS_LINK_PACKAGE ||
-                (order.IS_COMMUNITY_MENTIONS && (
-                  <>
-                    <div className="h-[40px] bg-white rounded-lg w-full flex items-strecth">
-                      <div className="px-3 w-[150px] border-r-3 border-secondary flex justify-between items-center">
-                        <div className="text-14 font-semibold">
-                          {order.IS_COMMUNITY_MENTIONS
-                            ? t("Brand Name")
-                            : t("Anchor text")}
-                        </div>
-                        <AntTooltip
-                          title={t("What should the linked keyword be?")}
-                          placement="topLeft"
-                        >
-                          <span className="cursor-pointer">
-                            <InfoCircleIcon />
-                          </span>
-                        </AntTooltip>
+              <Show
+                IF={
+                  order.IS_BRAND_MENTIONS ||
+                  order.IS_COMMUNITY_MENTIONS ||
+                  order.IS_LINK_PACKAGE
+                }
+              >
+                <>
+                  <div className="h-[40px] bg-white rounded-lg w-full flex items-strecth">
+                    <div className="px-3 w-[150px] border-r-3 border-secondary flex justify-between items-center">
+                      <div className="text-14 font-semibold">
+                        {order.IS_COMMUNITY_MENTIONS
+                          ? t("Brand Name")
+                          : t("Anchor text")}
                       </div>
-                      <div className="px-3 flex flex-1 items-center justify-between">
-                        <div className="font-normal">
-                          {details.ANCHOR_TEXT ?? "N/A"}
-                        </div>
-
-                        <button onClick={handleCopy(details.ANCHOR_TEXT)}>
-                          <CopyIcon />
-                        </button>
-                      </div>
+                      <Tooltip
+                        content={t("What should the linked keyword be?")}
+                        placement="top-start"
+                        theme={{
+                          base: "absolute inline-block z-10 rounded-lg py-2 px-3 text-14 font-semibold shadow-s bg-[rgba(26,39,66,0.80)]",
+                          arrow: {
+                            base: "absolute z-10 h-2 w-2 tooltip-arrow",
+                          },
+                        }}
+                      >
+                        <InfoCircleIcon />
+                      </Tooltip>
                     </div>
+                    <div className="px-3 flex flex-1 items-center justify-between">
+                      <div className="font-normal">
+                        {details.ANCHOR_TEXT ?? "N/A"}
+                      </div>
 
-                    <div className="h-[40px] bg-white rounded-lg w-full flex items-strecth">
-                      <div className="px-3 w-[150px] border-r-3 border-secondary flex justify-between items-center">
-                        <div className="text-14 font-semibold">
-                          {t("Comments")}
-                        </div>
-                        <AntTooltip
-                          title={t(
-                            "Additional information or special requests for this backlink"
-                          )}
-                          placement="topLeft"
-                        >
-                          <span className="cursor-pointer">
-                            <InfoCircleIcon />
-                          </span>
-                        </AntTooltip>
-                      </div>
-                      <div className="px-3 flex flex-1 items-center justify-between">
-                        <div className="font-normal">
-                          {details.ADDITIONAL_INFORMATION
-                            ? truncate(
-                                details.ADDITIONAL_INFORMATION,
-                                isAdmin ? 45 : 25
-                              )
-                            : "N/A"}
-                        </div>
-                        <button
-                          onClick={handleCopy(details.ADDITIONAL_INFORMATION)}
-                        >
-                          <CopyIcon />
-                        </button>
-                      </div>
+                      <button onClick={handleCopy(details.ANCHOR_TEXT)}>
+                        <CopyIcon />
+                      </button>
                     </div>
-                  </>
-                ))}
+                  </div>
+
+                  <div className="h-[40px] bg-white rounded-lg w-full flex items-strecth">
+                    <div className="px-3 w-[150px] border-r-3 border-secondary flex justify-between items-center">
+                      <div className="text-14 font-semibold">
+                        {t("Comments")}
+                      </div>
+                      <Tooltip
+                        content={t(
+                          "Additional information or special requests for this backlink"
+                        )}
+                        placement="top-start"
+                        theme={{
+                          base: "absolute inline-block z-10 rounded-lg py-2 px-3 text-14 font-semibold shadow-s bg-[rgba(26,39,66,0.80)]",
+                          arrow: {
+                            base: "absolute z-10 h-2 w-2 tooltip-arrow",
+                          },
+                        }}
+                      >
+                        <InfoCircleIcon />
+                      </Tooltip>
+                    </div>
+                    <div className="px-3 flex flex-1 items-center justify-between">
+                      <div className="font-normal">
+                        {details.ADDITIONAL_INFORMATION
+                          ? truncate(
+                              details.ADDITIONAL_INFORMATION,
+                              isAdmin ? 45 : 25
+                            )
+                          : "N/A"}
+                      </div>
+                      <button
+                        onClick={handleCopy(details.ADDITIONAL_INFORMATION)}
+                      >
+                        <CopyIcon />
+                      </button>
+                    </div>
+                  </div>
+                </>
+              </Show>
 
               <div className="h-[40px] bg-white rounded-lg w-full flex items-strecth">
                 <div className="px-3 w-[150px] border-r-3 border-secondary flex justify-between items-center">

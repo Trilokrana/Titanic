@@ -1097,7 +1097,8 @@
     "FAQs": "FAQs",
     "App Feedback": "App Feedback",
     "Request a Domain": "Request a Domain",
-    "Request a Feature": "Request a Feature"
+    "Request a Feature": "Request a Feature",
+    "Brand Mentions": "Brand Mentions"
   },
   "AdminAccess": {
     "title": "Access Control",
@@ -2932,7 +2933,9 @@
     "Publication": "Publication",
     "As soon as possible": "As soon as possible",
     "Schedule publication": "Schedule publication",
-    "Send now!": "Send now!"
+    "Send now!": "Send now!",
+    "Product / Service": "Product / Service",
+    "Target Audience": "Target Audience"
   },
   "global": {
     "alternatives_message_publisher_not_responding": "Our Linkfinder Ai has provided you with alternative suggestions. Please confirm one of these options. If neither is suitable, feel free to request another alternative or cancel the order.",
@@ -4697,6 +4700,28 @@
     "Target link": "Target link",
     "USPs / Key Messages": "USPs / Key Messages",
     "As soon as possible": "As soon as possible",
+    "Schedule publication": "Schedule publication",
+    "Publication": "Publication",
+    "Cancel": "Cancel",
+    "Send now!": "Send now!"
+  },
+  "CustomizeBrandMentionsOrder": {
+    "Customize Order": "Customize Order",
+    "Brand Name": "Brand Name",
+    "Product / Service": "Product / Service",
+    "Target Link": "Target Link",
+    "Topic": "Topic",
+    "Target Audience": "Target Audience",
+    "USPs / Key Messages": "USPs / Key Messages",
+    "As soon as possible": "As soon as possible",
+    "Comments / Important Notes (optional)": "Comments / Important Notes (optional)",
+    "Which brand should be mentioned?": "Which brand should be mentioned?",
+    "What do you offer? (One sentence is enough)": "What do you offer? (One sentence is enough)",
+    "Which URL should be included?": "Which URL should be included?",
+    "What should be highlighted about your brand?": "What should be highlighted about your brand?",
+    "What should the article be about?": "What should the article be about?",
+    "Who is the product intended for?": "Who is the product intended for?",
+
     "Schedule publication": "Schedule publication",
     "Publication": "Publication",
     "Cancel": "Cancel",

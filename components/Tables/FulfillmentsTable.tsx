@@ -254,7 +254,8 @@ export default function FulfillmentsTable({
           {copyMode ||
           order.IS_LINK_PACKAGE ||
           order.IS_FORENLINK ||
-          order.IS_COMMUNITY_MENTIONS ? (
+          order.IS_COMMUNITY_MENTIONS ||
+          order.IS_BRAND_MENTIONS ? (
             <span className="whitespace-nowrap">
               {order?.PRODUCT ?? order?.PACKAGE}{" "}
             </span>
@@ -277,11 +278,14 @@ export default function FulfillmentsTable({
       width: "15%",
       render: (_: any, order: IFulfillment) => (
         <div
-          onClick={() => handleCopy("Price", format(+order.PRICE))}
+          //   onClick={() => handleCopy("Price", format(+order.PRICE))}
           className="whitespace-nowrap cursor-pointer"
         >
           {format(
-            order.IS_LINK_PACKAGE || order.IS_FORENLINK
+            order.IS_LINK_PACKAGE ||
+              order.IS_FORENLINK ||
+              order.IS_COMMUNITY_MENTIONS ||
+              order.IS_BRAND_MENTIONS
               ? Math.round(+order.PRICE / order.BACKLINKS_COUNT)
               : +order.PRICE
           )}{" "}
@@ -297,10 +301,19 @@ export default function FulfillmentsTable({
       width: "15%",
       render: (_: any, order: IFulfillment) => (
         <div
-          onClick={() => handleCopy("AAD Price", format(+order.AAD_PRICE))}
+          //   onClick={() => handleCopy("AAD Price", format(+order.AAD_PRICE))}
           className="whitespace-nowrap cursor-pointer"
         >
-          {order.AAD_PRICE ? format(+order.AAD_PRICE) + " €" : "-"}
+          {order.AAD_PRICE
+            ? format(
+                order.IS_LINK_PACKAGE ||
+                  order.IS_FORENLINK ||
+                  order.IS_COMMUNITY_MENTIONS ||
+                  order.IS_BRAND_MENTIONS
+                  ? Math.round(+order.AAD_PRICE / order.BACKLINKS_COUNT)
+                  : +order.AAD_PRICE
+              ) + " €"
+            : "-"}
         </div>
       ),
     });

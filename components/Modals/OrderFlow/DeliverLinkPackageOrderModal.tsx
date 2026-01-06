@@ -60,7 +60,8 @@ export default function DeliverLinkPackageOrderModal({
       const url =
         order.IS_LINK_PACKAGE ||
         order.IS_FORENLINK ||
-        order.IS_COMMUNITY_MENTIONS
+        order.IS_COMMUNITY_MENTIONS ||
+        order.IS_BRAND_MENTIONS
           ? "/api/admin/order/finish"
           : "/api/v2/fulfillment/deliver-order";
 
@@ -86,7 +87,11 @@ export default function DeliverLinkPackageOrderModal({
       message.success("Order Finished successfully!");
 
       // Sync to Asana, but do not block the main flow if Asana fails
-      if (!order.IS_FORENLINK && !order.IS_COMMUNITY_MENTIONS) {
+      if (
+        !order.IS_FORENLINK &&
+        !order.IS_COMMUNITY_MENTIONS &&
+        !order.IS_BRAND_MENTIONS
+      ) {
         try {
           const asanaTaskRes = await Axios.post("/api/asana/update-task", {
             ...values,
@@ -135,7 +140,8 @@ export default function DeliverLinkPackageOrderModal({
       !(
         order.IS_FORENLINK ||
         order.IS_LINK_PACKAGE ||
-        order.IS_COMMUNITY_MENTIONS
+        order.IS_COMMUNITY_MENTIONS ||
+        order.IS_BRAND_MENTIONS
       )
     ) {
       let newSP = +formikForm?.current?.values?.EK;
@@ -148,6 +154,7 @@ export default function DeliverLinkPackageOrderModal({
     order.IS_FORENLINK,
     order.IS_LINK_PACKAGE,
     order.IS_COMMUNITY_MENTIONS,
+    order.IS_BRAND_MENTIONS,
     order.PRICE,
   ]);
 
@@ -236,7 +243,8 @@ export default function DeliverLinkPackageOrderModal({
   if (
     order.IS_FORENLINK ||
     order.IS_LINK_PACKAGE ||
-    order.IS_COMMUNITY_MENTIONS
+    order.IS_COMMUNITY_MENTIONS ||
+    order.IS_BRAND_MENTIONS
   ) {
     return (
       <Modal

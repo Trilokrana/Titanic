@@ -103,60 +103,6 @@ const PopoverGlobalStyles = createGlobalStyle`
   }
 `;
 
-const DRScoreCard = () => {
-  const value = 77; // DR value
-  const total = 100;
-  const data = [
-    { name: "Score", value },
-    { name: "Remaining", value: total - value },
-  ];
-
-  const COLORS = ["#3E4FEA", "#E9EAEB"]; // blue + light gray
-
-  return (
-    <div className="w-[150px] h-[150px] bg-white rounded-xl shadow-lg flex flex-col items-center justify-center relative">
-      <PieChart width={138} height={138}>
-        <Pie
-          data={data}
-          innerRadius={54}
-          outerRadius={66}
-          startAngle={90}
-          endAngle={-280}
-          dataKey="value"
-          stroke="none"
-          animationDuration={2000} // slower animation (2s)
-          animationEasing="ease-in-out"
-        >
-          {data.map((entry, index) => (
-            <Cell key={`cell-${index}`} fill={COLORS[index]} />
-          ))}
-        </Pie>
-      </PieChart>
-
-      {/* Center Text */}
-      <div className="absolute flex flex-col items-center">
-        <div className="text-[#2B456B] text-sm leading-[16px] font-medium mr-3 mt-3">
-          DR
-        </div>
-        <div className="flex gap-1 items-end mt-1 ml-3">
-          <div className="text-[30px] font-medium text-[#2B456B] leading-[20px]">
-            {value}
-          </div>
-          <div className="flex items-center border-[#D5D7DA] border space-x-[2px] text-[10px] bg-green-50 px-[2px] h-[16px] rounded-[4px]">
-            <span className="text-green-500 ">↑</span>
-            <span className="">+23</span>
-          </div>
-        </div>
-
-        <div className="mt-2 text-[#2B456B] text-[10px]">
-          <span>AR 108,699</span>
-        </div>
-        <div className="text-green-500 text-[10px]">▲ 777,973</div>
-      </div>
-    </div>
-  );
-};
-
 const TrafficCard = () => {
   const data = [
     { value: 20 },

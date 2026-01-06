@@ -48,17 +48,19 @@ const AdminDeliverOrderModalsView: React.FC<IProps> = ({
     if (
       !order?.IS_FORENLINK &&
       !order?.IS_LINK_PACKAGE &&
-      !order?.IS_COMMUNITY_MENTIONS
+      !order?.IS_COMMUNITY_MENTIONS &&
+      !order?.IS_BRAND_MENTIONS
     ) {
       fetchPublishers();
     }
   }, [currentModal]);
 
-  // For Forenlink & Linkpackage
+  //  For Packages
   if (
     order.IS_FORENLINK ||
     order.IS_LINK_PACKAGE ||
-    order.IS_COMMUNITY_MENTIONS
+    order.IS_COMMUNITY_MENTIONS ||
+    order.IS_BRAND_MENTIONS
   ) {
     console.log("Rendering DeliverLinkPackageOrderModal for order:", order);
     return (

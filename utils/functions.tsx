@@ -371,6 +371,13 @@ export const getProductName = (order: any) => {
     return `${order?.BACKLINKS_COUNT}x Comm. Mentions`;
   }
 
+  if (order?.IS_BRAND_MENTIONS) {
+    return formatBrandMentionsPackageName(
+      order.OT_PRODUCT_NAME || "",
+      order.BACKLINKS_COUNT || 0
+    );
+  }
+
   return order?.PRODUCT ?? `-`;
 };
 
@@ -409,6 +416,38 @@ const formatLinkPackageV2Name = (productName: string, itemsCount: number) => {
   return ` ${displayCount}x ${displayName} (${formattedLinkType}/${drValue})`;
 };
 
+const formatBrandMentionsPackageName = (
+  productName: string,
+  itemsCount: number
+) => {
+  // Parse product name pattern like "START_REGULAR_DR_25"
+  const parts = productName.split("_");
+
+  const packageType = parts[0]; // START, GROW, ENTERPRISE
+  const linkType = parts[1]; // REGULAR, EXPLICIT.
+  const drValue = parts[3]; // 25, 40.
+
+  // Map package types to their display names
+  const packageMapping: { [key: string]: { name: string } } = {
+    START: { name: "Start" },
+    GROW: { name: "Grow" },
+    SCALE: { name: "Scale" },
+    ENTERPRISE: { name: "Enterprise" },
+  };
+
+  const packageInfo = packageMapping[packageType.toUpperCase()];
+  const displayName = packageInfo
+    ? packageInfo.name
+    : capitalizeFirstLetter(packageType.toLowerCase());
+  const displayCount = itemsCount;
+
+  // Format link type (REGULAR -> Reg, EXPLICIT -> Exp, etc.)
+  const shortLinkType = linkType.substring(0, 3);
+  const formattedLinkType = capitalizeFirstLetter(shortLinkType.toLowerCase());
+
+  return ` ${displayCount}x ${displayName} (${formattedLinkType}/${drValue}) Br. Mentions`;
+};
+
 export const getCartProductName = (cartItem: ICartItem) => {
   switch (cartItem.OT_PRODUCT_TYPE) {
     case "LINK_PACKAGE":
@@ -428,6 +467,13 @@ export const getCartProductName = (cartItem: ICartItem) => {
       return `${capitalizeFirstLetter(
         cartItem.OT_PRODUCT_NAME?.toLowerCase()
       )} (${cartItem.OT_PRODUCT_ITEMS_COUNT}x Comm. Mentions)`;
+      break;
+
+    case "BRAND_MENTIONS":
+      return formatBrandMentionsPackageName(
+        cartItem.OT_PRODUCT_NAME || "",
+        cartItem.OT_PRODUCT_ITEMS_COUNT || 0
+      );
       break;
 
     default:
@@ -456,6 +502,10 @@ export const getProductLink = (cartItem: ICartItem) => {
 
     case "COMMUNITY_MENTIONS":
       return "/community-mentions";
+      break;
+
+    case "BRAND_MENTIONS":
+      return "/brand-mentions";
       break;
 
     default:

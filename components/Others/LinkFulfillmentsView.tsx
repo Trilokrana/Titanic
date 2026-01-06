@@ -36,7 +36,7 @@ export default function LinkFulfillmentsView() {
           <Select
             value={orderType}
             variant="borderless"
-            className="min-w-[120px]"
+            className="min-w-[180px]"
             onChange={handleOrderTypeChange}
             options={[
               { label: "Select Type", value: "" },
@@ -45,6 +45,7 @@ export default function LinkFulfillmentsView() {
               { label: "Forenlink", value: "FORENLINK" },
               { label: "Digital PR", value: "DIGITAL_PR" },
               { label: "Community Mentions", value: "COMMUNITY_MENTIONS" },
+              { label: "Brand Mentions", value: "BRAND_MENTIONS" },
             ]}
             placeholder="Select Type"
           />
