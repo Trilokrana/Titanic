@@ -33,6 +33,8 @@ import Image from "next/image";
 import BlackWeekBanner from "@/components/Others/BlackWeekBanner";
 import NewYearBonus from "@/components/Others/NewYearBonus";
 import ProjectTabs from "./ProjectTabs";
+import DashboardCards from "./DashboardCards";
+import DashboardOverview from "./DashboardOverview";
 const inter = Inter({ subsets: ["latin"] });
 
 const HeadingText = styled.div`
@@ -506,16 +508,18 @@ export default function dashboard() {
                       section="EXPLICIT_DEALS"
                       hideFilters={true}
                       hidePagination={false}
-                    />
+                      />
                   ),
                 },
               ]}
             />
-          </div>
+            </div>
 
-          */}
+            */}
         </div>
+        <DashboardCards />
+        <DashboardOverview/>
       </ConfigProvider>
     </div>
-  );
+  );  
 }
