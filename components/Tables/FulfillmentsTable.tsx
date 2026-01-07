@@ -257,7 +257,7 @@ export default function FulfillmentsTable({
           order.IS_COMMUNITY_MENTIONS ||
           order.IS_BRAND_MENTIONS ? (
             <span className="whitespace-nowrap">
-              {order?.PRODUCT ?? order?.PACKAGE}{" "}
+              {order?.PRODUCT ?? order?.PACKAGE}
             </span>
           ) : (
             <Link

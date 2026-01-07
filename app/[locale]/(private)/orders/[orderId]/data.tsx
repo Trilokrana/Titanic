@@ -1180,7 +1180,7 @@ const CopyContentBox = ({
         }
       )}
     >
-      <div className="px-[12px] py-[8px] leading-24 h-full min-w-[170px] w-[170px] border-r border-[#EEF0F3] text-14 text-content font-semibold">
+      <div className="px-[12px] py-[8px] leading-24 h-full min-w-[190px] w-[190px] border-r border-[#EEF0F3] text-14 text-content font-semibold">
         {label}
       </div>
       <div
