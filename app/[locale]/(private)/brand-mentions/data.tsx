@@ -577,10 +577,10 @@ const BrandMentions = () => {
                 <div className="mt-8 space-y-2">
                   <div className="mt-3 flex flex-col gap-3">
                     {[
-                      "incl. content creation (optimized for Google & AI)",
-                      "Topic-relevant articles, listicles & reviews",
-                      "Target page and brand freely selectable",
-                      "Contextual mention",
+                      "CHECKLIST_CONTENT_CREATION",
+                      "CHECKLIST_TOPIC_RELEVANT",
+                      "CHECKLIST_TARGET_PAGE_BRAND",
+                      "CHECKLIST_CONTEXTUAL_MENTION",
                     ].map((info, idx) => (
                       <div key={idx} className="flex items-start gap-3">
                         <CheckIcon2
@@ -596,10 +596,10 @@ const BrandMentions = () => {
                       <AhrefIcon3 className="h-[14px] w-[16px]" />
                       <span className="text-[13px] text-content">
                         <Show IF={linkauthority === "40+ DR"}>
-                          {t("Ø 5000+ Traffic")}
+                          <span>{t("TRAFFIC_5000")}</span>
                         </Show>
                         <Show IF={linkauthority === "25+ DR"}>
-                          {t("Ø 1000+ Traffic")}
+                          <span>{t("TRAFFIC_1000")}</span>
                         </Show>
                       </span>
                     </div>
@@ -612,7 +612,7 @@ const BrandMentions = () => {
                         <Show IF={linkauthority === "40+ DR"}>
                           <span>40+ </span>
                         </Show>
-                        {t("Domain Rating (ahrefs.com)")}
+                        {t("DOMAIN_RATING")}
                       </span>
                     </div>
                     <div className="flex items-center gap-3">
@@ -624,7 +624,7 @@ const BrandMentions = () => {
                         <Show IF={linkauthority === "40+ DR"}>
                           <span>40+ </span>
                         </Show>
-                        {t("Domain Authority (moz.com)")}
+                        {t("DOMAIN_AUTHORITY")}
                       </span>
                     </div>
                     <div className="flex items-center gap-[10px]">
@@ -664,8 +664,8 @@ const BrandMentions = () => {
                     {pkg.PRICE},- €
                   </div>
                   <div className="text-center text-sm leading-[16px] font-[300]">
-                    {t("One-time link building,")} <br />{" "}
-                    {t("no long-term contract.")}
+                    {t("ONE_TIME_LINK_BUILDING")} <br />{" "}
+                    {t("NO_LONG_TERM_CONTRACT")}
                   </div>
                   <div className="mt-6 px-[24px] flex flex-col justify-center gap-3">
                     <Button
@@ -801,9 +801,9 @@ const BrandMentions = () => {
                   <div className="mt-3 flex flex-col gap-3">
                     {[
                       "CHECKLIST_CONTENT_CREATION",
-                      "Contextual mention",
-                      "Topic-relevant articles, listicles & reviews",
-                      "Target page and brand freely selectable",
+                      "CHECKLIST_CONTEXTUAL_MENTION",
+                      "CHECKLIST_TOPIC_RELEVANT",
+                      "CHECKLIST_TARGET_PAGE_BRAND",
                     ].map((info, index) => (
                       <div className="flex items-start gap-3">
                         <CheckIcon2
@@ -856,10 +856,10 @@ const BrandMentions = () => {
                       <AhrefIcon3 className="h-[14px] w-[16px]" />
                       <span className="text-[13px] text-content">
                         <Show IF={linkauthority === "40+ DR"}>
-                          {t("Ø 5000+ Traffic")}
+                          <span>{t("TRAFFIC_5000")}</span>
                         </Show>
                         <Show IF={linkauthority === "25+ DR"}>
-                          {t("Ø 1000+ Traffic")}
+                          <span>{t("TRAFFIC_1000")}</span>
                         </Show>
                       </span>
                     </div>
@@ -872,7 +872,7 @@ const BrandMentions = () => {
                         <Show IF={linkauthority === "40+ DR"}>
                           <span>40+ </span>
                         </Show>
-                        {t("Domain Rating (ahrefs.com)")}
+                        {t("DOMAIN_RATING")}
                       </span>
                     </div>
                     <div className="flex items-center gap-3">
@@ -885,7 +885,7 @@ const BrandMentions = () => {
                           <Show IF={linkauthority === "40+ DR"}>
                             <span>40+ </span>
                           </Show>
-                          {t("Domain Authority (moz.com)")}
+                          {t("DOMAIN_AUTHORITY")}
                         </span>
                       </span>
                     </div>
@@ -980,8 +980,8 @@ const BrandMentions = () => {
                 </div>
 
                 <div className="text-center text-sm leading-[18px] font-[300] mt-2">
-                  {t("One-time link building,")} <br />{" "}
-                  {t("no long-term contract.")}
+                  {t("ONE_TIME_LINK_BUILDING")} <br />{" "}
+                  {t("NO_LONG_TERM_CONTRACT")}
                 </div>
               </div>
 
@@ -1075,9 +1075,7 @@ const BrandMentions = () => {
               {t("Any questions?")}
             </div>
             <div className="text-white text-sm mt-1">
-              {t(
-                "Reach out via live chat for quick answers to your questions about our Brand Mentions or book an appointment with our team."
-              )}
+              {t("REACH_OUT_VIA_LIVE_CHAT")}
             </div>
             <div className="mt-6 flex  gap-4">
               <Button
@@ -1185,9 +1183,7 @@ const BrandMentions = () => {
               {t("Frequently asked questions")}
             </div>
             <div className="text-[14px] mt-[12px]">
-              {t(
-                "We've compiled the most frequently asked questions about our Brand Mentions packages for you."
-              )}
+              {t("BRAND_MENTIONS_FAQ_INTRO")}
             </div>
           </div>
 
@@ -1259,18 +1255,16 @@ const BrandMentions = () => {
         <div className="flex rounded-[16px] py-[64px] px-[32px] bg-[#0C111D] relative overflow-hidden">
           <div className="w-full">
             <div className="text-white font-medium text-[32px]">
-              {t("Our team is your team too.")}
+              {t("TEAM_BANNER_HEADING")}
             </div>
             <div className="text-[#FFFFFFCC] text-[18px] mt-[32px] max-w-xl">
-              {t(
-                "With our brand mentions packages, you save time and effort. We take care of the entire planning, content creation, and publication – for maximum impact & visibility."
-              )}
+              {t("TEAM_BANNER_TEXT")}
             </div>
             <div className="mt-4 space-y-2">
               {[
-                "Personal support with every order.",
-                "Editors & link building experts by your side.",
-                "Full transparency and reports of all mentions",
+                "TEAM_BANNER_LIST_1",
+                "TEAM_BANNER_LIST_2",
+                "TEAM_BANNER_LIST_3",
               ].map((item, index) => (
                 <div className="flex items-center" key={index}>
                   <CheckCircleIcon className="w-5 h-5 stroke-[#98A2B3]" />
