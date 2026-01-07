@@ -1339,7 +1339,7 @@ export default function ProductsTable({
       {/* Table start */}
       <div className="rounded-b-[6px] overflow-x-auto w-full ">
         <CustomTable
-          tableLayout="fixed"
+          tableLayout="auto"
           bordered={false}
           dataSource={products}
           loading={loading}

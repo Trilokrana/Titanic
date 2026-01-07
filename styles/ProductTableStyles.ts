@@ -45,11 +45,11 @@ export const CustomTable = styled(Table)`
 
   .ant-table-container {
     width: 100% !important;
-    overflow-x: hidden !important;
+    overflow-x: auto !important;
   }
 
   .ant-table-body {
-    overflow-x: hidden !important;
+    overflow-x: auto !important;
   }
 
   th.ant-table-cell {

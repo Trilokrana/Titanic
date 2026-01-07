@@ -28,6 +28,7 @@ export default function Spinner({ size = 32, color, className }: SpinnerProps) {
       />
       <div className="absolute inset-0 flex items-center justify-center">
         <Spin
+          className="text-gray-400"
           indicator={
             <LoadingOutlined
               spin

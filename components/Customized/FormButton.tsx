@@ -1,5 +1,6 @@
 import { cn } from "@/utils/cn";
-import Spinner from "@/components/Customized/Spinner";import React from "react";
+import Spinner from "@/components/Customized/Spinner";
+import React from "react";
 
 interface FormButtonProps extends React.DetailedHTMLProps<
   React.ButtonHTMLAttributes<HTMLButtonElement>,
@@ -26,9 +27,7 @@ export default function FormButton({
         className
       )}
     >
-      {loading ? (
-        <Spinner className="h-[16px] w-[16px] mr-3 -mt-[3px] !text-white fill-primary/70" />
-      ) : null}
+      {loading ? <Spinner className="mr-2 text-gray-400!" size={16} /> : null}
       <span>{children}</span>
     </button>
   );

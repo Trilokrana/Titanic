@@ -3140,7 +3140,6 @@
     "AI-generated Anchortext": "KI-generierter Ankertext",
     "Publication": "Veröffentlichung",
     "select_the_alternative": "Du hast eine Alternative ausgewählt. Bitte bestätige deine Auswahl. Alternativ kannst du zurückgehen, oder die Bestellung stornieren.",
-
     "As soon as possible": "So schnell wie möglich",
     "Schedule publication": "Veröffentlichung planen",
     "This order was cancelled": "Diese Bestellung wurde storniert",
@@ -4100,6 +4099,7 @@
     "Link Expired": "Link abgelaufen"
   },
   "TwoFactorAuth": {
+    "This field is mandatory": "Dieses Feld ist Pflicht",
     "Setup 2FA": "2FA einrichten",
     "Scan the below QR code from your Authenticator App": "Scannen Sie den untenstehenden QR-Code mit Ihrer Authenticator-App",
     "Re-Generate": "Neu generieren",

@@ -659,3 +659,8 @@ select:focus {
 .custom-ant-table .ant-table-tbody > tr:hover > td {
   background: #f9fafb;
 }
+
+.ant-select-dropdown {
+  background: #fff !important;
+  background-color: #fff !important;
+}
