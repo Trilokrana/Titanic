@@ -391,14 +391,15 @@ const Sidebar = () => {
         label: "Community Mentions",
         active: isActive("/community-mentions"),
         icon: MessageTextIcon,
-      },
-      {
-        href: "/brand-mentions",
-        label: "Brand Mentions",
-        active: isActive("/brand-mentions"),
-        icon: FavouriteChartIcon,
         badge: "true",
       },
+      //   {
+      //     href: "/brand-mentions",
+      //     label: "Brand Mentions",
+      //     active: isActive("/brand-mentions"),
+      //     icon: FavouriteChartIcon,
+      //     badge: "true",
+      //   },
     ],
     [isActive]
   );
