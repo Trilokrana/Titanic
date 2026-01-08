@@ -18,13 +18,13 @@ export const ProductsTableColumns = [
     width: "60%"
   },
   {
-    name: "",
-    key: "Language",
+    name: "Country",
+    key: "COUNTRY",
     width: "2.5%"
   },
   {
-    name: "",
-    key: "Rating",
+    name: "Rating",
+    key: "RATINGS",
     width: "2.5%"
   },
   {

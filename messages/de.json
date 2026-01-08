@@ -2965,6 +2965,9 @@
     "Send now!": "Jetzt senden!"
   },
   "global": {
+    "Country": "Land",
+    "Rating": "Bewertung",
+    "This field is mandatory": "Dieses Feld ist Pflicht",
     "alternatives_message_publisher_not_responding": "Du hast zwei Alternativorschläge von unseren Team erhalten. Bitte bestätige eine dieser Optionen. Falls keine davon passend is kannst du uns entweder um eine weitere Alternative bitten, oder die Bestellung stornieren.",
     "alternatives_message_publisher_rejected": "Du hast zwei Alternativorschläge von unseren Team erhalten. Bitte bestätige eine dieser Optionen. Falls keine davon passend is kannst du uns entweder um eine weitere Alternative bitten, oder die Bestellung stornieren.",
     "Which URL do you want your backlink to link to?": "Welche URL soll Ihr Backlink verlinken?",

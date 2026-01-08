@@ -108,7 +108,7 @@ export default function AdminFulfillmentsPage() {
     {
       value: "PRESS_RELEASE",
       label: (
-        <div className="min-w-[130px]">
+        <div className="min-w-[135px]!">
           <Badge count={ordersCount?.press_release_count} offset={[16, 0]}>
             <span>{t("tabs.pressRelease")}</span>
           </Badge>

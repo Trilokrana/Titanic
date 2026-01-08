@@ -254,13 +254,13 @@ export default function Project() {
               </div>
               <button
                 onClick={toggleAddLinkProfile}
-                className="mt-5 h-10 w-[280px] text-[15px] bg-[#4BC34B] text-white! font-semibold rounded-lg"
+                className="mt-5! h-10! w-[280px]! text-[15px] bg-[#4BC34B] text-white! font-semibold rounded-lg"
               >
                 {t("Upload link profile!")}
               </button>
               <Button
                 onClick={() => router.push("/linkfinder-ai")}
-                className="mt-5 h-10 w-[280px] text-[15px] text-primary rounded-lg border-primary"
+                className="mt-5! h-10! w-[280px]! text-[15px] text-primary rounded-lg border-primary"
               >
                 <span className="relative font-medium">
                   {t("Sync from Linkfinder")}

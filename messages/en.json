@@ -2935,6 +2935,9 @@
     "Send now!": "Send now!"
   },
   "global": {
+    "Country": "Country",
+    "Rating": "Rating",
+    "This field is mandatory": "This field is mandatory",
     "alternatives_message_publisher_not_responding": "Our Linkfinder Ai has provided you with alternative suggestions. Please confirm one of these options. If neither is suitable, feel free to request another alternative or cancel the order.",
     "alternatives_message_publisher_rejected": "Our Linkfinder Ai has provided you with alternative suggestions. Please confirm one of these options. If neither is suitable, feel free to request another alternative or cancel the order.",
     "Which URL do you want your backlink to link to?": "Which URL do you want your backlink to link to?",
