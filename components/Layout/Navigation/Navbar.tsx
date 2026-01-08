@@ -119,7 +119,7 @@ export default function Navbar({ glassmorphism = false }) {
   }, [customer]);
 
   const cartPopoverContent = (
-    <div className="min-w-[360px] py-[16px]">
+    <div className="min-w-[400px] py-[16px]">
       {cart?.ITEMS?.length ? (
         <>
           <div className="mb-[16px] flex items-center justify-between px-[16px]">

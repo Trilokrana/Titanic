@@ -2,7 +2,7 @@ import { IFulfillment } from "@/types/order";
 import Axios from "@/utils/axios";
 import { message } from "antd";
 import { cn } from "@/utils/cn";
-import { ModalProps } from "antd";;
+import { ModalProps } from "antd";
 import { useEffect, useState } from "react";
 import FormButton from "../../Customized/FormButton";
 import PopupModal from "../Others/PopupModal";
@@ -32,7 +32,11 @@ export default function UndoDeliveryModal({
 
     message.success("Order Undelivered successfully!");
 
-    if (!order.IS_FORENLINK) {
+    if (
+      !order.IS_FORENLINK &&
+      !order.IS_BRAND_MENTIONS &&
+      !order.IS_COMMUNITY_MENTIONS
+    ) {
       try {
         const asanaTaskRes = await Axios.post("/api/asana/update-task", {
           FULFILLMENT_ID: order.DETAIL_ID,
