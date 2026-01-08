@@ -2962,7 +2962,9 @@
     "Publication": "Veröffentlichung",
     "As soon as possible": "So schnell wie möglich",
     "Schedule publication": "Veröffentlichung planen",
-    "Send now!": "Jetzt senden!"
+    "Send now!": "Jetzt senden!",
+    "WORDS_1400_50_EXTRA": "1.400 Wörter (+50€)",
+    "YES_50_EXTRA": "Ja (+50€)"
   },
   "global": {
     "alternatives_message_publisher_not_responding": "Du hast zwei Alternativorschläge von unseren Team erhalten. Bitte bestätige eine dieser Optionen. Falls keine davon passend is kannst du uns entweder um eine weitere Alternative bitten, oder die Bestellung stornieren.",
