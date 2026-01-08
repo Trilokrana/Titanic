@@ -1,8 +1,7 @@
 import React, { useEffect, useState } from "react";
 import Axios from "@/utils/axios";
 import { Empty, message } from "antd";
-import { Spinner } from "flowbite-react";
-
+import Spinner from "@/components/Customized/Spinner";
 interface Props {
   domain: string;
 }

@@ -45,11 +45,11 @@ export const CustomTable = styled(Table)`
 
   .ant-table-container {
     width: 100% !important;
-    overflow-x: hidden !important;
+    overflow-x: auto !important;
   }
-  
+
   .ant-table-body {
-    overflow-x: hidden !important;
+    overflow-x: auto !important;
   }
 
   th.ant-table-cell {
@@ -154,29 +154,29 @@ export const CustomTable = styled(Table)`
   }
 
   /* expanded row styles */
-  tr.expanded-row {
-    background: white;
-    position: relative;
+  //   tr.expanded-row {
+  //     background: white;
+  //     position: relative;
 
-    .ant-table-cell-fix-right {
-      background: white;
-      border-bottom-color: #eaecf0 !important;
-    }
+  //     .ant-table-cell-fix-right {
+  //       background: white;
+  //       border-bottom-color: #eaecf0 !important;
+  //     }
 
-    td.ant-table-cell {
-      border-bottom-color: transparent;
-    }
+  //     td.ant-table-cell {
+  //       border-bottom-color: transparent;
+  //     }
 
-    &::after {
-      content: "";
-      width: calc(100% - 48px);
-      position: absolute;
-      background-color: #eaecf0;
-      height: 1px;
-      bottom: 0;
-      left: 24px;
-    }
-  }
+  //     &::after {
+  //       content: "";
+  //       width: calc(100% - 48px);
+  //       position: absolute;
+  //       background-color: #eaecf0;
+  //       height: 1px;
+  //       bottom: 0;
+  //       left: 24px;
+  //     }
+  //   }
 
   /* row background-color on hover */
   .ant-table-tbody > tr:hover > td {
@@ -259,7 +259,7 @@ export const CustomSelect = styled(Select)`
   }
   .ant-select-selection-placeholder {
     font-size: 14px;
-    margin-top : 4px;
+    margin-top: 4px;
   }
 `;
 

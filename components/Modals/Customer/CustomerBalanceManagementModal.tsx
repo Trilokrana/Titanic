@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { ModalProps } from "flowbite-react";
+import { ModalProps } from "antd";
 import { cn } from "@/utils/cn";
 import { ICustomerAdmin as ICustomer } from "@/types/customer";
 import { EuroCircleIcon } from "@/components/Icons";
@@ -128,7 +128,7 @@ export default function CustomerBalanceManagementModal({
         onSuccess(res.data?.customer);
         message.success("Balance updated successfully!");
         // @ts-ignore
-        props?.onClose();
+        props?.onCancel();
       } catch (error: any) {
         message.error(error.message);
       } finally {
@@ -144,8 +144,8 @@ export default function CustomerBalanceManagementModal({
 
   return (
     <Modal
-      open={props?.show}
-      onCancel={props.onClose}
+      open={props?.open}
+      onCancel={props.onCancel}
       width={640}
       title={
         <div className="flex items-center gap-5">
@@ -167,7 +167,7 @@ export default function CustomerBalanceManagementModal({
           <button
             type="button"
             disabled={formik.isSubmitting}
-            onClick={props?.onClose}
+            onClick={props?.onCancel}
             className="h-[50px] text-16 w-full font-semibold rounded-lg flex justify-center items-center bg-white text-gray-700 border border-[#D0D5DD] shadow-[0_1px_2px_rgba(16,24,40,0.05)]"
           >
             Cancel

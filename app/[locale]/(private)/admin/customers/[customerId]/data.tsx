@@ -11,7 +11,8 @@ import {
   ExclamationTriangleIcon,
   TrashIcon,
 } from "@heroicons/react/24/outline";
-import { Card, Spinner } from "flowbite-react";
+import { Card } from "antd";
+import Spinner from "@/components/Customized/Spinner";
 import { useEffect, useState } from "react";
 import CustomerSettingsModal from "@/components/Modals/Customer/CustomerSettingsModal";
 import DeleteCustomerModal from "@/components/Modals/Customer/DeleteCustomerModal";
@@ -104,9 +105,9 @@ export default function AdminCustomerDetailsPage() {
   return (
     <>
       <CustomerSettingsModal
-        show={customerSettingsModalVisible}
+        open={customerSettingsModalVisible}
         customer={customer}
-        onClose={toggleCustomerSettingsModal}
+        onCancel={toggleCustomerSettingsModal}
         onStatusChange={(updatedCustomer) => {
           setCustomer(updatedCustomer);
           toggleCustomerSettingsModal();
@@ -115,8 +116,8 @@ export default function AdminCustomerDetailsPage() {
 
       <DeleteCustomerModal
         customer={customer}
-        show={customerDeleteModalVisible}
-        onClose={toggleCustomerDeleteModal}
+        open={customerDeleteModalVisible}
+        onCancel={toggleCustomerDeleteModal}
         onDelete={() => {
           router.back();
         }}
@@ -124,17 +125,17 @@ export default function AdminCustomerDetailsPage() {
 
       <LoginLinkModal
         customer={customer}
-        show={loginLinkModalVisible}
-        onClose={toggleLoginLinkModal}
+        open={loginLinkModalVisible}
+        onCancel={toggleLoginLinkModal}
       />
 
       <Card
-        theme={{
-          root: {
-            children: "p-6",
+        className="mt-8 shadow-none px-6 py-3"
+        styles={{
+          body: {
+            padding: 24,
           },
         }}
-        className="mt-8 shadow-none px-6 py-3"
       >
         {loading ? (
           <div className="h-[200px] -full flex justify-center items-center">
@@ -149,7 +150,7 @@ export default function AdminCustomerDetailsPage() {
                     <CheckIcon2 className="h-[18px] w-[18px] mr-1.5" />
                     {t("status.customer")}
                   </button>
-                ) : customer.STATUS === "DEACTIVATED" ? (
+                ) : customer?.STATUS === "DEACTIVATED" ? (
                   <button className="w-[170px] h-[40px] text-16 rounded-lg font-semibold flex justify-center items-center bg-[#C34B4B] !text-white">
                     <ExclamationTriangleIcon className="h-[18px] w-[18px] mr-1.5" />
                     {t("status.deactivated")}
@@ -162,14 +163,14 @@ export default function AdminCustomerDetailsPage() {
                 )}
 
                 <div className="text-content text-[30px] leading-[38px] font-semibold">
-                  {customer.ID}
+                  {customer?.ID}
                 </div>
 
                 <button className="h-[40px] w-[150px] rounded-md flex justify-start items-center text-content text-16 font-medium bg-secondary">
                   <EuroCircleIcon className="h-[20px] w-[20px] ml-3 mr-2.5" />
 
                   <span className="text-16 leading-24 font-semibold text-content">
-                    {formatNumber(+customer.SPENT, locale, true)} €
+                    {formatNumber(+customer?.SPENT, locale, true)} €
                   </span>
                 </button>
 
@@ -194,7 +195,7 @@ export default function AdminCustomerDetailsPage() {
                 </IUProtected>
 
                 <IUProtected permissions={["CUSTOMERS-ALL-delete_customer"]}>
-                  {customer.STATUS !== "CUSTOMER" && (
+                  {customer?.STATUS !== "CUSTOMER" && (
                     <TrashButton
                       onClick={toggleCustomerDeleteModal}
                       className="h-[40px] !w-[40px] bg-secondary"
@@ -227,41 +228,41 @@ export default function AdminCustomerDetailsPage() {
                 {[
                   {
                     label: t("fields.fullName"),
-                    value: customer.FNAME + " " + customer.LNAME,
+                    value: customer?.FNAME + " " + customer?.LNAME,
                   },
                   {
                     label: t("fields.company"),
-                    value: customer.COMPANY,
+                    value: customer?.COMPANY,
                   },
                   {
                     label: t("fields.email"),
-                    value: customer.EMAIL,
+                    value: customer?.EMAIL,
                   },
                   {
                     label: t("fields.address"),
-                    value: customer.ADDRESS,
+                    value: customer?.ADDRESS,
                   },
                   {
                     label: t("fields.location"),
-                    value: `${customer.CITY}, ${customer.COUNTRY}`,
+                    value: `${customer?.CITY}, ${customer?.COUNTRY}`,
                   },
                   {
                     label: t("fields.vatId"),
-                    value: customer.VAT_ID?.length ? customer.VAT_ID : " - ",
+                    value: customer?.VAT_ID?.length ? customer?.VAT_ID : " - ",
                   },
                   {
                     label: t("fields.registered"),
-                    value: moment(customer.CREATED_AT).format("DD.MM.YYYY"),
+                    value: moment(customer?.CREATED_AT).format("DD.MM.YYYY"),
                   },
                   {
                     label: t("fields.domain"),
                     value: (
                       <a
                         target="_blank"
-                        href={`http://${customer.EMAIL?.split("@")?.[1]}`}
+                        href={`http://${customer?.EMAIL?.split("@")?.[1]}`}
                         rel="noreferrer"
                       >
-                        {customer.EMAIL?.split("@")?.[1]}
+                        {customer?.EMAIL?.split("@")?.[1]}
                       </a>
                     ),
                   },

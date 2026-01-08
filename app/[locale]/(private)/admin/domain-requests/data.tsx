@@ -7,7 +7,7 @@ import { useMessage } from "@/hooks/useMessage";
 import Axios from "@/utils/axios";
 import { App, Empty } from "antd";
 import clsx from "clsx";
-import { Spinner } from "flowbite-react";
+import Spinner from "@/components/Customized/Spinner";
 import moment from "moment";
 import { useEffect, useState } from "react";
 

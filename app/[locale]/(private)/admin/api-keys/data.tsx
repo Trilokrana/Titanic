@@ -7,7 +7,6 @@ import Modal from "@/components/Customized/Modal";
 import { SearchIcon, TrashIcon } from "@/components/Icons";
 import { Checkbox, message, Tooltip, Popover, Spin, Select, App } from "antd";
 import { PlusOutlined, CopyOutlined } from "@ant-design/icons";
-import { Table } from "flowbite-react";
 import moment from "moment";
 import Axios from "@/utils/axios";
 import {
@@ -237,29 +236,33 @@ export default function AdminApiKeysPage() {
           </div>
         ) : (
           <div className="relative">
-            <div className="absolute w-full z-[2] top-0">
+            <div className="absolute w-full z-[2] top-0 pointer-events-none">
               <hr className="w-full absolute -top-[1px]" />
-              <hr className="w-full absolute top-[42px] border-outline-2" />
             </div>
-            <div className="px-[15px] overflow-y-hidden overflow-x-auto">
-              <Table>
-                <TableHead>
-                  {columns.map((col) => (
-                    <HeadCell
-                      key={col}
-                      className="bg-transparent normal-case h-[44px!important] text-[12px!important] font-[500!important]"
-                      style={{ fontSize: 14 }}
-                    >
-                      <button className="h-[44px] flex items-center text-[12px!important] font-[500!important]">
-                        {col}
-                      </button>
-                    </HeadCell>
-                  ))}
+            <div className="overflow-y-hidden overflow-x-auto">
+              <table className="w-full text-left text-sm text-gray-500 dark:text-gray-400 ">
+                <TableHead className="border-b border-[#EAECF0]">
+                  <tr>
+                    {columns.map((col) => (
+                      <HeadCell
+                        key={col}
+                        className="px-6 bg-transparent  h-[25px!important] text-[12px!important] font-[500!important]"
+                        style={{ fontSize: 14 }}
+                      >
+                        <button className="text-left  h-[25px] flex items-center text-[14px]! font-[500!important]">
+                          {col}
+                        </button>
+                      </HeadCell>
+                    ))}
+                  </tr>
                 </TableHead>
 
                 <TableBody>
                   {filteredData.map((item, index) => (
-                    <TableRow key={index} className="whitespace-nowrap">
+                    <TableRow
+                      key={index}
+                      className="whitespace-nowrap content-px-6 content-mx-6"
+                    >
                       <TableCell>#{item.ID}</TableCell>
                       <TableCell>
                         {moment(item.CREATED_AT).format("DD.MM.YYYY")}
@@ -267,7 +270,7 @@ export default function AdminApiKeysPage() {
                       <TableCell>{item.NAME}</TableCell>
                       <TableCell>
                         <div className="flex items-center gap-2">
-                          <span className="font-mono text-gray-700">
+                          <span className="font-mono text-gray-700 ">
                             {item.KEY.slice(0, 6) +
                               "*****" +
                               item?.KEY?.slice(-5)}
@@ -326,7 +329,7 @@ export default function AdminApiKeysPage() {
                     </TableRow>
                   ))}
                 </TableBody>
-              </Table>
+              </table>
             </div>
           </div>
         )}

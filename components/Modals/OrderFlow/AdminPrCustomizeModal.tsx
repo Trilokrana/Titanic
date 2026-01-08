@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { ModalProps } from "flowbite-react";
+import { ModalProps } from "antd";
 import { Inter } from "next/font/google";
 import { cn } from "@/utils/cn";
 import { ICustomerAdmin as ICustomer } from "@/types/customer";
@@ -34,7 +34,7 @@ export default function AdminPrCustomizeModal({
       // @ts-ignore
       onStatusChange();
       // @ts-ignore
-      props?.onClose();
+      props?.onCancel();
     } catch (error: any) {
       message.error(error.message);
     } finally {
@@ -44,8 +44,8 @@ export default function AdminPrCustomizeModal({
 
   return (
     <PopupModal
-      open={props?.show}
-      onClose={props.onClose}
+      open={props?.open}
+      onCancel={props.onCancel}
       header={
         <div className="flex items-center gap-5">
           <div>
@@ -63,7 +63,7 @@ export default function AdminPrCustomizeModal({
           <button
             type="button"
             disabled={loading}
-            onClick={props?.onClose}
+            onClick={props?.onCancel}
             className="h-[50px] text-16 w-full font-semibold rounded-lg flex justify-center items-center bg-white text-gray-700 border border-[#D0D5DD] shadow-[0_1px_2px_rgba(16,24,40,0.05)]"
           >
             Cancel

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { ModalProps } from "flowbite-react";
+import { ModalProps } from "antd";
 import { Inter } from "next/font/google";
 import { cn } from "@/utils/cn";
 import { ICustomerAdmin as ICustomer } from "@/types/customer";
@@ -63,10 +63,10 @@ export default function CustomerSettingsModal({
           dataToUpdate.IS_VERIFIED = toBoolean(selectedVerification);
         }
 
-        let { data, error } = await Axios.post("/api/admin/update-customer", {
+        let data = await Axios.post("/api/admin/update-customer", {
           ...dataToUpdate,
           ID: customer.ID,
-        }).then((res) => res.data);
+        });
 
         if (selectedStatus === "DEACTIVATED") {
           await Axios.post("/api/admin/clear-cart", {
@@ -76,14 +76,9 @@ export default function CustomerSettingsModal({
         message.success(t("updateSuccess"));
 
         // @ts-ignore
-        onStatusChange(data as ICustomer);
+        onStatusChange(data.data as ICustomer);
         // @ts-ignore
-        props?.onClose();
-
-        if (!!error) {
-          console.log(error);
-          return message.error(error.message);
-        }
+        props?.onCancel();
       }
     } catch (error: any) {
       message.error(error.message);
@@ -93,12 +88,12 @@ export default function CustomerSettingsModal({
     }
   };
 
-  if (!!!customer.STATUS) return null;
+  if (!!!customer?.STATUS) return null;
 
   return (
     <PopupModal
-      open={props?.show}
-      onClose={props.onClose}
+      open={props.open}
+      onCancel={props.onCancel}
       header={
         <div className="!flex !items-center !gap-5">
           <div className="!p-4 !border !rounded-lg">
@@ -119,7 +114,7 @@ export default function CustomerSettingsModal({
           <button
             type="button"
             disabled={saving}
-            onClick={props?.onClose}
+            onClick={props?.onCancel}
             className="h-[50px] text-16 w-full font-semibold rounded-lg flex justify-center items-center !bg-white text-gray-700 border border-[#D0D5DD] shadow-[0_1px_2px_rgba(16,24,40,0.05)]"
           >
             {t("cancel")}
@@ -152,7 +147,7 @@ export default function CustomerSettingsModal({
           </div>
           <Select
             id="countries"
-            bordered={false}
+            variant="borderless"
             value={selectedStatus}
             onChange={(val: any) => setSelectedStatus(val)}
             className="border-0 bg-transparent text-gray-900 text-16 leading-24 font-medium rounded-lg outline-none shadow-none focus:border-0 focus:outline-none block w-full"
@@ -179,7 +174,7 @@ export default function CustomerSettingsModal({
           </div>
           <Select
             id="countries"
-            bordered={false}
+            variant="borderless"
             value={selectedVerification}
             onChange={(val: any) => setSelectedVerification(val)}
             className="border-0 bg-transparent text-gray-900 text-16 leading-24 font-medium rounded-lg outline-none shadow-none focus:border-0 focus:outline-none block w-full"

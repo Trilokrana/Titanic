@@ -28,7 +28,7 @@ import {
   isProjectFavorite,
 } from "@/utils/functions";
 import Button from "../Customized/Button";
-import { Spinner } from "flowbite-react";
+import Spinner from "@/components/Customized/Spinner";
 import LinkfinderTableExpandedRow from "../Others/LinkfinderTableExpandedRow";
 import { Popover, Tag, Tooltip } from "antd";
 

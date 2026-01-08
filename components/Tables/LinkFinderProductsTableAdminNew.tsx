@@ -4,7 +4,7 @@ import { TRecommendedProduct, TSearchData } from "@/types/search";
 import { ChevronDownIcon, ChevronUpIcon } from "@heroicons/react/24/outline";
 import { Popover } from "antd";
 import { cn } from "@/utils/cn";
-import { Spinner } from "flowbite-react";
+import Spinner from "@/components/Customized/Spinner";
 import { useLocale, useTranslations } from "next-intl";
 import React from "react";
 import styled from "styled-components";

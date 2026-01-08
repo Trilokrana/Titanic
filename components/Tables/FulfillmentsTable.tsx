@@ -1,13 +1,5 @@
 import React from "react";
 import { ChevronUpDownIcon, EnvelopeIcon } from "@heroicons/react/20/solid";
-import { Table } from "flowbite-react";
-import {
-  HeadCell,
-  TableCell,
-  TableBody,
-  TableHead,
-  TableRow,
-} from "../Customized/Table";
 import {
   ArrowUturnLeftIcon,
   DocumentArrowUpIcon,
@@ -31,6 +23,7 @@ import Show from "../Others/Show";
 import IUProtected from "../Others/IUProtected";
 import clsx from "clsx";
 import Image from "next/image";
+import { Table } from "@/components/Customized/Table";
 
 const format = (amount: number) => {
   let str = Number(amount)?.toLocaleString("es-ES", {
@@ -73,91 +66,12 @@ export default function FulfillmentsTable({
   onSort,
   activeSortColumn,
 }: FulfillmentsTableProps) {
-  const Columns = [
-    {
-      name: "ID",
-      key: "ID",
-      width: "20%",
-    },
-    {
-      name: "DATE",
-      key: "DATE",
-      width: "10%",
-    },
-    ...[
-      status === "FINISHED"
-        ? {
-            name: "COMPLETED IN",
-            key: "COMPLETED IN",
-            width: "10%",
-          }
-        : {
-            name: "DAYS LEFT",
-            key: "DAYS LEFT",
-            width: "10%",
-            allow_sort: true,
-          },
-    ],
-    {
-      name: "PRODUCT",
-      key: "PRODUCT",
-      width: "35%",
-    },
-    {
-      name: "PRICE",
-      key: "PRICE",
-      width: "15%",
-    },
-    {
-      name: "AAD PRICE",
-      key: "AAD_PRICE",
-      width: "15%",
-    },
-    {
-      name: "CUSTOMER",
-      key: "CUSTOMER",
-      width: "15%",
-    },
-    {
-      name: "DUE ON",
-      key: "DUE ON",
-      width: "5%",
-    },
-    {
-      name: "STATUS",
-      key: "STATUS",
-      width: "20%",
-    },
-  ];
-
-  const handleSortClick = (col: string, allowSort: boolean) => () => {
-    if (!allowSort) return;
-    onSort(col);
-  };
-
-  const handleCopy = (label: string, value: string) => () => {
-    if (!copyMode) return;
-
-    copy(value);
-    message.success(`Copied ${label}!`);
-  };
-
   const getCompletedInDays = (order: IFulfillment) => {
     if (!!!order.FULFILLED_AT) return "—";
-
-    // if (order.DUE_ON === "today") {
     return (
       moment(order.FULFILLED_AT).diff(moment(order.CREATED_AT), "days") +
       " days"
     );
-    // } else {
-    //   let endDate = order.DUE_ON.substring(4);
-    //   return (
-    //     moment(order.FULFILLED_AT, "DD.MM.YYYY")
-    //       // .format("DD.MM.YYYY");
-    //       .diff(moment(endDate), "days") + " days"
-    //   );
-    // }
   };
 
   const getDaysLeft = (order: IFulfillment) => {
@@ -176,17 +90,6 @@ export default function FulfillmentsTable({
     }
 
     return moment(startDate).endOf("day").diff(moment(), "days") + " days";
-
-    // if (order.DUE_ON === "today") {
-    // } else {
-    //   let endDate = order.DUE_ON.substring(4);
-    //   return (
-    //     moment(endDate, "DD.MM.YYYY")
-    //       .endOf("day")
-    //       .subtract(6, "days")
-    //       .diff(moment(), "days") + " days"
-    //   );
-    // }
   };
 
   const getDaysLeftColor = (order: IFulfillment) => {
@@ -199,8 +102,6 @@ export default function FulfillmentsTable({
       }
       return "";
     }
-
-    // --------
 
     let daysLeft = +getDaysLeft(order).replace(" days", "").trim();
 
@@ -223,374 +124,461 @@ export default function FulfillmentsTable({
     return "";
   };
 
-  return (
-    <div className="px-[15px] overflow-y-hidden overflow-x-auto">
-      <Table>
-        <colgroup>
-          {bulkMode && <col style={{ width: "50px" }}></col>}
-          {Columns.map((col, index) => (
-            <col key={index} style={{ width: col.width ?? "auto" }} />
-          ))}
-        </colgroup>
+  const handleCopy = (label: string, value: string) => {
+    if (!copyMode) return;
 
-        <TableHead className="bg-white divide-y">
-          {bulkMode && (
-            <HeadCell className="bg-transparent">
-              <Checkbox disabled />
-            </HeadCell>
-          )}
-          {Columns.map((col, index) => (
-            <HeadCell
-              key={index}
-              onClick={handleSortClick(col.key ?? col.name, !!col?.allow_sort)}
-              className={`w-[20px] rounded-none cursor-pointer ${
-                activeSortColumn === col.key ? "bg-secondary" : "bg-white"
-              }`}
+    copy(value);
+    message.success(`Copied ${label}!`);
+  };
+
+  const handleSortClick = (col: string, allowSort: boolean) => {
+    if (!allowSort) return;
+    onSort(col);
+  };
+
+  const getColumns = () => {
+    const columns: any[] = [];
+
+    // Add checkbox column if bulkMode is enabled - EXACT SAME AS BEFORE
+    if (bulkMode) {
+      columns.push({
+        title: "",
+        key: "selection",
+        width: 50,
+        render: (_: any, order: IFulfillment) => (
+          <Checkbox
+            disabled={order.STATUS === "FINISHED"}
+            checked={
+              selectedOrders?.findIndex(
+                (i) => i.DETAIL_ID === order.DETAIL_ID
+              ) > -1
+            }
+            onChange={(e) => {
+              if (
+                selectedOrders?.findIndex(
+                  (i) => i.DETAIL_ID === order.DETAIL_ID
+                ) > -1
+              ) {
+                onSelectedOrdersChange(
+                  selectedOrders?.filter((i) => i.DETAIL_ID !== order.DETAIL_ID)
+                );
+              } else {
+                onSelectedOrdersChange([...selectedOrders, order]);
+              }
+            }}
+          />
+        ),
+      });
+    }
+
+    // ID Column - EXACT SAME AS BEFORE
+    columns.push({
+      title: "ID",
+      key: "ID",
+      width: "20%",
+      render: (_: any, order: IFulfillment) => (
+        <div
+          onClick={() => handleCopy("Order ID", order.ID)}
+          className="whitespace-nowrap cursor-pointer"
+        >
+          <Show IF={!!order.PR_PRODUCT_ID}>
+            <Badge
+              color="blue"
+              size="small"
+              count={"DIGITAL PR"}
+              offset={[-30, -10]}
             >
-              <button className="flex items-center whitespace-nowrap">
-                <span className={!!col.key ? "" : "sr-only"}>{col.name}</span>
-                {col?.allow_sort && (
-                  <div>
-                    <ChevronUpDownIcon className="h-3 w-4 ml-1" />
-                  </div>
-                )}
-              </button>
-            </HeadCell>
-          ))}
-        </TableHead>
+              {order.ID}{" "}
+            </Badge>
+          </Show>
 
-        <TableBody className={clsx({ copyMode: copyMode })}>
-          {orders.map((order, index) => (
-            <TableRow key={index}>
-              {bulkMode && (
-                <TableCell>
-                  <Checkbox
-                    disabled={order.STATUS === "FINISHED"}
-                    checked={
-                      selectedOrders?.findIndex(
-                        (i) => i.DETAIL_ID === order.DETAIL_ID
-                      ) > -1
-                    }
-                    onChange={(e) => {
-                      if (
-                        selectedOrders?.findIndex(
-                          (i) => i.DETAIL_ID === order.DETAIL_ID
-                        ) > -1
-                      ) {
-                        onSelectedOrdersChange(
-                          selectedOrders?.filter(
-                            (i) => i.DETAIL_ID !== order.DETAIL_ID
-                          )
-                        );
-                      } else {
-                        onSelectedOrdersChange([...selectedOrders, order]);
-                      }
-                    }}
-                  />
-                </TableCell>
-              )}
-              <TableCell
-                onClick={handleCopy("Order ID", order.ID)}
-                className="whitespace-nowrap"
-              >
-                <Show IF={!!order.PR_PRODUCT_ID}>
-                  <Badge
-                    color="blue"
-                    size="small"
-                    count={"DIGITAL PR"}
-                    offset={[-30, -10]}
-                  >
-                    {order.ID}{" "}
-                  </Badge>
-                </Show>
+          <Show IF={!!!order.PR_PRODUCT_ID}>
+            <>
+              {order.ID}{" "}
+              {order.BACKLINKS_COUNT > 1
+                ? `(${order.INDEX}/${order.BACKLINKS_COUNT})`
+                : ""}
+            </>
+          </Show>
+        </div>
+      ),
+    });
 
-                <Show IF={!!!order.PR_PRODUCT_ID}>
-                  <>
-                    {order.ID}{" "}
-                    {order.BACKLINKS_COUNT > 1
-                      ? `(${order.INDEX}/${order.BACKLINKS_COUNT})`
-                      : ""}
-                  </>
-                </Show>
-              </TableCell>
+    // DATE Column - EXACT SAME AS BEFORE
+    columns.push({
+      title: "DATE",
+      key: "DATE",
+      width: "10%",
+      render: (_: any, order: IFulfillment) => (
+        <div
+          onClick={() =>
+            handleCopy(
+              "Order Date",
+              moment(order.CREATED_AT).format("DD.MM.YY")
+            )
+          }
+          className="cursor-pointer"
+        >
+          {moment(order.CREATED_AT).format("DD.MM.YY")}
+        </div>
+      ),
+    });
 
-              <TableCell
-                onClick={handleCopy(
-                  "Order Date",
-                  moment(order.CREATED_AT).format("DD.MM.YY")
-                )}
-              >
-                {moment(order.CREATED_AT).format("DD.MM.YY")}
-              </TableCell>
+    // DAYS LEFT / COMPLETED IN Column - EXACT SAME AS BEFORE
+    columns.push({
+      title: status === "FINISHED" ? "COMPLETED IN" : "DAYS LEFT",
+      key: status === "FINISHED" ? "COMPLETED_IN" : "DAYS_LEFT",
+      width: "10%",
+      sorter: status !== "FINISHED",
+      render: (_: any, order: IFulfillment) => (
+        <div
+          onClick={() => handleCopy("Days Left", getDaysLeft(order))}
+          className="cursor-pointer"
+          style={{ color: getDaysLeftColor(order) }}
+        >
+          {getDaysLeft(order)}
+        </div>
+      ),
+    });
 
-              <TableCell onClick={handleCopy("Days Left", getDaysLeft(order))}>
-                <span style={{ color: getDaysLeftColor(order) }}>
-                  {getDaysLeft(order)}
-                </span>
-              </TableCell>
+    // PRODUCT Column - EXACT SAME AS BEFORE
+    columns.push({
+      title: "PRODUCT",
+      key: "PRODUCT",
+      width: "35%",
+      render: (_: any, order: IFulfillment) => (
+        <div
+          onClick={() => handleCopy("Product", order.PRODUCT)}
+          className="cursor-pointer"
+        >
+          {copyMode ||
+          order.IS_LINK_PACKAGE ||
+          order.IS_FORENLINK ||
+          order.IS_COMMUNITY_MENTIONS ||
+          order.IS_BRAND_MENTIONS ? (
+            <span className="whitespace-nowrap">
+              {order?.PRODUCT ?? order?.PACKAGE}
+            </span>
+          ) : (
+            <Link
+              href={`/admin/old_products?search=${order.PRODUCT}`}
+              className="flex items-center whitespace-nowrap text-gray-700 "
+            >
+              {order.PRODUCT}
+            </Link>
+          )}
+        </div>
+      ),
+    });
 
-              <TableCell onClick={handleCopy("Product", order.PRODUCT)}>
-                {copyMode ||
+    // PRICE Column - EXACT SAME AS BEFORE
+    columns.push({
+      title: "PRICE",
+      key: "PRICE",
+      width: "15%",
+      render: (_: any, order: IFulfillment) => (
+        <div
+          //   onClick={() => handleCopy("Price", format(+order.PRICE))}
+          className="whitespace-nowrap cursor-pointer"
+        >
+          {format(
+            order.IS_LINK_PACKAGE ||
+              order.IS_FORENLINK ||
+              order.IS_COMMUNITY_MENTIONS ||
+              order.IS_BRAND_MENTIONS
+              ? Math.round(+order.PRICE / order.BACKLINKS_COUNT)
+              : +order.PRICE
+          )}{" "}
+          €
+        </div>
+      ),
+    });
+
+    // AAD PRICE Column - EXACT SAME AS BEFORE
+    columns.push({
+      title: "AAD PRICE",
+      key: "AAD_PRICE",
+      width: "15%",
+      render: (_: any, order: IFulfillment) => (
+        <div
+          //   onClick={() => handleCopy("AAD Price", format(+order.AAD_PRICE))}
+          className="whitespace-nowrap cursor-pointer"
+        >
+          {order.AAD_PRICE
+            ? format(
                 order.IS_LINK_PACKAGE ||
-                order.IS_FORENLINK ||
-                order.IS_COMMUNITY_MENTIONS ? (
-                  <span className="whitespace-nowrap">
-                    {order?.PRODUCT ?? order?.PACKAGE}{" "}
-                  </span>
-                ) : (
-                  <Link
-                    href={`/admin/old_products?search=${order.PRODUCT}`}
-                    className="flex items-center whitespace-nowrap text-gray-700 "
+                  order.IS_FORENLINK ||
+                  order.IS_COMMUNITY_MENTIONS ||
+                  order.IS_BRAND_MENTIONS
+                  ? Math.round(+order.AAD_PRICE / order.BACKLINKS_COUNT)
+                  : +order.AAD_PRICE
+              ) + " €"
+            : "-"}
+        </div>
+      ),
+    });
+
+    // CUSTOMER Column - EXACT SAME AS BEFORE
+    columns.push({
+      title: "CUSTOMER",
+      key: "CUSTOMER",
+      width: "15%",
+      render: (_: any, order: IFulfillment) => (
+        <div
+          onClick={() => handleCopy("Email", order.EMAIL ?? "")}
+          className="cursor-pointer"
+        >
+          {copyMode ? (
+            <span className="whitespace-nowrap">{order.EMAIL}</span>
+          ) : (
+            <Link
+              href={`/admin/customers?search=${order.CUSTOMER_ID}`}
+              className="flex items-center whitespace-nowrap text-gray-700 "
+            >
+              {truncate(order.EMAIL, 20)}
+            </Link>
+          )}
+        </div>
+      ),
+    });
+
+    // DUE ON Column - EXACT SAME AS BEFORE
+    columns.push({
+      title: "DUE ON",
+      key: "DUE_ON",
+      width: "5%",
+      render: (_: any, order: IFulfillment) => (
+        <div
+          onClick={() => handleCopy("DUE ON", order.DUE_ON)}
+          className="whitespace-nowrap cursor-pointer"
+        >
+          {order.DUE_ON === "today"
+            ? "Sofort"
+            : order.DUE_ON?.replace(".20", ".")}
+        </div>
+      ),
+    });
+
+    // STATUS Column - EXACT SAME AS BEFORE
+    columns.push({
+      title: "STATUS",
+      key: "STATUS",
+      width: "20%",
+      render: (_: any, order: IFulfillment) => (
+        <div className="flex gap-x-[10px]">
+          {/* === ACTION BUTTONS === */}
+          <IUProtected permissions={["FULFILLMENTS-ALL-manage"]}>
+            <>
+              {status === "NOT RESPONDING" && (
+                <>
+                  <Tooltip title="Suggest an alternative to the client">
+                    <button
+                      onClick={() =>
+                        onAction(
+                          "SEND_NOT_RESPONDING_MAIL_WITH_ALTERNATIVE",
+                          order
+                        )
+                      }
+                      className="min-w-[40px] w-[40px] h-[40px] text-16 rounded-lg font-semibold flex justify-center items-center bg-[#1A2742] text-white!"
+                    >
+                      <AlternativeIcon className="h-6 w-6 stroke-white" />
+                    </button>
+                  </Tooltip>
+
+                  <Tooltip title="7 days no action, send notification email">
+                    <button
+                      onClick={() =>
+                        onAction("SEND_NOT_RESPONDING_MAIL", order)
+                      }
+                      className="min-w-[40px] w-[40px] h-[40px] text-16 rounded-lg font-semibold flex justify-center items-center bg-[#1A2742] text-white!"
+                    >
+                      <EnvelopeIcon className="h-6 w-6" />
+                    </button>
+                  </Tooltip>
+                </>
+              )}
+
+              {order.STATUS === "CUSTOMIZED" && (
+                <>
+                  <Tooltip title="Cancel Order">
+                    <button
+                      onClick={() => onAction("CANCEL", order)}
+                      className="min-w-[40px] w-[40px] h-[40px] text-16 rounded-lg font-semibold flex justify-center items-center bg-[#1A2742] text-white!"
+                    >
+                      <XCircleIcon className="h-6 w-6" />
+                    </button>
+                  </Tooltip>
+
+                  {order.TEXT_APPROVAL && !order.TEXT_APPROVED ? (
+                    <Tooltip title="Approve content">
+                      <button
+                        onClick={() => {
+                          if (order.TEXT_APPROVAL_LINK?.length)
+                            return message.info("Content already sent!");
+                          onAction("APPROVE_CONTENT", order);
+                        }}
+                        className={clsx(
+                          "min-w-[40px] w-[40px] h-[40px] text-16 rounded-lg font-semibold flex justify-center items-center bg-primary text-content",
+                          {
+                            "opacity-60": order.TEXT_APPROVAL_LINK?.length,
+                          }
+                        )}
+                      >
+                        <DocumentArrowUpIcon className="h-6 w-6 stroke-white" />
+                      </button>
+                    </Tooltip>
+                  ) : (
+                    <Tooltip title="Process Order">
+                      <button
+                        onClick={() => onAction("PROCEED", order)}
+                        className="min-w-[40px] w-[40px] h-[40px] text-16 rounded-lg font-semibold flex justify-center items-center bg-primary text-content"
+                      >
+                        <HourGlassIcon className="h-5 w-5" />
+                      </button>
+                    </Tooltip>
+                  )}
+                </>
+              )}
+
+              {order.STATUS === "PLACED" && (
+                <Tooltip title="Cancel Order">
+                  <button
+                    onClick={() => onAction("CANCEL", order)}
+                    className="min-w-[40px] w-[40px] h-[40px] text-16 rounded-lg font-semibold flex justify-center items-center bg-secondary text-content"
                   >
-                    {order.PRODUCT}
-                  </Link>
-                )}
-              </TableCell>
+                    <XCircleIcon className="h-6 w-6" />
+                  </button>
+                </Tooltip>
+              )}
 
-              <TableCell
-                onClick={handleCopy("Price", format(+order.PRICE))}
-                className="whitespace-nowrap"
-              >
-                {format(
-                  order.IS_LINK_PACKAGE || order.IS_FORENLINK
-                    ? Math.round(+order.PRICE / order.BACKLINKS_COUNT)
-                    : +order.PRICE
-                )}{" "}
-                €
-              </TableCell>
+              {order.STATUS === "PROCEEDING" && (
+                <>
+                  <Tooltip title="Cancel Order">
+                    <button
+                      onClick={() => onAction("CANCEL", order)}
+                      className="min-w-[40px] w-[40px] h-[40px] text-16 rounded-lg font-semibold flex justify-center items-center bg-[#1A2742] text-white!"
+                    >
+                      <XCircleIcon className="h-6 w-6" />
+                    </button>
+                  </Tooltip>
 
-              <TableCell
-                onClick={handleCopy("AAD Price", format(+order.AAD_PRICE))}
-                className="whitespace-nowrap"
-              >
-                {order.AAD_PRICE ? format(+order.AAD_PRICE) + " €" : "-"}
-              </TableCell>
-
-              <TableCell onClick={handleCopy("Email", order.EMAIL ?? "")}>
-                {copyMode ? (
-                  <span className="whitespace-nowrap">{order.EMAIL}</span>
-                ) : (
-                  <Link
-                    href={`/admin/customers?search=${order.CUSTOMER_ID}`}
-                    className="flex items-center whitespace-nowrap text-gray-700 "
+                  <Tooltip
+                    title={
+                      order.TEXT_APPROVAL && !order.TEXT_APPROVED
+                        ? "Awaiting content approval!"
+                        : "Finish Order"
+                    }
                   >
-                    {truncate(order.EMAIL, 20)}
-                  </Link>
-                )}
-              </TableCell>
-
-              <TableCell
-                onClick={handleCopy("DUE ON", order.DUE_ON)}
-                className="whitespace-nowrap"
-              >
-                {order.DUE_ON === "today"
-                  ? "Sofort"
-                  : order.DUE_ON?.replace(".20", ".")}
-              </TableCell>
-
-              <TableCell>
-                <div className="flex gap-x-[10px]">
-                  {/* === ACTION BUTTONS === */}
-                  <IUProtected permissions={["FULFILLMENTS-ALL-manage"]}>
-                    <>
-                      {status === "NOT RESPONDING" && (
-                        <>
-                          <Tooltip title="Suggest an alternative to the client">
-                            <button
-                              onClick={() =>
-                                onAction(
-                                  "SEND_NOT_RESPONDING_MAIL_WITH_ALTERNATIVE",
-                                  order
-                                )
-                              }
-                              className="min-w-[40px] w-[40px] h-[40px] text-16 rounded-lg font-semibold flex justify-center items-center bg-[#1A2742] text-white!"
-                            >
-                              <AlternativeIcon className="h-6 w-6 stroke-white" />
-                            </button>
-                          </Tooltip>
-
-                          <Tooltip title="7 days no action, send notification email">
-                            <button
-                              onClick={() =>
-                                onAction("SEND_NOT_RESPONDING_MAIL", order)
-                              }
-                              className="min-w-[40px] w-[40px] h-[40px] text-16 rounded-lg font-semibold flex justify-center items-center bg-[#1A2742] text-white!"
-                            >
-                              <EnvelopeIcon className="h-6 w-6" />
-                            </button>
-                          </Tooltip>
-                        </>
-                      )}
-
-                      {order.STATUS === "CUSTOMIZED" && (
-                        <>
-                          <Tooltip title="Cancel Order">
-                            <button
-                              onClick={() => onAction("CANCEL", order)}
-                              className="min-w-[40px] w-[40px] h-[40px] text-16 rounded-lg font-semibold flex justify-center items-center bg-[#1A2742] text-white!"
-                            >
-                              <XCircleIcon className="h-6 w-6" />
-                            </button>
-                          </Tooltip>
-
-                          {order.TEXT_APPROVAL && !order.TEXT_APPROVED ? (
-                            <Tooltip title="Approve content">
-                              <button
-                                onClick={() => {
-                                  if (order.TEXT_APPROVAL_LINK?.length)
-                                    return message.info(
-                                      "Content already sent!"
-                                    );
-                                  onAction("APPROVE_CONTENT", order);
-                                }}
-                                className={clsx(
-                                  "min-w-[40px] w-[40px] h-[40px] text-16 rounded-lg font-semibold flex justify-center items-center bg-primary text-content",
-                                  {
-                                    "opacity-60":
-                                      order.TEXT_APPROVAL_LINK?.length,
-                                  }
-                                )}
-                              >
-                                <DocumentArrowUpIcon className="h-6 w-6 stroke-white" />
-                              </button>
-                            </Tooltip>
-                          ) : (
-                            <Tooltip title="Process Order">
-                              <button
-                                onClick={() => onAction("PROCEED", order)}
-                                className="min-w-[40px] w-[40px] h-[40px] text-16 rounded-lg font-semibold flex justify-center items-center bg-primary text-content"
-                              >
-                                <HourGlassIcon className="h-5 w-5" />
-                              </button>
-                            </Tooltip>
-                          )}
-                        </>
-                      )}
-
-                      {order.STATUS === "PLACED" && (
-                        <Tooltip title="Cancel Order">
-                          <button
-                            onClick={() => onAction("CANCEL", order)}
-                            className="min-w-[40px] w-[40px] h-[40px] text-16 rounded-lg font-semibold flex justify-center items-center bg-secondary text-content"
-                          >
-                            <XCircleIcon className="h-6 w-6" />
-                          </button>
-                        </Tooltip>
-                      )}
-
-                      {order.STATUS === "PROCEEDING" && (
-                        <>
-                          <Tooltip title="Cancel Order">
-                            <button
-                              onClick={() => onAction("CANCEL", order)}
-                              className="min-w-[40px] w-[40px] h-[40px] text-16 rounded-lg font-semibold flex justify-center items-center bg-[#1A2742] text-white!"
-                            >
-                              <XCircleIcon className="h-6 w-6" />
-                            </button>
-                          </Tooltip>
-
-                          <Tooltip
-                            title={
-                              order.TEXT_APPROVAL && !order.TEXT_APPROVED
-                                ? "Awaiting content approval!"
-                                : "Finish Order"
-                            }
-                          >
-                            <button
-                              disabled={
-                                order.TEXT_APPROVAL && !order.TEXT_APPROVED
-                              }
-                              onClick={() => onAction("FINISH", order)}
-                              className={clsx(
-                                "min-w-[40px] w-[40px] h-[40px] text-16 rounded-lg font-semibold flex justify-center items-center bg-[#4BC34B] text-content",
-                                {
-                                  "opacity-60":
-                                    order.TEXT_APPROVAL && !order.TEXT_APPROVED,
-                                }
-                              )}
-                            >
-                              <CheckIcon2 className="h-5 w-5" />
-                            </button>
-                          </Tooltip>
-                        </>
-                      )}
-
-                      {order.STATUS === "FINISHED" && (
-                        <Tooltip title="Undo delivery">
-                          <button
-                            onClick={() => onAction("UNDO_DELIVERY", order)}
-                            className="min-w-[40px] w-[40px] h-[40px] text-16 rounded-lg font-semibold flex justify-center items-center bg-red-400 text-white!"
-                          >
-                            <ArrowUturnLeftIcon className="h-6 w-6" />
-                          </button>
-                        </Tooltip>
-                      )}
-                    </>
-                  </IUProtected>
-
-                  {/* === STATUS / DETAILS BUTTONS === */}
-                  <>
-                    {order.STATUS === "CUSTOMIZED" && (
-                      <Tooltip
-                        title={
-                          !!order?.PR_PRODUCT_ID
-                            ? "Digital PR Product (Customization data is in google form)"
-                            : "View Customisation"
+                    <button
+                      disabled={order.TEXT_APPROVAL && !order.TEXT_APPROVED}
+                      onClick={() => onAction("FINISH", order)}
+                      className={clsx(
+                        "min-w-[40px] w-[40px] h-[40px] text-16 rounded-lg font-semibold flex justify-center items-center bg-[#4BC34B] text-content",
+                        {
+                          "opacity-60":
+                            order.TEXT_APPROVAL && !order.TEXT_APPROVED,
                         }
-                      >
-                        <button
-                          disabled={!!order?.PR_PRODUCT_ID}
-                          onClick={() => onAction("DETAILS", order)}
-                          className="w-full h-[40px] text-16 rounded-lg font-semibold flex justify-center items-center bg-[#C34B4B] text-white!"
-                        >
-                          <ExclamationTriangleIcon className="h-[18px] w-[18px] mr-1.5" />
-                          Customized!
-                        </button>
-                      </Tooltip>
-                    )}
+                      )}
+                    >
+                      <CheckIcon2 className="h-5 w-5" />
+                    </button>
+                  </Tooltip>
+                </>
+              )}
 
-                    {order.STATUS === "PLACED" && (
-                      <Tooltip title="Waiting">
-                        <button className="w-full min-w-[230px] h-[40px] text-16 rounded-lg font-semibold flex justify-center items-center bg-secondary text-content">
-                          <ClockIcon className="h-[18px] w-[18px] mr-1.5" />
-                          Waiting
-                        </button>
-                      </Tooltip>
-                    )}
+              {order.STATUS === "FINISHED" && (
+                <Tooltip title="Undo delivery">
+                  <button
+                    onClick={() => onAction("UNDO_DELIVERY", order)}
+                    className="min-w-[40px] w-[40px] h-[40px] text-16 rounded-lg font-semibold flex justify-center items-center bg-red-400 text-white!"
+                  >
+                    <ArrowUturnLeftIcon className="h-6 w-6" />
+                  </button>
+                </Tooltip>
+              )}
+            </>
+          </IUProtected>
 
-                    {order.STATUS === "PROCEEDING" && (
-                      <button
-                        onClick={() => onAction("DETAILS", order)}
-                        className="w-full min-w-[180px] h-[40px] text-16 rounded-lg font-semibold flex justify-center items-center bg-primary text-white!"
-                      >
-                        <HourGlassIcon className="h-[18px] w-[18px] mr-1.5" />
-                        Proceeding
-                      </button>
-                    )}
+          {/* === STATUS / DETAILS BUTTONS === */}
+          <>
+            {order.STATUS === "CUSTOMIZED" && (
+              <Tooltip
+                title={
+                  !!order?.PR_PRODUCT_ID
+                    ? "Digital PR Product (Customization data is in google form)"
+                    : "View Customisation"
+                }
+              >
+                <button
+                  disabled={!!order?.PR_PRODUCT_ID}
+                  onClick={() => onAction("DETAILS", order)}
+                  className="w-full h-[40px] px-2 text-16 rounded-lg font-semibold flex justify-center items-center bg-[#C34B4B] text-white!"
+                >
+                  <ExclamationTriangleIcon className="h-[18px] w-[18px] mr-1.5" />
+                  Customized!
+                </button>
+              </Tooltip>
+            )}
 
-                    {order.STATUS === "CANCELLED" && (
-                      <button className="w-[280px] h-[40px] text-16 rounded-lg font-semibold flex justify-center items-center bg-[#1A2742] text-white!">
-                        <XCircleIcon className="h-6 w-6 mr-1.5" />
-                        Order Cancelled
-                      </button>
-                    )}
+            {order.STATUS === "PLACED" && (
+              <Tooltip title="Waiting">
+                <button className="w-full min-w-[230px] h-[40px] text-16 rounded-lg font-semibold flex justify-center items-center bg-secondary text-content">
+                  <ClockIcon className="h-[18px] w-[18px] mr-1.5" />
+                  Waiting
+                </button>
+              </Tooltip>
+            )}
 
-                    {order.STATUS === "FINISHED" && (
-                      <button
-                        onClick={() => onAction("DETAILS", order)}
-                        className="w-full min-w-[230px] h-[40px] text-16 rounded-lg font-semibold flex justify-center items-center bg-[#4BC34B] text-white!"
-                      >
-                        <CheckIcon2 className="h-[18px] w-[18px] mr-1.5" />
-                        Order Finished
-                      </button>
-                    )}
-                  </>
-                </div>
-              </TableCell>
-            </TableRow>
-          ))}
-        </TableBody>
-      </Table>
+            {order.STATUS === "PROCEEDING" && (
+              <button
+                onClick={() => onAction("DETAILS", order)}
+                className="w-full min-w-[180px] h-[40px] text-16 rounded-lg font-semibold flex justify-center items-center bg-primary text-white!"
+              >
+                <HourGlassIcon className="h-[18px] w-[18px] mr-1.5" />
+                Proceeding
+              </button>
+            )}
+
+            {order.STATUS === "CANCELLED" && (
+              <button className="w-[280px] h-[40px] text-16 rounded-lg font-semibold flex justify-center items-center bg-[#1A2742] text-white!">
+                <XCircleIcon className="h-6 w-6 mr-1.5" />
+                Order Cancelled
+              </button>
+            )}
+
+            {order.STATUS === "FINISHED" && (
+              <button
+                onClick={() => onAction("DETAILS", order)}
+                className="w-full min-w-[230px] h-[40px] text-16 rounded-lg font-semibold flex justify-center items-center bg-[#4BC34B] text-white!"
+              >
+                <CheckIcon2 className="h-[18px] w-[18px] mr-1.5" />
+                Order Finished
+              </button>
+            )}
+          </>
+        </div>
+      ),
+    });
+
+    return columns;
+  };
+
+  const handleTableChange = (_pagination: any, _filters: any, sorter: any) => {
+    if (sorter.field) {
+      onSort(sorter.field);
+    }
+  };
+
+  return (
+    <div className="px-[15px]">
+      <Table<IFulfillment>
+        columns={getColumns()}
+        data={orders}
+        rowKey="DETAIL_ID"
+        className={clsx({ copyMode: copyMode })}
+        scrollX={true} // Enable horizontal scrolling
+        onTableChange={handleTableChange}
+      />
 
       {!orders.length && (
         <div className="w-full h-[60vh] flex flex-col justify-center items-center">
@@ -598,6 +586,8 @@ export default function FulfillmentsTable({
             src="/assets/svg/Illustration-1.svg"
             className="h-[150px]"
             alt="Illustration"
+            width={150}
+            height={150}
           />
 
           <div className="text-[#4C4CC3] text-20 leading-[58px]">

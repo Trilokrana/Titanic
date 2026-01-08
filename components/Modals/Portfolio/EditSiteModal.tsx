@@ -11,7 +11,7 @@ import { message, Modal } from "antd";
 import { cn } from "@/utils/cn";
 import { TPublisherDomainData } from "@/types/publisher";
 import Show from "@/components/Others/Show";
-import { Spinner } from "flowbite-react";
+import Spinner from "@/components/Customized/Spinner";
 import Button from "@/components/Customized/Button";
 import { useFormik } from "formik";
 import Axios from "@/utils/axios";

@@ -5,7 +5,7 @@ import { LoadingOutlined } from "@ant-design/icons";
 import { GlobeAltIcon, PlusIcon, XMarkIcon } from "@heroicons/react/24/outline";
 import { Button, Spin } from "antd";
 import clsx from "clsx";
-import { Spinner } from "flowbite-react";
+import Spinner from "@/components/Customized/Spinner";
 import { useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
 import React, { useEffect, useRef, useState } from "react";

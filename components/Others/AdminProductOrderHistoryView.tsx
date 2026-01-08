@@ -3,7 +3,7 @@ import { ArrowTopRightOnSquareIcon } from "@heroicons/react/24/outline";
 import Pagination from "../Customized/Pagination";
 import Axios from "@/utils/axios";
 import { Empty, message } from "antd";
-import { Spinner } from "flowbite-react";
+import Spinner from "@/components/Customized/Spinner";
 import moment from "moment";
 import { formatMinutesDuration } from "@/utils/functions";
 import { cn } from "@/utils/cn";

@@ -5,7 +5,7 @@ import { ArrowTopRightOnSquareIcon } from "@heroicons/react/24/outline";
 import Pagination from "../Customized/Pagination";
 import { TPublisherOrder } from "@/types/publisher";
 import { format, parseISO } from "date-fns";
-import { Spinner } from "flowbite-react";
+import Spinner from "@/components/Customized/Spinner";
 import { cn } from "@/utils/cn";
 import { Link } from "@/i18n/routing";
 

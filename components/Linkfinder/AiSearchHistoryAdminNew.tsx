@@ -5,7 +5,7 @@ import Axios from "@/utils/axios";
 import { formatNumber } from "@/utils/functions";
 import { Input, message } from "antd";
 import clsx from "clsx";
-import { Spinner } from "flowbite-react";
+import Spinner from "@/components/Customized/Spinner";
 import moment from "moment";
 import { useLocale, useTranslations } from "next-intl";
 import { Inter } from "next/font/google";

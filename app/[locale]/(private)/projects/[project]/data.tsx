@@ -16,7 +16,7 @@ import { useShared } from "@/context/SharedContext";
 import { ILinkProfile, ICustomerProject } from "@/types/project";
 import Axios from "@/utils/axios";
 import { Tabs, TabsProps } from "antd";
-import { Spinner } from "flowbite-react";
+import Spinner from "@/components/Customized/Spinner";
 import { useTranslations } from "next-intl";
 import { useParams, useSearchParams } from "next/navigation";
 import { useRouter } from "@/i18n/routing";
@@ -127,7 +127,7 @@ export default function Project() {
           <Button
             type="text"
             $color="#FFFAEB"
-            className="h-[36px] px-5 text-[#B54708] text-14 font-medium border-[#FEDF89] hover:opacity-[0.5!important]"
+            className="h-9 px-5 text-[#B54708] text-14 font-medium border-[#FEDF89] hover:opacity-[0.5!important]"
             onClick={toggleAddLinkProfile}
           >
             {t("Add new domains")}
@@ -135,7 +135,7 @@ export default function Project() {
           <Button
             type="text"
             $color="#FFFAEB"
-            className="h-[36px] px-5 text-[#B54708] text-14 font-medium border-[#FEDF89] hover:opacity-[0.5!important]"
+            className="h-9 px-5 text-[#B54708] text-14 font-medium border-[#FEDF89] hover:opacity-[0.5!important]"
             onClick={toggleClearLinkProfile}
           >
             {t("Delete link profile")}
@@ -147,7 +147,7 @@ export default function Project() {
             <Button
               type="text"
               $color="#FFFAEB"
-              className="h-[36px] px-5 text-[#B54708] text-14 font-medium border-[#FEDF89] hover:opacity-[0.5!important]"
+              className="h-9 px-5 text-[#B54708] text-14 font-medium border-[#FEDF89] hover:opacity-[0.5!important]"
               onClick={handleArchive}
             >
               {t("Archive project")}
@@ -156,7 +156,7 @@ export default function Project() {
             <Button
               type="text"
               $color="#FFFAEB"
-              className="h-[36px] px-5 text-[#B54708] text-14 font-medium border-[#FEDF89] hover:opacity-[0.5!important]"
+              className="h-9 px-5 text-[#B54708] text-14 font-medium border-[#FEDF89] hover:opacity-[0.5!important]"
               onClick={handleUnarchive}
             >
               {t("Unarchive project")}
@@ -254,17 +254,17 @@ export default function Project() {
               </div>
               <button
                 onClick={toggleAddLinkProfile}
-                className="mt-[20px] h-[40px] w-[280px] text-[15px] bg-[#4BC34B] text-white! font-semibold rounded-lg"
+                className="mt-5 h-10 w-[280px] text-[15px] bg-[#4BC34B] text-white! font-semibold rounded-lg"
               >
                 {t("Upload link profile!")}
               </button>
               <Button
                 onClick={() => router.push("/linkfinder-ai")}
-                className="mt-[20px] h-[40px] w-[280px] text-[15px] text-primary rounded-lg border-primary"
+                className="mt-5 h-10 w-[280px] text-[15px] text-primary rounded-lg border-primary"
               >
                 <span className="relative font-medium">
                   {t("Sync from Linkfinder")}
-                  <AiBadgeIcon className="absolute -right-[22px] top-[4px]" />
+                  <AiBadgeIcon className="absolute -right-[22px] top-1" />
                 </span>
               </Button>
             </div>
@@ -278,24 +278,24 @@ export default function Project() {
     <div>
       <BasicMeta title={(projectId as string) ?? ""} />
 
-      <ArchiveProjectModal show={archiveModalVisible} onClose={handleArchive} />
+      <ArchiveProjectModal open={archiveModalVisible} onCancel={handleArchive} />
       <UnarchiveProjectModal
-        show={unarchiveModalVisible}
-        onClose={handleUnarchive}
+        open={unarchiveModalVisible}
+        onCancel={handleUnarchive}
       />
       <AddLinkProfileModal
-        show={addLinkprofilesModalVisible}
-        onClose={toggleAddLinkProfile}
+        open={addLinkprofilesModalVisible}
+        onCancel={toggleAddLinkProfile}
         onSuccess={() => setLinkprofileLoading(true)}
       />
       <ClearLinkProfileModal
-        show={clearLinkProfileModalVisible}
-        onClose={toggleClearLinkProfile}
+        open={clearLinkProfileModalVisible}
+        onCancel={toggleClearLinkProfile}
         onSuccess={() => setLinkprofileLoading(true)}
       />
       <DeleteLinkProfileModal
-        show={deleteLinkprofileModalVisible}
-        onClose={toggleDeleteLinkProfile}
+        open={deleteLinkprofileModalVisible}
+        onCancel={toggleDeleteLinkProfile}
         linkProfile={selectedLinkProfile}
         onSuccess={() => {
           setLinkprofileLoading(true);
@@ -304,12 +304,12 @@ export default function Project() {
       />
 
       <div className="text-content text-22 xl:text-24 font-medium leading-[38px] flex justify-between items-center">
-        <div className="flex-1 ml-[28px] text-22 text-content font-medium">
+        <div className="flex-1 ml-7 text-22 text-content font-medium">
           {projectId}
         </div>
       </div>
 
-      <div className="mt-5 pb-4 bg-white rounded-[8px]">
+      <div className="mt-5 pb-4 bg-white rounded-lg">
         <CustomTabs
           activeKey={tab}
           items={tabItems}

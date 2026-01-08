@@ -639,3 +639,28 @@ select:focus {
   flex: 1;
   max-width: 45px;
 }
+.custom-ant-table .ant-table {
+  background: transparent;
+}
+
+.custom-ant-table .ant-table-thead > tr > th {
+  background: transparent !important;
+  font-size: 12px;
+  font-weight: 500;
+  color: #6b7280;
+  padding: 12px;
+}
+
+.custom-ant-table .ant-table-tbody > tr > td {
+  padding: 12px;
+  font-size: 13px;
+}
+
+.custom-ant-table .ant-table-tbody > tr:hover > td {
+  background: #f9fafb;
+}
+
+.ant-select-dropdown {
+  background: #fff !important;
+  background-color: #fff !important;
+}

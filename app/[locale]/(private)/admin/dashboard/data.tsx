@@ -17,7 +17,7 @@ import { StarIcon } from "@heroicons/react/24/outline";
 import { Select, Statistic } from "antd";
 import { useMessage } from "@/hooks/useMessage";
 import copy from "copy-to-clipboard";
-import { Spinner } from "flowbite-react";
+import Spinner from "@/components/Customized/Spinner";
 import { Link } from "@/i18n/routing";
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";

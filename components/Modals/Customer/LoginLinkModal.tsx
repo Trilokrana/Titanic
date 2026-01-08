@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { ModalProps } from "flowbite-react";
+import { ModalProps } from "antd";
 import { cn } from "@/utils/cn";
 import { ICustomerAdmin as ICustomer } from "@/types/customer";
 import { CopyIcon, EuroCircleIcon, LinkIcon } from "@/components/Icons";
@@ -39,9 +39,9 @@ export default function LoginLinkModal({
   };
   return (
     <PopupModal
-      width={"500px"}
-      open={props?.show}
-      onClose={props.onClose}
+      width={500}
+      open={props.open}
+      onCancel={props.onCancel}
       header={
         <div className="flex items-center gap-3">
           <div className="p-2 border rounded-lg">

@@ -224,22 +224,22 @@ export default function ProductsTable({
     //{ label: "Deal", value: "SALE", checked: true },
     ...(path.includes("adv") // if advertorial page table
       ? [
-        {
-          label: "Linktype",
-          value: "PR_LINKTYPE",
-          checked: section.startsWith("PR_"),
-        },
-        {
-          label: "Online",
-          value: "PR_ONLINE_FOR",
-          checked: section.startsWith("PR_"),
-        },
-        {
-          label: "Example",
-          value: "PR_EXAMPLE",
-          checked: section.startsWith("PR_"),
-        },
-      ]
+          {
+            label: "Linktype",
+            value: "PR_LINKTYPE",
+            checked: section.startsWith("PR_"),
+          },
+          {
+            label: "Online",
+            value: "PR_ONLINE_FOR",
+            checked: section.startsWith("PR_"),
+          },
+          {
+            label: "Example",
+            value: "PR_EXAMPLE",
+            checked: section.startsWith("PR_"),
+          },
+        ]
       : []),
     { label: "Price", value: "PRICE", checked: true },
   ];
@@ -1023,7 +1023,7 @@ export default function ProductsTable({
               mode="multiple"
               variant="filled"
               placeholder={t("Country")}
-              style={{ height: 40, width: 100 }}
+              style={{ height: 40, width: 110 }}
               options={CountriesFilters.map((c) => ({ value: c, label: t(c) }))}
               suffixIcon={
                 <ChevronDownIcon className="w-[20px] fill-[#667085]" />
@@ -1046,7 +1046,7 @@ export default function ProductsTable({
               mode="multiple"
               variant="filled"
               placeholder={t("Language")}
-              style={{ height: 40, width: 170 }}
+              style={{ height: 40, width: 160 }}
               options={LanguagesFilter.map((l) => ({ value: l, label: t(l) }))}
               suffixIcon={
                 <ChevronDownIcon className="w-[20px] fill-[#667085]" />
@@ -1337,9 +1337,9 @@ export default function ProductsTable({
       {/* Filters end */}
 
       {/* Table start */}
-      <div className="bg-white rounded-b-[6px] overflow-x-auto w-full">
+      <div className="rounded-b-[6px] overflow-x-auto w-full ">
         <CustomTable
-          tableLayout="fixed"
+          tableLayout="auto"
           bordered={false}
           dataSource={products}
           loading={loading}
@@ -1366,7 +1366,6 @@ export default function ProductsTable({
             rowExpandable: () => true,
             defaultExpandAllRows: true,
             onExpandedRowsChange: (keys) => {
-              console.log("kkkk", keys);
               // @ts-ignore
               setExpandedKeys([...keys.map((k) => k?.toString())]);
             },
@@ -1381,31 +1380,31 @@ export default function ProductsTable({
             hidePagination
               ? false
               : {
-                position: ["bottomCenter"],
-                pageSize: pageSize,
-                onChange: (page) => handlePageChange(page),
-                total: count,
-                current: page.current,
-                showQuickJumper: false,
-                showSizeChanger: false,
-                prevIcon: () => (
-                  <CustomButton
-                    className="border-0"
-                    icon={<ArrowLeftIcon className="h-[18px] w-[18px]" />}
-                  >
-                    {t("Previous Page")}
-                  </CustomButton>
-                ),
-                nextIcon: () => (
-                  <CustomButton
-                    className="border-0"
-                    iconPosition="end"
-                    icon={<ArrowRightIcon className="h-[18px] w-[18px]" />}
-                  >
-                    {t("Next Page")}
-                  </CustomButton>
-                ),
-              }
+                  position: ["bottomCenter"],
+                  pageSize: pageSize,
+                  onChange: (page) => handlePageChange(page),
+                  total: count,
+                  current: page.current,
+                  showQuickJumper: false,
+                  showSizeChanger: false,
+                  prevIcon: () => (
+                    <CustomButton
+                      className="border-0"
+                      icon={<ArrowLeftIcon className="h-[18px] w-[18px]" />}
+                    >
+                      {t("Previous Page")}
+                    </CustomButton>
+                  ),
+                  nextIcon: () => (
+                    <CustomButton
+                      className="border-0"
+                      iconPosition="end"
+                      icon={<ArrowRightIcon className="h-[18px] w-[18px]" />}
+                    >
+                      {t("Next Page")}
+                    </CustomButton>
+                  ),
+                }
           }
           // @ts-ignore
           onChange={handleTableChange}
@@ -1426,7 +1425,7 @@ export default function ProductsTable({
                       onMouseEnter={() => {
                         section.startsWith("PR_")
                           ? // @ts-ignore
-                          setHoveredDomain(record?.PR_ID)
+                            setHoveredDomain(record?.PR_ID)
                           : setHoveredDomain(val);
                       }}
                       onMouseLeave={() => setHoveredDomain("")}
@@ -1514,7 +1513,7 @@ export default function ProductsTable({
                         </div>
 
                         <div className="flex gap-2 items-center">
-                          <div className="text-[13px] font-normal leading-20 opacity-75">
+                          <div className="text-[13px] font-normal leading-20 opacity-75 whitespace-nowrap">
                             {record.NEW_CATEGORIES?.split(", ")
                               .join(",")
                               .split(",")
@@ -1649,7 +1648,7 @@ export default function ProductsTable({
                 width: 120,
                 hidden: isHidden("TRAFFIC"),
                 sortOrder: getSortOrder("TRAFFIC"),
-                sortIcon: () => { },
+                sortIcon: () => {},
                 showSorterTooltip: false,
                 render: (val: any, record: IProduct) =>
                   val ? (
@@ -1693,7 +1692,7 @@ export default function ProductsTable({
                 width: 85,
                 hidden: isHidden("DR"),
                 sortOrder: getSortOrder("DR"),
-                sortIcon: () => { },
+                sortIcon: () => {},
                 showSorterTooltip: false,
                 render: (val: any) => (
                   <div className="text-[15px]">{val ?? " -"}</div>
@@ -1729,7 +1728,7 @@ export default function ProductsTable({
                 width: 90,
                 hidden: isHidden("SI"),
                 sortOrder: getSortOrder("SI"),
-                sortIcon: () => { },
+                sortIcon: () => {},
                 showSorterTooltip: false,
                 render: (val: any) => (
                   <div className="text-[15px]">{val?.toFixed(2) ?? " -"}</div>
@@ -1765,7 +1764,7 @@ export default function ProductsTable({
                 width: 90,
                 hidden: isHidden("DA"),
                 sortOrder: getSortOrder("DA"),
-                sortIcon: () => { },
+                sortIcon: () => {},
                 showSorterTooltip: false,
                 render: (val: any) => (
                   <div className="text-[15px]">{val ?? " -"}</div>
@@ -1801,7 +1800,7 @@ export default function ProductsTable({
                 width: 85,
                 hidden: isHidden("SS") || section === "DEALS",
                 sortOrder: getSortOrder("SS"),
-                sortIcon: () => { },
+                sortIcon: () => {},
                 showSorterTooltip: false,
                 render: (val: any) => (
                   <div className="text-[15px]">
@@ -1839,7 +1838,7 @@ export default function ProductsTable({
                 width: 110,
                 hidden: isHidden("LD"),
                 sortOrder: getSortOrder("LD"),
-                sortIcon: () => { },
+                sortIcon: () => {},
                 showSorterTooltip: false,
                 render: (val: any) => (
                   <div className="text-[15px]">
@@ -1877,7 +1876,7 @@ export default function ProductsTable({
                 width: 120,
                 hidden: isHidden("RD"),
                 sortOrder: getSortOrder("RD"),
-                sortIcon: () => { },
+                sortIcon: () => {},
                 showSorterTooltip: false,
                 render: (val: any) => (
                   <div className="text-[15px]">
@@ -1915,7 +1914,7 @@ export default function ProductsTable({
                 width: 115,
                 hidden: isHidden("KEYWORDS") || section.startsWith("PR_"),
                 sortOrder: getSortOrder("KEYWORDS"),
-                sortIcon: () => { },
+                sortIcon: () => {},
                 showSorterTooltip: false,
                 render: (val: any) => (
                   <div className="text-[15px]">
@@ -2100,7 +2099,7 @@ export default function ProductsTable({
                 width: 90,
                 hidden: isHidden("RL_RATIO"),
                 sortOrder: getSortOrder("RL_RATIO"),
-                sortIcon: () => { },
+                sortIcon: () => {},
                 showSorterTooltip: false,
                 render: (val: any) => (
                   <div className="text-[15px]">
@@ -2139,9 +2138,11 @@ export default function ProductsTable({
                 width: 90,
                 hidden: isHidden("PR_LINKTYPE") || !section.startsWith("PR_"),
                 sortOrder: getSortOrder("RL_RATIO"),
-                sortIcon: () => { },
+                sortIcon: () => {},
                 showSorterTooltip: false,
-                render: (val: any) => <div className="text-[15px]">{val}</div>,
+                render: (val: any) => (
+                  <div className="text-[15px] whitespace-nowrap">{val}</div>
+                ),
               },
               // Online
               {
@@ -2174,7 +2175,7 @@ export default function ProductsTable({
                 width: 90,
                 hidden: isHidden("PR_ONLINE_FOR") || !section.startsWith("PR_"),
                 // sortOrder: getSortOrder("RL_RATIO"),
-                sortIcon: () => { },
+                sortIcon: () => {},
                 showSorterTooltip: false,
                 render: (val: any) => (
                   <div className="text-[15px] whitespace-nowrap">
@@ -2215,7 +2216,7 @@ export default function ProductsTable({
                 width: 90,
                 hidden: isHidden("PR_EXAMPLE") || !section.startsWith("PR_"),
                 // sortOrder: getSortOrder("RL_RATIO"),
-                sortIcon: () => { },
+                sortIcon: () => {},
                 showSorterTooltip: false,
                 render: (val: any) => (
                   <div
@@ -2247,7 +2248,7 @@ export default function ProductsTable({
                 width: 115,
                 hidden: isHidden("PRICE"),
                 sortOrder: getSortOrder("PRICE"),
-                sortIcon: () => { },
+                sortIcon: () => {},
                 showSorterTooltip: false,
                 render: (val: any, record: IProduct) => (
                   <div className="flex flex-col">
@@ -2282,7 +2283,7 @@ export default function ProductsTable({
                 // hidden: isHidden("SALE"),
                 hidden: section !== "DEALS" && section !== "EXPLICIT_DEALS",
                 sortOrder: getSortOrder("SALE"),
-                sortIcon: () => { },
+                sortIcon: () => {},
                 showSorterTooltip: false,
                 render: (val: any, record: IProduct) => (
                   <div className="flex flex-col">
@@ -2416,14 +2417,14 @@ export default function ProductsTable({
                             e?.stopPropagation();
                             section.startsWith("PR_")
                               ? updateCart("REMOVE", [
-                                {
-                                  PRODUCT: record.DOMAIN,
-                                  PR_PRODUCT_ID: record.PR_ID,
-                                },
-                              ])
+                                  {
+                                    PRODUCT: record.DOMAIN,
+                                    PR_PRODUCT_ID: record.PR_ID,
+                                  },
+                                ])
                               : updateCart("REMOVE", [
-                                { PRODUCT: record.DOMAIN },
-                              ]);
+                                  { PRODUCT: record.DOMAIN },
+                                ]);
                           }}
                         />
                       </OnClickLoading>

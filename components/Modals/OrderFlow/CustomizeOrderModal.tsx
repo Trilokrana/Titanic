@@ -12,7 +12,7 @@ import { IOrderDetails } from "@/types/order";
 import Axios from "@/utils/axios";
 import supabase from "@/utils/supabase";
 import { cn } from "@/utils/cn";
-import { Checkbox } from "flowbite-react";
+import { Checkbox } from "antd";
 import { ErrorMessage, Field, Form, Formik } from "formik";
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
@@ -412,7 +412,7 @@ export default function CustomizeOrderModal({
                     <span>
                       {t(
                         order.EXTENDED_CONTENT
-                          ? "Extended text (1400 words)"
+                          ? "extendedText"
                           : "Free content (700 words)"
                       )}
                     </span>
@@ -950,7 +950,7 @@ export default function CustomizeOrderModal({
 
                 <FormButton
                   type="submit"
-                  className="h-[40px] min-h-[40px] w-full flex-1 rounded-md bg-[#4BC34B] text-[15px] font-semibold text-white hover:opacity-70"
+                  className="flex items-center justify-center h-[40px] min-h-[40px] w-full flex-1 rounded-md bg-[#4BC34B] text-[15px] font-semibold text-white hover:opacity-70"
                   loading={isSubmitting}
                 >
                   {t("sendNow")}
