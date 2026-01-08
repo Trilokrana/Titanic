@@ -727,7 +727,7 @@ export default function OrderDetailsPage() {
                     <span>
                       {!order.EXTENDED_CONTENT
                         ? t("Upload (no fees) / 700 words (no fees)")
-                        : t("1.400 words (50€ extra)")}
+                        : t("WORDS_1400_50_EXTRA")}
                     </span>
                   </div>
                 </div>
@@ -737,7 +737,7 @@ export default function OrderDetailsPage() {
                   </div>
                   <div className="pl-[12px] pr-[6px] h-full w-full text-14 text-content flex items-center justify-between">
                     <span>
-                      {!order.TEXT_APPROVAL ? t("No") : t("Yes (€50 extra)")}
+                      {!order.TEXT_APPROVAL ? t("No") : t("YES_50_EXTRA")}
                     </span>
                   </div>
                 </div>

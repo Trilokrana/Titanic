@@ -2932,7 +2932,10 @@
     "Publication": "Publication",
     "As soon as possible": "As soon as possible",
     "Schedule publication": "Schedule publication",
-    "Send now!": "Send now!"
+    "Send now!": "Send now!",
+    "WORDS_1400_50_EXTRA": "1,400 words (€50 extra)",
+    "YES_50_EXTRA": "Yes (€50 extra)",
+    "Yes": "Yes"
   },
   "global": {
     "alternatives_message_publisher_not_responding": "Our Linkfinder Ai has provided you with alternative suggestions. Please confirm one of these options. If neither is suitable, feel free to request another alternative or cancel the order.",
