@@ -631,6 +631,10 @@ select:focus {
   box-shadow: none !important;
 }
 
+.hidden {
+  display: none !important;
+}
+
 /* temporary */
 .ant-otp {
   justify-content: space-between;
