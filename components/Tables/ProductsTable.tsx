@@ -1023,7 +1023,7 @@ export default function ProductsTable({
               mode="multiple"
               variant="filled"
               placeholder={t("Country")}
-              style={{ height: 40, width: 110 }}
+              style={{ height: 40, width: 180 }}
               options={CountriesFilters.map((c) => ({ value: c, label: t(c) }))}
               suffixIcon={
                 <ChevronDownIcon className="w-[20px] fill-[#667085]" />
