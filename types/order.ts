@@ -81,6 +81,7 @@ export type IFulfillment = {
   IS_FORENLINK: boolean;
   IS_LINK_PACKAGE: boolean;
   IS_COMMUNITY_MENTIONS: boolean;
+  IS_BRAND_MENTIONS: boolean;
   INDEX: number;
   BACKLINKS_COUNT: number;
   PRODUCT: string;
@@ -115,6 +116,9 @@ export type IFulfillment = {
   PR_PRODUCT_ID?: string;
   EXPLICIT_CONTENT?: boolean;
   LIVE_EXPLICIT_PRICE?: number;
+  KEY_MESSAGES?: string;
+  PRODUCT_SERVICE?: string;
+  TARGET_AUDIENCE?: string;
 };
 
 export type IOrderFulfillments = {
@@ -133,6 +137,8 @@ export type IOrderFulfillments = {
   CANCELLED_AT: Date;
   DUE_ON: string;
   KEY_MESSAGES: string;
+  PRODUCT_SERVICE: string;
+  TARGET_AUDIENCE: string;
 };
 
 export type IOrderFeedback = {
@@ -172,6 +178,7 @@ export type IOrderDetails = {
   IS_FORENLINK: boolean;
   IS_LINK_PACKAGE: boolean;
   IS_COMMUNITY_MENTIONS: boolean;
+  IS_BRAND_MENTIONS: boolean;
   FULFILLMENTS: IOrderFulfillments[];
   FEEDBACK?: IOrderFeedback;
   TEXT_APPROVED_AT: string;
@@ -234,6 +241,8 @@ export type GetOrdersReturn = {
   PROJECT: string;
   IS_FORENLINK: boolean;
   IS_LINK_PACKAGE: boolean;
+  IS_COMMUNITY_MENTIONS: boolean;
+  IS_BRAND_MENTIONS: boolean;
   EXTENDED_CONTENT: boolean;
   TEXT_APPROVAL: boolean;
   TEXT_APPROVAL_LINK: string;

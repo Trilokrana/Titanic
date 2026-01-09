@@ -29,6 +29,7 @@ export const routes = {
     "/billing",
     "/notifications",
     "/community-mentions",
+    "/brand-mentions",
   ],
   admin: [
     "/admin/dashboard",

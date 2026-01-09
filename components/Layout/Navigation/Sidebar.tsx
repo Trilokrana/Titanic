@@ -5,6 +5,7 @@ import {
   AnnouncementIcon,
   ChatIcon,
   DocumentIcon,
+  FavouriteChartIcon,
   FoldersIcon,
   ForenlinksIcon,
   Home2Icon,
@@ -392,6 +393,13 @@ const Sidebar = () => {
         icon: MessageTextIcon,
         badge: "true",
       },
+      //   {
+      //     href: "/brand-mentions",
+      //     label: "Brand Mentions",
+      //     active: isActive("/brand-mentions"),
+      //     icon: FavouriteChartIcon,
+      //     badge: "true",
+      //   },
     ],
     [isActive]
   );

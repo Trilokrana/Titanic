@@ -47,6 +47,7 @@ import styled from "styled-components";
 import { useRouter } from "@/i18n/routing";
 import CommunityMentionsOrderCustomizeModal from "@/components/Modals/OrderFlow/CommunityMentionsOrderCustomizeModal";
 import { useMessage } from "@/hooks/useMessage";
+import BrandMentionsOrderCustomizeModal from "@/components/Modals/OrderFlow/BrandMentionsOrderCustomizeModal";
 
 const isDateAfterApril11_2024 = (dateStr: string): boolean =>
   moment(dateStr).isAfter(moment("2024-04-11 23:59:59"));
@@ -446,7 +447,8 @@ export default function OrderDetailsPage() {
   const overviewContent =
     !order.IS_LINK_PACKAGE &&
     !order.IS_FORENLINK &&
-    !order.IS_COMMUNITY_MENTIONS ? (
+    !order.IS_COMMUNITY_MENTIONS &&
+    !order.IS_BRAND_MENTIONS ? (
       // OPTION A: Standard Order Content
       <div>
         {/* Leave a review */}
@@ -727,7 +729,7 @@ export default function OrderDetailsPage() {
                     <span>
                       {!order.EXTENDED_CONTENT
                         ? t("Upload (no fees) / 700 words (no fees)")
-                        : t("1.400 words (50€ extra)")}
+                        : t("WORDS_1400_50_EXTRA")}
                     </span>
                   </div>
                 </div>
@@ -737,7 +739,7 @@ export default function OrderDetailsPage() {
                   </div>
                   <div className="pl-[12px] pr-[6px] h-full w-full text-14 text-content flex items-center justify-between">
                     <span>
-                      {!order.TEXT_APPROVAL ? t("No") : t("Yes (€50 extra)")}
+                      {!order.TEXT_APPROVAL ? t("No") : t("YES_50_EXTRA")}
                     </span>
                   </div>
                 </div>
@@ -817,7 +819,9 @@ export default function OrderDetailsPage() {
                               ? "Backlink"
                               : order.IS_COMMUNITY_MENTIONS
                                 ? "Comm. Mentions"
-                                : "Forumlink"
+                                : order.IS_BRAND_MENTIONS
+                                  ? "Brand Mentions"
+                                  : "Forumlink"
                           }`}
                           value={item.ORDER_BACKLINK}
                         />
@@ -833,14 +837,19 @@ export default function OrderDetailsPage() {
                       <CopyContentBox
                         copyBtn
                         label={
-                          order?.IS_COMMUNITY_MENTIONS
+                          order?.IS_COMMUNITY_MENTIONS ||
+                          order?.IS_BRAND_MENTIONS
                             ? t("Brand name")
                             : t("Anchor")
                         }
                         value={item.ANCHOR_TEXT}
                       />
 
-                      <Show IF={order.IS_COMMUNITY_MENTIONS}>
+                      <Show
+                        IF={
+                          order.IS_COMMUNITY_MENTIONS || order.IS_BRAND_MENTIONS
+                        }
+                      >
                         <>
                           <CopyContentBox
                             copyBtn
@@ -853,6 +862,22 @@ export default function OrderDetailsPage() {
                                         label={t("Topic")}
                                         value={item.ARTICLE_HEADLINE}
                                       /> */}
+                        </>
+                      </Show>
+
+                      <Show IF={order.IS_BRAND_MENTIONS}>
+                        <>
+                          <CopyContentBox
+                            copyBtn
+                            label={t("Product / Service")}
+                            value={item.PRODUCT_SERVICE}
+                          />
+
+                          <CopyContentBox
+                            copyBtn
+                            label={t("Target Audience")}
+                            value={item.TARGET_AUDIENCE}
+                          />
                         </>
                       </Show>
 
@@ -910,10 +935,16 @@ export default function OrderDetailsPage() {
           />
         ) : order.IS_COMMUNITY_MENTIONS ? (
           <CommunityMentionsOrderCustomizeModal
-            // show={true}
             open={customizeModalVisible}
             order={order}
             onCancel={toggleCustomizeOrderModal}
+            onCustomizeComplete={handleCustomizeOrderComplete}
+          />
+        ) : order.IS_BRAND_MENTIONS ? (
+          <BrandMentionsOrderCustomizeModal
+            show={customizeModalVisible}
+            order={order}
+            onClose={toggleCustomizeOrderModal}
             onCustomizeComplete={handleCustomizeOrderComplete}
           />
         ) : (
@@ -1095,6 +1126,8 @@ export default function OrderDetailsPage() {
 
               {!order.IS_FORENLINK &&
               !order.IS_LINK_PACKAGE &&
+              !order.IS_COMMUNITY_MENTIONS &&
+              !order.IS_BRAND_MENTIONS &&
               activities.findIndex((a) => a.ACTIVITY_TYPE === "ORDER_PLACED") >
                 -1 ? (
                 <div className="text-content p-[24px] pb-0 text-14 leading-24">
@@ -1147,7 +1180,7 @@ const CopyContentBox = ({
         }
       )}
     >
-      <div className="px-[12px] py-[8px] leading-24 h-full min-w-[170px] w-[170px] border-r border-[#EEF0F3] text-14 text-content font-semibold">
+      <div className="px-[12px] py-[8px] leading-24 h-full min-w-[190px] w-[190px] border-r border-[#EEF0F3] text-14 text-content font-semibold">
         {label}
       </div>
       <div
