@@ -191,7 +191,7 @@ export default function CartPage() {
                   <div key={item.ID} className="bg-white rounded-[8px]">
                     <div className="h-[80px] px-[24px] flex items-center justify-between">
                       <div className="flex items-center gap-[18px]">
-                        <Link href={`/${locale}${getProductLink(item)}?backUrl=/cart`}>
+                        <Link href={`${getProductLink(item)}?backUrl=${encodeURIComponent("/cart")}`}>
                           <Button
                             icon={<ExportIcon2 className="h-[20px] w-[20px]" />}
                             className="h-[40px] w-[40px] min-w-[40px]"
@@ -202,8 +202,7 @@ export default function CartPage() {
                           <div className="flex flex-col">
                             <div className="flex gap-2 items-center">
                               <div>
-                                <Link
-                                  href={`/${locale}${getProductLink(item)}?backUrl=/cart`}
+                               <Link href={`${getProductLink(item)}?backUrl=${encodeURIComponent("/cart")}`}
                                   className="flex flex-col"
                                 >
                                   <span className="text-primary">

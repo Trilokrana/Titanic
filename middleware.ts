@@ -8,5 +8,6 @@ export const config = {
     "/((?!api|trpc|_next|_vercel|.*\\..*).*)",
     "/projects/:path*",
     "/admin/products/:path*",
+    "/backlinks/:path*",
   ],
 };
