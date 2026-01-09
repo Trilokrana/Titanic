@@ -32,32 +32,21 @@ import { IStateRange } from "@/types/filter";
 import { IProductTablePreset } from "@/types/presets";
 import { IProduct } from "@/types/product";
 import Axios from "@/utils/axios";
-import { debounce, extractDomain, formatNumber } from "@/utils/functions";
+import { cn } from "@/utils/cn";
+import { extractDomain, formatNumber } from "@/utils/functions";
 import { CloseOutlined } from "@ant-design/icons";
 import {
   ArrowLeftIcon,
   ArrowRightIcon,
   ChevronDownIcon,
-  HeartIcon as HeartFilledIcon,
 } from "@heroicons/react/20/solid";
-import {
-  Badge,
-  Button,
-  Collapse,
-  Empty,
-  Input,
-  InputNumber,
-  Popover,
-  Tag,
-  Tooltip,
-} from "antd";
+import { Button, Empty, Input, InputNumber, Popover, Tag, Tooltip } from "antd";
 import { SorterResult, TablePaginationConfig } from "antd/es/table/interface";
-import { cn } from "@/utils/cn";
 import copy from "copy-to-clipboard";
 import moment from "moment";
 import { useLocale, useTranslations } from "next-intl";
 import { Inter } from "next/font/google";
-import { ReactNode, useCallback, useEffect, useRef, useState } from "react";
+import React, { ReactNode, useEffect, useRef, useState } from "react";
 import EditColumnsModal from "../Modals/Portfolio/EditColumnsModal";
 import PresetModal from "../Modals/Portfolio/PresetModal";
 import FavoriteDropdown from "../Orders/FavoriteDropdown";
@@ -66,10 +55,9 @@ import OnClickLoading from "../Others/OnClickLoading";
 import Show from "../Others/Show";
 import { IEditColumn } from "../Others/SortableCheckboxGroup";
 import TrendIcon from "../Others/TrendIcon";
-import { Trends } from "@/data/trends";
 // @ts-ignore
-import ReCAPTCHA from "react-google-recaptcha";
-import config from "@/utils/config";
+import { LinkTypes } from "@/data/link-types";
+import { usePathname } from "@/i18n/routing";
 import {
   CaptchaModal,
   CustomButton,
@@ -79,16 +67,16 @@ import {
   JointInput,
   SearchInput,
 } from "@/styles/ProductTableStyles";
+import config from "@/utils/config";
 import {
   ArrowUturnLeftIcon,
   CheckBadgeIcon,
   HeartIcon,
 } from "@heroicons/react/24/outline";
+import { App } from "antd";
+import ReCAPTCHA from "react-google-recaptcha";
 import Switch from "../Customized/Switch";
 import NeedHelpPopoverContent from "../Others/NeedHelpPopoverContent";
-import { LinkTypes } from "@/data/link-types";
-import { usePathname } from "@/i18n/routing";
-import { App } from "antd";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -194,7 +182,7 @@ export const TablePopover: React.FC<{
   );
 };
 
-export default function ProductsTable({
+function ProductsTable({
   section = "ALL",
   hideFilters = false,
   hidePagination = false,
@@ -260,9 +248,7 @@ export default function ProductsTable({
   const { customer, updateCart, cart, setCustomer } = useShared();
 
   const [loading, setLoading] = useState(true);
-  const [expandedKeys, setExpandedKeys] = useState<any[]>([]);
   const [products, setProducts] = useState<IProduct[]>([]);
-  const [hoveredDomain, setHoveredDomain] = useState("");
 
   // Pagination
   const pageSize = 20;
@@ -1201,7 +1187,7 @@ export default function ProductsTable({
                   {StatFiltersConfigs.map((item, index) => (
                     <div key={index}>
                       <div className="pb-[10px]">
-                        <div className="text-content text-12 text-[#475467]">
+                        <div className="text-content text-12">
                           {t(item.label)}
                         </div>
                       </div>
@@ -1346,13 +1332,6 @@ export default function ProductsTable({
           sortDirections={["descend", "ascend"]}
           rowKey={section.startsWith("PR_") ? "PR_ID" : "ID"}
           sort
-          rowClassName={(row: any) =>
-            expandedKeys.includes(
-              section.startsWith("PR_") ? row.PR_ID : row.ID
-            )
-              ? "expanded-row"
-              : ""
-          }
           empty={
             <Empty
               className="my-[50px]"
@@ -1364,12 +1343,6 @@ export default function ProductsTable({
             showExpandColumn: false,
             expandRowByClick: true,
             rowExpandable: () => true,
-            defaultExpandAllRows: true,
-            onExpandedRowsChange: (keys) => {
-              // @ts-ignore
-              setExpandedKeys([...keys.map((k) => k?.toString())]);
-            },
-            expandedRowKeys: expandedKeys,
             expandedRowRender: (record, index, indent, expanded) => (
               <ProductExpandedRow
                 data={{ record, index, indent, expanded, section, project }}
@@ -1421,16 +1394,7 @@ export default function ProductsTable({
                 hidden: isHidden("DOMAIN"),
                 render: (val: any, record: IProduct) => {
                   return (
-                    <div
-                      onMouseEnter={() => {
-                        section.startsWith("PR_")
-                          ? // @ts-ignore
-                            setHoveredDomain(record?.PR_ID)
-                          : setHoveredDomain(val);
-                      }}
-                      onMouseLeave={() => setHoveredDomain("")}
-                      className="flex items-center justify-between"
-                    >
+                    <div className="flex items-center justify-between group">
                       <div className="flex flex-col items-start gap-[2px]">
                         <div className="flex items-center gap-[6px]">
                           <div className="text-[15px] font-semibold leading-20 whitespace-nowrap text-[#475467]">
@@ -1543,11 +1507,9 @@ export default function ProductsTable({
                       </div>
 
                       <div
-                        className={cn("flex items-center gap-2", {
-                          "opacity-0": section.startsWith("PR_")
-                            ? hoveredDomain !== record?.PR_ID
-                            : hoveredDomain !== val,
-                        })}
+                        className={cn(
+                          "flex items-center gap-2 opacity-0 group-hover:opacity-100 transition"
+                        )}
                       >
                         <CustomButton
                           icon={
@@ -2463,3 +2425,5 @@ export default function ProductsTable({
     </div>
   );
 }
+
+export default React.memo(ProductsTable);
