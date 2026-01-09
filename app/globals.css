@@ -1,6 +1,6 @@
-@import "tailwindcss" important;
-@import "tw-animate-css" important;
-@import "flowbite" important;
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "flowbite";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -629,10 +629,6 @@ textarea:focus,
 select:focus {
   --tw-ring-color: transparent;
   box-shadow: none !important;
-}
-
-.hidden {
-  display: none !important;
 }
 
 /* temporary */
