@@ -649,7 +649,7 @@ function ProductsTable({
     setSearchInput(e.currentTarget.value);
   };
 
-  const handleCaptchaChange = async (token: string) => {
+  const handleCaptchaChange = async (token: string | null) => {
     if (!token) {
       return;
     }
