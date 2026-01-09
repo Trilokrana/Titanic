@@ -114,10 +114,10 @@ export default function CartPage() {
       item.IS_OT_PRODUCT
         ? { OT_PRODUCT_ID: item.OT_PRODUCT_ID }
         : {
-            PRODUCT: item.PRODUCT,
-            TEXT_APPROVAL: item.TEXT_APPROVAL,
-            EXTENDED_CONTENT: item.EXTENDED_CONTENT,
-          },
+          PRODUCT: item.PRODUCT,
+          TEXT_APPROVAL: item.TEXT_APPROVAL,
+          EXTENDED_CONTENT: item.EXTENDED_CONTENT,
+        },
     ]);
   };
 
@@ -191,7 +191,7 @@ export default function CartPage() {
                   <div key={item.ID} className="bg-white rounded-[8px]">
                     <div className="h-[80px] px-[24px] flex items-center justify-between">
                       <div className="flex items-center gap-[18px]">
-                        <Link href={`${getProductLink(item)}?backUrl=/cart`}>
+                        <Link href={`/${locale}${getProductLink(item)}?backUrl=/cart`}>
                           <Button
                             icon={<ExportIcon2 className="h-[20px] w-[20px]" />}
                             className="h-[40px] w-[40px] min-w-[40px]"
@@ -203,7 +203,7 @@ export default function CartPage() {
                             <div className="flex gap-2 items-center">
                               <div>
                                 <Link
-                                  href={`${getProductLink(item)}?backUrl=/cart`}
+                                  href={`/${locale}${getProductLink(item)}?backUrl=/cart`}
                                   className="flex flex-col"
                                 >
                                   <span className="text-primary">
@@ -261,7 +261,7 @@ export default function CartPage() {
                                 IF={
                                   (!!item?.PR_PRODUCT_ID &&
                                     item?.PR_TAGLINE_1 ===
-                                      "2000_Article_Views") ||
+                                    "2000_Article_Views") ||
                                   item?.PR_TAGLINE_1 === "4000_Article_Views"
                                 }
                               >
@@ -272,7 +272,7 @@ export default function CartPage() {
                                 IF={
                                   !!item?.PR_PRODUCT_ID &&
                                   item?.PR_TAGLINE_1 ===
-                                    "500000_Impressions_Homepage_Relevant"
+                                  "500000_Impressions_Homepage_Relevant"
                                 }
                               >
                                 <Badges badge="IMPRESSIONS" />
@@ -335,11 +335,11 @@ export default function CartPage() {
                                 <ul className="list-disc list-inside">
                                   {lang === "de"
                                     ? item.PRODUCT_NOTE_GERMAN?.map(
-                                        (o: string) => <li>{o}</li>
-                                      )
+                                      (o: string) => <li>{o}</li>
+                                    )
                                     : item.PRODUCT_NOTE_ENGLISH?.map(
-                                        (o: string) => <li>{o}</li>
-                                      )}
+                                      (o: string) => <li>{o}</li>
+                                    )}
                                 </ul>
                               </div>
                             }
@@ -500,7 +500,7 @@ export default function CartPage() {
                                           IF={
                                             !!item.EXPLICIT_PRICE_ORIGINAL &&
                                             item.EXPLICIT_PRICE_ORIGINAL >
-                                              item.EXPLICIT_PRICE
+                                            item.EXPLICIT_PRICE
                                           }
                                         >
                                           <span className="text-14 text-content whitespace-nowrap line-through">
@@ -508,7 +508,7 @@ export default function CartPage() {
                                             {formatNumber(
                                               // @ts-ignore
                                               item.EXPLICIT_PRICE_ORIGINAL -
-                                                item.PRICE,
+                                              item.PRICE,
                                               lang
                                             )}
                                             €
