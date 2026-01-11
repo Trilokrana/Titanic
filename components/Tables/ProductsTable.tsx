@@ -77,6 +77,7 @@ import { App } from "antd";
 import ReCAPTCHA from "react-google-recaptcha";
 import Switch from "../Customized/Switch";
 import NeedHelpPopoverContent from "../Others/NeedHelpPopoverContent";
+import clsx from "clsx";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -183,6 +184,7 @@ export const TablePopover: React.FC<{
 };
 
 function ProductsTable({
+  projectMode = "",
   section = "ALL",
   hideFilters = false,
   hidePagination = false,
@@ -265,7 +267,8 @@ function ProductsTable({
 
   // Filters
   const [searchInput, setSearchInput] = useState("");
-  const [project, setProject] = useState<string | null>(null);
+  const [project, setProject] = useState<string | null>(projectMode ?? null);
+  const [projectPage, setProjectPage] = useState(false);
   const [qualityFilter, setQualityFilter] = useState(false);
   const [priceRange, setPriceRange] = useState<{
     min: number | null;
@@ -732,8 +735,22 @@ function ProductsTable({
     }
   }, [showCaptcha]); // Runs when `showCaptcha` changes
 
+  useEffect(() => {
+    if (projectMode?.length) {
+      if (project !== projectMode) {
+        setProject(projectMode);
+      }
+      setProjectPage(true);
+      setShowFavorites(true);
+    }
+  }, [projectMode]);
+
   return (
-    <div className={"w-full text-[#475467] " + inter.className}>
+    <div
+      className={clsx("w-full text-[#475467] ", inter.className, {
+        "-mt-7": projectPage,
+      })}
+    >
       <EditColumnsModal
         columns={columns}
         open={editColumnModal}
@@ -880,41 +897,45 @@ function ProductsTable({
               onClick={() => setShowStatFilters(!showStatFilters)}
             />
 
-            <Tooltip
-              title={t("Favorites Filter")}
-              color="#475467"
-              styles={{ body: { padding: "8px 12px", color: "#FFFFFF" } }}
-            >
-              <CustomButton
-                iconPosition="end"
-                className={cn(
-                  "!shadow-none !outline-none border-0 !h-[40px] min-w-[40px] text-[#475467]",
-                  {
-                    "!bg-[#369F1719]": showFavorites,
-                  }
-                )}
-                icon={
-                  <>
-                    <Show IF={showFavorites}>
-                      <HeartIcon className="!h-[24px] w-[24px] stroke-[#369F17] fade-in-quick stroke-[1.5px] base-icon absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2" />
-                    </Show>
-                    <Show IF={!showFavorites}>
-                      <HeartIcon className="!h-[24px] w-[24px] stroke-[#475467] group-hover:stroke-red-500 stroke-[1.2px]" />
-                    </Show>
-                  </>
-                }
-                onClick={() => setShowFavorites(!showFavorites)}
-              />
-            </Tooltip>
+            <Show IF={!projectPage}>
+              <>
+                <Tooltip
+                  title={t("Favorites Filter")}
+                  color="#475467"
+                  styles={{ body: { padding: "8px 12px", color: "#FFFFFF" } }}
+                >
+                  <CustomButton
+                    iconPosition="end"
+                    className={cn(
+                      "!shadow-none !outline-none border-0 !h-[40px] min-w-[40px] text-[#475467]",
+                      {
+                        "!bg-[#369F1719]": showFavorites,
+                      }
+                    )}
+                    icon={
+                      <>
+                        <Show IF={showFavorites}>
+                          <HeartIcon className="!h-[24px] w-[24px] stroke-[#369F17] fade-in-quick stroke-[1.5px] base-icon absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2" />
+                        </Show>
+                        <Show IF={!showFavorites}>
+                          <HeartIcon className="!h-[24px] w-[24px] stroke-[#475467] group-hover:stroke-red-500 stroke-[1.2px]" />
+                        </Show>
+                      </>
+                    }
+                    onClick={() => setShowFavorites(!showFavorites)}
+                  />
+                </Tooltip>
 
-            <CustomButton
-              onClick={() => setPresetsModal(true)}
-              iconPosition="end"
-              className="!shadow-none !outline-none border-0 !h-[40px] min-w-[40px] text-[#475467]"
-              icon={
-                <SaveIcon className="!h-[24px] w-[24px] stroke-[#475467] stroke-1" />
-              }
-            />
+                <CustomButton
+                  onClick={() => setPresetsModal(true)}
+                  iconPosition="end"
+                  className="!shadow-none !outline-none border-0 !h-[40px] min-w-[40px] text-[#475467]"
+                  icon={
+                    <SaveIcon className="!h-[24px] w-[24px] stroke-[#475467] stroke-1" />
+                  }
+                />
+              </>
+            </Show>
 
             <Tooltip title="Reset all filters">
               <CustomButton
@@ -932,20 +953,25 @@ function ProductsTable({
               "!font-medium flex items-center justify-end gap-x-[8px] gap-y-[12px] flex-wrap"
             )}
           >
-            <CustomSelect
-              allowClear
-              showSearch
-              variant="filled"
-              placeholder={t("Project")}
-              style={{ height: 40, width: 180 }}
-              options={customer?.PROJECTS?.map((p) => ({ value: p, label: p }))}
-              suffixIcon={
-                <ChevronDownIcon className="w-[20px] fill-[#667085]" />
-              }
-              value={project}
-              onSelect={handleProjectSelect}
-              onClear={() => handleProjectSelect(null)}
-            />
+            <Show IF={!projectPage}>
+              <CustomSelect
+                allowClear
+                showSearch
+                variant="filled"
+                placeholder={t("Project")}
+                style={{ height: 40, width: 180 }}
+                options={customer?.PROJECTS?.map((p) => ({
+                  value: p,
+                  label: p,
+                }))}
+                suffixIcon={
+                  <ChevronDownIcon className="w-[20px] fill-[#667085]" />
+                }
+                value={project}
+                onSelect={handleProjectSelect}
+                onClear={() => handleProjectSelect(null)}
+              />
+            </Show>
 
             {!section.startsWith("EXPLICIT") && (
               <CustomSelect
@@ -1570,12 +1596,14 @@ function ProductsTable({
                 hidden: isHidden("COUNTRY"),
                 render: (value: any) =>
                   value ? (
-                    <img
-                      className="h-[16px] min-w-[22px] w-[22px] rounded-[2.5px] shadow-[0px_2px_3px_0px rgba(0,0,0,0.10)]"
-                      src={`/assets/svg/flags-icons/${Countries?.find(
-                        (i) => i.country_name === value
-                      )?.country_code?.toLowerCase()}.svg`}
-                    />
+                    <div className="w-full flex justify-center">
+                      <img
+                        className="h-[16px] min-w-[22px] w-[22px] rounded-[2.5px] shadow-[0px_2px_3px_0px rgba(0,0,0,0.10)]"
+                        src={`/assets/svg/flags-icons/${Countries?.find(
+                          (i) => i.country_name === value
+                        )?.country_code?.toLowerCase()}.svg`}
+                      />
+                    </div>
                   ) : (
                     " -"
                   ),
@@ -2324,7 +2352,7 @@ function ProductsTable({
                       <OnClickLoading key="unfav">
                         <CustomButton
                           iconPosition="end"
-                          className="border-0 h-[38px] min-w-[38px] text-[#475467] !bg-[#369F1719] hover:!bg-[#BC1D1219] relative hover-icon-change"
+                          className="border-0 h-[38px] min-h-[38px] min-w-[38px] text-[#475467] !bg-[#369F1719] hover:!bg-[#BC1D1219] relative hover-icon-change"
                           icon={
                             <>
                               <HeartAddedIcon className="h-[18px] w-[18px] stroke-[#369F17] fade-in-quick stroke-[1.5px] base-icon absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2" />
@@ -2352,7 +2380,7 @@ function ProductsTable({
                       <OnClickLoading key="fav">
                         <CustomButton
                           iconPosition="end"
-                          className="border-0 h-[38px] min-w-[38px] text-[#475467] hover:!bg-white"
+                          className="border-0 h-[38px] min-h-[38px] min-w-[38px] text-[#475467] hover:!bg-white"
                           icon={
                             <HeartAddIcon className="h-[18px] w-[18px] stroke-[#475467] stroke-1 fade-in-quick" />
                           }
@@ -2368,7 +2396,7 @@ function ProductsTable({
                       <OnClickLoading key="remove">
                         <CustomButton
                           iconPosition="end"
-                          className="border-0 h-[38px] min-w-[38px] text-[#475467] !bg-[#369F1719] hover:!bg-[#BC1D1219] relative hover-icon-change"
+                          className="border-0 h-[38px] min-h-[38px] min-w-[38px] text-[#475467] !bg-[#369F1719] hover:!bg-[#BC1D1219] relative hover-icon-change"
                           icon={
                             <>
                               <SelectIcon className="h-[18px] w-[18px] stroke-[#369F17] fade-in-quick stroke-[1.5px] base-icon absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2" />
@@ -2394,7 +2422,7 @@ function ProductsTable({
                       <OnClickLoading key="add">
                         <Button
                           iconPosition="end"
-                          className="h-[38px] min-w-[38px] border-0 rounded-md !bg-primary hover:!bg-primary/60"
+                          className="h-[38px] min-h-[38px] min-w-[38px] border-0 rounded-md !bg-primary hover:!bg-primary/60"
                           icon={
                             <CartIcon className="fade-in-quick h-[18px] w-[18px] stroke-white -ml-[1px]" />
                           }

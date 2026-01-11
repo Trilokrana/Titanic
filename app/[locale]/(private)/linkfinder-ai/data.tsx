@@ -459,11 +459,11 @@ export default function LinkfinderAi() {
               </Show>
 
               <Show IF={currentStep === 2 || currentStep === 3}>
-                <div className="mt-2 mb-8 py-2 px-4 rounded-lg bg-[#F0F4F7] dark:bg-gray-800 flex items-center justify-between gap-6 shadow-md">
+                <div className="mt-2 mb-8 py-2 px-4 rounded-lg bg-[#F0F4F7]! dark:bg-gray-800! flex items-center justify-between gap-6 shadow-md">
                   <div className="flex items-center gap-6">
                     <div className="flex items-center">
-                      <GlobeAltIcon className="mr-1.5 h-5 w-5 dark:text-white" />
-                      <div className="text-sm font-medium text-content dark:text-white truncate max-w-xs">
+                      <GlobeAltIcon className="mr-1.5 h-5 w-5 text-content! dark:text-white!" />
+                      <div className="text-sm font-medium text-content! dark:text-white! truncate max-w-xs">
                         {removeDomainProtocol(data?.target)}
                       </div>
                     </div>
@@ -476,7 +476,7 @@ export default function LinkfinderAi() {
                         className="h-5 w-5 rounded-full object-cover border-2 border-gray-600"
                         src={`/assets/svg/flags-icons/${data?.region?.toLowerCase()}.svg`}
                       />
-                      <span className="text-sm dark:text-white font-medium">
+                      <span className="text-sm text-content! dark:text-white! font-medium">
                         {data?.region}
                       </span>
                     </div>
@@ -616,7 +616,7 @@ export default function LinkfinderAi() {
                             <XMarkIcon className="!h-[14px] !w-[14px] stroke-content " />
                           }
                           className={clsx(
-                            "!h-[20px] opacity-0 group-hover:!opacity-100 !w-[20px] !min-w-[20px] !border-0 !absolute top-[6px] right-[6px] !bg-none rounded-full p-1 opacity-0 transition-all"
+                            "!h-[20px] group-hover:!opacity-100 !w-[20px] !min-w-[20px] !border-0 !absolute top-[6px] right-[6px] !bg-none rounded-full p-1 opacity-0 transition-all"
                           )}
                         />
                       </StyledDiv>
@@ -704,17 +704,17 @@ export default function LinkfinderAi() {
                               <div className="truncate">{item.keyword}</div>
                               <div className="flex gap-1">
                                 <Show IF={item.is_commercial}>
-                                  <div className="text-[#3D50EA] dark:text-[#E1FF01] px-2 h-[20px] rounded-md text-[12px]  bg-[#F0F4F7] dark:bg-gray-800 max-w-min flex items-center">
+                                  <div className="text-[#3D50EA]! dark:text-[#E1FF01]! px-2 h-[20px] rounded-md text-[12px] bg-[#F0F4F7]! dark:bg-gray-800! max-w-min flex items-center">
                                     Commercial
                                   </div>
                                 </Show>
                                 <Show IF={item.is_informational}>
-                                  <div className="text-[#3D50EA] dark:text-[#E1FF01] px-2 h-[20px] rounded-md text-[12px]  bg-[#F0F4F7] dark:bg-gray-800 max-w-min flex items-center">
+                                  <div className="text-[#3D50EA]! dark:text-[#E1FF01]! px-2 h-[20px] rounded-md text-[12px] bg-[#F0F4F7]! dark:bg-gray-800! max-w-min flex items-center">
                                     Informational
                                   </div>
                                 </Show>
                                 <Show IF={item.is_transactional}>
-                                  <div className="text-[#3D50EA] dark:text-[#E1FF01] px-2 h-[20px] rounded-md text-[12px]  bg-[#F0F4F7] dark:bg-gray-800 max-w-min flex items-center">
+                                  <div className="text-[#3D50EA]! dark:text-[#E1FF01]! px-2 h-[20px] rounded-md text-[12px] bg-[#F0F4F7]! dark:bg-gray-800! max-w-min flex items-center">
                                     Transactional
                                   </div>
                                 </Show>

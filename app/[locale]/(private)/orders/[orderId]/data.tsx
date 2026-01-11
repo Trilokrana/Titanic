@@ -1075,7 +1075,7 @@ export default function OrderDetailsPage() {
                     size="large"
                     type="text"
                     $color="#FFFAEB"
-                    className="mt-[16px] text-[#B54708] font-semibold border-[#FEDF89] hover:opacity-[0.5!important]"
+                    className="mt-[16px] text-[#B54708] font-semibold border-[#FEDF89]! hover:opacity-[0.5!important]"
                     onClick={() => {
                       // If it is a PR Product then redirect to google form
                       if (!!order?.PR_PRODUCT_ID) {

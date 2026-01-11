@@ -21,7 +21,8 @@ export const HeadCell = styled.th`
   font-weight: 500 !important;
   letter-spacing: 1.12px;
   color: #344054 !important;
-  padding: 12px 24px !important;
+  padding-top: 12px !important;
+  padding-bottom: 12px !important;
   border-radius: 0px !important;
   border-top: 0px !important;
   border-bottom: 0px !important;
@@ -47,11 +48,11 @@ export const HeadCell = styled.th`
     align-items: flex-end;
     line-height: 1;
   }
-  
+
   &:first-child {
     padding-left: 0.75rem !important;
   }
-  
+
   &::before {
     display: none !important;
   }
