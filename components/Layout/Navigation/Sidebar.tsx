@@ -671,16 +671,18 @@ const Sidebar = () => {
               <Link
                 href="/settings"
                 className={clsx(
-                  "text-14 transition-common relative leading-20 text-[#515D6A] dark:text-[#8A8D95]",
+                  "text-14 transition-common relative leading-20 ",
                   {
                     hidden: collapsed,
                   }
                 )}
               >
-                <div className="font-semibold">
+                <div className="text-[#515D6A] dark:text-[#8A8D95] font-semibold">
                   {customer?.FNAME + " " + customer?.LNAME}
                 </div>
-                <div className="font-medium">{customer?.EMAIL}</div>
+                <div className="font-medium text-[#515D6A] dark:text-[#8A8D95]">
+                  {customer?.EMAIL}
+                </div>
               </Link>
             </div>
           </div>

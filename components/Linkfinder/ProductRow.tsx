@@ -56,8 +56,7 @@ const RenderExplcitTopics = ({
       >
         <DiceIcon
           className={clsx({
-            "stroke-[#C5CBD4]":
-              EXPLICIT_SUBJECTS?.includes("Gambling/Casino"),
+            "stroke-[#C5CBD4]": EXPLICIT_SUBJECTS?.includes("Gambling/Casino"),
           })}
         />
       </Tooltip>
@@ -195,24 +194,24 @@ const Actions = ({
         }}
         icon={
           favAdding ? (
-            <Spinner className="h-[18px] w-[18px]" />
+            <Spinner size={18} />
           ) : isFav ? (
-            <HeartIcon className="fade-in h-[18px] w-[18px] stroke-[#ED52CB]" />
+            <HeartIcon className="fade-in h-[18px] w-[18px] stroke-[#ED52CB]!" />
           ) : (
-            <HeartIcon className="h-[18px] w-[18px] stroke-[#94969C]" />
+            <HeartIcon className="h-[18px] w-[18px] stroke-[#94969C]!" />
           )
         }
       />
       {adding || removing ? (
         <div className="w-[32px] flex items-center justify-center">
-          <Spinner className="h-[18px] w-[18px]" />
+          <Spinner size={18} />
         </div>
       ) : isInCart ? (
         <Button
           type="text"
           className="fade-in !border-0 !shadow-none h-[32px] !w-[32px]"
           icon={
-            <XCircledIcon className="fade-in h-[18px] w-[18px] stroke-[#c34b4b]" />
+            <XCircledIcon className="fade-in h-[18px] w-[18px] stroke-[#c34b4b]!" />
           }
           onClick={(e) => {
             e.stopPropagation();
@@ -230,7 +229,7 @@ const Actions = ({
       ) : (
         <Button
           type="text"
-          className="h-[32px] !w-[32px] bg-[#3D50EA] dark:bg-[#E1FF01] hover:!bg-[#3D50EA] dark:hover:!bg-[#E1FF01] hover:!bg-opacity-60"
+          className="h-[32px] w-[32px]! bg-[#3D50EA]! dark:bg-[#E1FF01]! hover:bg-[#3D50EA]! dark:hover:bg-[#E1FF01]! hover:bg-opacity-60!"
           icon={
             <CartIcon className="fade-in h-[16px] w-[16px] stroke-white dark:stroke-[#1E2844] -ml-[1px]" />
           }

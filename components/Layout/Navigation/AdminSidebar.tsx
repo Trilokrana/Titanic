@@ -392,10 +392,12 @@ const Sidebar = () => {
                   }
                 )}
               >
-                <div className="font-semibold">
+                <div className="font-semibold text-[#515D6A] dark:text-[#8A8D95]">
                   {internalUser.FNAME} {internalUser.LNAME}
                 </div>
-                <div className="font-medium">{internalUser.EMAIL}</div>
+                <div className="font-medium text-[#515D6A] dark:text-[#8A8D95]">
+                  {internalUser.EMAIL}
+                </div>
               </Link>
             </div>
           </div>

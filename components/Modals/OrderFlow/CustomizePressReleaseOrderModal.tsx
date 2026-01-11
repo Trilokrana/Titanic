@@ -11,14 +11,7 @@ import InputSelect from "@/components/Customized/InputSelect";
 import { Countries } from "@/data/countries";
 import { CustomizePressReleaseOrderSchema } from "@/schema/order";
 import { IPressReleaseOrder } from "@/types/press-release";
-import {
-  Checkbox,
-  Select,
-  Steps,
-  Upload,
-  UploadFile,
-  UploadProps,
-} from "antd";
+import { Checkbox, Select, Steps, Upload, UploadFile, UploadProps } from "antd";
 import { cn } from "@/utils/cn";
 import styled from "styled-components";
 import DrawerModal from "../Others/DrawerModal";
@@ -43,6 +36,38 @@ const CustomDragger = styled(Dragger)`
     background: none !important;
   }
 `;
+
+const EMPTY_VALUES = {
+  LINK_TARGET: "",
+  ANCHOR_TEXT: "",
+  LANGUAGE: "",
+  TOPIC: "",
+  TYPE: "",
+  TITLE: "",
+  YOUTUBE_VIDEO: "",
+  NOTES: "",
+  FILES: null,
+
+  COMPANY_NAME: "",
+  COMPANY_FNAME: "",
+  COMPANY_LNAME: "",
+  COMPANY_ADDRESS: "",
+  COMPANY_COUNTRY: "",
+  COMPANY_CITY: "",
+  COMPANY_POSTAL_CODE: "",
+  COMPANY_EMAIL: "",
+  COMPANY_WEBSITE: "",
+  COMPANY_DESCRIPTION: "",
+
+  PC_COMPANY: "",
+  PC_FNAME: "",
+  PC_LNAME: "",
+  PC_ADDRESS: "",
+  PC_CITY: "",
+  PC_COUNTRY: "",
+  PC_POSTAL_CODE: "",
+  PC_EMAIL: "",
+};
 
 const FIELDS = {
   STEP1: [
@@ -260,7 +285,7 @@ export default function CustomizePressReleaseOrderModal({
           onChange={(_step) => {
             setStep(_step + 1);
           }}
-          className="mt-8 mb-4"
+          className="mt-8! mb-4!"
           items={[
             { title: t("information") },
             { title: t("companyDetails") },
@@ -271,7 +296,8 @@ export default function CustomizePressReleaseOrderModal({
         <Formik
           innerRef={formikRef}
           initialValues={{
-            ...order,
+            ...EMPTY_VALUES,
+            // ...order,
             FILES: null,
           }}
           validationSchema={CustomizePressReleaseOrderSchema}
@@ -388,9 +414,7 @@ export default function CustomizePressReleaseOrderModal({
                       setFieldValue("COMPANY_COUNTRY", val);
                     }}
                   >
-                    <Select.Option value="">
-                      {t("chooseCountry")}
-                    </Select.Option>
+                    <Select.Option value="">{t("chooseCountry")}</Select.Option>
                     {Countries.map((c, i) => (
                       <Select.Option key={i} value={c.country_name}>
                         {c.country_name}
@@ -408,10 +432,7 @@ export default function CustomizePressReleaseOrderModal({
                 </div>
                 <div className="grid grid-cols-2 gap-5">
                   <NormalField name="COMPANY_CITY" label="city" />
-                  <NormalField
-                    name="COMPANY_POSTAL_CODE"
-                    label="postalCode"
-                  />
+                  <NormalField name="COMPANY_POSTAL_CODE" label="postalCode" />
                 </div>
                 <NormalField name="COMPANY_EMAIL" label="email" />
                 <NormalField name="COMPANY_WEBSITE" label="website" />
@@ -496,9 +517,7 @@ export default function CustomizePressReleaseOrderModal({
                       setFieldValue("PC_COUNTRY", val);
                     }}
                   >
-                    <Select.Option value="">
-                      {t("chooseCountry")}
-                    </Select.Option>
+                    <Select.Option value="">{t("chooseCountry")}</Select.Option>
                     {Countries.map((c, i) => (
                       <Select.Option key={i} value={c.country_name}>
                         {c.country_name}
