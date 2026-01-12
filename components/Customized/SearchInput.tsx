@@ -15,7 +15,7 @@ export default function SearchInput({ className, ...props }: InputProps) {
    
       className={`
         flex items-center 
-        w-fit rounded-md 
+        w-fit! rounded-md 
         border-none shadow-none 
         bg-secondary 
         py-2.5 px-4 

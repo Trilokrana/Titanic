@@ -560,7 +560,7 @@ export default function ProductExpandedRow({
                           </div>
                         </div>
                         <div>
-                          <div className="flex justify-end pt-1 gap-2">
+                          <div className="flex justify-end gap-2 items-center">
                             <Show IF={!!!project}>
                               <FavoriteDropdown
                                 product={item?.DOMAIN}
@@ -666,7 +666,7 @@ export default function ProductExpandedRow({
                               <OnClickLoading key="add">
                                 <Button
                                   iconPosition="end"
-                                  className="h-[38px] min-w-[38px] border-0 rounded-md bg-[#3D50EA] hover:!bg-[#3D50EA] hover:!bg-opacity-60"
+                                  className="h-[38px] min-w-[38px] border-0 rounded! bg-[#3D50EA]! hover:!bg-[#3D50EA] hover:!bg-opacity-60"
                                   icon={
                                     <CartIcon className="fade-in-quick h-[18px] w-[18px] stroke-white -ml-[1px]" />
                                   }
