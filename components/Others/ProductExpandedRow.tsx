@@ -1,9 +1,18 @@
 "use client";
 
-import { Collapse, Spin, Tag, Tooltip } from "antd";
+import { useShared } from "@/context/SharedContext";
 import { useMessage } from "@/hooks/useMessage";
+import { CustomButton } from "@/styles/ProductTableStyles";
+import { IProduct, ITrafficData } from "@/types/product";
+import Axios from "@/utils/axios";
+import { cn } from "@/utils/cn";
+import { formatNumber } from "@/utils/functions";
+import { Collapse, Spin, Tag, Tooltip } from "antd";
 import { useLocale, useTranslations } from "next-intl";
+import dynamic from "next/dynamic";
 import React, { useEffect, useState } from "react";
+import styled from "styled-components";
+import Button from "../Customized/Button";
 import {
   AhrefIcon2,
   BoxIcon2,
@@ -23,19 +32,10 @@ import {
   TimerIcon,
   XCircledIcon,
 } from "../Icons";
-import { formatNumber } from "@/utils/functions";
-import { IProduct, ITrafficData } from "@/types/product";
-import Axios from "@/utils/axios";
-import dynamic from "next/dynamic";
-import styled from "styled-components";
-import { cn } from "@/utils/cn";
-import OnClickLoading from "./OnClickLoading";
-import { CustomButton } from "@/styles/ProductTableStyles";
-import Button from "../Customized/Button";
-import { useShared } from "@/context/SharedContext";
-import Show from "./Show";
 import SuggestedProductInfoModal from "../Modals/Others/SuggestedProductInfoModal";
 import FavoriteDropdown from "../Orders/FavoriteDropdown";
+import OnClickLoading from "./OnClickLoading";
+import Show from "./Show";
 
 const TrafficChart = dynamic(() => import("@/components/Chart/TrafficChart"), {
   ssr: false,
