@@ -736,7 +736,7 @@ export default function Backlinks() {
           className={clsx(
             "w-full bg-[#162145] text-white rounded-md mt-[25px] flex items-center overflow-hidden relative",
             {
-              hidden: isPrBannerHidden || tab !== "PR",
+              hidden: isPrBannerHidden || (tab !== "ALL" && tab !== "PR"),
             }
           )}
         >
@@ -772,14 +772,14 @@ export default function Backlinks() {
             <div>
               <StyledButton
                 onClick={handlePrBannerActionClick}
-                className="h-[38px] w-[168px] whitespace-nowrap px-[18px] rounded-md text-[#475467] text-16 font-semibold bg-[#E1FF00] border border-[#E1FF00]"
+                className="h-[38px] w-[168px] whitespace-nowrap px-[18px] rounded-md text-[#475467] text-16 font-semibold! bg-[#E1FF00]! border border-[#E1FF00]"
               >
                 {t("Discover now!")}
               </StyledButton>
             </div>
           </div>
 
-          <div className="flex absolute left-[900px] gap-7 w-[320px] items-center justify-center px-6 py-5 rounded-lg bg-slate-50 bg-opacity-10 rotate-[-0.49570502717309432rad] shadow-[0px_4px_4px_rgba(0,0,0,0.25)]">
+          <div className="flex absolute left-[900px] gap-7 w-[320px] items-center justify-center px-6 py-5 rounded-lg bg-[#ffffff1a] rotate-[-0.49570502717309432rad] shadow-[0px_4px_4px_rgba(0,0,0,0.25)]">
             <div className="flex gap-9 items-center self-stretch my-auto min-w-[240px] max-md:max-w-full">
               <svg
                 width={256}
@@ -865,7 +865,7 @@ export default function Backlinks() {
                 <StyledSendButton
                   onClick={handleDomainRequest}
                   loading={requestDomainLoading}
-                  className="h-[38px] w-[130px] whitespace-nowrap !rounded-[4px] text-[#0B0B17] text-16 font-semibold bg-[#E1FF00] border border-[#E1FF00]"
+                  className="h-[38px] w-[130px] whitespace-nowrap rounded-[4px]! text-[#0B0B17]! text-16 font-semibold! bg-[#E1FF00]! border border-[#E1FF00]"
                 >
                   {t("Request now!")}
                 </StyledSendButton>
@@ -873,7 +873,7 @@ export default function Backlinks() {
             </div>
           </div>
 
-          <div className="flex absolute left-[1040px] w-[230px] h-[230px] items-center justify-center px-6 py-0 rounded-lg bg-slate-50 bg-opacity-10 rotate-[0.26570502717309432rad] shadow-[0px_4px_4px_rgba(0,0,0,0.25)]">
+          <div className="flex absolute left-[1040px] w-[230px] h-[230px] items-center justify-center px-6 py-0 rounded-lg bg-[#ffffff1a] rotate-[0.26570502717309432rad] shadow-[0px_4px_4px_rgba(0,0,0,0.25)]">
             <div className="flex items-center self-stretch my-auto rotate-[-0.01rad]">
               <svg
                 width="202"
