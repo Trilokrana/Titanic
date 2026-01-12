@@ -89,7 +89,7 @@ export default function DashboardLearningNews() {
         <div className="mb-5 flex items-center justify-between">
           <div className="text-xl font-semibold text-[#1F3A5F]">Learning</div>
 
-          <button className="flex items-center gap-2 rounded-full bg-[#F5F8FA] px-4 py-2 text-sm font-medium text-[#1F3A5F]">
+          <button className="flex items-center gap-2 rounded-full bg-[#F5F8FA] px-4 py-2 text-sm font-medium text-[#1F3A5F] cursor-pointer">
             ▾ Show all
           </button>
         </div>
@@ -98,7 +98,7 @@ export default function DashboardLearningNews() {
           {LEARNING_LIST.map((item) => (
             <div key={item.id}>
               {/* Video Card */}
-              <div className="relative overflow-hidden rounded-2xl">
+              <div className="relative overflow-hidden rounded-2xl cursor-pointer">
                 <Image
                   src={item.image}
                   alt="Learning"
@@ -126,7 +126,7 @@ export default function DashboardLearningNews() {
               </div>
 
               {/* Title with avatar */}
-              <div className="mt-4 flex items-start gap-3">
+              <div className="mt-4 flex items-start gap-3 cursor-pointer">
                 <div className="relative h-9 w-9 shrink-0">
                   <Image
                     src={item.avatar}
@@ -142,7 +142,7 @@ export default function DashboardLearningNews() {
               </div>
 
               {/* Subtitle */}
-              <div className="mt-2 pl-12 text-sm text-gray-500">
+              <div className="mt-2 pl-12 text-sm text-gray-500 cursor-pointer">
                 Watch Linkbroker on{" "}
                 <span className="font-medium text-indigo-600">
                   {item.platform} ↗
@@ -159,7 +159,7 @@ export default function DashboardLearningNews() {
         <div className="mb-6 flex items-center justify-between max-w-full">
           <div className="text-xl font-semibold text-[#1F3A5F]">News</div>
 
-          <button className="flex items-center gap-2 rounded-full bg-[#F5F8FA] px-4 py-2 text-sm font-medium text-[#1F3A5F]">
+          <button className="flex items-center gap-2 rounded-full bg-[#F5F8FA] px-4 py-2 text-sm font-medium text-[#1F3A5F] cursor-pointer">
             ▾ Show all
           </button>
         </div>
@@ -184,7 +184,7 @@ export default function DashboardLearningNews() {
               <div className="max-w-full overflow-hidden">
                 {/* image only when backend has it */}
                 {item.image && (
-                  <button className="mb-4 w-full overflow-hidden rounded-2xl">
+                  <button className="mb-4 w-full overflow-hidden rounded-2xl cursor-pointer">
                     <Image
                       src={item.image}
                       alt={item.title}
@@ -196,21 +196,21 @@ export default function DashboardLearningNews() {
                 )}
 
                 {/* Title */}
-                <div className="text-base font-semibold text-[#2B456B] break-words">
+                <div className="text-base font-semibold text-[#2B456B] break-words cursor-pointer">
                   {item.title}
                 </div>
 
                 {/* Description */}
-                <div className="mt-1 text-sm text-gray-500 break-words">
+                <div className="mt-1 text-sm text-gray-500 break-words cursor-pointer">
                   {item.description}
                 </div>
 
                 {/* Meta */}
-                <div className="mt-2 text-sm text-gray-400 break-words">
+                <div className="mt-2 text-sm text-gray-400 break-words cursor-pointer">
                   {item.author} · {item.time}
                 </div>
 
-                <div className="mt-1 text-sm font-medium text-indigo-600">
+                <div className="mt-1 text-sm font-medium text-indigo-600 cursor-pointer">
                   Read more in {item.linkLabel} ↗
                 </div>
               </div>
