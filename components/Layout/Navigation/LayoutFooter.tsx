@@ -19,7 +19,7 @@ export default function LayoutFooter() {
         <a
           target="_blank"
           href={getLink("Imprint", lang)}
-          className="hover:text-[#4C4CC3]"
+          className="text-gray-500! hover:text-[#4C4CC3]!"
         >
           {t("Imprint")}
         </a>
@@ -27,12 +27,16 @@ export default function LayoutFooter() {
         <a
           target="_blank"
           href={getLink("Privacy", lang)}
-          className="hover:text-[#4C4CC3]"
+          className="text-gray-500! hover:text-[#4C4CC3]!"
         >
           {t("Privacy")}
         </a>
         {" | "}
-        <a target="_blank" href={tcs} className="hover:text-[#4C4CC3]">
+        <a
+          target="_blank"
+          href={tcs}
+          className="text-gray-500! hover:text-[#4C4CC3]!"
+        >
           {t("T&C")}
         </a>
       </div>

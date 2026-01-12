@@ -32,32 +32,21 @@ import { IStateRange } from "@/types/filter";
 import { IProductTablePreset } from "@/types/presets";
 import { IProduct } from "@/types/product";
 import Axios from "@/utils/axios";
-import { debounce, extractDomain, formatNumber } from "@/utils/functions";
+import { cn } from "@/utils/cn";
+import { extractDomain, formatNumber } from "@/utils/functions";
 import { CloseOutlined } from "@ant-design/icons";
 import {
   ArrowLeftIcon,
   ArrowRightIcon,
   ChevronDownIcon,
-  HeartIcon as HeartFilledIcon,
 } from "@heroicons/react/20/solid";
-import {
-  Badge,
-  Button,
-  Collapse,
-  Empty,
-  Input,
-  InputNumber,
-  Popover,
-  Tag,
-  Tooltip,
-} from "antd";
+import { Button, Empty, Input, InputNumber, Popover, Tag, Tooltip } from "antd";
 import { SorterResult, TablePaginationConfig } from "antd/es/table/interface";
-import { cn } from "@/utils/cn";
 import copy from "copy-to-clipboard";
 import moment from "moment";
 import { useLocale, useTranslations } from "next-intl";
 import { Inter } from "next/font/google";
-import { ReactNode, useCallback, useEffect, useRef, useState } from "react";
+import React, { ReactNode, useEffect, useRef, useState } from "react";
 import EditColumnsModal from "../Modals/Portfolio/EditColumnsModal";
 import PresetModal from "../Modals/Portfolio/PresetModal";
 import FavoriteDropdown from "../Orders/FavoriteDropdown";
@@ -66,10 +55,9 @@ import OnClickLoading from "../Others/OnClickLoading";
 import Show from "../Others/Show";
 import { IEditColumn } from "../Others/SortableCheckboxGroup";
 import TrendIcon from "../Others/TrendIcon";
-import { Trends } from "@/data/trends";
 // @ts-ignore
-import ReCAPTCHA from "react-google-recaptcha";
-import config from "@/utils/config";
+import { LinkTypes } from "@/data/link-types";
+import { usePathname } from "@/i18n/routing";
 import {
   CaptchaModal,
   CustomButton,
@@ -79,16 +67,17 @@ import {
   JointInput,
   SearchInput,
 } from "@/styles/ProductTableStyles";
+import config from "@/utils/config";
 import {
   ArrowUturnLeftIcon,
   CheckBadgeIcon,
   HeartIcon,
 } from "@heroicons/react/24/outline";
+import { App } from "antd";
+import ReCAPTCHA from "react-google-recaptcha";
 import Switch from "../Customized/Switch";
 import NeedHelpPopoverContent from "../Others/NeedHelpPopoverContent";
-import { LinkTypes } from "@/data/link-types";
-import { usePathname } from "@/i18n/routing";
-import { App } from "antd";
+import clsx from "clsx";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -194,7 +183,8 @@ export const TablePopover: React.FC<{
   );
 };
 
-export default function ProductsTable({
+function ProductsTable({
+  projectMode = "",
   section = "ALL",
   hideFilters = false,
   hidePagination = false,
@@ -260,9 +250,7 @@ export default function ProductsTable({
   const { customer, updateCart, cart, setCustomer } = useShared();
 
   const [loading, setLoading] = useState(true);
-  const [expandedKeys, setExpandedKeys] = useState<any[]>([]);
   const [products, setProducts] = useState<IProduct[]>([]);
-  const [hoveredDomain, setHoveredDomain] = useState("");
 
   // Pagination
   const pageSize = 20;
@@ -279,7 +267,8 @@ export default function ProductsTable({
 
   // Filters
   const [searchInput, setSearchInput] = useState("");
-  const [project, setProject] = useState<string | null>(null);
+  const [project, setProject] = useState<string | null>(projectMode ?? null);
+  const [projectPage, setProjectPage] = useState(false);
   const [qualityFilter, setQualityFilter] = useState(false);
   const [priceRange, setPriceRange] = useState<{
     min: number | null;
@@ -663,7 +652,7 @@ export default function ProductsTable({
     setSearchInput(e.currentTarget.value);
   };
 
-  const handleCaptchaChange = async (token: string) => {
+  const handleCaptchaChange = async (token: string | null) => {
     if (!token) {
       return;
     }
@@ -746,8 +735,22 @@ export default function ProductsTable({
     }
   }, [showCaptcha]); // Runs when `showCaptcha` changes
 
+  useEffect(() => {
+    if (projectMode?.length) {
+      if (project !== projectMode) {
+        setProject(projectMode);
+      }
+      setProjectPage(true);
+      setShowFavorites(true);
+    }
+  }, [projectMode]);
+
   return (
-    <div className={"w-full text-[#475467] " + inter.className}>
+    <div
+      className={clsx("w-full text-[#475467] ", inter.className, {
+        "-mt-7": projectPage,
+      })}
+    >
       <EditColumnsModal
         columns={columns}
         open={editColumnModal}
@@ -894,41 +897,45 @@ export default function ProductsTable({
               onClick={() => setShowStatFilters(!showStatFilters)}
             />
 
-            <Tooltip
-              title={t("Favorites Filter")}
-              color="#475467"
-              styles={{ body: { padding: "8px 12px", color: "#FFFFFF" } }}
-            >
-              <CustomButton
-                iconPosition="end"
-                className={cn(
-                  "!shadow-none !outline-none border-0 !h-[40px] min-w-[40px] text-[#475467]",
-                  {
-                    "!bg-[#369F1719]": showFavorites,
-                  }
-                )}
-                icon={
-                  <>
-                    <Show IF={showFavorites}>
-                      <HeartIcon className="!h-[24px] w-[24px] stroke-[#369F17] fade-in-quick stroke-[1.5px] base-icon absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2" />
-                    </Show>
-                    <Show IF={!showFavorites}>
-                      <HeartIcon className="!h-[24px] w-[24px] stroke-[#475467] group-hover:stroke-red-500 stroke-[1.2px]" />
-                    </Show>
-                  </>
-                }
-                onClick={() => setShowFavorites(!showFavorites)}
-              />
-            </Tooltip>
+            <Show IF={!projectPage}>
+              <>
+                <Tooltip
+                  title={t("Favorites Filter")}
+                  color="#475467"
+                  styles={{ body: { padding: "8px 12px", color: "#FFFFFF" } }}
+                >
+                  <CustomButton
+                    iconPosition="end"
+                    className={cn(
+                      "!shadow-none !outline-none border-0 !h-[40px] min-w-[40px] text-[#475467]",
+                      {
+                        "!bg-[#369F1719]": showFavorites,
+                      }
+                    )}
+                    icon={
+                      <>
+                        <Show IF={showFavorites}>
+                          <HeartIcon className="!h-[24px] w-[24px] stroke-[#369F17] fade-in-quick stroke-[1.5px] base-icon absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2" />
+                        </Show>
+                        <Show IF={!showFavorites}>
+                          <HeartIcon className="!h-[24px] w-[24px] stroke-[#475467] group-hover:stroke-red-500 stroke-[1.2px]" />
+                        </Show>
+                      </>
+                    }
+                    onClick={() => setShowFavorites(!showFavorites)}
+                  />
+                </Tooltip>
 
-            <CustomButton
-              onClick={() => setPresetsModal(true)}
-              iconPosition="end"
-              className="!shadow-none !outline-none border-0 !h-[40px] min-w-[40px] text-[#475467]"
-              icon={
-                <SaveIcon className="!h-[24px] w-[24px] stroke-[#475467] stroke-1" />
-              }
-            />
+                <CustomButton
+                  onClick={() => setPresetsModal(true)}
+                  iconPosition="end"
+                  className="!shadow-none !outline-none border-0 !h-[40px] min-w-[40px] text-[#475467]"
+                  icon={
+                    <SaveIcon className="!h-[24px] w-[24px] stroke-[#475467] stroke-1" />
+                  }
+                />
+              </>
+            </Show>
 
             <Tooltip title="Reset all filters">
               <CustomButton
@@ -946,20 +953,25 @@ export default function ProductsTable({
               "!font-medium flex items-center justify-end gap-x-[8px] gap-y-[12px] flex-wrap"
             )}
           >
-            <CustomSelect
-              allowClear
-              showSearch
-              variant="filled"
-              placeholder={t("Project")}
-              style={{ height: 40, width: 180 }}
-              options={customer?.PROJECTS?.map((p) => ({ value: p, label: p }))}
-              suffixIcon={
-                <ChevronDownIcon className="w-[20px] fill-[#667085]" />
-              }
-              value={project}
-              onSelect={handleProjectSelect}
-              onClear={() => handleProjectSelect(null)}
-            />
+            <Show IF={!projectPage}>
+              <CustomSelect
+                allowClear
+                showSearch
+                variant="filled"
+                placeholder={t("Project")}
+                style={{ height: 40, width: 180 }}
+                options={customer?.PROJECTS?.map((p) => ({
+                  value: p,
+                  label: p,
+                }))}
+                suffixIcon={
+                  <ChevronDownIcon className="w-[20px] fill-[#667085]" />
+                }
+                value={project}
+                onSelect={handleProjectSelect}
+                onClear={() => handleProjectSelect(null)}
+              />
+            </Show>
 
             {!section.startsWith("EXPLICIT") && (
               <CustomSelect
@@ -1023,7 +1035,7 @@ export default function ProductsTable({
               mode="multiple"
               variant="filled"
               placeholder={t("Country")}
-              style={{ height: 40, width: 110 }}
+              style={{ height: 40, width: 180 }}
               options={CountriesFilters.map((c) => ({ value: c, label: t(c) }))}
               suffixIcon={
                 <ChevronDownIcon className="w-[20px] fill-[#667085]" />
@@ -1201,7 +1213,7 @@ export default function ProductsTable({
                   {StatFiltersConfigs.map((item, index) => (
                     <div key={index}>
                       <div className="pb-[10px]">
-                        <div className="text-content text-12 text-[#475467]">
+                        <div className="text-content text-12">
                           {t(item.label)}
                         </div>
                       </div>
@@ -1346,13 +1358,6 @@ export default function ProductsTable({
           sortDirections={["descend", "ascend"]}
           rowKey={section.startsWith("PR_") ? "PR_ID" : "ID"}
           sort
-          rowClassName={(row: any) =>
-            expandedKeys.includes(
-              section.startsWith("PR_") ? row.PR_ID : row.ID
-            )
-              ? "expanded-row"
-              : ""
-          }
           empty={
             <Empty
               className="my-[50px]"
@@ -1364,12 +1369,6 @@ export default function ProductsTable({
             showExpandColumn: false,
             expandRowByClick: true,
             rowExpandable: () => true,
-            defaultExpandAllRows: true,
-            onExpandedRowsChange: (keys) => {
-              // @ts-ignore
-              setExpandedKeys([...keys.map((k) => k?.toString())]);
-            },
-            expandedRowKeys: expandedKeys,
             expandedRowRender: (record, index, indent, expanded) => (
               <ProductExpandedRow
                 data={{ record, index, indent, expanded, section, project }}
@@ -1421,16 +1420,7 @@ export default function ProductsTable({
                 hidden: isHidden("DOMAIN"),
                 render: (val: any, record: IProduct) => {
                   return (
-                    <div
-                      onMouseEnter={() => {
-                        section.startsWith("PR_")
-                          ? // @ts-ignore
-                            setHoveredDomain(record?.PR_ID)
-                          : setHoveredDomain(val);
-                      }}
-                      onMouseLeave={() => setHoveredDomain("")}
-                      className="flex items-center justify-between"
-                    >
+                    <div className="flex items-center justify-between group">
                       <div className="flex flex-col items-start gap-[2px]">
                         <div className="flex items-center gap-[6px]">
                           <div className="text-[15px] font-semibold leading-20 whitespace-nowrap text-[#475467]">
@@ -1543,11 +1533,9 @@ export default function ProductsTable({
                       </div>
 
                       <div
-                        className={cn("flex items-center gap-2", {
-                          "opacity-0": section.startsWith("PR_")
-                            ? hoveredDomain !== record?.PR_ID
-                            : hoveredDomain !== val,
-                        })}
+                        className={cn(
+                          "flex items-center gap-2 opacity-0 group-hover:opacity-100 transition"
+                        )}
                       >
                         <CustomButton
                           icon={
@@ -1608,12 +1596,14 @@ export default function ProductsTable({
                 hidden: isHidden("COUNTRY"),
                 render: (value: any) =>
                   value ? (
-                    <img
-                      className="h-[16px] min-w-[22px] w-[22px] rounded-[2.5px] shadow-[0px_2px_3px_0px rgba(0,0,0,0.10)]"
-                      src={`/assets/svg/flags-icons/${Countries?.find(
-                        (i) => i.country_name === value
-                      )?.country_code?.toLowerCase()}.svg`}
-                    />
+                    <div className="w-full flex justify-center">
+                      <img
+                        className="h-[16px] min-w-[22px] w-[22px] rounded-[2.5px] shadow-[0px_2px_3px_0px rgba(0,0,0,0.10)]"
+                        src={`/assets/svg/flags-icons/${Countries?.find(
+                          (i) => i.country_name === value
+                        )?.country_code?.toLowerCase()}.svg`}
+                      />
+                    </div>
                   ) : (
                     " -"
                   ),
@@ -2362,7 +2352,7 @@ export default function ProductsTable({
                       <OnClickLoading key="unfav">
                         <CustomButton
                           iconPosition="end"
-                          className="border-0 h-[38px] min-w-[38px] text-[#475467] !bg-[#369F1719] hover:!bg-[#BC1D1219] relative hover-icon-change"
+                          className="border-0 h-[38px] min-h-[38px] min-w-[38px] text-[#475467] !bg-[#369F1719] hover:!bg-[#BC1D1219] relative hover-icon-change"
                           icon={
                             <>
                               <HeartAddedIcon className="h-[18px] w-[18px] stroke-[#369F17] fade-in-quick stroke-[1.5px] base-icon absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2" />
@@ -2390,7 +2380,7 @@ export default function ProductsTable({
                       <OnClickLoading key="fav">
                         <CustomButton
                           iconPosition="end"
-                          className="border-0 h-[38px] min-w-[38px] text-[#475467] hover:!bg-white"
+                          className="border-0 h-[38px] min-h-[38px] min-w-[38px] text-[#475467] hover:!bg-white"
                           icon={
                             <HeartAddIcon className="h-[18px] w-[18px] stroke-[#475467] stroke-1 fade-in-quick" />
                           }
@@ -2406,7 +2396,7 @@ export default function ProductsTable({
                       <OnClickLoading key="remove">
                         <CustomButton
                           iconPosition="end"
-                          className="border-0 h-[38px] min-w-[38px] text-[#475467] !bg-[#369F1719] hover:!bg-[#BC1D1219] relative hover-icon-change"
+                          className="border-0 h-[38px] min-h-[38px] min-w-[38px] text-[#475467] !bg-[#369F1719] hover:!bg-[#BC1D1219] relative hover-icon-change"
                           icon={
                             <>
                               <SelectIcon className="h-[18px] w-[18px] stroke-[#369F17] fade-in-quick stroke-[1.5px] base-icon absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2" />
@@ -2432,7 +2422,7 @@ export default function ProductsTable({
                       <OnClickLoading key="add">
                         <Button
                           iconPosition="end"
-                          className="h-[38px] min-w-[38px] border-0 rounded-md !bg-primary hover:!bg-primary/60"
+                          className="h-[38px] min-h-[38px] min-w-[38px] border-0 rounded-md !bg-primary hover:!bg-primary/60"
                           icon={
                             <CartIcon className="fade-in-quick h-[18px] w-[18px] stroke-white -ml-[1px]" />
                           }
@@ -2463,3 +2453,5 @@ export default function ProductsTable({
     </div>
   );
 }
+
+export default React.memo(ProductsTable);

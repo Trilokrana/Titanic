@@ -133,7 +133,7 @@ export default function CartPage() {
       try {
         const res = await Axios.post("/api/v2/cart/checkout", {
           customer_id: customer.ID,
-          cancelPath: `${config.host}/cart`,
+          cancelPath: `/cart`,
         });
 
         if (res.data?.sessionUrl) {
@@ -191,7 +191,9 @@ export default function CartPage() {
                   <div key={item.ID} className="bg-white rounded-[8px]">
                     <div className="h-[80px] px-[24px] flex items-center justify-between">
                       <div className="flex items-center gap-[18px]">
-                        <Link href={`${getProductLink(item)}?backUrl=/cart`}>
+                        <Link
+                          href={`${getProductLink(item)}?backUrl=${encodeURIComponent("/cart")}`}
+                        >
                           <Button
                             icon={<ExportIcon2 className="h-[20px] w-[20px]" />}
                             className="h-[40px] w-[40px] min-w-[40px]"
@@ -203,7 +205,7 @@ export default function CartPage() {
                             <div className="flex gap-2 items-center">
                               <div>
                                 <Link
-                                  href={`${getProductLink(item)}?backUrl=/cart`}
+                                  href={`${getProductLink(item)}?backUrl=${encodeURIComponent("/cart")}`}
                                   className="flex flex-col"
                                 >
                                   <span className="text-primary">

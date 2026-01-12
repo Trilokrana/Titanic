@@ -4,7 +4,7 @@ import {
   DocumentArrowUpIcon,
   ExclamationTriangleIcon,
 } from "@heroicons/react/24/outline";
-import { message, Tooltip } from "antd";
+import { Tooltip } from "antd";
 import { cn } from "@/utils/cn";
 import copy from "copy-to-clipboard";
 import moment from "moment";
@@ -12,6 +12,7 @@ import { Link } from "@/i18n/routing";
 import { IPressReleaseOrder } from "@/types/press-release";
 import IUProtected from "../Others/IUProtected";
 import {Table} from "@/components/Customized/Table";
+import { useMessage } from "@/hooks/useMessage";
 
 const format = (amount: number) => {
   let str = Number(amount)?.toLocaleString("es-ES", {
@@ -104,6 +105,8 @@ export default function DisavowFulfillmentsTable({
   onSort,
   activeSortColumn,
 }: DisavowFulfillmentsTableProps) {
+  const message = useMessage();
+
   const handleCopy = (label: string, value: string) => {
     if (!copyMode) return;
 
@@ -218,20 +221,56 @@ export default function DisavowFulfillmentsTable({
         case "CONTENT_LINK":
           return (
             <div
-              onClick={() => handleCopy("CONTENT_LINK", order.CONTENT_LINK ?? "-")}
+              onClick={() =>
+                handleCopy("URL", order.CONTENT_LINK ?? "-")
+              }
               className="cursor-pointer"
             >
-              {order.CONTENT_LINK ? truncate(order.CONTENT_LINK, 40) : "-"}
+              {copyMode ? (
+                order.CONTENT_LINK ? (
+                  truncate(order.CONTENT_LINK, 40)
+                ) : (
+                  "-"
+                )
+              ) : order.CONTENT_LINK ? (
+                <Link
+                  target="_blank"
+                  href={order.CONTENT_LINK}
+                  className="text-gray-700 hover:underline"
+                >
+                  {truncate(order.CONTENT_LINK, 40)}
+                </Link>
+              ) : (
+                "-"
+              )}
             </div>
           );
-        
+
         case "REPORT_LINK":
           return (
             <div
-              onClick={() => handleCopy("REPORT_LINK", order.REPORT_LINK ?? "-")}
+              onClick={() =>
+                handleCopy("Report URL", order.REPORT_LINK ?? "-")
+              }
               className="cursor-pointer"
             >
-              {order.REPORT_LINK ? truncate(order.REPORT_LINK, 40) : "-"}
+              {copyMode ? (
+                order.REPORT_LINK ? (
+                  truncate(order.REPORT_LINK, 40)
+                ) : (
+                  "-"
+                )
+              ) : order.REPORT_LINK ? (
+                <Link
+                  target="_blank"
+                  href={order.REPORT_LINK}
+                  className="text-gray-700 hover:underline"
+                >
+                  {truncate(order.REPORT_LINK, 40)}
+                </Link>
+              ) : (
+                "-"
+              )}
             </div>
           );
         

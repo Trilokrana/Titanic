@@ -549,9 +549,9 @@ export default function ProductExpandedRow({
                                 <Tag
                                   color="blue"
                                   style={{ justifyContent: "center" }}
-                                  className="!rounded-xl !h-[18px] px-[6px] flex items-center justify-center"
+                                  className="rounded-xl! h-[18px]! px-1.5 flex! items-center! justify-center!"
                                 >
-                                  <span className="text-10 leading-none h-full">
+                                  <span className="text-10 leading-none">
                                     +{item.NEW_TAGS?.split(",").length}
                                   </span>
                                 </Tag>

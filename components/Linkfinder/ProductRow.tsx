@@ -32,6 +32,225 @@ import Spinner from "@/components/Customized/Spinner";
 import LinkfinderTableExpandedRow from "../Others/LinkfinderTableExpandedRow";
 import { Popover, Tag, Tooltip } from "antd";
 
+type RenderExplcitTopicsProps = {
+  EXPLICIT_SUBJECTS: string[];
+};
+
+const RenderExplcitTopics = ({
+  EXPLICIT_SUBJECTS,
+}: RenderExplcitTopicsProps) => {
+  const t = useTranslations("global");
+  const lang = useLocale();
+  return (
+    <div className="flex items-center gap-3">
+      <Tooltip
+        placement="top"
+        title={t("Gambling/Casino")}
+        color="#475467"
+        styles={{
+          body: {
+            padding: "8px 12px",
+            color: "#FFFFFF",
+          },
+        }}
+      >
+        <DiceIcon
+          className={clsx({
+            "stroke-[#C5CBD4]": EXPLICIT_SUBJECTS?.includes("Gambling/Casino"),
+          })}
+        />
+      </Tooltip>
+
+      <Tooltip
+        placement="top"
+        title={t("CBD/Cannabis")}
+        color="#475467"
+        styles={{
+          body: {
+            padding: "8px 12px",
+            color: "#FFFFFF",
+          },
+        }}
+      >
+        <CbdIcon
+          className={clsx({
+            "stroke-[#C5CBD4]": EXPLICIT_SUBJECTS?.includes("CBD/Cannabis"),
+          })}
+        />
+      </Tooltip>
+
+      <Tooltip
+        placement="top"
+        title={t("Tobacco/Vape")}
+        color="#475467"
+        styles={{
+          body: {
+            padding: "8px 12px",
+            color: "#FFFFFF",
+          },
+        }}
+      >
+        <TobaccoIcon
+          className={clsx({
+            "stroke-[#C5CBD4]": EXPLICIT_SUBJECTS?.includes("Tobacco/Vape"),
+          })}
+        />
+      </Tooltip>
+
+      <Tooltip
+        placement="top"
+        title={t("Crypto/Forex")}
+        color="#475467"
+        styles={{
+          body: {
+            padding: "8px 12px",
+            color: "#FFFFFF",
+          },
+        }}
+      >
+        <BtcIcon
+          className={clsx({
+            "stroke-[#C5CBD4]": EXPLICIT_SUBJECTS?.includes("Crypto/Forex"),
+          })}
+        />
+      </Tooltip>
+
+      <Tooltip
+        placement="top"
+        title={t("Adult/Dating")}
+        color="#475467"
+        styles={{
+          body: {
+            padding: "8px 12px",
+            color: "#FFFFFF",
+          },
+        }}
+      >
+        <div>
+          <AdultIcon
+            stroke={
+              EXPLICIT_SUBJECTS?.some((subject: string) =>
+                ["EROTIC", "Adult/Dating"].includes(subject)
+              )
+                ? "#C5CBD4"
+                : "#475467"
+            }
+            fill={
+              EXPLICIT_SUBJECTS?.some((subject: string) =>
+                ["EROTIC", "Adult/Dating"].includes(subject)
+              )
+                ? "#C5CBD4"
+                : "#475467"
+            }
+          />
+        </div>
+      </Tooltip>
+    </div>
+  );
+};
+
+const Actions = ({
+  isInCart,
+  isFav,
+  onAdd,
+  onRemove,
+  onFav,
+}: {
+  isInCart: boolean;
+  isFav: boolean;
+  onAdd: () => void;
+  onRemove: () => void;
+  onFav: (callback: () => void) => void;
+}) => {
+  const [adding, setAdding] = useState(false);
+  const [removing, setRemoving] = useState(false);
+  const [favAdding, seFavAdding] = useState(false);
+
+  useEffect(() => {
+    if (adding && isInCart) {
+      setAdding(false);
+    }
+  }, [adding, isInCart]);
+
+  useEffect(() => {
+    if (removing && !isInCart) {
+      setRemoving(false);
+    }
+  }, [removing, isInCart]);
+
+  return (
+    <div
+      className="flex items-center gap-[8px]"
+      onClick={(e) => e.preventDefault()}
+    >
+      <Button
+        type="text"
+        className="h-[32px] !w-[32px] dark:hover:bg-[#1E2844] hover:bg-opacity-80"
+        onClick={(e) => {
+          e.stopPropagation();
+          e.preventDefault();
+          seFavAdding(true);
+          onFav(() => seFavAdding(false));
+        }}
+        icon={
+          favAdding ? (
+            <Spinner size={18} />
+          ) : isFav ? (
+            <HeartIcon className="fade-in h-[18px] w-[18px] stroke-[#ED52CB]!" />
+          ) : (
+            <HeartIcon className="h-[18px] w-[18px] stroke-[#94969C]!" />
+          )
+        }
+      />
+      {adding || removing ? (
+        <div className="w-[32px] flex items-center justify-center">
+          <Spinner size={18} />
+        </div>
+      ) : isInCart ? (
+        <Button
+          type="text"
+          className="fade-in !border-0 !shadow-none h-[32px] !w-[32px]"
+          icon={
+            <XCircledIcon className="fade-in h-[18px] w-[18px] stroke-[#c34b4b]!" />
+          }
+          onClick={(e) => {
+            e.stopPropagation();
+            e.preventDefault();
+            setRemoving(true);
+            onRemove();
+
+            setTimeout(() => {
+              if (adding) {
+                setAdding(false);
+              }
+            }, 5000);
+          }}
+        />
+      ) : (
+        <Button
+          type="text"
+          className="h-[32px] w-[32px]! bg-[#3D50EA]! dark:bg-[#E1FF01]! hover:bg-[#3D50EA]! dark:hover:bg-[#E1FF01]! hover:bg-opacity-60!"
+          icon={
+            <CartIcon className="fade-in h-[16px] w-[16px] stroke-white dark:stroke-[#1E2844] -ml-[1px]" />
+          }
+          onClick={(e) => {
+            e.stopPropagation();
+            e.preventDefault();
+            onAdd();
+            setAdding(true);
+
+            setTimeout(() => {
+              if (adding) {
+                setAdding(false);
+              }
+            }, 5000);
+          }}
+        />
+      )}
+    </div>
+  );
+};
+
 const ProductRow = ({
   p,
   data,
@@ -47,226 +266,6 @@ const ProductRow = ({
   const { customer, setCustomer } = useShared();
   const { darkMode } = useTheme();
   const [expanded, setExpanded] = useState(false);
-
-  type RenderExplcitTopicsProps = {
-    EXPLICIT_SUBJECTS: string[];
-  };
-
-  const RenderExplcitTopics = ({
-    EXPLICIT_SUBJECTS,
-  }: RenderExplcitTopicsProps) => {
-    const t = useTranslations("global");
-    const lang = useLocale();
-    return (
-      <div className="flex items-center gap-3">
-        <Tooltip
-          placement="top"
-          title={t("Gambling/Casino")}
-          color="#475467"
-          styles={{
-            body: {
-              padding: "8px 12px",
-              color: "#FFFFFF",
-            },
-          }}
-        >
-          <DiceIcon
-            className={clsx({
-              "stroke-[#C5CBD4]":
-                EXPLICIT_SUBJECTS?.includes("Gambling/Casino"),
-            })}
-          />
-        </Tooltip>
-
-        <Tooltip
-          placement="top"
-          title={t("CBD/Cannabis")}
-          color="#475467"
-          styles={{
-            body: {
-              padding: "8px 12px",
-              color: "#FFFFFF",
-            },
-          }}
-        >
-          <CbdIcon
-            className={clsx({
-              "stroke-[#C5CBD4]": EXPLICIT_SUBJECTS?.includes("CBD/Cannabis"),
-            })}
-          />
-        </Tooltip>
-
-        <Tooltip
-          placement="top"
-          title={t("Tobacco/Vape")}
-          color="#475467"
-          styles={{
-            body: {
-              padding: "8px 12px",
-              color: "#FFFFFF",
-            },
-          }}
-        >
-          <TobaccoIcon
-            className={clsx({
-              "stroke-[#C5CBD4]": EXPLICIT_SUBJECTS?.includes("Tobacco/Vape"),
-            })}
-          />
-        </Tooltip>
-
-        <Tooltip
-          placement="top"
-          title={t("Crypto/Forex")}
-          color="#475467"
-          styles={{
-            body: {
-              padding: "8px 12px",
-              color: "#FFFFFF",
-            },
-          }}
-        >
-          <BtcIcon
-            className={clsx({
-              "stroke-[#C5CBD4]": EXPLICIT_SUBJECTS?.includes("Crypto/Forex"),
-            })}
-          />
-        </Tooltip>
-
-        <Tooltip
-          placement="top"
-          title={t("Adult/Dating")}
-          color="#475467"
-          styles={{
-            body: {
-              padding: "8px 12px",
-              color: "#FFFFFF",
-            },
-          }}
-        >
-          <div>
-            <AdultIcon
-              stroke={
-                EXPLICIT_SUBJECTS?.some((subject: string) =>
-                  ["EROTIC", "Adult/Dating"].includes(subject)
-                )
-                  ? "#C5CBD4"
-                  : "#475467"
-              }
-              fill={
-                EXPLICIT_SUBJECTS?.some((subject: string) =>
-                  ["EROTIC", "Adult/Dating"].includes(subject)
-                )
-                  ? "#C5CBD4"
-                  : "#475467"
-              }
-            />
-          </div>
-        </Tooltip>
-      </div>
-    );
-  };
-
-  const Actions = ({
-    isInCart,
-    isFav,
-    onAdd,
-    onRemove,
-    onFav,
-  }: {
-    isInCart: boolean;
-    isFav: boolean;
-    onAdd: () => void;
-    onRemove: () => void;
-    onFav: (callback: () => void) => void;
-  }) => {
-    const [adding, setAdding] = useState(false);
-    const [removing, setRemoving] = useState(false);
-    const [favAdding, seFavAdding] = useState(false);
-
-    useEffect(() => {
-      if (adding && isInCart) {
-        setAdding(false);
-      }
-    }, [adding, isInCart]);
-
-    useEffect(() => {
-      if (removing && !isInCart) {
-        setRemoving(false);
-      }
-    }, [removing, isInCart]);
-
-    return (
-      <div
-        className="flex items-center gap-[8px]"
-        onClick={(e) => e.preventDefault()}
-      >
-        <Button
-          type="text"
-          className="h-[32px] !w-[32px] dark:hover:bg-[#1E2844] hover:bg-opacity-80"
-          onClick={(e) => {
-            e.stopPropagation();
-            e.preventDefault();
-            seFavAdding(true);
-            onFav(() => seFavAdding(false));
-          }}
-          icon={
-            favAdding ? (
-              <Spinner className="h-[18px] w-[18px]" />
-            ) : isFav ? (
-              <HeartIcon className="fade-in h-[18px] w-[18px] stroke-[#ED52CB]" />
-            ) : (
-              <HeartIcon className="h-[18px] w-[18px] stroke-[#94969C]" />
-            )
-          }
-        />
-        {adding || removing ? (
-          <div className="w-[32px] flex items-center justify-center">
-            <Spinner className="h-[18px] w-[18px]" />
-          </div>
-        ) : isInCart ? (
-          <Button
-            type="text"
-            className="fade-in !border-0 !shadow-none h-[32px] !w-[32px]"
-            icon={
-              <XCircledIcon className="fade-in h-[18px] w-[18px] stroke-[#c34b4b]" />
-            }
-            onClick={(e) => {
-              e.stopPropagation();
-              e.preventDefault();
-              setRemoving(true);
-              onRemove();
-
-              setTimeout(() => {
-                if (adding) {
-                  setAdding(false);
-                }
-              }, 5000);
-            }}
-          />
-        ) : (
-          <Button
-            type="text"
-            className="h-[32px] !w-[32px] bg-[#3D50EA] dark:bg-[#E1FF01] hover:!bg-[#3D50EA] dark:hover:!bg-[#E1FF01] hover:!bg-opacity-60"
-            icon={
-              <CartIcon className="fade-in h-[16px] w-[16px] stroke-white dark:stroke-[#1E2844] -ml-[1px]" />
-            }
-            onClick={(e) => {
-              e.stopPropagation();
-              e.preventDefault();
-              onAdd();
-              setAdding(true);
-
-              setTimeout(() => {
-                if (adding) {
-                  setAdding(false);
-                }
-              }, 5000);
-            }}
-          />
-        )}
-      </div>
-    );
-  };
 
   return (
     <>

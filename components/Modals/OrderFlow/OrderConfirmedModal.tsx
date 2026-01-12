@@ -145,7 +145,7 @@ export default function OrderConfirmedModal({
                       }/${latestOrder?.ID}?customize=true`
                     );
                   }}
-                  className="col-span-2 h-[40px] min-h-[40px] w-full flex-1 rounded-md bg-[#4BC34B] text-[15px] font-semibold text-white hover:opacity-70"
+                  className="col-span-2 h-[40px] min-h-[40px] w-full flex-1 rounded-md bg-[#4BC34B] text-[15px] font-semibold text-white! hover:opacity-70"
                 >
                   {t("Customise order!")}
                 </button>

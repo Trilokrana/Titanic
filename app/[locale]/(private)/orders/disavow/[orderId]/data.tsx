@@ -28,7 +28,7 @@ import moment from "moment";
 
 import { useLocale, useTranslations } from "next-intl";
 import { usePathname } from "@/i18n/routing";
-import { useSearchParams } from "next/navigation";
+import { useParams, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import styled from "styled-components";
 import { useRouter } from "@/i18n/routing";
@@ -96,6 +96,8 @@ export default function OrderDetailsPage() {
   const t = useTranslations("Orders");
   const lang = useLocale();
   const router = useRouter();
+  const params = useParams<{ orderId: string }>();
+  const orderId = decodeURIComponent(params?.orderId ?? "");
   const searchParams = useSearchParams();
   const { customer } = useShared();
 
@@ -157,7 +159,7 @@ export default function OrderDetailsPage() {
 
   const fetchOrder = async () => {
     const orderResp = await Axios.post("/api/v2/disavow/get-order", {
-      order_id: searchParams.get("orderId"),
+      order_id: orderId,
     }).then((res) => res.data);
 
     if (!!orderResp.ID) {
@@ -407,7 +409,7 @@ export default function OrderDetailsPage() {
                     size="large"
                     type="text"
                     $color="#FFFAEB"
-                    className="mt-[16px] text-[#B54708] font-semibold border-[#FEDF89] hover:opacity-[0.5!important]"
+                    className="mt-[16px] text-[#B54708] font-semibold border-[#FEDF89]! hover:opacity-[0.5!important]"
                     onClick={() => {
                       toggleCustomizeOrderModal();
                     }}

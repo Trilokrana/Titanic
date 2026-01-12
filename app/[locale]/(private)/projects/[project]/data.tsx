@@ -22,6 +22,7 @@ import { useParams, useSearchParams } from "next/navigation";
 import { useRouter } from "@/i18n/routing";
 import { useEffect, useState } from "react";
 import styled from "styled-components";
+import ProductsTable from "@/components/Tables/ProductsTable";
 
 const CustomTabs = styled(Tabs)`
   width: 100%;
@@ -205,15 +206,7 @@ export default function Project() {
           ) : project.FAVORITES_COUNT > 0 ? (
             // @ts-ignore
             <div className="">
-              <ProductsView
-                noPagination
-                previewMode
-                apiUrl="/api/v2/projects/get-favorites"
-                apiParams={{
-                  project: projectId,
-                }}
-                showFavoriteRemove={true}
-              />
+              <ProductsTable projectMode={projectId as string} />
             </div>
           ) : (
             <div className="h-[calc(100vh-250px)] flex flex-col items-center justify-center">
@@ -254,13 +247,13 @@ export default function Project() {
               </div>
               <button
                 onClick={toggleAddLinkProfile}
-                className="mt-5 h-10 w-[280px] text-[15px] bg-[#4BC34B] text-white! font-semibold rounded-lg"
+                className="mt-5! h-10! w-[280px]! text-[15px] bg-[#4BC34B] text-white! font-semibold rounded-lg"
               >
                 {t("Upload link profile!")}
               </button>
               <Button
                 onClick={() => router.push("/linkfinder-ai")}
-                className="mt-5 h-10 w-[280px] text-[15px] text-primary rounded-lg border-primary"
+                className="mt-5! h-10! w-[280px]! text-[15px] text-primary rounded-lg border-primary"
               >
                 <span className="relative font-medium">
                   {t("Sync from Linkfinder")}
@@ -278,7 +271,10 @@ export default function Project() {
     <div>
       <BasicMeta title={(projectId as string) ?? ""} />
 
-      <ArchiveProjectModal open={archiveModalVisible} onCancel={handleArchive} />
+      <ArchiveProjectModal
+        open={archiveModalVisible}
+        onCancel={handleArchive}
+      />
       <UnarchiveProjectModal
         open={unarchiveModalVisible}
         onCancel={handleUnarchive}

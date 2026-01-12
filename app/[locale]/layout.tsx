@@ -1,5 +1,5 @@
 import { hasLocale, NextIntlClientProvider } from "next-intl";
-import { getMessages } from "next-intl/server";
+import { getMessages, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import ThemeProvider from "@/components/theme-provider";
@@ -8,8 +8,8 @@ import { cookies } from "next/headers";
 import { ThemeKey } from "@/lib/theme-utils";
 
 import { euclidCircular } from "@/app/fonts/euclid-circular-b";
-import "antd/dist/reset.css";
 import "../globals.css";
+// import "antd/dist/reset.css";
 
 import { App } from "antd";
 import StyledComponentsRegistry from "@/utils/registry";
@@ -61,11 +61,14 @@ export default async function LocaleLayout({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
+
   if (!hasLocale(routing.locales, locale)) {
     notFound();
   }
 
-  const messages = await getMessages();
+  setRequestLocale(locale);
+
+  const messages = await getMessages({ locale });
 
   const cookieStore = await cookies();
   const themeKey = (cookieStore.get("linkbroker-theme")?.value ??
