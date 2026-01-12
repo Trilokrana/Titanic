@@ -19,6 +19,7 @@
     "@ant-design/icons": "^6.1.0",
     "@ant-design/nextjs-registry": "^1.2.0",
     "@heroicons/react": "^2.2.0",
+    "@sentry/nextjs": "^10.32.1",
     "@stripe/stripe-js": "^8.5.3",
     "@supabase/supabase-js": "^2.81.1",
     "@types/nprogress": "^0.2.3",
