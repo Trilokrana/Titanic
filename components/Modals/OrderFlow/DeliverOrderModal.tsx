@@ -223,7 +223,7 @@ export default function DeliverOrderModal({
           isActive: true,
           limitsAvailable: true,
           domain: order?.PRODUCT,
-        },
+        }
       );
       setPackages(response.data.data);
     } catch (error: any) {
@@ -277,7 +277,7 @@ export default function DeliverOrderModal({
           IS_EXPLICIT_CONTENT: !!order?.EXPLICIT_CONTENT,
           PACKAGE_ID: "",
           PUBLISHER_ID: selectedPublisher?.PUBLISHER_ID || "",
-          SYNC_BUYING_PRICE: false,
+          SYNC_BUYING_PRICE: true,
         }}
         validationSchema={FinishOrderSchema}
         onSubmit={handleSubmit}
@@ -342,7 +342,7 @@ export default function DeliverOrderModal({
                     onChange={(val, option) => {
                       console.log("Select onChange triggered with:", val);
                       const publisher = publishers?.find(
-                        (p) => p.PUBLISHER_ID === val,
+                        (p) => p.PUBLISHER_ID === val
                       );
                       console.log("Found publisher:", publisher);
 
@@ -354,13 +354,13 @@ export default function DeliverOrderModal({
                         // Set the publisher email (required field)
                         setFieldValue(
                           "PUBLISHER_EMAIL",
-                          publisher?.EMAILS?.[0] || "",
+                          publisher?.EMAILS?.[0] || ""
                         );
                         setFieldValue(
                           "EK",
                           order?.EXPLICIT_CONTENT
                             ? publisher?.EXPLICIT_BUYING_PRICE || 0
-                            : publisher?.BUYING_PRICE || 0,
+                            : publisher?.BUYING_PRICE || 0
                         );
                         fetchPackages(publisher?.PUBLISHER_ID);
                       } else {
@@ -426,15 +426,17 @@ export default function DeliverOrderModal({
                           pkg.AMOUNT_DISCOUNT_FACTOR
                         ) {
                           computedEK = Number(
-                            (computedEK * pkg.AMOUNT_DISCOUNT_FACTOR).toFixed(
-                              2,
-                            ),
+                            (computedEK * pkg.AMOUNT_DISCOUNT_FACTOR).toFixed(2)
                           );
                         }
                       }
                       setFieldValue("EK", computedEK ?? 0);
                     }}
-                    placeholder="Select Package"
+                    placeholder={
+                      isPackagesLoading
+                        ? "Loading Packages..."
+                        : "Select Package"
+                    }
                     className="w-full"
                     optionLabelProp="data-label"
                     loading={isPackagesLoading}
@@ -592,7 +594,7 @@ export default function DeliverOrderModal({
                       onChange={() =>
                         setFieldValue(
                           "IS_PROMOTIONAL_EK",
-                          !values.IS_PROMOTIONAL_EK,
+                          !values.IS_PROMOTIONAL_EK
                         )
                       }
                     />
@@ -617,7 +619,7 @@ export default function DeliverOrderModal({
                       onChange={() =>
                         setFieldValue(
                           "SYNC_BUYING_PRICE",
-                          !values.SYNC_BUYING_PRICE,
+                          !values.SYNC_BUYING_PRICE
                         )
                       }
                     />
@@ -631,7 +633,7 @@ export default function DeliverOrderModal({
                           htmlFor="SYNC_BUYING_PRICE"
                           className="text-[15px] leading-24 text-content"
                         >
-                          <span>Sync Buying Price</span>
+                          <span>Update Buying Price</span>
                           <Show IF={order.EXPLICIT_CONTENT}>
                             <span> (Explicit)</span>
                           </Show>
@@ -749,7 +751,7 @@ export default function DeliverOrderModal({
                               ? Math.round(
                                   ((newSellPrice - newBuyingPrice) /
                                     newSellPrice) *
-                                    100,
+                                    100
                                 )
                               : null;
                           }
