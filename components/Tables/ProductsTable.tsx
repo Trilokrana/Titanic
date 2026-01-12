@@ -85,6 +85,7 @@ import ReCAPTCHA from "react-google-recaptcha";
 import Switch from "../Customized/Switch";
 import NeedHelpPopoverContent from "../Others/NeedHelpPopoverContent";
 import clsx from "clsx";
+import ProductExpandedRow2 from "../Others/ProductExpandedRow2";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -757,12 +758,17 @@ function ProductsTable({
   // ----------------------------------------------------------------
 
   const expandedRowRender = useCallback(
-    (record: any, index: number, indent: number, expanded: boolean) => (
-      <ProductExpandedRow
-        data={{ record, index, indent, expanded, section, project }}
-      />
-    ),
-    [section, project]
+    (record: any, index: number, indent: number, expanded: boolean) =>
+      customer?.EMAIL?.includes("@linkbroker") ? (
+        <ProductExpandedRow2
+          data={{ record, index, indent, expanded, section, project }}
+        />
+      ) : (
+        <ProductExpandedRow
+          data={{ record, index, indent, expanded, section, project }}
+        />
+      ),
+    [section, project, customer.EMAIL]
   );
 
   const baseColumns = useMemo(
