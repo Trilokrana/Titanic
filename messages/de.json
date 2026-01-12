@@ -23,6 +23,9 @@
       "error": "Fehler"
     }
   },
+  "Constants": {
+    "New": "Neu!"
+  },
   "SignIn": {
     "Login": "Login",
     "Nice to see you again!": "Schön, dich wiederzusehen!",
@@ -1072,6 +1075,7 @@
     "Paragraph 1": "Deine Meinung ist uns extrem wichtig! Wenn du technische Probleme hast oder versteckte Fehler findest, nutze unseren Chat und wir belohnen dich mit einem Geschenkgutschein!",
     "Paragraph 2": "Hier findest du in Kürze aktuelle Informationen zu unserer Roadmap sowie eine Übersicht aller Features, die wir zur Zeit für dich entwickeln. Du hast eigene Ideen und Wünsche? Schreib uns gleich im Chat!",
     "Do you have any questions?": "Hast du Fragen?",
+    "We are": "We are",
     "happy to find you the best backlinks": "Wir zeigen dir gerne, wie du die besten Backlinks für deine Projekte findest!",
     "Chat now!": "Jetzt chatten!",
     "Technical problems reported": "Technische Probleme gemeldet",
@@ -4330,6 +4334,8 @@
     "FAQ_CHOOSE_LINKS_ANSWER": "Nein - unsere SEO-Experten recherchieren und wählen die besten Links für dein Projekt sorgfältig aus. So erhältst du starke Kennzahlen, echten Traffic und eine sorgenfreie Erfahrung - alles vollständig für dich betreut. Wenn du Links lieber individuell auswählen möchtest, kannst du dies jederzeit über unsere Contentlink-Tabelle tun, in der jeder Link einzeln gebucht werden kann."
   },
   "FormLinks": {
+    "Watch video": "Watch video",
+    "Example": "Example",
     "FORUMLINKS_TITLE": "Forenlinks",
     "FORUMLINKS_HERO_TITLE": "Forenlinks, die dein Linkprofil stärken.",
     "FORUMLINKS_DISCLAIMER": "Unsere Publisher nehmen keine Forenlink-Anfragen an für Inhalte mit E-Zigaretten, Tabak, Glücksspiel, Cannabis, CBD, illegalen Substanzen oder Erotikseiten an.",
@@ -4400,6 +4406,7 @@
     "FAQ_CRITICAL_TOPICS_ANSWER": "Nein, wir akzeptieren keine kritischen Themen wie Glücksspiel/Casino/Cannabis/CBD/Krypto/Erotik bei unseren Forenlinks."
   },
   "ManagedLinkbuilding": {
+    "logoutTrustInfo": "If you manually log out, this trust will be removed.",
     "Outsource your link building": "Lagere dein Linkbuilding",
     "to professionals": "an Profis aus",
     "Need Help?": "Brauchst du Hilfe?",
@@ -4948,8 +4955,8 @@
     "SEO & AI Visibility": "SEO & KI-Sichtbarkeit",
     "Positive brand image": "Positives Markenimage",
     "How many brand mentions would you like to buy?": "Wie viele Brand Mentions willst du bestellen?",
-    "Powerful Brand Mentions.": "Starke Brand Mentions.",
-    "Visible on Google & AI.": "Sichtbar in Google & KIs.",
+    "Powerful Brand Mentions": "Starke Brand Mentions.",
+    "Visible on Google & AI": "Sichtbar in Google & KIs.",
     "Select link type": "Linktyp auswählen",
     "Explicit": "Explizit",
     "Choose link authority": "Wähle Link-Autorität",
@@ -4973,7 +4980,7 @@
     "Buy now!": "Jetzt kaufen!",
     "Add to Cart": "In den Warenkorb",
     "In just 14 days": "In nur 14 Tagen",
-    "Brand Mentions.": "Brand Mentions.",
+    "Brand Mentions": "Brand Mentions.",
     "Schedule your Links": "Plane deine Links",
     "How it works": "So funktioniert's",
     "Scalable packages": "Skalierbare Pakete"
