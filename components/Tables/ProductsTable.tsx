@@ -791,77 +791,81 @@ function ProductsTable({
                     {val}
                   </div>
 
-                  <div className="flex items-center gap-[6px] min-w-[80px]">
-                    <Show IF={!!record?.IS_PRIME}>
-                      <Badges badge="PRIME" />
-                    </Show>
+                  {customer.EMAIL?.includes("@linkbroker") ? (
+                    <></>
+                  ) : (
+                    <div className="flex items-center gap-[6px] min-w-[80px]">
+                      <Show IF={!!record?.IS_PRIME}>
+                        <Badges badge="PRIME" />
+                      </Show>
 
-                    <Show
-                      IF={
-                        moment(record.CREATED_AT).isAfter(
-                          moment().subtract(21, "days")
-                        ) || section === "NEW"
-                      }
-                    >
-                      <Badges badge="NEW" />
-                    </Show>
-
-                    <Show
-                      IF={
-                        !!record?.LINK_PROFILES &&
-                        record?.LINK_PROFILES?.length > 0
-                      }
-                    >
-                      <Popover
-                        placement="top"
-                        overlayClassName="ant-popover-dark"
-                        content={
-                          <div className="text-center text-[#475467] max-w-[300px]">
-                            {t("The following projects already have a")}
-                            <br /> {t("backlink from this publisher:")}
-                            <br />
-                            <span className="font-bold">
-                              {record.LINK_PROFILES?.join(", ")}
-                            </span>
-                          </div>
+                      <Show
+                        IF={
+                          moment(record.CREATED_AT).isAfter(
+                            moment().subtract(21, "days")
+                          ) || section === "NEW"
                         }
                       >
-                        <div className="h-[20px] w-[20px] rounded-full flex items-center justify-center bg-[#e6f4ff]">
-                          <ExclamationIcon className="h-[14px] w-[14px] stroke-[#0958d9] stroke-[1px]" />
-                        </div>
-                      </Popover>
-                    </Show>
+                        <Badges badge="NEW" />
+                      </Show>
 
-                    <Show IF={!!record?.SALE && record?.SALE > 0}>
-                      <Badges badge="SALE" />
-                    </Show>
+                      <Show
+                        IF={
+                          !!record?.LINK_PROFILES &&
+                          record?.LINK_PROFILES?.length > 0
+                        }
+                      >
+                        <Popover
+                          placement="top"
+                          overlayClassName="ant-popover-dark"
+                          content={
+                            <div className="text-center text-[#475467] max-w-[300px]">
+                              {t("The following projects already have a")}
+                              <br /> {t("backlink from this publisher:")}
+                              <br />
+                              <span className="font-bold">
+                                {record.LINK_PROFILES?.join(", ")}
+                              </span>
+                            </div>
+                          }
+                        >
+                          <div className="h-[20px] w-[20px] rounded-full flex items-center justify-center bg-[#e6f4ff]">
+                            <ExclamationIcon className="h-[14px] w-[14px] stroke-[#0958d9] stroke-[1px]" />
+                          </div>
+                        </Popover>
+                      </Show>
 
-                    <Show IF={!!record?.PR_HOMEPAGE_FEATURED}>
-                      <Badges badge="PR_HOMEPAGE_FEATURED" />
-                    </Show>
+                      <Show IF={!!record?.SALE && record?.SALE > 0}>
+                        <Badges badge="SALE" />
+                      </Show>
 
-                    <Show IF={record?.PR_TAGLINE_1 === "24_Hours_Homepage"}>
-                      <Badges badge="24H" />
-                    </Show>
+                      <Show IF={!!record?.PR_HOMEPAGE_FEATURED}>
+                        <Badges badge="PR_HOMEPAGE_FEATURED" />
+                      </Show>
 
-                    <Show
-                      IF={
-                        record?.PR_TAGLINE_1 === "2000_Article_Views" ||
-                        record?.PR_TAGLINE_1 === "4000_Article_Views"
-                      }
-                    >
-                      <Badges badge="VIEWS" />
-                    </Show>
+                      <Show IF={record?.PR_TAGLINE_1 === "24_Hours_Homepage"}>
+                        <Badges badge="24H" />
+                      </Show>
 
-                    <Show
-                      IF={
-                        record?.PR_TAGLINE_1 ===
-                        "500000_Impressions_Homepage_Relevant"
-                      }
-                    >
-                      <Badges badge="IMPRESSIONS" />
-                    </Show>
-                  </div>
+                      <Show
+                        IF={
+                          record?.PR_TAGLINE_1 === "2000_Article_Views" ||
+                          record?.PR_TAGLINE_1 === "4000_Article_Views"
+                        }
+                      >
+                        <Badges badge="VIEWS" />
+                      </Show>
+
+                      <Show
+                        IF={
+                          record?.PR_TAGLINE_1 ===
+                          "500000_Impressions_Homepage_Relevant"
+                        }
+                      >
+                        <Badges badge="IMPRESSIONS" />
+                      </Show>
+                    </div>
+                  )}
                 </div>
 
                 <div className="flex gap-2 items-center">
