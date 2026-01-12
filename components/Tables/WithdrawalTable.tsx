@@ -83,13 +83,13 @@ export default function WithdrawalTable({ data, onUpdate }: Props) {
             }
             className={clsx(
               "w-10 h-10",
-              item.STATUS === "PAID" ? "bg-red-400" : "bg-[#4BC34B]"
+              item.STATUS === "PAID" ? "bg-red-400!" : "bg-[#4BC34B]!"
             )}
             icon={
               item.STATUS === "PAID" ? (
-                <ArrowUturnLeftIcon className="h-5 w-5 text-white" />
+                <ArrowUturnLeftIcon className="h-5 w-5 text-white!" />
               ) : (
-                <CheckIcon2 className="h-5 w-5 text-white" />
+                <CheckIcon2 className="h-5 w-5 text-white!" />
               )
             }
           />

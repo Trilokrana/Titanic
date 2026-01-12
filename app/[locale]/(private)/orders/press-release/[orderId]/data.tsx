@@ -565,7 +565,7 @@ export default function OrderDetailsPage() {
                     size="large"
                     type="text"
                     $color="#FFFAEB"
-                    className="mt-[16px] text-[#B54708] font-semibold border-[#FEDF89] hover:opacity-[0.5!important]"
+                    className="mt-[16px] text-[#B54708] font-semibold border-1 border-[#FEDF89] hover:opacity-[0.5!important]"
                     onClick={() => {
                       toggleCustomizeOrderModal();
                     }}

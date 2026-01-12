@@ -148,9 +148,7 @@ export default function OldProductsTable({
             })}
             onClick={() => col?.allow_sort && onSort(columnKey)}
           >
-            <span className={!!col.key ? "" : "sr-only"}>
-              {t(col.name)}
-            </span>
+            <span className={!!col.key ? "" : "sr-only"}>{t(col.name)}</span>
             {col.key === "PRICE" && customer?.CUSTOMER_DISCOUNT > 0 && (
               <span className="ml-1 text-[#34A853]">
                 (-{customer?.CUSTOMER_DISCOUNT}%)
@@ -168,8 +166,9 @@ export default function OldProductsTable({
       width: col.width ?? "auto",
       onHeaderCell: () => ({
         onClick: () => col?.allow_sort && onSort(columnKey),
-        className: `w-[20px] rounded-none cursor-pointer ${activeSortColumn === columnKey ? "bg-secondary" : "bg-white"
-          }`,
+        className: `w-[20px] rounded-none cursor-pointer ${
+          activeSortColumn === columnKey ? "bg-secondary" : "bg-white"
+        }`,
       }),
     };
 
@@ -195,7 +194,7 @@ export default function OldProductsTable({
               onMouseOver={handleRowMouseOver}
               onMouseOut={handleRowMouseOut}
             >
-              <span className="max-w-[200px] whitespace-nowrap break-words">
+              <span className="max-w-[200px] whitespace-nowrap break-words text-content">
                 {product.DOMAIN}
               </span>
 
@@ -210,9 +209,7 @@ export default function OldProductsTable({
                       <br /> {t("backlink from this publisher:")}
                       <br />
                       <span className="font-bold">
-                        {product.LINK_PROFILES.map((i) => i.PROJECT).join(
-                          ", "
-                        )}
+                        {product.LINK_PROFILES.map((i) => i.PROJECT).join(", ")}
                       </span>
                     </div>
                   }
@@ -297,14 +294,20 @@ export default function OldProductsTable({
 
         case "SI":
           return (
-            <div onClick={handleRowClick} className="min-w-[80px] text-right cursor-pointer">
+            <div
+              onClick={handleRowClick}
+              className="min-w-[80px] text-right cursor-pointer"
+            >
               <div className="pr-[6px]">{product.SI ?? "-"}</div>
             </div>
           );
 
         case "RD":
           return (
-            <div onClick={handleRowClick} className="min-w-[80px] text-right cursor-pointer">
+            <div
+              onClick={handleRowClick}
+              className="min-w-[80px] text-right cursor-pointer"
+            >
               <div className="pr-[6px]">
                 {product.RD !== null ? formatNumber(product.RD, lang) : "-"}
               </div>
@@ -313,7 +316,10 @@ export default function OldProductsTable({
 
         case "TRAFFIC":
           return (
-            <div onClick={handleRowClick} className="min-w-[118px] text-right cursor-pointer">
+            <div
+              onClick={handleRowClick}
+              className="min-w-[118px] text-right cursor-pointer"
+            >
               <div className="pr-[6px]">
                 {product.TRAFFIC !== null
                   ? formatNumber(+product.TRAFFIC, lang)
@@ -465,9 +471,7 @@ export default function OldProductsTable({
                 "w-full flex justify-end": col.key === "PRICE",
               })}
             >
-              <span className={!!col.key ? "" : "sr-only"}>
-                {t(col.name)}
-              </span>
+              <span className={!!col.key ? "" : "sr-only"}>{t(col.name)}</span>
               {col.key === "PRICE" && customer?.CUSTOMER_DISCOUNT > 0 && (
                 <span className="ml-1 text-[#34A853]">
                   (-{customer?.CUSTOMER_DISCOUNT}%)

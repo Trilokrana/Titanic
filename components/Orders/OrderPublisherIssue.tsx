@@ -172,7 +172,7 @@ export default function OrderPublisherIssue({
           value: "loading",
           label: (
             <div className="flex items-center gap-2">
-              <Spinner className="h-4 w-4" />
+              <Spinner size={12} className="h-4 w-4" />
               <span className="text-12">Loading...</span>
             </div>
           ),
@@ -938,6 +938,7 @@ export default function OrderPublisherIssue({
                     <div className="my-[8px] py-[16px] grid grid-cols-2 gap-[16px]">
                       {type === "PUBLISHER_NOT_RESPONDING" ? (
                         <Button
+                          size="large"
                           $color="#F5F8FA"
                           className="h-[45px] w-full border-0 rounded-[8px] flex items-center !text-content font-semibold gap-[4px]"
                           onClick={() => setCollapseOpen(false)}
@@ -947,6 +948,7 @@ export default function OrderPublisherIssue({
                         </Button>
                       ) : (
                         <Button
+                          size="large"
                           $color="#F5F8FA"
                           className="h-[45px] w-full border-0 rounded-[8px] flex items-center !text-content font-semibold gap-[4px]"
                           onClick={() => onCancel("PUBLISHER_REJECTED")}
@@ -957,6 +959,7 @@ export default function OrderPublisherIssue({
                         </Button>
                       )}
                       <Button
+                        size="large"
                         $color="#F5F8FA"
                         className="h-[45px] w-full border-0 rounded-[8px] flex items-center !text-content font-semibold gap-[4px]"
                         onClick={() => setShowKeywordInput(true)}
@@ -973,6 +976,7 @@ export default function OrderPublisherIssue({
 
                       <div className="pb-[16px] grid grid-cols-3 gap-[16px]">
                         <CustomAutoComplete
+                          size="large"
                           className="col-span-2 h-[44px] rounded-[8px] border-[#CCCCCC] text-14 text-content"
                           options={getSearchOptions()}
                           onSelect={(val) => {
@@ -992,6 +996,7 @@ export default function OrderPublisherIssue({
                           placeholder="Domain"
                         />
                         <Button
+                          size="large"
                           $color="#F5F8FA"
                           className="h-[45px] w-full border-0 rounded-[8px] flex items-center !text-content font-semibold gap-[4px]"
                           onClick={handleChooseClick}

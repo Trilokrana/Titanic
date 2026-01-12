@@ -134,7 +134,7 @@ export default function SignIn() {
       <div className="text-content text-center text-[30px] leading-[38px] font-semibold">
         {t("Login")}
       </div>
-      <div className="text-16 text-content mb-3 text-center leading-15 text-gray-500">
+      <div className="text-16 text-content mb-3 text-center leading-15">
         {t("Nice to see you again!")}
       </div>
 
@@ -204,7 +204,7 @@ export default function SignIn() {
                       iconRender={(visible) =>
                         visible ? <EyeTwoTone /> : <EyeInvisibleOutlined />
                       }
-                      className={cn(inputClasses, "mb-4")}
+                      className={cn(inputClasses, "bg-transparent!")}
                       style={{ backgroundColor: "#F0F4F8" }}
                     />
                   )}

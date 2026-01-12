@@ -202,7 +202,7 @@ export const BrandMentionsHowItWorks = [
 export const BrandMentionsHeaders = [
   {
     text: "HEADERS_1",
-    breakText: "Brand Mentions.",
+    breakText: "Brand Mentions",
   },
   {
     text: "HEADERS_2",

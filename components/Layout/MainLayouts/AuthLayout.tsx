@@ -2,7 +2,7 @@ import { MailIcon } from "@/components/Icons";
 import { getLink } from "@/utils/functions";
 import { Button, Progress } from "antd";
 import { cn } from "@/utils/cn";
-import {useLocale, useTranslations} from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
 import { usePathname } from "@/i18n/routing";
 import React, { useEffect } from "react";
@@ -40,8 +40,8 @@ export default function AuthLayout({
 }: AuthLayoutProps) {
   const pathname = usePathname();
   const { customer, switchIntAccMode } = useShared();
-  const  t = useTranslations("ResetPassword");
-  const lang = useLocale()
+  const t = useTranslations("ResetPassword");
+  const lang = useLocale();
 
   console.log(
     customer,
@@ -123,7 +123,7 @@ export default function AuthLayout({
           <div>© 2025 | JustScale GmbH</div>
           <a className="flex items-center w-fit">
             <MailIcon />
-            <span className="pl-2">support@linkbroker.de</span>
+            <span className="pl-2 text-[#F2F4F7]">support@linkbroker.de</span>
           </a>
         </div>
       </div>
@@ -158,15 +158,24 @@ export default function AuthLayout({
               "md:hidden": pathname.endsWith("/choose-industry"),
             })}
           >
-            <a href={getLink("Imprint", lang)} className="hover:text-[#4C4CC3]">
+            <a
+              href={getLink("Imprint", lang)}
+              className="text-gray-500! hover:text-[#4C4CC3]!"
+            >
               {t("Imprint")}
             </a>
             {" | "}
-            <a href={getLink("Privacy", lang)} className="hover:text-[#4C4CC3]">
+            <a
+              href={getLink("Privacy", lang)}
+              className="text-gray-500! hover:text-[#4C4CC3]!"
+            >
               {t("Privacy")}
             </a>
             {" | "}
-            <a href={getLink("TC", lang)} className="hover:text-[#4C4CC3]">
+            <a
+              href={getLink("TC", lang)}
+              className="text-gray-500! hover:text-[#4C4CC3]!"
+            >
               {t("T&C")}
             </a>
           </div>
