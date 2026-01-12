@@ -813,7 +813,7 @@ const AiResultTableView = ({
                       {StatFiltersConfigs.map((item, index) => (
                         <div key={index}>
                           <div className="pb-[10px]">
-                            <div className="text-content text-12 text-[#475467]">
+                            <div className="text-content text-12">
                               {t(item.translationKey)}
                             </div>
                           </div>
