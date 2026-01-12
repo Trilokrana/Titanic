@@ -1,4 +1,5 @@
 "use client";
+import SemiCircleProgressBar from "@/components/Customized/SemiCircleProgressBar";
 import {
   InfoCircleIcon,
   InfoCircleIcon2,
@@ -6,8 +7,12 @@ import {
   PlusCircleIcon,
 } from "@/components/Icons";
 import { message, Tabs } from "antd";
+import dynamic from "next/dynamic";
 import React, { useState, useEffect, useMemo } from "react";
 import styled from "styled-components";
+const DashboardTrafficChart = dynamic(() => import("./DashboardTrafficChart"), {
+  ssr: false,
+});
 
 const StyledTab = styled(Tabs)`
   .ant-tabs-tab {
@@ -42,7 +47,7 @@ const projects = [
 const TabContent = () => {
   return (
     <div className="p-0 border border-t-0 border-[#E9EAEB] rounded-b-lg -mt-4">
-      <div className="px-4 py-2">
+      <div className="px-4 pt-2">
         <div className="text-[16px] font-medium pb-1.5">
           <div className="relative">
             <span>SEO Insights</span>
@@ -52,35 +57,44 @@ const TabContent = () => {
         <hr />
         <div className="grid grid-cols-3 mt-4">
           <div className="border-r">
-            <div className="pr-2.5 flex flex-col gap-2">
+            <div className="pr-2.5 flex flex-col gap-2 relative">
               <div className="relative">
-                <span>Domain Rating (DR)</span>
+                <span className="">Domain Rating (DR)</span>
                 <InfoCircleIcon3 className="absolute left-[132px] -top-0.5 w-4" />
               </div>
 
-              <div className="flex items-center gap-2">
-                <div className="text-[32px] leading-normal font-semibold text-[#0080FF]">
+              <div className="flex gap-2 -mt-1">
+                <div className="text-[32px] leading-normal font-medium text-[#0080FF]">
                   77
                 </div>
-                <div className="flex flex-col text-sm font-medium">
+                <div className="flex flex-col justify-center text-sm font-medium">
                   <span className=" text-[#067647] leading-[17px]">+3</span>
                   <span className="text-[#2B456B]  leading-[17px]">/100</span>
                 </div>
               </div>
               {/* DR Chart */}
-              <div className=""></div>
+              <div className="">
+                <SemiCircleProgressBar
+                  progress={77}
+                  size={176}
+                  strokeWidth={16}
+                  startColor="#0080FF1A"
+                  endColor="#0080FF"
+                  strokeColor="#E9EAEB"
+                />
+              </div>
             </div>
           </div>
 
           <div className="border-r">
-            <div className="px-2.5 flex flex-col gap-2">
+            <div className="px-2.5 flex flex-col gap-2 relative">
               <div className="relative">
                 <span>Organic traffic</span>
                 <InfoCircleIcon3 className="absolute left-[100px] -top-0.5 w-4" />
               </div>
 
-              <div className="flex gap-2">
-                <div className="text-[32px] leading-normal font-semibold text-[#0080FF]">
+              <div className="flex gap-2 -mt-1">
+                <div className="text-[32px] leading-normal font-medium text-[#0080FF]">
                   429.9K
                 </div>
                 <div className="flex items-end pb-[14px] text-sm font-medium ">
@@ -88,36 +102,98 @@ const TabContent = () => {
                 </div>
               </div>
               {/* Traffic Chart */}
-              <div className=""></div>
+              <div className="">
+                <DashboardTrafficChart
+                  data={[
+                    {
+                      ID: "13f6bef7-af90-4190-b658-f2fc66b63cd1",
+                      CREATED_AT: "2025-10-13T19:04:40.038206+00:00",
+                      DOMAIN: "ad-hoc-news.de",
+                      TRAFFIC: 20571,
+                      DATE: "2025-08-01T00:00:00+00:00",
+                    },
+                    {
+                      ID: "0124f9fe-80bf-4f23-bc1d-a8411a7a0fb2",
+                      CREATED_AT: "2025-10-13T16:10:49.828814+00:00",
+                      DOMAIN: "ad-hoc-news.de",
+                      TRAFFIC: 36670,
+                      DATE: "2025-07-01T00:00:00+00:00",
+                    },
+                    {
+                      ID: "53615264-29ad-4278-ab51-4f47b0f142ad",
+                      CREATED_AT: "2025-10-13T16:10:49.828814+00:00",
+                      DOMAIN: "ad-hoc-news.de",
+                      TRAFFIC: 35774,
+                      DATE: "2025-06-01T00:00:00+00:00",
+                    },
+                    {
+                      ID: "d73a5142-faf1-4814-9804-11c3034fdb56",
+                      CREATED_AT: "2025-10-13T16:10:49.828814+00:00",
+                      DOMAIN: "ad-hoc-news.de",
+                      TRAFFIC: 43915,
+                      DATE: "2025-05-01T00:00:00+00:00",
+                    },
+                    {
+                      ID: "c31fbd81-c15a-431d-9c57-7b4071eca861",
+                      CREATED_AT: "2025-10-13T16:10:49.828814+00:00",
+                      DOMAIN: "ad-hoc-news.de",
+                      TRAFFIC: 57704,
+                      DATE: "2025-04-01T00:00:00+00:00",
+                    },
+                    {
+                      ID: "5d4d0150-03ec-4021-800c-4e8e2871239b",
+                      CREATED_AT: "2025-04-13T10:08:17.142926+00:00",
+                      DOMAIN: "ad-hoc-news.de",
+                      TRAFFIC: 51768,
+                      DATE: "2025-03-01T00:00:00+00:00",
+                    },
+                    {
+                      ID: "edaf55b9-f764-4dd1-8a70-c8b97e2ff6dd",
+                      CREATED_AT: "2025-04-13T10:08:17.142926+00:00",
+                      DOMAIN: "ad-hoc-news.de",
+                      TRAFFIC: 37239,
+                      DATE: "2025-02-01T00:00:00+00:00",
+                    },
+                    {
+                      ID: "ec1c8dba-7849-4e04-9680-d82ddcde4baa",
+                      CREATED_AT: "2025-04-13T10:08:17.142926+00:00",
+                      DOMAIN: "ad-hoc-news.de",
+                      TRAFFIC: 53590,
+                      DATE: "2025-01-01T00:00:00+00:00",
+                    },
+                  ]}
+                  darkMode={false}
+                  height={100}
+                />
+              </div>
             </div>
           </div>
 
-          <div className="flex flex-col gap-6">
+          <div className="flex flex-col gap-[16px]">
             <div className="pl-2.5 flex flex-col gap-2">
               <div className="relative">
                 <span>Keywords</span>
                 <InfoCircleIcon3 className="absolute left-[66px] -top-0.5 w-4" />
               </div>
 
-              <div className="flex gap-2">
-                <div className="text-[32px] leading-normal font-semibold text-[#0080FF]">
+              <div className="flex gap-2 -mt-1">
+                <div className="text-[32px] leading-normal font-medium text-[#0080FF]">
                   273
                 </div>
                 <div className="flex items-end pb-[16px] text-sm font-medium ">
                   <span className=" text-[#067647] leading-[6px]">+97</span>
                 </div>
               </div>
-            </div>
-            <div className="pl-2.5">
               <hr />
             </div>
+
             <div className="pl-2.5 flex flex-col gap-2">
               <div className="relative">
                 <span>Referring Domains</span>
                 <InfoCircleIcon3 className="absolute left-[124px] -top-0.5 w-4" />
               </div>
 
-              <div className="flex gap-2">
+              <div className="flex gap-2 -mt-1">
                 <div className="text-[32px] leading-normal font-semibold text-[#0080FF]">
                   273
                 </div>
@@ -125,13 +201,11 @@ const TabContent = () => {
                   <span className=" text-[#067647] leading-[6px]">+97</span>
                 </div>
               </div>
-              {/* DR Chart */}
-              <div className=""></div>
             </div>
           </div>
         </div>
       </div>
-      <div className="px-4 py-2">
+      <div className="px-4 pt-2">
         <div className="text-[16px] font-medium pb-1.5">
           <div className="relative">
             <span className="leading-normal">AI citations</span>
@@ -147,7 +221,7 @@ const TabContent = () => {
                 <span>Overview</span>
               </div>
 
-              <div>
+              <div className="-mt-1">
                 <div className="flex items-baseline gap-2">
                   <span className="text-[32px] leading-normal font-medium text-[#0080FF]">
                     57
@@ -157,13 +231,13 @@ const TabContent = () => {
                   </span>
                 </div>
 
-                <div className="text-sm pb-2.5 space-x-1 leading-[120%]">
+                <div className="text-sm pb-2.5 space-x-1 leading-[120%] mb-1">
                   <span className="text-[#0080FF] font-medium">33</span>
                   <span className="text-[#ABABAB]">pages</span>
                   <span className="text-[#F08700] font-medium">-23</span>
                 </div>
+                <hr />
               </div>
-              <hr />
             </div>
           </div>
 
@@ -174,7 +248,7 @@ const TabContent = () => {
                 <span>ChatGPT</span>
               </div>
 
-              <div>
+              <div className="-mt-1">
                 <div className="flex items-baseline gap-2">
                   <span className="text-[32px] leading-normal font-medium text-[#0080FF]">
                     95
@@ -184,13 +258,13 @@ const TabContent = () => {
                   </span>
                 </div>
 
-                <div className="text-sm pb-2.5 space-x-1 leading-[120%]">
+                <div className="text-sm pb-2.5 space-x-1 leading-[120%] mb-1">
                   <span className="text-[#0080FF] font-medium">33</span>
                   <span className="text-[#ABABAB]">pages</span>
                   <span className="text-[#067647] font-medium">+12</span>
                 </div>
+                <hr />
               </div>
-              <hr />
             </div>
           </div>
 
@@ -201,7 +275,7 @@ const TabContent = () => {
                 <span>Perplexity</span>
               </div>
 
-              <div>
+              <div className="-mt-1">
                 <div className="flex items-baseline gap-2">
                   <span className="text-[32px] leading-normal font-medium text-[#0080FF]">
                     95
@@ -211,13 +285,13 @@ const TabContent = () => {
                   </span>
                 </div>
 
-                <div className="text-sm pb-2.5 space-x-1 leading-[120%]">
+                <div className="text-sm pb-2.5 space-x-1 leading-[120%] mb-1">
                   <span className="text-[#0080FF] font-medium">33</span>
                   <span className="text-[#ABABAB]">pages</span>
                   <span className="text-[#067647] font-medium">+12</span>
                 </div>
+                <hr />
               </div>
-              <hr />
             </div>
           </div>
 
@@ -228,7 +302,7 @@ const TabContent = () => {
                 <span>Gemini</span>
               </div>
 
-              <div>
+              <div className="-mt-1">
                 <div className="flex items-baseline gap-2">
                   <span className="text-[32px] leading-normal font-medium text-[#0080FF]">
                     0
@@ -254,7 +328,7 @@ const TabContent = () => {
                 <span>Copilot</span>
               </div>
 
-              <div>
+              <div className="-mt-1">
                 <div className="flex items-baseline gap-2">
                   <span className="text-[32px] leading-normal font-medium text-[#0080FF]">
                     26

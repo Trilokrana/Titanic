@@ -169,70 +169,10 @@ export default function dashboard() {
               className: "col-span-12 rounded-lg overflow-hidden",
             }}
           />
-          {/* <div className="col-span-12 bg-[#151E34] rounded-[8px] p-[35px] flex items-center justify-between gap-[32px] relative overflow-hidden">
 
           {/* <BlackWeekBanner noMargin /> */}
 
           {/* <NewYearBonus /> */}
-
-          {/* <div className="col-span-12 bg-[#151E34] rounded-[8px] p-[35px] flex items-center justify-between gap-[32px] relative overflow-hidden">
-            <div>
-              <HeadingText>
-                {lang === "de" ? (
-                  <>
-                    Entdecke das Linkbuilding der
-                    <br />
-                    nächsten Generation.
-                  </>
-                ) : (
-                  <>
-                    Discover the next generation of <br /> link building.
-                  </>
-                )}
-              </HeadingText>
-
-              <div className="w-[500px] mt-[30px] text-14 leading-5 text-[#E6E8EA]">
-                {t("hero_text")}
-                <br />
-                <br />
-                {t("our")}{" "}
-                <span className="font-bold">
-                  <span className="text-[#E1FF00]">Link</span>finder Ai
-                </span>{" "}
-                {t("automated_text")}
-              </div>
-
-              <div className="mt-[38px] flex items-center gap-[24px]">
-                <Link href="/linkfinder-ai">
-                  <Button
-                    $color="#E1FF00"
-                    className="w-[185px] h-[44px] text-[#1A2742] text-14 font-semibold border-0"
-                  >
-                    {t("Try it now!")}
-                  </Button>
-                </Link>
-              </div>
-            </div>
-
-            <div className="flex-1 w-full h-full relative">
-              <iframe
-                width={480}
-                height={270}
-                className="w-full rounded-[12px] absolute z-[2] top-[50%] translate-y-[-50%] left-0"
-                src="https://www.youtube.com/embed/qgfVxmVI7Hg?autoplay=0&controls=1&modestbranding=1&rel=0"
-                title="YouTube video player"
-                frameBorder={0}
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowFullScreen
-              />
-            </div>
-
-            <img
-              src="/assets/svg/ai-search-bg.svg"
-              alt="background"
-              className="absolute -top-[80px] -right-[160px]"
-            />
-          </div> */}
 
           {/* CTA */}
           <div className="col-span-12">
@@ -297,7 +237,7 @@ export default function dashboard() {
             </div>
           </div>
 
-          {/* Project */}
+          {/* Data */}
           <div className="col-span-12 grid grid-cols-2 gap-8">
             {/* Projects */}
             <div className="p-8 rounded-[20px] bg-white space-y-4">
@@ -333,9 +273,10 @@ export default function dashboard() {
               </div>
               <ProjectTabs />
             </div>
-            <div className="flex flex-col gap-8">
+
+            <div className="grid grid-rows-[1fr_1fr] gap-8 h-full">
               {/* Linkfinder */}
-              <div className="p-8 rounded-[20px] bg-[#0C111D] h-[324px] relative">
+              <div className="p-8 rounded-[20px] bg-[#0C111D]  relative">
                 <div className="flex justify-between items-center">
                   <div className="text-[#E1FF00] font-medium text-[24px] leading-[100%]">
                     <div className="relative">
@@ -387,9 +328,9 @@ export default function dashboard() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-8">
+              <div className="grid grid-cols-2 gap-8 ">
                 {/* Backlinks */}
-                <div className="bg-white p-8 rounded-[20px]">
+                <div className="bg-white p-8 rounded-[20px] h-full self-stretch">
                   <div className="flex justify-between items-center">
                     <div className="font-medium text-[24px] leading-[100%]">
                       Backlinks
@@ -404,28 +345,48 @@ export default function dashboard() {
                       }
                     />
                   </div>
-                  <div className="mt-6 space-y-3 space-x-3 flex flex-wrap">
-                    {[
-                      "Gesamtes Portfolio",
-                      <PrimeIcon className="h-[17px] w-[50px]" />,
-                      "Deals",
-                      "New",
-                      "Special Topics",
-                      "Nofollow",
-                    ].map((item, index) => (
-                      <div
-                        className="py-[5px] px-3 flex gap-[3px] bg-[#F5F8FA] rounded-[30px] max-w-min max-h-[34px]"
-                        key={index}
-                      >
+                  <div className="mt-6 space-y-3">
+                    <div className="py-[5px] px-3 flex gap-[3px] bg-[#F5F8FA] rounded-[30px] max-w-min max-h-[34px]">
+                      <div className="text-[#2B456B] text-[12px] leading-6 font-medium whitespace-nowrap flex items-center">
+                        Gesamtes Portfolio
+                      </div>
+                    </div>
+
+                    <div className="flex gap-3">
+                      <div className="py-[5px] px-3 flex gap-[3px] bg-[#F5F8FA] rounded-[30px] max-w-min max-h-[34px]">
                         <div className="text-[#2B456B] text-[12px] leading-6 font-medium whitespace-nowrap flex items-center">
-                          {item}
+                          <PrimeIcon className="h-[17px] w-[50px]" />
                         </div>
                       </div>
-                    ))}
+                      <div className="py-[5px] px-3 flex gap-[3px] bg-[#F5F8FA] rounded-[30px] max-w-min max-h-[34px]">
+                        <div className="text-[#2B456B] text-[12px] leading-6 font-medium whitespace-nowrap flex items-center">
+                          Deals
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="flex gap-3">
+                      <div className="py-[5px] px-3 flex gap-[3px] bg-[#F5F8FA] rounded-[30px] max-w-min max-h-[34px]">
+                        <div className="text-[#2B456B] text-[12px] leading-6 font-medium whitespace-nowrap flex items-center">
+                          New
+                        </div>
+                      </div>
+                      <div className="py-[5px] px-3 flex gap-[3px] bg-[#F5F8FA] rounded-[30px] max-w-min max-h-[34px]">
+                        <div className="text-[#2B456B] text-[12px] leading-6 font-medium whitespace-nowrap flex items-center">
+                          Special Topics
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="py-[5px] px-3 flex gap-[3px] bg-[#F5F8FA] rounded-[30px] max-w-min max-h-[34px]">
+                      <div className="text-[#2B456B] text-[12px] leading-6 font-medium whitespace-nowrap flex items-center">
+                        Nofollow
+                      </div>
+                    </div>
                   </div>
                 </div>
                 {/* Deals */}
-                <div className="bg-white p-8 rounded-[20px]">
+                <div className="bg-white p-8 rounded-[20px] h-full">
                   <div className="flex justify-between items-center">
                     <div className="font-medium text-[24px] leading-[100%]">
                       Deals
@@ -440,7 +401,7 @@ export default function dashboard() {
                       }
                     />
                   </div>
-                  <div className="mt-6 space-y-3 space-x-3 flex flex-wrap">
+                  <div className="mt-6 space-y-3">
                     {[
                       "rhein-lahn-info.de",
                       "arzttermine.de",
