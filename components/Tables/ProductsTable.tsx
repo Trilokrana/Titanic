@@ -274,7 +274,9 @@ function ProductsTable({
 
   // Filters
   const [searchInput, setSearchInput] = useState("");
-  const [project, setProject] = useState<string | null>(projectMode ?? null);
+  const [project, setProject] = useState<string | null>(
+    projectMode?.length ? projectMode : null
+  );
   const [projectPage, setProjectPage] = useState(false);
   const [qualityFilter, setQualityFilter] = useState(false);
   const [priceRange, setPriceRange] = useState<{
@@ -785,10 +787,7 @@ function ProductsTable({
                     {val}
                   </div>
 
-                  {customer.EMAIL?.includes("@linkbroker") ? (
-                    <></>
-                  ) : (
-                    <div className="flex items-center gap-[6px] min-w-[80px]">
+                  {/* <div className="flex items-center gap-[6px] min-w-[80px]">
                       <Show IF={!!record?.IS_PRIME}>
                         <Badges badge="PRIME" />
                       </Show>
@@ -858,8 +857,7 @@ function ProductsTable({
                       >
                         <Badges badge="IMPRESSIONS" />
                       </Show>
-                    </div>
-                  )}
+                    </div> */}
                 </div>
 
                 <div className="flex gap-2 items-center">
