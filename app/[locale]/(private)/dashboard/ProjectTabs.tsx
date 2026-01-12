@@ -41,112 +41,234 @@ const projects = [
 
 const TabContent = () => {
   return (
-    <div className="p-5">
-      <div className="p-6">
+    <div className="p-0 border border-t-0 border-[#E9EAEB] rounded-b-lg -mt-4">
+      <div className="px-4 py-2">
         <div className="text-[16px] font-medium pb-1.5">
           <div className="relative">
-            <span>AI citations</span>
+            <span>SEO Insights</span>
+            <InfoCircleIcon3 className="absolute left-[96px] -top-0.5 w-4" />
+          </div>
+        </div>
+        <hr />
+        <div className="grid grid-cols-3 mt-4">
+          <div className="border-r">
+            <div className="pr-2.5 flex flex-col gap-2">
+              <div className="relative">
+                <span>Domain Rating (DR)</span>
+                <InfoCircleIcon3 className="absolute left-[132px] -top-0.5 w-4" />
+              </div>
+
+              <div className="flex items-center gap-2">
+                <div className="text-[32px] leading-normal font-semibold text-[#0080FF]">
+                  77
+                </div>
+                <div className="flex flex-col text-sm font-medium">
+                  <span className=" text-[#067647] leading-[17px]">+3</span>
+                  <span className="text-[#2B456B]  leading-[17px]">/100</span>
+                </div>
+              </div>
+              {/* DR Chart */}
+              <div className=""></div>
+            </div>
+          </div>
+
+          <div className="border-r">
+            <div className="px-2.5 flex flex-col gap-2">
+              <div className="relative">
+                <span>Organic traffic</span>
+                <InfoCircleIcon3 className="absolute left-[100px] -top-0.5 w-4" />
+              </div>
+
+              <div className="flex gap-2">
+                <div className="text-[32px] leading-normal font-semibold text-[#0080FF]">
+                  429.9K
+                </div>
+                <div className="flex items-end pb-[14px] text-sm font-medium ">
+                  <span className=" text-[#067647] leading-[8px]">+31.8K</span>
+                </div>
+              </div>
+              {/* Traffic Chart */}
+              <div className=""></div>
+            </div>
+          </div>
+
+          <div className="flex flex-col gap-6">
+            <div className="pl-2.5 flex flex-col gap-2">
+              <div className="relative">
+                <span>Keywords</span>
+                <InfoCircleIcon3 className="absolute left-[66px] -top-0.5 w-4" />
+              </div>
+
+              <div className="flex gap-2">
+                <div className="text-[32px] leading-normal font-semibold text-[#0080FF]">
+                  273
+                </div>
+                <div className="flex items-end pb-[16px] text-sm font-medium ">
+                  <span className=" text-[#067647] leading-[6px]">+97</span>
+                </div>
+              </div>
+            </div>
+            <div className="pl-2.5">
+              <hr />
+            </div>
+            <div className="pl-2.5 flex flex-col gap-2">
+              <div className="relative">
+                <span>Referring Domains</span>
+                <InfoCircleIcon3 className="absolute left-[124px] -top-0.5 w-4" />
+              </div>
+
+              <div className="flex gap-2">
+                <div className="text-[32px] leading-normal font-semibold text-[#0080FF]">
+                  273
+                </div>
+                <div className="flex items-end pb-[16px] text-sm font-medium ">
+                  <span className=" text-[#067647] leading-[6px]">+97</span>
+                </div>
+              </div>
+              {/* DR Chart */}
+              <div className=""></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div className="px-4 py-2">
+        <div className="text-[16px] font-medium pb-1.5">
+          <div className="relative">
+            <span className="leading-normal">AI citations</span>
             <InfoCircleIcon3 className="absolute left-[90px] -top-0.5 w-4" />
           </div>
         </div>
         <hr />
         <div className="grid grid-cols-3 mt-4">
           <div className="border-r">
-            <div className="pr-2.5">
-              <div className="flex items-center gap-2  text-sm mb-4">
+            <div className="pr-2.5 flex flex-col gap-2">
+              <div className="flex items-center gap-2 text-sm ">
                 <span className="text-[#0080FF]">✦</span>
                 <span>Overview</span>
               </div>
 
-              <div className="flex items-baseline gap-2">
-                <span className="text-5xl font-semibold text-[#0080FF]">
-                  57
-                </span>
-                <span className="text-xl text-[#F08700]">-33</span>
-              </div>
+              <div>
+                <div className="flex items-baseline gap-2">
+                  <span className="text-[32px] leading-normal font-medium text-[#0080FF]">
+                    57
+                  </span>
+                  <span className="text-sm leading-[13px] font-medium text-[#F08700]">
+                    -33
+                  </span>
+                </div>
 
-              <div className="mt-3 text-sm pb-2.5 space-x-1">
-                <span className="text-[#0080FF]">33</span>
-                <span className="text-[#ABABAB]">pages</span>
-                <span className="text-[#F08700]">-23</span>
+                <div className="text-sm pb-2.5 space-x-1 leading-[120%]">
+                  <span className="text-[#0080FF] font-medium">33</span>
+                  <span className="text-[#ABABAB]">pages</span>
+                  <span className="text-[#F08700] font-medium">-23</span>
+                </div>
               </div>
               <hr />
             </div>
           </div>
 
           <div className="border-r">
-            <div className="px-2.5">
-              <div className=" text-sm mb-4">ChatGPT</div>
-
-              <div className="flex items-baseline gap-2">
-                <span className="text-5xl font-semibold text-[#0080FF]">
-                  95
-                </span>
-                <span className="text-xl text-green-400">+8</span>
+            <div className="px-2.5 flex flex-col gap-2">
+              <div className="flex items-center gap-2 text-sm ">
+                <span className="text-[#0080FF]">✦</span>
+                <span>ChatGPT</span>
               </div>
 
-              <div className="mt-3 text-sm  pb-2.5">
-                <span className="text-[#0080FF]">33 pages</span>
-                <span className="text-green-400 ml-2">+12</span>
-              </div>
+              <div>
+                <div className="flex items-baseline gap-2">
+                  <span className="text-[32px] leading-normal font-medium text-[#0080FF]">
+                    95
+                  </span>
+                  <span className="text-sm leading-[13px] font-medium text-[#067647]">
+                    +8
+                  </span>
+                </div>
 
+                <div className="text-sm pb-2.5 space-x-1 leading-[120%]">
+                  <span className="text-[#0080FF] font-medium">33</span>
+                  <span className="text-[#ABABAB]">pages</span>
+                  <span className="text-[#067647] font-medium">+12</span>
+                </div>
+              </div>
               <hr />
             </div>
           </div>
 
           <div className="">
-            <div className="px-2.5">
-              <div className=" text-sm mb-4">Perplexity</div>
-
-              <div className="flex items-baseline gap-2">
-                <span className="text-5xl font-semibold text-[#0080FF]">
-                  73
-                </span>
+            <div className="px-2.5 flex flex-col gap-2">
+              <div className="flex items-center gap-2 text-sm ">
+                <span className="text-[#0080FF]">✦</span>
+                <span>Perplexity</span>
               </div>
 
-              <div className="mt-3 text-sm  pb-2.5">
-                <span className="text-[#0080FF]">58 pages</span>
-                <span className="text-[#F08700] ml-2">-3</span>
-              </div>
+              <div>
+                <div className="flex items-baseline gap-2">
+                  <span className="text-[32px] leading-normal font-medium text-[#0080FF]">
+                    95
+                  </span>
+                  <span className="text-sm leading-[13px] font-medium text-[#067647]">
+                    +8
+                  </span>
+                </div>
 
+                <div className="text-sm pb-2.5 space-x-1 leading-[120%]">
+                  <span className="text-[#0080FF] font-medium">33</span>
+                  <span className="text-[#ABABAB]">pages</span>
+                  <span className="text-[#067647] font-medium">+12</span>
+                </div>
+              </div>
               <hr />
             </div>
           </div>
 
           <div className="border-r">
-            <div className="pt-2.5">
-              <div className="flex items-center gap-2  text-sm mb-4">
-                <span className="text-pink-400">✦</span>
+            <div className="pt-2.5 flex flex-col gap-2">
+              <div className="flex items-center gap-2 text-sm ">
+                <span className="text-[#0080FF]">✦</span>
                 <span>Gemini</span>
               </div>
 
-              <div className="flex items-baseline gap-2">
-                <span className="text-5xl font-semibold text-[#0080FF]">0</span>
-              </div>
+              <div>
+                <div className="flex items-baseline gap-2">
+                  <span className="text-[32px] leading-normal font-medium text-[#0080FF]">
+                    0
+                  </span>
+                  <span className="text-sm leading-[13px] font-medium text-[#067647]">
+                    +8
+                  </span>
+                </div>
 
-              <div className="mt-3 text-sm ">
-                <span className="text-[#0080FF]">33 pages</span>
-                <span className="text-green-400 ml-2">+20</span>
+                <div className="text-sm pb-2.5 space-x-1 leading-[120%]">
+                  <span className="text-[#0080FF] font-medium">33</span>
+                  <span className="text-[#ABABAB]">pages</span>
+                  <span className="text-[#067647] font-medium">+12</span>
+                </div>
               </div>
             </div>
           </div>
 
           <div className="border-r">
-            <div className="pt-2.5 px-2.5">
-              <div className="flex items-center gap-2  text-sm mb-4">
-                <span className="bg-gradient-to-r from-purple-400 to-blue-400 rounded-full w-3 h-3"></span>
+            <div className="pt-2.5 px-2.5 flex flex-col gap-2">
+              <div className="flex items-center gap-2 text-sm ">
+                <span className="text-[#0080FF]">✦</span>
                 <span>Copilot</span>
               </div>
 
-              <div className="flex items-baseline gap-2">
-                <span className="text-5xl font-semibold text-[#0080FF]">
-                  26
-                </span>
-              </div>
+              <div>
+                <div className="flex items-baseline gap-2">
+                  <span className="text-[32px] leading-normal font-medium text-[#0080FF]">
+                    26
+                  </span>
+                  <span className="text-sm leading-[13px] font-medium text-[#067647]">
+                    +8
+                  </span>
+                </div>
 
-              <div className="mt-3 text-sm ">
-                <span className="text-[#0080FF]">33 pages</span>
-                <span className="text-[#F08700] ml-2">-19</span>
+                <div className="text-sm pb-2.5 space-x-1 leading-[120%]">
+                  <span className="text-[#0080FF] font-medium">33</span>
+                  <span className="text-[#ABABAB]">pages</span>
+                  <span className="text-[#067647] font-medium">+12</span>
+                </div>
               </div>
             </div>
           </div>

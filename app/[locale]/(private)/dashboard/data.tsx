@@ -297,7 +297,7 @@ export default function dashboard() {
           {/* Project */}
           <div className="col-span-12 grid grid-cols-2 gap-8">
             {/* Projects */}
-            <div className="p-8 rounded-[20px] bg-white space-y-8">
+            <div className="p-8 rounded-[20px] bg-white space-y-4">
               <div className="flex justify-between items-center">
                 <div className="font-medium text-[24px] leading-[100%]">
                   <div className="relative">
@@ -314,8 +314,7 @@ export default function dashboard() {
                   >
                     <div className="flex gap-1 items-center">
                       <TrendUpIcon />
-                      <span className="text-[16px] font-medium">
-                        {" "}
+                      <span className="text-[16px] font-medium text-[#2B456B]">
                         Detailed Analytics
                       </span>
                     </div>
