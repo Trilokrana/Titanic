@@ -348,7 +348,7 @@ const DashboardOverview = () => {
               <div className="mt-3 text-sm text-[#1F3A5F]">
                 {todo.label}
                 <span className={`font-medium ${todo.color}`}>
-                  {todo.status} ↗
+                  {" "}{todo.status} ↗
                 </span>
               </div>
             </div>

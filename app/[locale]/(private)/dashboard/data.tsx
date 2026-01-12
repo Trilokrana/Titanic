@@ -35,6 +35,7 @@ import NewYearBonus from "@/components/Others/NewYearBonus";
 import ProjectTabs from "./ProjectTabs";
 import DashboardCards from "./DashboardCards";
 import DashboardOverview from "./DashboardOverview";
+import DashboardLearningNews from "./DashboardLearningNews";
 const inter = Inter({ subsets: ["latin"] });
 
 const HeadingText = styled.div`
@@ -519,6 +520,7 @@ export default function dashboard() {
         </div>
         <DashboardCards />
         <DashboardOverview/>
+        <DashboardLearningNews />
       </ConfigProvider>
     </div>
   );  

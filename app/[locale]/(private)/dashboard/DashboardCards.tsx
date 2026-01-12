@@ -15,7 +15,7 @@ const Mehrerfahren = () => {
 const DashboardCards = () => {
   return (
     <div className="grid grid-cols-1 gap-8 lg:grid-cols-2 mt-8">
-      {/* LEFT CARD  */}
+      {/* LEFT CARD  */}  
       <div className="relative overflow-hidden rounded-3xl bg-white border shadow-sm min-h-[320px]">
         {/* IMAGE BACKGROUND */}
         <div className="absolute inset-0 z-0">
