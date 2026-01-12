@@ -147,9 +147,9 @@ const InProgressIcon = () => (
 
 const DashboardOverview = () => {
   return (
-    <div className="mt-12 grid grid-cols-1 gap-8 xl:grid-cols-3">
+    <div className="mt-12 grid grid-cols-3 gap-8">
       {/* BOOKINGS  */}
-      <div className="xl:col-span-2 rounded-3xl bg-white p-6 shadow-sm border">
+      <div className="col-span-2 rounded-3xl bg-white p-6">
         {/* Header */}
         <div className="flex items-center justify-between">
           <div className="font-medium text-[24px] leading-[100%]">
@@ -310,7 +310,7 @@ const DashboardOverview = () => {
       </div>
 
       {/* TODOS */}
-      <div className="rounded-3xl bg-white p-6 shadow-sm border">
+      <div className="col-span-1 rounded-3xl bg-white p-6">
         {/* Header */}
         <div className="flex items-center justify-between">
           <div className="text-xl font-semibold text-[#1F3A5F]">Todos</div>
@@ -348,7 +348,8 @@ const DashboardOverview = () => {
               <div className="mt-3 text-sm text-[#1F3A5F]">
                 {todo.label}
                 <span className={`font-medium ${todo.color}`}>
-                  {" "}{todo.status} ↗
+                  {" "}
+                  {todo.status} ↗
                 </span>
               </div>
             </div>

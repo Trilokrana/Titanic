@@ -8,7 +8,7 @@ const LEARNING_LIST = [
   {
     id: 1,
     image: "/assets/png/dashboard-learning1.png",
-    duration: "20 min", 
+    duration: "20 min",
     title: "So haben wir AkkuShop auf Platz 1 bei Google gebracht",
     platform: "YouTube",
     avatar: "/assets/png/avatar1.png",
@@ -83,7 +83,7 @@ const QUICK_ACTIONS = [
 
 export default function DashboardLearningNews() {
   return (
-    <div className="mt-12 grid grid-cols-1 gap-8 xl:grid-cols-3">
+    <div className="mt-12 grid grid-cols-3 gap-8">
       {/* LEARNING */}
       <div className="rounded-3xl bg-white p-6 shadow-sm border">
         <div className="mb-5 flex items-center justify-between">
@@ -109,7 +109,7 @@ export default function DashboardLearningNews() {
 
                 {/* Play icon */}
                 <div className="absolute inset-0 flex items-center justify-center">
-                    <PlayCircleFilled className="text-[#FFFFFFBF] backdrop-blur-[0.5px] text-6xl opacity-90" />
+                  <PlayCircleFilled className="text-[#FFFFFFBF] backdrop-blur-[0.5px] text-6xl opacity-90" />
                 </div>
 
                 {/* Duration */}
