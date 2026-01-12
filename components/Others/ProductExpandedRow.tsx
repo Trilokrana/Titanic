@@ -632,7 +632,7 @@ export default function ProductExpandedRow({
                                         <CustomButton
                                           iconPosition="end"
                                           className={cn(
-                                            "border-0 h-[38px] min-w-[38px] text-[#475467] relative group rounded-md",
+                                            "border-0 h-[38px] min-h-[38px] min-w-[38px] text-[#475467] relative group rounded-md",
                                             {
                                               "!bg-[#369F1719]": isFav,
                                             }
@@ -665,7 +665,7 @@ export default function ProductExpandedRow({
                                     <OnClickLoading key="unfav">
                                       <CustomButton
                                         iconPosition="end"
-                                        className="border-0 h-[38px] min-w-[38px] text-[#475467] !bg-[#369F1719] hover:!bg-[#BC1D1219] relative hover-icon-change rounded-md"
+                                        className="border-0 h-[38px] min-h-[38px] min-w-[38px] text-[#475467] !bg-[#369F1719] hover:!bg-[#BC1D1219] relative hover-icon-change rounded-md"
                                         icon={
                                           <>
                                             <HeartAddedIcon className="h-[18px] w-[18px] stroke-[#369F17] fade-in-quick stroke-[1.5px] base-icon absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2" />
@@ -693,7 +693,7 @@ export default function ProductExpandedRow({
                                     <OnClickLoading key="fav">
                                       <CustomButton
                                         iconPosition="end"
-                                        className="border-0 h-[38px] min-w-[38px] text-[#475467] hover:!bg-white rounded-md"
+                                        className="border-0 h-[38px] min-h-[38px] min-w-[38px] text-[#475467] hover:!bg-white rounded-md"
                                         icon={
                                           <HeartAddIcon className="h-[18px] w-[18px] stroke-[#475467] stroke-1 fade-in-quick" />
                                         }
@@ -709,7 +709,7 @@ export default function ProductExpandedRow({
                                     <OnClickLoading key="remove">
                                       <CustomButton
                                         iconPosition="end"
-                                        className="border-0 h-[38px] min-w-[38px] text-[#475467] !bg-[#369F1719] hover:!bg-[#BC1D1219] relative hover-icon-change"
+                                        className="border-0 h-[38px] min-h-[38px] min-w-[38px] text-[#475467] !bg-[#369F1719] hover:!bg-[#BC1D1219] relative hover-icon-change"
                                         icon={
                                           <>
                                             <SelectIcon className="h-[18px] w-[18px] stroke-[#369F17] fade-in-quick stroke-[1.5px] base-icon absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2" />
@@ -730,7 +730,7 @@ export default function ProductExpandedRow({
                                     <OnClickLoading key="add">
                                       <Button
                                         iconPosition="end"
-                                        className="h-[38px] min-w-[38px] border-0 rounded-md bg-[#3D50EA] hover:!bg-[#3D50EA] hover:!bg-opacity-60"
+                                        className="h-[38px]! w-[38px]! min-w-[38px] border-0 rounded-md bg-[#3D50EA]! hover:bg-[#3D50EA]! hover:bg-opacity-60!"
                                         icon={
                                           <CartIcon className="fade-in-quick h-[18px] w-[18px] stroke-white -ml-[1px]" />
                                         }

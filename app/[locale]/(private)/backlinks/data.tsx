@@ -732,7 +732,7 @@ export default function Backlinks() {
         {/* Prime Banner ends */}
 
         {/* PR Banner starts */}
-        <div
+        {/* <div
           className={clsx(
             "w-full bg-[#162145] text-white rounded-md mt-[25px] flex items-center overflow-hidden relative",
             {
@@ -816,7 +816,7 @@ export default function Backlinks() {
           >
             <XIcon className="stroke-[#FFFFFF80] hover:stroke-[#E1FF00]" />
           </button>
-        </div>
+        </div> */}
         {/* PR Banner ends */}
 
         <div ref={tableRef}>
