@@ -3,6 +3,7 @@
 import React from "react";
 import Image from "next/image";
 import { CheckCircleOutlined } from "@ant-design/icons";
+import { DashboardCheckIcon } from "./icons";
 
 const Meetingbuchen = () => {
   alert("Meetingbuchen");
@@ -44,7 +45,7 @@ const DashboardCards = () => {
 
           <ul className="mt-6 space-y-4">
             <li className="flex items-center gap-3 text-base text-[#2B456B]">
-              <CheckCircleOutlined className="h-5 w-5 text-gray-500" />
+              <DashboardCheckIcon />
               Einträge in Branchenverzeichnissen
             </li>
             <li className="flex items-center gap-3 text-base text-[#2B456B]">
