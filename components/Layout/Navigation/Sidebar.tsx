@@ -386,13 +386,13 @@ const Sidebar = () => {
         active: isActive("/press-release"),
         icon: PresentationChartBarIcon,
       },
-      {
-        href: "/community-mentions",
-        label: "Community Mentions",
-        active: isActive("/community-mentions"),
-        icon: MessageTextIcon,
-        badge: "true",
-      },
+      //   {
+      //     href: "/community-mentions",
+      //     label: "Community Mentions",
+      //     active: isActive("/community-mentions"),
+      //     icon: MessageTextIcon,
+      //     badge: "true",
+      //   },
       //   {
       //     href: "/brand-mentions",
       //     label: "Brand Mentions",
