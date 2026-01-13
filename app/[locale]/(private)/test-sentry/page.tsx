@@ -6,8 +6,11 @@ import * as Sentry from "@sentry/nextjs";
 const { Title, Paragraph } = Typography;
 
 export default function TestSentryPage() {
-  const testError = () => {
-    throw new Error("Test: Basic error from Sentry test page");
+  const testError = async () => {
+    const response = await fetch("https://api.example.com/error");
+    if (!response.ok) {
+      throw new Error("Failed to fetch error");
+    }
   };
 
   return (

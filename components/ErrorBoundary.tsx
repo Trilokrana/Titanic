@@ -32,7 +32,14 @@ export class ErrorBoundary extends Component<Props, State> {
         },
       },
       tags: {
+        errorType: "react_error_boundary",
         errorBoundary: true,
+      },
+      level: "error",
+      extra: {
+        errorInfo,
+        errorMessage: error.message,
+        errorStack: error.stack,
       },
     });
   }
