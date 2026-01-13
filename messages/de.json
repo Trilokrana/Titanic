@@ -2495,7 +2495,58 @@
     "Q7": "Kann mir jemand bei der Auswahl der Backlinks helfen?",
     "A7": "Natürlich - dafür steht dir unser Linkbuilding-Team täglich von 10.00-17.00 Uhr per Live-Chat, Telefon oder E-Mail zur Verfügung. Solltest du Interesse an unserem Managed-Service haben, können wir den Linkaufbau ganzheitlich auf monatlicher Basis für dich übernehmen.",
     "Q8": "Sind eure Preise verhandelbar?",
-    "A8": "Grundsätzlich sind unsere Preise auf dem Marktplatz nicht verhandelbar. Ab einem gewissen Abnahme-Volumen sind wir jedoch gerne bereit, über Sonderkonditionen zu sprechen. Melde dich einfach bei unserem Support-Team - wir sind gerne für dich da!"
+    "A8": "Grundsätzlich sind unsere Preise auf dem Marktplatz nicht verhandelbar. Ab einem gewissen Abnahme-Volumen sind wir jedoch gerne bereit, über Sonderkonditionen zu sprechen. Melde dich einfach bei unserem Support-Team - wir sind gerne für dich da!",
+    "title": "FAQs",
+    "addFaq": "FAQ hinzufügen",
+    "filtersPlaceholder": "FAQs nach Kategorie oder Tags durchsuchen oder filtern",
+    "emptyState": "Keine FAQs gefunden",
+    "of": "von",
+    "deleteConfirmTitle": "FAQ löschen?",
+    "deleteConfirmDesc": "Diese Aktion kann nicht rückgängig gemacht werden.",
+    "delete": "Löschen",
+    "cancel": "Abbrechen",
+    "faqDeletedSuccess": "FAQ erfolgreich gelöscht",
+    "somethingWentWrong": "Etwas ist schiefgelaufen",
+    "filters": {
+      "search": "FAQs durchsuchen",
+      "category": "Kategorie"
+    },
+    "modal": {
+      "addTitle": "FAQ hinzufügen",
+      "editTitle": "FAQ bearbeiten",
+      "title": "Titel",
+      "category": "Kategorie",
+      "content": "Inhalt",
+      "videoUrl": "Video-URL (optional)",
+      "titlePlaceholder": "FAQ-Titel eingeben",
+      "contentPlaceholder": "FAQ-Antwort eingeben",
+      "videoUrlPlaceholder": "https://loom.com/...",
+      "selectCategory": "Kategorie auswählen",
+      "titleRequired": "Titel ist erforderlich",
+      "contentRequired": "Inhalt ist erforderlich",
+      "categoryRequired": "Kategorie ist erforderlich",
+      "invalidVideoUrl": "Bitte eine gültige URL eingeben",
+      "faqCreatedSuccess": "FAQ erfolgreich erstellt",
+      "faqUpdatedSuccess": "FAQ erfolgreich aktualisiert",
+      "somethingWentWrong": "Etwas ist schiefgelaufen",
+      "create": "Erstellen",
+      "save": "Speichern",
+      "cancel": "Abbrechen",
+      "categories": {
+        "general": "Allgemein",
+        "billing": "Abrechnung",
+        "technical": "Technisch",
+        "account": "Konto"
+      }
+    },
+    "list": {
+      "category": "Kategorie",
+      "tags": "Tags"
+    },
+    "video": {
+      "title": "FAQ-Video"
+    },
+    "noVideoAvailable": "Für diese FAQ ist kein Video verfügbar"
   },
   "premium_content": {
     "documents": "Dokumente",
