@@ -425,10 +425,13 @@ export default function dashboard() {
               </div>
             </div>
           </div>
+        </div>
+        <DashboardCards />
+        <DashboardOverview />
+        <DashboardLearningNews />
 
-          {/*  
-
-          <div className="col-span-12 bg-white min-h-[50px] px-[16px] py-[8px] rounded-[6px] flex items-center">
+        <div className="col-span-12 bg-white rounded-[8px] relative mt-[48px]">
+          <div className="py-5 px-6 text-16 font-semibold text-content">
             <StyledSegmented
               options={TabsList.map((i) => ({
                 ...i,
@@ -440,47 +443,36 @@ export default function dashboard() {
               }}
             />
           </div>
-
-          <div className="col-span-12 bg-white rounded-[8px] relative">
-            <div className="py-5 px-6 text-16 font-semibold text-content">
-              {t("Deals")}
-            </div>
-            <hr className="w-full border-gray-100" />
-            <Tabs
-              activeKey={tab}
-              tabBarStyle={{ display: "none" }}
-              items={[
-                {
-                  key: "DEALS",
-                  label: "Deals", // label is required but hidden by your style
-                  children: (
-                    <ProductsTable
-                      section="DEALS"
-                      hideFilters={true}
-                      hidePagination={false}
-                    />
-                  ),
-                },
-                {
-                  key: "EXPLICIT_DEALS",
-                  label: "Explicit Deals",
-                  children: (
-                    <ProductsTable
-                      section="EXPLICIT_DEALS"
-                      hideFilters={true}
-                      hidePagination={false}
-                      />
-                  ),
-                },
-              ]}
-            />
-            </div>
-
-            */}
+          <hr className="w-full border-gray-100" />
+          <Tabs
+            activeKey={tab}
+            tabBarStyle={{ display: "none" }}
+            items={[
+              {
+                key: "DEALS",
+                label: "Deals",
+                children: (
+                  <ProductsTable
+                    section="DEALS"
+                    hideFilters={true}
+                    hidePagination={false}
+                  />
+                ),
+              },
+              {
+                key: "EXPLICIT_DEALS",
+                label: "Explicit Deals",
+                children: (
+                  <ProductsTable
+                    section="EXPLICIT_DEALS"
+                    hideFilters={true}
+                    hidePagination={false}
+                  />
+                ),
+              },
+            ]}
+          />
         </div>
-        <DashboardCards />
-        <DashboardOverview />
-        <DashboardLearningNews />
       </ConfigProvider>
     </div>
   );

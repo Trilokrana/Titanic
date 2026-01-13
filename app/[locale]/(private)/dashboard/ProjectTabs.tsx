@@ -1,7 +1,7 @@
 "use client";
 import SemiCircleProgressBar from "@/components/Customized/SemiCircleProgressBar";
 import { PlusCircleIcon } from "@/components/Icons";
-import { message, Tabs } from "antd";
+import { Input, message, Tabs } from "antd";
 import dynamic from "next/dynamic";
 import React, { useState, useEffect, useMemo } from "react";
 import styled from "styled-components";
@@ -386,7 +386,25 @@ const ProjectTabs = () => {
       ),
       children: (
         <div className="p-0 border border-t-0 border-[#E9EAEB] rounded-b-lg -mt-4 min-h-[526.15px]">
-          Test
+          <div className="px-4 pt-4">
+            <div className="text-[16px] font-medium pb-1.5">
+              <div className="relative">
+                <span>SEO Insights & AI citations</span>
+                <DashboardInfoIcon className="absolute left-[200px] top-0 w-4" />
+              </div>
+            </div>
+            <hr />
+            <div className="h-[400px] flex flex-col gap-[20px] items-center justify-center">
+              <div className="text-center text-[#2B456B] text-[24px] font-medium leading-[120%]">
+                Add your first project <br />
+                to view your Statistics
+              </div>
+              <Input
+                placeholder="Your Website URL"
+                className="h-[42px] !w-[360px] !rounded-[1000px] !border-[1.5px] !border-[#3E4FEA] placeholder:!text-[#ABABAB] placeholder:!leading-[20px]"
+              />
+            </div>
+          </div>
         </div>
       ),
       key: "4",
