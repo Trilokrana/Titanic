@@ -1,28 +1,20 @@
 "use client";
 import Button from "@/components/Customized/Button";
 import Input from "@/components/Customized/Input";
-import {
-  ArrowSquareRightIcon,
-  PrimeIcon,
-  XIcon,
-  ZapFastIcon,
-} from "@/components/Icons";
+import { PrimeIcon, XIcon } from "@/components/Icons";
 import BasicMeta from "@/components/Others/BasicMeta";
-import BlackWeekBanner from "@/components/Others/BlackWeekBanner";
 //import BlackWeekBanner from "@/components/Others/BlackWeekBanner";
 import ProductsTable from "@/components/Tables/ProductsTable";
+import { useMessage } from "@/hooks/useMessage";
+import { usePathname, useRouter } from "@/i18n/routing";
 import Axios from "@/utils/axios";
-import { CheckCircleIcon } from "@heroicons/react/24/outline";
 import { ConfigProvider, Segmented, Tabs } from "antd";
 import clsx from "clsx";
 import { useLocale, useTranslations } from "next-intl";
 import { Inter } from "next/font/google";
-import Image from "next/image";
 import { useSearchParams } from "next/navigation";
-import { useRouter, usePathname } from "@/i18n/routing";
 import { useEffect, useRef, useState } from "react";
 import styled from "styled-components";
-import { useMessage } from "@/hooks/useMessage";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -732,11 +724,11 @@ export default function Backlinks() {
         {/* Prime Banner ends */}
 
         {/* PR Banner starts */}
-        <div
+        {/* <div
           className={clsx(
             "w-full bg-[#162145] text-white rounded-md mt-[25px] flex items-center overflow-hidden relative",
             {
-              hidden: isPrBannerHidden || tab !== "PR",
+              hidden: isPrBannerHidden || (tab !== "ALL" && tab !== "PR"),
             }
           )}
         >
@@ -772,14 +764,14 @@ export default function Backlinks() {
             <div>
               <StyledButton
                 onClick={handlePrBannerActionClick}
-                className="h-[38px] w-[168px] whitespace-nowrap px-[18px] rounded-md text-[#475467] text-16 font-semibold bg-[#E1FF00] border border-[#E1FF00]"
+                className="h-[38px] w-[168px] whitespace-nowrap px-[18px] rounded-md text-[#475467] text-16 font-semibold! bg-[#E1FF00]! border border-[#E1FF00]"
               >
                 {t("Discover now!")}
               </StyledButton>
             </div>
           </div>
 
-          <div className="flex absolute left-[900px] gap-7 w-[320px] items-center justify-center px-6 py-5 rounded-lg bg-slate-50 bg-opacity-10 rotate-[-0.49570502717309432rad] shadow-[0px_4px_4px_rgba(0,0,0,0.25)]">
+          <div className="flex absolute left-[900px] gap-7 w-[320px] items-center justify-center px-6 py-5 rounded-lg bg-[#ffffff1a] rotate-[-0.49570502717309432rad] shadow-[0px_4px_4px_rgba(0,0,0,0.25)]">
             <div className="flex gap-9 items-center self-stretch my-auto min-w-[240px] max-md:max-w-full">
               <svg
                 width={256}
@@ -816,7 +808,7 @@ export default function Backlinks() {
           >
             <XIcon className="stroke-[#FFFFFF80] hover:stroke-[#E1FF00]" />
           </button>
-        </div>
+        </div> */}
         {/* PR Banner ends */}
 
         <div ref={tableRef}>
@@ -865,7 +857,7 @@ export default function Backlinks() {
                 <StyledSendButton
                   onClick={handleDomainRequest}
                   loading={requestDomainLoading}
-                  className="h-[38px] w-[130px] whitespace-nowrap !rounded-[4px] text-[#0B0B17] text-16 font-semibold bg-[#E1FF00] border border-[#E1FF00]"
+                  className="h-[38px] w-[130px] whitespace-nowrap rounded-[4px]! text-[#0B0B17]! text-16 font-semibold! bg-[#E1FF00]! border border-[#E1FF00]"
                 >
                   {t("Request now!")}
                 </StyledSendButton>
@@ -873,7 +865,7 @@ export default function Backlinks() {
             </div>
           </div>
 
-          <div className="flex absolute left-[1040px] w-[230px] h-[230px] items-center justify-center px-6 py-0 rounded-lg bg-slate-50 bg-opacity-10 rotate-[0.26570502717309432rad] shadow-[0px_4px_4px_rgba(0,0,0,0.25)]">
+          <div className="flex absolute left-[1040px] w-[230px] h-[230px] items-center justify-center px-6 py-0 rounded-lg bg-[#ffffff1a] rotate-[0.26570502717309432rad] shadow-[0px_4px_4px_rgba(0,0,0,0.25)]">
             <div className="flex items-center self-stretch my-auto rotate-[-0.01rad]">
               <svg
                 width="202"

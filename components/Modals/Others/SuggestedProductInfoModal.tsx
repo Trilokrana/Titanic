@@ -66,7 +66,7 @@ const SuggestedProductInfoModal = ({
       price: product?.PRICE,
     })
       .then(({ data }) => setTrafficData(data))
-      .catch((error: any) => console.error(error.message))
+      .catch((error: any) => console.log(error.message))
       .finally(() => setTrafficLoading(false));
   }, [product?.DOMAIN, product?.ID, product?.PRICE]);
 

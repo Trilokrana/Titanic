@@ -46,7 +46,14 @@ import copy from "copy-to-clipboard";
 import moment from "moment";
 import { useLocale, useTranslations } from "next-intl";
 import { Inter } from "next/font/google";
-import React, { ReactNode, useEffect, useRef, useState } from "react";
+import React, {
+  ReactNode,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import EditColumnsModal from "../Modals/Portfolio/EditColumnsModal";
 import PresetModal from "../Modals/Portfolio/PresetModal";
 import FavoriteDropdown from "../Orders/FavoriteDropdown";
@@ -267,7 +274,9 @@ function ProductsTable({
 
   // Filters
   const [searchInput, setSearchInput] = useState("");
-  const [project, setProject] = useState<string | null>(projectMode ?? null);
+  const [project, setProject] = useState<string | null>(
+    projectMode?.length ? projectMode : null
+  );
   const [projectPage, setProjectPage] = useState(false);
   const [qualityFilter, setQualityFilter] = useState(false);
   const [priceRange, setPriceRange] = useState<{
@@ -744,6 +753,1029 @@ function ProductsTable({
       setShowFavorites(true);
     }
   }, [projectMode]);
+
+  // ----------------------------------------------------------------
+  // ----------------------------------------------------------------
+  // ----------------------------------------------------------------
+
+  const expandedRowRender = useCallback(
+    (record: any, index: number, indent: number, expanded: boolean) => (
+      <ProductExpandedRow
+        data={{ record, index, indent, expanded, section, project }}
+      />
+    ),
+    [section, project, customer.EMAIL]
+  );
+
+  const baseColumns = useMemo(
+    () => [
+      {
+        title: (
+          <div className="px-6 py-4 flex items-center justify-start">
+            <span>{t("Publisher")}</span>
+          </div>
+        ),
+        dataIndex: "DOMAIN",
+        key: "DOMAIN",
+        hidden: isHidden("DOMAIN"),
+        render: (val: any, record: IProduct) => {
+          return (
+            <div className="flex items-center justify-between group">
+              <div className="flex flex-col items-start gap-[2px]">
+                <div className="flex items-center gap-[6px]">
+                  <div className="text-[15px] font-semibold leading-20 whitespace-nowrap text-[#475467]">
+                    {val}
+                  </div>
+
+                  <div className="flex items-center gap-[6px] min-w-[80px]">
+                    <Show IF={!!record?.IS_PRIME}>
+                      <Badges badge="PRIME" />
+                    </Show>
+
+                    <Show
+                      IF={
+                        moment(record.CREATED_AT).isAfter(
+                          moment().subtract(21, "days")
+                        ) || section === "NEW"
+                      }
+                    >
+                      <Badges badge="NEW" />
+                    </Show>
+
+                    <Show
+                      IF={
+                        !!record?.LINK_PROFILES &&
+                        record?.LINK_PROFILES?.length > 0
+                      }
+                    >
+                      <Popover
+                        placement="top"
+                        overlayClassName="ant-popover-dark"
+                        content={
+                          <div className="text-center text-[#475467] max-w-[300px]">
+                            {t("The following projects already have a")}
+                            <br /> {t("backlink from this publisher:")}
+                            <br />
+                            <span className="font-bold">
+                              {record.LINK_PROFILES?.join(", ")}
+                            </span>
+                          </div>
+                        }
+                      >
+                        <div className="h-[20px] w-[20px] rounded-full flex items-center justify-center bg-[#e6f4ff]">
+                          <ExclamationIcon className="h-[14px] w-[14px] stroke-[#0958d9] stroke-[1px]" />
+                        </div>
+                      </Popover>
+                    </Show>
+
+                    <Show IF={!!record?.SALE && record?.SALE > 0}>
+                      <Badges badge="SALE" />
+                    </Show>
+
+                    <Show IF={!!record?.PR_HOMEPAGE_FEATURED}>
+                      <Badges badge="PR_HOMEPAGE_FEATURED" />
+                    </Show>
+
+                    <Show IF={record?.PR_TAGLINE_1 === "24_Hours_Homepage"}>
+                      <Badges badge="24H" />
+                    </Show>
+
+                    <Show
+                      IF={
+                        record?.PR_TAGLINE_1 === "2000_Article_Views" ||
+                        record?.PR_TAGLINE_1 === "4000_Article_Views"
+                      }
+                    >
+                      <Badges badge="VIEWS" />
+                    </Show>
+
+                    <Show
+                      IF={
+                        record?.PR_TAGLINE_1 ===
+                        "500000_Impressions_Homepage_Relevant"
+                      }
+                    >
+                      <Badges badge="IMPRESSIONS" />
+                    </Show>
+                  </div>
+                </div>
+
+                <div className="flex gap-2 items-center">
+                  <div className="text-[13px] font-normal leading-20 opacity-75 whitespace-nowrap">
+                    {record.NEW_CATEGORIES?.split(", ")
+                      .join(",")
+                      .split(",")
+                      .map((c) => t(c))
+                      .join(", ")}
+                  </div>
+                  <Show IF={!!record.NEW_TAGS?.length}>
+                    <Tooltip
+                      title={record.NEW_TAGS}
+                      color="#475467"
+                      styles={{
+                        body: {
+                          padding: "8px 12px",
+                          color: "#FFFFFF",
+                        },
+                      }}
+                    >
+                      <Tag
+                        color="blue"
+                        className="!rounded-xl !h-[18px] flex items-center justify-center leading-4.5!"
+                      >
+                        +{record.NEW_TAGS?.split(",").length}
+                      </Tag>
+                    </Tooltip>
+                  </Show>
+                </div>
+              </div>
+
+              <div
+                className={cn(
+                  "flex items-center gap-2 opacity-0 group-hover:opacity-100 transition"
+                )}
+              >
+                <CustomButton
+                  icon={
+                    <CopyIcon2 className="stroke-[#475467BF] h-[18px] w-[18px] " />
+                  }
+                  className={cn(
+                    "hover-icon-75 border-0 !h-[38px] !w-[38px] !p-0  hover:!bg-white "
+                  )}
+                  onClick={(e) => {
+                    e?.stopPropagation();
+                    message.success("Copied to clipboard!");
+                    copy(record?.DOMAIN);
+                  }}
+                />
+                <CustomButton
+                  icon={
+                    <ExportIcon className="stroke-[#475467BF] h-[18px] w-[18px]" />
+                  }
+                  target="_blank"
+                  href={`https://${record?.DOMAIN}`}
+                  className={cn(
+                    "hover-icon-75 border-0 !h-[38px] !w-[38px] !p-0  hover:!bg-white "
+                  )}
+                  onClick={(e) => {
+                    e?.stopPropagation();
+                  }}
+                />
+              </div>
+            </div>
+          );
+        },
+      },
+      {
+        title: (
+          <Tooltip
+            title={
+              <div className="text-12 leading-5">{t("COUNTRY_TOOLTIP")}</div>
+            }
+            placement="bottom"
+            color="#475467"
+            styles={{
+              body: {
+                padding: "8px 12px",
+                color: "#FFFFFF",
+              },
+            }}
+          >
+            <div className="px-5 py-4 flex items-center justify-start">
+              <span>{t("Country")}</span>
+            </div>
+          </Tooltip>
+        ),
+        dataIndex: "COUNTRY",
+        key: "COUNTRY",
+        width: 80,
+        hidden: isHidden("COUNTRY"),
+        render: (value: any) =>
+          value ? (
+            <div className="w-full flex justify-center">
+              <img
+                className="h-[16px] min-w-[22px] w-[22px] rounded-[2.5px] shadow-[0px_2px_3px_0px rgba(0,0,0,0.10)]"
+                src={`/assets/svg/flags-icons/${Countries?.find(
+                  (i) => i.country_name === value
+                )?.country_code?.toLowerCase()}.svg`}
+              />
+            </div>
+          ) : (
+            " -"
+          ),
+      },
+      {
+        title: (
+          <Tooltip
+            title={
+              <div className="text-12 leading-5">
+                {t("ORGANIC_TRAFFIC_TOOLTIP")}
+              </div>
+            }
+            placement="bottom"
+            color="#475467"
+            styles={{
+              body: {
+                padding: "8px 12px",
+                color: "#FFFFFF",
+              },
+            }}
+          >
+            <div className="px-5 py-4 flex items-center justify-end">
+              <span>{t("Traffic")}</span>
+              <SortIcon />
+            </div>
+          </Tooltip>
+        ),
+        dataIndex: "TRAFFIC",
+        key: "TRAFFIC",
+        align: "right",
+        sorter: true,
+        width: 120,
+        hidden: isHidden("TRAFFIC"),
+        sortOrder: getSortOrder("TRAFFIC"),
+        sortIcon: () => {},
+        showSorterTooltip: false,
+        render: (val: any, record: IProduct) =>
+          val ? (
+            <div className="flex text-[15px] items-center justify-end gap-[6px]">
+              {!!record.TRAFFIC_HISTORY_TREND && (
+                <TrendIcon trend={record.TRAFFIC_HISTORY_TREND} />
+              )}
+              <span>{formatNumber(val, lang)}</span>
+            </div>
+          ) : (
+            " -"
+          ),
+      },
+      {
+        title: (
+          <Tooltip
+            title={
+              <div className="text-12 leading-5">
+                {t("DOMAIN_RATING_TOOLTIP")}
+              </div>
+            }
+            placement="bottom"
+            color="#475467"
+            styles={{
+              body: {
+                padding: "8px 12px",
+                color: "#FFFFFF",
+              },
+            }}
+          >
+            <div className="px-5 py-4 flex items-center justify-end">
+              <span>{t("DR")}</span>
+              <SortIcon />
+            </div>
+          </Tooltip>
+        ),
+        dataIndex: "DR",
+        key: "DR",
+        align: "center",
+        sorter: true,
+        width: 85,
+        hidden: isHidden("DR"),
+        sortOrder: getSortOrder("DR"),
+        sortIcon: () => {},
+        showSorterTooltip: false,
+        render: (val: any) => <div className="text-[15px]">{val ?? " -"}</div>,
+      },
+      {
+        title: (
+          <Tooltip
+            title={
+              <div className="text-12 leading-5">
+                {t("VISIBILITY_INDEX_TOOLTIP")}
+              </div>
+            }
+            placement="bottom"
+            color="#475467"
+            styles={{
+              body: {
+                padding: "8px 12px",
+                color: "#FFFFFF",
+              },
+            }}
+          >
+            <div className="px-5 py-4 flex items-center justify-end">
+              <span>{t("SI")}</span>
+              <SortIcon />
+            </div>
+          </Tooltip>
+        ),
+        dataIndex: "SI",
+        key: "SI",
+        align: "right",
+        sorter: true,
+        width: 90,
+        hidden: isHidden("SI"),
+        sortOrder: getSortOrder("SI"),
+        sortIcon: () => {},
+        showSorterTooltip: false,
+        render: (val: any) => (
+          <div className="text-[15px]">{val?.toFixed(2) ?? " -"}</div>
+        ),
+      },
+      {
+        title: (
+          <Tooltip
+            title={
+              <div className="text-12 leading-5">
+                {t("DOMAIN_AUTHORITY_TOOLTIP")}
+              </div>
+            }
+            placement="bottom"
+            color="#475467"
+            styles={{
+              body: {
+                padding: "8px 12px",
+                color: "#FFFFFF",
+              },
+            }}
+          >
+            <div className="px-5 py-4 flex items-center justify-end">
+              <span>{t("DA")}</span>
+              <SortIcon />
+            </div>
+          </Tooltip>
+        ),
+        dataIndex: "DA",
+        key: "DA",
+        align: "center",
+        sorter: true,
+        width: 90,
+        hidden: isHidden("DA"),
+        sortOrder: getSortOrder("DA"),
+        sortIcon: () => {},
+        showSorterTooltip: false,
+        render: (val: any) => <div className="text-[15px]">{val ?? " -"}</div>,
+      },
+      {
+        title: (
+          <Tooltip
+            title={
+              <div className="text-12 leading-5">{t("SPAM_SCORE_TOOLTIP")}</div>
+            }
+            placement="bottom"
+            color="#475467"
+            styles={{
+              body: {
+                padding: "8px 12px",
+                color: "#FFFFFF",
+              },
+            }}
+          >
+            <div className="px-4 py-4 flex items-center justify-end">
+              <span>{t("SPS")}</span>
+              <SortIcon />
+            </div>
+          </Tooltip>
+        ),
+        dataIndex: "SS",
+        key: "SS",
+        align: "center",
+        sorter: true,
+        width: 85,
+        hidden: isHidden("SS") || section === "DEALS",
+        sortOrder: getSortOrder("SS"),
+        sortIcon: () => {},
+        showSorterTooltip: false,
+        render: (val: any) => (
+          <div className="text-[15px]">{val != null ? val + "%" : " -"}</div>
+        ),
+      },
+      {
+        title: (
+          <Tooltip
+            title={
+              <div className="text-12 leading-5">
+                {t("LINKED_DOMAINS_TOOLTIP")}
+              </div>
+            }
+            placement="bottom"
+            color="#475467"
+            styles={{
+              body: {
+                padding: "8px 12px",
+                color: "#FFFFFF",
+              },
+            }}
+          >
+            <div className="px-5 py-4 flex items-center justify-end">
+              <span>{t("LD")}</span>
+              <SortIcon />
+            </div>
+          </Tooltip>
+        ),
+        dataIndex: "LD",
+        key: "LD",
+        align: "right",
+        sorter: true,
+        width: 110,
+        hidden: isHidden("LD"),
+        sortOrder: getSortOrder("LD"),
+        sortIcon: () => {},
+        showSorterTooltip: false,
+        render: (val: any) => (
+          <div className="text-[15px]">
+            {val ? formatNumber(val, lang) : " -"}
+          </div>
+        ),
+      },
+      {
+        title: (
+          <Tooltip
+            title={
+              <div className="text-12 leading-5">
+                {t("REFERRING_DOMAINS_TOOLTIP")}
+              </div>
+            }
+            placement="bottom"
+            color="#475467"
+            styles={{
+              body: {
+                padding: "8px 12px",
+                color: "#FFFFFF",
+              },
+            }}
+          >
+            <div className="px-5 py-4 flex items-center justify-end">
+              <span>{t("RD")}</span>
+              <SortIcon />
+            </div>
+          </Tooltip>
+        ),
+        dataIndex: "RD",
+        key: "RD",
+        align: "right",
+        sorter: true,
+        width: 120,
+        hidden: isHidden("RD"),
+        sortOrder: getSortOrder("RD"),
+        sortIcon: () => {},
+        showSorterTooltip: false,
+        render: (val: any) => (
+          <div className="text-[15px]">
+            {val ? formatNumber(val, lang) : " -"}
+          </div>
+        ),
+      },
+      {
+        title: (
+          <Tooltip
+            title={
+              <div className="text-12 leading-5">
+                {t("ORGANIC_KEYWORDS_TOOLTIP")}
+              </div>
+            }
+            placement="bottom"
+            color="#475467"
+            styles={{
+              body: {
+                padding: "8px 12px",
+                color: "#FFFFFF",
+              },
+            }}
+          >
+            <div className="px-5 py-4 flex items-center justify-end">
+              <span>{t("Keywords")}</span>
+              <SortIcon />
+            </div>
+          </Tooltip>
+        ),
+        dataIndex: "KEYWORDS",
+        key: "KEYWORDS",
+        align: "right",
+        sorter: true,
+        width: 115,
+        hidden: isHidden("KEYWORDS") || section.startsWith("PR_"),
+        sortOrder: getSortOrder("KEYWORDS"),
+        sortIcon: () => {},
+        showSorterTooltip: false,
+        render: (val: any) => (
+          <div className="text-[15px]">
+            {val ? formatNumber(val, lang) : " -"}
+          </div>
+        ),
+      },
+      // Explicit
+      {
+        title: (
+          <Tooltip
+            title={
+              <div className="text-12 leading-5">
+                {t("EXPLICIT_SUBJECTS_TOOLTIP")}
+              </div>
+            }
+            placement="bottom"
+            color="#475467"
+            styles={{
+              body: {
+                padding: "8px 12px",
+                color: "#FFFFFF",
+              },
+            }}
+          >
+            <div className="px-4 py-4 flex items-center justify-center">
+              <span>{t("Explicit Topics")}</span>
+              <SortIcon />
+            </div>
+          </Tooltip>
+        ),
+        dataIndex: "EXPLICIT_SUBJECTS_TEMP",
+        key: "EXPLICIT",
+        sorter: false,
+        width: 200,
+        hidden: !section.startsWith("EXPLICIT"),
+        render: (val: any) => {
+          const EXPLICIT_SUBJECTS = val
+            ?.split(",")
+            .map((subject: string) => subject.trim());
+
+          return (
+            <div className="flex items-center gap-3">
+              <Tooltip
+                placement="top"
+                title={t("Gambling/Casino")}
+                color="#475467"
+                styles={{
+                  body: {
+                    padding: "8px 12px",
+                    color: "#FFFFFF",
+                  },
+                }}
+              >
+                <DiceIcon
+                  className={cn({
+                    "stroke-[#C5CBD4]":
+                      !!!EXPLICIT_SUBJECTS?.includes("Gambling/Casino"),
+                  })}
+                />
+              </Tooltip>
+
+              <Tooltip
+                placement="top"
+                title={t("CBD/Cannabis")}
+                color="#475467"
+                styles={{
+                  body: {
+                    padding: "8px 12px",
+                    color: "#FFFFFF",
+                  },
+                }}
+              >
+                <CbdIcon
+                  className={cn({
+                    "stroke-[#C5CBD4]":
+                      !!!EXPLICIT_SUBJECTS?.includes("CBD/Cannabis"),
+                  })}
+                />
+              </Tooltip>
+
+              <Tooltip
+                placement="top"
+                title={t("Tobacco/Vape")}
+                color="#475467"
+                styles={{
+                  body: {
+                    padding: "8px 12px",
+                    color: "#FFFFFF",
+                  },
+                }}
+              >
+                <TobaccoIcon
+                  className={cn({
+                    "stroke-[#C5CBD4]":
+                      !!!EXPLICIT_SUBJECTS?.includes("Tobacco/Vape"),
+                  })}
+                />
+              </Tooltip>
+
+              <Tooltip
+                placement="top"
+                title={t("Crypto/Forex")}
+                color="#475467"
+                styles={{
+                  body: {
+                    padding: "8px 12px",
+                    color: "#FFFFFF",
+                  },
+                }}
+              >
+                <BtcIcon
+                  className={cn({
+                    "stroke-[#C5CBD4]":
+                      !!!EXPLICIT_SUBJECTS?.includes("Crypto/Forex"),
+                  })}
+                />
+              </Tooltip>
+
+              <Tooltip
+                placement="top"
+                title={t("Adult/Dating")}
+                color="#475467"
+                styles={{
+                  body: {
+                    padding: "8px 12px",
+                    color: "#FFFFFF",
+                  },
+                }}
+              >
+                <div>
+                  <AdultIcon
+                    stroke={
+                      !!!EXPLICIT_SUBJECTS?.some((subject: string) =>
+                        ["EROTIC", "Adult/Dating"].includes(subject)
+                      )
+                        ? "#C5CBD4"
+                        : "#475467"
+                    }
+                    fill={
+                      !!!EXPLICIT_SUBJECTS?.some((subject: string) =>
+                        ["EROTIC", "Adult/Dating"].includes(subject)
+                      )
+                        ? "#C5CBD4"
+                        : "#475467"
+                    }
+                  />
+                </div>
+              </Tooltip>
+            </div>
+          );
+        },
+      },
+      // RL Ratio
+      {
+        title: (
+          <Tooltip
+            title={
+              <div className="text-12 leading-5">{t("RL_RATIO_TOOLTIP")}</div>
+            }
+            placement="bottom"
+            color="#475467"
+            styles={{
+              body: {
+                padding: "8px 12px",
+                color: "#FFFFFF",
+              },
+            }}
+          >
+            <div className="px-4 py-4 flex items-center justify-end">
+              <span>{t("R/L")}</span>
+              <SortIcon />
+            </div>
+          </Tooltip>
+        ),
+        dataIndex: "RL_RATIO",
+        key: "RL_RATIO",
+        align: "right",
+        sorter: true,
+        width: 90,
+        hidden: isHidden("RL_RATIO"),
+        sortOrder: getSortOrder("RL_RATIO"),
+        sortIcon: () => {},
+        showSorterTooltip: false,
+        render: (val: any) => (
+          <div className="text-[15px]">{val ? (+val)?.toFixed(2) : " -"}</div>
+        ),
+      },
+      // Linktype
+      {
+        title: (
+          <Tooltip
+            title={
+              <div className="text-12 leading-5">{t("LINKTYPE_TOOLTIP")}</div>
+            }
+            placement="bottom"
+            color="#475467"
+            styles={{
+              body: {
+                padding: "8px 12px",
+                color: "#FFFFFF",
+              },
+            }}
+          >
+            <div className="px-4 py-4 flex items-center justify-end">
+              <span>{t("Linktype")}</span>
+              <SortIcon />
+            </div>
+          </Tooltip>
+        ),
+        dataIndex: "PR_LINKTYPE",
+        key: "PR_LINKTYPE",
+        align: "left",
+        sorter: true,
+        width: 90,
+        hidden: isHidden("PR_LINKTYPE") || !section.startsWith("PR_"),
+        sortOrder: getSortOrder("RL_RATIO"),
+        sortIcon: () => {},
+        showSorterTooltip: false,
+        render: (val: any) => (
+          <div className="text-[15px] whitespace-nowrap">{val}</div>
+        ),
+      },
+      // Online
+      {
+        title: (
+          <Tooltip
+            title={
+              <div className="text-12 leading-5">{t("ONLINE_TOOLTIP")}</div>
+            }
+            placement="bottom"
+            color="#475467"
+            styles={{
+              body: {
+                padding: "8px 12px",
+                color: "#FFFFFF",
+              },
+            }}
+          >
+            <div className="px-4 py-4 flex items-center justify-end">
+              <span>{t("Online")}</span>
+              <SortIcon />
+            </div>
+          </Tooltip>
+        ),
+        dataIndex: "PR_ONLINE_FOR",
+        key: "PR_ONLINE_FOR",
+        align: "left",
+        sorter: true,
+        width: 90,
+        hidden: isHidden("PR_ONLINE_FOR") || !section.startsWith("PR_"),
+        // sortOrder: getSortOrder("RL_RATIO"),
+        sortIcon: () => {},
+        showSorterTooltip: false,
+        render: (val: any) => (
+          <div className="text-[15px] whitespace-nowrap">{t("1 year")}</div>
+        ),
+      },
+      // Example
+      {
+        title: (
+          <Tooltip
+            title={
+              <div className="text-12 leading-5">{t("EXAMPLE_TOOLTIP")}</div>
+            }
+            placement="bottom"
+            color="#475467"
+            styles={{
+              body: {
+                padding: "8px 12px",
+                color: "#FFFFFF",
+              },
+            }}
+          >
+            <div className="px-4 py-4 flex items-center justify-center">
+              <span className="whitespace-nowrap">{t("Article Sample")}</span>
+              <SortIcon />
+            </div>
+          </Tooltip>
+        ),
+        dataIndex: "PR_EXAMPLE",
+        key: "PR_EXAMPLE",
+        align: "left",
+        sorter: true,
+        width: 90,
+        hidden: isHidden("PR_EXAMPLE") || !section.startsWith("PR_"),
+        // sortOrder: getSortOrder("RL_RATIO"),
+        sortIcon: () => {},
+        showSorterTooltip: false,
+        render: (val: any) => (
+          <div className="text-[15px]" onClick={(e) => e.stopPropagation()}>
+            {!!val ? (
+              <a href={val} target="_blank">
+                {t("View")}
+              </a>
+            ) : (
+              "-"
+            )}
+          </div>
+        ),
+      },
+      // Price
+      {
+        title: (
+          <div className="px-5 py-4 flex items-center justify-end">
+            <span>{t("Price")}</span>
+            <SortIcon />
+          </div>
+        ),
+        dataIndex: "PRICE",
+        key: "PRICE",
+        align: "right",
+        sorter: true,
+        width: 115,
+        hidden: isHidden("PRICE"),
+        sortOrder: getSortOrder("PRICE"),
+        sortIcon: () => {},
+        showSorterTooltip: false,
+        render: (val: any, record: IProduct) => (
+          <div className="flex flex-col">
+            <div className="text-[#369F17] text-[15px] leading-20 font-semibold font-default whitespace-nowrap">
+              {formatNumber(Math.round(record.FINAL_PRICE), lang)} €
+            </div>
+            <div
+              hidden={
+                !!!record.FINAL_PRICE || record.PRICE - record.FINAL_PRICE < 1
+              }
+              className="text-[#475467] line-through text-12 leading-20 font-semibold font-default whitespace-nowrap"
+            >
+              {formatNumber(Math.round(record.PRICE), lang)} €
+            </div>
+          </div>
+        ),
+      },
+      // Deals
+      {
+        title: (
+          <div className="px-4 py-4 flex items-center justify-end">
+            <span>{t("Deal")}</span>
+            <SortIcon />
+          </div>
+        ),
+        dataIndex: "SALE",
+        key: "SALE",
+        align: "right",
+        sorter: true,
+        width: 115,
+        // hidden: isHidden("SALE"),
+        hidden: section !== "DEALS" && section !== "EXPLICIT_DEALS",
+        sortOrder: getSortOrder("SALE"),
+        sortIcon: () => {},
+        showSorterTooltip: false,
+        render: (val: any, record: IProduct) => (
+          <div className="flex flex-col">
+            <div className="text-[#369F17] text-[15px] leading-20 font-semibold font-default whitespace-nowrap">
+              -
+              {formatNumber(
+                Math.round(
+                  section === "EXPLICIT_DEALS"
+                    ? record.EXPLICIT_SALE
+                    : record.SALE
+                ),
+                lang
+              )}
+              %
+            </div>
+          </div>
+        ),
+      },
+      {
+        title: (
+          <div className="px-6 py-4 flex items-center justify-end">
+            <CustomButton
+              className="h-[30px] w-[30px] p-0 border-0"
+              icon={
+                <SettingsIcon className="stroke-[#475467] h-[14px] w-[14px]" />
+              }
+              onClick={() => setEditColumnModal(true)}
+            />
+          </div>
+        ),
+        key: "actions",
+        align: "right",
+        width: 138,
+        render: (val: any, record: any) => (
+          <div
+            className="flex items-center justify-end gap-[12px]"
+            onClick={(e) => e?.stopPropagation()}
+          >
+            <Show IF={!!!project}>
+              <FavoriteDropdown
+                product={record.DOMAIN}
+                render={(isFav) => (
+                  <CustomButton
+                    iconPosition="end"
+                    className={cn(
+                      "border-0 h-[38px] min-w-[38px] text-[#475467] relative group",
+                      {
+                        "!bg-[#369F1719]": isFav,
+                      }
+                    )}
+                    icon={
+                      <>
+                        <Show IF={isFav}>
+                          <HeartAddedIcon className="h-[18px] w-[18px] stroke-[#369F17] fade-in-quick stroke-[1.5px] base-icon absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2" />
+                        </Show>
+                        <Show IF={!isFav}>
+                          <HeartAddIcon className="h-[18px] w-[18px] stroke-[#475467] group-hover:stroke-red-500 stroke-1" />
+                        </Show>
+                      </>
+                    }
+                  />
+                )}
+              />
+            </Show>
+
+            <Show
+              IF={
+                !!project &&
+                customer.PROJECT_FAVORITES?.findIndex(
+                  (i) =>
+                    i.PROJECT === project && i.PRODUCTS.includes(record.DOMAIN)
+                ) > -1
+              }
+            >
+              <OnClickLoading key="unfav">
+                <CustomButton
+                  iconPosition="end"
+                  className="border-0 h-[38px] min-h-[38px] min-w-[38px] text-[#475467] !bg-[#369F1719] hover:!bg-[#BC1D1219] relative hover-icon-change"
+                  icon={
+                    <>
+                      <HeartAddedIcon className="h-[18px] w-[18px] stroke-[#369F17] fade-in-quick stroke-[1.5px] base-icon absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2" />
+                      <XCircledIcon className="h-[18px] w-[18px] stroke-[#BC1D12] stroke-[1.5px] hover-icon absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2" />
+                    </>
+                  }
+                  onClick={(e) => {
+                    e?.stopPropagation();
+                    handleToggleProjectFav(record.DOMAIN);
+                  }}
+                />
+              </OnClickLoading>
+            </Show>
+
+            <Show
+              IF={
+                !!project &&
+                customer.PROJECT_FAVORITES?.findIndex(
+                  (i) =>
+                    i.PROJECT === project && i.PRODUCTS.includes(record.DOMAIN)
+                ) === -1
+              }
+            >
+              <OnClickLoading key="fav">
+                <CustomButton
+                  iconPosition="end"
+                  className="border-0 h-[38px] min-h-[38px] min-w-[38px] text-[#475467] hover:!bg-white"
+                  icon={
+                    <HeartAddIcon className="h-[18px] w-[18px] stroke-[#475467] stroke-1 fade-in-quick" />
+                  }
+                  onClick={(e) => {
+                    e?.stopPropagation();
+                    handleToggleProjectFav(record.DOMAIN);
+                  }}
+                />
+              </OnClickLoading>
+            </Show>
+
+            {isInCart(record) ? (
+              <OnClickLoading key="remove">
+                <CustomButton
+                  iconPosition="end"
+                  className="border-0 h-[38px] min-h-[38px] min-w-[38px] text-[#475467] !bg-[#369F1719] hover:!bg-[#BC1D1219] relative hover-icon-change"
+                  icon={
+                    <>
+                      <SelectIcon className="h-[18px] w-[18px] stroke-[#369F17] fade-in-quick stroke-[1.5px] base-icon absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2" />
+                      <XCircledIcon className="h-[18px] w-[18px] stroke-[#BC1D12] stroke-[1.5px] hover-icon absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2" />
+                    </>
+                  }
+                  onClick={(e) => {
+                    e?.stopPropagation();
+                    section.startsWith("PR_")
+                      ? updateCart("REMOVE", [
+                          {
+                            PRODUCT: record.DOMAIN,
+                            PR_PRODUCT_ID: record.PR_ID,
+                          },
+                        ])
+                      : updateCart("REMOVE", [{ PRODUCT: record.DOMAIN }]);
+                  }}
+                />
+              </OnClickLoading>
+            ) : (
+              <OnClickLoading key="add">
+                <Button
+                  iconPosition="end"
+                  className="h-[38px] min-h-[38px] min-w-[38px] border-0 rounded-md !bg-primary hover:!bg-primary/60"
+                  icon={
+                    <CartIcon className="fade-in-quick h-[18px] w-[18px] stroke-white -ml-[1px]" />
+                  }
+                  onClick={(e) => {
+                    e?.stopPropagation();
+                    updateCart("ADD", [
+                      {
+                        PRODUCT: record.DOMAIN,
+                        EXPLICIT_CONTENT: section.startsWith("EXPLICIT"),
+                        IS_PRIME: record.IS_PRIME,
+                        PR_PRODUCT_ID: record.PR_ID,
+                      },
+                    ]);
+                  }}
+                />
+              </OnClickLoading>
+            )}
+          </div>
+        ),
+      },
+    ],
+    [t, lang, section, project, cart, customer]
+  );
+
+  const finalColumns = useMemo(() => {
+    return filterAndOrderColumns(baseColumns, columns);
+  }, [baseColumns, columns]);
 
   return (
     <div
@@ -1352,6 +2384,8 @@ function ProductsTable({
       <div className="rounded-b-[6px] overflow-x-auto w-full ">
         <CustomTable
           tableLayout="auto"
+          // tableLayout="fixed"
+          // scroll={{ x: "max-content" }}
           bordered={false}
           dataSource={products}
           loading={loading}
@@ -1369,11 +2403,7 @@ function ProductsTable({
             showExpandColumn: false,
             expandRowByClick: true,
             rowExpandable: () => true,
-            expandedRowRender: (record, index, indent, expanded) => (
-              <ProductExpandedRow
-                data={{ record, index, indent, expanded, section, project }}
-              />
-            ),
+            expandedRowRender,
           }}
           pagination={
             hidePagination
@@ -1407,1046 +2437,7 @@ function ProductsTable({
           }
           // @ts-ignore
           onChange={handleTableChange}
-          columns={filterAndOrderColumns(
-            [
-              {
-                title: (
-                  <div className="px-6 py-4 flex items-center justify-start">
-                    <span>{t("Publisher")}</span>
-                  </div>
-                ),
-                dataIndex: "DOMAIN",
-                key: "DOMAIN",
-                hidden: isHidden("DOMAIN"),
-                render: (val: any, record: IProduct) => {
-                  return (
-                    <div className="flex items-center justify-between group">
-                      <div className="flex flex-col items-start gap-[2px]">
-                        <div className="flex items-center gap-[6px]">
-                          <div className="text-[15px] font-semibold leading-20 whitespace-nowrap text-[#475467]">
-                            {val}
-                          </div>
-
-                          <div className="flex items-center gap-[6px] min-w-[80px]">
-                            <Show IF={!!record?.IS_PRIME}>
-                              <Badges badge="PRIME" />
-                            </Show>
-
-                            <Show
-                              IF={
-                                moment(record.CREATED_AT).isAfter(
-                                  moment().subtract(21, "days")
-                                ) || section === "NEW"
-                              }
-                            >
-                              <Badges badge="NEW" />
-                            </Show>
-
-                            <Show
-                              IF={
-                                !!record?.LINK_PROFILES &&
-                                record?.LINK_PROFILES?.length > 0
-                              }
-                            >
-                              <Popover
-                                placement="top"
-                                overlayClassName="ant-popover-dark"
-                                content={
-                                  <div className="text-center text-[#475467] max-w-[300px]">
-                                    {t("The following projects already have a")}
-                                    <br /> {t("backlink from this publisher:")}
-                                    <br />
-                                    <span className="font-bold">
-                                      {record.LINK_PROFILES?.join(", ")}
-                                    </span>
-                                  </div>
-                                }
-                              >
-                                <div className="h-[20px] w-[20px] rounded-full flex items-center justify-center bg-[#e6f4ff]">
-                                  <ExclamationIcon className="h-[14px] w-[14px] stroke-[#0958d9] stroke-[1px]" />
-                                </div>
-                              </Popover>
-                            </Show>
-
-                            <Show IF={!!record?.SALE && record?.SALE > 0}>
-                              <Badges badge="SALE" />
-                            </Show>
-
-                            <Show IF={!!record?.PR_HOMEPAGE_FEATURED}>
-                              <Badges badge="PR_HOMEPAGE_FEATURED" />
-                            </Show>
-
-                            <Show
-                              IF={record?.PR_TAGLINE_1 === "24_Hours_Homepage"}
-                            >
-                              <Badges badge="24H" />
-                            </Show>
-
-                            <Show
-                              IF={
-                                record?.PR_TAGLINE_1 === "2000_Article_Views" ||
-                                record?.PR_TAGLINE_1 === "4000_Article_Views"
-                              }
-                            >
-                              <Badges badge="VIEWS" />
-                            </Show>
-
-                            <Show
-                              IF={
-                                record?.PR_TAGLINE_1 ===
-                                "500000_Impressions_Homepage_Relevant"
-                              }
-                            >
-                              <Badges badge="IMPRESSIONS" />
-                            </Show>
-                          </div>
-                        </div>
-
-                        <div className="flex gap-2 items-center">
-                          <div className="text-[13px] font-normal leading-20 opacity-75 whitespace-nowrap">
-                            {record.NEW_CATEGORIES?.split(", ")
-                              .join(",")
-                              .split(",")
-                              .map((c) => t(c))
-                              .join(", ")}
-                          </div>
-                          <Show IF={!!record.NEW_TAGS?.length}>
-                            <Tooltip
-                              title={record.NEW_TAGS}
-                              color="#475467"
-                              styles={{
-                                body: {
-                                  padding: "8px 12px",
-                                  color: "#FFFFFF",
-                                },
-                              }}
-                            >
-                              <Tag
-                                color="blue"
-                                className="!rounded-xl !h-[18px] flex items-center justify-center leading-4.5!"
-                              >
-                                +{record.NEW_TAGS?.split(",").length}
-                              </Tag>
-                            </Tooltip>
-                          </Show>
-                        </div>
-                      </div>
-
-                      <div
-                        className={cn(
-                          "flex items-center gap-2 opacity-0 group-hover:opacity-100 transition"
-                        )}
-                      >
-                        <CustomButton
-                          icon={
-                            <CopyIcon2 className="stroke-[#475467BF] h-[18px] w-[18px] " />
-                          }
-                          className={cn(
-                            "hover-icon-75 border-0 !h-[38px] !w-[38px] !p-0  hover:!bg-white "
-                          )}
-                          onClick={(e) => {
-                            e?.stopPropagation();
-                            message.success("Copied to clipboard!");
-                            copy(record?.DOMAIN);
-                          }}
-                        />
-                        <CustomButton
-                          icon={
-                            <ExportIcon className="stroke-[#475467BF] h-[18px] w-[18px]" />
-                          }
-                          target="_blank"
-                          href={`https://${record?.DOMAIN}`}
-                          className={cn(
-                            "hover-icon-75 border-0 !h-[38px] !w-[38px] !p-0  hover:!bg-white "
-                          )}
-                          onClick={(e) => {
-                            e?.stopPropagation();
-                          }}
-                        />
-                      </div>
-                    </div>
-                  );
-                },
-              },
-              {
-                title: (
-                  <Tooltip
-                    title={
-                      <div className="text-12 leading-5">
-                        {t("COUNTRY_TOOLTIP")}
-                      </div>
-                    }
-                    placement="bottom"
-                    color="#475467"
-                    styles={{
-                      body: {
-                        padding: "8px 12px",
-                        color: "#FFFFFF",
-                      },
-                    }}
-                  >
-                    <div className="px-5 py-4 flex items-center justify-start">
-                      <span>{t("Country")}</span>
-                    </div>
-                  </Tooltip>
-                ),
-                dataIndex: "COUNTRY",
-                key: "COUNTRY",
-                width: 80,
-                hidden: isHidden("COUNTRY"),
-                render: (value: any) =>
-                  value ? (
-                    <div className="w-full flex justify-center">
-                      <img
-                        className="h-[16px] min-w-[22px] w-[22px] rounded-[2.5px] shadow-[0px_2px_3px_0px rgba(0,0,0,0.10)]"
-                        src={`/assets/svg/flags-icons/${Countries?.find(
-                          (i) => i.country_name === value
-                        )?.country_code?.toLowerCase()}.svg`}
-                      />
-                    </div>
-                  ) : (
-                    " -"
-                  ),
-              },
-              {
-                title: (
-                  <Tooltip
-                    title={
-                      <div className="text-12 leading-5">
-                        {t("ORGANIC_TRAFFIC_TOOLTIP")}
-                      </div>
-                    }
-                    placement="bottom"
-                    color="#475467"
-                    styles={{
-                      body: {
-                        padding: "8px 12px",
-                        color: "#FFFFFF",
-                      },
-                    }}
-                  >
-                    <div className="px-5 py-4 flex items-center justify-end">
-                      <span>{t("Traffic")}</span>
-                      <SortIcon />
-                    </div>
-                  </Tooltip>
-                ),
-                dataIndex: "TRAFFIC",
-                key: "TRAFFIC",
-                align: "right",
-                sorter: true,
-                width: 120,
-                hidden: isHidden("TRAFFIC"),
-                sortOrder: getSortOrder("TRAFFIC"),
-                sortIcon: () => {},
-                showSorterTooltip: false,
-                render: (val: any, record: IProduct) =>
-                  val ? (
-                    <div className="flex text-[15px] items-center justify-end gap-[6px]">
-                      {!!record.TRAFFIC_HISTORY_TREND && (
-                        <TrendIcon trend={record.TRAFFIC_HISTORY_TREND} />
-                      )}
-                      <span>{formatNumber(val, lang)}</span>
-                    </div>
-                  ) : (
-                    " -"
-                  ),
-              },
-              {
-                title: (
-                  <Tooltip
-                    title={
-                      <div className="text-12 leading-5">
-                        {t("DOMAIN_RATING_TOOLTIP")}
-                      </div>
-                    }
-                    placement="bottom"
-                    color="#475467"
-                    styles={{
-                      body: {
-                        padding: "8px 12px",
-                        color: "#FFFFFF",
-                      },
-                    }}
-                  >
-                    <div className="px-5 py-4 flex items-center justify-end">
-                      <span>{t("DR")}</span>
-                      <SortIcon />
-                    </div>
-                  </Tooltip>
-                ),
-                dataIndex: "DR",
-                key: "DR",
-                align: "center",
-                sorter: true,
-                width: 85,
-                hidden: isHidden("DR"),
-                sortOrder: getSortOrder("DR"),
-                sortIcon: () => {},
-                showSorterTooltip: false,
-                render: (val: any) => (
-                  <div className="text-[15px]">{val ?? " -"}</div>
-                ),
-              },
-              {
-                title: (
-                  <Tooltip
-                    title={
-                      <div className="text-12 leading-5">
-                        {t("VISIBILITY_INDEX_TOOLTIP")}
-                      </div>
-                    }
-                    placement="bottom"
-                    color="#475467"
-                    styles={{
-                      body: {
-                        padding: "8px 12px",
-                        color: "#FFFFFF",
-                      },
-                    }}
-                  >
-                    <div className="px-5 py-4 flex items-center justify-end">
-                      <span>{t("SI")}</span>
-                      <SortIcon />
-                    </div>
-                  </Tooltip>
-                ),
-                dataIndex: "SI",
-                key: "SI",
-                align: "right",
-                sorter: true,
-                width: 90,
-                hidden: isHidden("SI"),
-                sortOrder: getSortOrder("SI"),
-                sortIcon: () => {},
-                showSorterTooltip: false,
-                render: (val: any) => (
-                  <div className="text-[15px]">{val?.toFixed(2) ?? " -"}</div>
-                ),
-              },
-              {
-                title: (
-                  <Tooltip
-                    title={
-                      <div className="text-12 leading-5">
-                        {t("DOMAIN_AUTHORITY_TOOLTIP")}
-                      </div>
-                    }
-                    placement="bottom"
-                    color="#475467"
-                    styles={{
-                      body: {
-                        padding: "8px 12px",
-                        color: "#FFFFFF",
-                      },
-                    }}
-                  >
-                    <div className="px-5 py-4 flex items-center justify-end">
-                      <span>{t("DA")}</span>
-                      <SortIcon />
-                    </div>
-                  </Tooltip>
-                ),
-                dataIndex: "DA",
-                key: "DA",
-                align: "center",
-                sorter: true,
-                width: 90,
-                hidden: isHidden("DA"),
-                sortOrder: getSortOrder("DA"),
-                sortIcon: () => {},
-                showSorterTooltip: false,
-                render: (val: any) => (
-                  <div className="text-[15px]">{val ?? " -"}</div>
-                ),
-              },
-              {
-                title: (
-                  <Tooltip
-                    title={
-                      <div className="text-12 leading-5">
-                        {t("SPAM_SCORE_TOOLTIP")}
-                      </div>
-                    }
-                    placement="bottom"
-                    color="#475467"
-                    styles={{
-                      body: {
-                        padding: "8px 12px",
-                        color: "#FFFFFF",
-                      },
-                    }}
-                  >
-                    <div className="px-4 py-4 flex items-center justify-end">
-                      <span>{t("SPS")}</span>
-                      <SortIcon />
-                    </div>
-                  </Tooltip>
-                ),
-                dataIndex: "SS",
-                key: "SS",
-                align: "center",
-                sorter: true,
-                width: 85,
-                hidden: isHidden("SS") || section === "DEALS",
-                sortOrder: getSortOrder("SS"),
-                sortIcon: () => {},
-                showSorterTooltip: false,
-                render: (val: any) => (
-                  <div className="text-[15px]">
-                    {val != null ? val + "%" : " -"}
-                  </div>
-                ),
-              },
-              {
-                title: (
-                  <Tooltip
-                    title={
-                      <div className="text-12 leading-5">
-                        {t("LINKED_DOMAINS_TOOLTIP")}
-                      </div>
-                    }
-                    placement="bottom"
-                    color="#475467"
-                    styles={{
-                      body: {
-                        padding: "8px 12px",
-                        color: "#FFFFFF",
-                      },
-                    }}
-                  >
-                    <div className="px-5 py-4 flex items-center justify-end">
-                      <span>{t("LD")}</span>
-                      <SortIcon />
-                    </div>
-                  </Tooltip>
-                ),
-                dataIndex: "LD",
-                key: "LD",
-                align: "right",
-                sorter: true,
-                width: 110,
-                hidden: isHidden("LD"),
-                sortOrder: getSortOrder("LD"),
-                sortIcon: () => {},
-                showSorterTooltip: false,
-                render: (val: any) => (
-                  <div className="text-[15px]">
-                    {val ? formatNumber(val, lang) : " -"}
-                  </div>
-                ),
-              },
-              {
-                title: (
-                  <Tooltip
-                    title={
-                      <div className="text-12 leading-5">
-                        {t("REFERRING_DOMAINS_TOOLTIP")}
-                      </div>
-                    }
-                    placement="bottom"
-                    color="#475467"
-                    styles={{
-                      body: {
-                        padding: "8px 12px",
-                        color: "#FFFFFF",
-                      },
-                    }}
-                  >
-                    <div className="px-5 py-4 flex items-center justify-end">
-                      <span>{t("RD")}</span>
-                      <SortIcon />
-                    </div>
-                  </Tooltip>
-                ),
-                dataIndex: "RD",
-                key: "RD",
-                align: "right",
-                sorter: true,
-                width: 120,
-                hidden: isHidden("RD"),
-                sortOrder: getSortOrder("RD"),
-                sortIcon: () => {},
-                showSorterTooltip: false,
-                render: (val: any) => (
-                  <div className="text-[15px]">
-                    {val ? formatNumber(val, lang) : " -"}
-                  </div>
-                ),
-              },
-              {
-                title: (
-                  <Tooltip
-                    title={
-                      <div className="text-12 leading-5">
-                        {t("ORGANIC_KEYWORDS_TOOLTIP")}
-                      </div>
-                    }
-                    placement="bottom"
-                    color="#475467"
-                    styles={{
-                      body: {
-                        padding: "8px 12px",
-                        color: "#FFFFFF",
-                      },
-                    }}
-                  >
-                    <div className="px-5 py-4 flex items-center justify-end">
-                      <span>{t("Keywords")}</span>
-                      <SortIcon />
-                    </div>
-                  </Tooltip>
-                ),
-                dataIndex: "KEYWORDS",
-                key: "KEYWORDS",
-                align: "right",
-                sorter: true,
-                width: 115,
-                hidden: isHidden("KEYWORDS") || section.startsWith("PR_"),
-                sortOrder: getSortOrder("KEYWORDS"),
-                sortIcon: () => {},
-                showSorterTooltip: false,
-                render: (val: any) => (
-                  <div className="text-[15px]">
-                    {val ? formatNumber(val, lang) : " -"}
-                  </div>
-                ),
-              },
-              // Explicit
-              {
-                title: (
-                  <Tooltip
-                    title={
-                      <div className="text-12 leading-5">
-                        {t("EXPLICIT_SUBJECTS_TOOLTIP")}
-                      </div>
-                    }
-                    placement="bottom"
-                    color="#475467"
-                    styles={{
-                      body: {
-                        padding: "8px 12px",
-                        color: "#FFFFFF",
-                      },
-                    }}
-                  >
-                    <div className="px-4 py-4 flex items-center justify-center">
-                      <span>{t("Explicit Topics")}</span>
-                      <SortIcon />
-                    </div>
-                  </Tooltip>
-                ),
-                dataIndex: "EXPLICIT_SUBJECTS_TEMP",
-                key: "EXPLICIT",
-                sorter: false,
-                width: 200,
-                hidden: !section.startsWith("EXPLICIT"),
-                render: (val: any) => {
-                  const EXPLICIT_SUBJECTS = val
-                    ?.split(",")
-                    .map((subject: string) => subject.trim());
-
-                  return (
-                    <div className="flex items-center gap-3">
-                      <Tooltip
-                        placement="top"
-                        title={t("Gambling/Casino")}
-                        color="#475467"
-                        styles={{
-                          body: {
-                            padding: "8px 12px",
-                            color: "#FFFFFF",
-                          },
-                        }}
-                      >
-                        <DiceIcon
-                          className={cn({
-                            "stroke-[#C5CBD4]":
-                              !!!EXPLICIT_SUBJECTS?.includes("Gambling/Casino"),
-                          })}
-                        />
-                      </Tooltip>
-
-                      <Tooltip
-                        placement="top"
-                        title={t("CBD/Cannabis")}
-                        color="#475467"
-                        styles={{
-                          body: {
-                            padding: "8px 12px",
-                            color: "#FFFFFF",
-                          },
-                        }}
-                      >
-                        <CbdIcon
-                          className={cn({
-                            "stroke-[#C5CBD4]":
-                              !!!EXPLICIT_SUBJECTS?.includes("CBD/Cannabis"),
-                          })}
-                        />
-                      </Tooltip>
-
-                      <Tooltip
-                        placement="top"
-                        title={t("Tobacco/Vape")}
-                        color="#475467"
-                        styles={{
-                          body: {
-                            padding: "8px 12px",
-                            color: "#FFFFFF",
-                          },
-                        }}
-                      >
-                        <TobaccoIcon
-                          className={cn({
-                            "stroke-[#C5CBD4]":
-                              !!!EXPLICIT_SUBJECTS?.includes("Tobacco/Vape"),
-                          })}
-                        />
-                      </Tooltip>
-
-                      <Tooltip
-                        placement="top"
-                        title={t("Crypto/Forex")}
-                        color="#475467"
-                        styles={{
-                          body: {
-                            padding: "8px 12px",
-                            color: "#FFFFFF",
-                          },
-                        }}
-                      >
-                        <BtcIcon
-                          className={cn({
-                            "stroke-[#C5CBD4]":
-                              !!!EXPLICIT_SUBJECTS?.includes("Crypto/Forex"),
-                          })}
-                        />
-                      </Tooltip>
-
-                      <Tooltip
-                        placement="top"
-                        title={t("Adult/Dating")}
-                        color="#475467"
-                        styles={{
-                          body: {
-                            padding: "8px 12px",
-                            color: "#FFFFFF",
-                          },
-                        }}
-                      >
-                        <div>
-                          <AdultIcon
-                            stroke={
-                              !!!EXPLICIT_SUBJECTS?.some((subject: string) =>
-                                ["EROTIC", "Adult/Dating"].includes(subject)
-                              )
-                                ? "#C5CBD4"
-                                : "#475467"
-                            }
-                            fill={
-                              !!!EXPLICIT_SUBJECTS?.some((subject: string) =>
-                                ["EROTIC", "Adult/Dating"].includes(subject)
-                              )
-                                ? "#C5CBD4"
-                                : "#475467"
-                            }
-                          />
-                        </div>
-                      </Tooltip>
-                    </div>
-                  );
-                },
-              },
-              // RL Ratio
-              {
-                title: (
-                  <Tooltip
-                    title={
-                      <div className="text-12 leading-5">
-                        {t("RL_RATIO_TOOLTIP")}
-                      </div>
-                    }
-                    placement="bottom"
-                    color="#475467"
-                    styles={{
-                      body: {
-                        padding: "8px 12px",
-                        color: "#FFFFFF",
-                      },
-                    }}
-                  >
-                    <div className="px-4 py-4 flex items-center justify-end">
-                      <span>{t("R/L")}</span>
-                      <SortIcon />
-                    </div>
-                  </Tooltip>
-                ),
-                dataIndex: "RL_RATIO",
-                key: "RL_RATIO",
-                align: "right",
-                sorter: true,
-                width: 90,
-                hidden: isHidden("RL_RATIO"),
-                sortOrder: getSortOrder("RL_RATIO"),
-                sortIcon: () => {},
-                showSorterTooltip: false,
-                render: (val: any) => (
-                  <div className="text-[15px]">
-                    {val ? (+val)?.toFixed(2) : " -"}
-                  </div>
-                ),
-              },
-              // Linktype
-              {
-                title: (
-                  <Tooltip
-                    title={
-                      <div className="text-12 leading-5">
-                        {t("LINKTYPE_TOOLTIP")}
-                      </div>
-                    }
-                    placement="bottom"
-                    color="#475467"
-                    styles={{
-                      body: {
-                        padding: "8px 12px",
-                        color: "#FFFFFF",
-                      },
-                    }}
-                  >
-                    <div className="px-4 py-4 flex items-center justify-end">
-                      <span>{t("Linktype")}</span>
-                      <SortIcon />
-                    </div>
-                  </Tooltip>
-                ),
-                dataIndex: "PR_LINKTYPE",
-                key: "PR_LINKTYPE",
-                align: "left",
-                sorter: true,
-                width: 90,
-                hidden: isHidden("PR_LINKTYPE") || !section.startsWith("PR_"),
-                sortOrder: getSortOrder("RL_RATIO"),
-                sortIcon: () => {},
-                showSorterTooltip: false,
-                render: (val: any) => (
-                  <div className="text-[15px] whitespace-nowrap">{val}</div>
-                ),
-              },
-              // Online
-              {
-                title: (
-                  <Tooltip
-                    title={
-                      <div className="text-12 leading-5">
-                        {t("ONLINE_TOOLTIP")}
-                      </div>
-                    }
-                    placement="bottom"
-                    color="#475467"
-                    styles={{
-                      body: {
-                        padding: "8px 12px",
-                        color: "#FFFFFF",
-                      },
-                    }}
-                  >
-                    <div className="px-4 py-4 flex items-center justify-end">
-                      <span>{t("Online")}</span>
-                      <SortIcon />
-                    </div>
-                  </Tooltip>
-                ),
-                dataIndex: "PR_ONLINE_FOR",
-                key: "PR_ONLINE_FOR",
-                align: "left",
-                sorter: true,
-                width: 90,
-                hidden: isHidden("PR_ONLINE_FOR") || !section.startsWith("PR_"),
-                // sortOrder: getSortOrder("RL_RATIO"),
-                sortIcon: () => {},
-                showSorterTooltip: false,
-                render: (val: any) => (
-                  <div className="text-[15px] whitespace-nowrap">
-                    {t("1 year")}
-                  </div>
-                ),
-              },
-              // Example
-              {
-                title: (
-                  <Tooltip
-                    title={
-                      <div className="text-12 leading-5">
-                        {t("EXAMPLE_TOOLTIP")}
-                      </div>
-                    }
-                    placement="bottom"
-                    color="#475467"
-                    styles={{
-                      body: {
-                        padding: "8px 12px",
-                        color: "#FFFFFF",
-                      },
-                    }}
-                  >
-                    <div className="px-4 py-4 flex items-center justify-center">
-                      <span className="whitespace-nowrap">
-                        {t("Article Sample")}
-                      </span>
-                      <SortIcon />
-                    </div>
-                  </Tooltip>
-                ),
-                dataIndex: "PR_EXAMPLE",
-                key: "PR_EXAMPLE",
-                align: "left",
-                sorter: true,
-                width: 90,
-                hidden: isHidden("PR_EXAMPLE") || !section.startsWith("PR_"),
-                // sortOrder: getSortOrder("RL_RATIO"),
-                sortIcon: () => {},
-                showSorterTooltip: false,
-                render: (val: any) => (
-                  <div
-                    className="text-[15px]"
-                    onClick={(e) => e.stopPropagation()}
-                  >
-                    {!!val ? (
-                      <a href={val} target="_blank">
-                        {t("View")}
-                      </a>
-                    ) : (
-                      "-"
-                    )}
-                  </div>
-                ),
-              },
-              // Price
-              {
-                title: (
-                  <div className="px-5 py-4 flex items-center justify-end">
-                    <span>{t("Price")}</span>
-                    <SortIcon />
-                  </div>
-                ),
-                dataIndex: "PRICE",
-                key: "PRICE",
-                align: "right",
-                sorter: true,
-                width: 115,
-                hidden: isHidden("PRICE"),
-                sortOrder: getSortOrder("PRICE"),
-                sortIcon: () => {},
-                showSorterTooltip: false,
-                render: (val: any, record: IProduct) => (
-                  <div className="flex flex-col">
-                    <div className="text-[#369F17] text-[15px] leading-20 font-semibold font-default whitespace-nowrap">
-                      {formatNumber(Math.round(record.FINAL_PRICE), lang)} €
-                    </div>
-                    <div
-                      hidden={
-                        !!!record.FINAL_PRICE ||
-                        record.PRICE - record.FINAL_PRICE < 1
-                      }
-                      className="text-[#475467] line-through text-12 leading-20 font-semibold font-default whitespace-nowrap"
-                    >
-                      {formatNumber(Math.round(record.PRICE), lang)} €
-                    </div>
-                  </div>
-                ),
-              },
-              // Deals
-              {
-                title: (
-                  <div className="px-4 py-4 flex items-center justify-end">
-                    <span>{t("Deal")}</span>
-                    <SortIcon />
-                  </div>
-                ),
-                dataIndex: "SALE",
-                key: "SALE",
-                align: "right",
-                sorter: true,
-                width: 115,
-                // hidden: isHidden("SALE"),
-                hidden: section !== "DEALS" && section !== "EXPLICIT_DEALS",
-                sortOrder: getSortOrder("SALE"),
-                sortIcon: () => {},
-                showSorterTooltip: false,
-                render: (val: any, record: IProduct) => (
-                  <div className="flex flex-col">
-                    <div className="text-[#369F17] text-[15px] leading-20 font-semibold font-default whitespace-nowrap">
-                      -
-                      {formatNumber(
-                        Math.round(
-                          section === "EXPLICIT_DEALS"
-                            ? record.EXPLICIT_SALE
-                            : record.SALE
-                        ),
-                        lang
-                      )}
-                      %
-                    </div>
-                  </div>
-                ),
-              },
-              {
-                title: (
-                  <div className="px-6 py-4 flex items-center justify-end">
-                    <CustomButton
-                      className="h-[30px] w-[30px] p-0 border-0"
-                      icon={
-                        <SettingsIcon className="stroke-[#475467] h-[14px] w-[14px]" />
-                      }
-                      onClick={() => setEditColumnModal(true)}
-                    />
-                  </div>
-                ),
-                key: "actions",
-                align: "right",
-                width: 138,
-                render: (val: any, record: any) => (
-                  <div
-                    className="flex items-center justify-end gap-[12px]"
-                    onClick={(e) => e?.stopPropagation()}
-                  >
-                    <Show IF={!!!project}>
-                      <FavoriteDropdown
-                        product={record.DOMAIN}
-                        render={(isFav) => (
-                          <CustomButton
-                            iconPosition="end"
-                            className={cn(
-                              "border-0 h-[38px] min-w-[38px] text-[#475467] relative group",
-                              {
-                                "!bg-[#369F1719]": isFav,
-                              }
-                            )}
-                            icon={
-                              <>
-                                <Show IF={isFav}>
-                                  <HeartAddedIcon className="h-[18px] w-[18px] stroke-[#369F17] fade-in-quick stroke-[1.5px] base-icon absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2" />
-                                </Show>
-                                <Show IF={!isFav}>
-                                  <HeartAddIcon className="h-[18px] w-[18px] stroke-[#475467] group-hover:stroke-red-500 stroke-1" />
-                                </Show>
-                              </>
-                            }
-                          />
-                        )}
-                      />
-                    </Show>
-
-                    <Show
-                      IF={
-                        !!project &&
-                        customer.PROJECT_FAVORITES?.findIndex(
-                          (i) =>
-                            i.PROJECT === project &&
-                            i.PRODUCTS.includes(record.DOMAIN)
-                        ) > -1
-                      }
-                    >
-                      <OnClickLoading key="unfav">
-                        <CustomButton
-                          iconPosition="end"
-                          className="border-0 h-[38px] min-h-[38px] min-w-[38px] text-[#475467] !bg-[#369F1719] hover:!bg-[#BC1D1219] relative hover-icon-change"
-                          icon={
-                            <>
-                              <HeartAddedIcon className="h-[18px] w-[18px] stroke-[#369F17] fade-in-quick stroke-[1.5px] base-icon absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2" />
-                              <XCircledIcon className="h-[18px] w-[18px] stroke-[#BC1D12] stroke-[1.5px] hover-icon absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2" />
-                            </>
-                          }
-                          onClick={(e) => {
-                            e?.stopPropagation();
-                            handleToggleProjectFav(record.DOMAIN);
-                          }}
-                        />
-                      </OnClickLoading>
-                    </Show>
-
-                    <Show
-                      IF={
-                        !!project &&
-                        customer.PROJECT_FAVORITES?.findIndex(
-                          (i) =>
-                            i.PROJECT === project &&
-                            i.PRODUCTS.includes(record.DOMAIN)
-                        ) === -1
-                      }
-                    >
-                      <OnClickLoading key="fav">
-                        <CustomButton
-                          iconPosition="end"
-                          className="border-0 h-[38px] min-h-[38px] min-w-[38px] text-[#475467] hover:!bg-white"
-                          icon={
-                            <HeartAddIcon className="h-[18px] w-[18px] stroke-[#475467] stroke-1 fade-in-quick" />
-                          }
-                          onClick={(e) => {
-                            e?.stopPropagation();
-                            handleToggleProjectFav(record.DOMAIN);
-                          }}
-                        />
-                      </OnClickLoading>
-                    </Show>
-
-                    {isInCart(record) ? (
-                      <OnClickLoading key="remove">
-                        <CustomButton
-                          iconPosition="end"
-                          className="border-0 h-[38px] min-h-[38px] min-w-[38px] text-[#475467] !bg-[#369F1719] hover:!bg-[#BC1D1219] relative hover-icon-change"
-                          icon={
-                            <>
-                              <SelectIcon className="h-[18px] w-[18px] stroke-[#369F17] fade-in-quick stroke-[1.5px] base-icon absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2" />
-                              <XCircledIcon className="h-[18px] w-[18px] stroke-[#BC1D12] stroke-[1.5px] hover-icon absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2" />
-                            </>
-                          }
-                          onClick={(e) => {
-                            e?.stopPropagation();
-                            section.startsWith("PR_")
-                              ? updateCart("REMOVE", [
-                                  {
-                                    PRODUCT: record.DOMAIN,
-                                    PR_PRODUCT_ID: record.PR_ID,
-                                  },
-                                ])
-                              : updateCart("REMOVE", [
-                                  { PRODUCT: record.DOMAIN },
-                                ]);
-                          }}
-                        />
-                      </OnClickLoading>
-                    ) : (
-                      <OnClickLoading key="add">
-                        <Button
-                          iconPosition="end"
-                          className="h-[38px] min-h-[38px] min-w-[38px] border-0 rounded-md !bg-primary hover:!bg-primary/60"
-                          icon={
-                            <CartIcon className="fade-in-quick h-[18px] w-[18px] stroke-white -ml-[1px]" />
-                          }
-                          onClick={(e) => {
-                            e?.stopPropagation();
-                            updateCart("ADD", [
-                              {
-                                PRODUCT: record.DOMAIN,
-                                EXPLICIT_CONTENT:
-                                  section.startsWith("EXPLICIT"),
-                                IS_PRIME: record.IS_PRIME,
-                                PR_PRODUCT_ID: record.PR_ID,
-                              },
-                            ]);
-                          }}
-                        />
-                      </OnClickLoading>
-                    )}
-                  </div>
-                ),
-              },
-            ],
-            columns
-          )}
+          columns={finalColumns}
         />
       </div>
       {/* Table end */}

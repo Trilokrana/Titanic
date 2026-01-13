@@ -102,7 +102,8 @@ function AppWrapper({ children }: { children: React.ReactNode }) {
         pathname !== "/sign-out" &&
         session?.data?.session?.user?.identities?.some(
           (i) => i.provider === "google"
-        )
+        ) &&
+        !isInternalAccount
       ) {
         const email = session.data.session.user.email;
         if (nonWorkDomainsRegex.test(email as string)) {
