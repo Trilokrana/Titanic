@@ -1,15 +1,18 @@
 "use client";
 import SemiCircleProgressBar from "@/components/Customized/SemiCircleProgressBar";
-import {
-  InfoCircleIcon,
-  InfoCircleIcon2,
-  InfoCircleIcon3,
-  PlusCircleIcon,
-} from "@/components/Icons";
+import { PlusCircleIcon } from "@/components/Icons";
 import { message, Tabs } from "antd";
 import dynamic from "next/dynamic";
 import React, { useState, useEffect, useMemo } from "react";
 import styled from "styled-components";
+import {
+  DashboardChatGptIcon,
+  DashboardCopilotIcon,
+  DashboardGeminiIcon,
+  DashboardInfoIcon,
+  DashboardOverviewIcon,
+  DashboardPerplexityIcon,
+} from "./icons";
 const DashboardTrafficChart = dynamic(() => import("./DashboardTrafficChart"), {
   ssr: false,
 });
@@ -47,11 +50,11 @@ const projects = [
 const TabContent = () => {
   return (
     <div className="p-0 border border-t-0 border-[#E9EAEB] rounded-b-lg -mt-4">
-      <div className="px-4 pt-2">
+      <div className="px-4 pt-4">
         <div className="text-[16px] font-medium pb-1.5">
           <div className="relative">
             <span>SEO Insights</span>
-            <InfoCircleIcon3 className="absolute left-[96px] -top-0.5 w-4" />
+            <DashboardInfoIcon className="absolute left-[96px] top-0 w-4" />
           </div>
         </div>
         <hr />
@@ -59,8 +62,8 @@ const TabContent = () => {
           <div className="border-r">
             <div className="pr-2.5 flex flex-col gap-2 relative">
               <div className="relative">
-                <span className="">Domain Rating (DR)</span>
-                <InfoCircleIcon3 className="absolute left-[132px] -top-0.5 w-4" />
+                <span className="leading-normal">Domain Rating (DR)</span>
+                <DashboardInfoIcon className="absolute left-[132px] top-0 w-4" />
               </div>
 
               <div className="flex gap-2 -mt-1">
@@ -89,8 +92,8 @@ const TabContent = () => {
           <div className="border-r">
             <div className="px-2.5 flex flex-col gap-2 relative">
               <div className="relative">
-                <span>Organic traffic</span>
-                <InfoCircleIcon3 className="absolute left-[100px] -top-0.5 w-4" />
+                <span className="leading-normal">Organic traffic</span>
+                <DashboardInfoIcon className="absolute left-[100px] top-0" />
               </div>
 
               <div className="flex gap-2 -mt-1">
@@ -172,8 +175,8 @@ const TabContent = () => {
           <div className="flex flex-col gap-[16px]">
             <div className="pl-2.5 flex flex-col gap-2">
               <div className="relative">
-                <span>Keywords</span>
-                <InfoCircleIcon3 className="absolute left-[66px] -top-0.5 w-4" />
+                <span className="leading-normal">Keywords</span>
+                <DashboardInfoIcon className="absolute left-[66px] top-0 w-4" />
               </div>
 
               <div className="flex gap-2 -mt-1">
@@ -190,7 +193,7 @@ const TabContent = () => {
             <div className="pl-2.5 flex flex-col gap-2">
               <div className="relative">
                 <span>Referring Domains</span>
-                <InfoCircleIcon3 className="absolute left-[124px] -top-0.5 w-4" />
+                <DashboardInfoIcon className="absolute left-[124px] top-0 w-4" />
               </div>
 
               <div className="flex gap-2 -mt-1">
@@ -205,11 +208,11 @@ const TabContent = () => {
           </div>
         </div>
       </div>
-      <div className="px-4 pt-2">
+      <div className="px-4 pt-4">
         <div className="text-[16px] font-medium pb-1.5">
           <div className="relative">
             <span className="leading-normal">AI citations</span>
-            <InfoCircleIcon3 className="absolute left-[90px] -top-0.5 w-4" />
+            <DashboardInfoIcon className="absolute left-[90px] top-0 w-4" />
           </div>
         </div>
         <hr />
@@ -217,8 +220,8 @@ const TabContent = () => {
           <div className="border-r">
             <div className="pr-2.5 flex flex-col gap-2">
               <div className="flex items-center gap-2 text-sm ">
-                <span className="text-[#0080FF]">✦</span>
-                <span>Overview</span>
+                <DashboardOverviewIcon />
+                <span className="leading-normal">Overview</span>
               </div>
 
               <div className="-mt-1">
@@ -244,8 +247,8 @@ const TabContent = () => {
           <div className="border-r">
             <div className="px-2.5 flex flex-col gap-2">
               <div className="flex items-center gap-2 text-sm ">
-                <span className="text-[#0080FF]">✦</span>
-                <span>ChatGPT</span>
+                <DashboardChatGptIcon />
+                <span className="leading-normal">ChatGPT</span>
               </div>
 
               <div className="-mt-1">
@@ -271,8 +274,8 @@ const TabContent = () => {
           <div className="">
             <div className="px-2.5 flex flex-col gap-2">
               <div className="flex items-center gap-2 text-sm ">
-                <span className="text-[#0080FF]">✦</span>
-                <span>Perplexity</span>
+                <DashboardPerplexityIcon />
+                <span className="leading-normal">Perplexity</span>
               </div>
 
               <div className="-mt-1">
@@ -298,8 +301,8 @@ const TabContent = () => {
           <div className="border-r">
             <div className="pt-2.5 flex flex-col gap-2">
               <div className="flex items-center gap-2 text-sm ">
-                <span className="text-[#0080FF]">✦</span>
-                <span>Gemini</span>
+                <DashboardGeminiIcon />
+                <span className="leading-normal">Gemini</span>
               </div>
 
               <div className="-mt-1">
@@ -324,8 +327,8 @@ const TabContent = () => {
           <div className="border-r">
             <div className="pt-2.5 px-2.5 flex flex-col gap-2">
               <div className="flex items-center gap-2 text-sm ">
-                <span className="text-[#0080FF]">✦</span>
-                <span>Copilot</span>
+                <DashboardCopilotIcon />
+                <span className="leading-normal">Copilot</span>
               </div>
 
               <div className="-mt-1">
@@ -370,8 +373,8 @@ const ProjectTabs = () => {
       label: (
         <div
           onClick={(e) => {
-            e.preventDefault();
-            alert("OK");
+            // e.preventDefault();
+            // alert("OK");
           }}
           className="py-[5px] px-3 flex gap-1 bg-[#F5F8FA] rounded-[30px] max-w-min max-h-[34px] items-center cursor-pointer"
         >
@@ -381,7 +384,11 @@ const ProjectTabs = () => {
           </div>
         </div>
       ),
-      children: <></>,
+      children: (
+        <div className="p-0 border border-t-0 border-[#E9EAEB] rounded-b-lg -mt-4 min-h-[526.15px]">
+          Test
+        </div>
+      ),
       key: "4",
     });
 
@@ -390,15 +397,11 @@ const ProjectTabs = () => {
 
   const [activeKey, setActiveKey] = useState<string | undefined>(items[0]?.key);
 
-  // Keep active key in sync when items change (e.g. during HMR/code edits)
-  //   useEffect(() => {
-  //     if (items[0] && items[0].key !== activeKey) setActiveKey(items[0].key);
-  //   }, [items, activeKey]);
-
   const onChange = (newActiveKey: string) => {
-    if (newActiveKey !== "4") {
-      setActiveKey(newActiveKey);
-    }
+    // if (newActiveKey !== "4") {
+    //   setActiveKey(newActiveKey);
+    // }
+    setActiveKey(newActiveKey);
   };
   return (
     <StyledTab
