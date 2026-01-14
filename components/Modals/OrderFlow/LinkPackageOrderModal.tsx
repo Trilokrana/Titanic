@@ -434,7 +434,7 @@ export default function LinkPackageOrderModal({
                                     <Show
                                       IF={
                                         isGeneratingAnchorTextArr[index] ===
-                                          false &&
+                                        false &&
                                         !!(
                                           aiAnchorKeywordArr[index] || ""
                                         ).trim()
@@ -502,7 +502,7 @@ export default function LinkPackageOrderModal({
                                     className={cn(
                                       values.FULFILLMENTS[index]
                                         ?.ANCHOR_TEXT !== item &&
-                                        "bg-[#E9F4FE] text-[#0F48BA] font-medium"
+                                      "bg-[#E9F4FE] text-[#0F48BA] font-medium"
                                     )}
                                     onClick={() =>
                                       setFieldValue(
@@ -625,7 +625,7 @@ export default function LinkPackageOrderModal({
 
                                       document
                                         .getElementsByClassName("picker-toggle")
-                                        [index] // @ts-ignore
+                                      [index] // @ts-ignore
                                         .click();
                                     }}
                                     className={cn(
@@ -633,6 +633,7 @@ export default function LinkPackageOrderModal({
                                     )}
                                   >
                                     <div
+                                      className="flex-1 w-full h-full flex items-center"
                                       onClick={(e) => {
                                         e.stopPropagation();
                                         let chooseArr = [...chooseDueOnArr];
@@ -641,6 +642,7 @@ export default function LinkPackageOrderModal({
                                       }}
                                     >
                                       <Datepicker
+                                        popoverDirection="down"
                                         useRange={false}
                                         value={dateValueArr[index] || null}
                                         asSingle
@@ -663,13 +665,13 @@ export default function LinkPackageOrderModal({
                                         }}
                                         placeholder={t("Schedule publication")}
                                         inputClassName={cn(
-                                          "border-transparent focus:border-transparent focus:ring-0 flex-1 border-0 p-0 w-[180px] text-14 focus:outline-none outline-none border-none",
+                                          "border-transparent focus:border-transparent focus:ring-0 flex-1 border-0 p-0 w-full text-14 focus:outline-none outline-none border-none text-left h-full cursor-pointer text-gray-700 font-medium placeholder:text-[#667085] bg-transparent",
                                           {
                                             "opacity-60":
                                               !chooseDueOnArr[index],
                                           }
                                         )}
-                                        containerClassName="relative w-full text-gray-700 picker-container"
+                                        containerClassName="relative w-full text-gray-700 picker-container flex items-center h-full"
                                         toggleIcon={() => <></>}
                                         minDate={new Date()}
                                       />
@@ -711,9 +713,9 @@ export default function LinkPackageOrderModal({
 
                   <FormButton
                     type="submit"
-                    className="text-[15px] w-full min-h-[40px] h-[40px] flex-1 bg-[#4BC34B] font-semibold rounded-md !text-white hover:opacity-70"
+                    className="flex items-center justify-center text-[15px] w-full min-h-[40px] h-[40px] flex-1 bg-[#4BC34B] font-semibold rounded-md !text-white hover:opacity-70"
                     loading={isSubmitting}
-                    // disabled={order.FULFILLMENTS?.length === order.BACKLINKS_COUNT}
+                  // disabled={order.FULFILLMENTS?.length === order.BACKLINKS_COUNT}
                   >
                     {t("Send now!")}
                   </FormButton>
