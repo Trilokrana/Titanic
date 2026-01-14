@@ -41,12 +41,6 @@ import {
   Switch,
 } from "antd";
 import clsx from "clsx";
-import {
-  LinkPackageFaqs,
-  LinkPackageFeatures,
-  LinkPackageHeaders,
-  LinkPackageHowItWorks,
-} from "@/data/link-packages";
 import Modal from "@/components/Customized/Modal";
 import NeedHelpPopoverContent from "@/components/Others/NeedHelpPopoverContent";
 import Show from "@/components/Others/Show";
@@ -54,7 +48,6 @@ import Axios from "@/utils/axios";
 import { useShared } from "@/context/SharedContext";
 import { OT_PRODUCT } from "@/types/ot-products";
 import { formatNumber } from "@/utils/functions";
-import Link from "next/link";
 import { useRouter } from "@/i18n/routing";
 import { useLocale, useTranslations } from "next-intl";
 import {
@@ -379,7 +372,7 @@ const BrandMentions = () => {
             <div className="flex items-center gap-4">
               <Button
                 $color="#3E4FEA"
-                className="!text-white font-medium border-none py-[12px] px-[16px] text-[14px] !rounded-[42px] h-[48px] !shadow-none"
+                className="!text-white !font-medium border-none !py-[12px] !px-[16px] !text-[14px] !rounded-[42px] !h-[48px] !shadow-none"
                 onClick={scrollToProducts}
               >
                 {t("Configure now!")}
@@ -544,7 +537,7 @@ const BrandMentions = () => {
           >
             <Button
               icon={<QuestionCircleOutlined />}
-              className="right-0 absolute bg-[#FFFFFF] h-[60px] !rounded-[170px] px-4 font-medium text-[16px] text-[#475467]"
+              className="!right-0 !absolute bg-[#FFFFFF] !h-[60px] !rounded-[170px] !px-4 !font-medium !text-[16px] !text-[#475467]"
             >
               <span>{t("Help")}</span>
             </Button>
@@ -672,7 +665,7 @@ const BrandMentions = () => {
                       $color="#3E4FEA"
                       type="primary"
                       block
-                      className="text-white h-[48px] !rounded-full font-medium"
+                      className="text-white !h-[48px] !rounded-full !font-medium"
                       onClick={() => handleBuyNow(pkg)}
                     >
                       {t("Buy now!")}
@@ -682,7 +675,7 @@ const BrandMentions = () => {
                       type="primary"
                       block
                       className={clsx(
-                        "h-[48px] !rounded-full !text-[#2B456B] font-medium",
+                        "!h-[48px] !rounded-full !text-[#2B456B] !font-medium",
                         {
                           "!bg-[#FFFFFF] !cursor-default": isInCart(pkg),
                         }
@@ -990,7 +983,7 @@ const BrandMentions = () => {
                   $color="#3E4FEA"
                   type="primary"
                   block
-                  className=" mx-auto text-white h-[48px] !rounded-full font-medium px-8"
+                  className=" mx-auto text-white !h-[48px] !rounded-full !font-medium !px-8"
                   onClick={() => handleBuyNow(selectedEnterprisePackage!)}
                 >
                   {t("Buy now!")}
@@ -1000,7 +993,7 @@ const BrandMentions = () => {
                   type="primary"
                   block
                   className={clsx(
-                    "h-[48px] !rounded-full !text-[#2B456B] font-medium px-8 mx-auto",
+                    "!h-[48px] !rounded-full !text-[#2B456B] !font-medium !px-8 mx-auto",
                     {
                       "!bg-[#FFFFFF] !cursor-default": isInCart(
                         enterprisePackages?.find(
@@ -1081,7 +1074,7 @@ const BrandMentions = () => {
               <Button
                 id="launch-chat"
                 $color="#E1FF00"
-                className="border-none !text-[#0C111D] font-bold text-sm h-[42px] !rounded-full w-[140px]"
+                className="border-none !text-[#0C111D] !font-bold !text-sm !h-[42px] !rounded-full !w-[140px]"
               >
                 {t("Chat now!")}
               </Button>
@@ -1278,7 +1271,7 @@ const BrandMentions = () => {
               <Button
                 $color="#E1FF00"
                 id="launch-chat"
-                className="border-none !text-[#2B456B] font-bold text-sm h-[48px] !rounded-full px-4 py-3"
+                className="border-none !text-[#2B456B] !font-bold !text-sm !h-[48px] !rounded-full !px-4 !py-3"
               >
                 {t("Chat now!")}
               </Button>
