@@ -539,10 +539,7 @@ const BrandMentions = () => {
         </div>
 
         {/* Products */}
-        <div
-          id="products-section"
-          className="flex justify-between mt-[32px] gap-8"
-        >
+        <div id="products-section" className="grid grid-cols-3 mt-[32px] gap-8">
           {basePackages?.map((pkg, index) => {
             const cardContent = (
               <div
@@ -634,7 +631,7 @@ const BrandMentions = () => {
                     </div>
                     <div className="flex items-center gap-[10px]">
                       <OpenAIIcon className="w-[20px] -ml-0.5 mb-[1px]" />
-                      <div className="text-[13px] text-content flex gap-2">
+                      <div className="text-[13px] text-content flex flex-wrap items-center gap-2 whitespace-nowrap">
                         {t("Influences")}
                         <Image
                           src={"/assets/svg/brand-mentions-logo-group.svg"}
@@ -654,7 +651,7 @@ const BrandMentions = () => {
                   <div className=" text-center text-[#2B456B] font-semibold text-[14px]">
                     {t("Placements in")}
                   </div>
-                  <div className="mt-[10px] flex justify-center gap-4">
+                  <div className="mt-[10px] flex flex-wrap justify-center gap-4">
                     {["magazines", "blogs", "news outlets"].map((text, idx) => (
                       <div
                         key={idx}
@@ -775,7 +772,6 @@ const BrandMentions = () => {
 
             <div className="flex mt-8 gap-4">
               <div className="flex-1">
-                {/* Link Type */}
                 <div className="bg-[#F6F8FA] px-6 max-w-min h-[60px] rounded-[170px] flex items-center gap-2 font-medium text-[16px] text-[#475467]">
                   <span className="whitespace-nowrap">
                     {t("Select link type")}
@@ -846,7 +842,6 @@ const BrandMentions = () => {
               </div>
 
               <div className="flex-1">
-                {/* Link authority */}
                 <div className="bg-[#F6F8FA] max-w-min px-6 h-[60px] rounded-[170px] flex items-center gap-2 font-medium text-[16px] text-[#475467]">
                   <span className="whitespace-nowrap">
                     {t("Choose link authority")}
@@ -1114,14 +1109,6 @@ const BrandMentions = () => {
               >
                 {t("Chat now!")}
               </Button>
-              {/* <Button
-                $color="#FFFFFF"
-                onClick={() => setVideoPopup(true)}
-                className="border-none !text-[#0C111D] font-bold text-sm h-[42px] !rounded-full w-[140px]"
-              >
-                <span className="font-medium"> {t("Watch video")}</span>
-                <PlayCircleIcon className="w-[16px] -mr-1 -mt-[1px]" />
-              </Button> */}
             </div>
             <Image
               src={`/assets/png/chat-big.png`}
@@ -1311,16 +1298,6 @@ const BrandMentions = () => {
               >
                 {t("Chat now!")}
               </Button>
-              {/* <Button
-                $color="#E1FF00"
-                onClick={() => setVideoPopup(true)}
-                className="border-none !text-[#2B456B] font-bold text-sm h-[48px] !rounded-full px-4 py-3"
-              >
-                <div className="flex items-center gap-2">
-                  <PlayCircleIcon className="w-5 h-5 -mr-1" />
-                  <span>{t("Watch Video")}</span>
-                </div>
-              </Button> */}
             </div>
           </div>
           <Image
