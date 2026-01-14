@@ -5,31 +5,24 @@ import {
   AhrefIcon3,
   CalendarIcon2,
   CheckIcon2,
+  InfoCircleIcon,
   InfoCircleIcon2,
   MozIcon3,
   OpenAIIcon,
   PlusCircleIcon,
 } from "@/components/Icons";
-import { LinkOutlined, QuestionCircleOutlined } from "@ant-design/icons";
+import { QuestionCircleOutlined } from "@ant-design/icons";
 import {
   CheckCircleIcon,
   ChevronRightIcon,
   MinusCircleIcon,
   MinusIcon,
-  PlayCircleIcon,
   PlusIcon,
 } from "@heroicons/react/24/outline";
 import Image from "next/image";
 import React, { useEffect, useState, useMemo } from "react";
 import styled, { createGlobalStyle } from "styled-components";
-import {
-  PieChart,
-  Pie,
-  Cell,
-  ResponsiveContainer,
-  AreaChart,
-  Area,
-} from "recharts";
+import { ResponsiveContainer, AreaChart, Area } from "recharts";
 import CountUp from "react-countup";
 import {
   Badge,
@@ -39,14 +32,9 @@ import {
   Slider,
   Spin,
   Switch,
+  Tooltip,
 } from "antd";
 import clsx from "clsx";
-import {
-  LinkPackageFaqs,
-  LinkPackageFeatures,
-  LinkPackageHeaders,
-  LinkPackageHowItWorks,
-} from "@/data/link-packages";
 import Modal from "@/components/Customized/Modal";
 import NeedHelpPopoverContent from "@/components/Others/NeedHelpPopoverContent";
 import Show from "@/components/Others/Show";
@@ -54,7 +42,6 @@ import Axios from "@/utils/axios";
 import { useShared } from "@/context/SharedContext";
 import { OT_PRODUCT } from "@/types/ot-products";
 import { formatNumber } from "@/utils/functions";
-import Link from "next/link";
 import { useRouter } from "@/i18n/routing";
 import { useLocale, useTranslations } from "next-intl";
 import {
@@ -379,7 +366,7 @@ const BrandMentions = () => {
             <div className="flex items-center gap-4">
               <Button
                 $color="#3E4FEA"
-                className="!text-white font-medium border-none py-[12px] px-[16px] text-[14px] !rounded-[42px] h-[48px] !shadow-none"
+                className="!text-white !font-medium border-none !py-[12px] !px-[16px] !text-[14px] !rounded-[42px] !h-[48px] !shadow-none"
                 onClick={scrollToProducts}
               >
                 {t("Configure now!")}
@@ -544,7 +531,7 @@ const BrandMentions = () => {
           >
             <Button
               icon={<QuestionCircleOutlined />}
-              className="right-0 absolute bg-[#FFFFFF] h-[60px] !rounded-[170px] px-4 font-medium text-[16px] text-[#475467]"
+              className="!right-0 !absolute bg-[#FFFFFF] !h-[60px] !rounded-[170px] !px-4 !font-medium !text-[16px] !text-[#475467]"
             >
               <span>{t("Help")}</span>
             </Button>
@@ -552,10 +539,7 @@ const BrandMentions = () => {
         </div>
 
         {/* Products */}
-        <div
-          id="products-section"
-          className="flex justify-between mt-[32px] gap-8"
-        >
+        <div id="products-section" className="grid grid-cols-3 mt-[32px] gap-8">
           {basePackages?.map((pkg, index) => {
             const cardContent = (
               <div
@@ -577,10 +561,22 @@ const BrandMentions = () => {
                 <div className="mt-8 space-y-2">
                   <div className="mt-3 flex flex-col gap-3">
                     {[
-                      "CHECKLIST_CONTENT_CREATION",
-                      "CHECKLIST_TOPIC_RELEVANT",
-                      "CHECKLIST_TARGET_PAGE_BRAND",
-                      "CHECKLIST_CONTEXTUAL_MENTION",
+                      {
+                        text: "CHECKLIST_CONTENT_CREATION",
+                        tooltip: null,
+                      },
+                      {
+                        text: "CHECKLIST_TOPIC_RELEVANT",
+                        tooltip: "CHECKLIST_TOPIC_RELEVANT_TOOLTIP",
+                      },
+                      {
+                        text: "CHECKLIST_TARGET_PAGE_BRAND",
+                        tooltip: null,
+                      },
+                      {
+                        text: "CHECKLIST_CONTEXTUAL_MENTION",
+                        tooltip: "CHECKLIST_CONTEXTUAL_MENTION_TOOLTIP",
+                      },
                     ].map((info, idx) => (
                       <div key={idx} className="flex items-start gap-3">
                         <CheckIcon2
@@ -588,8 +584,14 @@ const BrandMentions = () => {
                           className="h-[18px] w-[18px] mt-[2px]"
                         />
                         <span className="text-[14px] text-content">
-                          {t(info)}
+                          {t(info.text)}
                         </span>
+                        <Show IF={info.tooltip !== null}>
+                          {/* @ts-ignore */}
+                          <Tooltip title={t(info.tooltip)}>
+                            <InfoCircleIcon className="w-[14px] h-[14px] -ml-[6px] mt-[5px] text-[#98A2B3]" />
+                          </Tooltip>
+                        </Show>
                       </div>
                     ))}
                     <div className="flex items-center gap-3">
@@ -629,7 +631,7 @@ const BrandMentions = () => {
                     </div>
                     <div className="flex items-center gap-[10px]">
                       <OpenAIIcon className="w-[20px] -ml-0.5 mb-[1px]" />
-                      <div className="text-[13px] text-content flex gap-2">
+                      <div className="text-[13px] text-content flex flex-wrap items-center gap-2 whitespace-nowrap">
                         {t("Influences")}
                         <Image
                           src={"/assets/svg/brand-mentions-logo-group.svg"}
@@ -639,6 +641,9 @@ const BrandMentions = () => {
                         />
                         {t("and other AIs")}
                       </div>
+                      <Tooltip title={t("AI_INFLUENCE_TOOLTIP")}>
+                        <InfoCircleIcon className="w-[14px] h-[14px] -ml-[6px] mt-[1px] text-[#98A2B3]" />
+                      </Tooltip>
                     </div>
                   </div>
                 </div>
@@ -646,7 +651,7 @@ const BrandMentions = () => {
                   <div className=" text-center text-[#2B456B] font-semibold text-[14px]">
                     {t("Placements in")}
                   </div>
-                  <div className="mt-[10px] flex justify-center gap-4">
+                  <div className="mt-[10px] flex flex-wrap justify-center gap-4">
                     {["magazines", "blogs", "news outlets"].map((text, idx) => (
                       <div
                         key={idx}
@@ -672,7 +677,7 @@ const BrandMentions = () => {
                       $color="#3E4FEA"
                       type="primary"
                       block
-                      className="text-white h-[48px] !rounded-full font-medium"
+                      className="text-white !h-[48px] !rounded-full !font-medium"
                       onClick={() => handleBuyNow(pkg)}
                     >
                       {t("Buy now!")}
@@ -682,7 +687,7 @@ const BrandMentions = () => {
                       type="primary"
                       block
                       className={clsx(
-                        "h-[48px] !rounded-full !text-[#2B456B] font-medium",
+                        "!h-[48px] !rounded-full !text-[#2B456B] !font-medium",
                         {
                           "!bg-[#FFFFFF] !cursor-default": isInCart(pkg),
                         }
@@ -767,7 +772,6 @@ const BrandMentions = () => {
 
             <div className="flex mt-8 gap-4">
               <div className="flex-1">
-                {/* Link Type */}
                 <div className="bg-[#F6F8FA] px-6 max-w-min h-[60px] rounded-[170px] flex items-center gap-2 font-medium text-[16px] text-[#475467]">
                   <span className="whitespace-nowrap">
                     {t("Select link type")}
@@ -800,10 +804,22 @@ const BrandMentions = () => {
                 <div className="mt-8 pl-[22px] space-y-2">
                   <div className="mt-3 flex flex-col gap-3">
                     {[
-                      "CHECKLIST_CONTENT_CREATION",
-                      "CHECKLIST_CONTEXTUAL_MENTION",
-                      "CHECKLIST_TOPIC_RELEVANT",
-                      "CHECKLIST_TARGET_PAGE_BRAND",
+                      {
+                        text: "CHECKLIST_CONTENT_CREATION",
+                        tooltip: null,
+                      },
+                      {
+                        text: "CHECKLIST_TOPIC_RELEVANT",
+                        tooltip: "CHECKLIST_TOPIC_RELEVANT_TOOLTIP",
+                      },
+                      {
+                        text: "CHECKLIST_TARGET_PAGE_BRAND",
+                        tooltip: null,
+                      },
+                      {
+                        text: "CHECKLIST_CONTEXTUAL_MENTION",
+                        tooltip: "CHECKLIST_CONTEXTUAL_MENTION_TOOLTIP",
+                      },
                     ].map((info, index) => (
                       <div className="flex items-start gap-3">
                         <CheckIcon2
@@ -811,8 +827,14 @@ const BrandMentions = () => {
                           className="h-[18px] w-[18px] mt-[2px]"
                         />
                         <span className="text-[14px] text-content">
-                          {t(info)}
+                          {t(info.text)}
                         </span>
+                        <Show IF={info.tooltip !== null}>
+                          {/* @ts-ignore */}
+                          <Tooltip title={t(info.tooltip)}>
+                            <InfoCircleIcon className="w-[14px] h-[14px] -ml-[6px] mt-[5px] text-[#98A2B3]" />
+                          </Tooltip>
+                        </Show>
                       </div>
                     ))}
                   </div>
@@ -820,7 +842,6 @@ const BrandMentions = () => {
               </div>
 
               <div className="flex-1">
-                {/* Link authority */}
                 <div className="bg-[#F6F8FA] max-w-min px-6 h-[60px] rounded-[170px] flex items-center gap-2 font-medium text-[16px] text-[#475467]">
                   <span className="whitespace-nowrap">
                     {t("Choose link authority")}
@@ -901,6 +922,9 @@ const BrandMentions = () => {
                         />
                         {t("and other AIs")}
                       </div>
+                      <Tooltip title={t("AI_INFLUENCE_TOOLTIP")}>
+                        <InfoCircleIcon className="w-[14px] h-[14px] -ml-[6px] mt-[1px] text-[#98A2B3]" />
+                      </Tooltip>
                     </div>
                   </div>
                 </div>
@@ -990,7 +1014,7 @@ const BrandMentions = () => {
                   $color="#3E4FEA"
                   type="primary"
                   block
-                  className=" mx-auto text-white h-[48px] !rounded-full font-medium px-8"
+                  className=" mx-auto text-white !h-[48px] !rounded-full !font-medium !px-8"
                   onClick={() => handleBuyNow(selectedEnterprisePackage!)}
                 >
                   {t("Buy now!")}
@@ -1000,7 +1024,7 @@ const BrandMentions = () => {
                   type="primary"
                   block
                   className={clsx(
-                    "h-[48px] !rounded-full !text-[#2B456B] font-medium px-8 mx-auto",
+                    "!h-[48px] !rounded-full !text-[#2B456B] !font-medium !px-8 mx-auto",
                     {
                       "!bg-[#FFFFFF] !cursor-default": isInCart(
                         enterprisePackages?.find(
@@ -1081,18 +1105,10 @@ const BrandMentions = () => {
               <Button
                 id="launch-chat"
                 $color="#E1FF00"
-                className="border-none !text-[#0C111D] font-bold text-sm h-[42px] !rounded-full w-[140px]"
+                className="border-none !text-[#0C111D] !font-bold !text-sm !h-[42px] !rounded-full !w-[140px]"
               >
                 {t("Chat now!")}
               </Button>
-              {/* <Button
-                $color="#FFFFFF"
-                onClick={() => setVideoPopup(true)}
-                className="border-none !text-[#0C111D] font-bold text-sm h-[42px] !rounded-full w-[140px]"
-              >
-                <span className="font-medium"> {t("Watch video")}</span>
-                <PlayCircleIcon className="w-[16px] -mr-1 -mt-[1px]" />
-              </Button> */}
             </div>
             <Image
               src={`/assets/png/chat-big.png`}
@@ -1278,20 +1294,10 @@ const BrandMentions = () => {
               <Button
                 $color="#E1FF00"
                 id="launch-chat"
-                className="border-none !text-[#2B456B] font-bold text-sm h-[48px] !rounded-full px-4 py-3"
+                className="border-none !text-[#2B456B] !font-bold !text-sm !h-[48px] !rounded-full !px-4 !py-3"
               >
                 {t("Chat now!")}
               </Button>
-              {/* <Button
-                $color="#E1FF00"
-                onClick={() => setVideoPopup(true)}
-                className="border-none !text-[#2B456B] font-bold text-sm h-[48px] !rounded-full px-4 py-3"
-              >
-                <div className="flex items-center gap-2">
-                  <PlayCircleIcon className="w-5 h-5 -mr-1" />
-                  <span>{t("Watch Video")}</span>
-                </div>
-              </Button> */}
             </div>
           </div>
           <Image

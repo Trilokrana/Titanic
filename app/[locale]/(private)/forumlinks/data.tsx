@@ -346,7 +346,7 @@ export default function Forumlinks() {
           >
             <Button
               icon={<QuestionCircleOutlined />}
-              className="bg-[#FFFFFF] h-[60px] !rounded-[170px] px-4 font-medium text-[16px] text-[#475467]"
+              className="bg-[#FFFFFF] !h-[60px] !rounded-[170px] !px-4 !font-medium !text-[16px] !text-[#475467]"
             >
               <span>{t("Help")}</span>
             </Button>
@@ -422,7 +422,7 @@ export default function Forumlinks() {
                       $color="#3E4FEA"
                       type="primary"
                       block
-                      className="text-white h-[48px] !rounded-full font-medium"
+                      className="text-white !h-[48px] !rounded-full !font-medium"
                       onClick={() => handleBuyNow(pkg)}
                     >
                       {t("Buy now!")}
@@ -432,7 +432,7 @@ export default function Forumlinks() {
                       type="primary"
                       block
                       className={clsx(
-                        "h-[48px] !rounded-full !text-[#2B456B] font-medium",
+                        "!h-[48px] !rounded-full !text-[#2B456B] !font-medium",
                         {
                           "!bg-[#FFFFFF] !cursor-default": isInCart(pkg),
                         }
@@ -611,7 +611,7 @@ export default function Forumlinks() {
                   $color="#3E4FEA"
                   type="primary"
                   block
-                  className=" mx-auto text-white! h-[48px] !rounded-full font-medium px-8"
+                  className=" mx-auto text-white! !h-[48px] !rounded-full !font-medium !px-8"
                   onClick={() => handleBuyNow(selectedEnterprisePackage!)}
                 >
                   {t("Buy now!")}
@@ -621,7 +621,7 @@ export default function Forumlinks() {
                   type="primary"
                   block
                   className={clsx(
-                    "h-[48px] !rounded-full !text-[#2B456B] font-medium px-8 mx-auto",
+                    "!h-[48px] !rounded-full !text-[#2B456B] !font-medium !px-8 mx-auto",
                     {
                       "!bg-[#FFFFFF] !cursor-default": isInCart(
                         enterprisePackages?.find(
@@ -702,7 +702,7 @@ export default function Forumlinks() {
               <Button
                 id="launch-chat"
                 $color="#E1FF00"
-                className="border-none !text-[#0C111D] font-bold text-sm h-[42px] !rounded-full w-[140px]"
+                className="border-none !text-[#0C111D] !font-bold !text-sm !h-[42px] !rounded-full !w-[140px]"
               >
                 {t("Chat now!")}
               </Button>
@@ -874,7 +874,7 @@ export default function Forumlinks() {
                 <Button
                   $color="#E1FF00"
                   id="launch-chat"
-                  className="border-none !text-[#2B456B] font-bold text-sm h-[48px] !rounded-full px-4 py-3"
+                  className="border-none !text-[#2B456B] !font-bold text-sm !h-[48px] !rounded-full !px-4 !py-3"
                 >
                   {t("Chat now!")}
                 </Button>
