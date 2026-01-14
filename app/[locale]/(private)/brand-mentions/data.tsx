@@ -5,31 +5,24 @@ import {
   AhrefIcon3,
   CalendarIcon2,
   CheckIcon2,
+  InfoCircleIcon,
   InfoCircleIcon2,
   MozIcon3,
   OpenAIIcon,
   PlusCircleIcon,
 } from "@/components/Icons";
-import { LinkOutlined, QuestionCircleOutlined } from "@ant-design/icons";
+import { QuestionCircleOutlined } from "@ant-design/icons";
 import {
   CheckCircleIcon,
   ChevronRightIcon,
   MinusCircleIcon,
   MinusIcon,
-  PlayCircleIcon,
   PlusIcon,
 } from "@heroicons/react/24/outline";
 import Image from "next/image";
 import React, { useEffect, useState, useMemo } from "react";
 import styled, { createGlobalStyle } from "styled-components";
-import {
-  PieChart,
-  Pie,
-  Cell,
-  ResponsiveContainer,
-  AreaChart,
-  Area,
-} from "recharts";
+import { ResponsiveContainer, AreaChart, Area } from "recharts";
 import CountUp from "react-countup";
 import {
   Badge,
@@ -39,6 +32,7 @@ import {
   Slider,
   Spin,
   Switch,
+  Tooltip,
 } from "antd";
 import clsx from "clsx";
 import Modal from "@/components/Customized/Modal";
@@ -570,10 +564,22 @@ const BrandMentions = () => {
                 <div className="mt-8 space-y-2">
                   <div className="mt-3 flex flex-col gap-3">
                     {[
-                      "CHECKLIST_CONTENT_CREATION",
-                      "CHECKLIST_TOPIC_RELEVANT",
-                      "CHECKLIST_TARGET_PAGE_BRAND",
-                      "CHECKLIST_CONTEXTUAL_MENTION",
+                      {
+                        text: "CHECKLIST_CONTENT_CREATION",
+                        tooltip: null,
+                      },
+                      {
+                        text: "CHECKLIST_TOPIC_RELEVANT",
+                        tooltip: "CHECKLIST_TOPIC_RELEVANT_TOOLTIP",
+                      },
+                      {
+                        text: "CHECKLIST_TARGET_PAGE_BRAND",
+                        tooltip: null,
+                      },
+                      {
+                        text: "CHECKLIST_CONTEXTUAL_MENTION",
+                        tooltip: "CHECKLIST_CONTEXTUAL_MENTION_TOOLTIP",
+                      },
                     ].map((info, idx) => (
                       <div key={idx} className="flex items-start gap-3">
                         <CheckIcon2
@@ -581,8 +587,14 @@ const BrandMentions = () => {
                           className="h-[18px] w-[18px] mt-[2px]"
                         />
                         <span className="text-[14px] text-content">
-                          {t(info)}
+                          {t(info.text)}
                         </span>
+                        <Show IF={info.tooltip !== null}>
+                          {/* @ts-ignore */}
+                          <Tooltip title={t(info.tooltip)}>
+                            <InfoCircleIcon className="w-[14px] h-[14px] -ml-[6px] mt-[5px] text-[#98A2B3]" />
+                          </Tooltip>
+                        </Show>
                       </div>
                     ))}
                     <div className="flex items-center gap-3">
@@ -632,6 +644,9 @@ const BrandMentions = () => {
                         />
                         {t("and other AIs")}
                       </div>
+                      <Tooltip title={t("AI_INFLUENCE_TOOLTIP")}>
+                        <InfoCircleIcon className="w-[14px] h-[14px] -ml-[6px] mt-[1px] text-[#98A2B3]" />
+                      </Tooltip>
                     </div>
                   </div>
                 </div>
@@ -793,10 +808,22 @@ const BrandMentions = () => {
                 <div className="mt-8 pl-[22px] space-y-2">
                   <div className="mt-3 flex flex-col gap-3">
                     {[
-                      "CHECKLIST_CONTENT_CREATION",
-                      "CHECKLIST_CONTEXTUAL_MENTION",
-                      "CHECKLIST_TOPIC_RELEVANT",
-                      "CHECKLIST_TARGET_PAGE_BRAND",
+                      {
+                        text: "CHECKLIST_CONTENT_CREATION",
+                        tooltip: null,
+                      },
+                      {
+                        text: "CHECKLIST_TOPIC_RELEVANT",
+                        tooltip: "CHECKLIST_TOPIC_RELEVANT_TOOLTIP",
+                      },
+                      {
+                        text: "CHECKLIST_TARGET_PAGE_BRAND",
+                        tooltip: null,
+                      },
+                      {
+                        text: "CHECKLIST_CONTEXTUAL_MENTION",
+                        tooltip: "CHECKLIST_CONTEXTUAL_MENTION_TOOLTIP",
+                      },
                     ].map((info, index) => (
                       <div className="flex items-start gap-3">
                         <CheckIcon2
@@ -804,8 +831,14 @@ const BrandMentions = () => {
                           className="h-[18px] w-[18px] mt-[2px]"
                         />
                         <span className="text-[14px] text-content">
-                          {t(info)}
+                          {t(info.text)}
                         </span>
+                        <Show IF={info.tooltip !== null}>
+                          {/* @ts-ignore */}
+                          <Tooltip title={t(info.tooltip)}>
+                            <InfoCircleIcon className="w-[14px] h-[14px] -ml-[6px] mt-[5px] text-[#98A2B3]" />
+                          </Tooltip>
+                        </Show>
                       </div>
                     ))}
                   </div>
@@ -894,6 +927,9 @@ const BrandMentions = () => {
                         />
                         {t("and other AIs")}
                       </div>
+                      <Tooltip title={t("AI_INFLUENCE_TOOLTIP")}>
+                        <InfoCircleIcon className="w-[14px] h-[14px] -ml-[6px] mt-[1px] text-[#98A2B3]" />
+                      </Tooltip>
                     </div>
                   </div>
                 </div>

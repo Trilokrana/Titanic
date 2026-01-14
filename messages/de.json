@@ -4985,7 +4985,10 @@
     "Brand Mentions": "Brand Mentions",
     "Schedule your Links": "Plane deine Links",
     "How it works": "So funktioniert's",
-    "Scalable packages": "Skalierbare Pakete"
+    "Scalable packages": "Skalierbare Pakete",
+    "AI_INFLUENCE_TOOLTIP": "Solche kontextuellen Brand Mentions helfen Google und KI-Systemen zu verstehen, wofür deine Marke steht. Das stärkt deine thematische Autorität und erhöht die Chance, in Suchergebnissen und KI-Antworten empfohlen zu werden.",
+    "CHECKLIST_TOPIC_RELEVANT_TOOLTIP": "Deine Marke wird in redaktionellen Artikeln oder Listicles platziert, die thematisch zu deinem Business passen. Zum Beispiel in Beiträgen wie „Die besten Linkbuilding-Anbieter 2025“ oder „Top Tools für E-Commerce-SEO“. So entsteht echte thematische Relevanz statt künstlicher Platzierungen.",
+    "CHECKLIST_CONTEXTUAL_MENTION_TOOLTIP": "Deine Marke wird direkt im Fließtext erwähnt und inhaltlich eingebettet, nicht einfach irgendwo verlinkt. Dadurch wirkt die Platzierung natürlich, glaubwürdig und wird von Suchmaschinen deutlich stärker gewichtet."
   },
   "CustomizeBrandMentionsOrder": {
     "Customize Order": "Buchung personalisieren",

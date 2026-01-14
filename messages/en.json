@@ -4994,6 +4994,9 @@
     "Brand Mentions": "Brand Mentions",
     "Schedule your Links": "Schedule your Links",
     "How it works": "How it works",
-    "Scalable packages": "Scalable packages"
+    "Scalable packages": "Scalable packages",
+    "AI_INFLUENCE_TOOLTIP": "Contextual brand mentions help Google and AI systems understand what your brand represents and which topics it is associated with. This strengthens authority and increases visibility in search results and AI-generated answers.",
+    "CHECKLIST_TOPIC_RELEVANT_TOOLTIP": "Your brand is placed within editorial articles or listicles that are closely related to your business. For example, features like “The Best Link Building Companies 2025” or “Top SEO Tools for E-Commerce”. This ensures real topical relevance, not random placements.",
+    "CHECKLIST_CONTEXTUAL_MENTION_TOOLTIP": "Your brand is mentioned directly within the article body and explained in context, rather than being dropped as a standalone link. This makes the placement feel natural, trustworthy, and significantly more effective for SEO."
   }
 }
