@@ -30,14 +30,7 @@ import {
   MinusIcon,
   PlusIcon,
 } from "@heroicons/react/24/outline";
-import {
-  Badge,
-  ConfigProvider,
-  Popover,
-  Slider,
-  Spin,
-  Switch,
-} from "antd";
+import { Badge, ConfigProvider, Popover, Slider, Spin, Switch } from "antd";
 import clsx from "clsx";
 import { useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
@@ -704,7 +697,7 @@ export default function LinkPackage() {
                       $color="#3E4FEA"
                       type="primary"
                       block
-                      className="text-white! h-[48px] !rounded-full font-medium"
+                      className="text-white! !h-[48px] !rounded-full !font-medium"
                       onClick={() => handleBuyNow(pkg)}
                     >
                       {t("Buy now!")}
@@ -714,7 +707,7 @@ export default function LinkPackage() {
                       type="primary"
                       block
                       className={clsx(
-                        "h-[48px] !rounded-full !text-[#2B456B] font-medium",
+                        "!h-[48px] !rounded-full !text-[#2B456B] !font-medium",
                         {
                           "!bg-[#FFFFFF] !cursor-default": isInCart(pkg),
                         }
@@ -1021,7 +1014,7 @@ export default function LinkPackage() {
                   $color="#3E4FEA"
                   type="primary"
                   block
-                  className=" mx-auto text-white! h-[48px] !rounded-full font-medium px-8"
+                  className=" !mx-auto text-white! !h-[48px] !rounded-full !font-medium !px-8"
                   onClick={() => handleBuyNow(selectedEnterprisePackage!)}
                 >
                   {t("Buy now!")}
@@ -1031,7 +1024,7 @@ export default function LinkPackage() {
                   type="primary"
                   block
                   className={clsx(
-                    "h-[48px] !rounded-full !text-[#2B456B] font-medium px-8 mx-auto",
+                    "!h-[48px] !rounded-full !text-[#2B456B] !font-medium !px-8 !mx-auto",
                     {
                       "!bg-[#FFFFFF] !cursor-default": isInCart(
                         enterprisePackages?.find(
@@ -1112,7 +1105,7 @@ export default function LinkPackage() {
               <Button
                 id="launch-chat"
                 $color="#E1FF00"
-                className="border-none !text-[#0C111D] font-bold text-sm h-[42px] !rounded-full w-[140px]"
+                className="border-none !text-[#0C111D] !font-bold !text-sm !h-[42px] !rounded-full !w-[140px]"
               >
                 {t("Chat now!")}
               </Button>
@@ -1278,7 +1271,7 @@ export default function LinkPackage() {
               <Button
                 $color="#E1FF00"
                 id="launch-chat"
-                className="border-none !text-[#2B456B] font-bold text-sm h-[48px] !rounded-full px-4 py-3"
+                className="border-none !text-[#2B456B] !font-bold !text-sm !h-[48px] !rounded-full !px-4 !py-3"
               >
                 {t("Chat now!")}
               </Button>
