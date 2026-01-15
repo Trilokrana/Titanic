@@ -1,30 +1,47 @@
 "use client";
 
-import React from "react";
-import { SearchOutlined } from "@ant-design/icons";
+import { SearchOutlined, CaretDownOutlined } from "@ant-design/icons";
 import Image from "next/image";
-import Button from "@/components/Customized/Button";
 import { ArrowRightIcon } from "@/components/Icons";
+import { Tooltip, Input, Dropdown } from "antd";
+import Button from "@/components/Customized/Button";
+import {
+  ArrowUpRightSvg,
+  InProgressIcon,
+  WarningIcon,
+  ErrorIcon,
+} from "./icons";
 
+//  Active booking
 const ACTIVE_BOOKING = {
   initial: "a",
   name: "dewik.de",
   orderId: "XYZ143G",
   date: "01.12.2023",
   tag: "In Bearbeitung",
-  progress: [1, 1, 1, 1, 0, 0, 0], // 1 = active/done, 0 = empty
+  progress: [1, 1, 1, 1, 0, 0, 0],
   steps: {
     last: "Customize Order",
     current: "Content Creations",
     next: "Inquiry with Publisher",
   },
+  // Tooltip text for each progress segment
+  progressTooltips: [
+    "Briefing",
+    "Requirements",
+    "Customize Order",
+    "Content Creations",
+    "Inquiry with Publisher",
+    "Publisher Confirmation",
+    "Delivery",
+  ] as const,
 };
 
+/*Other bookings shown below the active booking */
 const OTHER_BOOKINGS = [
   {
     name: "google.com",
     status: "Aktion erforderlich",
-    color: "orange",
     orderId: "XYZ143G",
     date: "01.12.2023",
     imageUrl:
@@ -33,7 +50,6 @@ const OTHER_BOOKINGS = [
   {
     name: "youtube.com",
     status: "Buchung abgelehnt!",
-    color: "red",
     orderId: "XYZ143G",
     date: "01.12.2023",
     imageUrl:
@@ -42,7 +58,6 @@ const OTHER_BOOKINGS = [
   {
     name: "youtube.com",
     status: "Buchung abgelehnt!",
-    color: "red",
     orderId: "XYZ143G",
     date: "01.12.2023",
     imageUrl:
@@ -50,6 +65,7 @@ const OTHER_BOOKINGS = [
   },
 ];
 
+/* Todo items shown in the right panel*/
 const TODO_LIST = [
   {
     initials: "WH",
@@ -57,9 +73,9 @@ const TODO_LIST = [
     code: "LBO-ECK272",
     label: "Personalization:",
     status: "Completed",
-    color: "text-green-600",
+    color: "text-[#079455]",
     time: "5min ago",
-    isRead: false, //  unread → blue dot
+    isRead: false,
   },
   {
     initials: "MI",
@@ -67,7 +83,7 @@ const TODO_LIST = [
     code: "LBO-BEW786",
     label: "Text awaiting approval:",
     status: "Action required",
-    color: "text-orange-500",
+    color: "text-[#ED7300]",
     time: "5min ago",
     isRead: false,
   },
@@ -77,9 +93,9 @@ const TODO_LIST = [
     code: "LBO-NBX647",
     label: "Content creation:",
     status: "In progress",
-    color: "text-blue-500",
+    color: "text-[#2563EB]",
     time: "3d ago",
-    isRead: true, // read → NO blue dot
+    isRead: true,
   },
   {
     initials: "MT",
@@ -87,269 +103,330 @@ const TODO_LIST = [
     code: "LBO-ECK272",
     label: "Delivery:",
     status: "Completed",
-    color: "text-green-600",
+    color: "text-[#079455]",
     time: "7w ago",
-    isRead: true, // read
+    isRead: true,
   },
 ];
 
-//Icons
-const WarningIcon = () => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    fill="none"
-    viewBox="0 0 24 24"
-    strokeWidth="1.5"
-    stroke="currentColor"
-    className="h-5 w-5"
-  >
-    <path
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z"
-    />
-  </svg>
-);
+/**
+ * Todos dropdown in the Todos header
+ */
+function TodosDropdown() {
+  const items = [
+    { key: "latest", label: <span className="text-[#2B456B]">Latest</span> },
+    { key: "popular", label: <span className="text-[#2B456B]">Popular</span> },
+    {
+      key: "trending",
+      label: <span className="text-[#2B456B]">Trending</span>,
+    },
+  ];
 
-const ErrorIcon = () => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    fill="none"
-    viewBox="0 0 24 24"
-    strokeWidth="1.5"
-    stroke="currentColor"
-    className="h-5 w-5"
-  >
-    <path
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      d="m9.75 9.75 4.5 4.5m0-4.5-4.5 4.5M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"
-    />
-  </svg>
-);
+  return (
+    <Dropdown menu={{ items }} trigger={["click"]} placement="bottomRight">
+      <Button
+        type="default"
+        className="!rounded-full !bg-[#F5F8FA] !px-3 !py-[5px] !h-auto !text-[16px] !leading-6 !font-medium !text-[#2B456B] flex items-center gap-2"
+      >
+        <CaretDownOutlined /> Show all
+      </Button>
+    </Dropdown>
+  );
+}
 
-const InProgressIcon = () => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    fill="none"
-    viewBox="0 0 24 24"
-    strokeWidth="1.5"
-    stroke="currentColor"
-    className="h-5 w-5"
-  >
-    <path
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10"
-    />
-  </svg>
-);
+
+type StepLabel = "Last step" | "Current step" | "Next step";
 
 const DashboardOverview = () => {
+  /**
+   * Step tiles shown under the progress bar
+   */
+  const stepItems: Array<{ label: StepLabel; value: string }> = [
+    { label: "Last step", value: ACTIVE_BOOKING.steps.last },
+    { label: "Current step", value: ACTIVE_BOOKING.steps.current },
+    { label: "Next step", value: ACTIVE_BOOKING.steps.next },
+  ];
+
+  /**
+   * Tooltip labels for each progress segment
+   */
+  const progressTooltips = ACTIVE_BOOKING.progressTooltips as readonly [
+    "Briefing",
+    "Requirements",
+    "Customize Order",
+    "Content Creations",
+    "Inquiry with Publisher",
+    "Publisher Confirmation",
+    "Delivery",
+  ];
+
   return (
     <div className="mt-12 grid grid-cols-3 gap-8">
-      {/* BOOKINGS  */}
-      <div className="col-span-2 rounded-3xl bg-white p-6">
-        {/* Header */}
+      {/* LEFT BOOKINGS SECTION */}
+      <div className="col-span-2 rounded-[20px] bg-white p-8">
+        {/* BOOKINGS HEADER */}
         <div className="flex items-center justify-between">
-          <div className="font-medium text-[24px] leading-[100%]">
+          <div className="font-medium text-[24px] leading-[100%] text-[#2B456B]">
             Buchungen
           </div>
 
           <div className="flex items-center gap-3">
-            {/* Search bar */}
-            <div className="flex items-center gap-2 rounded-full bg-[#F5F8FA] px-4 py-2 text-sm text-[#5A6B85]">
-              <SearchOutlined className="text-[#5A6B85]" />
-              <input
-                placeholder="Search order/project"
-                className="w-44 bg-transparent text-sm outline-none placeholder:text-[#5A6B85]"
-              />
-            </div>
+            {/* SEARCH INPUT */}
+            <Input
+              prefix={
+                <SearchOutlined
+                  style={{
+                    width: 18,
+                    height: 18,
+                    fontSize: 18,
+                    color: "#475467",
+                  }}
+                />
+              }
+              placeholder="Search order/project"
+              className="!w-[214px] !h-[42px] !rounded-[1000px] !bg-[#F5F8FA] !border-0"
+              styles={{
+                input: {
+                  fontFamily: "Euclid Circular B, sans-serif",
+                  fontWeight: 500,
+                  fontSize: 16,
+                  lineHeight: "20px",
+                  letterSpacing: "0%",
+                  background: "transparent",
+                  color: "#2B456B",
+                },
+              }}
+            />
 
-            {/* Button */}
+            {/* HEADER ACTION BUTTON */}
             <Button
-              type="primary"
+              type="default"
               shape="circle"
-              size="small"
-              $color="#F5F8FA"
+              className="!w-[42px] !h-[42px] !bg-[#F5F8FA] !border-0 flex items-center justify-center"
               icon={<ArrowRightIcon className="w-5 stroke-[#2B456B]!" />}
             />
           </div>
         </div>
 
-        {/* Active booking */}
-        <div className="mt-6 rounded-2xl bg-[#F5F8FA] p-5">
+        {/* ACTIVE BOOKING CARD */}
+        <div className="mt-6 rounded-[16px] bg-[#F5F8FA] p-6">
           <div className="flex items-center justify-between">
+            {/* ACTIVE BOOKING LEFT SIDE */}
             <div className="flex items-center gap-4">
-              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-orange-100 text-orange-600 font-bold uppercase">
+              {/* ACTIVE BOOKING INITIAL */}
+              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#FFFAEB] text-[#ED7300] font-bold uppercase">
                 {ACTIVE_BOOKING.initial}
               </div>
 
               <div>
-                <div className="font-medium text-[#2B456B]">
+                {/* ACTIVE BOOKING DOMAIN */}
+                <div className="font-medium text-[16px] leading-6 text-[#2B456B]">
                   {ACTIVE_BOOKING.name}
                 </div>
-                <div className="text-sm text-[#2B456B]">
-                  Order #{ACTIVE_BOOKING.orderId} | Order date{" "}
+
+                {/* ACTIVE BOOKING ORDER META */}
+                <div className="text-[14px] leading-6 text-[#475467]">
+                  Order #{ACTIVE_BOOKING.orderId} · Order date{" "}
                   {ACTIVE_BOOKING.date}
                 </div>
               </div>
             </div>
 
+            {/* ACTIVE BOOKING RIGHT SIDE */}
             <div className="flex items-center gap-2">
-              {/* Action Button */}
+              {/* OPEN BOOKING BUTTON */}
               <Button
-                type="primary"
+                type="default"
                 shape="circle"
-                $color="#FFFFFF"
-                className="h-[28px] w-[28px] min-h-[28px] min-w-[28px] flex items-center justify-center"
+                className="!h-[34px] !w-[34px] !min-h-[34px] !min-w-[34px] !bg-white !border-0 flex items-center justify-center"
                 icon={<ArrowRightIcon className="w-4 stroke-[#2B456B]!" />}
               />
 
-              {/* In Progress Badge */}
-              <div className="flex items-center gap-2 rounded-full bg-[#D7F2FF] px-3 py-1 text-xs font-medium text-[#2563EB]">
+              {/* ACTIVE BOOKING STATUS TAG */}
+              <div className="flex items-center gap-2 rounded-full bg-[#D7F2FF] px-3 py-[5px] text-[14px] leading-6 font-medium text-[#198CFF]">
                 <InProgressIcon />
                 <span>{ACTIVE_BOOKING.tag}</span>
               </div>
             </div>
           </div>
 
-          {/* Progress */}
+          {/* PROGRESS BAR */}
           <div className="mt-6">
             <div className="flex gap-2">
-              {ACTIVE_BOOKING.progress.map((step, idx) => (
-                <div
-                  key={idx}
-                  className={`h-2 w-1/4 rounded-full ${
-                    step ? "bg-indigo-600" : "bg-gray-200"
-                  }`}
-                />
-              ))}
+              {ACTIVE_BOOKING.progress.map((step, idx) => {
+                const tooltipLabel = progressTooltips[idx] ?? `Step ${idx + 1}`;
+
+                return (
+                  <Tooltip
+                    key={idx}
+                    title={tooltipLabel}
+                    placement="top"
+                    color="#2B456B"
+                    styles={{
+                      body: {
+                        fontFamily: "Euclid Circular A, sans-serif",
+                        fontWeight: 300,
+                        fontSize: 12,
+                        lineHeight: "18px",
+                        letterSpacing: "0%",
+                        color: "#FFFFFF",
+                        backgroundColor: "#2B456B",
+                        padding: "6px 8px",
+                        borderRadius: 8,
+                        width: "max-content",
+                        maxWidth: 220,
+                        whiteSpace: "normal",
+                        wordBreak: "break-word",
+                        textAlign: "center",
+                        boxShadow:
+                          "0px 4px 6px -2px #10182808, 0px 12px 16px -4px #10182814",
+                      },
+                    }}
+                  >
+                    <div
+                      className={`h-2 w-1/4 rounded-full cursor-pointer ${
+                        step ? "bg-[#3E4FEA]" : "bg-[#EAECF0]"
+                      }`}
+                      style={{
+                        boxShadow: step ? "0px 0px 4px 0px #3E4FEA" : "none",
+                      }}
+                    />
+                  </Tooltip>
+                );
+              })}
             </div>
 
-            <div className="mt-4 grid grid-cols-3 text-sm text-gray-500">
-              <div>
-                <div className="text-xs">Last step</div>
-                <div className="font-medium text-gray-700">
-                  {ACTIVE_BOOKING.steps.last}
+            {/* STEP TILES */}
+            <div className="mt-6 grid grid-cols-3 gap-6">
+              {stepItems.map((s) => (
+                <div key={s.label}>
+                  {/* STEP LABEL */}
+                  <div className="inline-flex text-[14px] leading-6 text-[#ABABAB]">
+                    {s.label}
+                  </div>
+
+                  {/* STEP VALUE */}
+                  <div className="text-[14px] leading-6 font-medium text-[#2B456B]">
+                    {s.value}
+                  </div>
                 </div>
-              </div>
-              <div>
-                <div className="text-xs">Current step</div>
-                <div className="font-medium text-gray-700">
-                  {ACTIVE_BOOKING.steps.current}
-                </div>
-              </div>
-              <div>
-                <div className="text-xs">Next step</div>
-                <div className="font-medium text-gray-700">
-                  {ACTIVE_BOOKING.steps.next}
-                </div>
-              </div>
+              ))}
             </div>
           </div>
         </div>
 
-        {/* Other bookings */}
+        {/* OTHER BOOKINGS LIST */}
         <div className="mt-6 space-y-4">
-          {OTHER_BOOKINGS.map((item, i) => (
-            <div key={i} className="flex items-center justify-between p-4">
-              {/* Left:  avatar  + text */}
-              <div className="flex items-center gap-4">
-                <div className="relative h-10 w-10 shrink-0">
-                  {item.imageUrl ? (
-                    <Image
-                      src={item.imageUrl}
-                      alt={item.name}
-                      fill
-                      className="rounded-full object-cover"
-                    />
-                  ) : (
-                    <div className="flex h-full w-full items-center justify-center rounded-full bg-gray-100 font-semibold text-gray-600">
-                      {item.name[0].toUpperCase()}
-                    </div>
-                  )}
-                </div>
+          {OTHER_BOOKINGS.map((item, i) => {
+            const isWarn = item.status === "Aktion erforderlich";
 
-                <div className="flex flex-col">
-                  <div className="text-[14px] font-medium leading-[24px] text-[#2B456B]">
-                    {item.name}
-                  </div>
-
-                  <div className="text-[14px] font-normal leading-[120%] text-[#2B456B]">
-                    Order #{item.orderId} | Date {item.date}
-                  </div>
-                </div>
-              </div>
-
-              {/* Right: status */}
+            return (
               <div
-                className="flex items-center gap-1.5 rounded-full px-3 py-1 text-medium font-medium"
-                style={{
-                  backgroundColor:
-                    item.status === "Aktion erforderlich"
-                      ? "#FFFAEB"
-                      : "#FEF3F2",
-                  color:
-                    item.status === "Aktion erforderlich"
-                      ? "#ED7300"
-                      : "#B42318",
-                }}
+                key={i}
+                className="flex items-center justify-between rounded-[12px] px-2 py-4 transition hover:bg-[#FAFBFC]"
               >
-                {item.status === "Aktion erforderlich" ? (
-                  <WarningIcon />
-                ) : (
-                  <ErrorIcon />
-                )}
+                {/* OTHER BOOKING */}
+                <div className="flex items-center gap-4">
+                  <div className="relative h-10 w-10 shrink-0">
+                    {item.imageUrl ? (
+                      <Image
+                        src={item.imageUrl}
+                        alt={item.name}
+                        fill
+                        className="rounded-full object-cover"
+                      />
+                    ) : (
+                      <div className="flex h-full w-full items-center justify-center rounded-full bg-[#F5F8FA] font-semibold text-[#2B456B]">
+                        {item.name[0].toUpperCase()}
+                      </div>
+                    )}
+                  </div>
 
-                <span>{item.status}</span>
+                  <div className="flex flex-col">
+                    {/* OTHER BOOKING DOMAIN */}
+                    <div className="text-[14px] font-medium leading-6 text-[#2B456B]">
+                      {item.name}
+                    </div>
+
+                    {/* OTHER BOOKING ORDER META */}
+                    <div className="text-[14px] leading-6 text-[#475467]">
+                      Order #{item.orderId} · Date {item.date}
+                    </div>
+                  </div>
+                </div>
+
+                {/* OTHER BOOKING STATUS CHIP */}
+                <div
+                  className="flex items-center gap-2 rounded-full px-3 py-[5px] text-[14px] leading-6 font-medium"
+                  style={{
+                    backgroundColor: isWarn ? "#FFFAEB" : "#FEF3F2",
+                    color: isWarn ? "#ED7300" : "#B42318",
+                  }}
+                >
+                  {isWarn ? <WarningIcon /> : <ErrorIcon />}
+                  <span>{item.status}</span>
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
 
-      {/* TODOS */}
-      <div className="col-span-1 rounded-3xl bg-white p-6">
-        {/* Header */}
+      {/* RIGHT TODOS SECTION */}
+      <div className="col-span-1 rounded-[20px] bg-white p-8">
+        {/* TODOS HEADER */}
         <div className="flex items-center justify-between">
-          <div className="text-xl font-semibold text-[#1F3A5F]">Todos</div>
-
-          <button className="flex items-center gap-2 rounded-full bg-gray-100 px-4 py-2 text-sm font-medium text-[#1F3A5F]">
-            ▾ Show
-          </button>
+          <div className="font-medium text-[24px] leading-[100%] text-[#2B456B]">
+            Todos
+          </div>
+          <TodosDropdown />
         </div>
 
-        {/* List */}
-        <div className="mt-6 divide-y">
+        {/* TODOS LIST */}
+        <div className="mt-6 divide-y divide-[#EAECF0]">
           {TODO_LIST.map((todo, i) => (
-            <div key={i} className="py-5">
-              <div className="flex items-start justify-between">
+            <div key={i} className="py-6">
+              <div className="flex items-start justify-between gap-4">
                 <div className="flex gap-4">
+                  {/* TODO AVATAR */}
                   <div className="relative">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gray-100 text-sm font-semibold text-[#1F3A5F]">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#F5F8FA] text-[14px] leading-6 font-semibold text-[#2B456B]">
                       {todo.initials}
                     </div>
+
+                    {/* TODO UNREAD INDICATOR */}
                     {!todo.isRead && (
-                      <span className="absolute bottom-0 right-0 h-3 w-3 rounded-full bg-blue-600 ring-2 ring-white" />
+                      <span className="absolute bottom-2 left-0 h-3 w-3 rounded-full bg-[#3E4FEA] ring-2 ring-white" />
                     )}
                   </div>
 
                   <div>
-                    <div className="font-semibold text-[#1F3A5F]">
+                    {/* TODO TITLE */}
+                    <div className="text-[16px] font-semibold leading-6 text-[#2B456B]">
                       {todo.name}
                     </div>
-                    <div className="text-sm text-gray-500">{todo.code}</div>
+
+                    {/* TODO CODE */}
+                    <div className="text-[14px] leading-6 text-[#475467]">
+                      {todo.code}
+                    </div>
                   </div>
                 </div>
 
-                <span className="text-sm text-gray-400">{todo.time}</span>
+                {/* TODO TIME */}
+                <span className="h-4 leading-4 text-[16px] text-[#667085]">
+                  {todo.time}
+                </span>
               </div>
-              <div className="mt-3 text-sm text-[#1F3A5F]">
-                {todo.label}
-                <span className={`font-medium ${todo.color}`}>
-                  {" "}
-                  {todo.status} ↗
+
+              {/* TODO STATUS LINE */}
+              <div className="mt-3 text-[14px] leading-6 text-[#2B456B]">
+                {todo.label}{" "}
+                <span
+                  className={`inline-flex items-center gap-1 font-medium ${todo.color}`}
+                >
+                  {todo.status}
+                  <ArrowUpRightSvg />
                 </span>
               </div>
             </div>
