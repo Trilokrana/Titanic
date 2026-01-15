@@ -2254,7 +2254,8 @@
     "Inquiry with Publisher": "Inquiry with Publisher",
     "Publisher: no response": "Publisher: no response",
     "Publication": "Publication",
-    "Quality control": "Quality control"
+    "Quality control": "Quality control",
+    "Brand Mentions": "Brand Mentions"
   },
   "settings": {
     "Personal information": "Personal information",
@@ -2814,7 +2815,10 @@
     "Sync from Linkfinder": "Sync from Linkfinder"
   },
   "Orders": {
+    "Your opinion is important to us and helps us to continuously improve our service": "Your opinion is important to us and helps us to continuously improve our service.",
+    "How satisfied are you with the order?": "How satisfied are you with the order?",
     "please customize your order now": "To fulfill your order we need more informations, please <link>customize your order now</link>!",
+    "Let us know how satisfied you were with your order here": "Let us know how satisfied you were with your order here.",
     "Orders": "Orders",
     "ACTIVE": "ACTIVE",
     "of": "of",
@@ -4827,6 +4831,7 @@
     "Linkziel": "Linkziel"
   },
   "CustomizeCommunityMentionsOrder": {
+    "What should be highlighted about your brand" : "What should be highlighted about your brand?",
     "Customize Order": "Customize Order",
     "Brand name": "Brand name",
     "Target link": "Target link",
@@ -4993,6 +4998,9 @@
     "Brand Mentions": "Brand Mentions",
     "Schedule your Links": "Schedule your Links",
     "How it works": "How it works",
-    "Scalable packages": "Scalable packages"
+    "Scalable packages": "Scalable packages",
+    "AI_INFLUENCE_TOOLTIP": "Contextual brand mentions help Google and AI systems understand what your brand represents and which topics it is associated with. This strengthens authority and increases visibility in search results and AI-generated answers.",
+    "CHECKLIST_TOPIC_RELEVANT_TOOLTIP": "Your brand is placed within editorial articles or listicles that are closely related to your business. For example, features like “The Best Link Building Companies 2025” or “Top SEO Tools for E-Commerce”. This ensures real topical relevance, not random placements.",
+    "CHECKLIST_CONTEXTUAL_MENTION_TOOLTIP": "Your brand is mentioned directly within the article body and explained in context, rather than being dropped as a standalone link. This makes the placement feel natural, trustworthy, and significantly more effective for SEO."
   }
 }
