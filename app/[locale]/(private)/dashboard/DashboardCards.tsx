@@ -2,8 +2,9 @@
 
 import React from "react";
 import Image from "next/image";
-import { CheckCircleOutlined } from "@ant-design/icons";
+import Button from "@/components/Customized/Button";
 import { DashboardCheckIcon } from "./icons";
+import { ArrowUpRightSvg } from "./icons";
 
 const Meetingbuchen = () => {
   alert("Meetingbuchen");
@@ -13,137 +14,176 @@ const Mehrerfahren = () => {
   alert("Mehrerfahren");
 };
 
-const DashboardCards = () => {
+
+export default function DashboardCards() {
   return (
     <div className="grid grid-cols-2 gap-8 mt-8">
-      {/* LEFT CARD  */}
-      <div className="relative overflow-hidden rounded-3xl bg-white border shadow-sm min-h-[320px]">
-        {/* IMAGE BACKGROUND */}
-        <div className="absolute inset-0 z-0">
+      {/* LEFT CARD */}
+      <div className="relative overflow-hidden rounded-[20px] bg-white p-8 min-h-[320px]">
+        {/* IMAGE LAYER */}
+        <div className="absolute inset-y-0 right-0 w-1/2 z-0 overflow-hidden">
           <Image
             src="/assets/png/dashboard-card1.png"
             alt="Brands"
             fill
             priority
             className="object-cover scale-110"
+            style={{
+              objectPosition: "left center",
+            }}
           />
-          {/* LEFT FADE */}
-          <div className="absolute inset-0 bg-gradient-to-r from-white via-white/90 to-transparent" />
+
+          {/* LEFT fade */}
+          <div
+            className="absolute inset-0"
+            style={{
+              background: `
+          linear-gradient(
+            to right,
+            #ffffff 0%,
+            rgba(255,255,255,0.95) 18%,
+            rgba(255,255,255,0.6) 32%,
+            transparent 48%
+          )
+        `,
+            }}
+          />
         </div>
 
         {/* CONTENT */}
-        <div className="relative z-10 p-8">
+        <div className="relative z-10">
           <div className="font-medium text-[24px] leading-[100%] text-[#2B456B]">
             Branchenbucheinträge
           </div>
 
-          <div className="mt-3 text-base text-[#2B456B] max-w-lg">
+          <div className="mt-6 text-[16px] leading-[23.95px] text-[#2B456B] max-w-lg">
             um dein Vertrauen bei Kunden und
             <br />
             Suchmaschinen zu steigern
           </div>
 
           <ul className="mt-6 space-y-4">
-            <li className="flex items-center gap-3 text-base text-[#2B456B]">
+            <li className="flex items-center gap-3 text-[16px] leading-[22.05px] text-[#2B456B]">
               <DashboardCheckIcon />
               Einträge in Branchenverzeichnissen
             </li>
-            <li className="flex items-center gap-3 text-base text-[#2B456B]">
-              <CheckCircleOutlined className="h-5 w-5 text-gray-500" />
+            <li className="flex items-center gap-3 text-[16px] leading-[22.05px] text-[#2B456B]">
+              <DashboardCheckIcon />
               Natürliches Profil durch nofollow Links
             </li>
-            <li className="flex items-center gap-3 text-base text-[#2B456B]">
-              <CheckCircleOutlined className="h-5 w-5 text-gray-500" />
+            <li className="flex items-center gap-3 text-[16px] leading-[22.05px] text-[#2B456B]">
+              <DashboardCheckIcon />
               Ausschließlich seriöse und aktive Portale
             </li>
           </ul>
 
-          <button
+          <Button
+            type="primary"
             onClick={Mehrerfahren}
-            className="mt-8 inline-flex items-center gap-2 rounded-full bg-indigo-600 px-6 py-2.5 text-sm font-medium text-white hover:bg-indigo-700"
+            className="mt-8 rounded-[42px]! h-12! px-6!
+        font-medium text-[16px]! flex items-center gap-2"
           >
-            Mehr erfahren
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 20 20"
-              fill="currentColor"
-              className="size-5"
-            >
-              <path
-                fillRule="evenodd"
-                d="M5.22 14.78a.75.75 0 0 0 1.06 0l7.22-7.22v5.69a.75.75 0 0 0 1.5 0v-7.5a.75.75 0 0 0-.75-.75h-7.5a.75.75 0 0 0 0 1.5h5.69l-7.22 7.22a.75.75 0 0 0 0 1.06Z"
-                clipRule="evenodd"
-              />
-            </svg>
-          </button>
+            Mehr erfahren <ArrowUpRightSvg />
+          </Button>
         </div>
       </div>
 
       {/* RIGHT CARD */}
-      <div className="relative overflow-hidden rounded-3xl bg-indigo-50 border border-indigo-100 shadow-sm min-h-[320px]">
-        {/* IMAGE */}
-        <div className="pointer-events-none absolute right-0 top-0 h-full w-[55%]">
-          <Image
-            src="/assets/png/dashboard-card2.png"
-            alt="Support illustration"
-            fill
-            className="object-contain"
-            priority
+      <div
+        className="relative overflow-hidden rounded-[20px] p-8 min-h-[320px]"
+        style={{
+          background: `
+      linear-gradient(
+        to right,
+        rgba(62, 79, 234, 0.18) 0%,
+        rgba(62, 79, 234, 0.24) 50%,
+        rgba(62, 79, 234, 0.32) 100%
+      )
+    `,
+        }}
+      >
+        {/* FULL-CARD overlay layer */}
+        <div className="pointer-events-none absolute inset-0">
+          {/* Image */}
+          <div className="absolute right-0 top-0 h-full w-[55%]">
+            <Image
+              src="/assets/png/dashboard-card2.png"
+              alt="Support illustration"
+              fill
+              className="object-contain"
+              priority
+            />
+          </div>
+
+          {/* Blue glow */}
+          <div
+            className="absolute inset-0"
+            style={{
+              background: `
+        radial-gradient(
+          circle at 75% 50%,
+          rgba(62, 79, 234, 0.45) 0%,
+          rgba(62, 79, 234, 0.28) 30%,
+          rgba(62, 79, 234, 0.14) 55%,
+          transparent 72%
+        )
+      `,
+            }}
           />
 
-          {/* Left fade overlay */}
-          <div className="absolute inset-0 bg-gradient-to-r from-indigo-50 via-indigo-50/80 to-transparent" />
+          {/* white fade */}
+          <div
+            className="absolute inset-0"
+            style={{
+              background: `
+        linear-gradient(
+          to right,
+          rgba(255,255,255,0.92) 0%,
+          rgba(255,255,255,0.65) 28%,
+          rgba(255,255,255,0.25) 45%,
+          transparent 60%
+        )
+      `,
+            }}
+          />
         </div>
 
-        {/* CONTENT */}
-        <div className="relative z-10 p-8">
+        <div className="relative z-10">
           <div className="font-medium text-[24px] leading-[100%] text-[#3E4FEA]">
             Wir unterstützen dich gerne
           </div>
 
-          <div className="mt-3 text-base text-[#2B456B] max-w-lg">
+          <div className="mt-6 text-[16px] leading-[23.95px] text-[#2B456B] max-w-lg">
             um dein Vertrauen bei Kunden und
             <br />
             Suchmaschinen zu steigern
           </div>
 
           <ul className="mt-6 space-y-4">
-            <li className="flex items-center gap-3 text-base text-[#2B456B]">
-              <CheckCircleOutlined className="h-5 w-5 text-gray-500" />
+            <li className="flex items-center gap-3 font-['Euclid Circular B'] font-normal text-[16px] leading-[22.05px] tracking-[0] text-[#2B456B]">
+              <DashboardCheckIcon />
               Entdecke neue Funktionen
             </li>
-            <li className="flex items-center gap-3 text-base text-[#2B456B]">
-              <CheckCircleOutlined className="h-5 w-5 text-gray-500" />
+            <li className="flex items-center gap-3 font-['Euclid Circular B'] font-normal text-[16px] leading-[22.05px] tracking-[0] text-[#2B456B]">
+              <DashboardCheckIcon />
               Stelle deine Fragen direkt im Call
             </li>
-            <li className="flex items-center gap-3 text-base text-[#2B456B]">
-              <CheckCircleOutlined className="h-5 w-5 text-gray-500" />
+            <li className="flex items-center gap-3 font-['Euclid Circular B'] font-normal text-[16px] leading-[22.05px] tracking-[0] text-[#2B456B]">
+              <DashboardCheckIcon />
               Unser Team ist für dich da
             </li>
           </ul>
 
-          <button
+          {/*  Button */}
+          <Button
+            type="primary"
             onClick={Meetingbuchen}
-            className="mt-8 inline-flex items-center gap-2 rounded-full bg-indigo-600 px-6 py-2.5 text-sm font-medium text-white hover:bg-indigo-700"
+            className="mt-8 rounded-[42px]! h-12! px-6! font-['Euclid Circular B'] font-medium text-[16px]! leading-[23.95px] tracking-[0] flex items-center gap-2"
           >
-            Meeting buchen
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 20 20"
-              fill="currentColor"
-              className="size-5"
-            >
-              <path
-                fillRule="evenodd"
-                d="M5.22 14.78a.75.75 0 0 0 1.06 0l7.22-7.22v5.69a.75.75 0 0 0 1.5 0v-7.5a.75.75 0 0 0-.75-.75h-7.5a.75.75 0 0 0 0 1.5h5.69l-7.22 7.22a.75.75 0 0 0 0 1.06Z"
-                clipRule="evenodd"
-              />
-            </svg>
-          </button>
+            Meeting buchen <ArrowUpRightSvg />
+          </Button>
         </div>
       </div>
     </div>
   );
-};
-
-export default DashboardCards;
+}
