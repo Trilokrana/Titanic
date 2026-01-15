@@ -126,15 +126,14 @@ function ShowAllDropdown() {
 
 // Fixed card sizing
 const CARD_CLASS =
-  "w-[438.666px] h-[669px] " +
+  "h-[669px] " +
   "rounded-[20px] bg-white opacity-100 " +
   "px-[24px] py-[32px] " +
-  "shadow-[0px_8px_24px_rgba(16,24,40,0.08)] " +
   "flex flex-col overflow-hidden";
 
 export default function DashboardLearningNews() {
   return (
-    <div className="mt-12 grid grid-cols-3 gap-4 items-start">
+    <div className="mt-12 grid grid-cols-3 gap-8 items-start">
       {/* LEARNING */}
       <div className={CARD_CLASS}>
         <div className="flex items-center justify-between">
@@ -145,9 +144,9 @@ export default function DashboardLearningNews() {
         <div className="mt-4">
           <div className="space-y-6">
             {LEARNING_LIST.map((item) => (
-              <div key={item.id} className="w-[390px]">
+              <div key={item.id} className="w-full">
                 {/* Thumbnail */}
-                <div className="relative w-[390px] h-[198px] overflow-hidden rounded-[18px] cursor-pointer">
+                <div className="relative w-full h-[198px] overflow-hidden rounded-[18px] cursor-pointer">
                   <Image
                     src={item.image}
                     alt="Learning"
@@ -185,7 +184,7 @@ export default function DashboardLearningNews() {
                 </div>
 
                 {/* Content area  */}
-                <div className="mt-2 w-[390px] h-[64px] flex flex-col gap-2">
+                <div className="mt-2 w-full h-[64px] flex flex-col gap-2">
                   {/* Title row */}
                   <div className="flex items-start gap-2">
                     <div className="relative h-9 w-9 shrink-0">
@@ -321,7 +320,7 @@ export default function DashboardLearningNews() {
             {QUICK_ACTIONS.map((item) => (
               <div
                 key={item.id}
-                className="flex items-center justify-between h-[104px] rounded-[12px] transition hover:bg-[#FAFBFC] cursor-pointer mt-2"
+                className="flex items-center justify-between h-[104px] transition cursor-pointer mt-2"
               >
                 <div className="flex items-center gap-4">
                   <div className="relative h-10 w-10 shrink-0 rounded-full bg-[#F5F8FA] p-2">
