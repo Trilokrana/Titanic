@@ -601,7 +601,7 @@ const AiResultTableViewAdminNew = ({
             <Tooltip title={t("explicit keywords")}>
               <Button
                 className={clsx(
-                  "h-[40px] hover:!border-[#3D50EA] dark:hover:!border-[#e1ff00] hover:!text-[#3D50EA] dark:hover:!text-[#e1ff00]",
+                  "h-[40px]! hover:!border-[#3D50EA] dark:hover:!border-[#e1ff00] hover:!text-[#3D50EA] dark:hover:!text-[#e1ff00]",
                   {
                     "border-[#3D50EA] dark:border-[#e1ff00] text-[#3D50EA] dark:text-[#e1ff00]":
                       showExplicitOnly,
@@ -620,7 +620,7 @@ const AiResultTableViewAdminNew = ({
           <div className="flex gap-2">
             <Button
               className={clsx(
-                "group border h-[40px] w-[100px] text-14 dark:hover:!border-[#e1ff00] dark:hover:!text-[#e1ff00]",
+                "group border h-[40px]! w-[100px] text-14 dark:hover:!border-[#e1ff00] dark:hover:!text-[#e1ff00]",
                 { "opacity-60": !productsCount }
               )}
               onClick={handleExport}

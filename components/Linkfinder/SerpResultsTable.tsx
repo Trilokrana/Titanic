@@ -97,7 +97,7 @@ const SerpResultsTable = ({
                     <Link
                       href={r.URL}
                       target="_blank"
-                      className="dark:text-white text-gray-700 hover:underline"
+                      className="dark:text-white! text-gray-700! hover:underline!"
                     >
                       {extractDomain(r.URL)}
                     </Link>
