@@ -519,7 +519,7 @@ export default function OrderDetailsPage() {
                             id="REVIEW"
                             name="REVIEW"
                             placeholder={t(
-                              "Let us know how satisfied you were with your order here."
+                              "Let us know how satisfied you were with your order here"
                             )}
                             className="min-h-11 px-4 w-full rounded-lg border border-secondary text-[15px] text-gray-500 focus:border-gray-500 shadow-[0_1px_1px_0px_rgba(16,24,40,0.1)]"
                           />
@@ -550,7 +550,7 @@ export default function OrderDetailsPage() {
 
                       <p className="text-[#DC6803] font-semibold">
                         {t(
-                          "Your opinion is important to us and helps us to continuously improve our service."
+                          "Your opinion is important to us and helps us to continuously improve our service"
                         )}
                       </p>
                     </Form>
