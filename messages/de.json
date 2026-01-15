@@ -2819,6 +2819,9 @@
     "Upload link profile!": "Linkprofil hochladen!"
   },
   "Orders": {
+    "Your opinion is important to us and helps us to continuously improve our service": "Ihre Meinung ist uns wichtig und hilft uns, unseren Service kontinuierlich zu verbessern",
+    "How satisfied are you with the order?": "Wie zufrieden sind Sie mit der Bestellung?",
+    "Let us know how satisfied you were with your order here": "Lassen Sie uns hier wissen, wie zufrieden Sie mit Ihrer Bestellung waren.",
     "Orders": "Bestellungen",
     "ACTIVE": "AKTIV",
     "CANCELED": "STORNIERT",
@@ -4840,6 +4843,7 @@
     "Company Details": "Unternehmensdetails"
   },
   "CustomizeCommunityMentionsOrder": {
+    "What should be highlighted about your brand": "Was sollte an Ihrer Marke hervorgehoben werden?",
     "Customize Order": "Buchung personalisieren",
     "Brand name": "Markenname",
     "Target link": "Ziel-Link",
