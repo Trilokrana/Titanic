@@ -2815,7 +2815,10 @@
     "Sync from Linkfinder": "Sync from Linkfinder"
   },
   "Orders": {
+    "Your opinion is important to us and helps us to continuously improve our service": "Your opinion is important to us and helps us to continuously improve our service.",
+    "How satisfied are you with the order?": "How satisfied are you with the order?",
     "please customize your order now": "To fulfill your order we need more informations, please <link>customize your order now</link>!",
+    "Let us know how satisfied you were with your order here": "Let us know how satisfied you were with your order here.",
     "Orders": "Orders",
     "ACTIVE": "ACTIVE",
     "of": "of",
@@ -4828,6 +4831,7 @@
     "Linkziel": "Linkziel"
   },
   "CustomizeCommunityMentionsOrder": {
+    "What should be highlighted about your brand" : "What should be highlighted about your brand?",
     "Customize Order": "Customize Order",
     "Brand name": "Brand name",
     "Target link": "Target link",
