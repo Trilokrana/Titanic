@@ -3,8 +3,7 @@
 import React from "react";
 import Image from "next/image";
 import Button from "@/components/Customized/Button";
-import { DashboardCheckIcon } from "./icons";
-import { ArrowUpRightSvg } from "./icons";
+import { DashboardCheckIcon, ArrowUpRightSvg } from "./icons";
 
 const Meetingbuchen = () => {
   alert("Meetingbuchen");
