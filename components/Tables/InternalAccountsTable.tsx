@@ -4,11 +4,8 @@ import { getPermissionTree } from "@/utils/functions";
 import { SafetyCertificateTwoTone } from "@ant-design/icons";
 import { Popover, Tooltip, Tree } from "antd";
 import moment from "moment";
-import {
-  Table
-} from "@/components/Customized/Table";
+import { Table } from "@/components/Customized/Table";
 import { Cog6ToothIcon } from "@heroicons/react/24/outline";
-
 
 const TransactionColumns = [
   {
@@ -66,13 +63,14 @@ export default function InternalAccountsTable({
   const tableColumns = TransactionColumns.map((col) => {
     const column: any = {
       title: (
-        <button className="h-[44px] flex items-center text-[12px!important] font-[500!important]">
+        <button className="flex items-center text-[12px!important] font-[500!important]">
           {col.name}
         </button>
       ),
       key: col.key,
       onHeaderCell: () => ({
-        className: "bg-transparent normal-case h-[44px!important] text-[12px!important] font-[500!important]",
+        className:
+          "bg-transparent normal-case h-[44px!important] text-[12px!important] font-[500!important]",
         style: { fontSize: 14 },
       }),
     };
@@ -84,11 +82,7 @@ export default function InternalAccountsTable({
           return <span>#{item.ID}</span>;
 
         case "Date":
-          return (
-            <span>
-              {moment(item.CREATED_AT).format("DD.MM.YYYY")}
-            </span>
-          );
+          return <span>{moment(item.CREATED_AT).format("DD.MM.YYYY")}</span>;
 
         case "Email":
           return <span>{item.EMAIL}</span>;
@@ -98,9 +92,7 @@ export default function InternalAccountsTable({
 
         case "Level":
           return (
-            <span>
-              {item.TYPE ? item.TYPE.split("_").join(" ") : "-"}
-            </span>
+            <span>{item.TYPE ? item.TYPE.split("_").join(" ") : "-"}</span>
           );
 
         case "Status":

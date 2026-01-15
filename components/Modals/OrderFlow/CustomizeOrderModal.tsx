@@ -837,12 +837,14 @@ export default function CustomizeOrderModal({
                       )}
                     >
                       <div
+                        className="flex-1 w-full h-full flex items-center"
                         onClick={(e) => {
                           e.stopPropagation();
                           setChooseDueOn(true);
                         }}
                       >
                         <Datepicker
+                          popoverDirection="down"
                           useRange={false}
                           value={value || defaultValue}
                           asSingle
@@ -858,12 +860,12 @@ export default function CustomizeOrderModal({
                           }}
                           placeholder={t("schedulePublication")}
                           inputClassName={cn(
-                            "border-transparent focus:border-transparent focus:ring-0 flex-1 border-0 p-0 w-[180px] text-14 focus:outline-none outline-none border-none",
+                            "border-transparent focus:border-transparent focus:ring-0 flex-1 border-0 p-0 w-full text-14 focus:outline-none outline-none border-none text-left h-full cursor-pointer text-gray-700 font-medium placeholder:text-[#667085] bg-transparent",
                             {
                               "opacity-60": !chooseDueOn,
                             }
                           )}
-                          containerClassName="relative w-full! text-gray-700! picker-container!"
+                          containerClassName="relative w-full text-gray-700 picker-container flex items-center h-full"
                           toggleIcon={() => <></>}
                           displayFormat={`${moment(value?.startDate).format(
                             "DD"
