@@ -606,7 +606,7 @@ export default function CustomizeOrderModal({
                           }
                           className={cn(
                             values?.ARTICLE_HEADLINE !== item &&
-                              "bg-[#E9F4FE] font-medium text-[#0F48BA]"
+                            "bg-[#E9F4FE] font-medium text-[#0F48BA]"
                           )}
                           onClick={() =>
                             setFieldValue("ARTICLE_HEADLINE", item)
@@ -733,7 +733,7 @@ export default function CustomizeOrderModal({
                       onChange={() => setFieldValue("ANCHOR_TEXT", item)}
                       className={cn(
                         values?.ANCHOR_TEXT !== item &&
-                          "bg-[#E9F4FE] font-medium text-[#0F48BA]"
+                        "bg-[#E9F4FE] font-medium text-[#0F48BA]"
                       )}
                       onClick={() => setFieldValue("ANCHOR_TEXT", item)}
                     >
@@ -836,13 +836,14 @@ export default function CustomizeOrderModal({
                         "flex h-11 cursor-pointer items-center justify-between rounded-md border border-gray-200 px-4 text-[13px] text-[#667085] transition-all"
                       )}
                     >
-                      <div
+                      <div className="flex-1 w-full h-full flex items-center"
                         onClick={(e) => {
                           e.stopPropagation();
                           setChooseDueOn(true);
                         }}
                       >
                         <Datepicker
+                          popoverDirection="down"
                           useRange={false}
                           value={value || defaultValue}
                           asSingle
@@ -858,28 +859,27 @@ export default function CustomizeOrderModal({
                           }}
                           placeholder={t("schedulePublication")}
                           inputClassName={cn(
-                            "border-transparent focus:border-transparent focus:ring-0 flex-1 border-0 p-0 w-[180px] text-14 focus:outline-none outline-none border-none",
+                            "border-transparent focus:border-transparent focus:ring-0 flex-1 border-0 p-0 w-full text-14 focus:outline-none outline-none border-none text-left h-full cursor-pointer text-gray-700 font-medium placeholder:text-[#667085] bg-transparent",
                             {
                               "opacity-60": !chooseDueOn,
                             }
                           )}
-                          containerClassName="relative w-full! text-gray-700! picker-container!"
+                          containerClassName="relative w-full text-gray-700 picker-container flex items-center h-full"
                           toggleIcon={() => <></>}
                           displayFormat={`${moment(value?.startDate).format(
                             "DD"
-                          )}.-${moment(value?.endDate).format("DD")}..${
-                            moment(value?.startDate).format("MM") ===
+                          )}.-${moment(value?.endDate).format("DD")}..${moment(value?.startDate).format("MM") ===
                             moment(value?.endDate).format("MM")
-                              ? moment(value?.endDate).format("MM") // Same month, just show the month once
-                              : moment(value?.endDate).format("MM") // Different months, show only the end month with double dots
-                          }.${moment(value?.endDate).format("YYYY")}`}
+                            ? moment(value?.endDate).format("MM") // Same month, just show the month once
+                            : moment(value?.endDate).format("MM") // Different months, show only the end month with double dots
+                            }.${moment(value?.endDate).format("YYYY")}`}
                           minDate={
                             new Date().getDay() > 2 // Check if the day is after Tuesday (Tuesday = 2)
                               ? startOfWeek(new Date(), {
-                                  weekStartsOn: 0,
-                                  // @ts-ignore
-                                  next: true,
-                                }) // Set minDate to start of next week
+                                weekStartsOn: 0,
+                                // @ts-ignore
+                                next: true,
+                              }) // Set minDate to start of next week
                               : new Date() // Otherwise, today is valid
                           }
                         />
