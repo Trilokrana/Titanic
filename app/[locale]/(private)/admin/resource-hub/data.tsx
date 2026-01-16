@@ -6,11 +6,11 @@ import { useTranslations } from "next-intl";
 import { useMessage } from "@/hooks/useMessage";
 import { PlusOutlined } from "@ant-design/icons";
 import type { IFilterOpts } from "@/types/filter";
-import { useEffect, useRef, useState } from "react";
 import Button from "@/components/Customized/Button";
 import Spinner from "@/components/Customized/Spinner";
 import Pagination from "@/components/Customized/Pagination";
 import ResourceList from "@/components/Others/ResourceList.tsx";
+import { useCallback, useEffect, useRef, useState } from "react";
 import AddEditResourceModal, {
   IResource,
 } from "@/components/Modals/Others/AddEditResourceModal";
@@ -29,16 +29,14 @@ export default function AdminResourceHubPage() {
   const [loading, setLoading] = useState(true);
 
   const [addEditModalOpen, setAddEditModalOpen] = useState(false);
-  const [selectedResource, setSelectedResource] = useState<
-    IResource | undefined
-  >(undefined);
+  const [selectedResource, setSelectedResource] = useState<IResource>();
 
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState<string[]>([]);
   const [subcategory, setSubcategory] = useState<string[]>([]);
 
   const [videoModalOpen, setVideoModalOpen] = useState(false);
-  const [activeVideoUrl, setActiveVideoUrl] = useState<string | undefined>();
+  const [activeVideoUrl, setActiveVideoUrl] = useState<string>();
 
   const [categories, setCategories] = useState<IFilterOpts[]>([]);
   const [subcategoryMap, setSubcategoryMap] = useState<
@@ -51,7 +49,7 @@ export default function AdminResourceHubPage() {
   const [count, setCount] = useState(0);
 
   /* ---------------- LOAD CATEGORIES ---------------- */
-  const fetchCategories = async () => {
+  const fetchCategories = useCallback(async () => {
     try {
       const res = await Axios.get("/api/admin/resource-hub/get-categories");
       const { categories: catList, subcategories: subMap } = res.data;
@@ -70,14 +68,14 @@ export default function AdminResourceHubPage() {
     } catch {
       message.error(t("failedToLoadCategories"));
     }
-  };
+  }, [message, t]);
 
   useEffect(() => {
     fetchCategories();
-  }, []);
+  }, [fetchCategories]);
 
   /* ---------------- FETCH RESOURCES ---------------- */
-  const fetchResources = async () => {
+  const fetchResources = useCallback(async () => {
     try {
       setLoading(true);
       const res = await Axios.get("/api/admin/resource-hub/get-resources", {
@@ -90,15 +88,17 @@ export default function AdminResourceHubPage() {
         },
       });
 
+      const total = res.data.count || 0;
+
       setResources(res.data.data || []);
-      setCount(res.data.count || 0);
-      setPageCount(Math.ceil((res.data.count || 0) / pageSize));
+      setCount(total);
+      setPageCount(Math.ceil(total / pageSize));
     } catch (err: any) {
       message.error(err?.message ?? t("somethingWentWrong"));
     } finally {
       setLoading(false);
     }
-  };
+  }, [page, pageSize, search, category, subcategory, message, t]);
 
   /* ---------------- DEBOUNCED SEARCH & FILTER ---------------- */
   useEffect(() => {
@@ -108,7 +108,6 @@ export default function AdminResourceHubPage() {
 
     searchDebounceRef.current = setTimeout(() => {
       setPage(1);
-      fetchResources();
     }, 400);
 
     return () => {
@@ -121,7 +120,7 @@ export default function AdminResourceHubPage() {
   /* ---------------- PAGE CHANGE ---------------- */
   useEffect(() => {
     fetchResources();
-  }, [page]);
+  }, [page, fetchResources]);
 
   /* ---------------- CREATE / UPDATE ---------------- */
   const handleResourceSuccess = async (
@@ -155,14 +154,16 @@ export default function AdminResourceHubPage() {
       okType: "danger",
       centered: true,
       onOk: async () => {
-        await Axios.delete(`/api/admin/resource-hub/delete-resource`, {
-          data: {
-            id: resource.id,
-          },
-        });
-        message.success(t("resourceDeletedSuccess"));
-        fetchResources();
-        fetchCategories();
+        try {
+          await Axios.delete("/api/admin/resource-hub/delete-resource", {
+            data: { id: resource.id },
+          });
+          message.success(t("resourceDeletedSuccess"));
+          fetchResources();
+          fetchCategories();
+        } catch {
+          message.error(t("somethingWentWrong"));
+        }
       },
     });
   };
@@ -177,7 +178,7 @@ export default function AdminResourceHubPage() {
     setVideoModalOpen(true);
   };
 
-  /* ---------------- MODAL ---------------- */
+  /* ---------------- MODALS ---------------- */
   const openAddModal = () => {
     setSelectedResource(undefined);
     setAddEditModalOpen(true);
@@ -187,6 +188,13 @@ export default function AdminResourceHubPage() {
     setSelectedResource(resource);
     setAddEditModalOpen(true);
   };
+
+  useEffect(() => {
+    if (!editMode) {
+      setAddEditModalOpen(false);
+      setSelectedResource(undefined);
+    }
+  }, [editMode]);
 
   return (
     <>
@@ -213,7 +221,10 @@ export default function AdminResourceHubPage() {
         <PlayVideoModal
           open
           videoUrl={activeVideoUrl}
-          onCancel={() => setVideoModalOpen(false)}
+          onCancel={() => {
+            setVideoModalOpen(false);
+            setActiveVideoUrl(undefined);
+          }}
         />
       )}
 
@@ -263,7 +274,7 @@ export default function AdminResourceHubPage() {
       {!loading && resources.length > 0 && (
         <div className="px-6 pt-6 flex justify-between items-center border-t">
           <span>
-            {count < pageSize ? count : pageSize} {t("of")} {count}
+            {Math.min(page * pageSize, count)} {t("of")} {count}
           </span>
           <Pagination
             activePage={page}
