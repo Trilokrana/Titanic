@@ -579,7 +579,7 @@ export default function CustomizeOrderModal({
                       </Show>
                       <Tooltip title={t("aiGeneratedTopic")}>
                         <Button
-                          className="h-[44px]"
+                          className="h-[44px]!"
                           htmlType="button"
                           disabled={!!aiTopics?.length}
                           onClick={() => {
@@ -707,7 +707,7 @@ export default function CustomizeOrderModal({
                   <Show IF={!uploadTextContent}>
                     <Tooltip title={t("aiGeneratedAnchortext")}>
                       <Button
-                        className="h-[44px]"
+                        className="h-[44px]!"
                         htmlType="button"
                         disabled={!!aiAnchorTexts?.length}
                         onClick={() => {
