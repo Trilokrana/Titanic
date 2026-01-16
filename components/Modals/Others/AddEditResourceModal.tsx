@@ -2,13 +2,13 @@
 
 import * as Yup from "yup";
 import { useState } from "react";
+import supabase from "@/utils/supabase";
 import { useTranslations } from "next-intl";
 import { useMessage } from "@/hooks/useMessage";
 import Modal from "@/components/Customized/Modal";
 import Input from "@/components/Customized/Input";
 import { UploadOutlined } from "@ant-design/icons";
 import type { UploadFile, UploadProps } from "antd";
-import { createClient } from "@supabase/supabase-js";
 import { ErrorMessage, Field, Form, Formik } from "formik";
 import QuillEditor from "@/components/Customized/QuillEditor";
 import { ModalProps, Select, Upload, Button as AntButton } from "antd";
@@ -59,10 +59,10 @@ export default function AddEditResourceModal({
   const [loading, setLoading] = useState(false);
   const [uploading, setUploading] = useState(false);
 
-  const supabase = createClient(
-    "https://bcdonqogkyftspshxahd.supabase.co",
-    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJjZG9ucW9na3lmdHNwc2h4YWhkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjgzMTE2NjYsImV4cCI6MjA4Mzg4NzY2Nn0.gyOiaIjkoSBfAaV1kTQwAz5tbrw78ZflnRthfrlYE6c"
-  );
+  // const supabase = createClient(
+  //   "https://bcdonqogkyftspshxahd.supabase.co",
+  //   "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJjZG9ucW9na3lmdHNwc2h4YWhkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjgzMTE2NjYsImV4cCI6MjA4Mzg4NzY2Nn0.gyOiaIjkoSBfAaV1kTQwAz5tbrw78ZflnRthfrlYE6c"
+  // );
 
   const initialValues = {
     title: resource?.title ?? "",
