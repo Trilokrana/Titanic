@@ -58,9 +58,9 @@ export default function ResourceList({
 
                 {/* Badges */}
                 <div className="flex gap-2 flex-wrap">
-                  <Tag color="blue">{resource.category}</Tag>
+                  <Tag color="blue" className="capitalize">{resource.category}</Tag>
                   {resource.subcategory && (
-                    <Tag color="default">{resource.subcategory}</Tag>
+                    <Tag color="default" className="capitalize">{resource.subcategory}</Tag>
                   )}
                 </div>
               </div>
