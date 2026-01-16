@@ -21,6 +21,7 @@ import DrawerModal from "../Others/DrawerModal";
 import Datepicker from "react-tailwindcss-datepicker";
 import { useTranslations } from "next-intl";
 import Spinner from "@/components/Customized/Spinner";
+import { cn } from "@/utils/cn";
 
 const { TextArea } = Input;
 
@@ -493,7 +494,7 @@ export default function BrandMentionsOrderCustomizeModal({
                                       "today"
                                     );
                                   }}
-                                  className={clsx(
+                                  className={cn(
                                     "h-[44px] cursor-pointer flex justify-between items-center border border-gray-200 rounded-md text-[13px] px-[16px] text-[#667085] transition-all",
                                     {
                                       "opacity-60": chooseDueOnArr[index],
@@ -533,11 +534,12 @@ export default function BrandMentionsOrderCustomizeModal({
                                         [index] // @ts-ignore
                                         .click();
                                     }}
-                                    className={clsx(
+                                    className={cn(
                                       "h-[44px] cursor-pointer flex justify-between items-center border border-gray-200 rounded-md text-[13px] px-[16px] text-[#667085] transition-all"
                                     )}
                                   >
                                     <div
+                                      className="flex-1 w-full h-full flex items-center"
                                       onClick={(e) => {
                                         e.stopPropagation();
                                         let chooseArr = [...chooseDueOnArr];
@@ -546,6 +548,7 @@ export default function BrandMentionsOrderCustomizeModal({
                                       }}
                                     >
                                       <Datepicker
+                                        popoverDirection="down"
                                         useRange={false}
                                         value={dateValueArr[index] || null}
                                         asSingle
@@ -567,14 +570,14 @@ export default function BrandMentionsOrderCustomizeModal({
                                           }
                                         }}
                                         placeholder={t("Schedule publication")}
-                                        inputClassName={clsx(
-                                          "border-transparent focus:border-transparent focus:ring-0 flex-1 border-0 p-0 w-[180px] text-14 focus:outline-none outline-none border-none",
+                                        inputClassName={cn(
+                                          "border-transparent focus:border-transparent focus:ring-0 flex-1 border-0 p-0 w-full text-14 focus:outline-none outline-none border-none text-left h-full cursor-pointer text-gray-700 font-medium placeholder:text-[#667085] bg-transparent",
                                           {
                                             "opacity-60":
                                               !chooseDueOnArr[index],
                                           }
                                         )}
-                                        containerClassName="relative w-full text-gray-700 picker-container"
+                                        containerClassName="relative w-full text-gray-700 picker-container flex items-center h-full"
                                         toggleIcon={() => <></>}
                                         minDate={new Date()}
                                       />
@@ -610,7 +613,7 @@ export default function BrandMentionsOrderCustomizeModal({
                 />
 
                 <div
-                  className={clsx("mt-5 w-full grid grid-cols-2 gap-3 px-4")}
+                  className={cn("mt-5 w-full grid grid-cols-2 gap-3 px-4")}
                 >
                   <button
                     type="button"

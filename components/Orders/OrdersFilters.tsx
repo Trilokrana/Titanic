@@ -69,11 +69,11 @@ export default function OrdersFilters({
   };
 
   const fetchFilters = async () => {
-    const { data, error } = await Axios.post(
+    const projects = await Axios.post(
       "/api/v2/orders/get-orders-projects"
     ).then((res) => res.data);
 
-    if (!!!error) {
+    if (Array.isArray(projects)) {
       setProductFilters(
         OrderTypes.map((i: any) => ({
           value: i,
@@ -82,7 +82,7 @@ export default function OrdersFilters({
       );
 
       setProjectFilters(
-        data?.map((i: any) => ({
+        projects?.map((i: any) => ({
           value: i,
           checked: false,
         })) || []
@@ -148,6 +148,7 @@ export default function OrdersFilters({
         />
         <FilterDropdown
           label="Projects"
+          enableTranslate={false}
           options={projectFilters}
           onOptionsChange={(opts) => {
             setProjectFilters(opts);

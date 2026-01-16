@@ -319,17 +319,15 @@ function ProductsTable({
     sessionStorage.setItem("products_columns", JSON.stringify(cols));
   };
 
-  const isHidden = (col: string) => {
-    return columns.find((c) => c.value === col)?.checked == false;
-  };
+  const isHidden = useCallback(
+    (col: string) => columns.find((c) => c.value === col)?.checked === false,
+    [columns]
+  );
 
-  const getSortOrder = (col: string) => {
-    if (sortColumn === col) {
-      return sortOrder;
-    } else {
-      return null;
-    }
-  };
+  const getSortOrder = useCallback(
+    (col: string) => (sortColumn === col ? sortOrder : null),
+    [sortColumn, sortOrder]
+  );
 
   const filterAndOrderColumns = (
     allColumns: any[],
@@ -1770,7 +1768,7 @@ function ProductsTable({
         ),
       },
     ],
-    [t, lang, section, project, cart, customer]
+    [t, lang, section, project, cart, customer, isHidden, getSortOrder]
   );
 
   const finalColumns = useMemo(() => {
@@ -1837,7 +1835,7 @@ function ProductsTable({
 
         <div
           className={cn("flex items-center justify-between", {
-            hidden: hideFilters,
+            "hidden!": hideFilters,
           })}
         >
           <div className="flex items-center gap-x-[8px] ">

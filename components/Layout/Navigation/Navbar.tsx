@@ -219,6 +219,7 @@ export default function Navbar({ glassmorphism = false }) {
     if (pathname === "/community-mentions") return set(t("CommunityMentions"));
     if (pathname === "/disavow") return set(t("Disavow"));
     if (pathname === "/projects") return set(t("Projects"));
+    if (pathname === "/brand-mentions") return set(t("Brand Mentions"));
 
     // Generic fallback
     const last = pathname.slice(1).split("/").pop();

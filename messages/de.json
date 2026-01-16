@@ -1081,7 +1081,9 @@
     "Technical problems reported": "Technische Probleme gemeldet",
     "Error Message": "Das Nutzererlebnis kann momentan beeinflusst sein. Wir sind dran!",
     "PAYMENT_CANCEL": "Bei der Zahlung ist etwas schief gelaufen!",
-    "Invalid URL format": "Ungültiges URL-Format"
+    "Invalid URL format": "Ungültiges URL-Format",
+    "At least one file must be uploaded": "Mindestens eine Datei muss hochgeladen werden",
+    "FILES_UPLOADED": "Dateien erfolgreich hochgeladen!"
   },
   "Sidebar": {
     "Dashboard": "Dashboard",
@@ -2075,6 +2077,7 @@
     "Additional information or special requests for this backlink": "Zusätzliche Informationen oder Sonderwünsche für diesen Backlink",
     "Brand Name": "Markenname",
     "USPs": "USPs",
+    "Order is being processed": "Buchung wird bearbeitet",
     "Here you can find topic entered by customer": " Hier finden Sie das vom Kunden eingegebene Thema.",
     "Topic": "Thema",
     "Personalize another backlink available from": "Weiteren Backlink personalisieren (verfügbar von",
@@ -2263,7 +2266,8 @@
     "Inquiry with Publisher": "Anfrage beim Publisher",
     "Publisher: no response": "Publisher: keine Antwort",
     "Publication": "Veröffentlicht",
-    "Quality control": "Qualitätskontrolle"
+    "Quality control": "Qualitätskontrolle",
+    "Brand Mentions": "Brand Mentions"
   },
   "settings": {
     "Personal information": "Persönliche Informationen",
@@ -2818,6 +2822,9 @@
     "Upload link profile!": "Linkprofil hochladen!"
   },
   "Orders": {
+    "Your opinion is important to us and helps us to continuously improve our service": "Ihre Meinung ist uns wichtig und hilft uns, unseren Service kontinuierlich zu verbessern",
+    "How satisfied are you with the order?": "Wie zufrieden sind Sie mit der Bestellung?",
+    "Let us know how satisfied you were with your order here": "Lassen Sie uns hier wissen, wie zufrieden Sie mit Ihrer Bestellung waren.",
     "Orders": "Bestellungen",
     "ACTIVE": "AKTIV",
     "CANCELED": "STORNIERT",
@@ -2984,9 +2991,11 @@
     "Domain Rating": "Domain Rating",
     "Domain Authority": "Domain Authority",
     "Referring Domains": "Verweisende Domains",
+    "For which domain should the Disavow file be created?": "Für welche Domain soll die Disavow-Datei erstellt werden?",
     "Linked Domains": "Verlinkte Domains",
     "Spam Score": "Spam Score",
     "R/L Ratio": "R/L Verhältnis",
+    "Ungültige Domain": "Ungültige Domain",
     "Traffic": "Traffic",
     "Careers": "Karriere",
     "Education": "Bildung",
@@ -4839,6 +4848,7 @@
     "Company Details": "Unternehmensdetails"
   },
   "CustomizeCommunityMentionsOrder": {
+    "What should be highlighted about your brand": "Was sollte an Ihrer Marke hervorgehoben werden?",
     "Customize Order": "Buchung personalisieren",
     "Brand name": "Markenname",
     "Target link": "Ziel-Link",
@@ -4984,7 +4994,10 @@
     "Brand Mentions": "Brand Mentions",
     "Schedule your Links": "Plane deine Links",
     "How it works": "So funktioniert's",
-    "Scalable packages": "Skalierbare Pakete"
+    "Scalable packages": "Skalierbare Pakete",
+    "AI_INFLUENCE_TOOLTIP": "Solche kontextuellen Brand Mentions helfen Google und KI-Systemen zu verstehen, wofür deine Marke steht. Das stärkt deine thematische Autorität und erhöht die Chance, in Suchergebnissen und KI-Antworten empfohlen zu werden.",
+    "CHECKLIST_TOPIC_RELEVANT_TOOLTIP": "Deine Marke wird in redaktionellen Artikeln oder Listicles platziert, die thematisch zu deinem Business passen. Zum Beispiel in Beiträgen wie „Die besten Linkbuilding-Anbieter 2025“ oder „Top Tools für E-Commerce-SEO“. So entsteht echte thematische Relevanz statt künstlicher Platzierungen.",
+    "CHECKLIST_CONTEXTUAL_MENTION_TOOLTIP": "Deine Marke wird direkt im Fließtext erwähnt und inhaltlich eingebettet, nicht einfach irgendwo verlinkt. Dadurch wirkt die Platzierung natürlich, glaubwürdig und wird von Suchmaschinen deutlich stärker gewichtet."
   },
   "CustomizeBrandMentionsOrder": {
     "Customize Order": "Buchung personalisieren",

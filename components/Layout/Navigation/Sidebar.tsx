@@ -261,7 +261,9 @@ const SidebarCollapsePanel: React.FC<SidebarCollapsePanelProps> = React.memo(
     );
 
     return badge ? (
-      <Badge.Ribbon text={badge}>{panelContent}</Badge.Ribbon>
+      <Badge.Ribbon text={badge} className="bg-[#3E4FEA]! text-white!">
+        {panelContent}
+      </Badge.Ribbon>
     ) : (
       panelContent
     );

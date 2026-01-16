@@ -88,7 +88,7 @@ export default function CustomizeDisavowOrderModal({
               {
                 cacheControl: "3600",
                 upsert: true,
-              },
+              }
             );
 
           if (!!error) {
@@ -113,7 +113,7 @@ export default function CustomizeDisavowOrderModal({
 
   const handleSubmit = async (
     { A_DDITIONAL_INFORMATION, UPLOAD_FILE, DOMAIN, ...values }: any,
-    { resetForm }: any,
+    { resetForm }: any
   ) => {
     let FILES = await handleUploadFiles();
 
@@ -132,7 +132,7 @@ export default function CustomizeDisavowOrderModal({
 
     let respOrder = await Axios.post(
       "/api/v2/disavow/customize",
-      dataToSend,
+      dataToSend
     ).then((res) => res.data);
 
     if (!!!respOrder?.ID) {
@@ -163,7 +163,7 @@ export default function CustomizeDisavowOrderModal({
           </button>
         </header>
 
-        <hr className="h-px mt-6 border-outline-2" />
+        <hr className="h-px mt-6! border-outline-2" />
 
         <Formik
           initialValues={{
@@ -178,11 +178,11 @@ export default function CustomizeDisavowOrderModal({
           {({ values, isSubmitting, setFieldValue }) => (
             <Form>
               <div>
-                <div className="text-14 leading-20 mt-5 text-gray-700 font-medium">
+                <div className="text-14 leading-20 mt-5! text-gray-700 font-medium">
                   {t("GSC Refferring Domains")}*
                 </div>
 
-                <div className="mt-3 grid grid-cols-2 gap-5">
+                <div className="mt-3! grid grid-cols-2 gap-5">
                   <div
                     onClick={() => {
                       setUploadTextContent(false);
@@ -192,7 +192,7 @@ export default function CustomizeDisavowOrderModal({
                       "h-[44px] cursor-pointer flex justify-between items-center border border-gray-200 rounded-md text-[13px] px-[16px] text-[#667085] transition-all",
                       {
                         "opacity-60": uploadTextContent,
-                      },
+                      }
                     )}
                   >
                     <span>Let us fetch it</span>
@@ -210,7 +210,7 @@ export default function CustomizeDisavowOrderModal({
                       "h-[44px] cursor-pointer flex justify-between items-center border border-gray-200 rounded-md text-[13px] px-[16px] text-[#667085] transition-all",
                       {
                         "opacity-60": !uploadTextContent,
-                      },
+                      }
                     )}
                   >
                     <span>{t("Upload your own file")}</span>
@@ -231,7 +231,7 @@ export default function CustomizeDisavowOrderModal({
                       {...UploadInputProps((v) => setFieldValue("FILES", v))}
                       name="FILES"
                       multiple={false}
-                      className="mt-5 py-[16px] px-[24px] min-h-[125px] flex flex-col justify-center items-center border border-gray-200 rounded-lg"
+                      className="mt-5! py-[16px]! px-[24px]! min-h-[125px]! flex flex-col justify-center items-center border border-gray-200 rounded-lg"
                     >
                       <>
                         <div className="text-14 text-content">
@@ -309,7 +309,7 @@ export default function CustomizeDisavowOrderModal({
                   id="DOMAIN"
                   name="DOMAIN"
                   placeholder={t(
-                    "For which domain should the Disavow file be created?",
+                    "For which domain should the Disavow file be created?"
                   )}
                   className="h-[44px] px-[14px] w-full rounded-lg border border-outline-2 text-[15px] text-gray-500 focus:border-gray-500"
                 />

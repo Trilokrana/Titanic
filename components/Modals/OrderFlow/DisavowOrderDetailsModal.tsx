@@ -1,6 +1,6 @@
 import { truncate } from "@/utils/functions";
 import { cn } from "@/utils/cn";
-import { ModalProps } from "antd";;
+import { ModalProps } from "antd";
 import { Inter } from "next/font/google";
 import CopyInput from "../../Customized/CopyInput";
 import PopupModal from "../Others/PopupModal";
@@ -25,9 +25,7 @@ export default function DisavowOrderDetailsModal({
     <PopupModal
       open={props?.open}
       onCancel={props.onCancel}
-      header={
-        <div className={cn("text-18 font-semibold ")}>Order Details</div>
-      }
+      header={<div className={cn("text-18 font-semibold ")}>Order Details</div>}
     >
       <div className="grid grid-cols-1 gap-5">
         {order.FILE_LINK?.length && (
@@ -44,7 +42,7 @@ export default function DisavowOrderDetailsModal({
                   disabled
                   id="FILE_LINK"
                   name="FILE_LINK"
-                  value={truncate(order.FILE_LINK, 50)}
+                  value={order.FILE_LINK}
                   placeholder="Target link"
                   className="py-2.5 w-full rounded-md bg-secondary border-0 shadow-[0_1px_2px_rgba(16,24,40,0.05)]"
                 />
@@ -57,7 +55,7 @@ export default function DisavowOrderDetailsModal({
                 )}
               </div>
             </div>
-            <hr className="mt-8 mb-6" />
+            {/* <hr className="mt-8 mb-6" /> */}
           </>
         )}
 
@@ -74,7 +72,7 @@ export default function DisavowOrderDetailsModal({
               disabled
               id="RD_LINK"
               name="RD_LINK"
-              value={truncate(order.RD_LINK, 40)}
+              value={order.RD_LINK}
               placeholder="RD link"
               className="py-2.5 w-full rounded-md bg-secondary border-0 shadow-[0_1px_2px_rgba(16,24,40,0.05)]"
             />
