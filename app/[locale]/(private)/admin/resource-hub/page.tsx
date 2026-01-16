@@ -5,7 +5,7 @@ import AdminPage from "./data";
 
 export async function generateMetadata(): Promise<Metadata> {
   return genMeta({
-    title: 'FAQs',
+    title: 'Resource Hub',
   });
 }
 export default function Page() {

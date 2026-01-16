@@ -2491,58 +2491,7 @@
     "Q7": "Can someone help me choose the backlinks?",
     "A7": "Of course – our link building team is available daily from 10:00 to 17:00 via live chat, phone, or email. If you are interested in our managed service, we can take over the entire link building process for you on a monthly basis.",
     "Q8": "Are your prices negotiable?",
-    "A8": "As a rule, our prices on the marketplace are not negotiable. However, from a certain purchase volume onward, we are happy to discuss special conditions. Simply contact our support team – we are always happy to help!",
-    "title": "FAQs",
-    "addFaq": "Add FAQ",
-    "filtersPlaceholder": "Search or filter FAQs by category or tags",
-    "emptyState": "No FAQs found",
-    "of": "of",
-    "deleteConfirmTitle": "Delete FAQ?",
-    "deleteConfirmDesc": "This action cannot be undone.",
-    "delete": "Delete",
-    "cancel": "Cancel",
-    "faqDeletedSuccess": "FAQ deleted successfully",
-    "somethingWentWrong": "Something went wrong",
-    "filters": {
-      "search": "Search FAQs",
-      "category": "Category"
-    },
-    "modal": {
-      "addTitle": "Add FAQ",
-      "editTitle": "Edit FAQ",
-      "title": "Title",
-      "category": "Category",
-      "content": "Content",
-      "videoUrl": "Video URL (optional)",
-      "titlePlaceholder": "Enter FAQ title",
-      "contentPlaceholder": "Enter FAQ answer",
-      "videoUrlPlaceholder": "https://loom.com/...",
-      "selectCategory": "Select category",
-      "titleRequired": "Title is required",
-      "contentRequired": "Content is required",
-      "categoryRequired": "Category is required",
-      "invalidVideoUrl": "Enter a valid URL",
-      "faqCreatedSuccess": "FAQ created successfully",
-      "faqUpdatedSuccess": "FAQ updated successfully",
-      "somethingWentWrong": "Something went wrong",
-      "create": "Create",
-      "save": "Save",
-      "cancel": "Cancel",
-      "categories": {
-        "general": "General",
-        "billing": "Billing",
-        "technical": "Technical",
-        "account": "Account"
-      }
-    },
-    "list": {
-      "category": "Category",
-      "tags": "Tags"
-    },
-    "video": {
-      "title": "FAQ Video"
-    },
-    "noVideoAvailable": "No video available for this FAQ"
+    "A8": "As a rule, our prices on the marketplace are not negotiable. However, from a certain purchase volume onward, we are happy to discuss special conditions. Simply contact our support team – we are always happy to help!"
   },
   "premium_content": {
     "hero_line_1": "<blue>Premium content</blue> for maximum",
@@ -5045,5 +4994,64 @@
     "Schedule your Links": "Schedule your Links",
     "How it works": "How it works",
     "Scalable packages": "Scalable packages"
+  },
+  "ResourceHub": {
+    "title": "Resource Hub",
+    "addResource": "Add Resource",
+    "filtersPlaceholder": "Search or filter resources by category or tags",
+    "emptyState": "No resources found",
+    "of": "of",
+    "deleteConfirmTitle": "Delete resource?",
+    "deleteConfirmDesc": "This action cannot be undone.",
+    "delete": "Delete",
+    "cancel": "Cancel",
+    "faqDeletedSuccess": "Resource deleted successfully",
+    "somethingWentWrong": "Something went wrong",
+    "editMode": "Edit mode",
+    "filters": {
+      "search": "Search resources",
+      "category": "Category",
+      "Category": "Category",
+      "subcategory": "Subcategory",
+      "Subcategory": "Subcategory",
+      "Search": "Search"
+    },
+    "modal": {
+      "addTitle": "Add resource",
+      "editTitle": "Edit resource",
+      "title": "Title",
+      "category": "Category",
+      "subcategory": "Subcategory",
+      "content": "Content",
+      "videoUrl": "Video URL (optional)",
+      "titlePlaceholder": "Enter resource title",
+      "contentPlaceholder": "Enter resource content",
+      "videoUrlPlaceholder": "https://loom.com/...",
+      "selectCategory": "Select category",
+      "selectSubcategory": "Select subcategory",
+      "titleRequired": "Title is required",
+      "titleMinLength": "Title must be at least 3 characters",
+      "contentRequired": "Content is required",
+      "categoryRequired": "Category is required",
+      "subcategoryRequired": "Subcategory is required",
+      "invalidVideoUrl": "Please enter a valid URL",
+      "faqCreatedSuccess": "Resource created successfully",
+      "faqUpdatedSuccess": "Resource updated successfully",
+      "somethingWentWrong": "Something went wrong",
+      "create": "Create",
+      "save": "Save",
+      "cancel": "Cancel",
+      "attachments": "Attachments",
+      "uploadAttachment": "Upload attachment"
+    },
+    "list": {
+      "category": "Category",
+      "tags": "Tags",
+      "attachments": "Attachments"
+    },
+    "video": {
+      "title": "Resource video"
+    },
+    "noVideoAvailable": "No video available for this resource"
   }
 }

@@ -4,11 +4,11 @@ import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 
 import Spinner from "@/components/Customized/Spinner";
-import FAQsList from "@/components/Others/FAQsList";
-import FAQsFilters from "@/components/Others/FAQsFilters";
-import PlayFAQVideoModal from "@/components/Modals/Others/PlayFAQVideoModal";
+import FAQsList from "@/components/Others/ResourceList.tsx";
+import FAQsFilters from "@/components/Others/ResourceHubFilters";
+import PlayVideoModal from "@/components/Modals/Others/PlayVideoModal";
 import { useMessage } from "@/hooks/useMessage";
-import { IFAQ } from "@/components/Modals/Others/AddEditFAQModal";
+import { IFAQ } from "@/components/Modals/Others/AddEditResourceModal";
 
 export default function FAQsPage() {
   const t = useTranslations("faq");
@@ -94,7 +94,7 @@ export default function FAQsPage() {
     <>
       {/* Video Modal */}
       {videoModalOpen && (
-        <PlayFAQVideoModal
+        <PlayVideoModal
           open={videoModalOpen}
           videoUrl={activeVideoUrl}
           onCancel={() => {

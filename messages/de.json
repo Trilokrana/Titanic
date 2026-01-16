@@ -2499,58 +2499,7 @@
     "Q7": "Kann mir jemand bei der Auswahl der Backlinks helfen?",
     "A7": "Natürlich - dafür steht dir unser Linkbuilding-Team täglich von 10.00-17.00 Uhr per Live-Chat, Telefon oder E-Mail zur Verfügung. Solltest du Interesse an unserem Managed-Service haben, können wir den Linkaufbau ganzheitlich auf monatlicher Basis für dich übernehmen.",
     "Q8": "Sind eure Preise verhandelbar?",
-    "A8": "Grundsätzlich sind unsere Preise auf dem Marktplatz nicht verhandelbar. Ab einem gewissen Abnahme-Volumen sind wir jedoch gerne bereit, über Sonderkonditionen zu sprechen. Melde dich einfach bei unserem Support-Team - wir sind gerne für dich da!",
-    "title": "FAQs",
-    "addFaq": "FAQ hinzufügen",
-    "filtersPlaceholder": "FAQs nach Kategorie oder Tags durchsuchen oder filtern",
-    "emptyState": "Keine FAQs gefunden",
-    "of": "von",
-    "deleteConfirmTitle": "FAQ löschen?",
-    "deleteConfirmDesc": "Diese Aktion kann nicht rückgängig gemacht werden.",
-    "delete": "Löschen",
-    "cancel": "Abbrechen",
-    "faqDeletedSuccess": "FAQ erfolgreich gelöscht",
-    "somethingWentWrong": "Etwas ist schiefgelaufen",
-    "filters": {
-      "search": "FAQs durchsuchen",
-      "category": "Kategorie"
-    },
-    "modal": {
-      "addTitle": "FAQ hinzufügen",
-      "editTitle": "FAQ bearbeiten",
-      "title": "Titel",
-      "category": "Kategorie",
-      "content": "Inhalt",
-      "videoUrl": "Video-URL (optional)",
-      "titlePlaceholder": "FAQ-Titel eingeben",
-      "contentPlaceholder": "FAQ-Antwort eingeben",
-      "videoUrlPlaceholder": "https://loom.com/...",
-      "selectCategory": "Kategorie auswählen",
-      "titleRequired": "Titel ist erforderlich",
-      "contentRequired": "Inhalt ist erforderlich",
-      "categoryRequired": "Kategorie ist erforderlich",
-      "invalidVideoUrl": "Bitte eine gültige URL eingeben",
-      "faqCreatedSuccess": "FAQ erfolgreich erstellt",
-      "faqUpdatedSuccess": "FAQ erfolgreich aktualisiert",
-      "somethingWentWrong": "Etwas ist schiefgelaufen",
-      "create": "Erstellen",
-      "save": "Speichern",
-      "cancel": "Abbrechen",
-      "categories": {
-        "general": "Allgemein",
-        "billing": "Abrechnung",
-        "technical": "Technisch",
-        "account": "Konto"
-      }
-    },
-    "list": {
-      "category": "Kategorie",
-      "tags": "Tags"
-    },
-    "video": {
-      "title": "FAQ-Video"
-    },
-    "noVideoAvailable": "Für diese FAQ ist kein Video verfügbar"
+    "A8": "Grundsätzlich sind unsere Preise auf dem Marktplatz nicht verhandelbar. Ab einem gewissen Abnahme-Volumen sind wir jedoch gerne bereit, über Sonderkonditionen zu sprechen. Melde dich einfach bei unserem Support-Team - wir sind gerne für dich da!"
   },
   "premium_content": {
     "documents": "Dokumente",
@@ -5057,5 +5006,64 @@
     "Publication": "Veröffentlichung",
     "Cancel": "Abbrechen",
     "Send now!": "Jetzt senden!"
+  },
+  "ResourceHub": {
+    "title": "Ressourcen-Hub",
+    "addResource": "Ressource hinzufügen",
+    "filtersPlaceholder": "Ressourcen nach Kategorie oder Tags durchsuchen oder filtern",
+    "emptyState": "Keine Ressourcen gefunden",
+    "of": "von",
+    "deleteConfirmTitle": "Ressource löschen?",
+    "deleteConfirmDesc": "Diese Aktion kann nicht rückgängig gemacht werden.",
+    "delete": "Löschen",
+    "cancel": "Abbrechen",
+    "faqDeletedSuccess": "Ressource erfolgreich gelöscht",
+    "somethingWentWrong": "Etwas ist schiefgelaufen",
+    "editMode": "Bearbeitungsmodus",
+    "filters": {
+      "search": "Ressourcen durchsuchen",
+      "category": "Kategorie",
+      "Category": "Kategorie",
+      "subcategory": "Unterkategorie",
+      "Subcategory": "Unterkategorie",
+      "Search": "Suchen"
+    },
+    "modal": {
+      "addTitle": "Ressource hinzufügen",
+      "editTitle": "Ressource bearbeiten",
+      "title": "Titel",
+      "category": "Kategorie",
+      "subcategory": "Unterkategorie",
+      "content": "Inhalt",
+      "videoUrl": "Video-URL (optional)",
+      "titlePlaceholder": "Ressourcentitel eingeben",
+      "contentPlaceholder": "Ressourceninhalt eingeben",
+      "videoUrlPlaceholder": "https://loom.com/...",
+      "selectCategory": "Kategorie auswählen",
+      "selectSubcategory": "Unterkategorie auswählen",
+      "titleRequired": "Titel ist erforderlich",
+      "titleMinLength": "Titel muss mindestens 3 Zeichen lang sein",
+      "contentRequired": "Inhalt ist erforderlich",
+      "categoryRequired": "Kategorie ist erforderlich",
+      "subcategoryRequired": "Unterkategorie ist erforderlich",
+      "invalidVideoUrl": "Bitte eine gültige URL eingeben",
+      "faqCreatedSuccess": "Ressource erfolgreich erstellt",
+      "faqUpdatedSuccess": "Ressource erfolgreich aktualisiert",
+      "somethingWentWrong": "Etwas ist schiefgelaufen",
+      "create": "Erstellen",
+      "save": "Speichern",
+      "cancel": "Abbrechen",
+      "attachments": "Anhänge",
+      "uploadAttachment": "Anhang hochladen"
+    },
+    "list": {
+      "category": "Kategorie",
+      "tags": "Tags",
+      "attachments": "Anhänge"
+    },
+    "video": {
+      "title": "Ressourcen-Video"
+    },
+    "noVideoAvailable": "Für diese Ressource ist kein Video verfügbar"
   }
 }

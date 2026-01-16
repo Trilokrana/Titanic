@@ -22,6 +22,7 @@ import {
   KeyOutlined,
   LockOutlined,
   FileSearchOutlined,
+  FileOutlined,
 } from "@ant-design/icons";
 import { CloudArrowDownIcon } from "@heroicons/react/24/outline";
 import { AntdIconProps } from "@ant-design/icons/lib/components/AntdIcon";
@@ -140,6 +141,13 @@ export const useSidebarLinks = (
       permissions: ["USER_MANAGEMENT-ALL-manage"],
       active: isActive("/admin/audit-logs"),
     },
+    {
+      href: "/admin/resource-hub",
+      icon: FileOutlined,
+      label: "Resource Hub",
+      // permissions: ["RESOURCE_HUB-ALL-view"],
+      active: isActive("/admin/resource-hub"),
+    }
   ];
 
   // --- Catalog Group ---
