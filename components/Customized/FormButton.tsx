@@ -20,7 +20,7 @@ export default function FormButton({
       {...props}
       disabled={loading ? loading : (props.disabled ?? loading)}
       className={cn(
-        "cursor-pointer",
+        "cursor-pointer! flex items-center justify-center",
         {
           "opacity-60": loading,
         },

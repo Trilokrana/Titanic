@@ -239,7 +239,7 @@ export default function ForumlinksOrderModal({
           </button>
         </header>
 
-        <hr className="mb-6 h-px mt-6 border-outline-2" />
+        <hr className="mb-6! h-px mt-6! border-outline-2" />
 
         {loading || initialValue.length === 0 ? (
           <div className="flex items-center justify-center h-[60vh]">

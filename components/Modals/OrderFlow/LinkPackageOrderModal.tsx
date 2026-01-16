@@ -244,7 +244,7 @@ export default function LinkPackageOrderModal({
           </button>
         </header>
 
-        <hr className="mb-6 h-px mt-6 border-outline-2" />
+        <hr className="mb-6! h-px mt-6! border-outline-2" />
 
         {loading || initialValue.length === 0 ? (
           <div className="flex items-center justify-center h-[60vh]">
@@ -434,7 +434,7 @@ export default function LinkPackageOrderModal({
                                     <Show
                                       IF={
                                         isGeneratingAnchorTextArr[index] ===
-                                        false &&
+                                          false &&
                                         !!(
                                           aiAnchorKeywordArr[index] || ""
                                         ).trim()
@@ -502,7 +502,7 @@ export default function LinkPackageOrderModal({
                                     className={cn(
                                       values.FULFILLMENTS[index]
                                         ?.ANCHOR_TEXT !== item &&
-                                      "bg-[#E9F4FE] text-[#0F48BA] font-medium"
+                                        "bg-[#E9F4FE] text-[#0F48BA] font-medium"
                                     )}
                                     onClick={() =>
                                       setFieldValue(
@@ -625,7 +625,7 @@ export default function LinkPackageOrderModal({
 
                                       document
                                         .getElementsByClassName("picker-toggle")
-                                      [index] // @ts-ignore
+                                        [index] // @ts-ignore
                                         .click();
                                     }}
                                     className={cn(
@@ -715,7 +715,7 @@ export default function LinkPackageOrderModal({
                     type="submit"
                     className="flex items-center justify-center text-[15px] w-full min-h-[40px] h-[40px] flex-1 bg-[#4BC34B] font-semibold rounded-md !text-white hover:opacity-70"
                     loading={isSubmitting}
-                  // disabled={order.FULFILLMENTS?.length === order.BACKLINKS_COUNT}
+                    // disabled={order.FULFILLMENTS?.length === order.BACKLINKS_COUNT}
                   >
                     {t("Send now!")}
                   </FormButton>

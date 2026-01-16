@@ -1081,7 +1081,9 @@
     "Technical problems reported": "Technische Probleme gemeldet",
     "Error Message": "Das Nutzererlebnis kann momentan beeinflusst sein. Wir sind dran!",
     "PAYMENT_CANCEL": "Bei der Zahlung ist etwas schief gelaufen!",
-    "Invalid URL format": "Ungültiges URL-Format"
+    "Invalid URL format": "Ungültiges URL-Format",
+    "At least one file must be uploaded": "Mindestens eine Datei muss hochgeladen werden",
+    "FILES_UPLOADED": "Dateien erfolgreich hochgeladen!"
   },
   "Sidebar": {
     "Dashboard": "Dashboard",
@@ -2988,9 +2990,11 @@
     "Domain Rating": "Domain Rating",
     "Domain Authority": "Domain Authority",
     "Referring Domains": "Verweisende Domains",
+    "For which domain should the Disavow file be created?": "Für welche Domain soll die Disavow-Datei erstellt werden?",
     "Linked Domains": "Verlinkte Domains",
     "Spam Score": "Spam Score",
     "R/L Ratio": "R/L Verhältnis",
+    "Ungültige Domain": "Ungültige Domain",
     "Traffic": "Traffic",
     "Careers": "Karriere",
     "Education": "Bildung",

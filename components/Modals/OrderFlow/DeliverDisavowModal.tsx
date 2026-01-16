@@ -1,31 +1,36 @@
-import { DeliverDisavowOrderSchema, FinishOrderSchema } from "@/schema/order"
-import Axios from "@/utils/axios"
-import { message, ModalProps, Upload, UploadFile, UploadProps } from "antd"
+import { DeliverDisavowOrderSchema, FinishOrderSchema } from "@/schema/order";
+import Axios from "@/utils/axios";
+import { message, ModalProps, Upload, UploadFile, UploadProps } from "antd";
 import { cn } from "@/utils/cn";
-import { ErrorMessage, Field, Form, Formik } from "formik"
-import  { useTranslations } from "next-intl"
-import FormButton from "../../Customized/FormButton"
-import PopupModal from "../Others/PopupModal"
-import { IDisavowOrder } from "@/types/disavow"
-import { useState } from "react"
-import styled from "styled-components"
-import supabase from "@/utils/supabase"
-const { Dragger } = Upload
+import { ErrorMessage, Field, Form, Formik } from "formik";
+import { useTranslations } from "next-intl";
+import FormButton from "../../Customized/FormButton";
+import PopupModal from "../Others/PopupModal";
+import { IDisavowOrder } from "@/types/disavow";
+import { useState } from "react";
+import styled from "styled-components";
+import supabase from "@/utils/supabase";
+const { Dragger } = Upload;
 
 const CustomDragger = styled(Dragger)`
   & .ant-upload {
     border: none !important;
     background: none !important;
   }
-`
+`;
 
 interface DeliverDisavowModalProps extends ModalProps {
-  order: IDisavowOrder
-  onDone: (order: IDisavowOrder) => void
+  order: IDisavowOrder;
+  onDone: (order: IDisavowOrder) => void;
 }
-export default function DeliverDisavowModal({ order, onDone, ...props }: DeliverDisavowModalProps) {
-  const t = useTranslations("Dashboard")
-  const [files, setFiles] = useState<UploadFile[]>([] as UploadFile[])
+export default function DeliverDisavowModal({
+  order,
+  onDone,
+  ...props
+}: DeliverDisavowModalProps) {
+  const t = useTranslations("Dashboard");
+  const [files, setFiles] = useState<UploadFile[]>([] as UploadFile[]);
+  console.log("order", order);
 
   const UploadInputProps = (callback: (v: any) => void) => {
     let props: UploadProps = {
@@ -35,91 +40,91 @@ export default function DeliverDisavowModal({ order, onDone, ...props }: Deliver
       // @ts-ignore
       customRequest: ({ onSuccess }) => onSuccess("ok"),
       onChange(info) {
-        const { status } = info.file
+        const { status } = info.file;
         if (status === "done") {
           // @ts-ignore
-          setFiles(info.fileList)
-          callback(info.fileList)
+          setFiles(info.fileList);
+          callback(info.fileList);
         }
       },
       onDrop(e) {
         // @ts-ignore
-        setFiles(e.dataTransfer.files)
-        callback(e.dataTransfer.files)
+        setFiles(e.dataTransfer.files);
+        callback(e.dataTransfer.files);
       },
       onRemove(e) {
         setFiles((curr) => {
-          curr = curr.filter((i) => i.uid !== e.uid)
-          callback(curr.length ? curr : null)
-          return [...curr]
-        })
-      }
-    }
-    return props
-  }
+          curr = curr.filter((i) => i.uid !== e.uid);
+          callback(curr.length ? curr : null);
+          return [...curr];
+        });
+      },
+    };
+    return props;
+  };
 
   const handleUploadFiles = async () => {
-    let publicUrls: string[] = []
+    let publicUrls: string[] = [];
 
     if (files.length) {
       for (let i = 0; i < files.length; i++) {
-        const file = files[i]?.originFileObj
+        const file = files[i]?.originFileObj;
 
         if (!!file) {
-          let extenstion = file.name.split(".").reverse()[0]
+          let extenstion = file.name.split(".").reverse()[0];
 
           const { data, error } = await supabase.storage
             .from("orders")
             // @ts-ignore
             .upload(`disavow/delivery/${order.ID}.${extenstion}`, file, {
               cacheControl: "3600",
-              upsert: true
-            })
+              upsert: true,
+            });
 
           if (!!error) {
-            console.log(error)
-            message.error(`${t("UPLOAD_FAILED")}`)
-            break
+            console.log(error);
+            message.error(`${t("UPLOAD_FAILED")}`);
+            break;
           }
 
-          let publicUrl = supabase.storage.from("orders").getPublicUrl(data.path)
+          let publicUrl = supabase.storage
+            .from("orders")
+            .getPublicUrl(data.path);
 
-          publicUrls.push(publicUrl.data.publicUrl)
+          publicUrls.push(publicUrl.data.publicUrl);
         }
       }
 
-      message.success(`${t("FILES_UPLOADED")}`)
+      message.success(`${t("FILES_UPLOADED")}`);
     }
 
-    return publicUrls
-  }
+    return publicUrls;
+  };
 
   const handleSubmit = async (values: any, { resetForm }: any) => {
-    let FILES = await handleUploadFiles()
+    let FILES = await handleUploadFiles();
 
-    let { error } = await (
-      await Axios.post("/api/admin/disavow/deliver", {
-        FILE_LINK: FILES?.length ? FILES[0] : null,
-        ID: order.ID,
-        CUSTOMER_ID: order.CUSTOMER_ID
-      })
-    ).data
+    let resp = await Axios.post("/api/admin/disavow/deliver", {
+      FILE_LINK: FILES?.length ? FILES[0] : null,
+      ID: order.ID,
+      CUSTOMER_ID: order.CUSTOMER_ID,
+    });
 
-    if (!!error) {
-      console.log(error)
-      return message.error(error.message)
+    if (!!resp.data.error) {
+      console.log(resp.data);
+      return message.error(resp.data.error.message);
     }
 
-    message.success("Order Finished successfully!")
+    message.success("Order Finished successfully!");
     // @ts-ignore
-    props?.onCancel()
-    resetForm()
+    props?.onCancel();
+    resetForm();
     onDone({
       ...order,
       FILE_LINK: FILES?.length ? FILES[0] : "",
-      STATUS: "FINISHED"
-    })
-  }
+      STATUS: "FINISHED",
+    });
+  };
 
   return (
     <PopupModal
@@ -127,18 +132,20 @@ export default function DeliverDisavowModal({ order, onDone, ...props }: Deliver
       onCancel={props.onCancel}
       className="max-w-[600px!important]"
       noDivider
-      header={<div className={cn("text-18 font-semibold")}>Deliver Order</div>}>
+      header={<div className={cn("text-18 font-semibold")}>Deliver Order</div>}
+    >
       <div className="text-14 mt-5 text-gray-600">
-        Are you sure you want to finish this order? Customer gets notified after finishing this
-        order.
+        Are you sure you want to finish this order? Customer gets notified after
+        finishing this order.
       </div>
 
       <Formik
         initialValues={{
-          FILES: []
+          FILES: [],
         }}
         validationSchema={DeliverDisavowOrderSchema}
-        onSubmit={handleSubmit}>
+        onSubmit={handleSubmit}
+      >
         {({ isSubmitting, setFieldValue }) => (
           <Form>
             <div className="mt-6">
@@ -151,17 +158,22 @@ export default function DeliverDisavowModal({ order, onDone, ...props }: Deliver
                 {...UploadInputProps((v) => setFieldValue("FILES", v))}
                 name="FILES"
                 multiple={false}
-                className="mt-5 flex min-h-[125px] flex-col items-center justify-center rounded-lg border border-gray-200 px-[24px] py-[16px]">
+                className="mt-5 flex min-h-[125px] flex-col items-center justify-center rounded-lg border border-gray-200 px-[24px] py-[16px]"
+              >
                 <>
                   <div className="text-14 text-content">
-                    <span className="text-primary font-medium">{t("Select document")}</span>{" "}
+                    <span className="text-primary font-medium">
+                      {t("Select document")}
+                    </span>{" "}
                     {t("or drop here")}
                   </div>
                   <div className="text-14 text-content">.TXT Only</div>
                 </>
               </CustomDragger>
               <ErrorMessage
-                render={(m) => <div className="text-14 p-1 text-red-500">{t(m)}</div>}
+                render={(m) => (
+                  <div className="text-14 p-1 text-red-500">{t(m)}</div>
+                )}
                 name="FILES"
                 component="div"
                 className="text-14 p-1 text-red-500"
@@ -173,13 +185,15 @@ export default function DeliverDisavowModal({ order, onDone, ...props }: Deliver
                 type="button"
                 disabled={isSubmitting}
                 onClick={props.onCancel}
-                className="text-16 flex h-[45px] w-full items-center justify-center rounded-lg border border-[#D0D5DD] bg-white font-semibold text-gray-700 shadow-[0_1px_2px_rgba(16,24,40,0.05)]">
+                className="text-16 flex h-[45px] w-full items-center justify-center rounded-lg border border-[#D0D5DD] bg-white font-semibold text-gray-700 shadow-[0_1px_2px_rgba(16,24,40,0.05)]"
+              >
                 Close
               </button>
               <FormButton
                 type="submit"
                 className="text-16 flex h-[45px] w-full items-center justify-center rounded-lg bg-[#4BC34B] font-semibold text-white"
-                loading={isSubmitting}>
+                loading={isSubmitting}
+              >
                 Finish order!
               </FormButton>
             </div>
@@ -187,5 +201,5 @@ export default function DeliverDisavowModal({ order, onDone, ...props }: Deliver
         )}
       </Formik>
     </PopupModal>
-  )
+  );
 }
