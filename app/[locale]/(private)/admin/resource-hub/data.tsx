@@ -31,7 +31,7 @@ export default function AdminResourceHubPage() {
   const [addEditModalOpen, setAddEditModalOpen] = useState(false);
   const [selectedResource, setSelectedResource] = useState<
     IResource | undefined
-  >();
+  >(undefined);
 
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState<string[]>([]);
@@ -80,14 +80,13 @@ export default function AdminResourceHubPage() {
   const fetchResources = async () => {
     try {
       setLoading(true);
-
       const res = await Axios.get("/api/admin/resource-hub/get-resources", {
         params: {
           page,
           pageSize,
           search: search || undefined,
-          category: category.length ? category : undefined,
-          subcategory: subcategory.length ? subcategory : undefined,
+          category: category.length ? category.join(",") : undefined,
+          subcategory: subcategory.length ? subcategory.join(",") : undefined,
         },
       });
 
@@ -156,7 +155,11 @@ export default function AdminResourceHubPage() {
       okType: "danger",
       centered: true,
       onOk: async () => {
-        await Axios.delete(`/api/admin/resource-hub/delete-resource/${resource.id}`);
+        await Axios.delete(`/api/admin/resource-hub/delete-resource`, {
+          data: {
+            id: resource.id,
+          },
+        });
         message.success(t("resourceDeletedSuccess"));
         fetchResources();
         fetchCategories();
@@ -174,6 +177,17 @@ export default function AdminResourceHubPage() {
     setVideoModalOpen(true);
   };
 
+  /* ---------------- MODAL ---------------- */
+  const openAddModal = () => {
+    setSelectedResource(undefined);
+    setAddEditModalOpen(true);
+  };
+
+  const openEditModal = (resource: IResource) => {
+    setSelectedResource(resource);
+    setAddEditModalOpen(true);
+  };
+
   return (
     <>
       {addEditModalOpen && (
@@ -187,7 +201,10 @@ export default function AdminResourceHubPage() {
               v.map((o) => o.value),
             ])
           )}
-          onCancel={() => setAddEditModalOpen(false)}
+          onCancel={() => {
+            setAddEditModalOpen(false);
+            setSelectedResource(undefined);
+          }}
           onSuccess={handleResourceSuccess}
         />
       )}
@@ -207,10 +224,7 @@ export default function AdminResourceHubPage() {
           <span>{t("editMode")}</span>
           <Switch checked={editMode} onChange={setEditMode} />
           {editMode && (
-            <Button
-              icon={<PlusOutlined />}
-              onClick={() => setAddEditModalOpen(true)}
-            >
+            <Button icon={<PlusOutlined />} onClick={openAddModal}>
               {t("addResource")}
             </Button>
           )}
@@ -240,10 +254,7 @@ export default function AdminResourceHubPage() {
         <ResourceList
           resources={resources}
           editable={editMode}
-          onEdit={(resource) => {
-            setSelectedResource(resource);
-            setAddEditModalOpen(true);
-          }}
+          onEdit={openEditModal}
           onDelete={handleDeleteResource}
           onPlayVideo={handlePlayVideo}
         />

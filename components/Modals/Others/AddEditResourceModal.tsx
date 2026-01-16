@@ -59,11 +59,6 @@ export default function AddEditResourceModal({
   const [loading, setLoading] = useState(false);
   const [uploading, setUploading] = useState(false);
 
-  // const supabase = createClient(
-  //   "https://bcdonqogkyftspshxahd.supabase.co",
-  //   "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJjZG9ucW9na3lmdHNwc2h4YWhkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjgzMTE2NjYsImV4cCI6MjA4Mzg4NzY2Nn0.gyOiaIjkoSBfAaV1kTQwAz5tbrw78ZflnRthfrlYE6c"
-  // );
-
   const initialValues = {
     title: resource?.title ?? "",
     content: resource?.content ?? "",
@@ -255,15 +250,17 @@ export default function AddEditResourceModal({
                   <Select
                     mode="tags"
                     maxTagCount={1}
-                    disabled={
-                      !values.category || availableSubcategories.length === 0
-                    }
+                    disabled={!values.category}
                     value={values.subcategory ? [values.subcategory] : []}
                     onChange={(vals) => {
                       const newValue = vals[vals.length - 1]?.trim() || "";
                       setFieldValue("subcategory", newValue);
                     }}
-                    placeholder={t("selectSubcategory")}
+                    placeholder={
+                      availableSubcategories.length === 0
+                        ? t("typeToAddSubcategory")
+                        : t("selectSubcategory")
+                    }
                     className="w-full"
                   >
                     {availableSubcategories.map((sub) => (

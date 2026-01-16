@@ -5005,8 +5005,9 @@
     "deleteConfirmDesc": "This action cannot be undone.",
     "delete": "Delete",
     "cancel": "Cancel",
-    "faqDeletedSuccess": "Resource deleted successfully",
+    "resourceDeletedSuccess": "Resource deleted successfully",
     "somethingWentWrong": "Something went wrong",
+    "failedToLoadCategories": "Failed to load categories",
     "editMode": "Edit mode",
     "filters": {
       "search": "Search resources",
@@ -5035,14 +5036,15 @@
       "categoryRequired": "Category is required",
       "subcategoryRequired": "Subcategory is required",
       "invalidVideoUrl": "Please enter a valid URL",
-      "faqCreatedSuccess": "Resource created successfully",
-      "faqUpdatedSuccess": "Resource updated successfully",
+      "resourceCreatedSuccess": "Resource created successfully",
+      "resourceUpdatedSuccess": "Resource updated successfully",
       "somethingWentWrong": "Something went wrong",
       "create": "Create",
       "save": "Save",
       "cancel": "Cancel",
       "attachments": "Attachments",
-      "uploadAttachment": "Upload attachment"
+      "uploadAttachment": "Upload attachment",
+      "typeToAddSubcategory": "Type to add subcategory"
     },
     "list": {
       "category": "Category",

@@ -5017,8 +5017,9 @@
     "deleteConfirmDesc": "Diese Aktion kann nicht rückgängig gemacht werden.",
     "delete": "Löschen",
     "cancel": "Abbrechen",
-    "faqDeletedSuccess": "Ressource erfolgreich gelöscht",
+    "resourceDeletedSuccess": "Ressource erfolgreich gelöscht",
     "somethingWentWrong": "Etwas ist schiefgelaufen",
+    "failedToLoadCategories": "Kategorien konnten nicht geladen werden",
     "editMode": "Bearbeitungsmodus",
     "filters": {
       "search": "Ressourcen durchsuchen",
@@ -5047,14 +5048,15 @@
       "categoryRequired": "Kategorie ist erforderlich",
       "subcategoryRequired": "Unterkategorie ist erforderlich",
       "invalidVideoUrl": "Bitte eine gültige URL eingeben",
-      "faqCreatedSuccess": "Ressource erfolgreich erstellt",
-      "faqUpdatedSuccess": "Ressource erfolgreich aktualisiert",
+      "resourceCreatedSuccess": "Ressource erfolgreich erstellt",
+      "resourceUpdatedSuccess": "Ressource erfolgreich aktualisiert",
       "somethingWentWrong": "Etwas ist schiefgelaufen",
       "create": "Erstellen",
       "save": "Speichern",
       "cancel": "Abbrechen",
       "attachments": "Anhänge",
-      "uploadAttachment": "Anhang hochladen"
+      "uploadAttachment": "Anhang hochladen",
+      "typeToAddSubcategory": "Typen Sie, um eine Unterkategorie hinzuzufügen"
     },
     "list": {
       "category": "Kategorie",
