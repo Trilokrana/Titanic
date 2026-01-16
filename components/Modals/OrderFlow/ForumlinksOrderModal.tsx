@@ -626,6 +626,7 @@ export default function ForumlinksOrderModal({
                                         )}
                                       >
                                         <div
+                                          className="flex-1 w-full h-full flex items-center"
                                           onClick={(e) => {
                                             e.stopPropagation();
                                             let chooseArr = [...chooseDueOnArr];
@@ -634,6 +635,7 @@ export default function ForumlinksOrderModal({
                                           }}
                                         >
                                           <Datepicker
+                                            popoverDirection="down"
                                             useRange={false}
                                             value={dateValueArr[index] || null}
                                             asSingle
@@ -660,13 +662,13 @@ export default function ForumlinksOrderModal({
                                               "Schedule publication"
                                             )}
                                             inputClassName={cn(
-                                              "border-transparent focus:border-transparent focus:ring-0 flex-1 border-0 p-0 w-[180px] text-14 focus:outline-none outline-none border-none",
+                                              "border-transparent focus:border-transparent focus:ring-0 flex-1 border-0 p-0 w-full text-14 focus:outline-none outline-none border-none text-left h-full cursor-pointer text-gray-700 font-medium placeholder:text-[#667085] bg-transparent",
                                               {
                                                 "opacity-60":
                                                   !chooseDueOnArr[index],
                                               }
                                             )}
-                                            containerClassName="relative w-full text-gray-700 picker-container"
+                                            containerClassName="relative w-full text-gray-700 picker-container flex items-center h-full"
                                             toggleIcon={() => <></>}
                                             minDate={new Date()}
                                           />
