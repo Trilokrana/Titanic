@@ -21,6 +21,7 @@ export default function AdminResourceHubPage() {
   const { modal } = App.useApp();
   const t = useTranslations("ResourceHub");
   const message = useMessage();
+  const isInitialMount = useRef(true);
   const searchDebounceRef = useRef<NodeJS.Timeout | null>(null);
 
   /* ---------------- STATE ---------------- */
@@ -72,10 +73,14 @@ export default function AdminResourceHubPage() {
 
   useEffect(() => {
     fetchCategories();
-  }, [fetchCategories]);
+  }, []);
 
   /* ---------------- FETCH RESOURCES ---------------- */
   const fetchResources = useCallback(async () => {
+    if (isInitialMount.current) {
+      isInitialMount.current = false;
+      return;
+    }
     try {
       setLoading(true);
       const res = await Axios.get("/api/admin/resource-hub/get-resources", {
@@ -98,6 +103,7 @@ export default function AdminResourceHubPage() {
     } finally {
       setLoading(false);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [page, pageSize, search, category, subcategory, message, t]);
 
   /* ---------------- DEBOUNCED SEARCH & FILTER ---------------- */
@@ -108,6 +114,7 @@ export default function AdminResourceHubPage() {
 
     searchDebounceRef.current = setTimeout(() => {
       setPage(1);
+      fetchResources();
     }, 400);
 
     return () => {
@@ -120,7 +127,7 @@ export default function AdminResourceHubPage() {
   /* ---------------- PAGE CHANGE ---------------- */
   useEffect(() => {
     fetchResources();
-  }, [page, fetchResources]);
+  }, [page]);
 
   /* ---------------- CREATE / UPDATE ---------------- */
   const handleResourceSuccess = async (
