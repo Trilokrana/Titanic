@@ -2,7 +2,7 @@
 
 import Axios from "@/utils/axios";
 import { App, Switch } from "antd";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { useMessage } from "@/hooks/useMessage";
 import { PlusOutlined } from "@ant-design/icons";
@@ -16,11 +16,16 @@ import AddEditResourceModal, {
 } from "@/components/Modals/Others/AddEditResourceModal";
 import PlayVideoModal from "@/components/Modals/Others/PlayVideoModal";
 import ResourceHubFilters from "@/components/Others/ResourceHubFilters";
+import { useDebounce } from "@/hooks/use-debounce";
 
 export default function AdminResourceHubPage() {
   const { modal } = App.useApp();
   const t = useTranslations("ResourceHub");
   const message = useMessage();
+
+  // Abort + dedupe
+  const abortControllerRef = useRef<AbortController | null>(null);
+  const lastRequestKeyRef = useRef<string>("");
 
   /* ---------------- STATE ---------------- */
   const [editMode, setEditMode] = useState(false);
@@ -31,6 +36,8 @@ export default function AdminResourceHubPage() {
   const [selectedResource, setSelectedResource] = useState<IResource>();
 
   const [search, setSearch] = useState("");
+  const debouncedSearch = useDebounce(search, 400);
+
   const [category, setCategory] = useState<string[]>([]);
   const [subcategory, setSubcategory] = useState<string[]>([]);
 
@@ -48,15 +55,15 @@ export default function AdminResourceHubPage() {
   const [count, setCount] = useState(0);
 
   /* ---------------- LOAD CATEGORIES ---------------- */
-  const fetchCategories = async () => {
+  const fetchCategories = useCallback(async () => {
     try {
       const res = await Axios.get("/api/admin/resource-hub/get-categories");
       const { categories: catList, subcategories: subMap } = res.data;
 
-      setCategories(catList.map((c: string) => ({ value: c, checked: false })));
+      setCategories((catList || []).map((c: string) => ({ value: c, checked: false })));
 
       const mappedSubs: Record<string, IFilterOpts[]> = {};
-      Object.entries(subMap).forEach(([cat, subs]) => {
+      Object.entries(subMap || {}).forEach(([cat, subs]) => {
         mappedSubs[cat] = (subs as string[]).map((s) => ({
           value: s,
           checked: false,
@@ -67,28 +74,45 @@ export default function AdminResourceHubPage() {
     } catch {
       message.error(t("failedToLoadCategories"));
     }
-  };
-  useEffect(() => {
-    const handler = setTimeout(() => {
-      fetchCategories();
-    }, 0);
+  }, [message, t]);
 
-    return () => {
-      clearTimeout(handler);
+  useEffect(() => {
+    fetchCategories();
+  }, [fetchCategories]);
+
+  /* ---------------- PARAMS + REQUEST KEY ---------------- */
+  const resourceParams = useMemo(() => {
+    return {
+      page,
+      pageSize,
+      search: debouncedSearch?.trim() || undefined,
+      category: category.length ? category.join(",") : undefined,
+      subcategory: subcategory.length ? subcategory.join(",") : undefined,
     };
-  }, []);
-  /* ---------------- FETCH RESOURCES ---------------- */
-  const fetchResources = async () => {
+  }, [page, pageSize, debouncedSearch, category, subcategory]);
+
+  const requestKey = useMemo(
+    () => JSON.stringify(resourceParams),
+    [resourceParams]
+  );
+
+  /* ---------------- FETCH RESOURCES (OPTIMIZED) ---------------- */
+  const fetchResources = useCallback(async () => {
+    // Dedupe same request (prevents double calls from effect churn)
+    if (lastRequestKeyRef.current === requestKey) return;
+    lastRequestKeyRef.current = requestKey;
+
+    // Cancel previous request
+    abortControllerRef.current?.abort();
+    const controller = new AbortController();
+    abortControllerRef.current = controller;
+
+    setLoading(true);
+
     try {
-      setLoading(true);
       const res = await Axios.get("/api/admin/resource-hub/get-resources", {
-        params: {
-          page,
-          pageSize,
-          search: search || undefined,
-          category: category.length ? category.join(",") : undefined,
-          subcategory: subcategory.length ? subcategory.join(",") : undefined,
-        },
+        params: resourceParams,
+        signal: controller.signal,
       });
 
       const total = res.data.count || 0;
@@ -97,28 +121,35 @@ export default function AdminResourceHubPage() {
       setCount(total);
       setPageCount(Math.ceil(total / pageSize));
     } catch (err: any) {
-      message.error(err?.message ?? t("somethingWentWrong"));
+      if (err?.name !== "AbortError" && err?.name !== "CanceledError") {
+        message.error(err?.message ?? t("somethingWentWrong"));
+        // allow retry if a real error happened
+        lastRequestKeyRef.current = "";
+      }
     } finally {
-      setLoading(false);
+      if (!controller.signal.aborted) setLoading(false);
     }
-  };
+  }, [requestKey, resourceParams, pageSize, message, t]);
 
-  /* ---------------- DEBOUNCED SEARCH & FILTER ---------------- */
   useEffect(() => {
-    const handler = setTimeout(() => {
-      setPage(1);
-      fetchResources();
-    }, 400);
+    setPage(1);
+    lastRequestKeyRef.current = "";
+  }, [debouncedSearch, category, subcategory]);
 
-    return () => {
-      clearTimeout(handler);
-    };
-  }, [search, category, subcategory]);
-
-  /* ---------------- PAGE CHANGE ---------------- */
+  /* ---------------- UNIFIED FETCH EFFECT ---------------- */
   useEffect(() => {
     fetchResources();
-  }, [page]);
+    return () => {
+      abortControllerRef.current?.abort();
+    };
+  }, [fetchResources]);
+
+  /* ---------------- CLEANUP ON UNMOUNT ---------------- */
+  useEffect(() => {
+    return () => {
+      abortControllerRef.current?.abort();
+    };
+  }, []);
 
   /* ---------------- CREATE / UPDATE ---------------- */
   const handleResourceSuccess = async (
@@ -138,11 +169,15 @@ export default function AdminResourceHubPage() {
 
       setAddEditModalOpen(false);
       setSelectedResource(undefined);
-      fetchCategories();
+
+      // Refresh both categories + resources
+      lastRequestKeyRef.current = ""; // Force refetch
+      await Promise.all([fetchCategories(), fetchResources()]);
     } catch {
       message.error(t("somethingWentWrong"));
     }
   };
+
 
   const handleDeleteResource = (resource: IResource) => {
     modal.confirm({
