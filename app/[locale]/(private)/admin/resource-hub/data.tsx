@@ -69,7 +69,13 @@ export default function AdminResourceHubPage() {
     }
   };
   useEffect(() => {
-    fetchCategories();
+    const handler = setTimeout(() => {
+      fetchCategories();
+    }, 1000);
+
+    return () => {
+      clearTimeout(handler);
+    };
   }, []);
   /* ---------------- FETCH RESOURCES ---------------- */
   const fetchResources = async () => {
