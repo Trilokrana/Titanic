@@ -233,13 +233,13 @@ export default function AddEditResourceModal({
                   <div className="font-semibold mb-1">{t("category")}</div>
                   <Select
                     value={values.category || undefined}
-                    className="w-full"
+                    className="w-full !h-[40px]"
                     placeholder={t("selectCategory")}
                     onChange={(val) => {
                       setFieldValue("category", val);
                       setFieldValue("subcategory", "");
                     }}
-                    dropdownRender={(menu) => (
+                    popupRender={(menu) => (
                       <>
                         {menu}
                         <Divider style={{ margin: "8px 0" }} />
@@ -283,14 +283,11 @@ export default function AddEditResourceModal({
                   <Select
                     value={values.subcategory || undefined}
                     disabled={!values.category}
-                    className="w-full"
-                    placeholder={
-                      availableSubcategories.length === 0
-                        ? t("typeToAddSubcategory")
-                        : t("selectSubcategory")
-                    }
-                    onChange={(val) => setFieldValue("subcategory", val)}
-                    dropdownRender={(menu) => (
+                    allowClear
+                    className="w-full !h-[40px]"
+                    placeholder={t("selectSubcategory")}
+                    onChange={(val) => setFieldValue("subcategory", val || "")}
+                    popupRender={(menu) => (
                       <>
                         {menu}
                         <Divider style={{ margin: "8px 0" }} />
@@ -345,7 +342,7 @@ export default function AddEditResourceModal({
               <div>
                 <div className="font-semibold mb-1">{t("attachments")}</div>
                 <Upload {...uploadProps}>
-                  <AntButton icon={<UploadOutlined />}>
+                  <AntButton icon={<UploadOutlined />} >
                     {t("uploadAttachment")}
                   </AntButton>
                 </Upload>

@@ -231,7 +231,11 @@ export default function AdminResourceHubPage() {
           <span>{t("editMode")}</span>
           <Switch checked={editMode} onChange={setEditMode} />
           {editMode && (
-            <Button icon={<PlusOutlined />} onClick={openAddModal}>
+            <Button
+              icon={<PlusOutlined />}
+              onClick={openAddModal}
+              className="!h-[40px]"
+            >
               {t("addResource")}
             </Button>
           )}
