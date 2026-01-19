@@ -2,6 +2,7 @@
 
 import Axios from "@/utils/axios";
 import { App, Switch } from "antd";
+import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { useMessage } from "@/hooks/useMessage";
 import { PlusOutlined } from "@ant-design/icons";
@@ -10,7 +11,6 @@ import Button from "@/components/Customized/Button";
 import Spinner from "@/components/Customized/Spinner";
 import Pagination from "@/components/Customized/Pagination";
 import ResourceList from "@/components/Others/ResourceList.tsx";
-import { useCallback, useEffect, useRef, useState } from "react";
 import AddEditResourceModal, {
   IResource,
 } from "@/components/Modals/Others/AddEditResourceModal";
@@ -21,8 +21,6 @@ export default function AdminResourceHubPage() {
   const { modal } = App.useApp();
   const t = useTranslations("ResourceHub");
   const message = useMessage();
-  const isInitialMount = useRef(true);
-  const searchDebounceRef = useRef<NodeJS.Timeout | null>(null);
 
   /* ---------------- STATE ---------------- */
   const [editMode, setEditMode] = useState(false);
@@ -50,7 +48,7 @@ export default function AdminResourceHubPage() {
   const [count, setCount] = useState(0);
 
   /* ---------------- LOAD CATEGORIES ---------------- */
-  const fetchCategories = useCallback(async () => {
+  const fetchCategories = async () => {
     try {
       const res = await Axios.get("/api/admin/resource-hub/get-categories");
       const { categories: catList, subcategories: subMap } = res.data;
@@ -69,18 +67,12 @@ export default function AdminResourceHubPage() {
     } catch {
       message.error(t("failedToLoadCategories"));
     }
-  }, [message, t]);
-
+  };
   useEffect(() => {
     fetchCategories();
   }, []);
-
   /* ---------------- FETCH RESOURCES ---------------- */
-  const fetchResources = useCallback(async () => {
-    if (isInitialMount.current) {
-      isInitialMount.current = false;
-      return;
-    }
+  const fetchResources = async () => {
     try {
       setLoading(true);
       const res = await Axios.get("/api/admin/resource-hub/get-resources", {
@@ -103,24 +95,17 @@ export default function AdminResourceHubPage() {
     } finally {
       setLoading(false);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [page, pageSize, search, category, subcategory, message, t]);
+  };
 
   /* ---------------- DEBOUNCED SEARCH & FILTER ---------------- */
   useEffect(() => {
-    if (searchDebounceRef.current) {
-      clearTimeout(searchDebounceRef.current);
-    }
-
-    searchDebounceRef.current = setTimeout(() => {
+    const handler = setTimeout(() => {
       setPage(1);
       fetchResources();
     }, 400);
 
     return () => {
-      if (searchDebounceRef.current) {
-        clearTimeout(searchDebounceRef.current);
-      }
+      clearTimeout(handler);
     };
   }, [search, category, subcategory]);
 
