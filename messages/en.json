@@ -5057,7 +5057,8 @@
       "cancel": "Cancel",
       "attachments": "Attachments",
       "uploadAttachment": "Upload attachment",
-      "typeToAddSubcategory": "Type to add subcategory"
+      "typeToAddSubcategory": "Type to add subcategory",
+      "typeToAddCategory": "Type to add category"
     },
     "list": {
       "category": "Category",

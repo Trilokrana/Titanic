@@ -5069,7 +5069,8 @@
       "cancel": "Abbrechen",
       "attachments": "Anhänge",
       "uploadAttachment": "Anhang hochladen",
-      "typeToAddSubcategory": "Typen Sie, um eine Unterkategorie hinzuzufügen"
+      "typeToAddSubcategory": "Typen Sie, um eine Unterkategorie hinzuzufügen",
+      "typeToAddCategory": "Typen Sie, um eine Kategorie hinzuzufügen"
     },
     "list": {
       "category": "Kategorie",

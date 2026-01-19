@@ -7,11 +7,19 @@ import { useTranslations } from "next-intl";
 import { useMessage } from "@/hooks/useMessage";
 import Modal from "@/components/Customized/Modal";
 import Input from "@/components/Customized/Input";
-import { UploadOutlined } from "@ant-design/icons";
+import QuillEditor from "@/components/Customized/QuillEditor";
+import { UploadOutlined, PlusOutlined } from "@ant-design/icons";
 import type { UploadFile, UploadProps } from "antd";
 import { ErrorMessage, Field, Form, Formik } from "formik";
-import QuillEditor from "@/components/Customized/QuillEditor";
-import { ModalProps, Select, Upload, Button as AntButton } from "antd";
+import {
+  ModalProps,
+  Select,
+  Upload,
+  Button as AntButton,
+  Divider,
+  Space,
+  Input as AntInput,
+} from "antd";
 
 const { Option } = Select;
 
@@ -56,8 +64,12 @@ export default function AddEditResourceModal({
   const message = useMessage();
 
   const isEdit = Boolean(resource?.id);
+
   const [loading, setLoading] = useState(false);
   const [uploading, setUploading] = useState(false);
+
+  const [newCategory, setNewCategory] = useState("");
+  const [newSubcategory, setNewSubcategory] = useState("");
 
   const initialValues = {
     title: resource?.title ?? "",
@@ -160,8 +172,8 @@ export default function AddEditResourceModal({
       initialValues={initialValues}
       validationSchema={validationSchema}
       onSubmit={handleSubmit}
-      validateOnMount
       enableReinitialize
+      validateOnMount
     >
       {({ values, isValid, dirty, setFieldValue, resetForm }) => {
         const availableSubcategories = values.category
@@ -220,16 +232,37 @@ export default function AddEditResourceModal({
                 <div>
                   <div className="font-semibold mb-1">{t("category")}</div>
                   <Select
-                    mode="tags"
-                    maxTagCount={1}
-                    value={values.category ? [values.category] : []}
-                    onChange={(vals) => {
-                      const newValue = vals[vals.length - 1]?.trim() || "";
-                      setFieldValue("category", newValue);
+                    value={values.category || undefined}
+                    className="w-full"
+                    placeholder={t("selectCategory")}
+                    onChange={(val) => {
+                      setFieldValue("category", val);
                       setFieldValue("subcategory", "");
                     }}
-                    placeholder={t("selectCategory")}
-                    className="w-full"
+                    dropdownRender={(menu) => (
+                      <>
+                        {menu}
+                        <Divider style={{ margin: "8px 0" }} />
+                        <Space style={{ padding: "0 8px 4px" }}>
+                          <AntInput
+                            placeholder={t("typeToAddCategory")}
+                            value={newCategory}
+                            onChange={(e) => setNewCategory(e.target.value)}
+                          />
+                          <AntButton
+                            type="text"
+                            icon={<PlusOutlined />}
+                            onClick={() => {
+                              if (!newCategory.trim()) return;
+                              setFieldValue("category", newCategory.trim());
+                              setNewCategory("");
+                            }}
+                          >
+                            Add
+                          </AntButton>
+                        </Space>
+                      </>
+                    )}
                   >
                     {categories.map((cat) => (
                       <Option key={cat} value={cat}>
@@ -248,20 +281,42 @@ export default function AddEditResourceModal({
                 <div>
                   <div className="font-semibold mb-1">{t("subcategory")}</div>
                   <Select
-                    mode="tags"
-                    maxTagCount={1}
+                    value={values.subcategory || undefined}
                     disabled={!values.category}
-                    value={values.subcategory ? [values.subcategory] : []}
-                    onChange={(vals) => {
-                      const newValue = vals[vals.length - 1]?.trim() || "";
-                      setFieldValue("subcategory", newValue);
-                    }}
+                    className="w-full"
                     placeholder={
                       availableSubcategories.length === 0
                         ? t("typeToAddSubcategory")
                         : t("selectSubcategory")
                     }
-                    className="w-full"
+                    onChange={(val) => setFieldValue("subcategory", val)}
+                    dropdownRender={(menu) => (
+                      <>
+                        {menu}
+                        <Divider style={{ margin: "8px 0" }} />
+                        <Space style={{ padding: "0 8px 4px" }}>
+                          <AntInput
+                            placeholder={t("typeToAddSubcategory")}
+                            value={newSubcategory}
+                            onChange={(e) => setNewSubcategory(e.target.value)}
+                          />
+                          <AntButton
+                            type="text"
+                            icon={<PlusOutlined />}
+                            onClick={() => {
+                              if (!newSubcategory.trim()) return;
+                              setFieldValue(
+                                "subcategory",
+                                newSubcategory.trim()
+                              );
+                              setNewSubcategory("");
+                            }}
+                          >
+                            Add
+                          </AntButton>
+                        </Space>
+                      </>
+                    )}
                   >
                     {availableSubcategories.map((sub) => (
                       <Option key={sub} value={sub}>
