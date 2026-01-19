@@ -71,7 +71,7 @@ export default function AdminResourceHubPage() {
   useEffect(() => {
     const handler = setTimeout(() => {
       fetchCategories();
-    }, 1000);
+    }, 0);
 
     return () => {
       clearTimeout(handler);
