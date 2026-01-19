@@ -13,7 +13,7 @@ import {
 import { useLocale, useTranslations } from "next-intl";
 import { Inter } from "next/font/google";
 import { Link } from "@/i18n/routing";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import styled from "styled-components";
 import {
   ArrowDownIcon,
@@ -36,6 +36,7 @@ import ProjectTabs from "./ProjectTabs";
 import DashboardCards from "./DashboardCards";
 import DashboardOverview from "./DashboardOverview";
 import DashboardLearningNews from "./DashboardLearningNews";
+import Axios from "@/utils/axios";
 const inter = Inter({ subsets: ["latin"] });
 
 const HeadingText = styled.div`
@@ -91,8 +92,10 @@ const StyledSegmented = styled(Segmented)`
 export default function dashboard() {
   const t = useTranslations("Dashboard");
   const lang = useLocale();
-
   const [tab, setTab] = useState("DEALS");
+  const [projects, setProjects] = useState<Array<any>>([]);
+  const [loading, setLoading] = useState(false);
+
   const TabsList = [
     {
       value: "DEALS",
@@ -103,6 +106,23 @@ export default function dashboard() {
       label: "Special Topics Deals",
     },
   ];
+
+  const fetchProjects = async () => {
+    try {
+      setLoading(true);
+      const res = await Axios.get("/api/v2/dashboard/get-dashboard-projects");
+      console.log("Projects:", res.data.data);
+      setProjects(res.data.data);
+    } catch (error) {
+      console.error("Error fetching projects:", error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchProjects();
+  }, []);
 
   return (
     <div>
@@ -271,7 +291,7 @@ export default function dashboard() {
                   />
                 </div>
               </div>
-              <ProjectTabs />
+              <ProjectTabs loading={loading} projects={projects} />
             </div>
 
             <div className="grid grid-rows-[1fr_1fr] gap-8 h-full">

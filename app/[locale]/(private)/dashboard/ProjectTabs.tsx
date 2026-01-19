@@ -1,7 +1,7 @@
 "use client";
 import SemiCircleProgressBar from "@/components/Customized/SemiCircleProgressBar";
 import { PlusCircleIcon } from "@/components/Icons";
-import { Input, message, Tabs } from "antd";
+import { Input, message, Tabs, Spin } from "antd";
 import dynamic from "next/dynamic";
 import React, { useState, useEffect, useMemo } from "react";
 import styled from "styled-components";
@@ -13,6 +13,9 @@ import {
   DashboardOverviewIcon,
   DashboardPerplexityIcon,
 } from "./icons";
+import Show from "@/components/Others/Show";
+import Image from "next/image";
+import Axios from "@/utils/axios";
 const DashboardTrafficChart = dynamic(() => import("./DashboardTrafficChart"), {
   ssr: false,
 });
@@ -32,22 +35,76 @@ const StyledTab = styled(Tabs)`
   }
 `;
 
-const projects = [
-  {
-    domain: "ahoi-schiff.de",
-    id: 1,
-  },
-  {
-    domain: "beispielprojekt.de",
-    id: 2,
-  },
-  {
-    domain: "meinprojekt.com",
-    id: 3,
-  },
-];
+interface Project {
+  PROJECT: string;
+  THUMBNAIL: string | null;
+}
 
-const TabContent = () => {
+interface ProjectTabsProps {
+  projects: Project[];
+  loading: boolean;
+}
+
+interface ProjectMetrics {
+  DR: number;
+  KEYWORDS: number;
+  TRAFFIC: number;
+  RD: number;
+}
+
+const MetricsFormattedNumber = (num: number) => {
+  if (num >= 1000000) {
+    return (num / 1000000).toFixed(1).replace(/\.0$/, "") + "M";
+  }
+  if (num >= 1000) {
+    return (num / 1000).toFixed(1).replace(/\.0$/, "") + "K";
+  }
+  return num.toString();
+};
+
+const TabContent = ({ activeKey }: { activeKey: string | undefined }) => {
+  const [metrics, setMetrics] = useState<ProjectMetrics | null>(null);
+  const [loading, setLoading] = useState<boolean>(false);
+
+  const fetchMetrics = async () => {
+    try {
+      setLoading(true);
+      setMetrics(null);
+      const res = await Axios.get(
+        "/api/v2/dashboard/get-dashboard-project-metrics",
+        {
+          params: {
+            project: activeKey,
+          },
+        }
+      );
+      console.log("Metrics:", res.data.data);
+      setMetrics(res.data.data);
+    } catch (error) {
+      console.error("Error fetching metrics:", error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    // You can fetch project data based on activeKey here if needed
+    if (activeKey) {
+      fetchMetrics();
+    }
+  }, [activeKey]);
+
+  if (loading || !metrics) {
+    return (
+      <div className="p-0 border border-t-0 border-[#E9EAEB] rounded-b-lg -mt-4 min-h-[526.15px]">
+        <div className="px-4 pt-4">
+          <div className="h-[400px] flex flex-col gap-[20px] items-center justify-center">
+            <Spin />
+          </div>
+        </div>
+      </div>
+    );
+  }
   return (
     <div className="p-0 border border-t-0 border-[#E9EAEB] rounded-b-lg -mt-4">
       <div className="px-4 pt-4">
@@ -68,7 +125,7 @@ const TabContent = () => {
 
               <div className="flex gap-2 -mt-1">
                 <div className="text-[32px] leading-normal font-medium text-[#0080FF]">
-                  77
+                  {metrics?.DR}
                 </div>
                 <div className="flex flex-col justify-center text-sm font-medium">
                   <span className=" text-[#067647] leading-[17px]">+3</span>
@@ -78,7 +135,7 @@ const TabContent = () => {
               {/* DR Chart */}
               <div className="">
                 <SemiCircleProgressBar
-                  progress={77}
+                  progress={metrics?.DR}
                   size={176}
                   strokeWidth={16}
                   startColor="#0080FF1A"
@@ -98,7 +155,7 @@ const TabContent = () => {
 
               <div className="flex gap-2 -mt-1">
                 <div className="text-[32px] leading-normal font-medium text-[#0080FF]">
-                  429.9K
+                  {MetricsFormattedNumber(metrics.TRAFFIC)}
                 </div>
                 <div className="flex items-end pb-[14px] text-sm font-medium ">
                   <span className=" text-[#067647] leading-[8px]">+31.8K</span>
@@ -181,7 +238,7 @@ const TabContent = () => {
 
               <div className="flex gap-2 -mt-1">
                 <div className="text-[32px] leading-normal font-medium text-[#0080FF]">
-                  273
+                  {MetricsFormattedNumber(metrics.KEYWORDS)}
                 </div>
                 <div className="flex items-end pb-[16px] text-sm font-medium ">
                   <span className=" text-[#067647] leading-[6px]">+97</span>
@@ -198,7 +255,7 @@ const TabContent = () => {
 
               <div className="flex gap-2 -mt-1">
                 <div className="text-[32px] leading-normal font-semibold text-[#0080FF]">
-                  273
+                  {MetricsFormattedNumber(metrics.RD)}
                 </div>
                 <div className="flex items-end pb-[16px] text-sm font-medium ">
                   <span className=" text-[#067647] leading-[6px]">+97</span>
@@ -355,78 +412,113 @@ const TabContent = () => {
   );
 };
 
-const ProjectTabs = () => {
+const CreateProjectLabel = () => (
+  <div className="py-[5px] px-3 flex gap-1 bg-[#F5F8FA] rounded-[30px] max-w-min max-h-[34px] items-center cursor-pointer">
+    <PlusCircleIcon />
+    <div className="text-[#2B456B] text-[12px] leading-6 font-medium whitespace-nowrap">
+      Project
+    </div>
+  </div>
+);
+
+const CreateProjectTabContent = ({
+  loading = false,
+}: {
+  loading?: boolean;
+}) => (
+  <div className="p-0 border border-t-0 border-[#E9EAEB] rounded-b-lg -mt-4 min-h-[526.15px]">
+    <div className="px-4 pt-4">
+      <div className="text-[16px] font-medium pb-1.5">
+        <div className="relative">
+          <span>SEO Insights & AI citations</span>
+          <DashboardInfoIcon className="absolute left-[200px] top-0 w-4" />
+        </div>
+      </div>
+      <hr />
+      <Show IF={loading}>
+        <div className="h-[400px] flex flex-col gap-[20px] items-center justify-center">
+          <Spin />
+        </div>
+      </Show>
+      <Show IF={!loading}>
+        <div className="h-[400px] flex flex-col gap-[20px] items-center justify-center">
+          <div className="text-center text-[#2B456B] text-[24px] font-medium leading-[120%]">
+            Add your first project <br />
+            to view your Statistics
+          </div>
+          <Input
+            placeholder="Your Website URL"
+            className="h-[42px] !w-[360px] !rounded-[1000px] !border-[1.5px] !border-[#3E4FEA] placeholder:!text-[#ABABAB] placeholder:!leading-[20px]"
+          />
+        </div>
+      </Show>
+    </div>
+  </div>
+);
+
+const ProjectTabs = ({ projects, loading }: ProjectTabsProps) => {
+  const [activeKey, setActiveKey] = useState<string | undefined>(undefined);
+
+  const onChange = (newActiveKey: string) => {
+    setActiveKey(newActiveKey);
+  };
+
+  useEffect(() => {
+    if (!loading && projects.length > 0) {
+      setActiveKey(projects[0].PROJECT);
+    } else {
+      setActiveKey("create");
+    }
+  }, [projects, loading]);
+
   const items = useMemo(() => {
     const mapped = projects.map((project, index) => ({
       label: (
-        <div className="py-[5px] px-3 flex gap-[3px] bg-[#F5F8FA] rounded-[30px] max-w-min max-h-[34px]">
-          <div className="text-[#2B456B] text-[12px] leading-6 font-medium whitespace-nowrap">
-            {project.domain}
+        <div className="py-[5px] px-3 flex items-center gap-[3px] bg-[#F5F8FA] rounded-[30px] max-w-[140px] max-h-[34px]">
+          <Show IF={!!project.THUMBNAIL}>
+            <Image
+              src={project.THUMBNAIL!}
+              alt={project.PROJECT}
+              width={24}
+              height={24}
+              className="w-4 h-4 rounded-full object-cover"
+            />
+          </Show>
+
+          <div className="text-[#2B456B] text-[12px] leading-6 font-medium whitespace-nowrap text-ellipsis overflow-hidden">
+            {project.PROJECT}
           </div>
         </div>
       ),
-      children: <TabContent />,
-      key: `${index + 1}`,
+      children: <TabContent activeKey={activeKey} />,
+      key: project.PROJECT,
     }));
 
     mapped.push({
-      label: (
-        <div
-          onClick={(e) => {
-            // e.preventDefault();
-            // alert("OK");
-          }}
-          className="py-[5px] px-3 flex gap-1 bg-[#F5F8FA] rounded-[30px] max-w-min max-h-[34px] items-center cursor-pointer"
-        >
-          <PlusCircleIcon />
-          <div className="text-[#2B456B] text-[12px] leading-6 font-medium whitespace-nowrap">
-            Project
-          </div>
-        </div>
-      ),
-      children: (
-        <div className="p-0 border border-t-0 border-[#E9EAEB] rounded-b-lg -mt-4 min-h-[526.15px]">
-          <div className="px-4 pt-4">
-            <div className="text-[16px] font-medium pb-1.5">
-              <div className="relative">
-                <span>SEO Insights & AI citations</span>
-                <DashboardInfoIcon className="absolute left-[200px] top-0 w-4" />
-              </div>
-            </div>
-            <hr />
-            <div className="h-[400px] flex flex-col gap-[20px] items-center justify-center">
-              <div className="text-center text-[#2B456B] text-[24px] font-medium leading-[120%]">
-                Add your first project <br />
-                to view your Statistics
-              </div>
-              <Input
-                placeholder="Your Website URL"
-                className="h-[42px] !w-[360px] !rounded-[1000px] !border-[1.5px] !border-[#3E4FEA] placeholder:!text-[#ABABAB] placeholder:!leading-[20px]"
-              />
-            </div>
-          </div>
-        </div>
-      ),
-      key: "4",
+      label: <CreateProjectLabel />,
+      children: <CreateProjectTabContent />,
+      key: "create",
     });
 
     return mapped;
-  }, [projects]);
+  }, [projects, activeKey]);
 
-  const [activeKey, setActiveKey] = useState<string | undefined>(items[0]?.key);
-
-  const onChange = (newActiveKey: string) => {
-    // if (newActiveKey !== "4") {
-    //   setActiveKey(newActiveKey);
-    // }
-    setActiveKey(newActiveKey);
-  };
   return (
     <StyledTab
       type="card"
       onChange={onChange}
-      activeKey={activeKey}
-      items={items}
+      activeKey={loading ? `loading` : activeKey}
+      items={
+        loading
+          ? [
+              {
+                label: <CreateProjectLabel />,
+                children: <CreateProjectTabContent loading={loading} />,
+                key: `loading`,
+              },
+            ]
+          : items
+      }
     />
   );
 };
