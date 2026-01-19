@@ -138,7 +138,6 @@ export default function AdminResourceHubPage() {
 
       setAddEditModalOpen(false);
       setSelectedResource(undefined);
-      fetchResources();
       fetchCategories();
     } catch {
       message.error(t("somethingWentWrong"));
@@ -157,7 +156,6 @@ export default function AdminResourceHubPage() {
             data: { id: resource.id },
           });
           message.success(t("resourceDeletedSuccess"));
-          fetchResources();
           fetchCategories();
         } catch {
           message.error(t("somethingWentWrong"));
