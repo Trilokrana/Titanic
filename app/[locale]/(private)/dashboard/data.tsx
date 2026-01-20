@@ -37,6 +37,8 @@ import DashboardCards from "./DashboardCards";
 import DashboardOverview from "./DashboardOverview";
 import DashboardLearningNews from "./DashboardLearningNews";
 import Axios from "@/utils/axios";
+import Favicon from "@/components/Customized/Favicon";
+import { extractDomain, truncate } from "@/utils/functions";
 const inter = Inter({ subsets: ["latin"] });
 
 const HeadingText = styled.div`
@@ -94,7 +96,10 @@ export default function dashboard() {
   const lang = useLocale();
   const [tab, setTab] = useState("DEALS");
   const [projects, setProjects] = useState<Array<any>>([]);
+  const [linkfinderData, setLinkfinderData] = useState<any>(null);
+  const [dealsData, setDealsData] = useState<any>(null);
   const [loading, setLoading] = useState(false);
+  const [loadingExtras, setLoadingExtras] = useState(false);
 
   const TabsList = [
     {
@@ -120,8 +125,22 @@ export default function dashboard() {
     }
   };
 
+  const fetchExtas = async () => {
+    try {
+      setLoadingExtras(true);
+      const res = await Axios.get("/api/v2/dashboard/get-dashboard-extras");
+      setLinkfinderData(res.data.linkfinderData);
+      setDealsData(res.data.dealsData);
+    } catch (error) {
+      console.error("Error fetching extras:", error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
   useEffect(() => {
     fetchProjects();
+    fetchExtas();
   }, []);
 
   return (
@@ -332,19 +351,23 @@ export default function dashboard() {
                   }}
                   className="w-[642px] h-[578px] absolute -bottom-[142px] -right-[72px] rounded-full blur-[15px]"
                 ></div>
-                <div className="left-8 bottom-8 absolute w-[68px] flex flex-col items-center gap-2">
-                  <Button
-                    type="primary"
-                    shape="circle"
-                    $color="#FFFFFF4D"
-                    className="w-12! h-12! flex items-center justify-center"
-                    icon={
-                      <PlusCircleIcon className="w-[21.5px] h-[21.5px] stroke-white" />
-                    }
-                  />
-                  <div className="text-white text-12 leading-[18px]">
-                    Add project
-                  </div>
+
+                <div className="left-8 bottom-8 absolute w-[68px] flex items-center gap-2">
+                  {linkfinderData &&
+                    linkfinderData?.map((item: any, index: number) => (
+                      <div
+                        className="flex flex-col items-center gap-2"
+                        key={index}
+                      >
+                        <Favicon
+                          target={item.PROJECT}
+                          className="h-[48px] w-[48px]  rounded-full z-10 text-content"
+                        />
+                        <div className="text-[#8A8D95] text-[11px] text-center whitespace-nowrap font-medium z-10">
+                          {truncate(extractDomain(item.PROJECT), 14)}
+                        </div>
+                      </div>
+                    ))}
                 </div>
               </div>
 
@@ -422,21 +445,16 @@ export default function dashboard() {
                     />
                   </div>
                   <div className="mt-6 space-y-3">
-                    {[
-                      "rhein-lahn-info.de",
-                      "arzttermine.de",
-                      "justeo.fr",
-                      "moneycab.com",
-                    ].map((item, index) => (
+                    {dealsData?.map((item: any, index: number) => (
                       <div
-                        className="py-[5px] px-3 flex gap-[3px] bg-[#F5F8FA] rounded-[30px] max-w-min max-h-[34px]"
+                        className="py-[5px] px-3 flex gap-[4px] bg-[#F5F8FA] rounded-[30px] max-w-min max-h-[34px]"
                         key={index}
                       >
                         <div className="text-[#2B456B] text-[12px] leading-6 font-medium whitespace-nowrap">
-                          {item}
+                          {item.DOMAIN}
                         </div>
                         <div className="text-[#079455] text-[12px] leading-6 font-normal whitespace-nowrap">
-                          -15%
+                          -{item.SALE}%
                         </div>
                       </div>
                     ))}

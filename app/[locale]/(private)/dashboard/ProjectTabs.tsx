@@ -102,7 +102,7 @@ const TabContent = ({ activeKey }: { activeKey: string | undefined }) => {
 
   if (loading || !metrics) {
     return (
-      <div className="p-0 border border-t-0 border-[#E9EAEB] rounded-b-lg -mt-4 min-h-[526.15px]">
+      <div className="p-0 border border-t-0 border-[#E9EAEB] rounded-b-lg -mt-4 min-h-[534.15px]">
         <div className="px-4 pt-4">
           <div className="h-[400px] flex flex-col gap-[20px] items-center justify-center">
             <Spin />
@@ -137,9 +137,9 @@ const TabContent = ({ activeKey }: { activeKey: string | undefined }) => {
                   <Show IF={!!oldMetrics?.DR}>
                     <span
                       className={clsx("leading-[17px] absolute top-1", {
-                        "text-[#067647]": oldMetrics!.DR! - metrics!.DR < 0,
-                        "text-[#F08700]": oldMetrics!.DR! - metrics!.DR > 0,
-                        hidden: oldMetrics!.DR! - metrics!.DR === 0,
+                        "text-[#067647]": metrics?.DR! - oldMetrics?.DR! > 0,
+                        "text-[#F08700]": metrics?.DR! - oldMetrics?.DR! < 0,
+                        hidden: metrics?.DR! - oldMetrics?.DR! === 0,
                       })}
                     >
                       {metrics?.DR! - oldMetrics?.DR! > 0 ? "+" : ""}
@@ -182,10 +182,10 @@ const TabContent = ({ activeKey }: { activeKey: string | undefined }) => {
                     <span
                       className={clsx("leading-[8px]", {
                         "text-[#067647]":
-                          oldMetrics!.TRAFFIC! - metrics!.TRAFFIC < 0,
+                          oldMetrics?.TRAFFIC! - metrics?.TRAFFIC < 0,
                         "text-[#F08700]":
-                          oldMetrics!.TRAFFIC! - metrics!.TRAFFIC > 0,
-                        hidden: oldMetrics!.TRAFFIC! - metrics!.TRAFFIC === 0,
+                          oldMetrics?.TRAFFIC! - metrics?.TRAFFIC > 0,
+                        hidden: oldMetrics?.TRAFFIC! - metrics?.TRAFFIC === 0,
                       })}
                     >
                       {metrics?.TRAFFIC! - oldMetrics?.TRAFFIC! > 0 ? "+" : ""}
@@ -280,10 +280,10 @@ const TabContent = ({ activeKey }: { activeKey: string | undefined }) => {
                     <span
                       className={clsx("leading-[6px]", {
                         "text-[#067647]":
-                          oldMetrics!.KEYWORDS! - metrics!.KEYWORDS < 0,
+                          oldMetrics?.KEYWORDS! - metrics?.KEYWORDS < 0,
                         "text-[#F08700]":
-                          oldMetrics!.KEYWORDS! - metrics!.KEYWORDS > 0,
-                        hidden: oldMetrics!.KEYWORDS! - metrics!.KEYWORDS === 0,
+                          oldMetrics?.KEYWORDS! - metrics?.KEYWORDS > 0,
+                        hidden: oldMetrics?.KEYWORDS! - metrics?.KEYWORDS === 0,
                       })}
                     >
                       {metrics?.KEYWORDS! - oldMetrics?.KEYWORDS! > 0
@@ -313,9 +313,9 @@ const TabContent = ({ activeKey }: { activeKey: string | undefined }) => {
                   <Show IF={!!oldMetrics?.RD}>
                     <span
                       className={clsx("leading-[6px]", {
-                        "text-[#067647]": metrics!.RD! - oldMetrics!.RD! > 0,
-                        "text-[#F08700]": metrics!.RD! - oldMetrics!.RD! < 0,
-                        hidden: metrics!.RD! - oldMetrics!.RD! === 0,
+                        "text-[#067647]": metrics?.RD! - oldMetrics?.RD! > 0,
+                        "text-[#F08700]": metrics?.RD! - oldMetrics?.RD! < 0,
+                        hidden: metrics?.RD! - oldMetrics?.RD! === 0,
                       })}
                     >
                       {metrics?.RD! - oldMetrics?.RD! > 0 ? "+" : ""}
@@ -489,7 +489,7 @@ const CreateProjectTabContent = ({
 }: {
   loading?: boolean;
 }) => (
-  <div className="p-0 border border-t-0 border-[#E9EAEB] rounded-b-lg -mt-4 min-h-[526.15px]">
+  <div className="p-0 border border-t-0 border-[#E9EAEB] rounded-b-lg -mt-4 min-h-[534.15px]">
     <div className="px-4 pt-4">
       <div className="text-[16px] font-medium pb-1.5">
         <div className="relative">
