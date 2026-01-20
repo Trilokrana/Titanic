@@ -110,7 +110,7 @@ export default function AdminPublishersPage() {
             <div className="flex gap-3 text-sm leading-5 text-slate-700">
               <Button
                 onClick={() => setModalOpen(true)}
-                className="h-[40px]"
+                className="h-[40px]!"
                 icon={<PlusCircleIcon className="stroke-white" />}
                 type="primary"
               >

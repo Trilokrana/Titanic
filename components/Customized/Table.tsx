@@ -160,6 +160,7 @@ interface CustomTableProps<T> {
   scrollX?: number | true;
   scrollY?: number;
   onTableChange?: (pagination: any, filters: any, sorter: any) => void;
+  pagination?: false | object;
 }
 
 export const Table = <T extends object>({
@@ -171,6 +172,7 @@ export const Table = <T extends object>({
   scrollX,
   scrollY,
   onTableChange,
+  pagination,
 }: CustomTableProps<T>) => {
   return (
     <AntTable
@@ -180,6 +182,7 @@ export const Table = <T extends object>({
       loading={loading}
       className={className}
       onChange={onTableChange}
+      pagination={pagination}
       scroll={{ x: scrollX, y: scrollY }}
       components={{
         header: {

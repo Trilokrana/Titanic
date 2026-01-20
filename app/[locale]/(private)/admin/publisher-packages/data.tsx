@@ -134,7 +134,7 @@ const AdminPublisherPackagesPage = () => {
                     onClick={() => {
                       setAddPackageModalOpen(true);
                     }}
-                    className="h-[40px]"
+                    className="h-[40px]!"
                     icon={<PlusCircleIcon className="stroke-white!" />}
                     type="primary"
                   >

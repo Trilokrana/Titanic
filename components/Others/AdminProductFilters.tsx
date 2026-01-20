@@ -222,7 +222,7 @@ export default function AdminProductFilters({
     <div>
       <div className="flex items-center justify-between px-6 pb-6 font-medium text-[#6b7280]">
         <div className="flex items-center gap-3">
-          <SearchInput placeholder={t("Search")} value={searchVal} onChange={handleSearchChange} />
+          <SearchInput placeholder={t("Search")} className="h-[40px]!" value={searchVal} onChange={handleSearchChange} />
 
           {/* <FilterDropdown
           label="Language"
