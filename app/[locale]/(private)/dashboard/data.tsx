@@ -200,12 +200,12 @@ export default function dashboard() {
               message={
                 <div className="">
                   <div className="text-[#3E4FEA] font-semibold leading-6 text-[16px]">
-                    {t("Stay up to date with the latest news and updates")}
+                    {"Stay up to date with the latest news and updates"}
                   </div>
                   <div className="font-normal text-[#2B456B] leading-6 text-[16px]">
-                    {t(
+                    {
                       "Lorem ipsum dolor sit amet consectetur odio nunc adipiscing viverra."
-                    )}
+                    }
                   </div>
                 </div>
               }

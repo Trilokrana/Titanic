@@ -16,6 +16,7 @@ import {
 import Show from "@/components/Others/Show";
 import Image from "next/image";
 import Axios from "@/utils/axios";
+import clsx from "clsx";
 const DashboardTrafficChart = dynamic(() => import("./DashboardTrafficChart"), {
   ssr: false,
 });
@@ -53,23 +54,28 @@ interface ProjectMetrics {
 }
 
 const MetricsFormattedNumber = (num: number) => {
-  if (num >= 1000000) {
-    return (num / 1000000).toFixed(1).replace(/\.0$/, "") + "M";
+  const absNum = Math.abs(num);
+  const sign = num < 0 ? "-" : "";
+
+  if (absNum >= 1000000) {
+    return sign + (absNum / 1000000).toFixed(1).replace(/\.0$/, "") + "M";
   }
-  if (num >= 1000) {
-    return (num / 1000).toFixed(1).replace(/\.0$/, "") + "K";
+  if (absNum >= 1000) {
+    return sign + (absNum / 1000).toFixed(1).replace(/\.0$/, "") + "K";
   }
-  return num.toString();
+  return num?.toString();
 };
 
 const TabContent = ({ activeKey }: { activeKey: string | undefined }) => {
   const [metrics, setMetrics] = useState<ProjectMetrics | null>(null);
+  const [oldMetrics, setOldMetrics] = useState<ProjectMetrics | null>(null);
   const [loading, setLoading] = useState<boolean>(false);
 
   const fetchMetrics = async () => {
     try {
       setLoading(true);
       setMetrics(null);
+      setOldMetrics(null);
       const res = await Axios.get(
         "/api/v2/dashboard/get-dashboard-project-metrics",
         {
@@ -78,8 +84,8 @@ const TabContent = ({ activeKey }: { activeKey: string | undefined }) => {
           },
         }
       );
-      console.log("Metrics:", res.data.data);
-      setMetrics(res.data.data);
+      setMetrics(res.data.metrics);
+      setOldMetrics(res.data.oldMetrics);
     } catch (error) {
       console.error("Error fetching metrics:", error);
     } finally {
@@ -127,9 +133,23 @@ const TabContent = ({ activeKey }: { activeKey: string | undefined }) => {
                 <div className="text-[32px] leading-normal font-medium text-[#0080FF]">
                   {metrics?.DR}
                 </div>
-                <div className="flex flex-col justify-center text-sm font-medium">
-                  <span className=" text-[#067647] leading-[17px]">+3</span>
-                  <span className="text-[#2B456B]  leading-[17px]">/100</span>
+                <div className="flex flex-col justify-end text-sm font-medium relative">
+                  <Show IF={!!oldMetrics?.DR}>
+                    <span
+                      className={clsx("leading-[17px] absolute top-1", {
+                        "text-[#067647]": oldMetrics!.DR! - metrics!.DR < 0,
+                        "text-[#F08700]": oldMetrics!.DR! - metrics!.DR > 0,
+                        hidden: oldMetrics!.DR! - metrics!.DR === 0,
+                      })}
+                    >
+                      {metrics?.DR! - oldMetrics?.DR! > 0 ? "+" : ""}
+                      {MetricsFormattedNumber(metrics?.DR! - oldMetrics?.DR!)}
+                    </span>
+                  </Show>
+
+                  <span className="text-[#2B456B]  leading-[17px] absolute top-5">
+                    /100
+                  </span>
                 </div>
               </div>
               {/* DR Chart */}
@@ -158,7 +178,22 @@ const TabContent = ({ activeKey }: { activeKey: string | undefined }) => {
                   {MetricsFormattedNumber(metrics.TRAFFIC)}
                 </div>
                 <div className="flex items-end pb-[14px] text-sm font-medium ">
-                  <span className=" text-[#067647] leading-[8px]">+31.8K</span>
+                  <Show IF={!!oldMetrics?.TRAFFIC}>
+                    <span
+                      className={clsx("leading-[8px]", {
+                        "text-[#067647]":
+                          oldMetrics!.TRAFFIC! - metrics!.TRAFFIC < 0,
+                        "text-[#F08700]":
+                          oldMetrics!.TRAFFIC! - metrics!.TRAFFIC > 0,
+                        hidden: oldMetrics!.TRAFFIC! - metrics!.TRAFFIC === 0,
+                      })}
+                    >
+                      {metrics?.TRAFFIC! - oldMetrics?.TRAFFIC! > 0 ? "+" : ""}
+                      {MetricsFormattedNumber(
+                        metrics?.TRAFFIC! - oldMetrics?.TRAFFIC!
+                      )}
+                    </span>
+                  </Show>
                 </div>
               </div>
               {/* Traffic Chart */}
@@ -241,7 +276,24 @@ const TabContent = ({ activeKey }: { activeKey: string | undefined }) => {
                   {MetricsFormattedNumber(metrics.KEYWORDS)}
                 </div>
                 <div className="flex items-end pb-[16px] text-sm font-medium ">
-                  <span className=" text-[#067647] leading-[6px]">+97</span>
+                  <Show IF={!!oldMetrics?.KEYWORDS}>
+                    <span
+                      className={clsx("leading-[6px]", {
+                        "text-[#067647]":
+                          oldMetrics!.KEYWORDS! - metrics!.KEYWORDS < 0,
+                        "text-[#F08700]":
+                          oldMetrics!.KEYWORDS! - metrics!.KEYWORDS > 0,
+                        hidden: oldMetrics!.KEYWORDS! - metrics!.KEYWORDS === 0,
+                      })}
+                    >
+                      {metrics?.KEYWORDS! - oldMetrics?.KEYWORDS! > 0
+                        ? "+"
+                        : ""}
+                      {MetricsFormattedNumber(
+                        metrics?.KEYWORDS! - oldMetrics?.KEYWORDS!
+                      )}
+                    </span>
+                  </Show>
                 </div>
               </div>
               <hr />
@@ -258,7 +310,18 @@ const TabContent = ({ activeKey }: { activeKey: string | undefined }) => {
                   {MetricsFormattedNumber(metrics.RD)}
                 </div>
                 <div className="flex items-end pb-[16px] text-sm font-medium ">
-                  <span className=" text-[#067647] leading-[6px]">+97</span>
+                  <Show IF={!!oldMetrics?.RD}>
+                    <span
+                      className={clsx("leading-[6px]", {
+                        "text-[#067647]": metrics!.RD! - oldMetrics!.RD! > 0,
+                        "text-[#F08700]": metrics!.RD! - oldMetrics!.RD! < 0,
+                        hidden: metrics!.RD! - oldMetrics!.RD! === 0,
+                      })}
+                    >
+                      {metrics?.RD! - oldMetrics?.RD! > 0 ? "+" : ""}
+                      {MetricsFormattedNumber(metrics?.RD! - oldMetrics?.RD!)}
+                    </span>
+                  </Show>
                 </div>
               </div>
             </div>
