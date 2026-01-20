@@ -62,6 +62,8 @@
     "react-dom": "18.3.1",
     "react-fast-marquee": "^1.6.5",
     "react-google-recaptcha": "^3.1.0",
+    "react-loom-player": "^1.6.0",
+    "react-quill-new": "^3.7.0",
     "react-tailwindcss-datepicker": "^2.0.0",
     "react-toastify": "^11.0.5",
     "recharts": "^3.5.1",

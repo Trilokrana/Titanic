@@ -51,28 +51,36 @@
 
 /* Tailwind v4 utility classes for font sizes and line heights */
 @layer utilities {
+
   /* Font size utilities using @theme values */
   .text-10 {
     font-size: var(--font-size-10) !important;
   }
+
   .text-12 {
     font-size: var(--font-size-12) !important;
   }
+
   .text-14 {
     font-size: var(--font-size-14) !important;
   }
+
   .text-16 {
     font-size: var(--font-size-16) !important;
   }
+
   .text-18 {
     font-size: var(--font-size-18) !important;
   }
+
   .text-20 {
     font-size: var(--font-size-20) !important;
   }
+
   .text-22 {
     font-size: var(--font-size-22) !important;
   }
+
   .text-24 {
     font-size: var(--font-size-24) !important;
   }
@@ -81,12 +89,15 @@
   .leading-18 {
     line-height: var(--line-height-18) !important;
   }
+
   .leading-20 {
     line-height: var(--line-height-20) !important;
   }
+
   .leading-22 {
     line-height: var(--line-height-22) !important;
   }
+
   .leading-24 {
     line-height: var(--line-height-24) !important;
   }
@@ -130,6 +141,7 @@
 }
 
 @layer base {
+
   *,
   *::before,
   *::after {
@@ -164,10 +176,10 @@
 .ant-select-selection-item,
 .ant-select-selection-placeholder,
 .ant-picker,
-.ant-picker-input > input,
+.ant-picker-input>input,
 .ant-form,
 .ant-form-item,
-.ant-form-item-label > label,
+.ant-form-item-label>label,
 .ant-modal,
 .ant-modal-title,
 .ant-modal-body,
@@ -230,12 +242,15 @@
 .line-height-18 {
   line-height: var(--line-height-18) !important;
 }
+
 .line-height-20 {
   line-height: var(--line-height-20) !important;
 }
+
 .line-height-22 {
   line-height: var(--line-height-22) !important;
 }
+
 .line-height-24 {
   line-height: var(--line-height-24) !important;
 }
@@ -244,6 +259,7 @@
   border-color: var(--color-border-1) !important;
   background-color: var(--color-cardBg) !important;
 }
+
 input.ant-checkbox {
   border-color: var(--color-border-2) !important;
 }
@@ -368,6 +384,7 @@ input:hover {
   from {
     opacity: 0;
   }
+
   to {
     opacity: 1;
   }
@@ -377,6 +394,7 @@ input:hover {
   from {
     opacity: 1;
   }
+
   to {
     opacity: 0;
   }
@@ -410,8 +428,10 @@ iframe #video {
 
 /* For IE, Edge and Firefox */
 .scrollbar-hidden {
-  -ms-overflow-style: none; /* IE and Edge */
-  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none;
+  /* IE and Edge */
+  scrollbar-width: none;
+  /* Firefox */
 }
 
 /* Custom class to hide number input arrows */
@@ -427,8 +447,10 @@ iframe #video {
 
 /* Tailwind-compatible way */
 .scrollbar-always {
-  scrollbar-width: auto; /* Firefox */
-  -ms-overflow-style: auto; /* IE 10+ */
+  scrollbar-width: auto;
+  /* Firefox */
+  -ms-overflow-style: auto;
+  /* IE 10+ */
 }
 
 .scrollbar-always::-webkit-scrollbar {
@@ -486,10 +508,12 @@ iframe #video {
   from {
     --angle: 0deg;
   }
+
   to {
     --angle: 360deg;
   }
 }
+
 /* Ant Design fixes */
 /* Fix component alignment issues */
 .ant-btn,
@@ -622,10 +646,11 @@ iframe #video {
 .ant-picker-dropdown-hidden {
   display: none !important;
 }
+
 /* --------------------------------------- */
 
-.ant-table-wrapper .ant-table-thead > tr > th,
-.ant-table-wrapper .ant-table-thead > tr > td {
+.ant-table-wrapper .ant-table-thead>tr>th,
+.ant-table-wrapper .ant-table-thead>tr>td {
   background: transparent !important;
 }
 
@@ -644,15 +669,17 @@ select:focus {
 .ant-otp {
   justify-content: space-between;
 }
+
 .ant-otp .ant-otp-input-wrapper {
   flex: 1;
   max-width: 45px;
 }
+
 .custom-ant-table .ant-table {
   background: transparent;
 }
 
-.custom-ant-table .ant-table-thead > tr > th {
+.custom-ant-table .ant-table-thead>tr>th {
   background: transparent !important;
   font-size: 12px;
   font-weight: 500;
@@ -660,12 +687,12 @@ select:focus {
   padding: 12px;
 }
 
-.custom-ant-table .ant-table-tbody > tr > td {
+.custom-ant-table .ant-table-tbody>tr>td {
   padding: 12px;
   font-size: 13px;
 }
 
-.custom-ant-table .ant-table-tbody > tr:hover > td {
+.custom-ant-table .ant-table-tbody>tr:hover>td {
   background: #f9fafb;
 }
 
@@ -673,3 +700,124 @@ select:focus {
   background: #fff !important;
   background-color: #fff !important;
 }
+
+/* --- FORCE FIX FOR REACT-TAILWINDCSS-DATEPICKER --- */
+
+/* Ensure the calendar grid works */
+.grid.grid-cols-7 {
+  display: grid !important;
+  grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
+  width: 100% !important;
+}
+
+/* Ensure header grid works if it uses grid */
+.grid.grid-cols-2 {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+}
+
+/* Alignment fixes */
+.flex.items-center.justify-between {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+}
+
+/* Ensure popup visibility and positioning - FORCE DOWNWARD DIRECTION */
+.picker-container {
+  position: relative !important;
+}
+
+.picker-container .absolute.z-10 {
+  top: 100% !important;
+  /* Force it to start below the input */
+  bottom: auto !important;
+  /* Prevent it from being positioned from bottom */
+  left: auto !important;
+  /* Unset left */
+  right: -50px !important;
+  /* Align to right edge to prevent cut-off on right side */
+  transform: none !important;
+  /* Remove any transform that might shift it up */
+  margin-top: 8px !important;
+  /* Add some space between input and calendar */
+
+  background-color: white !important;
+  color: #374151 !important;
+  /* Force gray-700 text color */
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05) !important;
+  border: 1px solid #e5e7eb !important;
+  border-radius: 0.5rem !important;
+  width: max-content !important;
+  /* Fit to content width */
+  min-width: auto !important;
+  /* Remove fixed minimum width */
+  z-index: 9999 !important;
+  /* Ensure it's on top of everything */
+}
+
+/* Hide annoying arrows/triangles that cut the border */
+.picker-container .absolute.z-10::before,
+.picker-container .absolute.z-10::after {
+  display: none !important;
+  content: none !important;
+  border: none !important;
+}
+
+/* Fix text visibility in dark mode or missing classes */
+.picker-container .absolute.z-10 button,
+.picker-container .absolute.z-10 div {
+  color: inherit;
+  border: none !important;
+  /* Remove internal borders to fix "double lines" */
+}
+
+/* Fix Day buttons (grid-cols-7) specifically */
+.picker-container .grid.grid-cols-7 button {
+  width: 2rem !important;
+  height: 2rem !important;
+  margin: 0 auto !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+/* Ensure year picker grid works (since it often uses grid-cols-3) */
+.grid.grid-cols-3 {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  width: 100% !important;
+  gap: 0.5rem !important;
+}
+
+/* Fix Year/Month buttons (grid-cols-3) to be wider */
+.picker-container .grid.grid-cols-3 button {
+  width: 100% !important;
+  height: auto !important;
+  min-height: 2.25rem !important;
+  padding: 0.25rem 0.5rem !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+}
+
+/* Generic button reset for others (navigation etc) */
+.picker-container button {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+/* Specifically for the days container - reduce gap to prevent "laggy" feel of large jumps */
+.picker-container .grid.grid-cols-7 {
+  gap: 0px !important;
+  margin-top: 0.5rem !important;
+}
+
+/* Fix Selected Date Text Color - Override the color: inherit rule for selected items */
+/* We target buttons with specific background colors that indicate selection */
+.picker-container .grid.grid-cols-7 button[class*="bg-blue-"],
+.picker-container .grid.grid-cols-7 button[class*="bg-indigo-"],
+.picker-container .grid.grid-cols-7 button[class*="bg-sky-"], 
+.picker-container .grid.grid-cols-7 button[class*="bg-primary-"] {
+    color: white !important;
+} 

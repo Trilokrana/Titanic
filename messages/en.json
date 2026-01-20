@@ -1082,7 +1082,9 @@
     "Do you have any questions?": "Do you have any questions?",
     "Chat now!": "Chat now!",
     "Technical problems reported": "Technical problems reported!",
-    "Error Message": "The user experience may be affected at the moment We are on it!"
+    "Error Message": "The user experience may be affected at the moment We are on it!",
+    "At least one file must be uploaded": "At least one file must be uploaded",
+    "FILES_UPLOADED": "Files uploaded successfully!"
   },
   "Sidebar": {
     "Dashboard": "Dashboard",
@@ -2066,6 +2068,7 @@
     "Additional information or special requests for this backlink": "Additional information or special requests for this backlink",
     "Brand Name": "Brand Name",
     "USPs": "USPs",
+    "Order is being processed": "Order is being processed",
     "Here you can find topic entered by customer": " Here you can find topic entered by customer.",
     "Topic": "Topic",
     "Personalize another backlink available from": "Personalize another backlink available from",
@@ -2977,6 +2980,7 @@
   "global": {
     "Country": "Country",
     "Rating": "Rating",
+    "For which domain should the Disavow file be created?": "For which domain should the Disavow file be created?",
     "This field is mandatory": "This field is mandatory",
     "alternatives_message_publisher_not_responding": "Our Linkfinder Ai has provided you with alternative suggestions. Please confirm one of these options. If neither is suitable, feel free to request another alternative or cancel the order.",
     "alternatives_message_publisher_rejected": "Our Linkfinder Ai has provided you with alternative suggestions. Please confirm one of these options. If neither is suitable, feel free to request another alternative or cancel the order.",
@@ -3028,6 +3032,7 @@
     "Order Placement": "Order Placement",
     "Personalization": "Personalization",
     "Law": "Law",
+    "Ungültige Domain": "Invalid domain",
     "& Politics": "& Politics",
     "Government": "Government",
     "Customize order": "Customize order",
@@ -4831,7 +4836,7 @@
     "Linkziel": "Linkziel"
   },
   "CustomizeCommunityMentionsOrder": {
-    "What should be highlighted about your brand" : "What should be highlighted about your brand?",
+    "What should be highlighted about your brand": "What should be highlighted about your brand?",
     "Customize Order": "Customize Order",
     "Brand name": "Brand name",
     "Target link": "Target link",
@@ -5002,5 +5007,67 @@
     "AI_INFLUENCE_TOOLTIP": "Contextual brand mentions help Google and AI systems understand what your brand represents and which topics it is associated with. This strengthens authority and increases visibility in search results and AI-generated answers.",
     "CHECKLIST_TOPIC_RELEVANT_TOOLTIP": "Your brand is placed within editorial articles or listicles that are closely related to your business. For example, features like “The Best Link Building Companies 2025” or “Top SEO Tools for E-Commerce”. This ensures real topical relevance, not random placements.",
     "CHECKLIST_CONTEXTUAL_MENTION_TOOLTIP": "Your brand is mentioned directly within the article body and explained in context, rather than being dropped as a standalone link. This makes the placement feel natural, trustworthy, and significantly more effective for SEO."
+  },
+  "ResourceHub": {
+    "title": "Resource Hub",
+    "addResource": "Add Resource",
+    "filtersPlaceholder": "Search or filter resources by category or tags",
+    "emptyState": "No resources found",
+    "of": "of",
+    "deleteConfirmTitle": "Delete resource?",
+    "deleteConfirmDesc": "This action cannot be undone.",
+    "delete": "Delete",
+    "cancel": "Cancel",
+    "resourceDeletedSuccess": "Resource deleted successfully",
+    "somethingWentWrong": "Something went wrong",
+    "failedToLoadCategories": "Failed to load categories",
+    "editMode": "Edit mode",
+    "filters": {
+      "search": "Search resources",
+      "category": "Category",
+      "Category": "Category",
+      "subcategory": "Subcategory",
+      "Subcategory": "Subcategory",
+      "Search": "Search"
+    },
+    "modal": {
+      "addTitle": "Add resource",
+      "editTitle": "Edit resource",
+      "title": "Title",
+      "category": "Category",
+      "subcategory": "Subcategory",
+      "content": "Content",
+      "videoUrl": "Video URL (optional)",
+      "titlePlaceholder": "Enter resource title",
+      "contentPlaceholder": "Enter resource content",
+      "videoUrlPlaceholder": "https://loom.com/...",
+      "selectCategory": "Select category",
+      "selectSubcategory": "Select subcategory",
+      "titleRequired": "Title is required",
+      "titleMinLength": "Title must be at least 3 characters",
+      "contentRequired": "Content is required",
+      "categoryRequired": "Category is required",
+      "subcategoryRequired": "Subcategory is required",
+      "invalidVideoUrl": "Please enter a valid URL",
+      "resourceCreatedSuccess": "Resource created successfully",
+      "resourceUpdatedSuccess": "Resource updated successfully",
+      "somethingWentWrong": "Something went wrong",
+      "create": "Create",
+      "save": "Save",
+      "cancel": "Cancel",
+      "attachments": "Attachments",
+      "uploadAttachment": "Upload attachment",
+      "typeToAddSubcategory": "Type to add subcategory",
+      "typeToAddCategory": "Type to add category"
+    },
+    "list": {
+      "category": "Category",
+      "tags": "Tags",
+      "attachments": "Attachments"
+    },
+    "video": {
+      "title": "Resource video"
+    },
+    "noVideoAvailable": "No video available for this resource"
   }
 }

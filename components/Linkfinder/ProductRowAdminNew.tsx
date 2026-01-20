@@ -168,7 +168,7 @@ const ProductRowAdminNew = ({
             <Link
               target="_blank"
               href={"https://" + p.DOMAIN}
-              className="hover:opacity-80 dark:text-white text-gray-700 hover:underline"
+              className="hover:opacity-80 dark:text-white! text-gray-700! hover:underline!"
             >
               {p.DOMAIN}
             </Link>
@@ -249,42 +249,42 @@ const ProductRowAdminNew = ({
         <td className={clsx("text-14 text-right py-[25px]")}></td>
         <td
           className={clsx(
-            "text-14 text-right py-[25px] px-[24px] font-medium text-content"
+            "text-14 text-left py-[25px] px-[24px] font-medium text-content"
           )}
         >
           {formatNumber(p.TRAFFIC, lang)}
         </td>
         <td
           className={clsx(
-            "text-14 text-right py-[25px] px-[24px] font-medium text-content"
+            "text-14 text-left py-[25px] px-[24px] font-medium text-content"
           )}
         >
           {p.DR}
         </td>
         <td
           className={clsx(
-            "text-14 text-right py-[25px] px-[24px] font-medium text-content"
+            "text-14 text-left py-[25px] px-[24px] font-medium text-content"
           )}
         >
           {formatNumber(p.RL_RATIO, lang)}
         </td>
         <td
           className={clsx(
-            "text-14 text-right py-[25px] px-[24px] font-medium text-content"
+            "text-14 text-left py-[25px] px-[24px] font-medium text-content"
           )}
         >
           {p.COMPETITORS_MATCHED?.length}
         </td>
         <td
           className={clsx(
-            "text-14 text-[#00D722] font-medium text-right py-[25px] px-[24px]"
+            "text-14 text-[#00D722] font-medium text-left py-[25px] px-[24px]"
           )}
         >
           {Math.round(p.POINTS)} %
         </td>
         <td
           className={clsx(
-            "text-14 text-right py-[25px] px-[24px] font-medium text-content"
+            "text-14 text-left py-[25px] px-[24px] font-medium text-content"
           )}
         >
           <span className="whitespace-nowrap">

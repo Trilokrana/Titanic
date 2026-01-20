@@ -1835,7 +1835,7 @@ function ProductsTable({
 
         <div
           className={cn("flex items-center justify-between", {
-            hidden: hideFilters,
+            "hidden!": hideFilters,
           })}
         >
           <div className="flex items-center gap-x-[8px] ">

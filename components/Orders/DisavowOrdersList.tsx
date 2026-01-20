@@ -90,6 +90,7 @@ export default function DisavowOrdersList({ status }: DisavowOrdersListProps) {
   };
 
   const updateOrder = (updatedOrder: IDisavowOrder, refresh = false) => {
+    console.log("updatedOrder", updatedOrder);
     if (refresh) {
       return setLoading(true);
     }

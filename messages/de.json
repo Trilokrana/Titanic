@@ -1081,7 +1081,9 @@
     "Technical problems reported": "Technische Probleme gemeldet",
     "Error Message": "Das Nutzererlebnis kann momentan beeinflusst sein. Wir sind dran!",
     "PAYMENT_CANCEL": "Bei der Zahlung ist etwas schief gelaufen!",
-    "Invalid URL format": "Ungültiges URL-Format"
+    "Invalid URL format": "Ungültiges URL-Format",
+    "At least one file must be uploaded": "Mindestens eine Datei muss hochgeladen werden",
+    "FILES_UPLOADED": "Dateien erfolgreich hochgeladen!"
   },
   "Sidebar": {
     "Dashboard": "Dashboard",
@@ -2075,6 +2077,7 @@
     "Additional information or special requests for this backlink": "Zusätzliche Informationen oder Sonderwünsche für diesen Backlink",
     "Brand Name": "Markenname",
     "USPs": "USPs",
+    "Order is being processed": "Buchung wird bearbeitet",
     "Here you can find topic entered by customer": " Hier finden Sie das vom Kunden eingegebene Thema.",
     "Topic": "Thema",
     "Personalize another backlink available from": "Weiteren Backlink personalisieren (verfügbar von",
@@ -2988,9 +2991,11 @@
     "Domain Rating": "Domain Rating",
     "Domain Authority": "Domain Authority",
     "Referring Domains": "Verweisende Domains",
+    "For which domain should the Disavow file be created?": "Für welche Domain soll die Disavow-Datei erstellt werden?",
     "Linked Domains": "Verlinkte Domains",
     "Spam Score": "Spam Score",
     "R/L Ratio": "R/L Verhältnis",
+    "Ungültige Domain": "Ungültige Domain",
     "Traffic": "Traffic",
     "Careers": "Karriere",
     "Education": "Bildung",
@@ -5014,5 +5019,67 @@
     "Publication": "Veröffentlichung",
     "Cancel": "Abbrechen",
     "Send now!": "Jetzt senden!"
+  },
+  "ResourceHub": {
+    "title": "Ressourcen-Hub",
+    "addResource": "Ressource hinzufügen",
+    "filtersPlaceholder": "Ressourcen nach Kategorie oder Tags durchsuchen oder filtern",
+    "emptyState": "Keine Ressourcen gefunden",
+    "of": "von",
+    "deleteConfirmTitle": "Ressource löschen?",
+    "deleteConfirmDesc": "Diese Aktion kann nicht rückgängig gemacht werden.",
+    "delete": "Löschen",
+    "cancel": "Abbrechen",
+    "resourceDeletedSuccess": "Ressource erfolgreich gelöscht",
+    "somethingWentWrong": "Etwas ist schiefgelaufen",
+    "failedToLoadCategories": "Kategorien konnten nicht geladen werden",
+    "editMode": "Bearbeitungsmodus",
+    "filters": {
+      "search": "Ressourcen durchsuchen",
+      "category": "Kategorie",
+      "Category": "Kategorie",
+      "subcategory": "Unterkategorie",
+      "Subcategory": "Unterkategorie",
+      "Search": "Suchen"
+    },
+    "modal": {
+      "addTitle": "Ressource hinzufügen",
+      "editTitle": "Ressource bearbeiten",
+      "title": "Titel",
+      "category": "Kategorie",
+      "subcategory": "Unterkategorie",
+      "content": "Inhalt",
+      "videoUrl": "Video-URL (optional)",
+      "titlePlaceholder": "Ressourcentitel eingeben",
+      "contentPlaceholder": "Ressourceninhalt eingeben",
+      "videoUrlPlaceholder": "https://loom.com/...",
+      "selectCategory": "Kategorie auswählen",
+      "selectSubcategory": "Unterkategorie auswählen",
+      "titleRequired": "Titel ist erforderlich",
+      "titleMinLength": "Titel muss mindestens 3 Zeichen lang sein",
+      "contentRequired": "Inhalt ist erforderlich",
+      "categoryRequired": "Kategorie ist erforderlich",
+      "subcategoryRequired": "Unterkategorie ist erforderlich",
+      "invalidVideoUrl": "Bitte eine gültige URL eingeben",
+      "resourceCreatedSuccess": "Ressource erfolgreich erstellt",
+      "resourceUpdatedSuccess": "Ressource erfolgreich aktualisiert",
+      "somethingWentWrong": "Etwas ist schiefgelaufen",
+      "create": "Erstellen",
+      "save": "Speichern",
+      "cancel": "Abbrechen",
+      "attachments": "Anhänge",
+      "uploadAttachment": "Anhang hochladen",
+      "typeToAddSubcategory": "Typen Sie, um eine Unterkategorie hinzuzufügen",
+      "typeToAddCategory": "Typen Sie, um eine Kategorie hinzuzufügen"
+    },
+    "list": {
+      "category": "Kategorie",
+      "tags": "Tags",
+      "attachments": "Anhänge"
+    },
+    "video": {
+      "title": "Ressourcen-Video"
+    },
+    "noVideoAvailable": "Für diese Ressource ist kein Video verfügbar"
   }
 }

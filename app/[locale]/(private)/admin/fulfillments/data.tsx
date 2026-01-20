@@ -49,7 +49,7 @@ const StyledSegmented = styled(Segmented)`
 export default function AdminFulfillmentsPage() {
   const t = useTranslations("AdminFulfillments");
   const [tab, setTab] = useState<"LINKS" | "DISAVOW" | "PRESS_RELEASE">(
-    "LINKS",
+    "LINKS"
   );
   const [loading, setLoading] = useState(false);
   const [ordersCount, setOrdersCount] = useState({
@@ -62,9 +62,7 @@ export default function AdminFulfillmentsPage() {
   const fetchOrdersCount = async () => {
     try {
       setLoading(true);
-      const { data } = await Axios.get(
-        `/api/admin/order/get-new-orders-count`,
-      );
+      const { data } = await Axios.get(`/api/admin/order/get-new-orders-count`);
       setOrdersCount(data);
     } catch (error: any) {
       // eslint-disable-next-line no-console
@@ -109,7 +107,7 @@ export default function AdminFulfillmentsPage() {
       value: "PRESS_RELEASE",
       label: (
         <div className="min-w-[135px]!">
-          <Badge count={ordersCount?.press_release_count} offset={[16, 0]}>
+          <Badge count={ordersCount?.press_release_count} offset={[10, 0]}>
             <span>{t("tabs.pressRelease")}</span>
           </Badge>
         </div>
@@ -119,7 +117,6 @@ export default function AdminFulfillmentsPage() {
 
   return (
     <>
-
       <Show IF={loading}>
         <div className="flex items-center justify-center h-[600px]">
           <Spin />
@@ -170,4 +167,3 @@ export default function AdminFulfillmentsPage() {
     </>
   );
 }
-

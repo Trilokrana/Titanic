@@ -68,7 +68,7 @@ const CompetitorsTable = ({ competitors }: CompetitorsTableProps) => {
                 <Link
                   href={item.DOMAIN}
                   target="_blank"
-                  className="dark:text-white! text-gray-700 hover:underline"
+                  className="dark:text-white! text-gray-700! hover:underline!"
                 >
                   {extractDomain(item.DOMAIN)}
                 </Link>

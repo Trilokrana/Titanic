@@ -457,8 +457,8 @@ export default function AiSearchResultAdminNew({
                 className={clsx(
                   "!font-semibold !rounded-md transition-all",
                   activeKeywordData.KEYWORD === item.KEYWORD
-                    ? "bg-[#3D50EA] border border-[#3D50EA] !text-white dark:bg-[#e1ff00] dark:border-[#e1ff00] dark:!text-[#333741]"
-                    : "text-content hover:bg-[#3D50EA] hover:border-[#3D50EA] hover:!text-white dark:hover:bg-[#e1ff00] dark:hover:border-[#e1ff00] dark:hover:!text-[#333741]"
+                    ? "bg-[#3D50EA]! border! border-[#3D50EA]! !text-white dark:bg-[#e1ff00] dark:border-[#e1ff00] dark:!text-[#333741]"
+                    : "text-content hover:bg-[#3D50EA]! hover:border-[#3D50EA]! hover:!text-white dark:hover:bg-[#e1ff00] dark:hover:border-[#e1ff00] dark:hover:!text-[#333741]"
                 )}
               >
                 <span className="text-12">{item.KEYWORD}</span>
