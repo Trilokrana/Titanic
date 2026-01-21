@@ -206,7 +206,7 @@ export default function PressReleaseOrdersList({
           <div className="relative">
             <div className="absolute w-full z-[2] top-0">
               <hr className="w-full absolute -top-[1px]" />
-              <hr className="w-full absolute top-[34px]" />
+              <hr className="w-full absolute top-[44px]" />
             </div>
             <PressReleaseFulfillmentsTable
               selectedOrders={selectedOrders}
