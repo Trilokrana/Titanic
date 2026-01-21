@@ -134,7 +134,7 @@ const AdminPublisherPackagesPage = () => {
                     onClick={() => {
                       setAddPackageModalOpen(true);
                     }}
-                    className="h-[40px]"
+                    className="!h-[40px]"
                     icon={<PlusCircleIcon className="stroke-white!" />}
                     type="primary"
                   >
@@ -148,7 +148,7 @@ const AdminPublisherPackagesPage = () => {
                   value={search}
                   placeholder="Search"
                   onChange={(e) => setSearch(e.target.value)}
-                  className="w-[210px] px-[16px]"
+                  className="!w-[210px] px-[16px]"
                   prefix={<SearchIcon className="h-[20px] w-[20px]" />}
                 />
 
