@@ -1,8 +1,12 @@
-import { ITrafficData } from "@/types/product";
 import { formatNumber } from "@/utils/functions";
 import moment from "moment";
 import React from "react";
 import ApexCharts from "react-apexcharts";
+
+interface ITrafficData {
+  DATE: string;
+  TRAFFIC: number;
+}
 
 export default function DashboardTrafficChart({
   data,
@@ -53,7 +57,7 @@ export default function DashboardTrafficChart({
     xaxis: {
       type: "category",
       labels: {
-        show: false,
+        show: true,
         style: {
           fontSize: "10px",
           colors: darkMode ? "#FFFFFFBF" : "#475467BF",
@@ -89,9 +93,6 @@ export default function DashboardTrafficChart({
       show: false,
       min: 0,
       tickAmount: 4,
-      // axisTicks: {
-      //   show: false, // Hides the small vertical ticks/lines on the x-axis
-      // },
     },
     grid: {
       borderColor: darkMode ? "#2D2D2D" : "#F2F4F7",
@@ -99,9 +100,9 @@ export default function DashboardTrafficChart({
       xaxis: { lines: { show: false } },
       yaxis: { lines: { show: true } },
       padding: {
-        left: 0,
+        left: 10,
         right: 0,
-        top: -50,
+        top: -30,
         bottom: 0,
       },
     },
@@ -121,17 +122,9 @@ export default function DashboardTrafficChart({
         w: any;
       }) {
         const data = series[seriesIndex][dataPointIndex];
-        const label = w.globals.labels[dataPointIndex];
         return `
-        <div style="position: relative; text-align: center; background: ${
-          darkMode ? "#FFFFFF" : "#0080FF"
-        }; color: ${
-          darkMode ? "#000000" : "#ffffff"
-        }; padding: 5px 10px; border-radius: 5px;font-weight:600;">
-          <div style="position: absolute; top: -8px; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 6px solid transparent; border-right: 6px solid transparent; border-bottom: 8px solid ${
-            darkMode ? "#FFFFFF" : "#0080FF"
-          };"></div>
-          ${formatNumber(data, "en")}
+        <div style="position: relative; text-align: center; background:#0080FF; color: #ffffff; padding: 5px 10px; border-radius: 5px;font-weight:600;">
+          <div>${formatNumber(data, "en")}</div>
         </div>`;
       },
       x: {
@@ -155,13 +148,12 @@ export default function DashboardTrafficChart({
         // @ts-ignore
         options={{
           ...chartOptions,
-          //   labels: data
-          //     // @ts-ignore
-          //     .sort((a, b) => new Date(a.DATE) - new Date(b.DATE))
-          //     .map((i) => {
-          //       return moment(i.DATE).format("MMM");
-          //     }),
-          labels: [],
+          labels: data
+            // @ts-ignore
+            .sort((a, b) => new Date(a.DATE) - new Date(b.DATE))
+            .map((i) => {
+              return moment(i.DATE).format("MMM");
+            }),
         }}
         series={[
           {

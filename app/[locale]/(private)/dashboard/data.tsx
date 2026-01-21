@@ -125,7 +125,7 @@ export default function dashboard() {
     }
   };
 
-  const fetchExtas = async () => {
+  const fetchExtras = async () => {
     try {
       setLoadingExtras(true);
       const res = await Axios.get("/api/v2/dashboard/get-dashboard-extras");
@@ -134,13 +134,28 @@ export default function dashboard() {
     } catch (error) {
       console.error("Error fetching extras:", error);
     } finally {
+      setLoadingExtras(false);
+    }
+  };
+
+  const handleCreateProject = async (project: string) => {
+    try {
+      setLoading(true);
+      await Axios.post("/api/v2/dashboard/create-dashboard-project", {
+        project,
+      });
+      setProjects([]);
+      fetchProjects();
+    } catch (error) {
+      console.error("Error creating project:", error);
+    } finally {
       setLoading(false);
     }
   };
 
   useEffect(() => {
     fetchProjects();
-    fetchExtas();
+    fetchExtras();
   }, []);
 
   return (
@@ -310,7 +325,13 @@ export default function dashboard() {
                   />
                 </div>
               </div>
-              <ProjectTabs loading={loading} projects={projects} />
+              <ProjectTabs
+                loading={loading}
+                projects={projects}
+                handleCreateProject={async (project: string) => {
+                  handleCreateProject(project);
+                }}
+              />
             </div>
 
             <div className="grid grid-rows-[1fr_1fr] gap-8 h-full">
