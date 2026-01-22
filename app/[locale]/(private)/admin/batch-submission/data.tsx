@@ -6,11 +6,12 @@ import Pagination from "@/components/Customized/Pagination";
 import { CheckPlainIcon } from "@/components/Icons";
 import Axios from "@/utils/axios";
 import supabase from "@/utils/supabase";
-import { Button, Empty, message } from "antd";
+import { Button, Empty, message, Tooltip } from "antd";
 import clsx from "clsx";
 import moment from "moment";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
+import IUProtected from "@/components/Others/IUProtected";
 
 type TypeDomainSubmission = {
   ID: string;
@@ -204,18 +205,34 @@ export default function AdminBatchSubmissionPage() {
                               <CheckPlainIcon className="w-[14px] !stroke-gray-500" />
                             </div>
                           ) : (
-                            <Button
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                handleMarkAsRead(item.ID);
-                              }}
-                              icon={
-                                <CheckPlainIcon className="w-[14px] !stroke-[#369F17]" />
+                            <IUProtected
+                              permissions={["BATCHES-ALL-manage"]}
+                              fallback={
+                                <Tooltip title="You don’t have permission to mark this as read">
+                                  <Button
+                                    disabled
+                                    icon={
+                                      <CheckPlainIcon className="w-[14px] !stroke-gray-400" />
+                                    }
+                                    size="small"
+                                    shape="circle"
+                                  />
+                                </Tooltip>
                               }
-                              size="small"
-                              shape="circle"
-                              loading={loadingID === item.ID}
-                            />
+                            >
+                              <Button
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  handleMarkAsRead(item.ID);
+                                }}
+                                icon={
+                                  <CheckPlainIcon className="w-[14px] !stroke-[#369F17]" />
+                                }
+                                size="small"
+                                shape="circle"
+                                loading={loadingID === item.ID}
+                              />
+                            </IUProtected>
                           )}
                         </td>
                       </tr>
