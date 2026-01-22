@@ -92,6 +92,11 @@ function AppWrapper({ children }: { children: React.ReactNode }) {
         customerRegistered,
       } = extractData(_customer, _internalUser, session.data?.session?.user);
 
+      // Check if user is a team member (defined early for use in multiple places)
+      const isTeamMember =
+        session.data?.session?.user?.user_metadata?.isTeamMember === true &&
+        session.data?.session?.user?.user_metadata?.teamId !== null;
+
       if (isInternalAccountClientMode) {
         isInternalAccount = false;
       }
@@ -112,8 +117,15 @@ function AppWrapper({ children }: { children: React.ReactNode }) {
             "/register?errorType=non_work_email#error_description=Please+use+a+work+email!"
           );
         }
-        if (pathname !== "/choose-password") {
-          return router.push("/choose-password");
+        // Check if team member, redirect to team member password page
+        if (isTeamMember) {
+          if (pathname !== "/choose-member-password") {
+            return router.push("/choose-member-password");
+          }
+        } else {
+          if (pathname !== "/choose-password") {
+            return router.push("/choose-password");
+          }
         }
       }
 
@@ -154,7 +166,11 @@ function AppWrapper({ children }: { children: React.ReactNode }) {
       if (needsAuth) {
         redirectUrl = "/sign-in" + redirectFrom;
         if (
-          containsAny(pathname, ["/reset-password", "/choose-password"]) &&
+          containsAny(pathname, [
+            "/reset-password",
+            "/choose-password",
+            "/choose-member-password",
+          ]) &&
           hasAccessTokenHash
         ) {
           redirectUrl = null;
@@ -209,7 +225,11 @@ function AppWrapper({ children }: { children: React.ReactNode }) {
         // clear token fragments
         if (
           pathname.includes("#access_token") &&
-          containsAny(pathname, ["/reset-password", "/choose-password"])
+          containsAny(pathname, [
+            "/reset-password",
+            "/choose-password",
+            "/choose-member-password",
+          ])
         ) {
           router.replace(pathname.split("#")[0]);
         }
@@ -221,7 +241,41 @@ function AppWrapper({ children }: { children: React.ReactNode }) {
         }
 
         // onboarding steps
-        if (
+        // For team members, skip regular onboarding and only check password
+        if (isTeamMember) {
+          // Check if team member has completed onboarding (password set and customer exists)
+          // If customer has STATUS "CUSTOMER" or "REGISTERED", they've completed the flow
+          const teamMemberCompleted =
+            passwordAdded &&
+            _customer?.STATUS &&
+            _customer.STATUS !== "SIGNED_UP";
+
+          if (teamMemberCompleted) {
+            // Team member has completed onboarding, allow access to dashboard
+            // Don't redirect from dashboard or other pages
+            if (
+              pathname === "/choose-member-password" ||
+              pathname === "/accept-invite"
+            ) {
+              // If they're still on onboarding pages but completed, redirect to dashboard
+              redirectUrl = "/dashboard";
+            } else {
+              redirectUrl = null; // Allow access to other pages
+            }
+          } else if (
+            pathname === "/choose-member-password" ||
+            pathname === "/accept-invite"
+          ) {
+            // Allow them to stay on onboarding pages if not completed
+            redirectUrl = null;
+          } else if (!passwordAdded) {
+            // Password not set, redirect to choose-member-password
+            redirectUrl = "/choose-member-password";
+          } else {
+            // Password is set but not completed, redirect to accept-invite
+            redirectUrl = "/accept-invite";
+          }
+        } else if (
           !isInternalAccount &&
           (!passwordAdded ||
             !personalInformationAdded ||
@@ -279,11 +333,13 @@ function AppWrapper({ children }: { children: React.ReactNode }) {
           }
 
           // redirect internal user from auth pages
+          // Skip this check for team members on their specific pages
           else if (
             routes.auth.includes(pathname) ||
             (passwordAdded &&
               personalInformationAdded &&
-              routes.verify.includes(pathname))
+              routes.verify.includes(pathname) &&
+              !isTeamMember) // Don't redirect team members from their verify pages
           ) {
             if (isInternalAccount) {
               const page = getFirstAccessiblePage(
@@ -384,12 +440,25 @@ function AppWrapper({ children }: { children: React.ReactNode }) {
 
   const fetchCustomer = async (_user: User) => {
     try {
+      // For team members who haven't set password yet, the API might fail
+      // This is expected, so we return null gracefully
       let res = await Axios.get("/api/auth/get");
 
       if (res.data?.success && res.data?.data?.ID) {
         return res.data.data;
       }
-    } catch (error) {
+    } catch (error: any) {
+      // If it's a 401 and user is a team member, this might be expected
+      // Don't throw, just return null
+      if (error.response?.status === 401) {
+        const isTeamMember =
+          _user?.user_metadata?.isTeamMember === true &&
+          _user?.user_metadata?.teamId;
+        if (isTeamMember) {
+          // Team member without password - this is expected
+          return null;
+        }
+      }
       return null;
     }
   };

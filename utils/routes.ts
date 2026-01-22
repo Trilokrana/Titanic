@@ -72,6 +72,8 @@ export const routes = {
   ],
   verify: [
     "/choose-password",
+    "/choose-member-password",
+    "/accept-invite",
     "/choose-budget",
     "/choose-industry",
     "/personal-information",

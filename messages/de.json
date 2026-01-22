@@ -51,6 +51,10 @@
     "Click on the link in the email": "Klicke auf den Link in der E-Mail",
     "Choose new password": "Neues Passwort wählen",
     "Choose a secure password": "Wähle ein sicheres Passwort",
+    "Choose password": "Passwort wählen",
+    "Choose a strong password": "Wähle ein starkes Passwort",
+    "Accept invite": "Einladung annehmen",
+    "Complete your team invitation": "Vervollständigen Sie Ihre Team-Einladung",
     "Create an account": "Erstelle einen Account",
     "Company information": "Unternehmensinformationen",
     "Your SEO expertise": "Ihre SEO-Erfahrung",
@@ -5101,6 +5105,86 @@
     "cancel": "Abbrechen",
     "setupButton": "Einrichten",
     "setupSuccess": "Organisation erfolgreich eingerichtet!",
-    "setupError": "Organisation konnte nicht eingerichtet werden. Bitte versuchen Sie es erneut."
+    "setupError": "Organisation konnte nicht eingerichtet werden. Bitte versuchen Sie es erneut.",
+    "fetchError": "Team-Daten konnten nicht abgerufen werden. Bitte versuchen Sie es erneut.",
+    "deleteSuccess": "Mitglied erfolgreich gelöscht!",
+    "deleteError": "Mitglied konnte nicht gelöscht werden. Bitte versuchen Sie es erneut.",
+    "resendInviteSuccess": "Einladung erfolgreich erneut gesendet!",
+    "resendInviteError": "Einladung konnte nicht erneut gesendet werden. Bitte versuchen Sie es erneut.",
+    "greeting": {
+      "title": "Willkommen zurück",
+      "member": "Mitglied",
+      "members": "Mitglieder",
+      "inviteButton": "Mitglied einladen"
+    },
+    "tabs": {
+      "members": "Mitglieder",
+      "auditLogs": "Audit-Protokolle"
+    },
+    "tableMembers": {
+      "id": "ID",
+      "name": "Name",
+      "email": "E-Mail",
+      "status": "Status",
+      "role": "Rolle",
+      "projects": "Projekte",
+      "projectsList": "Projekte",
+      "projectsCount": "Projekt(e)",
+      "actions": "Aktionen",
+      "update": "Aktualisieren",
+      "delete": "Löschen",
+      "resendInvite": "Einladung erneut senden"
+    },
+    "tableAuditLogs": {
+      "date": "Datum",
+      "module": "Modul",
+      "action": "Aktion",
+      "project": "Projekt",
+      "member": "Mitglied",
+      "label": "Bezeichnung"
+    },
+    "emptyMembers": {
+      "title": "Noch keine Teammitglieder",
+      "description": "Laden Sie Teammitglieder ein, um gemeinsam an Projekten zu arbeiten"
+    },
+    "emptyAuditLogs": {
+      "title": "Noch keine Audit-Protokolle",
+      "description": "Team-Aktivitäten werden hier protokolliert, wenn Mitglieder Aktionen ausführen"
+    },
+    "inviteModalTitle": "Teammitglied einladen",
+    "inviteButton": "Einladen",
+    "inviteSuccess": "Teammitglied erfolgreich eingeladen!",
+    "inviteError": "Teammitglied konnte nicht eingeladen werden. Bitte versuchen Sie es erneut.",
+    "updateModalTitle": "Teammitglied aktualisieren",
+    "updateButton": "Aktualisieren",
+    "updateSuccess": "Teammitglied erfolgreich aktualisiert!",
+    "updateError": "Teammitglied konnte nicht aktualisiert werden. Bitte versuchen Sie es erneut.",
+    "deleteModal": {
+      "title": "Teammitglied löschen",
+      "message": "Sind Sie sicher, dass Sie {name} aus dem Team entfernen möchten? Diese Aktion kann nicht rückgängig gemacht werden.",
+      "thisMember": "dieses Mitglied",
+      "confirm": "Löschen"
+    },
+    "inviteForm": {
+      "fname": "Vorname",
+      "fnamePlaceholder": "Vorname eingeben",
+      "lname": "Nachname",
+      "lnamePlaceholder": "Nachname eingeben",
+      "email": "E-Mail",
+      "emailPlaceholder": "E-Mail-Adresse eingeben",
+      "role": "Rolle",
+      "rolePlaceholder": "Rolle auswählen",
+      "projects": "Projekte",
+      "projectsPlaceholder": "Projekte auswählen",
+      "projectsTooltip": "Manager- und Viewer-Rollen haben nur Zugriff auf die ausgewählten Projekte",
+      "selectAll": "Alle auswählen",
+      "deselectAll": "Alle abwählen",
+      "noProjects": "Keine Projekte gefunden"
+    },
+    "roleDescriptions": {
+      "admin": "Zugriff auf Eigentümerebene, kann jedoch keine anderen Admins oder Eigentümer entfernen. Kann Guthaben verwenden, Bestellungen aufgeben, Mitglieder einladen usw.",
+      "manager": "Kann nur ihre Projekte und Bestellungen sehen und anpassen. Kann nicht kaufen.",
+      "viewer": "Kann nur ihre Projekte und Bestellungen sehen. Kann keine Aktionen ausführen."
+    }
   }
 }
