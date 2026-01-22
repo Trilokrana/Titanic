@@ -3,14 +3,21 @@ import { useEffect, useState } from "react";
 
 import Button from "@/components/Customized/Button";
 import { useShared } from "@/context/SharedContext";
-import { ChangeEmailSchema, ChangePasswordSchema } from "@/schema/auth";
+import {
+  ChangeEmailSchema,
+  ChangePasswordSchema,
+  ChangePhoneSchema,
+} from "@/schema/auth";
+import { Countries } from "@/data/countries";
 import Axios from "@/utils/axios";
 import supabase from "@/utils/supabase";
-import { Tabs } from "antd";
-import { ErrorMessage, Field, Form, Formik } from "formik";
+import { Select, Space, Tabs } from "antd";
 import { useTranslations } from "next-intl";
+import { ErrorMessage, Field, Form, Formik } from "formik";
 import styled from "styled-components";
 import { useMessage } from "@/hooks/useMessage";
+
+const { Option } = Select;
 
 const CustomTabs = styled(Tabs)`
   width: 100%;
@@ -81,6 +88,47 @@ export default function Settings() {
     }
 
     message.success(`${t("PASSWORD_CHANGED")}`);
+    resetForm();
+  };
+
+  const handleChangePhoneSubmit = async (
+    { phone, dial_code, password }: any,
+    { resetForm }: any
+  ) => {
+    if (!customer) return;
+
+    // re-auth like email/password change
+    const auth = await supabase.auth.signInWithPassword({
+      email: customer.EMAIL,
+      password,
+    });
+
+    if (!auth.data.user) {
+      return message.error(t("INVALID_PASSWORD"));
+    }
+
+    let formattedPhone = null;
+
+    if (phone.trim().length) {
+      let cleanedPhone = phone.replace(/^\+/, "").trim();
+
+      if (cleanedPhone.startsWith(dial_code.replace("+", ""))) {
+        cleanedPhone = cleanedPhone.substring(dial_code.length - 1).trim();
+      }
+
+      formattedPhone = `${dial_code} ${cleanedPhone}`;
+    }
+
+    const { error } = await Axios.post("/api/settings/change-phone", {
+      PHONE: formattedPhone,
+    }).then((res) => res.data);
+
+    if (error) {
+      return message.error(error.message);
+    }
+
+    // setCustomer({ ...customer, PHONE: formattedPhone });
+    message.success(t("PHONE_CHANGED"));
     resetForm();
   };
 
@@ -495,6 +543,102 @@ export default function Settings() {
                               name="repeat_new_password"
                               component="div"
                               className="text-14 p-1 text-red-500"
+                            />
+                          </div>
+
+                          <Button
+                            type="primary"
+                            $color="#369F17"
+                            loading={isSubmitting}
+                            htmlType="submit"
+                            className="mt-6 text-14 h-[40px] w-[200px] font-medium rounded-lg flex justify-center items-center bg-primary text-[#fff!important]"
+                          >
+                            {t("Save")}
+                          </Button>
+                        </Form>
+                      )}
+                    </Formik>
+                  </div>
+
+                  <div className="mt-14">
+                    <div className="text-18 font-medium text-content">
+                      {t("Change phone number")}
+                    </div>
+
+                    <Formik
+                      initialValues={{
+                        dial_code: customer?.PHONE?.split(" ")?.[0] || "+49",
+                        phone:
+                          customer?.PHONE?.split(" ")?.slice(1)?.join(" ") ||
+                          "",
+                        password: "",
+                      }}
+                      validationSchema={ChangePhoneSchema}
+                      onSubmit={handleChangePhoneSubmit}
+                    >
+                      {({ isSubmitting, values, setFieldValue }) => (
+                        <Form autoComplete="off">
+                          <div className="my-5 flex items-center">
+                            <div className="w-[340px] text-14 text-content">
+                              {t("New phone number")}*
+                            </div>
+
+                            <Space.Compact style={{ width: "500px" }}>
+                              <Select
+                                showSearch
+                                value={values.dial_code}
+                                onChange={(val) =>
+                                  setFieldValue("dial_code", val)
+                                }
+                                className="w-[90px] !h-[45px]"
+                                placeholder="+"
+                                optionFilterProp="children"
+                              >
+                                {Countries.map(
+                                  (c, i) =>
+                                    c.dial_code && (
+                                      <Option key={i} value={c.dial_code}>
+                                        {c.dial_code}
+                                      </Option>
+                                    )
+                                )}
+                              </Select>
+
+                              <Field
+                                id="phone"
+                                name="phone"
+                                placeholder={t("New phone number")}
+                                className="h-[45px] text-14 w-full border border-outline-2 rounded-r-lg pl-3 focus:outline-none focus:border-blue-500 !rounded-l-none"
+                              />
+                            </Space.Compact>
+
+                            <ErrorMessage
+                              name="phone"
+                              render={(msg) => (
+                                <div className="text-14 p-1 text-red-500 ml-3">
+                                  {t(msg)}
+                                </div>
+                              )}
+                            />
+                          </div>
+
+                          <div className="my-5 flex items-center">
+                            <div className="w-[340px] text-14 text-content">
+                              {t("Current password")}*
+                            </div>
+                            <Field
+                              type="password"
+                              name="password"
+                              placeholder={t("Current password")}
+                              className="w-[500px] h-[45px] text-14 pl-5 border bg-transparent border-outline-2 rounded-lg"
+                            />
+                            <ErrorMessage
+                              name="password"
+                              render={(msg) => (
+                                <div className="text-14 p-1 text-red-500 ml-3">
+                                  {t(msg)}
+                                </div>
+                              )}
                             />
                           </div>
 

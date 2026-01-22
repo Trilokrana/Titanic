@@ -82,3 +82,9 @@ export const EditCustomerModalSchema = Yup.object({
   // BILLING_ID: Yup.number(),
   MONTHLY_AI_CREDITS: Yup.number().required("This field is mandatory"),
 });
+
+export const ChangePhoneSchema = Yup.object({
+  phone: Yup.string().required("This field is mandatory"),
+  dial_code: Yup.string().required("This field is mandatory"),
+  password: Yup.string().required("This field is mandatory"),
+});

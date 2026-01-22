@@ -2283,7 +2283,12 @@
     "Please enter a valid email": "Please enter a valid email",
     "Emails do not match": "Emails do not match",
     "The passwords do not match": "The passwords do not match",
-    "PERSONAL_DETAILS_CHANGED": "Personal details updated successfully!"
+    "PERSONAL_DETAILS_CHANGED": "Personal details updated successfully!",
+    "PHONE_CHANGED": "Phone number updated successfully!",
+    "Phone": "Phone",
+    "Change phone number": "Change phone number",
+    "New phone number": "New phone number",
+    "Phone number": "Phone number"
   },
   "billing": {
     "Billing": "Billing",
