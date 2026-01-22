@@ -354,7 +354,7 @@ export default function Forumlinks() {
         </div>
 
         {/* Products */}
-        <div id="products-section" className="grid grid-cols-3 mt-[32px] gap-8">
+        <div id="products-section" className="grid grid-cols-3 mt-[32px] gap-8!">
           {basePackages?.map((pkg, index) => {
             const cardContent = (
               <div
