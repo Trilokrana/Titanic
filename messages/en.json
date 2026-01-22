@@ -1123,7 +1123,8 @@
     "App Feedback": "App Feedback",
     "Request a Domain": "Request a Domain",
     "Request a Feature": "Request a Feature",
-    "Brand Mentions": "Brand Mentions"
+    "Brand Mentions": "Brand Mentions",
+    "Team": "Team"
   },
   "AdminAccess": {
     "title": "Access Control",
@@ -5069,5 +5070,25 @@
       "title": "Resource video"
     },
     "noVideoAvailable": "No video available for this resource"
+  },
+  "Team": {
+    "title": "Team",
+    "description": "Team management page coming soon",
+    "badge": "Team Management",
+    "heroTitle": "Collaborate with your team and manage access seamlessly",
+    "benefit1Title": "Add Team Members",
+    "benefit1Description": "Invite employees or clients to your account and collaborate on projects together",
+    "benefit2Title": "Role-Based Access",
+    "benefit2Description": "Assign specific roles and permissions to team members for better control and security",
+    "benefit3Title": "Project-Based Access",
+    "benefit3Description": "Grant access to specific projects, ensuring team members only see what they need",
+    "ctaButton": "Setup Team",
+    "setupModalTitle": "Setup Organization",
+    "teamNameLabel": "Team Name",
+    "teamNamePlaceholder": "Enter your team name",
+    "cancel": "Cancel",
+    "setupButton": "Setup",
+    "setupSuccess": "Organization setup successfully!",
+    "setupError": "Failed to setup organization. Please try again."
   }
 }

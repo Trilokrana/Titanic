@@ -29,6 +29,7 @@ import {
   NewspaperIcon,
   PresentationChartBarIcon,
   ShieldCheckIcon,
+  UsersIcon,
 } from "@heroicons/react/24/outline";
 import { Badge, Divider } from "antd";
 import { useLocale, useTranslations } from "next-intl";
@@ -527,6 +528,16 @@ const Sidebar = () => {
                 darkMode={darkMode}
                 onClick={handleLinkClick}
                 hidden={lang !== "de"}
+              />
+              <SidebarLink
+                href="/team"
+                icon={UsersIcon}
+                label="Team"
+                active={isActive("/team")}
+                collapsed={collapsed}
+                darkMode={darkMode}
+                onClick={handleLinkClick}
+                badge="New"
               />
               <Link
                 href={"/support"}

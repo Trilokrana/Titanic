@@ -1122,7 +1122,8 @@
     "App Feedback": "Feedback Geben",
     "Request a Domain": "Wunschdomain anfragen",
     "Request a Feature": "Funktion anfordern",
-    "Brand Mentions": "Brand Mentions"
+    "Brand Mentions": "Brand Mentions",
+    "Team": "Team"
   },
   "AdminAccess": {
     "title": "Zugriffskontrolle",
@@ -5081,5 +5082,25 @@
       "title": "Ressourcen-Video"
     },
     "noVideoAvailable": "Für diese Ressource ist kein Video verfügbar"
+  },
+  "Team": {
+    "title": "Team",
+    "description": "Team-Verwaltungsseite kommt bald",
+    "badge": "Team-Verwaltung",
+    "heroTitle": "Arbeiten Sie mit Ihrem Team zusammen und verwalten Sie den Zugriff nahtlos",
+    "benefit1Title": "Teammitglieder hinzufügen",
+    "benefit1Description": "Laden Sie Mitarbeiter oder Kunden zu Ihrem Konto ein und arbeiten Sie gemeinsam an Projekten",
+    "benefit2Title": "Rollenbasierter Zugriff",
+    "benefit2Description": "Weisen Sie Teammitgliedern spezifische Rollen und Berechtigungen für bessere Kontrolle und Sicherheit zu",
+    "benefit3Title": "Projektbasierter Zugriff",
+    "benefit3Description": "Gewähren Sie Zugriff auf bestimmte Projekte und stellen Sie sicher, dass Teammitglieder nur das sehen, was sie benötigen",
+    "ctaButton": "Team einrichten",
+    "setupModalTitle": "Organisation einrichten",
+    "teamNameLabel": "Teamname",
+    "teamNamePlaceholder": "Geben Sie Ihren Teamnamen ein",
+    "cancel": "Abbrechen",
+    "setupButton": "Einrichten",
+    "setupSuccess": "Organisation erfolgreich eingerichtet!",
+    "setupError": "Organisation konnte nicht eingerichtet werden. Bitte versuchen Sie es erneut."
   }
 }

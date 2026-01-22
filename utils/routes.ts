@@ -30,6 +30,7 @@ export const routes = {
     "/notifications",
     "/community-mentions",
     "/brand-mentions",
+    "/team",
   ],
   admin: [
     "/admin/dashboard",

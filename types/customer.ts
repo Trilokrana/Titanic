@@ -53,6 +53,7 @@ export type ICustomer = {
   LEAD_SCORE: number;
   IS_INTERNAL: boolean;
   LINKED_INTERNAL_ACCOUNT: string;
+  TEAM_ID: string;
 };
 
 export interface ICustomerAdmin extends ICustomer {
