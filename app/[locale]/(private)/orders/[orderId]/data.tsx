@@ -964,7 +964,7 @@ export default function OrderDetailsPage() {
           onCancel={toggleCancelOrderModal}
         />
 
-        <div className="text-content grid gap-5 grid-cols-3">
+        <div className="text-content grid gap-5! grid-cols-3">
           <div className="col-span-2 bg-white rounded-lg">
             <div className="h-20 px-8 text-content text-22 font-semibold flex items-center">
               <div className="flex gap-1 items-center">
