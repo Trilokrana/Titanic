@@ -28,7 +28,7 @@ export const HeadCell = styled.th`
   border-bottom: 0px !important;
   text-transform: uppercase;
   white-space: nowrap;
-
+  padding: 0 24px !important;
   &.head-compact {
     height: 36px;
     padding: 0 24px 2px !important;

@@ -49,6 +49,7 @@ const ProjectSelect = styled(Select) <{ $darkMode: boolean; $focused: boolean }>
     display: flex !important;
     align-items: center !important;
     height: 44px !important;
+    min-height: 44px !important;
   }
 
   .ant-select-selection-placeholder {
@@ -239,12 +240,9 @@ export default function AiSearchHistory() {
             $focused={projectFilterFocused}
             allowClear
             mode="multiple"
-            className="w-[250px] h-[44px] !bg-transparent"
-            classNames={{
-              popup: {
-                root: "linkfinder-dropdown",
-              },
-            }}
+            maxTagCount={1}
+            className="w-[250px] !h-[44px] !bg-transparent"
+            popupClassName="linkfinder-dropdown"
             placeholder={
               <div className="flex gap-2 items-center!">
                 <SearchIcon className="w-3.5 stroke-current stroke-2" />

@@ -531,6 +531,7 @@ const Step2 = (props: IStep2Props) => {
               value={formik.values.NEW_CATEGORIES}
               placeholder={t("Category")}
               size="large"
+              maxTagCount={1}
               onChange={(value) => formik.setFieldValue("NEW_CATEGORIES", value)}
               options={IAB_Categories.map((c) => ({
                 value: c,
@@ -560,6 +561,7 @@ const Step2 = (props: IStep2Props) => {
               id="NEW_TAGS"
               value={formik.values.NEW_TAGS}
               size="large"
+              maxTagCount={1}
               onChange={(value) => formik.setFieldValue("NEW_TAGS", value)}
               options={IAB_Categories.map((c) => ({
                 value: c,

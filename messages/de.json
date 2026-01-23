@@ -516,6 +516,10 @@
     "complete_registration": "Registrierung abschließen!"
   },
   "Dashboard": {
+    "Marketing": "Marketing",
+    "Web Search": "Websuche",
+    "News / Weather / Information 3": "Nachrichten / Wetter / Informationen 3",
+    "Financial Aid": "Finanzielle Unterstützung",
     "This field is required": "Dieses Feld ist erforderlich",
     "Domain is required": "Domain ist erforderlich",
     "Top-Up": "Aufladung",

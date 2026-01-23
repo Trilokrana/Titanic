@@ -11,7 +11,7 @@ export const CustomCollapse = styled(Collapse)`
   }
 `;
 
-export const JointInputPrice = styled(Space)<{ darkMode: boolean }>`
+export const JointInputPrice = styled(Space) <{ darkMode: boolean }>`
   & .ant-input-number {
     width: 100%;
     height: 40px;
@@ -25,7 +25,7 @@ export const JointInputPrice = styled(Space)<{ darkMode: boolean }>`
 
   & .ant-input-number-focused {
     border-color: ${({ darkMode }) =>
-      darkMode ? "#e1ff01" : "#3D50EA"} !important;
+    darkMode ? "#e1ff01" : "#3D50EA"} !important;
   }
 
   & input {
@@ -41,7 +41,7 @@ export const JointInputPrice = styled(Space)<{ darkMode: boolean }>`
         .ant-input-number-handler-up-inner,
         .ant-input-number-handler-down-inner {
           color: ${({ darkMode }) =>
-            darkMode ? "#e1ff01" : "#3D50EA"} !important;
+    darkMode ? "#e1ff01" : "#3D50EA"} !important;
         }
       }
     }
@@ -52,7 +52,7 @@ export const JointInputPrice = styled(Space)<{ darkMode: boolean }>`
     outline: none;
   }
 `;
-export const JointInput = styled(Space)<{ darkMode: boolean }>`
+export const JointInput = styled(Space) <{ darkMode: boolean }>`
   width: 100%;
 
   .ant-input {
@@ -73,7 +73,7 @@ export const JointInput = styled(Space)<{ darkMode: boolean }>`
   .ant-input:focus,
   .ant-input-focused {
     border-color: ${({ darkMode }) =>
-      darkMode ? "#e1ff01" : "#3d50ea"} !important;
+    darkMode ? "#e1ff01" : "#3d50ea"} !important;
     box-shadow: none !important;
     outline: none !important;
   }
@@ -83,12 +83,12 @@ export const JointInput = styled(Space)<{ darkMode: boolean }>`
   }
 `;
 
-export const StyledCheckbox = styled(Checkbox)<{ darkMode: boolean }>`
+export const StyledCheckbox = styled(Checkbox) <{ darkMode: boolean }>`
   .ant-checkbox-inner {
     border-color: ${({ darkMode }) =>
-      darkMode ? "#383c46" : "#ccc"} !important;
+    darkMode ? "#383c46" : "#ccc"} !important;
     background-color: ${({ darkMode }) =>
-      darkMode ? "#1f2937" : "#fff"} !important;
+    darkMode ? "#1f2937" : "#fff"} !important;
   }
 
   .ant-checkbox-inner:after {
@@ -97,33 +97,43 @@ export const StyledCheckbox = styled(Checkbox)<{ darkMode: boolean }>`
 
   .ant-checkbox-checked .ant-checkbox-inner {
     border-color: ${({ darkMode }) =>
-      darkMode ? "#E1FF01" : "#3D50EA"} !important;
+    darkMode ? "#E1FF01" : "#3D50EA"} !important;
     background-color: ${({ darkMode }) =>
-      darkMode ? "#E1FF01" : "#3D50EA"} !important;
+    darkMode ? "#E1FF01" : "#3D50EA"} !important;
   }
 `;
 
-export const StyledSelect = styled(Select)<{
+export const StyledSelect = styled(Select) <{
   isHighlighted?: boolean;
   darkMode?: boolean;
 }>`
   & .ant-select-selector {
     border-color: ${({ darkMode }) =>
-      darkMode ? "#333741" : "#ccc"} !important;
+    darkMode ? "#333741" : "#ccc"} !important;
     background: ${({ darkMode }) => (darkMode ? "#0c111d" : "#fff")} !important;
     height: 40px !important;
-    padding: 0 4px;
+    padding: 4px 4px;
+    color: ${({ darkMode }) => (darkMode ? "#ffffff" : "#000000")} !important;
   }
+
+  // /* Center the placeholder text */
+  & .ant-select-selection-placeholder {
+     display: flex !important;
+     align-items: center !important;
+     padding-inline-start: 0 !important;
+     color: ${({ darkMode }) => (darkMode ? "#ffffff" : "#000000")} !important;
+  }
+
 
   & .ant-select-selector:hover {
     border-color: ${({ darkMode }) =>
-      darkMode ? "#e1ff00" : "#3D50EA"} !important;
+    darkMode ? "#e1ff00" : "#3D50EA"} !important;
   }
 
   .ant-select-selection-item {
     background: transparent !important;
     border-color: ${({ darkMode }) =>
-      darkMode ? "#333741" : "#ccc"} !important;
+    darkMode ? "#333741" : "#ccc"} !important;
   }
 
   input {
@@ -154,12 +164,12 @@ export const StyledSelect = styled(Select)<{
   `}
 `;
 
-export const StyledPagination = styled(Pagination)<{ darkMode?: boolean }>`
+export const StyledPagination = styled(Pagination) <{ darkMode?: boolean }>`
   .ant-pagination-item,
   .ant-pagination-prev,
   .ant-pagination-next {
     border: ${({ darkMode }) =>
-      darkMode ? "1px solid #FFFFFF1A" : "1px solid #d9d9d9"};
+    darkMode ? "1px solid #FFFFFF1A" : "1px solid #d9d9d9"};
     background-color: ${({ darkMode }) => (darkMode ? "#181d29" : "inherit")};
   }
 
