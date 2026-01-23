@@ -119,178 +119,178 @@ const AdminPublisherPackagesPage = () => {
 
   return (
     <>
-        <div className="min-w-[1180px] flex flex-col self-stretch bg-white rounded-xl border border-gray-200 shadow-sm max-w-[1600px] mx-auto">
-          <div className="flex flex-col px-6 pt-6 pb-3 w-full whitespace-nowrap">
-            <div className="flex gap-1 max-md:flex-wrap">
-              <div className="flex-1 flex gap-2 my-auto">
-                <div className="text-lg font-semibold leading-7 text-gray-900">
-                  Publisher Packages
-                </div>
-                <div className="flex items-center"></div>
+      <div className="min-w-[1180px] flex flex-col self-stretch bg-white rounded-xl border border-gray-200 shadow-sm max-w-[1600px] mx-auto">
+        <div className="flex flex-col px-6 pt-6 pb-3 w-full whitespace-nowrap">
+          <div className="flex gap-1 max-md:flex-wrap">
+            <div className="flex-1 flex gap-2 my-auto">
+              <div className="text-lg font-semibold leading-7 text-gray-900">
+                Publisher Packages
               </div>
-              <div className="flex gap-3 text-sm leading-5 text-slate-700">
-                <IUProtected permissions={["PACKAGES-ALL-manage"]}>
-                  <Button
-                    onClick={() => {
-                      setAddPackageModalOpen(true);
-                    }}
-                    className="h-[40px]"
-                    icon={<PlusCircleIcon className="stroke-white!" />}
-                    type="primary"
-                  >
-                    Add package
-                  </Button>
-                </IUProtected>
-
-                <Input
-                  allowClear
-                  $height="40px"
-                  value={search}
-                  placeholder="Search"
-                  onChange={(e) => setSearch(e.target.value)}
-                  className="w-[210px] px-[16px]"
-                  prefix={<SearchIcon className="h-[20px] w-[20px]" />}
-                />
-
-                <Select
-                  mode="multiple"
-                  allowClear
-                  showSearch
-                  placeholder="Filter by products"
-                  value={selectedProducts}
-                  onChange={setSelectedProducts}
-                  onSearch={handleProductSearch}
-                  options={productOptions}
-                  className="w-[220px]"
-                  style={{ height: 40 }}
-                  loading={loadingProducts}
-                />
-                <Select
-                  allowClear
-                  placeholder="Type"
-                  value={selectedType}
-                  onChange={setSelectedType}
-                  options={[
-                    { label: "Money", value: "quantity" },
-                    { label: "Amount", value: "amount" },
-                  ]}
-                  className="w-[150px]"
-                  style={{ height: 40 }}
-                />
-
-                <Select
-                  allowClear
-                  placeholder="Status"
-                  value={selectedStatus}
-                  onChange={setSelectedStatus}
-                  options={[
-                    { label: "Active", value: true },
-                    { label: "Inactive", value: false },
-                  ]}
-                  className="w-[150px]"
-                  style={{ height: 40 }}
-                />
-              </div>
+              <div className="flex items-center"></div>
             </div>
-          </div>
-          <div className="relative overflow-x-auto">
-            <table className="w-full text-sm text-left">
-              <thead className="text-xs text-[#475467] border-y">
-                <tr>
-                  <th scope="col" className="px-6 py-3 font-normal w-[200px]">
-                    Package
-                  </th>
-                  <th scope="col" className="px-6 py-3 font-normal w-[200px]">
-                    Publisher
-                  </th>
-                  <th scope="col" className="px-6 py-3 font-normal w-[200px]">
-                    Publisher Email
-                  </th>
-                  <th
-                    scope="col"
-                    className="px-6 py-3 font-normal whitespace-nowrap w-[100px]"
-                  >
-                    Domains
-                  </th>
-                  <th scope="col" className="px-6 py-3 font-normal w-[100px]">
-                    Type
-                  </th>
-                  <th scope="col" className="px-6 py-3 font-normal w-[100px]">
-                    Amount
-                  </th>
-                  <th scope="col" className="px-6 py-3 font-normal w-[100px]">
-                    Quantity
-                  </th>
-                  <th scope="col" className="px-6 py-3 font-normal w-[100px]">
-                    Status
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                <Show IF={loading}>
-                  <tr className="bg-white border-b">
-                    <td colSpan={8} className="px-6 py-4 text-center">
-                      Loading...
-                    </td>
-                  </tr>
-                </Show>
-                <Show IF={!loading && packages.length === 0}>
-                  <tr className="bg-white border-b">
-                    <td colSpan={8} className="px-6 py-4 text-center">
-                      No packages found
-                    </td>
-                  </tr>
-                </Show>
+            <div className="flex gap-3 text-sm leading-5 text-slate-700">
+              <IUProtected permissions={["PACKAGES-ALL-manage"]}>
+                <Button
+                  onClick={() => {
+                    setAddPackageModalOpen(true);
+                  }}
+                  className="h-[40px]!"
+                  icon={<PlusCircleIcon className="stroke-white!" />}
+                  type="primary"
+                >
+                  Add package
+                </Button>
+              </IUProtected>
 
-                <Show IF={!loading && packages.length > 0}>
-                  <>
-                    {packages.map((pkg: any) => (
-                      <tr
-                        key={pkg.ID}
-                        className="bg-white border-b cursor-pointer hover:bg-gray-50"
-                        onClick={() => {
-                          router.push(`/admin/publisher-packages/${pkg.ID}`);
-                        }}
-                      >
-                        <td className="px-6 py-4">{pkg.PACKAGE_NAME}</td>
-                        <td className="px-6 py-4">{pkg.COMPANY_NAME}</td>
-                        <td className="px-6 py-4">{pkg.EMAIL}</td>
-                        <td className="px-6 py-4">
-                          {pkg.ALL_PRODUCTS ? "all" : pkg.DOMAIN_COUNT || 0}
-                        </td>
-                        <td className="px-6 py-4 whitespace-nowrap">
-                          {pkg.TYPE === "amount" ? "Money" : "Quantity"}
-                        </td>
-                        <td className="px-6 py-4">{pkg.AMOUNT ?? "-"}</td>
-                        <td className="px-6 py-4">{pkg.QUANTITY ?? "-"}</td>
-                        <td className="px-6 py-4">
-                          {pkg.IS_ACTIVE ? (
-                            <span className="text-green-500">Active</span>
-                          ) : (
-                            <span className="text-red-500">Inactive</span>
-                          )}
-                        </td>
-                      </tr>
-                    ))}
-                  </>
-                </Show>
-              </tbody>
-            </table>
-          </div>
+              <Input
+                allowClear
+                $height="40px"
+                value={search}
+                placeholder="Search"
+                onChange={(e) => setSearch(e.target.value)}
+                className="!w-[210px] px-[16px]"
+                prefix={<SearchIcon className="h-[20px] w-[20px]" />}
+              />
 
-          <div className="px-6 pt-6 pb-2 flex justify-end items-center">
-            <div className="flex justify-end items-center">
-              <Pagination
-                activePage={page.current}
-                maxPages={pageCount}
-                onPageChange={(currentPage: number) => {
-                  page.current = currentPage;
-                  fetchPackages();
-                }}
+              <Select
+                mode="multiple"
+                allowClear
+                showSearch
+                placeholder="Filter by products"
+                value={selectedProducts}
+                onChange={setSelectedProducts}
+                onSearch={handleProductSearch}
+                options={productOptions}
+                className="w-[220px]"
+                style={{ height: 40 }}
+                loading={loadingProducts}
+              />
+              <Select
+                allowClear
+                placeholder="Type"
+                value={selectedType}
+                onChange={setSelectedType}
+                options={[
+                  { label: "Money", value: "quantity" },
+                  { label: "Amount", value: "amount" },
+                ]}
+                className="w-[150px]"
+                style={{ height: 40 }}
+              />
+
+              <Select
+                allowClear
+                placeholder="Status"
+                value={selectedStatus}
+                onChange={setSelectedStatus}
+                options={[
+                  { label: "Active", value: true },
+                  { label: "Inactive", value: false },
+                ]}
+                className="w-[150px]"
+                style={{ height: 40 }}
               />
             </div>
           </div>
         </div>
+        <div className="relative overflow-x-auto">
+          <table className="w-full text-sm text-left">
+            <thead className="text-xs text-[#475467] border-y">
+              <tr>
+                <th scope="col" className="px-6 py-3 font-normal w-[200px]">
+                  Package
+                </th>
+                <th scope="col" className="px-6 py-3 font-normal w-[200px]">
+                  Publisher
+                </th>
+                <th scope="col" className="px-6 py-3 font-normal w-[200px]">
+                  Publisher Email
+                </th>
+                <th
+                  scope="col"
+                  className="px-6 py-3 font-normal whitespace-nowrap w-[100px]"
+                >
+                  Domains
+                </th>
+                <th scope="col" className="px-6 py-3 font-normal w-[100px]">
+                  Type
+                </th>
+                <th scope="col" className="px-6 py-3 font-normal w-[100px]">
+                  Amount
+                </th>
+                <th scope="col" className="px-6 py-3 font-normal w-[100px]">
+                  Quantity
+                </th>
+                <th scope="col" className="px-6 py-3 font-normal w-[100px]">
+                  Status
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <Show IF={loading}>
+                <tr className="bg-white border-b">
+                  <td colSpan={8} className="px-6 py-4 text-center">
+                    Loading...
+                  </td>
+                </tr>
+              </Show>
+              <Show IF={!loading && packages.length === 0}>
+                <tr className="bg-white border-b">
+                  <td colSpan={8} className="px-6 py-4 text-center">
+                    No packages found
+                  </td>
+                </tr>
+              </Show>
+
+              <Show IF={!loading && packages.length > 0}>
+                <>
+                  {packages.map((pkg: any) => (
+                    <tr
+                      key={pkg.ID}
+                      className="bg-white border-b cursor-pointer hover:bg-gray-50"
+                      onClick={() => {
+                        router.push(`/admin/publisher-packages/${pkg.ID}`);
+                      }}
+                    >
+                      <td className="px-6 py-4">{pkg.PACKAGE_NAME}</td>
+                      <td className="px-6 py-4">{pkg.COMPANY_NAME}</td>
+                      <td className="px-6 py-4">{pkg.EMAIL}</td>
+                      <td className="px-6 py-4">
+                        {pkg.ALL_PRODUCTS ? "all" : pkg.DOMAIN_COUNT || 0}
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap">
+                        {pkg.TYPE === "amount" ? "Money" : "Quantity"}
+                      </td>
+                      <td className="px-6 py-4">{pkg.AMOUNT ?? "-"}</td>
+                      <td className="px-6 py-4">{pkg.QUANTITY ?? "-"}</td>
+                      <td className="px-6 py-4">
+                        {pkg.IS_ACTIVE ? (
+                          <span className="text-green-500">Active</span>
+                        ) : (
+                          <span className="text-red-500">Inactive</span>
+                        )}
+                      </td>
+                    </tr>
+                  ))}
+                </>
+              </Show>
+            </tbody>
+          </table>
+        </div>
+
+        <div className="px-6 pt-6 pb-2 flex justify-end items-center">
+          <div className="flex justify-end items-center">
+            <Pagination
+              activePage={page.current}
+              maxPages={pageCount}
+              onPageChange={(currentPage: number) => {
+                page.current = currentPage;
+                fetchPackages();
+              }}
+            />
+          </div>
+        </div>
+      </div>
       <AddPublisherPackageModal
         onSuccess={() => {
           setAddPackageModalOpen(false);

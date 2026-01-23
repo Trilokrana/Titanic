@@ -443,6 +443,7 @@ export default function AdminProductsTable({
         rowKey="ID"
         loading={false}
         scrollX={true}
+        pagination={false}
       />
     </div>
   );

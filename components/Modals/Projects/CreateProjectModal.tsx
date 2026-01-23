@@ -87,7 +87,7 @@ export default function CreateProjectModal({
       }}
       okType="primary"
       cancelButtonProps={{
-        className: cn("bg-[#F0F4F8] border-0", {
+        className: cn("bg-[#F0F4F8] border!", {
           // "max-w-[270px] mx-auto": created,
         }),
       }}

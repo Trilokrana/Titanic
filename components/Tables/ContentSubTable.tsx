@@ -5,7 +5,7 @@ import { formatNumber, getProductName } from "@/utils/functions";
 import { cn } from "@/utils/cn";
 
 import moment from "moment";
-import { useLocale, useTranslations }  from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/routing";
 import {
   HeadCell,
@@ -56,30 +56,32 @@ export default function ContentSubTable({ orders }: ContentSubTableProps) {
   return (
     <div className="px-[15px] overflow-y-hidden overflow-x-auto">
       <table className="w-full">
-        <TableHead>
+        <thead>
           <tr>
             {ContentSubTableColumns.map((col) => (
               <HeadCell
                 key={col.key}
-                className="bg-transparent normal-case h-[44px!important] text-[12px!important] font-[400!important]"
+                className="bg-transparent normal-case h-[44px!important] text-[12px!important] font-[400!important] align-middle"
                 style={{ fontSize: 14 }}
               >
-                <button className="h-[44px] flex items-center text-[12px!important] font-[400!important] tracking-tight">
-                  {t(col.name)}
-                </button>{" "}
+                <div className="flex items-center  h-full w-full">
+                  <span className="text-[12px!important] font-[400!important] tracking-tight">
+                    {t(col.name)}
+                  </span>
+                </div>
               </HeadCell>
             ))}
           </tr>
-        </TableHead>
-        <TableBody>
+        </thead>
+        <tbody>
           {orders.map((order, index) => (
             <TableRow
               key={index}
               onClick={() =>
                 router.push(
                   "/orders/subs/" +
-                    order.ID +
-                    "?backUrl=%2Forders%23CONTENT_SUBSCRIPTIONS"
+                  order.ID +
+                  "?backUrl=%2Forders%23CONTENT_SUBSCRIPTIONS"
                 )
               }
               className="cursor-pointer"
@@ -101,7 +103,7 @@ export default function ContentSubTable({ orders }: ContentSubTableProps) {
               <TableCell>
                 <div
                   className={cn(
-                    "whitespace-nowrap w-fit h-[22px] px-[14px] border rounded-[16px] capitalize text-center text-[12px] font-medium tracking-tighter",
+                    "whitespace-nowrap w-fit h-[22px] px-[14px] border! rounded-[16px] capitalize text-center text-[12px] font-medium tracking-tighter",
                     {
                       "text-[#067647] border-[#ABEFC6] bg-[#ECFDF3]":
                         order.STATUS === "FINISHED",
@@ -120,7 +122,7 @@ export default function ContentSubTable({ orders }: ContentSubTableProps) {
               </TableCell>
             </TableRow>
           ))}
-        </TableBody>
+        </tbody>
       </table>
     </div>
   );
