@@ -103,6 +103,7 @@ export default function ContentSubFilters({
             setStatusFilters(opts);
             onStautsFilter(opts.filter((o) => o.checked).map((o) => o.value));
           }}
+          className="rounded-lg!"
         />
         <DateDropdown
           value={[

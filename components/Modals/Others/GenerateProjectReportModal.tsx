@@ -297,7 +297,7 @@ export default function GenerateProjectReportModal({
         <Show IF={!!!project}>
           <FilterDropdown
             label={t("Projects")}
-            className="flex-1"
+            className="flex-1 rounded-lg!"
             options={projectFilters}
             onOptionsChange={(opts) => {
               setProjectFilters(opts);
@@ -306,7 +306,7 @@ export default function GenerateProjectReportModal({
         </Show>
         <FilterDropdown
           label={t("Products")}
-          className="flex-1"
+          className="flex-1 rounded-lg!"
           options={productFilters}
           onOptionsChange={(opts) => {
             setProductFilters(opts);
@@ -317,7 +317,7 @@ export default function GenerateProjectReportModal({
         />
         <FilterDropdown
           label={t("Status")}
-          className="flex-1"
+          className="flex-1 rounded-lg!"
           options={statusFilters}
           onOptionsChange={(opts) => {
             setStatusFilters(opts);
@@ -397,11 +397,10 @@ const SelectCard = ({
   <button
     type="button"
     onClick={onClick}
-    className={`relative w-full rounded-lg border px-4 py-3 text-left transition ${
-      active
-        ? "border-2 border-[#155EEF] bg-[#F5F8FF]"
-        : "border-2 border-[#E4E7EC] bg-white hover:border-[#D0D5DD]"
-    }`}
+    className={`relative w-full rounded-lg border px-4 py-3 text-left transition ${active
+      ? "border-2 border-[#155EEF] bg-[#F5F8FF]"
+      : "border-2 border-[#E4E7EC] bg-white hover:border-[#D0D5DD]"
+      }`}
   >
     {/* check badge */}
     <span className="absolute top-2 right-2">
@@ -414,11 +413,10 @@ const SelectCard = ({
       <span className="text-20">{icon}</span>
       <div className="flex flex-col">
         <span
-          className={`text-14 ${
-            active
-              ? "font-semibold text-[#155EEF]"
-              : "font-medium text-[#101828]"
-          }`}
+          className={`text-14 ${active
+            ? "font-semibold text-[#155EEF]"
+            : "font-medium text-[#101828]"
+            }`}
         >
           {title}
         </span>
