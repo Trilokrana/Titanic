@@ -2292,7 +2292,12 @@
     "Please enter a valid email": "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
     "Emails do not match": "E-Mails stimmen nicht überein",
     "The passwords do not match": "Die Passwörter stimmen nicht überein",
-    "PERSONAL_DETAILS_CHANGED": "Persönliche Daten erfolgreich aktualisiert!"
+    "PERSONAL_DETAILS_CHANGED": "Persönliche Daten erfolgreich aktualisiert!",
+    "PHONE_CHANGED": "Telefonnummer erfolgreich geändert!",
+    "Phone": "Telefonnummer",
+    "Change phone number": "Telefonnummer ändern",
+    "New phone number": "Neue Telefonnummer",
+    "Phone number": "Telefonnummer"
   },
   "billing": {
     "Billing": "Abrechnung",
