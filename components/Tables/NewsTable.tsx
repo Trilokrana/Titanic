@@ -1,80 +1,42 @@
-// components/Tables/NewsTable.tsx
 "use client";
 
+import moment from "moment";
+import Image from "next/image";
+import { useTranslations } from "next-intl";
+import { Tag, Popconfirm, Tooltip } from "antd";
+import { Table } from "@/components/Customized/Table";
+import { INewsItem } from "@/app/[locale]/(private)/admin/news/data";
 import {
   ChevronUpDownIcon,
   PencilSquareIcon,
   TrashIcon,
 } from "@heroicons/react/24/outline";
-import { Tag, Popconfirm, Tooltip } from "antd";
-import moment from "moment";
-import { useTranslations } from "next-intl";
-
-import Button from "@/components/Customized/Button"; // if you want to use your Button
-import { Table } from "@/components/Customized/Table";
-import Show from "@/components/Others/Show";
-import { INewsItem } from "@/app/[locale]/(private)/admin/news/data";
-
 interface NewsTableColumn {
   name: string;
-  key: string;
+  key: keyof INewsItem | "ACTIONS";
   width?: string;
   allow_sort?: boolean;
+  translationKey: string;
 }
 
 const NewsColumns: NewsTableColumn[] = [
-  {
-    name: "TYPE",
-    key: "TYPE",
-    width: "140px",
-    allow_sort: false,
-  },
-  {
-    name: "TITLE",
-    key: "TITLE",
-    width: "320px",
-    allow_sort: false,
-  },
-  {
-    name: "DESCRIPTION",
-    key: "DESCRIPTION",
-    width: "380px",
-    allow_sort: false,
-  },
-  {
-    name: "AUTHOR",
-    key: "AUTHOR_NAME",
-    width: "180px",
-    allow_sort: false,
-  },
-  {
-    name: "PUBLISHED AT",
-    key: "PUBLISHED_AT",
-    width: "170px",
-    allow_sort: true,
-  },
-  {
-    name: "CREATED AT",
-    key: "CREATED_AT",
-    width: "160px",
-    allow_sort: true,
-  },
-  {
-    name: "ACTIONS",
-    key: "ACTIONS",
-    width: "140px",
-    allow_sort: false,
-  },
+  { name: "TYPE", key: "type", width: "140px", translationKey: "type" },
+  { name: "TITLE", key: "title", width: "320px", translationKey: "titleColumn" },
+  { name: "DESCRIPTION", key: "description", width: "380px", translationKey: "description" },
+  { name: "AUTHOR", key: "author_name", width: "180px", translationKey: "author" },
+  { name: "PUBLISHED AT", key: "published_at", width: "170px", allow_sort: true, translationKey: "publishedAt" },
+  { name: "CREATED AT", key: "created_at", width: "160px", allow_sort: true, translationKey: "createdAt" },
+  { name: "ACTIONS", key: "ACTIONS", width: "160px", translationKey: "actions" },
 ];
 
 interface Props {
   news: INewsItem[];
   onEdit: (item: INewsItem) => void;
-  onDelete: (id: number) => void;
-  onPublishToggle: (id: number, shouldPublish: boolean) => void;
+  onDelete: (id: string) => void;
+  onPublishToggle: (id: string, shouldPublish: boolean) => void;
   onSort: (column: string) => void;
   activeSortColumn: string;
-  displayColumns?: string[]; // optional – can be used later for column visibility
+  displayColumns?: string[];
 }
 
 export default function NewsTable({
@@ -88,149 +50,164 @@ export default function NewsTable({
 }: Props) {
   const t = useTranslations("AdminNews");
 
-  // Filter columns if displayColumns is provided
   const filteredColumns = NewsColumns.filter((col) =>
-    displayColumns.includes(col.key)
+    displayColumns.includes(col.key as string)
   );
-
-  const handleSortClick = (key: string, allowSort?: boolean) => {
-    if (!allowSort) return;
-    onSort(key);
-  };
 
   const tableColumns = filteredColumns.map((col) => ({
     title: (
-      <button
-        className="flex items-center whitespace-nowrap"
-        onClick={() => handleSortClick(col.key, col.allow_sort)}
-      >
-        <span>{t(col.key.toLowerCase() as any)}</span>
+      <div className="flex items-center gap-1 select-none">
+        <span>{t(`table.${col.translationKey}`)}</span>
         {col.allow_sort && (
-          <ChevronUpDownIcon className="h-4 w-4 ml-1 text-gray-400" />
+          <ChevronUpDownIcon className="h-4 w-4 text-gray-400" />
         )}
-      </button>
+      </div>
     ),
     key: col.key,
-    width: col.width ?? "auto",
-    className: `rounded-none whitespace-nowrap ${
-      activeSortColumn === col.key ? "bg-secondary" : ""
-    }`,
+    width: col.width,
     onHeaderCell: () => ({
-      onClick: () => handleSortClick(col.key, col.allow_sort),
-      className: `cursor-pointer ${activeSortColumn === col.key ? "bg-secondary" : ""}`,
+      onClick: () => col.allow_sort && onSort(col.key as string),
+      className: `
+        ${col.allow_sort ? "cursor-pointer hover:bg-gray-50" : ""}
+        ${activeSortColumn === col.key ? "bg-gray-100" : ""}
+      `,
     }),
-
     render: (_: any, item: INewsItem) => {
-      const key = col.key;
-
-      switch (key) {
-        case "TYPE":
+      switch (col.key) {
+        case "type":
           return (
             <Tag
-              color={item.TYPE === "blog" ? "blue" : "green"}
+              color={item.type === "blog" ? "blue" : "green"}
               className="text-xs font-medium px-2.5 py-1"
             >
-              {t(item.TYPE)}
+              {t(`table.${item.type}`)}
             </Tag>
           );
 
-        case "TITLE":
+        case "title":
           return (
-            <div className="line-clamp-2 max-w-[300px]">
-              {item.TITLE || "—"}
-              {item.URL && (
+            <div className="max-w-[300px]">
+              <div className="font-medium text-gray-900 line-clamp-2">
+                {item.title || "—"}
+              </div>
+              {item.url && (
                 <a
-                  href={item.URL}
+                  href={item.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-blue-600 hover:underline text-xs block mt-1"
+                  className="text-blue-600 hover:underline text-xs mt-1 inline-block"
                 >
-                  {t("viewArticle")}
+                  {t("table.viewArticle")}
                 </a>
               )}
             </div>
           );
 
-        case "DESCRIPTION":
+        case "description":
           return (
-            <Tooltip title={item.DESCRIPTION}>
-              <div className="line-clamp-2 text-gray-600 text-sm">
-                {item.DESCRIPTION || "—"}
+            <Tooltip title={item.description}>
+              <div className="line-clamp-2 text-gray-600 text-sm max-w-[360px]">
+                {item.description || "—"}
               </div>
             </Tooltip>
           );
 
-        case "AUTHOR_NAME":
+        case "author_name":
           return (
             <div className="flex items-center gap-2">
-              {item.AUTHOR_AVATAR && (
-                <img
-                  src={item.AUTHOR_AVATAR}
-                  alt={item.AUTHOR_NAME}
-                  className="w-7 h-7 rounded-full object-cover"
+              {item.author_avatar ? (
+                <Image
+                  width={28}
+                  height={28}
+                  src={item.author_avatar}
+                  alt={item.author_name || "author"}
+                  priority
+                  loading="eager"
+                  className="w-7 h-7 rounded-full border object-cover"
                 />
+              ) : (
+                <div className="w-7 h-7 rounded-full bg-gray-200 flex items-center justify-center">
+                  <span className="text-xs text-gray-500">
+                    {item.author_name?.charAt(0).toUpperCase() || "U"}
+                  </span>
+                </div>
               )}
-              <span className="whitespace-nowrap">{item.AUTHOR_NAME || "—"}</span>
+              <span className="font-medium whitespace-nowrap capitalize">
+                {item.author_name || "—"}
+              </span>
             </div>
           );
 
-        case "PUBLISHED_AT":
-          return item.PUBLISHED_AT ? (
+        case "published_at":
+          return item.published_at ? (
             <div className="flex flex-col">
               <span className="text-green-700 font-medium">
-                {moment(item.PUBLISHED_AT).format("DD.MM.YY")}
+                {moment(item.published_at).format("DD.MM.YY")}
               </span>
               <span className="text-xs text-gray-500">
-                {moment(item.PUBLISHED_AT).format("HH:mm")}
+                {moment(item.published_at).format("HH:mm")}
               </span>
             </div>
           ) : (
-            <div className="w-[110px] h-8 text-sm rounded-md font-medium flex items-center justify-center bg-gray-100 text-gray-600">
-              {t("draft")}
-            </div>
+            <span className="px-3 py-1 text-xs rounded-md bg-gray-100 text-gray-600">
+              {t("table.draft")}
+            </span>
           );
 
-        case "CREATED_AT":
+        case "created_at":
           return (
-            <span className="text-gray-700">
-              {moment(item.CREATED_AT).format("DD.MM.YY")}
-            </span>
+            <div className="flex flex-col">
+              <span className="text-gray-700 font-medium">
+                {moment(item.created_at).format("DD.MM.YY")}
+              </span>
+              <span className="text-xs text-gray-500">
+                {moment(item.created_at).format("HH:mm")}
+              </span>
+            </div>
           );
 
         case "ACTIONS":
           return (
             <div className="flex items-center gap-2">
-              <Tooltip title={t("edit")}>
+              <Tooltip title={t("table.edit")}>
                 <button
                   onClick={() => onEdit(item)}
-                  className="h-9 w-9 rounded-md flex items-center justify-center text-content hover-white bg-secondary transition-colors"
+                  className="h-9 w-9 rounded-md border border-gray-200 bg-white hover:bg-blue-50 text-blue-600 flex items-center justify-center"
                 >
                   <PencilSquareIcon className="h-5 w-5" />
                 </button>
               </Tooltip>
 
-              <Tooltip title={item.PUBLISHED_AT ? t("unpublish") : t("publish")}>
+              <Tooltip
+                title={
+                  item.published_at
+                    ? t("table.unpublish")
+                    : t("table.publish")
+                }
+              >
                 <button
-                  onClick={() => onPublishToggle(item.ID, !item.PUBLISHED_AT)}
-                  className={`h-9 w-9 rounded-md flex items-center justify-center transition-colors ${
-                    item.PUBLISHED_AT
-                      ? "bg-green-100 text-green-700 hover:bg-green-200"
-                      : "bg-gray-100 text-gray-600 hover:bg-gray-200"
-                  }`}
+                  onClick={() =>
+                    onPublishToggle(item.id, !Boolean(item.published_at))
+                  }
+                  className={`h-9 w-9 rounded-md border flex items-center justify-center ${item.published_at
+                    ? "bg-green-50 text-green-700 border-green-200"
+                    : "bg-gray-50 text-gray-600 border-gray-200"
+                    }`}
                 >
-                  {item.PUBLISHED_AT ? "✓" : "→"}
+                  {item.published_at ? "✓" : "→"}
                 </button>
               </Tooltip>
 
               <Popconfirm
-                title={t("deleteConfirmTitle")}
-                description={t("deleteConfirmDesc")}
-                onConfirm={() => onDelete(item.ID)}
-                okText={t("yes")}
-                cancelText={t("no")}
+                title={t("table.deleteConfirmTitle")}
+                description={t("table.deleteConfirmDesc")}
+                onConfirm={() => onDelete(item.id)}
+                okText={t("table.yes")}
+                cancelText={t("table.no")}
+                okButtonProps={{ danger: true }}
               >
-                <Tooltip title={t("delete")}>
-                  <button className="h-9 w-9 rounded-md flex items-center justify-center text-red-600 hover-white bg-red-50 hover:bg-red-100 transition-colors">
+                <Tooltip title={t("table.delete")}>
+                  <button className="h-9 w-9 rounded-md border border-gray-200 bg-white hover:bg-red-50 text-red-600 flex items-center justify-center">
                     <TrashIcon className="h-5 w-5" />
                   </button>
                 </Tooltip>
@@ -239,20 +216,20 @@ export default function NewsTable({
           );
 
         default:
-          return <span>—</span>;
+          return "—";
       }
     },
   }));
 
   return (
-    <div className="px-[15px]">
+    <div>
       <Table<INewsItem>
         columns={tableColumns}
         data={news}
-        rowKey="ID"
+        rowKey="id"
         loading={false}
         scrollX={true}
-        // pagination={false}
+        pagination={false}
       />
     </div>
   );

@@ -5090,5 +5090,54 @@
       "title": "Ressourcen-Video"
     },
     "noVideoAvailable": "Für diese Ressource ist kein Video verfügbar"
+  },
+  "AdminNews": {
+    "title": "News Management",
+    "searchByTitleOrAuthor": "Suche nach Titel oder Autor",
+    "createNews": "News/Blog erstellen",
+    "updated": "News/Blog erfolgreich aktualisiert",
+    "created": "News/Blog erfolgreich erstellt",
+    "deleted": "News/Blog erfolgreich gelöscht",
+    "publish": "News/Blog erfolgreich veröffentlicht",
+    "unpublish": "News/Blog erfolgreich deaktiviert",
+    "of": "von",
+    "table": {
+      "type": "Typ",
+      "titleColumn": "Titel",
+      "description": "Beschreibung",
+      "author": "Autor",
+      "publishedAt": "Veröffentlichung am",
+      "createdAt": "Erstellt am",
+      "actions": "Aktionen"
+    },
+    "modal": {
+      "title": "Titel",
+      "titlePlaceholder": "News/Blog-Titel eingeben",
+      "titleMinLength": "Titel muss mindestens 3 Zeichen lang sein",
+      "titleRequired": "Titel ist erforderlich",
+      "type": "Typ",
+      "news": "News",
+      "blog": "Blog",
+      "typeRequired": "Typ ist erforderlich",
+      "authorName": "Autor Name",
+      "authorNamePlaceholder": "Autor Name eingeben",
+      "authorMinLength": "Autor Name muss mindestens 2 Zeichen lang sein",
+      "authorRequired": "Autor Name ist erforderlich",
+      "publishedAt": "Veröffentlichung am",
+      "publishedAtRequired": "Veröffentlichung am ist erforderlich",
+      "description": "Beschreibung",
+      "viewArticle": "Artikel ansehen",
+      "draft": "Entwurf",
+      "edit": "Bearbeiten",
+      "publish": "Veröffentlichen",
+      "unpublish": "Deaktivieren",
+      "delete": "Löschen",
+      "deleteConfirmTitle": "Löschen bestätigen",
+      "deleteConfirmDesc": "Sind Sie sicher, dass Sie diesen Artikel löschen möchten? Diese Aktion kann nicht rückgängig gemacht werden.",
+      "yes": "Ja",
+      "no": "Nein",
+      "sortAsc": "Aufsteigend",
+      "sortDesc": "Absteigend"
+    }
   }
 }
