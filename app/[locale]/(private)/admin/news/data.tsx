@@ -9,7 +9,7 @@ import NewsModal from "@/components/Modals/Others/NewsModal";
 
 import { Input } from "antd";
 import { useTranslations } from "next-intl";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import { PlusOutlined, SearchOutlined } from "@ant-design/icons";
 
 import { ISort } from "@/types/sort";
@@ -25,24 +25,27 @@ export interface INewsItem {
     description: string;
     published_at: string | undefined;
     author_name: string;
-    author_avatar?: string | undefined;
-    thumbnail?: string | undefined;
+    author_avatar?: string;
+    thumbnail?: string;
     url: string;
 }
 
 export default function AdminNewsPage() {
     const t = useTranslations("AdminNews");
     const message = useMessage();
-    const isFilterChanged = useRef(false);
 
     const [news, setNews] = useState<INewsItem[]>([]);
     const [loading, setLoading] = useState(true);
+    const [publishLoading, setPublishLoading] = useState<Record<string, boolean>>({});
 
     const [modalOpen, setModalOpen] = useState(false);
     const [selectedNews, setSelectedNews] = useState<INewsItem | null>(null);
 
     const [search, setSearch] = useState("");
-    const [sortColumn, setSortColumn] = useState<"created_at" | "published_at">("created_at");
+    const [debouncedSearch, setDebouncedSearch] = useState("");
+
+    const [sortColumn, setSortColumn] =
+        useState<"created_at" | "published_at">("created_at");
     const [sortDirection, setSortDirection] = useState<ISort>("DSC");
 
     const [pageSize] = useState(10);
@@ -50,7 +53,16 @@ export default function AdminNewsPage() {
     const [pageCount, setPageCount] = useState(0);
     const [count, setCount] = useState(0);
 
-    const fetchNews = async () => {
+    useEffect(() => {
+        const timeout = setTimeout(() => {
+            setDebouncedSearch(search);
+            setPage(1);
+        }, 500);
+
+        return () => clearTimeout(timeout);
+    }, [search]);
+
+    const fetchNews = useCallback(async () => {
         try {
             setLoading(true);
 
@@ -58,7 +70,7 @@ export default function AdminNewsPage() {
                 params: {
                     page,
                     pageSize,
-                    search: search || undefined,
+                    search: debouncedSearch || undefined,
                     sortColumn,
                     sortDirection,
                 },
@@ -72,7 +84,11 @@ export default function AdminNewsPage() {
         } finally {
             setLoading(false);
         }
-    };
+    }, [page, pageSize, debouncedSearch, sortColumn, sortDirection]);
+
+    useEffect(() => {
+        fetchNews();
+    }, [fetchNews]);
 
     const handleDelete = async (id: string) => {
         try {
@@ -88,19 +104,37 @@ export default function AdminNewsPage() {
 
     const handlePublishToggle = async (id: string, publish: boolean) => {
         try {
+            setPublishLoading((prev) => ({ ...prev, [id]: true }));
+
             await Axios.post("/api/admin/news/toggle-publish", {
                 id,
                 publish,
             });
 
+            setNews((prev) =>
+                prev.map((item) =>
+                    item.id === id
+                        ? {
+                            ...item,
+                            published_at: publish ? new Date().toISOString() : undefined,
+                        }
+                        : item
+                )
+            );
+
             message.success(publish ? t("published") : t("unpublished"));
-            fetchNews();
         } catch (err: any) {
-            message.error(err.message);
+            message.error(err.message || "Failed to update status");
+        } finally {
+            setPublishLoading((prev) => ({ ...prev, [id]: false }));
         }
     };
 
-    const handleModalSuccess = async (payload: Partial<INewsItem>, isEdit: boolean) => {
+
+    const handleModalSuccess = async (
+        payload: Partial<INewsItem>,
+        isEdit: boolean
+    ) => {
         try {
             if (isEdit) {
                 await Axios.put("/api/admin/news/update", {
@@ -112,6 +146,7 @@ export default function AdminNewsPage() {
                 await Axios.post("/api/admin/news/create", payload);
                 message.success(t("created") || "News created successfully");
             }
+
             setModalOpen(false);
             setSelectedNews(null);
             fetchNews();
@@ -127,28 +162,15 @@ export default function AdminNewsPage() {
     const handleSort = (column: string) => {
         if (column !== "created_at" && column !== "published_at") return;
 
+        setPage(1);
+
         if (sortColumn === column) {
             setSortDirection((prev) => (prev === "ASC" ? "DSC" : "ASC"));
         } else {
             setSortColumn(column);
             setSortDirection("DSC");
         }
-        isFilterChanged.current = true;
     };
-
-    useEffect(() => {
-        fetchNews();
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [page, sortColumn, sortDirection]);
-
-    useEffect(() => {
-        if (isFilterChanged.current) {
-            setPage(1);
-            isFilterChanged.current = false;
-        }
-        fetchNews();
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [search]);
 
     return (
         <>
@@ -157,9 +179,7 @@ export default function AdminNewsPage() {
                     open={modalOpen}
                     news={selectedNews}
                     onCancel={() => setModalOpen(false)}
-                    onSuccess={async (newsData, isEdit: boolean) => {
-                        await handleModalSuccess(newsData, isEdit);
-                    }}
+                    onSuccess={handleModalSuccess}
                 />
             )}
 
@@ -183,16 +203,13 @@ export default function AdminNewsPage() {
             {/* Container */}
             <div className="border-[#DEE8F4] bg-white rounded-lg pb-5 mt-5">
                 {/* Search */}
-                <div className="pt-6 px-6">
+                <div className="pt-6">
                     <Input
                         allowClear
                         prefix={<SearchOutlined />}
                         placeholder={t("searchByTitleOrAuthor")}
                         value={search}
-                        onChange={(e) => {
-                            setSearch(e.target.value);
-                            isFilterChanged.current = true;
-                        }}
+                        onChange={(e) => setSearch(e.target.value)}
                         className="max-w-[360px] h-[40px]"
                     />
                 </div>
@@ -219,6 +236,7 @@ export default function AdminNewsPage() {
                             onPublishToggle={handlePublishToggle}
                             onSort={handleSort}
                             activeSortColumn={sortColumn}
+                            publishLoading={publishLoading}
                         />
                     </div>
                 )}
@@ -228,17 +246,17 @@ export default function AdminNewsPage() {
                     <span>
                         {count === 0
                             ? "0"
-                            : `${(page - 1) * pageSize + 1}–${Math.min(page * pageSize, count)}`}{" "}
+                            : `${(page - 1) * pageSize + 1}–${Math.min(
+                                page * pageSize,
+                                count
+                            )}`}{" "}
                         {t("of")} {formatCommas(count)}
                     </span>
 
                     <Pagination
                         activePage={page}
                         maxPages={pageCount}
-                        onPageChange={(val) => {
-                            setPage(val);
-                            isFilterChanged.current = false;
-                        }}
+                        onPageChange={setPage}
                     />
                 </div>
             </div>

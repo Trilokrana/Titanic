@@ -5086,10 +5086,9 @@
     "updated": "News/Blog updated successfully",
     "created": "News/Blog created successfully",
     "deleted": "News/Blog deleted successfully",
-    "publish": "News/Blog published successfully",
+    "published": "News/Blog published successfully",
     "unpublished": "News/Blog unpublished successfully",
     "of": "of",
-
     "table": {
       "type": "Type",
       "titleColumn": "Title",
@@ -5144,12 +5143,7 @@
       "editNews": "Edit News/Blog",
       "saveChanges": "Save Changes",
       "create": "Create",
-      "cancel": "Cancel",
-      "updated": "News/Blog updated successfully",
-      "created": "News/Blog created successfully",
-      "publishToggle": "Publish",
-      "draft": "Save as Draft",
-      "scheduled": "Scheduled"
+      "cancel": "Cancel"
     }
   }
 }

@@ -11,6 +11,8 @@ import {
   PencilSquareIcon,
   TrashIcon,
 } from "@heroicons/react/24/outline";
+import Spinner from "../Customized/Spinner";
+
 interface NewsTableColumn {
   name: string;
   key: keyof INewsItem | "ACTIONS";
@@ -37,6 +39,7 @@ interface Props {
   onSort: (column: string) => void;
   activeSortColumn: string;
   displayColumns?: string[];
+  publishLoading: Record<string, boolean>;
 }
 
 export default function NewsTable({
@@ -46,9 +49,12 @@ export default function NewsTable({
   onPublishToggle,
   onSort,
   activeSortColumn,
+  publishLoading,
   displayColumns = NewsColumns.map((c) => c.key),
 }: Props) {
   const t = useTranslations("AdminNews");
+
+  const centeredBodyColumns = new Set(['type', 'published_at', 'created_at', 'ACTIONS']);
 
   const filteredColumns = NewsColumns.filter((col) =>
     displayColumns.includes(col.key as string)
@@ -56,7 +62,7 @@ export default function NewsTable({
 
   const tableColumns = filteredColumns.map((col) => ({
     title: (
-      <div className="flex items-center gap-1 select-none">
+      <div className="flex items-center justify-center gap-1 select-none">
         <span>{t(`table.${col.translationKey}`)}</span>
         {col.allow_sort && (
           <ChevronUpDownIcon className="h-4 w-4 text-gray-400" />
@@ -70,23 +76,29 @@ export default function NewsTable({
       className: `
         ${col.allow_sort ? "cursor-pointer hover:bg-gray-50" : ""}
         ${activeSortColumn === col.key ? "bg-gray-100" : ""}
+        text-center
       `,
+    }),
+    onCell: () => ({
+      className: centeredBodyColumns.has(col.key as string) ? "text-center align-middle" : "align-middle",
     }),
     render: (_: any, item: INewsItem) => {
       switch (col.key) {
         case "type":
           return (
-            <Tag
-              color={item.type === "blog" ? "blue" : "green"}
-              className="text-xs font-medium px-2.5 py-1"
-            >
-              {t(`table.${item.type}`)}
-            </Tag>
+            <div className="flex justify-center">
+              <Tag
+                color={item.type === "blog" ? "blue" : "green"}
+                className="text-xs font-medium px-2.5 py-1 inline-flex"
+              >
+                {t(`table.${item.type}`)}
+              </Tag>
+            </div>
           );
 
         case "title":
           return (
-            <div className="max-w-[300px]">
+            <div className="max-w-[300px] text-left">
               <div className="font-medium text-gray-900 line-clamp-2">
                 {item.title || "—"}
               </div>
@@ -106,7 +118,7 @@ export default function NewsTable({
         case "description":
           return (
             <Tooltip title={item.description}>
-              <div className="line-clamp-2 text-gray-600 text-sm max-w-[360px]">
+              <div className="line-clamp-2 text-gray-600 text-sm max-w-[360px] text-left">
                 {item.description || "—"}
               </div>
             </Tooltip>
@@ -140,7 +152,7 @@ export default function NewsTable({
 
         case "published_at":
           return item.published_at ? (
-            <div className="flex flex-col">
+            <div className="flex flex-col items-center">
               <span className="text-green-700 font-medium">
                 {moment(item.published_at).format("DD.MM.YY")}
               </span>
@@ -149,14 +161,16 @@ export default function NewsTable({
               </span>
             </div>
           ) : (
-            <span className="px-3 py-1 text-xs rounded-md bg-gray-100 text-gray-600">
-              {t("table.draft")}
-            </span>
+            <div className="flex justify-center">
+              <span className="px-3 py-1 text-xs rounded-md bg-gray-100 text-gray-600 inline-block">
+                {t("table.draft")}
+              </span>
+            </div>
           );
 
         case "created_at":
           return (
-            <div className="flex flex-col">
+            <div className="flex flex-col items-center">
               <span className="text-gray-700 font-medium">
                 {moment(item.created_at).format("DD.MM.YY")}
               </span>
@@ -168,7 +182,7 @@ export default function NewsTable({
 
         case "ACTIONS":
           return (
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 justify-center">
               <Tooltip title={t("table.edit")}>
                 <button
                   onClick={() => onEdit(item)}
@@ -186,16 +200,26 @@ export default function NewsTable({
                 }
               >
                 <button
+                  disabled={publishLoading[item.id]}
                   onClick={() =>
                     onPublishToggle(item.id, !Boolean(item.published_at))
                   }
-                  className={`h-9 w-9 rounded-md border flex items-center justify-center ${item.published_at
-                    ? "bg-green-50 text-green-700 border-green-200"
-                    : "bg-gray-50 text-gray-600 border-gray-200"
-                    }`}
+                  className={`h-9 w-9 rounded-md border flex items-center justify-center
+    ${item.published_at
+                      ? "bg-green-50 text-green-700 border-green-200"
+                      : "bg-gray-50 text-gray-600 border-gray-200"}
+    ${publishLoading[item.id] ? "opacity-60 cursor-not-allowed " : ""}
+  `}
                 >
-                  {item.published_at ? "✓" : "→"}
+                  {publishLoading[item.id] ? (
+                    <Spinner size={16} color="gray" />
+                  ) : item.published_at ? (
+                    "✓"
+                  ) : (
+                    "→"
+                  )}
                 </button>
+
               </Tooltip>
 
               <Popconfirm
@@ -216,7 +240,7 @@ export default function NewsTable({
           );
 
         default:
-          return "—";
+          return <div className="text-center">—</div>;
       }
     },
   }));
