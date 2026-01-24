@@ -522,6 +522,8 @@
     "complete_registration": "Complete registration!"
   },
   "Dashboard": {
+    "Coming Soon": "Coming Soon",
+    "ComingSoonMessage": "Dashboard features are being prepared for your role. Stay tuned!",
     "PAYMENT_CANCEL": "Something went wrong with the payment!",
     "Domain is required": "Domain is required",
     "This field is required": "This field is required",
@@ -5121,8 +5123,12 @@
       "actions": "Actions",
       "update": "Update",
       "delete": "Delete",
-      "resendInvite": "Resend Invite"
+      "resendInvite": "Resend Invite",
+      "cannotUpdate": "Cannot update owner or admin",
+      "cannotDelete": "Cannot delete owner or admin"
     },
+    "cannotUpdateAdmin": "Admins cannot update other admins",
+    "cannotDeleteOwnerOrAdmin": "Admins cannot delete owners or other admins",
     "tableAuditLogs": {
       "date": "Date",
       "module": "Module",

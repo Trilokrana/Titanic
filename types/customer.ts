@@ -54,6 +54,16 @@ export type ICustomer = {
   IS_INTERNAL: boolean;
   LINKED_INTERNAL_ACCOUNT: string;
   TEAM_ID: string;
+  TEAM_NAME?: string | null;
+  MEMBER_ROLE?: string | null;
+  ACTIVE_ORG_ROLE?: string | null;
+  MEMBER_PROJECTS?: string[];
+  MEMBER_ID?: string | null;
+  MEMBER_UUID?: string | null;
+  MEMBER_STATUS?: string | null;
+  MEMBER_FNAME?: string | null;
+  MEMBER_LNAME?: string | null;
+  MEMBER_EMAIL?: string | null;
 };
 
 export interface ICustomerAdmin extends ICustomer {

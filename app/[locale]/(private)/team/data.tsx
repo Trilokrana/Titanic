@@ -18,6 +18,7 @@ import { Tabs, TabsProps, Spin } from "antd";
 import styled from "styled-components";
 import { UsersIcon } from "@heroicons/react/24/outline";
 import { useRouter } from "@/i18n/routing";
+import { hasRolePermission } from "@/utils/functions";
 
 const CustomTabs = styled(Tabs)`
   width: 100%;
@@ -203,11 +204,35 @@ const TeamManagementPage = ({ teamId }: { teamId: string }) => {
   }, [activeTab, teamId]);
 
   const handleUpdate = (member: ITeamMember) => {
+    // Admin can't update to ADMIN role
+    const currentUserRole = customer?.MEMBER_ROLE || customer?.ACTIVE_ORG_ROLE;
+    if (
+      currentUserRole?.toUpperCase() === "ADMIN" &&
+      member.ROLE?.toUpperCase() === "ADMIN"
+    ) {
+      message.warning(t("cannotUpdateAdmin"));
+      return;
+    }
     setSelectedMember(member);
     setUpdateModalOpen(true);
   };
 
   const handleDelete = (member: ITeamMember) => {
+    // Admin can't delete owner or admins
+    const currentUserRole = customer?.MEMBER_ROLE || customer?.ACTIVE_ORG_ROLE;
+    const memberRole = member.ROLE?.toUpperCase();
+    const orgRole = customer?.ACTIVE_ORG_ROLE?.toUpperCase();
+
+    if (currentUserRole?.toUpperCase() === "ADMIN") {
+      if (
+        orgRole === "OWNER" ||
+        memberRole === "ADMIN" ||
+        memberRole === "OWNER"
+      ) {
+        message.warning(t("cannotDeleteOwnerOrAdmin"));
+        return;
+      }
+    }
     setSelectedMember(member);
     setDeleteModalOpen(true);
   };
@@ -227,6 +252,11 @@ const TeamManagementPage = ({ teamId }: { teamId: string }) => {
   };
 
   const handleInvite = () => {
+    // Admin can't invite admins
+    const currentUserRole = customer?.MEMBER_ROLE || customer?.ACTIVE_ORG_ROLE;
+    if (currentUserRole?.toUpperCase() === "ADMIN") {
+      // This will be handled in the modal by filtering out ADMIN option
+    }
     setInviteModalOpen(true);
   };
 

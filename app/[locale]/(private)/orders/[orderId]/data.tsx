@@ -31,6 +31,7 @@ import {
   formatNumber,
   getProductName,
   truncate,
+  hasRolePermission,
 } from "@/utils/functions";
 import supabase from "@/utils/supabase";
 import { ChevronUpIcon } from "@heroicons/react/24/outline";
@@ -452,114 +453,115 @@ export default function OrderDetailsPage() {
       // OPTION A: Standard Order Content
       <div>
         {/* Leave a review */}
-        {visibleBanner === "RATE_ORDER" && (
-          <div className="px-8 pb-4 pt-4">
-            <div className="border border-[#FEC84B] rounded-lg px-4 pb-4 flex gap-4">
-              <div className="mt-5">
-                <FeaturedIcon />
-              </div>
-              <div className="flex-1">
-                <Formik
-                  initialValues={{
-                    REVIEW: "",
-                    RATING: "",
-                  }}
-                  validationSchema={OrderFeedbackSchema}
-                  onSubmit={handleSubmit}
-                >
-                  {({ isSubmitting, values, setFieldValue }) => (
-                    <Form>
-                      <div className="mt-5">
-                        <div className="mb-1.5 block">
-                          <label
-                            htmlFor="ARTICLE_HEADLINE"
-                            className="text-[15px] leading-20 text-gray-700 font-semibold"
-                          >
-                            {t("Leave a review")}
-                          </label>
-                          <p className="mt-2">
-                            {t("How satisfied are you with the order?")}
-                          </p>
-                        </div>
-
-                        <div className="mt-3">
-                          <Ratings
-                            editMode
-                            rating={parseInt(values.RATING)}
-                            starClasses="w-[23px] h-[23px]"
-                            onChange={(newRating) => {
-                              setFieldValue("RATING", newRating);
-                            }}
-                          />
-                        </div>
-
-                        <Field
-                          type="hidden"
-                          name="RATING"
-                          value={parseInt(values.RATING)}
-                        />
-
-                        <ErrorMessage
-                          render={(m) => (
-                            <div className="text-14 p-1 text-red-500">
-                              {t(m)}
-                            </div>
-                          )}
-                          name="RATING"
-                          component="div"
-                          className="text-xs p-1 mt-2 text-red-500"
-                        />
-                      </div>
-
-                      <div className="relative mt-5">
-                        <div className="relative">
-                          <Field
-                            as="textarea"
-                            rows={3}
-                            id="REVIEW"
-                            name="REVIEW"
-                            placeholder={t(
-                              "Let us know how satisfied you were with your order here"
-                            )}
-                            className="min-h-11 px-4 w-full rounded-lg border border-secondary text-[15px] text-gray-500 focus:border-gray-500 shadow-[0_1px_1px_0px_rgba(16,24,40,0.1)]"
-                          />
-                          <div className="flex justify-end items-center gap-5 absolute bottom-3 right-2">
-                            {/* <FaceSmileIcon /> */}
-                            {/* <DotsHorizontalIcon className="w-5" /> */}
-                            <FormButton
-                              type="submit"
-                              className="text-[15px] px-4 min-h-10 h-10 bg-[#F5F8FA] font-semibold rounded-md text-[#354252] hover:opacity-70"
-                              loading={isSubmitting}
-                              disabled={isSubmitting}
+        {hasRolePermission(customer, "MANAGER") &&
+          visibleBanner === "RATE_ORDER" && (
+            <div className="px-8 pb-4 pt-4">
+              <div className="border border-[#FEC84B] rounded-lg px-4 pb-4 flex gap-4">
+                <div className="mt-5">
+                  <FeaturedIcon />
+                </div>
+                <div className="flex-1">
+                  <Formik
+                    initialValues={{
+                      REVIEW: "",
+                      RATING: "",
+                    }}
+                    validationSchema={OrderFeedbackSchema}
+                    onSubmit={handleSubmit}
+                  >
+                    {({ isSubmitting, values, setFieldValue }) => (
+                      <Form>
+                        <div className="mt-5">
+                          <div className="mb-1.5 block">
+                            <label
+                              htmlFor="ARTICLE_HEADLINE"
+                              className="text-[15px] leading-20 text-gray-700 font-semibold"
                             >
-                              {t("Send")}
-                            </FormButton>
+                              {t("Leave a review")}
+                            </label>
+                            <p className="mt-2">
+                              {t("How satisfied are you with the order?")}
+                            </p>
                           </div>
-                        </div>
-                        <ErrorMessage
-                          render={(m) => (
-                            <div className="text-14 p-1 text-red-500">
-                              {t(m)}
-                            </div>
-                          )}
-                          name="REVIEW"
-                          component="div"
-                          className="text-14 p-1 text-red-500"
-                        />
-                      </div>
 
-                      <p className="text-[#DC6803] font-semibold">
-                        {t(
-                          "Your opinion is important to us and helps us to continuously improve our service"
-                        )}
-                      </p>
-                    </Form>
-                  )}
-                </Formik>
+                          <div className="mt-3">
+                            <Ratings
+                              editMode
+                              rating={parseInt(values.RATING)}
+                              starClasses="w-[23px] h-[23px]"
+                              onChange={(newRating) => {
+                                setFieldValue("RATING", newRating);
+                              }}
+                            />
+                          </div>
+
+                          <Field
+                            type="hidden"
+                            name="RATING"
+                            value={parseInt(values.RATING)}
+                          />
+
+                          <ErrorMessage
+                            render={(m) => (
+                              <div className="text-14 p-1 text-red-500">
+                                {t(m)}
+                              </div>
+                            )}
+                            name="RATING"
+                            component="div"
+                            className="text-xs p-1 mt-2 text-red-500"
+                          />
+                        </div>
+
+                        <div className="relative mt-5">
+                          <div className="relative">
+                            <Field
+                              as="textarea"
+                              rows={3}
+                              id="REVIEW"
+                              name="REVIEW"
+                              placeholder={t(
+                                "Let us know how satisfied you were with your order here"
+                              )}
+                              className="min-h-11 px-4 w-full rounded-lg border border-secondary text-[15px] text-gray-500 focus:border-gray-500 shadow-[0_1px_1px_0px_rgba(16,24,40,0.1)]"
+                            />
+                            <div className="flex justify-end items-center gap-5 absolute bottom-3 right-2">
+                              {/* <FaceSmileIcon /> */}
+                              {/* <DotsHorizontalIcon className="w-5" /> */}
+                              <FormButton
+                                type="submit"
+                                className="text-[15px] px-4 min-h-10 h-10 bg-[#F5F8FA] font-semibold rounded-md text-[#354252] hover:opacity-70"
+                                loading={isSubmitting}
+                                disabled={isSubmitting}
+                              >
+                                {t("Send")}
+                              </FormButton>
+                            </div>
+                          </div>
+                          <ErrorMessage
+                            render={(m) => (
+                              <div className="text-14 p-1 text-red-500">
+                                {t(m)}
+                              </div>
+                            )}
+                            name="REVIEW"
+                            component="div"
+                            className="text-14 p-1 text-red-500"
+                          />
+                        </div>
+
+                        <p className="text-[#DC6803] font-semibold">
+                          {t(
+                            "Your opinion is important to us and helps us to continuously improve our service"
+                          )}
+                        </p>
+                      </Form>
+                    )}
+                  </Formik>
+                </div>
               </div>
             </div>
-          </div>
-        )}
+          )}
         {/* Leave a review end */}
 
         {/* Review feedback */}
@@ -589,33 +591,36 @@ export default function OrderDetailsPage() {
         )}
         {/* Review feedback end */}
 
-        {visibleBanner === "PUBLISHER_NOT_RESPONDING" && (
-          <OrderPublisherIssue
-            type="PUBLISHER_NOT_RESPONDING"
-            order={order}
-            onAction={handleApprove}
-            onCancel={handleCancel}
-            expand={expandBanner}
-          />
-        )}
+        {hasRolePermission(customer, "ADMIN") &&
+          visibleBanner === "PUBLISHER_NOT_RESPONDING" && (
+            <OrderPublisherIssue
+              type="PUBLISHER_NOT_RESPONDING"
+              order={order}
+              onAction={handleApprove}
+              onCancel={handleCancel}
+              expand={expandBanner}
+            />
+          )}
 
-        {visibleBanner === "PUBLISHER_REJECTED" && (
-          <OrderPublisherIssue
-            type="PUBLISHER_REJECTED"
-            order={order}
-            onAction={handleApprove}
-            onCancel={handleCancel}
-            expand={expandBanner}
-          />
-        )}
+        {hasRolePermission(customer, "ADMIN") &&
+          visibleBanner === "PUBLISHER_REJECTED" && (
+            <OrderPublisherIssue
+              type="PUBLISHER_REJECTED"
+              order={order}
+              onAction={handleApprove}
+              onCancel={handleCancel}
+              expand={expandBanner}
+            />
+          )}
 
-        {visibleBanner === "TEXT_APPROVAL" && (
-          <OrderTextApproval
-            order={order}
-            onApprove={handleApprove}
-            expand={expandBanner}
-          />
-        )}
+        {hasRolePermission(customer, "MANAGER") &&
+          visibleBanner === "TEXT_APPROVAL" && (
+            <OrderTextApproval
+              order={order}
+              onApprove={handleApprove}
+              expand={expandBanner}
+            />
+          )}
 
         <div className="px-8 pb-8 pt-4">
           <Show IF={order.COMMON_STATUS === "CANCELLED"}>
@@ -644,18 +649,20 @@ export default function OrderDetailsPage() {
               </div>
 
               {order.COMMON_STATUS === "PLACED" ? (
-                <div className="text-14">
-                  {t.rich("please customize your order now", {
-                    link: (chunks) => (
-                      <span
-                        className="font-semibold text-[#B54708] hover:opacity-70 cursor-pointer"
-                        onClick={toggleCustomizeOrderModal}
-                      >
-                        {chunks}
-                      </span>
-                    ),
-                  })}
-                </div>
+                <Show IF={hasRolePermission(customer, "MANAGER")}>
+                  <div className="text-14">
+                    {t.rich("please customize your order now", {
+                      link: (chunks) => (
+                        <span
+                          className="font-semibold text-[#B54708] hover:opacity-70 cursor-pointer"
+                          onClick={toggleCustomizeOrderModal}
+                        >
+                          {chunks}
+                        </span>
+                      ),
+                    })}
+                  </div>
+                </Show>
               ) : (
                 <div className="grid gap-3.5">
                   <CopyContentBox
@@ -919,50 +926,56 @@ export default function OrderDetailsPage() {
     <>
       <BasicMeta title={t("Orders")} />
       <div>
-        {!loading && order.IS_LINK_PACKAGE ? (
+        {hasRolePermission(customer, "MANAGER") &&
+        !loading &&
+        order.IS_LINK_PACKAGE ? (
           <LinkPackageOrderModal
             show={customizeModalVisible}
             order={order}
             onClose={toggleCustomizeOrderModal}
             onCustomizeComplete={handleCustomizeOrderComplete}
           />
-        ) : order.IS_FORENLINK ? (
+        ) : hasRolePermission(customer, "MANAGER") && order.IS_FORENLINK ? (
           <ForumlinksOrderModal
             show={customizeModalVisible}
             order={order}
             onClose={toggleCustomizeOrderModal}
             onCustomizeComplete={handleCustomizeOrderComplete}
           />
-        ) : order.IS_COMMUNITY_MENTIONS ? (
+        ) : hasRolePermission(customer, "MANAGER") &&
+          order.IS_COMMUNITY_MENTIONS ? (
           <CommunityMentionsOrderCustomizeModal
             open={customizeModalVisible}
             order={order}
             onCancel={toggleCustomizeOrderModal}
             onCustomizeComplete={handleCustomizeOrderComplete}
           />
-        ) : order.IS_BRAND_MENTIONS ? (
+        ) : hasRolePermission(customer, "MANAGER") &&
+          order.IS_BRAND_MENTIONS ? (
           <BrandMentionsOrderCustomizeModal
             show={customizeModalVisible}
             order={order}
             onClose={toggleCustomizeOrderModal}
             onCustomizeComplete={handleCustomizeOrderComplete}
           />
-        ) : (
+        ) : hasRolePermission(customer, "MANAGER") ? (
           <CustomizeOrderModal
             show={customizeModalVisible}
             order={order}
             onClose={toggleCustomizeOrderModal}
             onCustomizeComplete={handleCustomizeOrderComplete}
           />
-        )}
+        ) : null}
 
-        <CancelOrderModalClient
-          order={order}
-          apiProps={{ cancellationReason }}
-          onCancelled={handleCancelled}
-          open={cancelModalVisible}
-          onCancel={toggleCancelOrderModal}
-        />
+        {hasRolePermission(customer, "ADMIN") && (
+          <CancelOrderModalClient
+            order={order}
+            apiProps={{ cancellationReason }}
+            onCancelled={handleCancelled}
+            open={cancelModalVisible}
+            onCancel={toggleCancelOrderModal}
+          />
+        )}
 
         <div className="text-content grid gap-5 grid-cols-3">
           <div className="col-span-2 bg-white rounded-lg">
@@ -1010,40 +1023,42 @@ export default function OrderDetailsPage() {
                   <span className="text-14">{t("Order ID")}</span>
                   <span className="text-14 font-medium">#{order?.ID}</span>
                 </div>
-                <div className="h-[44px] border-b border-[#EEF0F3] flex justify-between items-center">
-                  <span className="text-14">{t("Invoice")}</span>
-                  <Tooltip
-                    title={
-                      !order.SESSION_ID?.length
-                        ? t("Disabled since paid with balance")
-                        : "Invoice not available."
-                      // ? t("Invocie not available before order completion!")
-                    }
-                    open={
-                      order.SESSION_ID?.length &&
-                      order.COMMON_STATUS != "CANCELLED"
-                        ? false
-                        : undefined
-                    }
-                  >
-                    <Button
-                      block
-                      size="large"
-                      type="link"
-                      disabled={
-                        !order.SESSION_ID?.length ||
-                        order.COMMON_STATUS == "CANCELLED"
+                {hasRolePermission(customer, "ADMIN") && (
+                  <div className="h-[44px] border-b border-[#EEF0F3] flex justify-between items-center">
+                    <span className="text-14">{t("Invoice")}</span>
+                    <Tooltip
+                      title={
+                        !order.SESSION_ID?.length
+                          ? t("Disabled since paid with balance")
+                          : "Invoice not available."
+                        // ? t("Invocie not available before order completion!")
                       }
-                      target="_blank"
-                      href={`/api/v2/orders/get-invoice?sessionId=${order.SESSION_ID}&orderId=${order.ID}`}
-                      className={clsx(
-                        "text-primary text-14 p-[0!important] font-semibold !w-fit"
-                      )}
+                      open={
+                        order.SESSION_ID?.length &&
+                        order.COMMON_STATUS != "CANCELLED"
+                          ? false
+                          : undefined
+                      }
                     >
-                      Download
-                    </Button>
-                  </Tooltip>
-                </div>
+                      <Button
+                        block
+                        size="large"
+                        type="link"
+                        disabled={
+                          !order.SESSION_ID?.length ||
+                          order.COMMON_STATUS == "CANCELLED"
+                        }
+                        target="_blank"
+                        href={`/api/v2/orders/get-invoice?sessionId=${order.SESSION_ID}&orderId=${order.ID}`}
+                        className={clsx(
+                          "text-primary text-14 p-[0!important] font-semibold !w-fit"
+                        )}
+                      >
+                        Download
+                      </Button>
+                    </Tooltip>
+                  </div>
+                )}
                 {order?.FULFILLMENTS?.[0]?.PROJECT && (
                   <div className="h-[44px] border-b border-[#EEF0F3] flex justify-between items-center">
                     <span className="text-14">{t("Project")}</span>
@@ -1069,33 +1084,34 @@ export default function OrderDetailsPage() {
                   </span>
                 </div>
 
-                {order.COMMON_STATUS === "PLACED" && (
-                  <Button
-                    block
-                    size="large"
-                    type="text"
-                    $color="#FFFAEB"
-                    className="mt-[16px] text-[#B54708] font-semibold border-[#FEDF89]! hover:opacity-[0.5!important]"
-                    onClick={() => {
-                      // If it is a PR Product then redirect to google form
-                      if (!!order?.PR_PRODUCT_ID) {
-                        lang === "de"
-                          ? window.open(
-                              "https://docs.google.com/forms/d/1V-5DmIt36Z270IkCx33hwDYTFq-nqt966FQaUQPZAdg",
-                              "_blank"
-                            )
-                          : window.open(
-                              "https://docs.google.com/forms/d/1XpTmnhr3UQqYWWaecEYFl9eu4D522JU6AQmxN-2KyRU",
-                              "_blank"
-                            );
-                      } else {
-                        toggleCustomizeOrderModal();
-                      }
-                    }}
-                  >
-                    {t("Customize Order")}!
-                  </Button>
-                )}
+                {order.COMMON_STATUS === "PLACED" &&
+                  hasRolePermission(customer, "MANAGER") && (
+                    <Button
+                      block
+                      size="large"
+                      type="text"
+                      $color="#FFFAEB"
+                      className="mt-[16px] text-[#B54708] font-semibold border-[#FEDF89]! hover:opacity-[0.5!important]"
+                      onClick={() => {
+                        // If it is a PR Product then redirect to google form
+                        if (!!order?.PR_PRODUCT_ID) {
+                          lang === "de"
+                            ? window.open(
+                                "https://docs.google.com/forms/d/1V-5DmIt36Z270IkCx33hwDYTFq-nqt966FQaUQPZAdg",
+                                "_blank"
+                              )
+                            : window.open(
+                                "https://docs.google.com/forms/d/1XpTmnhr3UQqYWWaecEYFl9eu4D522JU6AQmxN-2KyRU",
+                                "_blank"
+                              );
+                        } else {
+                          toggleCustomizeOrderModal();
+                        }
+                      }}
+                    >
+                      {t("Customize Order")}!
+                    </Button>
+                  )}
               </div>
             </div>
 
@@ -1134,8 +1150,16 @@ export default function OrderDetailsPage() {
                   <OrderStatusActivity
                     order={order}
                     activities={activities}
-                    onPersonalize={toggleCustomizeOrderModal}
-                    onAction={handleStatusAction}
+                    onPersonalize={
+                      hasRolePermission(customer, "MANAGER")
+                        ? toggleCustomizeOrderModal
+                        : undefined
+                    }
+                    onAction={
+                      hasRolePermission(customer, "ADMIN")
+                        ? handleStatusAction
+                        : undefined
+                    }
                     isPrProduct={!!order?.PR_PRODUCT_ID}
                   />
                 </div>

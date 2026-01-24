@@ -59,6 +59,7 @@ const SuggestedProductInfoModal = ({
     ) ?? [];
 
   const fetchTrafficData = React.useCallback(() => {
+    if (!product?.DOMAIN) return;
     setTrafficLoading(true);
     Axios.post("/api/v2/backlinks/get-traffic-history", {
       domain: product?.DOMAIN,

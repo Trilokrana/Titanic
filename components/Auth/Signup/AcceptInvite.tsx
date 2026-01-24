@@ -8,6 +8,7 @@ import { useState, useEffect } from "react";
 import FormButton from "../../Customized/FormButton";
 import { useMessage } from "@/hooks/useMessage";
 import * as Yup from "yup";
+import { Checkbox } from "antd";
 
 const acceptInviteSchema = Yup.object().shape({
   acceptTerms: Yup.boolean()
@@ -19,7 +20,7 @@ export default function AcceptInvite() {
   const t = useTranslations("Register");
   const message = useMessage();
 
-  const { user } = useShared();
+  const { user, refreshCustomer } = useShared();
   const router = useRouter();
   const [loading, setLoading] = useState(false);
 
@@ -39,7 +40,7 @@ export default function AcceptInvite() {
       return router.push("/register");
     }
 
-    if (!user?.user_metadata?.isTeamMember || !user?.user_metadata?.teamId) {
+    if (user?.user_metadata?.isTeamMember != true) {
       message.error("Invalid team member session!");
       return router.push("/register");
     }
@@ -52,14 +53,15 @@ export default function AcceptInvite() {
 
       if (res.data?.success) {
         message.success("Invitation accepted successfully!");
-        // Force full page reload to refresh customer data and redirect logic
-        window.location.href = "/dashboard";
+        router.push("/dashboard");
+        refreshCustomer();
       } else {
         message.error(res.data?.message || "Failed to accept invitation");
       }
     } catch (error: any) {
       message.error(
-        error.response?.data?.message || "An error occurred while accepting invitation"
+        error.response?.data?.message ||
+          "An error occurred while accepting invitation"
       );
     } finally {
       setLoading(false);
@@ -76,7 +78,8 @@ export default function AcceptInvite() {
         Accept Team Invitation
       </div>
       <div className="text-16 text-content mt-3 mb-8 leading-5 text-center max-w-[400px]">
-        You've been invited to join a team. Accept the invitation to get started.
+        You've been invited to join a team. Accept the invitation to get
+        started.
       </div>
 
       <Formik
@@ -88,12 +91,13 @@ export default function AcceptInvite() {
           <Form className="w-full">
             <div className="mt-8 mb-6 flex items-start">
               <Field
-                type="checkbox"
+                as={Checkbox}
                 name="acceptTerms"
                 className="!mt-1 ml-0.5 rounded border-gray-300"
               />
               <span className="text-12 text-content w-[360px] pl-3 leading-5 font-medium whitespace-pre-wrap">
-                I accept the team invitation and agree to the terms and conditions
+                I accept the team invitation and agree to the terms and
+                conditions
               </span>
             </div>
             <ErrorMessage

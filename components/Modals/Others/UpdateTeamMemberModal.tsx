@@ -13,6 +13,7 @@ import { ModalProps, Tooltip, Spin, Empty } from "antd";
 import { InfoCircleIcon } from "@/components/Icons";
 import { ICustomerProject } from "@/types/project";
 import { ITeamMember } from "@/types/team";
+import { useShared } from "@/context/SharedContext";
 
 interface UpdateTeamMemberModalProps extends ModalProps {
   teamId: string;
@@ -100,11 +101,18 @@ export default function UpdateTeamMemberModal({
     }
   };
 
+  // Get current user role to filter options
+  const { customer } = useShared();
+  const currentUserRole = customer?.MEMBER_ROLE || customer?.ACTIVE_ORG_ROLE;
+  const isAdmin = currentUserRole?.toUpperCase() === "ADMIN";
+  const isUpdatingAdmin = member?.ROLE?.toUpperCase() === "ADMIN";
+
   const roleOptions = [
     {
       label: "ADMIN",
       value: "ADMIN",
       description: t("roleDescriptions.admin"),
+      disabled: isAdmin && isUpdatingAdmin, // Admin can't update to admin
     },
     {
       label: "MANAGER",
@@ -239,6 +247,7 @@ export default function UpdateTeamMemberModal({
                           options={roleOptions.map((r) => ({
                             label: r.label,
                             value: r.value,
+                            disabled: r.disabled || false,
                           }))}
                           onChange={async (value) => {
                             form.setFieldValue("role", value);

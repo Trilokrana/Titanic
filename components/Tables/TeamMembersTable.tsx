@@ -11,6 +11,8 @@ import {
 import { useTranslations } from "next-intl";
 import { EmptyIllustration } from "@/components/Customized/Illustrations";
 import styled from "styled-components";
+import { useShared } from "@/context/SharedContext";
+import { hasRolePermission } from "@/utils/functions";
 
 const StyledTableWrapper = styled.div`
   .ant-table-thead > tr > th {
@@ -39,6 +41,10 @@ export default function TeamMembersTable({
   onResendInvite,
 }: TeamMembersTableProps) {
   const t = useTranslations("Team");
+  const { customer } = useShared();
+  const currentUserRole = customer?.MEMBER_ROLE || customer?.ACTIVE_ORG_ROLE;
+  const isAdmin = currentUserRole?.toUpperCase() === "ADMIN";
+  const orgRole = customer?.ACTIVE_ORG_ROLE?.toUpperCase();
 
   const columns = [
     {
@@ -163,36 +169,70 @@ export default function TeamMembersTable({
     {
       title: t("tableMembers.actions"),
       key: "actions",
-      render: (_: any, member: ITeamMember) => (
-        <div className="flex gap-2">
-          <Tooltip title={t("tableMembers.update")}>
-            <button
-              onClick={() => onUpdate(member)}
-              className="w-[32px] h-[32px] rounded-lg flex justify-center items-center bg-transparent hover:bg-blue-50 text-[#475467] hover:text-blue-600 transition-colors"
+      render: (_: any, member: ITeamMember) => {
+        const memberRole = member.ROLE?.toUpperCase();
+        // Admin can't delete/update owner or admins
+        const canDelete = !(
+          isAdmin &&
+          (orgRole === "OWNER" ||
+            memberRole === "ADMIN" ||
+            memberRole === "OWNER")
+        );
+        const canUpdate = !(isAdmin && memberRole === "ADMIN");
+
+        return (
+          <div className="flex gap-2">
+            <Tooltip
+              title={
+                canUpdate
+                  ? t("tableMembers.update")
+                  : t("tableMembers.cannotUpdate")
+              }
             >
-              <PencilSquareIcon className="h-[16px] w-[16px]" />
-            </button>
-          </Tooltip>
-          {member.STATUS === "INVITED" && (
-            <Tooltip title={t("tableMembers.resendInvite")}>
               <button
-                onClick={() => onResendInvite(member)}
-                className="w-[32px] h-[32px] rounded-lg flex justify-center items-center bg-transparent hover:bg-purple-50 text-[#475467] hover:text-purple-600 transition-colors"
+                onClick={() => onUpdate(member)}
+                disabled={!canUpdate}
+                className={`w-[32px] h-[32px] rounded-lg flex justify-center items-center bg-transparent transition-colors ${
+                  canUpdate
+                    ? "hover:bg-blue-50 text-[#475467] hover:text-blue-600"
+                    : "opacity-50 cursor-not-allowed text-[#475467]"
+                }`}
               >
-                <EnvelopeIcon className="h-[16px] w-[16px]" />
+                <PencilSquareIcon className="h-[16px] w-[16px]" />
               </button>
             </Tooltip>
-          )}
-          <Tooltip title={t("tableMembers.delete")}>
-            <button
-              onClick={() => onDelete(member)}
-              className="w-[32px] h-[32px] rounded-lg flex justify-center items-center bg-transparent hover:bg-red-50 text-[#475467] hover:text-red-600 transition-colors"
+            {member.STATUS === "INVITED" && (
+              <Tooltip title={t("tableMembers.resendInvite")}>
+                <button
+                  onClick={() => onResendInvite(member)}
+                  className="w-[32px] h-[32px] rounded-lg flex justify-center items-center bg-transparent hover:bg-purple-50 text-[#475467] hover:text-purple-600 transition-colors"
+                >
+                  <EnvelopeIcon className="h-[16px] w-[16px]" />
+                </button>
+              </Tooltip>
+            )}
+            <Tooltip
+              title={
+                canDelete
+                  ? t("tableMembers.delete")
+                  : t("tableMembers.cannotDelete")
+              }
             >
-              <TrashIcon className="h-[16px] w-[16px]" />
-            </button>
-          </Tooltip>
-        </div>
-      ),
+              <button
+                onClick={() => onDelete(member)}
+                disabled={!canDelete}
+                className={`w-[32px] h-[32px] rounded-lg flex justify-center items-center bg-transparent transition-colors ${
+                  canDelete
+                    ? "hover:bg-red-50 text-[#475467] hover:text-red-600"
+                    : "opacity-50 cursor-not-allowed text-[#475467]"
+                }`}
+              >
+                <TrashIcon className="h-[16px] w-[16px]" />
+              </button>
+            </Tooltip>
+          </div>
+        );
+      },
     },
   ];
 

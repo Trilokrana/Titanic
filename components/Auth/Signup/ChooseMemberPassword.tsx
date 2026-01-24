@@ -61,9 +61,8 @@ export default function ChooseMemberPassword() {
       });
 
       if (res.data?.success) {
-        // Force a full page reload to refresh customer data in AppWrapper
-        // This ensures passwordAdded is correctly detected
-        window.location.href = "/accept-invite";
+        router.push("/accept-invite");
+        refreshCustomer();
       } else {
         message.error(res.data?.message || "Failed to save password");
         return;

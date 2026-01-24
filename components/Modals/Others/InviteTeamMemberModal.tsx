@@ -12,6 +12,7 @@ import { useMessage } from "@/hooks/useMessage";
 import { ModalProps, Tooltip, Spin, Empty } from "antd";
 import { InfoCircleIcon } from "@/components/Icons";
 import { ICustomerProject } from "@/types/project";
+import { useShared } from "@/context/SharedContext";
 
 interface InviteTeamMemberModalProps extends ModalProps {
   teamId: string;
@@ -96,11 +97,17 @@ export default function InviteTeamMemberModal({
     }
   };
 
+  // Get current user role to filter options
+  const { customer } = useShared();
+  const currentUserRole = customer?.MEMBER_ROLE || customer?.ACTIVE_ORG_ROLE;
+  const isAdmin = currentUserRole?.toUpperCase() === "ADMIN";
+
   const roleOptions = [
     {
       label: "ADMIN",
       value: "ADMIN",
       description: t("roleDescriptions.admin"),
+      disabled: isAdmin, // Admin can't invite admins
     },
     {
       label: "MANAGER",
@@ -249,6 +256,7 @@ export default function InviteTeamMemberModal({
                           options={roleOptions.map((r) => ({
                             label: r.label,
                             value: r.value,
+                            disabled: r.disabled || false,
                           }))}
                           onChange={async (value) => {
                             form.setFieldValue("role", value);

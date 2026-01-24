@@ -11,6 +11,8 @@ import styled from "styled-components";
 import Show from "../Others/Show";
 import ProductRow from "../Linkfinder/ProductRow";
 import clsx from "clsx";
+import { useShared } from "@/context/SharedContext";
+import { hasRolePermission } from "@/utils/functions";
 
 const ProductsTable = styled.table<{ $darkMode: boolean }>`
   th {
@@ -105,7 +107,9 @@ export default function LinkFinderProductsTable({
   onSort,
 }: LinkFinderProductsTableProps) {
   const { darkMode } = useTheme();
+  const { customer } = useShared();
   const t = useTranslations("LinkFinderProductsTable");
+  const showActionsColumn = hasRolePermission(customer, "MANAGER");
 
   return (
     <ProductsTable
@@ -124,7 +128,9 @@ export default function LinkFinderProductsTable({
         <Show IF={showExplicitOnly}>
           <col className="w-[180px]" />
         </Show>
-        <col className="w-[100px]" />
+        <Show IF={showActionsColumn}>
+          <col className="w-[100px]" />
+        </Show>
       </colgroup>
       <thead>
         <tr className="!text-[#94969C] dark:!text-[#6B6B6C]">
@@ -240,13 +246,15 @@ export default function LinkFinderProductsTable({
               />
             </th>
           </Show>
-          <th className=""></th>
+          <Show IF={showActionsColumn}>
+            <th className=""></th>
+          </Show>
         </tr>
       </thead>
       <tbody>
         <Show IF={loading}>
           <tr className="text-content">
-            <td colSpan={9}>
+            <td colSpan={showExplicitOnly ? (showActionsColumn ? 10 : 9) : (showActionsColumn ? 9 : 8)}>
               <div className="h-[200px] flex items-center justify-center">
                 <Spinner />
               </div>
@@ -266,7 +274,7 @@ export default function LinkFinderProductsTable({
               ))
             ) : (
               <tr>
-                <td colSpan={9}>
+                <td colSpan={showExplicitOnly ? (showActionsColumn ? 10 : 9) : (showActionsColumn ? 9 : 8)}>
                   <div className="h-[200px] flex items-center justify-center">
                     <div className="max-w-[500px] text-center text-[#94969C] text-14 leading-24">
                       {t("noResultsMessage")}

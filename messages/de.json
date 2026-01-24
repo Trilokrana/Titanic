@@ -520,6 +520,8 @@
     "complete_registration": "Registrierung abschließen!"
   },
   "Dashboard": {
+    "Coming Soon": "Demnächst",
+    "ComingSoonMessage": "Dashboard-Funktionen werden für Ihre Rolle vorbereitet. Bleiben Sie dran!",
     "This field is required": "Dieses Feld ist erforderlich",
     "Domain is required": "Domain ist erforderlich",
     "Top-Up": "Aufladung",
@@ -5133,8 +5135,12 @@
       "actions": "Aktionen",
       "update": "Aktualisieren",
       "delete": "Löschen",
-      "resendInvite": "Einladung erneut senden"
+      "resendInvite": "Einladung erneut senden",
+      "cannotUpdate": "Eigentümer oder Admin können nicht aktualisiert werden",
+      "cannotDelete": "Eigentümer oder Admin können nicht gelöscht werden"
     },
+    "cannotUpdateAdmin": "Admins können andere Admins nicht aktualisieren",
+    "cannotDeleteOwnerOrAdmin": "Admins können Eigentümer oder andere Admins nicht löschen",
     "tableAuditLogs": {
       "date": "Datum",
       "module": "Modul",
