@@ -54,6 +54,31 @@ import {
   StyledPagination,
   StyledSelect,
 } from "@/styles/LinkfinderTableStyles";
+import { createGlobalStyle } from "styled-components";
+
+const DropdownStyles = createGlobalStyle`
+  .ant-select-dropdown.linkfinder-dropdown-dark {
+    background-color: #0c111d !important;
+    border: 1px solid #383c46;
+  }
+  
+  .ant-select-dropdown.linkfinder-dropdown-dark .ant-select-item {
+    color: #fff !important;
+  }
+
+  .ant-select-dropdown.linkfinder-dropdown-dark .ant-select-item-option-active {
+    background-color: #1f2937 !important;
+  }
+
+  .ant-select-dropdown.linkfinder-dropdown-dark .ant-select-item-option-selected {
+    background-color: #383c46 !important;
+    color: #e1ff00 !important;
+  }
+  
+  .ant-select-dropdown.linkfinder-dropdown-dark .ant-empty-description {
+    color: #667085 !important;
+  }
+`;
 
 type TSuggestionFilters = {
   COMPETITORS_LINK: string[];
@@ -231,8 +256,8 @@ const AiResultTableView = ({
                   const newLinks = e.target.checked
                     ? [...prev.COMPETITORS_LINK, item.DOMAIN]
                     : prev.COMPETITORS_LINK.filter(
-                        (domain) => domain !== item.DOMAIN
-                      );
+                      (domain) => domain !== item.DOMAIN
+                    );
 
                   const updated = {
                     ...prev,
@@ -493,6 +518,7 @@ const AiResultTableView = ({
 
   return (
     <>
+      {darkMode && <DropdownStyles />}
       <div className="mt-[32px] transition-common dark:text-white bg-white dark:bg-[#FFFFFF0D] border border-[#E5E7EB] dark:border-[#FFFFFF1A] rounded-[12px]">
         <div className="px-[32px]! py-[32px]! flex items-center justify-between">
           <div className="text-16 font-semibold text-content flex gap-3">
@@ -632,7 +658,7 @@ const AiResultTableView = ({
 
             <Button
               className={clsx(
-                "group border h-[40px]! w-[100px]! text-14 dark:hover:!border-[#e1ff00] dark:hover:!text-[#e1ff00]",
+                "group border h-[40px]!  text-14 dark:hover:!border-[#e1ff00] dark:hover:!text-[#e1ff00]",
                 { "opacity-60": !productsCount }
               )}
               onClick={handleExport}
@@ -708,6 +734,7 @@ const AiResultTableView = ({
                         darkMode={darkMode}
                         isHighlighted={categories.length > 0}
                         allowClear
+                        popupClassName={darkMode ? "linkfinder-dropdown-dark" : ""}
                         mode="multiple"
                         variant="filled"
                         placeholder={t("Categories")}

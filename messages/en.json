@@ -524,6 +524,10 @@
   "Dashboard": {
     "Coming Soon": "Coming Soon",
     "ComingSoonMessage": "Dashboard features are being prepared for your role. Stay tuned!",
+    "Web Search": "Web Search",
+    "News / Weather / Information 3": "News / Weather / Information 3",
+    "Financial Aid": "Financial Aid",
+    "Marketing": "Marketing",
     "PAYMENT_CANCEL": "Something went wrong with the payment!",
     "Domain is required": "Domain is required",
     "This field is required": "This field is required",
@@ -2290,7 +2294,12 @@
     "Please enter a valid email": "Please enter a valid email",
     "Emails do not match": "Emails do not match",
     "The passwords do not match": "The passwords do not match",
-    "PERSONAL_DETAILS_CHANGED": "Personal details updated successfully!"
+    "PERSONAL_DETAILS_CHANGED": "Personal details updated successfully!",
+    "PHONE_CHANGED": "Phone number updated successfully!",
+    "Phone": "Phone",
+    "Change phone number": "Change phone number",
+    "New phone number": "New phone number",
+    "Phone number": "Phone number"
   },
   "billing": {
     "Billing": "Billing",

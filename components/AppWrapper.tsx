@@ -3,6 +3,7 @@
 import LoadingScreen from "@/components/Customized/LoadingScreen";
 import AutoLayout from "@/components/Layout/MainLayouts/AutoLayout";
 import { SharedContext } from "@/context/SharedContext";
+import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { nonWorkDomainsRegex } from "@/data/non-work-mails";
 import { getFirstAccessiblePage } from "@/hooks/admin-sidebar";
 import { usePathname, useRouter } from "@/i18n/routing";
@@ -791,7 +792,7 @@ function AppWrapper({ children }: { children: React.ReactNode }) {
 
   const darkMode = themeKey === "dark";
   return (
-    <>
+    <ErrorBoundary>
       <NextTopLoader
         color="#4C4CC3"
         showSpinner={false}
@@ -872,7 +873,7 @@ function AppWrapper({ children }: { children: React.ReactNode }) {
         </App>
       </ConfigProvider>
       <Analytics mode="production" />
-    </>
+    </ErrorBoundary>
   );
 }
 

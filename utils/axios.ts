@@ -1,4 +1,5 @@
 import _axios from "axios";
+import * as Sentry from "@sentry/nextjs";
 import supabase from "./supabase";
 
 const Axios = _axios.create({
@@ -28,6 +29,24 @@ Axios.interceptors.response.use(
   },
   async (error) => {
     const isBrowser = typeof window !== "undefined";
+
+    // Capture all API errors to Sentry (except 401 which is expected for auth)
+    if (error.response?.status !== 401) {
+      Sentry.captureException(error, {
+        tags: {
+          errorType: "api_error",
+          statusCode: error.response?.status,
+        },
+        contexts: {
+          api: {
+            url: error.config?.url,
+            method: error.config?.method,
+            statusCode: error.response?.status,
+            responseData: error.response?.data,
+          },
+        },
+      });
+    }
 
     if (error.response?.status === 401) {
       if (isBrowser) {

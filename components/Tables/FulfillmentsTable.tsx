@@ -578,6 +578,7 @@ export default function FulfillmentsTable({
         className={clsx({ copyMode: copyMode })}
         scrollX={true} // Enable horizontal scrolling
         onTableChange={handleTableChange}
+        pagination={false}
       />
 
       {!orders.length && (
