@@ -32,8 +32,8 @@ export default function OrderStatusActivity({
   isPrProduct,
 }: {
   order: IOrderDetails;
-  onPersonalize: () => void;
-  onAction: () => void;
+  onPersonalize?: () => void;
+  onAction?: () => void;
   activities: IActivityLog[];
   isPrProduct: boolean;
 }) {

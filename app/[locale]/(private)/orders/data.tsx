@@ -55,6 +55,7 @@ const StyledSegmented = styled(Segmented)`
 `;
 
 export default function Backlinks() {
+  const router = useRouter();
   const searchParams = useSearchParams();
   const t = useTranslations("Orders");
   const { customer } = useShared();

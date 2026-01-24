@@ -39,7 +39,7 @@ export const inviteTeamMemberSchema = Yup.object().shape({
         }
         // If role is MANAGER or VIEWER, projects is required
         if (role === "MANAGER" || role === "VIEWER") {
-          return value && Array.isArray(value) && value.length > 0;
+          return !!(value && Array.isArray(value) && value.length > 0);
         }
         // For other cases, allow null/empty
         return true;
@@ -73,7 +73,7 @@ export const updateTeamMemberSchema = Yup.object().shape({
         }
         // If role is MANAGER or VIEWER, projects is required
         if (role === "MANAGER" || role === "VIEWER") {
-          return value && Array.isArray(value) && value.length > 0;
+          return !!(value && Array.isArray(value) && value.length > 0);
         }
         // For other cases, allow null/empty
         return true;
