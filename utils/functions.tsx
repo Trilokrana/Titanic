@@ -435,15 +435,15 @@ const formatBrandMentionsPackageName = (
     ENTERPRISE: { name: "Enterprise" },
   };
 
-  const packageInfo = packageMapping[packageType.toUpperCase()];
+  const packageInfo = packageMapping[packageType?.toUpperCase()];
   const displayName = packageInfo
     ? packageInfo.name
-    : capitalizeFirstLetter(packageType.toLowerCase());
+    : capitalizeFirstLetter(packageType?.toLowerCase());
   const displayCount = itemsCount;
 
   // Format link type (REGULAR -> Reg, EXPLICIT -> Exp, etc.)
-  const shortLinkType = linkType.substring(0, 3);
-  const formattedLinkType = capitalizeFirstLetter(shortLinkType.toLowerCase());
+  const shortLinkType = linkType?.substring(0, 3);
+  const formattedLinkType = capitalizeFirstLetter(shortLinkType?.toLowerCase());
 
   return ` ${displayCount}x ${displayName} (${formattedLinkType}/${drValue}) Br. Mentions`;
 };

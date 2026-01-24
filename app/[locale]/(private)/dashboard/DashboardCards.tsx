@@ -13,10 +13,9 @@ const Mehrerfahren = () => {
   alert("Mehrerfahren");
 };
 
-
 export default function DashboardCards() {
   return (
-    <div className="grid grid-cols-2 gap-8 mt-8">
+    <div className="grid grid-cols-2 gap-x-[34px]">
       {/* LEFT CARD */}
       <div className="relative overflow-hidden rounded-[20px] bg-white p-8 min-h-[320px]">
         {/* IMAGE LAYER */}

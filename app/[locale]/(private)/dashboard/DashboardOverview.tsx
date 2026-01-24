@@ -1,7 +1,7 @@
 "use client";
 
 import { SearchOutlined, CaretDownOutlined } from "@ant-design/icons";
-import Image from "next/image";
+import styled from "styled-components";
 import { ArrowRightIcon } from "@/components/Icons";
 import { Tooltip, Input, Dropdown } from "antd";
 import Button from "@/components/Customized/Button";
@@ -11,59 +11,71 @@ import {
   WarningIcon,
   ErrorIcon,
 } from "./icons";
+import { Fragment, useEffect, useState } from "react";
+import Axios from "@/utils/axios";
+import moment from "moment";
+import { getProductName } from "@/utils/functions";
+import Favicon from "@/components/Customized/Favicon";
+import Show from "@/components/Others/Show";
+import Link from "next/link";
+import { ActivitySteps } from "@/data/activities";
 
-//  Active booking
-const ACTIVE_BOOKING = {
-  initial: "a",
-  name: "dewik.de",
-  orderId: "XYZ143G",
-  date: "01.12.2023",
-  tag: "In Bearbeitung",
-  progress: [1, 1, 1, 1, 0, 0, 0],
-  steps: {
-    last: "Customize Order",
-    current: "Content Creations",
-    next: "Inquiry with Publisher",
-  },
-  // Tooltip text for each progress segment
-  progressTooltips: [
-    "Briefing",
-    "Requirements",
-    "Customize Order",
-    "Content Creations",
-    "Inquiry with Publisher",
-    "Publisher Confirmation",
-    "Delivery",
-  ] as const,
-};
+interface IACTIVITIES {
+  ACTIVITY_TYPE: string;
+}
 
-/*Other bookings shown below the active booking */
-const OTHER_BOOKINGS = [
-  {
-    name: "google.com",
-    status: "Aktion erforderlich",
-    orderId: "XYZ143G",
-    date: "01.12.2023",
-    imageUrl:
-      "https://t3.ftcdn.net/jpg/03/88/07/84/240_F_388078454_mKtbdXYF9cyQovCCTsjqI0gbfu7gCcSp.jpg",
-  },
-  {
-    name: "youtube.com",
-    status: "Buchung abgelehnt!",
-    orderId: "XYZ143G",
-    date: "01.12.2023",
-    imageUrl:
-      "https://t4.ftcdn.net/jpg/03/04/06/01/360_F_304060171_OUUSKIITlOLRgnDI1EFO8eSZqOHab6Iq.jpg",
-  },
-  {
-    name: "youtube.com",
-    status: "Buchung abgelehnt!",
-    orderId: "XYZ143G",
-    date: "01.12.2023",
-    imageUrl:
-      "https://t4.ftcdn.net/jpg/03/04/06/01/360_F_304060171_OUUSKIITlOLRgnDI1EFO8eSZqOHab6Iq.jpg",
-  },
+interface IOrder {
+  ID: string;
+  PRODUCT: string | null;
+  CREATED_AT: string;
+  COMMON_STATUS: string;
+  IS_FORENLINK: boolean;
+  IS_LINK_PACKAGE: boolean;
+  IS_COMMUNITY_MENTIONS: boolean;
+  IS_BRAND_MENTIONS: boolean;
+  OT_PRODUCT_NAME: string | null;
+  TEXT_APPROVAL: boolean;
+  ACTIVITIES: IACTIVITIES[];
+}
+
+const orderStepsTooltips = [
+  "Order Placement",
+  "Personalization",
+  "Content creation",
+  "Publication",
+  "Quality control",
+  "Delivery",
+  "Inquiry with Publisher",
 ];
+
+const packageStepsTooltips = [
+  "Customize Order",
+  "Inquiry with Publisher",
+  "Proceeding",
+  "Finished",
+];
+
+const StyledTooltip = styled(Tooltip)`
+  & .ant-tooltip-inner {
+    font-family: "Euclid Circular A, sans-serif" !important;
+    font-weight: 300 !important;
+    font-size: 12px !important;
+    line-height: 18px !important;
+    letter-spacing: 0% !important;
+    color: #ffffff !important;
+    background-color: #2b456b !important;
+    padding: 6px 8px !important;
+    border-radius: 8px !important;
+    width: max-content !important;
+    max-width: 220px !important;
+    white-space: normal !important;
+    word-break: break-word !important;
+    text-align: center !important;
+    box-shadow:
+      0px 4px 6px -2px rgba(16, 24, 40, 0.03),
+      0px 12px 16px -4px rgba(16, 24, 40, 0.08) !important;
+  }
+`;
 
 /* Todo items shown in the right panel*/
 const TODO_LIST = [
@@ -134,40 +146,129 @@ function TodosDropdown() {
   );
 }
 
+const ProductLogo = ({ order }: { order: IOrder }) => {
+  return (
+    <div className="relative h-10 w-10 shrink-0">
+      {order.PRODUCT ? (
+        <div className="flex h-full w-full items-center justify-center rounded-full bg-[#F5F8FA] font-semibold text-[#2B456B]">
+          <Favicon
+            target={order.PRODUCT}
+            className="bg-[#F5F8FA] h-[22px] w-[22px]"
+          />
+        </div>
+      ) : (
+        <div className="flex h-full w-full items-center justify-center rounded-full bg-[#F5F8FA] font-semibold text-[#2B456B]">
+          {order.OT_PRODUCT_NAME ? order.OT_PRODUCT_NAME[0]?.toUpperCase() : ""}
+        </div>
+      )}
+    </div>
+  );
+};
 
-type StepLabel = "Last step" | "Current step" | "Next step";
+const OrderProgress = ({ activeOrder }: { activeOrder: IOrder }) => {
+  const lastActivity =
+    activeOrder.ACTIVITIES[activeOrder.ACTIVITIES.length - 1];
 
-const DashboardOverview = () => {
-  /**
-   * Step tiles shown under the progress bar
-   */
-  const stepItems: Array<{ label: StepLabel; value: string }> = [
-    { label: "Last step", value: ACTIVE_BOOKING.steps.last },
-    { label: "Current step", value: ACTIVE_BOOKING.steps.current },
-    { label: "Next step", value: ACTIVE_BOOKING.steps.next },
-  ];
+  const ALL_STEPS = activeOrder.TEXT_APPROVAL
+    ? ActivitySteps.TEXT_APPROVAL
+    : ActivitySteps.NORMAL;
 
-  /**
-   * Tooltip labels for each progress segment
-   */
-  const progressTooltips = ACTIVE_BOOKING.progressTooltips as readonly [
-    "Briefing",
-    "Requirements",
-    "Customize Order",
-    "Content Creations",
-    "Inquiry with Publisher",
-    "Publisher Confirmation",
-    "Delivery",
+  const currentStep = lastActivity.ACTIVITY_TYPE;
+  const lastStep = ALL_STEPS[ALL_STEPS.indexOf(currentStep) - 1];
+  const nextStep = ALL_STEPS[ALL_STEPS.indexOf(currentStep) + 1] ?? null;
+
+  const steps = [
+    {
+      label: "Last step",
+      value: lastStep,
+    },
+    {
+      label: "Current step",
+      value: lastActivity.ACTIVITY_TYPE,
+    },
+    {
+      label: "Next step",
+      value: nextStep,
+    },
   ];
 
   return (
-    <div className="mt-12 grid grid-cols-3 gap-8">
+    <div className="mt-6">
+      <div className="flex gap-2">
+        {ALL_STEPS.map((step, idx) => {
+          const isActive = idx + 1 <= activeOrder!.ACTIVITIES.length;
+          return (
+            <StyledTooltip
+              key={idx}
+              title={step}
+              placement="top"
+              color="#2B456B"
+            >
+              <div
+                className={`h-2 w-1/4 rounded-full cursor-pointer ${
+                  isActive ? "bg-[#3E4FEA]" : "bg-[#EAECF0]"
+                }`}
+                style={{
+                  boxShadow: isActive ? "0px 0px 4px 0px #3E4FEA" : "none",
+                }}
+              />
+            </StyledTooltip>
+          );
+        })}
+      </div>
+
+      <div className="mt-6 grid grid-cols-3 gap-6">
+        {steps.map((s) => (
+          <Fragment key={s.label}>
+            <Show IF={!!s.value}>
+              <div>
+                <div className="inline-flex text-[14px] leading-6 text-[#ABABAB]">
+                  {s.label}
+                </div>
+
+                <div className="text-[14px] leading-6 font-medium text-[#2B456B]">
+                  {s.value}
+                </div>
+              </div>
+            </Show>
+          </Fragment>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+const DashboardOverview = () => {
+  const [orders, setOrders] = useState<IOrder[]>([]);
+  const [loadingOrders, setLoadingOrders] = useState(false);
+  const [activeOrder, setActiveOrder] = useState<null | IOrder>(null);
+
+  const fetchOrders = async () => {
+    try {
+      setLoadingOrders(true);
+      const res = await Axios.get("/api/v2/dashboard/get-dashboard-orders");
+      console.log(res.data.orders);
+      setOrders(res.data.orders);
+      setActiveOrder(res.data.orders?.[0]);
+    } catch (error) {
+      console.error("Error fetching orders:", error);
+    } finally {
+      setLoadingOrders(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchOrders();
+  }, []);
+
+  return (
+    <div className="grid grid-cols-3 !gap-x-[34px]">
       {/* LEFT BOOKINGS SECTION */}
       <div className="col-span-2 rounded-[20px] bg-white p-8">
         {/* BOOKINGS HEADER */}
         <div className="flex items-center justify-between">
           <div className="font-medium text-[24px] leading-[100%] text-[#2B456B]">
-            Buchungen
+            Orders
           </div>
 
           <div className="flex items-center gap-3">
@@ -208,167 +309,85 @@ const DashboardOverview = () => {
           </div>
         </div>
 
-        {/* ACTIVE BOOKING CARD */}
-        <div className="mt-6 rounded-[16px] bg-[#F5F8FA] p-6">
-          <div className="flex items-center justify-between">
-            {/* ACTIVE BOOKING LEFT SIDE */}
-            <div className="flex items-center gap-4">
-              {/* ACTIVE BOOKING INITIAL */}
-              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#FFFAEB] text-[#ED7300] font-bold uppercase">
-                {ACTIVE_BOOKING.initial}
-              </div>
-
-              <div>
-                {/* ACTIVE BOOKING DOMAIN */}
-                <div className="font-medium text-[16px] leading-6 text-[#2B456B]">
-                  {ACTIVE_BOOKING.name}
-                </div>
-
-                {/* ACTIVE BOOKING ORDER META */}
-                <div className="text-[14px] leading-6 text-[#475467]">
-                  Order #{ACTIVE_BOOKING.orderId} · Order date{" "}
-                  {ACTIVE_BOOKING.date}
-                </div>
-              </div>
-            </div>
-
-            {/* ACTIVE BOOKING RIGHT SIDE */}
-            <div className="flex items-center gap-2">
-              {/* OPEN BOOKING BUTTON */}
-              <Button
-                type="default"
-                shape="circle"
-                className="!h-[34px] !w-[34px] !min-h-[34px] !min-w-[34px] !bg-white !border-0 flex items-center justify-center"
-                icon={<ArrowRightIcon className="w-4 stroke-[#2B456B]!" />}
-              />
-
-              {/* ACTIVE BOOKING STATUS TAG */}
-              <div className="flex items-center gap-2 rounded-full bg-[#D7F2FF] px-3 py-[5px] text-[14px] leading-6 font-medium text-[#198CFF]">
-                <InProgressIcon />
-                <span>{ACTIVE_BOOKING.tag}</span>
-              </div>
-            </div>
-          </div>
-
-          {/* PROGRESS BAR */}
-          <div className="mt-6">
-            <div className="flex gap-2">
-              {ACTIVE_BOOKING.progress.map((step, idx) => {
-                const tooltipLabel = progressTooltips[idx] ?? `Step ${idx + 1}`;
-
-                return (
-                  <Tooltip
-                    key={idx}
-                    title={tooltipLabel}
-                    placement="top"
-                    color="#2B456B"
-                    styles={{
-                      body: {
-                        fontFamily: "Euclid Circular A, sans-serif",
-                        fontWeight: 300,
-                        fontSize: 12,
-                        lineHeight: "18px",
-                        letterSpacing: "0%",
-                        color: "#FFFFFF",
-                        backgroundColor: "#2B456B",
-                        padding: "6px 8px",
-                        borderRadius: 8,
-                        width: "max-content",
-                        maxWidth: 220,
-                        whiteSpace: "normal",
-                        wordBreak: "break-word",
-                        textAlign: "center",
-                        boxShadow:
-                          "0px 4px 6px -2px #10182808, 0px 12px 16px -4px #10182814",
-                      },
-                    }}
-                  >
-                    <div
-                      className={`h-2 w-1/4 rounded-full cursor-pointer ${
-                        step ? "bg-[#3E4FEA]" : "bg-[#EAECF0]"
-                      }`}
-                      style={{
-                        boxShadow: step ? "0px 0px 4px 0px #3E4FEA" : "none",
-                      }}
-                    />
-                  </Tooltip>
-                );
-              })}
-            </div>
-
-            {/* STEP TILES */}
-            <div className="mt-6 grid grid-cols-3 gap-6">
-              {stepItems.map((s) => (
-                <div key={s.label}>
-                  {/* STEP LABEL */}
-                  <div className="inline-flex text-[14px] leading-6 text-[#ABABAB]">
-                    {s.label}
-                  </div>
-
-                  {/* STEP VALUE */}
-                  <div className="text-[14px] leading-6 font-medium text-[#2B456B]">
-                    {s.value}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* OTHER BOOKINGS LIST */}
-        <div className="mt-6 space-y-4">
-          {OTHER_BOOKINGS.map((item, i) => {
-            const isWarn = item.status === "Aktion erforderlich";
-
-            return (
-              <div
-                key={i}
-                className="flex items-center justify-between rounded-[12px] px-2 py-4 transition hover:bg-[#FAFBFC]"
-              >
-                {/* OTHER BOOKING */}
-                <div className="flex items-center gap-4">
-                  <div className="relative h-10 w-10 shrink-0">
-                    {item.imageUrl ? (
-                      <Image
-                        src={item.imageUrl}
-                        alt={item.name}
-                        fill
-                        className="rounded-full object-cover"
-                      />
-                    ) : (
-                      <div className="flex h-full w-full items-center justify-center rounded-full bg-[#F5F8FA] font-semibold text-[#2B456B]">
-                        {item.name[0].toUpperCase()}
+        {/* Order list */}
+        <div className="space-y-[24px] mt-[24px]">
+          {orders.map((order) => (
+            <Fragment key={order.ID}>
+              <Show IF={activeOrder?.ID === order?.ID}>
+                <div className="mt-6 rounded-[16px] bg-[#F5F8FA] p-6">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-4">
+                      <ProductLogo order={order} />
+                      <div>
+                        <div className="font-medium text-[16px] leading-6 text-[#2B456B]">
+                          {getProductName(activeOrder)}
+                        </div>
+                        <div className="text-[14px] leading-6 text-[#475467]">
+                          Order #{activeOrder?.ID} · Date{" "}
+                          {moment(order.CREATED_AT).format("DD.MM.YYYY")}
+                        </div>
                       </div>
-                    )}
-                  </div>
-
-                  <div className="flex flex-col">
-                    {/* OTHER BOOKING DOMAIN */}
-                    <div className="text-[14px] font-medium leading-6 text-[#2B456B]">
-                      {item.name}
                     </div>
 
-                    {/* OTHER BOOKING ORDER META */}
-                    <div className="text-[14px] leading-6 text-[#475467]">
-                      Order #{item.orderId} · Date {item.date}
+                    {/* ACTIVE BOOKING RIGHT SIDE */}
+                    <div className="flex items-center gap-2">
+                      {/* OPEN BOOKING BUTTON */}
+                      <Link href={`/orders/${activeOrder?.ID}`}>
+                        <Button
+                          type="default"
+                          shape="circle"
+                          className="!h-[34px] !w-[34px] !min-h-[34px] !min-w-[34px] !bg-white !border-0 flex items-center justify-center"
+                          icon={
+                            <ArrowRightIcon className="w-4 stroke-[#2B456B]!" />
+                          }
+                        />
+                      </Link>
+
+                      {/* ACTIVE BOOKING STATUS TAG */}
+                      <div className="flex items-center gap-2 rounded-full bg-[#D7F2FF] px-3 py-[5px] text-[14px] leading-6 font-medium text-[#198CFF]">
+                        <InProgressIcon />
+                        <span>{order.COMMON_STATUS}</span>
+                      </div>
                     </div>
                   </div>
+
+                  <OrderProgress activeOrder={activeOrder!} />
                 </div>
-
-                {/* OTHER BOOKING STATUS CHIP */}
+              </Show>
+              <Show IF={activeOrder?.ID !== order?.ID}>
                 <div
-                  className="flex items-center gap-2 rounded-full px-3 py-[5px] text-[14px] leading-6 font-medium"
-                  style={{
-                    backgroundColor: isWarn ? "#FFFAEB" : "#FEF3F2",
-                    color: isWarn ? "#ED7300" : "#B42318",
-                  }}
+                  key={order.ID}
+                  onClick={() => setActiveOrder(order)}
+                  className="flex items-center justify-between rounded-[12px] px-2 py-4 transition hover:bg-[#FAFBFC] cursor-pointer"
                 >
-                  {isWarn ? <WarningIcon /> : <ErrorIcon />}
-                  <span>{item.status}</span>
+                  <div className="flex items-center gap-4">
+                    <ProductLogo order={order} />
+
+                    <div className="flex flex-col">
+                      <div className="text-[14px] font-medium leading-6 text-[#2B456B]">
+                        {getProductName(order)}
+                      </div>
+                      <div className="text-[14px] leading-6 text-[#475467]">
+                        Order #{order.ID} · Date{" "}
+                        {moment(order.CREATED_AT).format("DD.MM.YYYY")}
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* OTHER BOOKING STATUS CHIP */}
+                  <div className="flex items-center gap-2 rounded-full px-3 py-[5px] text-[14px] leading-6 font-medium bg-[#FFFAEB] text-[#ED7300]">
+                    <WarningIcon />
+                    <span>{order.COMMON_STATUS}</span>
+                  </div>
+
+                  {/* <div className="flex items-center gap-2 rounded-full px-3 py-[5px] text-[14px] leading-6 font-medium bg-[#FEF3F2] text-[#B42318]">
+                <ErrorIcon />
+                <span>{order.COMMON_STATUS}</span>
+              </div> */}
                 </div>
-              </div>
-            );
-          })}
+              </Show>
+            </Fragment>
+          ))}
         </div>
       </div>
 

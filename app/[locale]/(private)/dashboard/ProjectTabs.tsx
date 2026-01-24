@@ -17,6 +17,7 @@ import Show from "@/components/Others/Show";
 import Image from "next/image";
 import Axios from "@/utils/axios";
 import clsx from "clsx";
+import Favicon from "@/components/Customized/Favicon";
 const DashboardTrafficChart = dynamic(() => import("./DashboardTrafficChart"), {
   ssr: false,
 });
@@ -69,16 +70,11 @@ const MetricsFormattedNumber = (num: number) => {
 };
 
 const TabLabel = React.memo(({ project }: { project: Project }) => (
-  <div className="py-[5px] px-3 flex items-center gap-[3px] bg-[#F5F8FA] rounded-[30px] max-w-[140px] max-h-[34px]">
-    <Show IF={!!project.THUMBNAIL}>
-      <Image
-        src={project.THUMBNAIL!}
-        alt={project.PROJECT}
-        width={24}
-        height={24}
-        className="w-4 h-4 rounded-full object-cover"
-      />
-    </Show>
+  <div className="py-[5px] px-3 flex items-center gap-[4px] bg-[#F5F8FA] rounded-[30px] max-w-[140px] max-h-[34px]">
+    <Favicon
+      target={project.PROJECT}
+      className="bg-[#F5F8FA] h-[16px] w-[16px]"
+    />
 
     <div className="text-[#2B456B] text-[12px] leading-6 font-medium whitespace-nowrap text-ellipsis overflow-hidden">
       {project.PROJECT}

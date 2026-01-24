@@ -133,7 +133,7 @@ const CARD_CLASS =
 
 export default function DashboardLearningNews() {
   return (
-    <div className="mt-12 grid grid-cols-3 gap-8 items-start">
+    <div className="grid grid-cols-3 !gap-x-[34px] items-start">
       {/* LEARNING */}
       <div className={CARD_CLASS}>
         <div className="flex items-center justify-between">
