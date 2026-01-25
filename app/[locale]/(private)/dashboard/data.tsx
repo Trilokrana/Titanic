@@ -34,11 +34,12 @@ import BlackWeekBanner from "@/components/Others/BlackWeekBanner";
 import NewYearBonus from "@/components/Others/NewYearBonus";
 import ProjectTabs from "./ProjectTabs";
 import DashboardCards from "./DashboardCards";
-import DashboardOverview from "./DashboardOverview";
+import DashboardOverview from "./OrdersAndTodos";
 import DashboardLearningNews from "./DashboardLearningNews";
 import Axios from "@/utils/axios";
 import Favicon from "@/components/Customized/Favicon";
 import { extractDomain, truncate } from "@/utils/functions";
+import { useShared } from "@/context/SharedContext";
 const inter = Inter({ subsets: ["latin"] });
 
 const HeadingText = styled.div`
@@ -92,6 +93,8 @@ const StyledSegmented = styled(Segmented)`
 `;
 
 export default function dashboard() {
+  const { customer } = useShared();
+
   const t = useTranslations("Dashboard");
   const lang = useLocale();
   const [tab, setTab] = useState("DEALS");
@@ -263,7 +266,8 @@ export default function dashboard() {
           {/* Welcome */}
           <div className="col-span-12 grid grid-cols-2 gap-8 py-8 mt-16">
             <div className="font-medium text-[48px] leading-[120%] text-[#2B456B]">
-              Welcome Mats! Enjoy buying backlinks, more efficiently than ever.
+              Welcome {customer?.FNAME}! Enjoy buying backlinks, more
+              efficiently than ever.
             </div>
             <div className="p-8 space-y-6">
               <div className="text-[16px]">
