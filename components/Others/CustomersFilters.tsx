@@ -272,7 +272,7 @@ export default function CustomersFilters({
           value={daysRange}
           popupRender={(menu) => <div>{menu}</div>}
           placeholder={t("selectDaysRange")}
-          className="h-[40px] w-[140px]"
+          className="!h-[40px] w-[140px]"
         >
           <Option value="">{t("all")}</Option>
           <Option value="30">{t("last30Days")}</Option>
@@ -308,7 +308,7 @@ export default function CustomersFilters({
       <Show IF={internalUser.PERMISSIONS?.includes("CUSTOMERS-ALL-view")}>
         <div className="flex items-center gap-3">
           <Button
-            className="h-[40px]"
+            className="!h-[40px]"
             loading={isExporting}
             onClick={handleDownload}
             icon={<CloudDownloadIcon />}

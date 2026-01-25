@@ -888,6 +888,7 @@ export default function CustomersTable({
         rowKey="ID"
         loading={false}
         scrollX={true}
+        pagination={false}
       />
     </div>
   );

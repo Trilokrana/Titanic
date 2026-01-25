@@ -150,7 +150,7 @@ export default function OrdersView({ project = "" }: OrdersViewProps) {
             <NewOrdersTable project={project} orders={orders} />
           </div>
         )}
-        <hr />
+        {/* <hr /> */}
       </div>
 
       {orders.length ? (

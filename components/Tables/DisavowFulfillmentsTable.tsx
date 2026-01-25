@@ -311,6 +311,7 @@ export default function DisavowFulfillmentsTable({
         loading={false}
         scrollX={true}
         className={cn({ copyMode: copyMode })}
+        pagination={false}
       />
     </div>
   );

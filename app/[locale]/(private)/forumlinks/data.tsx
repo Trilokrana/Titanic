@@ -354,7 +354,7 @@ export default function Forumlinks() {
         </div>
 
         {/* Products */}
-        <div id="products-section" className="grid grid-cols-3 mt-[32px] gap-8">
+        <div id="products-section" className="grid grid-cols-3 mt-[32px] gap-8!">
           {basePackages?.map((pkg, index) => {
             const cardContent = (
               <div
@@ -582,7 +582,7 @@ export default function Forumlinks() {
                       {formatNumber(
                         Math.round(
                           selectedEnterprisePackage?.PRICE *
-                            (1 - selectedEnterprisePackage?.SALE / 100)
+                          (1 - selectedEnterprisePackage?.SALE / 100)
                         ),
                         lang
                       )}
@@ -640,7 +640,7 @@ export default function Forumlinks() {
                   }}
                 >
                   {selectedEnterprisePackage &&
-                  isInCart(selectedEnterprisePackage) ? (
+                    isInCart(selectedEnterprisePackage) ? (
                     <div className="flex items-center justify-center">
                       <Button
                         type="text"
@@ -661,9 +661,9 @@ export default function Forumlinks() {
                       >
                         {selectedEnterprisePackage
                           ? cart.ITEMS?.filter(
-                              (i) =>
-                                i.OT_PRODUCT_ID == selectedEnterprisePackage.ID
-                            )?.length
+                            (i) =>
+                              i.OT_PRODUCT_ID == selectedEnterprisePackage.ID
+                          )?.length
                           : 0}
                       </span>
                       <Button

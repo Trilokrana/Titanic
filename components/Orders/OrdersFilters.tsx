@@ -135,7 +135,7 @@ export default function OrdersFilters({
             setProductFilters(opts);
             onProductsFilter(opts.filter((o) => o.checked).map((o) => o.value));
           }}
-          className="!h-[40px] !text-[14px]"
+          className="!h-[40px] !text-[14px] rounded-lg!"
         />
         <FilterDropdown
           label="Status"
@@ -144,7 +144,7 @@ export default function OrdersFilters({
             setStatusFilters(opts);
             onStautsFilter(opts.filter((o) => o.checked).map((o) => o.value));
           }}
-          className="!h-[40px] !text-[14px]"
+          className="!h-[40px] !text-[14px] rounded-lg!"
         />
         <FilterDropdown
           label="Projects"
@@ -154,7 +154,7 @@ export default function OrdersFilters({
             setProjectFilters(opts);
             onProjectFilter(opts.filter((o) => o.checked).map((o) => o.value));
           }}
-          className="!h-[40px] !text-[14px]"
+          className="!h-[40px] !text-[14px] rounded-lg!"
         />
         <DateDropdown
           value={[

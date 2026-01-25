@@ -137,7 +137,7 @@ export default function AdminAccessPage() {
             value={searchVal}
             placeholder={t("searchPlaceholder")}
             onChange={(e) => setSearchVal(e.target.value)}
-            className="w-[210px] px-[16px]"
+            className="!w-[210px] px-[16px]"
             prefix={<SearchIcon className="h-[20px] w-[20px]" />}
           />
         </div>

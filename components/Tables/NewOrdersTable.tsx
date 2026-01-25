@@ -57,23 +57,25 @@ export default function NewOrdersTable({
 
   return (
     <div className="px-[15px] overflow-y-hidden overflow-x-auto">
-      <table className="w-full text-left border-collapse">
-        <TableHead>
+      <table className="w-full text-left  border-collapse ">
+        <thead>
           <tr>
             {NewOrdersTableColumns.map((col) => (
               <HeadCell
                 key={col.key}
-                className="bg-transparent normal-case h-[44px!important] text-[12px!important] font-[400!important]"
+                className="bg-transparent normal-case h-[44px!important] text-[12px!important] font-[400!important] align-middle"
                 style={{ fontSize: 14 }}
               >
-                <button className="h-[44px] flex items-center text-[12px!important] font-[400!important] tracking-tight">
-                  {t(col.name)}
-                </button>{" "}
+                <div className="flex items-center  h-full w-full">
+                  <span className="text-[12px!important] font-[400!important] tracking-tight">
+                    {t(col.name)}
+                  </span>
+                </div>
               </HeadCell>
             ))}
           </tr>
-        </TableHead>
-        <TableBody>
+        </thead>
+        <tbody>
           {orders.map((order, index) => (
             <TableRow
               key={index}
@@ -164,7 +166,7 @@ export default function NewOrdersTable({
               )}
             </TableRow>
           ))}
-        </TableBody>
+        </tbody>
       </table>
     </div>
   );
