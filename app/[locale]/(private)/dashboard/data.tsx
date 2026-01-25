@@ -307,26 +307,15 @@ export default function dashboard() {
                 </div>
 
                 <div className="flex gap-2">
-                  <Button
-                    type="primary"
-                    shape="round"
-                    $color="#F5F8FA"
-                    className="h-[42px]! flex items-center justify-center z-1 text-[#2B456B]"
-                  >
-                    <div className="flex gap-1 items-center">
-                      <TrendUpIcon />
-                      <span className="text-[16px] font-medium text-[#2B456B]">
-                        Detailed Analytics
-                      </span>
-                    </div>
-                  </Button>
-                  <Button
-                    type="primary"
-                    shape="circle"
-                    $color="#F5F8FA"
-                    className="w-[42px]! h-[42px]! flex items-center justify-center z-1"
-                    icon={<ArrowRightIcon className="w-3" />}
-                  />
+                  <Link href={"/projects"}>
+                    <Button
+                      type="primary"
+                      shape="circle"
+                      $color="#F5F8FA"
+                      className="w-[42px]! h-[42px]! flex items-center justify-center z-1"
+                      icon={<ArrowRightIcon className="w-3" />}
+                    />
+                  </Link>
                 </div>
               </div>
               <ProjectTabs
@@ -351,13 +340,15 @@ export default function dashboard() {
                       />
                     </div>
                   </div>
-                  <Button
-                    type="primary"
-                    shape="circle"
-                    $color="#E1FF00"
-                    className="w-[42px]! h-[42px]! flex items-center justify-center z-1"
-                    icon={<ArrowRightIcon className="w-3" />}
-                  />
+                  <Link href={"/linkfinder-ai"}>
+                    <Button
+                      type="primary"
+                      shape="circle"
+                      $color="#E1FF00"
+                      className="w-[42px]! h-[42px]! flex items-center justify-center z-1"
+                      icon={<ArrowRightIcon className="w-3" />}
+                    />
+                  </Link>
                 </div>
                 <div className="text-[16px] leading-[120%] w-[242px] text-white mt-6">
                   Best backlink recommendations in seconds
