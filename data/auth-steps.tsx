@@ -82,3 +82,16 @@ export const ResetPasswordSteps = [
     icon: <StarsIcon />,
   },
 ];
+
+export const TeamMemberSteps = [
+  {
+    title: "Choose password",
+    subTitle: "Choose a strong password",
+    icon: <PasswordIcon />,
+  },
+  {
+    title: "Accept invite",
+    subTitle: "Complete your team invitation",
+    icon: <CheckIcon className="h-[24px] w-[24px]" />,
+  },
+];

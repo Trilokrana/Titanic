@@ -11,6 +11,9 @@ import { useState } from "react";
 import styled from "styled-components";
 import BlackWeekBanner from "@/components/Others/BlackWeekBanner";
 import NewYearBonus from "@/components/Others/NewYearBonus";
+import { useShared } from "@/context/SharedContext";
+import { hasRolePermission } from "@/utils/functions";
+import { EmptyIllustration } from "@/components/Customized/Illustrations";
 const inter = Inter({ subsets: ["latin"] });
 
 const HeadingText = styled.div`
@@ -66,6 +69,7 @@ const StyledSegmented = styled(Segmented)`
 export default function dashboard() {
   const t = useTranslations("Dashboard");
   const lang = useLocale();
+  const { customer } = useShared();
 
   const [tab, setTab] = useState("DEALS");
   const TabsList = [
@@ -78,6 +82,24 @@ export default function dashboard() {
       label: "Special Topics Deals",
     },
   ];
+
+  // Show coming soon for non-admins
+  if (!hasRolePermission(customer, "ADMIN")) {
+    return (
+      <div>
+        <BasicMeta title="Dashboard" />
+        <div className="border border-[#DEE8F4] bg-white rounded-lg h-[calc(100vh-170px)] flex flex-col items-center justify-center">
+          <EmptyIllustration />
+          <div className="text-primary text-20 font-semibold mt-5">
+            {t("Coming Soon")}
+          </div>
+          <div className="mt-3 text-gray-600 text-14 font-normal max-w-[480px] text-center mb-8">
+            {t("ComingSoonMessage")}
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div>

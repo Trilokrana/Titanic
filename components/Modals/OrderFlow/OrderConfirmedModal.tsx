@@ -55,10 +55,10 @@ export default function OrderConfirmedModal({
   };
 
   useEffect(() => {
-    if (!savingOrder) {
+    if (!savingOrder && props.show) {
       fetchLatestOrder();
     }
-  }, [savingOrder]);
+  }, [savingOrder, props.show]);
 
   return (
     <DrawerModal open={props.show} onClose={handleClose}>
