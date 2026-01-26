@@ -2290,6 +2290,8 @@
     "PERSONAL_DETAILS_CHANGED": "Personal details updated successfully!",
     "PHONE_CHANGED": "Phone number updated successfully!",
     "Phone": "Phone",
+    "Current phone number": "Current phone number",
+    "Not set": "Not set",
     "Change phone number": "Change phone number",
     "New phone number": "New phone number",
     "Phone number": "Phone number"

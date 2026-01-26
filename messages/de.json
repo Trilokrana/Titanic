@@ -2299,6 +2299,8 @@
     "PERSONAL_DETAILS_CHANGED": "Persönliche Daten erfolgreich aktualisiert!",
     "PHONE_CHANGED": "Telefonnummer erfolgreich geändert!",
     "Phone": "Telefonnummer",
+    "Current phone number": "Aktuelle Telefonnummer",
+    "Not set": "Nicht gesetzt",
     "Change phone number": "Telefonnummer ändern",
     "New phone number": "Neue Telefonnummer",
     "Phone number": "Telefonnummer"

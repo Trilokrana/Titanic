@@ -580,6 +580,32 @@ export default function Settings() {
                         <Form autoComplete="off">
                           <div className="my-5 flex items-center">
                             <div className="w-[340px] text-14 text-content">
+                              {t("Current phone number")}
+                            </div>
+
+                            <Space.Compact style={{ width: "500px" }}>
+                              <Select
+                                disabled
+                                value={values.dial_code}
+                                className="w-[90px] !h-[45px] opacity-70 cursor-not-allowed"
+                              >
+                                <Option value={values.dial_code}>
+                                  {values.dial_code}
+                                </Option>
+                              </Select>
+
+                              <Field
+                                disabled
+                                name="current_phone_display"
+                                value={customer?.PHONE || t("Not set")}
+                                placeholder={t("Not set")}
+                                className="h-[45px] text-14 w-full border border-outline-2 rounded-r-lg pl-3 bg-secondary text-gray-600 cursor-not-allowed !rounded-l-none"
+                              />
+                            </Space.Compact>
+                          </div>
+
+                          <div className="my-5 flex items-center">
+                            <div className="w-[340px] text-14 text-content">
                               {t("New phone number")}*
                             </div>
 
