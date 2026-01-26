@@ -39,18 +39,33 @@ const TeamSetupPage = ({ onSetupSuccess }: { onSetupSuccess: () => void }) => {
   const t = useTranslations("Team");
   const [setupModalOpen, setSetupModalOpen] = useState(false);
 
-  const benefits = [
+  const leftSideContent = [
     {
-      title: t("benefit1Title"),
-      description: t("benefit1Description"),
+      title: t("leftSide1Title"),
+      description: t("leftSide1Description"),
     },
     {
-      title: t("benefit2Title"),
-      description: t("benefit2Description"),
+      title: t("leftSide2Title"),
+      description: t("leftSide2Description"),
     },
     {
-      title: t("benefit3Title"),
-      description: t("benefit3Description"),
+      title: t("leftSide3Title"),
+      description: t("leftSide3Description"),
+    },
+  ];
+
+  const rightSideContent = [
+    {
+      title: t("rightSide1Title"),
+      description: t("rightSide1Description"),
+    },
+    {
+      title: t("rightSide2Title"),
+      description: t("rightSide2Description"),
+    },
+    {
+      title: t("rightSide3Title"),
+      description: t("rightSide3Description"),
     },
   ];
 
@@ -65,7 +80,7 @@ const TeamSetupPage = ({ onSetupSuccess }: { onSetupSuccess: () => void }) => {
       <div className="px-8 py-12">
         {/* Hero Section */}
         <div className="grid grid-cols-2 gap-4 rounded-t-2xl">
-          {/* Heading content */}
+          {/* Left Side Content */}
           <div className="space-y-[24px]">
             <div className="flex items-center gap-4">
               <div className="rounded-[20px] h-[38px] bg-[#F5F8FA] max-w-fit px-[22px] py-[7px] font-medium text-[#2B456B] text-[14px] leading-[24px]">
@@ -78,15 +93,15 @@ const TeamSetupPage = ({ onSetupSuccess }: { onSetupSuccess: () => void }) => {
               </h1>
               <div>
                 <ul className="space-y-2">
-                  {benefits.map((benefit, index) => (
+                  {leftSideContent.map((item, index) => (
                     <li key={index} className="flex items-start gap-2">
                       <CheckIcon2 className="w-[18px] stroke-[#3E4FEA]" />
                       <div className="flex flex-col gap-1">
                         <span className="text-[16px] leading-[24px] text-[#2B456B] font-medium -mt-[2px]">
-                          {benefit.title}
+                          {item.title}
                         </span>
                         <span className="text-[14px] leading-[20px] text-[#475467]">
-                          {benefit.description}
+                          {item.description}
                         </span>
                       </div>
                     </li>
@@ -105,18 +120,18 @@ const TeamSetupPage = ({ onSetupSuccess }: { onSetupSuccess: () => void }) => {
             </div>
           </div>
 
-          {/* Benefit Cards */}
+          {/* Right Side Content */}
           <div className="grid grid-cols-1 gap-4 pt-[60px]">
-            {benefits.map((benefit, index) => (
+            {rightSideContent.map((item, index) => (
               <div
                 key={index}
                 className="bg-white p-6 rounded-[20px] shadow-sm border border-outline-1"
               >
                 <h3 className="text-[18px] font-semibold text-[#2B456B] mb-2">
-                  {benefit.title}
+                  {item.title}
                 </h3>
                 <p className="text-[14px] leading-[20px] text-[#475467]">
-                  {benefit.description}
+                  {item.description}
                 </p>
               </div>
             ))}
@@ -274,13 +289,13 @@ const TeamManagementPage = ({ teamId }: { teamId: string }) => {
         />
       ),
     },
-    {
-      key: "auditLogs",
-      label: t("tabs.auditLogs"),
-      children: (
-        <TeamAuditLogsTable logs={auditLogs} loading={auditLogsLoading} />
-      ),
-    },
+    // {
+    //   key: "auditLogs",
+    //   label: t("tabs.auditLogs"),
+    //   children: (
+    //     <TeamAuditLogsTable logs={auditLogs} loading={auditLogsLoading} />
+    //   ),
+    // },
   ];
 
   if (loading) {
