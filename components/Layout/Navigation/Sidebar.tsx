@@ -80,14 +80,32 @@ const SidebarLink: React.FC<SidebarLinkProps> = React.memo(
           }
         )}
       >
-        <Icon
-          className={clsx(
-            "stroke-content transition-common h-[22px] w-[22px]",
-            {
-              "stroke-primary!": active,
-            }
+        <div className="relative">
+          <Icon
+            className={clsx(
+              "stroke-content transition-common h-[22px] w-[22px]",
+              {
+                "stroke-primary!": active,
+              }
+            )}
+          />
+          {badge && collapsed && (
+            <span
+              style={{
+                position: "absolute",
+                top: "-4px",
+                right: "-4px",
+                display: "inline-block",
+                width: "8px",
+                height: "8px",
+                borderRadius: "50%",
+                backgroundColor: "#3E4FEA",
+                border: "2px solid white",
+                boxShadow: "0 0 0 1px rgba(0, 0, 0, 0.1)",
+              }}
+            />
           )}
-        />
+        </div>
         <div
           className={clsx(
             "text-content relative text-[14px] font-medium transition-all duration-20",
@@ -109,7 +127,7 @@ const SidebarLink: React.FC<SidebarLinkProps> = React.memo(
         </div>
       </div>
     );
-    return badge ? (
+    return badge && !collapsed ? (
       <Badge.Ribbon text={badge}>
         <Link href={href} onClick={onClick}>
           {linkContent}
@@ -178,7 +196,25 @@ const SidebarCollapsePanel: React.FC<SidebarCollapsePanelProps> = React.memo(
               "justify-center": collapsed,
             })}
           >
-            <Icon className="h-[22px] w-[22px] stroke-[1.5] stroke-content transition-common" />
+            <div className="relative">
+              <Icon className="h-[22px] w-[22px] stroke-[1.5] stroke-content transition-common" />
+              {badge && collapsed && (
+                <span
+                  style={{
+                    position: "absolute",
+                    top: "-4px",
+                    right: "-4px",
+                    display: "inline-block",
+                    width: "8px",
+                    height: "8px",
+                    borderRadius: "50%",
+                    backgroundColor: "#3E4FEA",
+                    border: "2px solid white",
+                    boxShadow: "0 0 0 1px rgba(0, 0, 0, 0.1)",
+                  }}
+                />
+              )}
+            </div>
             {!collapsed && (
               <span className="text-[14px] text-content font-medium transition-common relative whitespace-nowrap">
                 {t(label)}
@@ -262,7 +298,7 @@ const SidebarCollapsePanel: React.FC<SidebarCollapsePanelProps> = React.memo(
       </div>
     );
 
-    return badge ? (
+    return badge && !collapsed ? (
       <Badge.Ribbon text={badge} className="bg-[#3E4FEA]! text-white!">
         {panelContent}
       </Badge.Ribbon>
