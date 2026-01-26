@@ -179,7 +179,7 @@ export default function AdminProductsView({
             <Spinner />
           </div>
         ) : (
-          <div className="relative">
+          <div className="relative pt-3">
             <div className="absolute top-0 z-[2] w-full">
               <hr className="absolute -top-[1px] w-full border-gray-100" />
               <hr className="absolute top-[44px] w-full border-gray-100" />
