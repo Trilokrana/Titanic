@@ -1,22 +1,39 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import {
   PlayCircleFilled,
   RightOutlined,
   CaretDownOutlined,
 } from "@ant-design/icons";
-import { Dropdown } from "antd";
+import { Dropdown, Spin } from "antd";
 import Button from "@/components/Customized/Button";
 import { ArrowUpRightSvg } from "./icons";
+import Axios from "@/utils/axios";
+import { Link } from "@/i18n/routing";
+import { useShared } from "@/context/SharedContext";
+import Show from "@/components/Others/Show";
 
-const sectionTitleStyle: React.CSSProperties = {
-  fontWeight: 500,
-  fontSize: "24px",
-  lineHeight: "100%",
-  color: "#2B456B",
-};
+interface INews {
+  id: string;
+  type: string;
+  title: string;
+  description: string;
+  url: string;
+  thumbnail: string;
+  author_name: string;
+  author_avatar: string;
+  published_at: string;
+}
+
+interface IVideo {
+  videoId: string;
+  title: string;
+  description: string;
+  publishedAt: string;
+  thumbnail: string;
+}
 
 const LEARNING_LIST = [
   {
@@ -37,321 +54,376 @@ const LEARNING_LIST = [
   },
 ];
 
-const NEWS_LIST = [
-  {
-    id: 1,
-    title: "TIER II Linkbuilding: An underrated secret weapon!",
-    description:
-      "In the dynamic world of search engine optimisation (SEO), backlinks...",
-    author: "Matthias Lastowiecki",
-    time: "2 mins ago",
-    linkLabel: "Blog",
-    avatar: "/assets/png/avatar1.png",
-    image: "/assets/png/dashboard-news1.png",
-  },
-  {
-    id: 2,
-    title: "Bounce Rate",
-    description:
-      "Stell dir vor, jemand betritt deine Website, und ist sofort wieder weg. Das beschreibt die Bounce Rate...",
-    author: "Simon Friedrich",
-    time: "2 mins ago",
-    linkLabel: "Glossary",
-    avatar: "/assets/png/avatar2.png",
-  },
-];
+// function ShowAllDropdown() {
+//   const [open, setOpen] = useState(false);
 
-const QUICK_ACTIONS = [
-  {
-    id: 1,
-    title: "Funktion Anfordern",
-    subtitle: "Dive into the editor and",
-    icon: "/assets/png/dashboard-Shnellzugriff1.png",
-  },
-  {
-    id: 2,
-    title: "Abrechnung",
-    subtitle: "Dive into the editor and",
-    icon: "/assets/png/dashboard-Shnellzugriff2.png",
-  },
-  {
-    id: 3,
-    title: "Benachrichtigungen",
-    subtitle: "Dive into the editor and",
-    icon: "/assets/png/dashboard-Shnellzugriff3.png",
-  },
-  {
-    id: 4,
-    title: "Become a Publisher",
-    subtitle: "Dive into the editor and",
-    icon: "/assets/png/dashboard-Shnellzugriff4.png",
-  },
-  {
-    id: 5,
-    title: "Support",
-    subtitle: "Dive into the editor and",
-    icon: "/assets/png/dashboard-Shnellzugriff5.png",
-  },
-];
+//   const items = [
+//     { key: "latest", label: <span className="text-[#2B456B]">Latest</span> },
+//     { key: "popular", label: <span className="text-[#2B456B]">Popular</span> },
+//     {
+//       key: "trending",
+//       label: <span className="text-[#2B456B]">Trending</span>,
+//     },
+//   ];
 
-function ShowAllDropdown() {
-  const [open, setOpen] = useState(false);
+//   return (
+//     <Dropdown
+//       menu={{ items }}
+//       trigger={["click"]}
+//       placement="bottomRight"
+//       open={open}
+//       onOpenChange={setOpen}
+//     >
+//       <Button
+//         type="default"
+//         className="!rounded-full !bg-[#F5F8FA] !px-3 !py-[5px] !h-auto !text-[16px] !leading-6 !font-medium !text-[#2B456B] flex items-center gap-2"
+//       >
+//         <CaretDownOutlined /> Show all
+//       </Button>
+//     </Dropdown>
+//   );
+// }
 
-  const items = [
-    { key: "latest", label: <span className="text-[#2B456B]">Latest</span> },
-    { key: "popular", label: <span className="text-[#2B456B]">Popular</span> },
+export default function DashboardLearningNews() {
+  const { setBecomePublisherModelOpen, setFeatureRequestModelOpen } =
+    useShared();
+
+  const [news, setNews] = useState<INews[]>([]);
+  const [loadingNews, setLoadingNews] = useState(false);
+
+  const [videos, setVideos] = useState<IVideo[]>([]);
+  const [loadingVideos, setLoadingVideos] = useState(false);
+
+  const QUICK_ACTIONS = [
     {
-      key: "trending",
-      label: <span className="text-[#2B456B]">Trending</span>,
+      id: 1,
+      title: "Request Feature",
+      subtitle: "Share your ideas with us.",
+      icon: "/assets/png/dashboard-Shnellzugriff1.png",
+      onClick: () => setFeatureRequestModelOpen(true),
+    },
+    {
+      id: 2,
+      title: "Billing",
+      subtitle: "Manage your invoices.",
+      icon: "/assets/png/dashboard-Shnellzugriff2.png",
+      href: "/billing",
+    },
+    {
+      id: 3,
+      title: "Notifications",
+      subtitle: "Always stay up to date.",
+      icon: "/assets/png/dashboard-Shnellzugriff3.png",
+      href: "/notifications",
+    },
+    {
+      id: 4,
+      title: "Become a Publisher",
+      subtitle: "Publish your domains here.",
+      icon: "/assets/png/dashboard-Shnellzugriff4.png",
+      onClick: () => setBecomePublisherModelOpen(true),
+    },
+    {
+      id: 5,
+      title: "Support",
+      subtitle: "We're here to help.",
+      icon: "/assets/png/dashboard-Shnellzugriff5.png",
+      href: "/support",
     },
   ];
 
-  return (
-    <Dropdown
-      menu={{ items }}
-      trigger={["click"]}
-      placement="bottomRight"
-      open={open}
-      onOpenChange={setOpen}
-    >
-      <Button
-        type="default"
-        className="!rounded-full !bg-[#F5F8FA] !px-3 !py-[5px] !h-auto !text-[16px] !leading-6 !font-medium !text-[#2B456B] flex items-center gap-2"
-      >
-        <CaretDownOutlined /> Show all
-      </Button>
-    </Dropdown>
-  );
-}
+  const fetchYoutubeData = async () => {
+    try {
+      setLoadingVideos(true);
+      const res = await Axios.get("/api/v2/dashboard/get-youtube-videos");
+      setVideos(res.data.videos);
+    } catch (error) {
+      console.error("Error fetching YouTube data:", error);
+    } finally {
+      setLoadingVideos(false);
+    }
+  };
 
-// Fixed card sizing
-const CARD_CLASS =
-  "h-[669px] " +
-  "rounded-[20px] bg-white opacity-100 " +
-  "px-[24px] py-[32px] " +
-  "flex flex-col overflow-hidden";
+  const fetchNews = async () => {
+    try {
+      setLoadingNews(true);
+      const res = await Axios.get("/api/v2/dashboard/get-dashboard-news");
+      setNews(res.data.news);
+      console.log("Fetched news data:", res.data.news);
+    } catch (error) {
+      console.error("Error fetching news data:", error);
+    } finally {
+      setLoadingNews(false);
+    }
+  };
 
-export default function DashboardLearningNews() {
+  // Determine which items to display and which thumbnail to show
+  const { displayedNews, thumbnailItemId } = (() => {
+    const hasThumbnailInFirstTwo = news
+      .slice(0, 2)
+      .some((item) => item.thumbnail);
+    const itemsToDisplay = hasThumbnailInFirstTwo ? news.slice(0, 2) : news;
+
+    // Find the first item with a thumbnail in the first two items
+    const firstThumbnailItem = news.slice(0, 2).find((item) => item.thumbnail);
+
+    return {
+      displayedNews: itemsToDisplay,
+      thumbnailItemId: firstThumbnailItem?.id || null,
+    };
+  })();
+
+  useEffect(() => {
+    fetchYoutubeData();
+    fetchNews();
+  }, []);
+
   return (
     <div className="grid grid-cols-3 !gap-x-[34px] items-start">
       {/* LEARNING */}
-      <div className={CARD_CLASS}>
+      <div className="h-[669px] rounded-[20px] bg-white opacity-100 px-[24px] py-[32px] flex flex-col overflow-hidden">
         <div className="flex items-center justify-between">
-          <div style={sectionTitleStyle}>Learning</div>
-          <ShowAllDropdown />
+          <div className="font-medium text-[24px] leading-[100%] text-[#2B456B]">
+            Learning
+          </div>
         </div>
 
         <div className="mt-4">
-          <div className="space-y-6">
-            {LEARNING_LIST.map((item) => (
-              <div key={item.id} className="w-full">
-                {/* Thumbnail */}
-                <div className="relative w-full h-[198px] overflow-hidden rounded-[18px] cursor-pointer">
-                  <Image
-                    src={item.image}
-                    alt="Learning"
-                    fill
-                    className="object-cover"
-                  />
-
-                  {/* Play overlay */}
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <button
-                      className="flex items-center justify-center rounded-full backdrop-blur-[1px] transition hover:scale-105"
-                      style={{
-                        width: "56px",
-                        height: "56px",
-                        background: "#FFFFFF80",
-                        boxShadow: "0px 0.5px 0.5px 0px #FFFFFF33 inset",
-                      }}
-                    >
-                      <PlayCircleFilled
-                        style={{ color: "#FFFFFF", fontSize: "56px" }}
-                      />
-                    </button>
-                  </div>
-
-                  {/* Duration pill */}
-                  <div className="absolute bottom-3 left-3 flex items-center gap-2 rounded-full bg-[#FFFFFFCC] backdrop-blur-[2px] px-3 py-[5px] text-[12px] leading-5 font-medium text-[#2B456B]">
-                    <Image
-                      src="/assets/png/dashboard-youtube-play.png"
-                      alt="Play"
-                      width={14}
-                      height={14}
+          <Show IF={loadingVideos}>
+            <div className="flex items-center justify-center h-full">
+              <Spin />
+            </div>
+          </Show>
+          <Show IF={!loadingVideos && videos.length > 0}>
+            <div className="space-y-6">
+              {videos.map((item) => (
+                <div key={item.videoId} className="w-full">
+                  {/* YouTube Video */}
+                  <div className="relative w-full h-[198px] overflow-hidden rounded-[18px]">
+                    <iframe
+                      src={`https://www.youtube.com/embed/${item.videoId}`}
+                      title={item.title}
+                      className="w-full h-full rounded-[18px]"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowFullScreen
                     />
-                    {item.duration}
                   </div>
-                </div>
 
-                {/* Content area  */}
-                <div className="mt-2 w-full h-[64px] flex flex-col gap-2">
-                  {/* Title row */}
-                  <div className="flex items-start gap-2">
-                    <div className="relative h-9 w-9 shrink-0">
-                      <Image
-                        src={item.avatar}
-                        alt="Author"
-                        fill
-                        className="rounded-full object-cover"
-                      />
+                  {/* Content area  */}
+                  <div className="mt-2 w-full h-[64px] flex flex-col gap-2">
+                    {/* Title row */}
+                    <div className="flex items-start gap-2">
+                      <div className="relative h-9 w-9 shrink-0">
+                        <Image
+                          src={`/assets/png/channel_profile.png`}
+                          alt="Author"
+                          fill
+                          className="rounded-full object-cover"
+                        />
+                      </div>
+
+                      <div
+                        className="text-[#2B456B]"
+                        style={{
+                          fontWeight: 500,
+                          fontSize: "16px",
+                          lineHeight: "20px",
+                          letterSpacing: "0%",
+                        }}
+                      >
+                        {item.title}
+                      </div>
                     </div>
 
-                    <div
-                      className="text-[#2B456B]"
-                      style={{
-                        fontWeight: 500,
-                        fontSize: "16px",
-                        lineHeight: "20px",
-                        letterSpacing: "0%",
-                      }}
-                    >
-                      {item.title}
+                    {/* Meta row */}
+                    <div className="pl-[44px] w-[346px] h-[20px] flex items-center gap-1 text-[14px] leading-5 text-[#2B456B]">
+                      <span>Watch Linkbroker on</span>
+                      <Link
+                        href={`https://www.youtube.com/@Linkbroker-SEO/videos`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <span className="inline-flex items-center gap-1 font-medium text-[#3E4FEA] cursor-pointer">
+                          Youtube
+                          <ArrowUpRightSvg />
+                        </span>
+                      </Link>
                     </div>
                   </div>
-
-                  {/* Meta row */}
-                  <div className="pl-[44px] w-[346px] h-[20px] flex items-center gap-1 text-[14px] leading-5 text-[#2B456B]">
-                    <span>Watch Linkbroker on</span>
-                    <span className="inline-flex items-center gap-1 font-medium text-[#3E4FEA] cursor-pointer">
-                      {item.platform}
-                      <ArrowUpRightSvg />
-                    </span>
-                  </div>
                 </div>
-              </div>
-            ))}
-          </div>
+              ))}
+            </div>
+          </Show>
         </div>
       </div>
 
       {/* NEWS */}
-      <div className={CARD_CLASS}>
+      <div className="h-[669px] rounded-[20px] bg-white opacity-100 px-[24px] py-[32px] flex flex-col overflow-hidden">
         <div className="flex items-center justify-between">
-          <div style={sectionTitleStyle}>News</div>
-          <ShowAllDropdown />
-        </div>
-
-        <div className="mt-4 relative pl-12">
-          {/* Timeline line */}
-          <div className="absolute left-[18px] top-0 h-full w-[2px] bg-[#EAECF0]" />
-
-          <div className="space-y-2">
-            {NEWS_LIST.map((item) => (
-              <div key={item.id} className="relative flex gap-4">
-                {/* Avatar marker */}
-                <div className="absolute -left-12 top-0 h-9 w-9 shrink-0">
-                  <Image
-                    src={item.avatar}
-                    alt={item.author}
-                    fill
-                    className="rounded-full object-cover"
-                  />
-                </div>
-
-                <div className="overflow-hidden">
-                  {item.image && (
-                    <button className="mb-4 w-full overflow-hidden rounded-[16px] cursor-pointer">
-                      <Image
-                        src={item.image}
-                        alt={item.title}
-                        width={600}
-                        height={300}
-                        className="w-full object-cover"
-                      />
-                    </button>
-                  )}
-
-                  <div className="text-[16px] leading-6 font-medium text-[#2B456B] break-words cursor-pointer">
-                    {item.title}
-                  </div>
-
-                  <div className="mt-2 text-[14px] leading-6 text-[#2B456B] break-words cursor-pointer">
-                    {item.description}
-                  </div>
-
-                  <div className="mt-2 cursor-pointer flex items-center gap-1">
-                    <span
-                      className="text-[#2B456B]"
-                      style={{
-                        fontWeight: 400,
-                        fontSize: "14px",
-                        lineHeight: "20px",
-                        letterSpacing: "0%",
-                      }}
-                    >
-                      {item.author}
-                    </span>
-
-                    <span
-                      className="text-[#2B456B]"
-                      style={{
-                        fontWeight: 400,
-                        fontSize: "14px",
-                        lineHeight: "18px",
-                        letterSpacing: "0%",
-                      }}
-                    >
-                      {item.time}
-                    </span>
-                  </div>
-                  <div className="mt-0 flex items-center gap-1 text-[14px] leading-6 font-medium cursor-pointer">
-                    <span className="text-[#2B456B]">Read more in </span>
-                    <span className="flex items-center gap-1 text-[#3E4FEA]">
-                      {item.linkLabel}
-                      <ArrowUpRightSvg />
-                    </span>
-                  </div>
-                </div>
-              </div>
-            ))}
+          <div className="font-medium text-[24px] leading-[100%] text-[#2B456B]">
+            News
           </div>
         </div>
+
+        <Show IF={loadingNews}>
+          <div className="mt-4 flex items-center justify-center h-full">
+            <Spin />
+          </div>
+        </Show>
+
+        <Show IF={!loadingNews && news.length > 0}>
+          <div className="mt-4 relative pl-12">
+            {/* Timeline line */}
+            <div className="absolute left-[18px] top-0 h-full w-[2px] bg-[#EAECF0]" />
+
+            <div className="space-y-2">
+              {displayedNews.map((item) => (
+                <div key={item.id} className="relative flex gap-4">
+                  {/* Avatar marker */}
+                  <div className="absolute -left-12 top-0 h-9 w-9 shrink-0">
+                    <Image
+                      src={item.author_avatar}
+                      alt={item.author_name}
+                      fill
+                      className="rounded-full object-cover"
+                    />
+                  </div>
+
+                  <div className="overflow-hidden">
+                    {item.thumbnail && item.id === thumbnailItemId && (
+                      <button className="mb-4 w-full overflow-hidden rounded-[16px] cursor-pointer">
+                        <Image
+                          src={item.thumbnail}
+                          alt={item.title}
+                          width={600}
+                          height={300}
+                          className="w-full object-cover aspect-video"
+                        />
+                      </button>
+                    )}
+
+                    <div className="text-[16px] leading-6 font-medium text-[#2B456B] break-words cursor-pointer">
+                      {item.title}
+                    </div>
+
+                    <div className="mt-2 text-[14px] leading-6 text-[#2B456B] cursor-pointer line-clamp-3">
+                      {item.description}
+                    </div>
+
+                    <div className="mt-2 cursor-pointer flex items-center gap-1">
+                      <span
+                        className="text-[#2B456B]"
+                        style={{
+                          fontWeight: 400,
+                          fontSize: "14px",
+                          lineHeight: "20px",
+                          letterSpacing: "0%",
+                        }}
+                      >
+                        {item.author_name}
+                      </span>
+
+                      <span
+                        className="text-[#2B456B]"
+                        style={{
+                          fontWeight: 400,
+                          fontSize: "14px",
+                          lineHeight: "18px",
+                          letterSpacing: "0%",
+                        }}
+                      >
+                        {item.published_at}
+                      </span>
+                    </div>
+                    <div className="mt-0 flex items-center gap-1 text-[14px] leading-6 font-medium cursor-pointer">
+                      <span className="text-[#2B456B] whitespace-nowrap">
+                        Read more in{" "}
+                      </span>
+                      <span className="flex items-center gap-1 text-[#3E4FEA] min-w-0">
+                        <Link
+                          href={item.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="leading-6 block whitespace-nowrap overflow-hidden text-ellipsis"
+                        >
+                          {item.url}
+                        </Link>
+                        <ArrowUpRightSvg />
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </Show>
       </div>
 
-      {/* SCHNELLZUGRIFF */}
-      <div className={CARD_CLASS}>
+      {/* QUICK ACCESS */}
+      <div className="h-[669px] rounded-[20px] bg-white opacity-100 px-[24px] py-[32px] flex flex-col overflow-hidden">
         <div className="flex items-center justify-between">
-          <div style={sectionTitleStyle}>Schnellzugriff</div>
-          <ShowAllDropdown />
+          <div className="font-medium text-[24px] leading-[100%] text-[#2B456B]">
+            Quick Access
+          </div>
         </div>
 
         <div className="mt-6">
           <div className="divide-y divide-[#EAECF0]">
-            {QUICK_ACTIONS.map((item) => (
-              <div
-                key={item.id}
-                className="flex items-center justify-between h-[104px] transition cursor-pointer mt-2"
-              >
-                <div className="flex items-center gap-4">
-                  <div className="relative h-10 w-10 shrink-0 rounded-full bg-[#F5F8FA] p-2">
-                    <Image
-                      src={item.icon}
-                      alt={item.title}
-                      fill
-                      className="object-contain"
+            {QUICK_ACTIONS.map((item) => {
+              const content = (
+                <>
+                  <div className="flex items-center gap-4">
+                    <div className="relative h-10 w-10 shrink-0 rounded-full bg-[#F5F8FA] p-2">
+                      <Image
+                        src={item.icon}
+                        alt={item.title}
+                        fill
+                        className="object-contain"
+                      />
+                    </div>
+
+                    <div>
+                      <div className="text-[16px] leading-6 font-medium text-[#2B456B]">
+                        {item.title}
+                      </div>
+                      <div className="text-[14px] leading-6 text-[#2B456B]">
+                        {item.subtitle}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="flex h-[24px] w-[24px] items-center justify-center rounded-full bg-[#F5F8FA]">
+                    <RightOutlined
+                      className="text-[#667085]"
+                      style={{
+                        fontSize: "14px",
+                      }}
                     />
                   </div>
+                </>
+              );
 
-                  <div>
-                    <div className="text-[16px] leading-6 font-medium text-[#2B456B]">
-                      {item.title}
-                    </div>
-                    <div className="text-[14px] leading-6 text-[#2B456B]">
-                      {item.subtitle}
-                    </div>
-                  </div>
-                </div>
+              const className =
+                "flex items-center justify-between h-[104px] transition cursor-pointer mt-2";
 
-                <div className="flex h-[24px] w-[24px] items-center justify-center rounded-full bg-[#F5F8FA]">
-                  <RightOutlined
-                    className="text-[#667085]"
-                    style={{
-                      fontSize: "14px",
-                    }}
-                  />
+              if ("href" in item && item.href) {
+                return (
+                  <Link key={item.id} href={item.href} className={className}>
+                    {content}
+                  </Link>
+                );
+              }
+
+              return (
+                <div
+                  key={item.id}
+                  className={className}
+                  onClick={"onClick" in item ? item.onClick : undefined}
+                >
+                  {content}
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </div>

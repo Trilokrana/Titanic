@@ -13,7 +13,7 @@ import {
 import { useLocale, useTranslations } from "next-intl";
 import { Inter } from "next/font/google";
 import { Link } from "@/i18n/routing";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import styled from "styled-components";
 import {
   ArrowDownIcon,
@@ -34,7 +34,7 @@ import BlackWeekBanner from "@/components/Others/BlackWeekBanner";
 import NewYearBonus from "@/components/Others/NewYearBonus";
 import ProjectTabs from "./ProjectTabs";
 import DashboardCards from "./DashboardCards";
-import DashboardOverview from "./OrdersAndTodos";
+import OrdersAndTodos from "./OrdersAndTodos";
 import DashboardLearningNews from "./DashboardLearningNews";
 import Axios from "@/utils/axios";
 import Favicon from "@/components/Customized/Favicon";
@@ -103,6 +103,7 @@ export default function dashboard() {
   const [dealsData, setDealsData] = useState<any>(null);
   const [loading, setLoading] = useState(false);
   const [loadingExtras, setLoadingExtras] = useState(false);
+  const dealsRef = useRef<HTMLDivElement>(null);
 
   const TabsList = [
     {
@@ -232,7 +233,7 @@ export default function dashboard() {
           {/* <NewYearBonus /> */}
 
           {/* CTA */}
-          <div className="col-span-12">
+          {/* <div className="col-span-12">
             <Alert
               message={
                 <div className="">
@@ -261,10 +262,10 @@ export default function dashboard() {
               }
               closable
             />
-          </div>
+          </div> */}
 
           {/* Welcome */}
-          <div className="col-span-12 grid grid-cols-2 gap-8 py-8 mt-16">
+          <div className="col-span-12 grid grid-cols-2 gap-8 py-8">
             <div className="font-medium text-[48px] leading-[120%] text-[#2B456B]">
               Welcome {customer?.FNAME}! Enjoy buying backlinks, more
               efficiently than ever.
@@ -394,15 +395,17 @@ export default function dashboard() {
                     <div className="font-medium text-[24px] leading-[100%]">
                       Backlinks
                     </div>
-                    <Button
-                      type="primary"
-                      shape="circle"
-                      size="small"
-                      $color="#F5F8FA"
-                      icon={
-                        <ArrowRightIcon className="w-5 stroke-[#2B456B]!" />
-                      }
-                    />
+                    <Link href={"/backlinks"}>
+                      <Button
+                        type="primary"
+                        shape="circle"
+                        size="small"
+                        $color="#F5F8FA"
+                        icon={
+                          <ArrowRightIcon className="w-5 stroke-[#2B456B]!" />
+                        }
+                      />
+                    </Link>
                   </div>
                   <div className="mt-6 space-y-3">
                     <div className="py-[5px] px-3 flex gap-[3px] bg-[#F5F8FA] rounded-[30px] max-w-min max-h-[34px]">
@@ -458,6 +461,12 @@ export default function dashboard() {
                       icon={
                         <ChevronDownIcon className="w-5 stroke-[#2B456B]!" />
                       }
+                      onClick={() => {
+                        dealsRef.current?.scrollIntoView({
+                          behavior: "smooth",
+                          block: "start",
+                        });
+                      }}
                     />
                   </div>
                   <div className="mt-6 space-y-3">
@@ -485,7 +494,7 @@ export default function dashboard() {
           </div>
 
           <div className="col-span-12 mt-8">
-            <DashboardOverview />
+            <OrdersAndTodos />
           </div>
 
           <div className="col-span-12 mt-8">
@@ -493,7 +502,10 @@ export default function dashboard() {
           </div>
         </div>
 
-        <div className="col-span-12 bg-white rounded-[8px] relative mt-[48px]">
+        <div
+          className="col-span-12 bg-white rounded-[8px] relative mt-[48px]"
+          ref={dealsRef}
+        >
           <div className="py-5 px-6 text-16 font-semibold text-content">
             <StyledSegmented
               options={TabsList.map((i) => ({
