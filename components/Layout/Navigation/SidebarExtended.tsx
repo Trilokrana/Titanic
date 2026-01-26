@@ -9,6 +9,8 @@ import { Link } from "@/i18n/routing";
 import { useState, useMemo } from "react";
 import { useDetectClickOutside } from "react-detect-click-outside";
 import { useTheme } from "@/components/theme-provider";
+import { hasRolePermission } from "@/utils/functions";
+import Show from "@/components/Others/Show";
 
 const SidebarExtended = ({ collapsed }: { collapsed: boolean }) => {
   const t = useTranslations("Sidebar");
@@ -32,7 +34,7 @@ const SidebarExtended = ({ collapsed }: { collapsed: boolean }) => {
   const {
     extendedSidebar,
     setExtendedSidebar,
-
+    customer,
     setAppFeedbackModelOpen,
     setDomainRequestModelOpen,
     setBecomePublisherModelOpen,
@@ -105,30 +107,34 @@ const SidebarExtended = ({ collapsed }: { collapsed: boolean }) => {
                   {t("Billing")}
                 </div>
               </Link>
-              <Link href={"/balance"}>
-                <div
-                  className={cn("whitespace-nowrap text-[#515D6A]", {
-                    "font-bold": isActive("/balance"),
-                  })}
-                >
-                  {t("Balance")}
-                </div>
-              </Link>
+              <Show IF={hasRolePermission(customer, "ADMIN")}>
+                <Link href={"/balance"}>
+                  <div
+                    className={cn("whitespace-nowrap text-[#515D6A]", {
+                      "font-bold": isActive("/balance"),
+                    })}
+                  >
+                    {t("Balance")}
+                  </div>
+                </Link>
+              </Show>
               <div
                 className="cursor-pointer whitespace-nowrap"
                 onClick={toggleLanguageModal}
               >
                 {t("Language")}
               </div>
-              <Link href={"/notifications"}>
-                <div
-                  className={cn("whitespace-nowrap text-[#515D6A]", {
-                    "font-bold": isActive("/notifications"),
-                  })}
-                >
-                  {t("Notifications")}
-                </div>
-              </Link>
+              <Show IF={hasRolePermission(customer, "ADMIN")}>
+                <Link href={"/notifications"}>
+                  <div
+                    className={cn("whitespace-nowrap text-[#515D6A]", {
+                      "font-bold": isActive("/notifications"),
+                    })}
+                  >
+                    {t("Notifications")}
+                  </div>
+                </Link>
+              </Show>
             </div>
           </div>
         )}

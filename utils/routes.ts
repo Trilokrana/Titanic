@@ -30,6 +30,7 @@ export const routes = {
     "/notifications",
     "/community-mentions",
     "/brand-mentions",
+    "/team",
   ],
   admin: [
     "/admin/dashboard",
@@ -71,6 +72,8 @@ export const routes = {
   ],
   verify: [
     "/choose-password",
+    "/choose-member-password",
+    "/accept-invite",
     "/choose-budget",
     "/choose-industry",
     "/personal-information",

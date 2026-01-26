@@ -8,6 +8,8 @@ import { useLocale, useTranslations } from "next-intl";
 import { Inter } from "next/font/google";
 import { usePathname } from "@/i18n/routing";
 import { useSearchParams } from "next/navigation";
+import { useShared } from "@/context/SharedContext";
+import { hasRolePermission } from "@/utils/functions";
 
 import { useEffect, useRef, useState } from "react";
 import styled from "styled-components";
@@ -53,8 +55,10 @@ const StyledSegmented = styled(Segmented)`
 `;
 
 export default function Backlinks() {
+  const router = useRouter();
   const searchParams = useSearchParams();
   const t = useTranslations("Orders");
+  const { customer } = useShared();
 
   const tableRef = useRef(null);
 
@@ -66,20 +70,41 @@ export default function Backlinks() {
       value: "ORDERS",
       label: "Orders",
     },
-    {
-      value: "CONTENT_SUBSCRIPTIONS",
-      label: "Content Subscriptions",
-    },
+    ...(hasRolePermission(customer, "ADMIN")
+      ? [
+          {
+            value: "CONTENT_SUBSCRIPTIONS",
+            label: "Content Subscriptions",
+          },
+        ]
+      : []),
   ];
 
   useEffect(() => {
     if (
-      searchParams.get("is_premium_content") == "true" ||
-      window.location.hash?.includes("#CONTENT_SUBSCRIPTIONS")
+      hasRolePermission(customer, "ADMIN") &&
+      (searchParams.get("is_premium_content") == "true" ||
+        window.location.hash?.includes("#CONTENT_SUBSCRIPTIONS"))
     ) {
       setTab("CONTENT_SUBSCRIPTIONS");
+    } else if (!hasRolePermission(customer, "ADMIN")) {
+      // Redirect non-admin users trying to access Content Subscriptions
+      if (
+        searchParams.get("is_premium_content") == "true" ||
+        window.location.hash?.includes("#CONTENT_SUBSCRIPTIONS") ||
+        tab === "CONTENT_SUBSCRIPTIONS"
+      ) {
+        setTab("ORDERS");
+        // Remove hash and query param
+        if (window.location.hash?.includes("#CONTENT_SUBSCRIPTIONS")) {
+          window.history.replaceState(null, "", window.location.pathname);
+        }
+        if (searchParams.get("is_premium_content") == "true") {
+          router.replace("/orders");
+        }
+      }
     }
-  }, [searchParams]);
+  }, [searchParams, customer, tab, router]);
 
   return (
     <div className={"w-full text-[#475467] " + inter.className}>
@@ -159,13 +184,17 @@ export default function Backlinks() {
               {
                 key: "ORDERS",
                 label: t("Orders"),
-                children: <OrdersView />
+                children: <OrdersView />,
               },
-              {
-                key: "CONTENT_SUBSCRIPTIONS",
-                label: t("Content Subscriptions"),
-                children: <ContentSubsView />
-              }
+              ...(hasRolePermission(customer, "ADMIN")
+                ? [
+                    {
+                      key: "CONTENT_SUBSCRIPTIONS",
+                      label: t("Content Subscriptions"),
+                      children: <ContentSubsView />,
+                    },
+                  ]
+                : []),
             ]}
           />
         </div>

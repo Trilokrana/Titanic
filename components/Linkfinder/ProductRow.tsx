@@ -26,6 +26,7 @@ import {
   addToProjectFav,
   formatNumber,
   isProjectFavorite,
+  hasRolePermission,
 } from "@/utils/functions";
 import Button from "../Customized/Button";
 import Spinner from "@/components/Customized/Spinner";
@@ -162,6 +163,7 @@ const Actions = ({
   onRemove: () => void;
   onFav: (callback: () => void) => void;
 }) => {
+  const { customer } = useShared();
   const [adding, setAdding] = useState(false);
   const [removing, setRemoving] = useState(false);
   const [favAdding, seFavAdding] = useState(false);
@@ -183,69 +185,75 @@ const Actions = ({
       className="flex items-center gap-[8px]"
       onClick={(e) => e.preventDefault()}
     >
-      <Button
-        type="text"
-        className="h-[32px] !w-[32px] dark:hover:bg-[#1E2844] hover:bg-opacity-80"
-        onClick={(e) => {
-          e.stopPropagation();
-          e.preventDefault();
-          seFavAdding(true);
-          onFav(() => seFavAdding(false));
-        }}
-        icon={
-          favAdding ? (
-            <Spinner size={18} />
-          ) : isFav ? (
-            <HeartIcon className="fade-in h-[18px] w-[18px] stroke-[#ED52CB]!" />
+      {hasRolePermission(customer, "MANAGER") && (
+        <Button
+          type="text"
+          className="h-[32px] !w-[32px] dark:hover:bg-[#1E2844] hover:bg-opacity-80"
+          onClick={(e) => {
+            e.stopPropagation();
+            e.preventDefault();
+            seFavAdding(true);
+            onFav(() => seFavAdding(false));
+          }}
+          icon={
+            favAdding ? (
+              <Spinner size={18} />
+            ) : isFav ? (
+              <HeartIcon className="fade-in h-[18px] w-[18px] stroke-[#ED52CB]!" />
+            ) : (
+              <HeartIcon className="h-[18px] w-[18px] stroke-[#94969C]!" />
+            )
+          }
+        />
+      )}
+      {hasRolePermission(customer, "ADMIN") && (
+        <>
+          {adding || removing ? (
+            <div className="w-[32px] flex items-center justify-center">
+              <Spinner size={18} />
+            </div>
+          ) : isInCart ? (
+            <Button
+              type="text"
+              className="fade-in !border-0 !shadow-none h-[32px] !w-[32px]"
+              icon={
+                <XCircledIcon className="fade-in h-[18px] w-[18px] stroke-[#c34b4b]!" />
+              }
+              onClick={(e) => {
+                e.stopPropagation();
+                e.preventDefault();
+                setRemoving(true);
+                onRemove();
+
+                setTimeout(() => {
+                  if (adding) {
+                    setAdding(false);
+                  }
+                }, 5000);
+              }}
+            />
           ) : (
-            <HeartIcon className="h-[18px] w-[18px] stroke-[#94969C]!" />
-          )
-        }
-      />
-      {adding || removing ? (
-        <div className="w-[32px] flex items-center justify-center">
-          <Spinner size={18} />
-        </div>
-      ) : isInCart ? (
-        <Button
-          type="text"
-          className="fade-in !border-0 !shadow-none h-[32px] !w-[32px]"
-          icon={
-            <XCircledIcon className="fade-in h-[18px] w-[18px] stroke-[#c34b4b]!" />
-          }
-          onClick={(e) => {
-            e.stopPropagation();
-            e.preventDefault();
-            setRemoving(true);
-            onRemove();
-
-            setTimeout(() => {
-              if (adding) {
-                setAdding(false);
+            <Button
+              type="text"
+              className="h-[32px] w-[32px]! bg-[#3D50EA]! dark:bg-[#E1FF01]! hover:bg-[#3D50EA]! dark:hover:bg-[#E1FF01]! hover:bg-opacity-60!"
+              icon={
+                <CartIcon className="fade-in h-[16px] w-[16px] stroke-white dark:stroke-[#1E2844] -ml-[1px]" />
               }
-            }, 5000);
-          }}
-        />
-      ) : (
-        <Button
-          type="text"
-          className="h-[32px] w-[32px]! bg-[#3D50EA]! dark:bg-[#E1FF01]! hover:bg-[#3D50EA]! dark:hover:bg-[#E1FF01]! hover:bg-opacity-60!"
-          icon={
-            <CartIcon className="fade-in h-[16px] w-[16px] stroke-white dark:stroke-[#1E2844] -ml-[1px]" />
-          }
-          onClick={(e) => {
-            e.stopPropagation();
-            e.preventDefault();
-            onAdd();
-            setAdding(true);
+              onClick={(e) => {
+                e.stopPropagation();
+                e.preventDefault();
+                onAdd();
+                setAdding(true);
 
-            setTimeout(() => {
-              if (adding) {
-                setAdding(false);
-              }
-            }, 5000);
-          }}
-        />
+                setTimeout(() => {
+                  if (adding) {
+                    setAdding(false);
+                  }
+                }, 5000);
+              }}
+            />
+          )}
+        </>
       )}
     </div>
   );
@@ -262,10 +270,10 @@ const ProductRow = ({
 }) => {
   const t = useTranslations("global");
   const lang = useLocale();
-  const { cart, updateCart } = useShared();
-  const { customer, setCustomer } = useShared();
+  const { cart, updateCart, customer, setCustomer } = useShared();
   const { darkMode } = useTheme();
   const [expanded, setExpanded] = useState(false);
+  const showActionsColumn = hasRolePermission(customer, "MANAGER");
 
   return (
     <>
@@ -421,42 +429,44 @@ const ProductRow = ({
           </td>
         </Show>
 
-        <td className={clsx("py-[25px] pl-[24px] pr-[16px]")}>
-          <Actions
-            onFav={(callbck) => {
-              addToProjectFav(data.PROJECT, p.DOMAIN, customer, (res) => {
-                if (Array.isArray(res.data?.data?.[0]?.PROJECT_FAVORITES)) {
-                  setCustomer({
-                    ...customer,
-                    PROJECT_FAVORITES: res.data?.data?.[0]?.PROJECT_FAVORITES,
-                  });
-                }
-                callbck();
-              });
-            }}
-            isFav={isProjectFavorite(data.PROJECT, p.DOMAIN, customer)}
-            isInCart={
-              cart.ITEMS?.filter((i) => i.PRODUCT === p.DOMAIN)?.length > 0
-            }
-            onAdd={() => {
-              updateCart("ADD", [
-                {
-                  PRODUCT: p.DOMAIN,
-                  //   LINKFINDER_ID: data.ID,
-                  LINKFINDER_SEARCH_ID: data.ID,
-                  EXPLICIT_CONTENT: showExplicitOnly,
-                },
-              ]);
-            }}
-            onRemove={() => {
-              updateCart("REMOVE", [{ PRODUCT: p.DOMAIN }]);
-            }}
-          />
-        </td>
+        <Show IF={showActionsColumn}>
+          <td className={clsx("py-[25px] pl-[24px] pr-[16px]")}>
+            <Actions
+              onFav={(callbck) => {
+                addToProjectFav(data.PROJECT, p.DOMAIN, customer, (res) => {
+                  if (Array.isArray(res.data?.data?.[0]?.PROJECT_FAVORITES)) {
+                    setCustomer({
+                      ...customer,
+                      PROJECT_FAVORITES: res.data?.data?.[0]?.PROJECT_FAVORITES,
+                    });
+                  }
+                  callbck();
+                });
+              }}
+              isFav={isProjectFavorite(data.PROJECT, p.DOMAIN, customer)}
+              isInCart={
+                cart.ITEMS?.filter((i) => i.PRODUCT === p.DOMAIN)?.length > 0
+              }
+              onAdd={() => {
+                updateCart("ADD", [
+                  {
+                    PRODUCT: p.DOMAIN,
+                    //   LINKFINDER_ID: data.ID,
+                    LINKFINDER_SEARCH_ID: data.ID,
+                    EXPLICIT_CONTENT: showExplicitOnly,
+                  },
+                ]);
+              }}
+              onRemove={() => {
+                updateCart("REMOVE", [{ PRODUCT: p.DOMAIN }]);
+              }}
+            />
+          </td>
+        </Show>
       </tr>
       <tr className={clsx({ hidden: !expanded })}>
         <td
-          colSpan={showExplicitOnly ? 10 : 9}
+          colSpan={showExplicitOnly ? (showActionsColumn ? 10 : 9) : (showActionsColumn ? 9 : 8)}
           className="border-b border-[#E5E7EB] dark:border-[#FFFFFF1A] px-[32px] pb-[24px]"
         >
           <LinkfinderTableExpandedRow

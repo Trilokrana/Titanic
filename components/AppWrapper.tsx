@@ -1,11 +1,12 @@
 "use client";
 
-import { LoginComponent } from "@/components/Auth/SignIn/DevLogin";
 import LoadingScreen from "@/components/Customized/LoadingScreen";
 import AutoLayout from "@/components/Layout/MainLayouts/AutoLayout";
 import { SharedContext } from "@/context/SharedContext";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { nonWorkDomainsRegex } from "@/data/non-work-mails";
+import { getFirstAccessiblePage } from "@/hooks/admin-sidebar";
+import { usePathname, useRouter } from "@/i18n/routing";
 import { ICart, ICartUpdateItem } from "@/types/cart";
 import { ICustomer, IUserSession } from "@/types/customer";
 import { IInternalUser } from "@/types/internal-accounts";
@@ -15,29 +16,35 @@ import {
   containsAny,
   extractData,
   extractHash,
+  hasRolePermission,
   isTimestampExpired,
-  toQueryString,
 } from "@/utils/functions";
 import { routes } from "@/utils/routes";
 import supabase from "@/utils/supabase";
 import { User } from "@supabase/supabase-js";
-import { App, ConfigProvider, theme } from "antd";
-import { usePathname } from "@/i18n/routing";
-import { useSearchParams } from "next/navigation";
-import { useEffect, useState } from "react";
-import { getFirstAccessiblePage } from "@/hooks/admin-sidebar";
-import config from "@/utils/config";
-import NextTopLoader from "nextjs-toploader";
-import { useRouter } from "@/i18n/routing";
-import { useTheme } from "./theme-provider";
 import { Analytics } from "@vercel/analytics/next";
+import { App, ConfigProvider, theme } from "antd";
+import { useLocale } from "next-intl";
+import { useSearchParams } from "next/navigation";
+import NextTopLoader from "nextjs-toploader";
+import { useEffect, useMemo, useState } from "react";
+import { useTheme } from "./theme-provider";
 
 function AppWrapper({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const pathname = usePathname();
+  const lang = useLocale();
   const searchParams = useSearchParams();
   const { message } = App.useApp();
   const {} = useTheme();
+
+  // Normalize pathname by removing locale prefix
+  const normalizedPathname = useMemo(() => {
+    if (!pathname) return "";
+    return pathname.startsWith(`/${lang}`)
+      ? pathname.slice(lang.length + 1)
+      : pathname;
+  }, [pathname, lang]);
 
   const [user, setUser] = useState<IUserSession | null>(null);
   const [customer, setCustomer] = useState<ICustomer>({} as ICustomer);
@@ -93,6 +100,11 @@ function AppWrapper({ children }: { children: React.ReactNode }) {
         customerRegistered,
       } = extractData(_customer, _internalUser, session.data?.session?.user);
 
+      // Check if user is a team member (defined early for use in multiple places)
+      const isTeamMember =
+        session.data?.session?.user?.user_metadata?.isTeamMember === true &&
+        session.data?.session?.user?.user_metadata?.teamId !== null;
+
       if (isInternalAccountClientMode) {
         isInternalAccount = false;
       }
@@ -113,8 +125,15 @@ function AppWrapper({ children }: { children: React.ReactNode }) {
             "/register?errorType=non_work_email#error_description=Please+use+a+work+email!"
           );
         }
-        if (pathname !== "/choose-password") {
-          return router.push("/choose-password");
+        // Check if team member, redirect to team member password page
+        if (isTeamMember) {
+          if (normalizedPathname !== "/choose-member-password") {
+            return router.push("/choose-member-password");
+          }
+        } else {
+          if (normalizedPathname !== "/choose-password") {
+            return router.push("/choose-password");
+          }
         }
       }
 
@@ -147,15 +166,22 @@ function AppWrapper({ children }: { children: React.ReactNode }) {
           if (route.includes("[")) {
             const routePattern = route.replace(/\[.*?\]/g, "[^/]+");
             const regex = new RegExp(`^${routePattern.replace(/\//g, "\\/")}$`);
-            return regex.test(pathname);
+            return regex.test(normalizedPathname);
           }
-          return pathname === route || pathname.startsWith(route + "/");
+          return (
+            normalizedPathname === route ||
+            normalizedPathname.startsWith(route + "/")
+          );
         });
 
       if (needsAuth) {
         redirectUrl = "/sign-in" + redirectFrom;
         if (
-          containsAny(pathname, ["/reset-password", "/choose-password"]) &&
+          containsAny(pathname, [
+            "/reset-password",
+            "/choose-password",
+            "/choose-member-password",
+          ]) &&
           hasAccessTokenHash
         ) {
           redirectUrl = null;
@@ -170,11 +196,14 @@ function AppWrapper({ children }: { children: React.ReactNode }) {
           if (route.includes("[")) {
             const routePattern = route.replace(/\[.*?\]/g, "[^/]+");
             const regex = new RegExp(`^${routePattern.replace(/\//g, "\\/")}$`);
-            return regex.test(pathname);
+            return regex.test(normalizedPathname);
           }
-          return pathname === route || pathname.startsWith(route + "/");
+          return (
+            normalizedPathname === route ||
+            normalizedPathname.startsWith(route + "/")
+          );
         }) &&
-        !containsAny(pathname, ["/two-factor-auth"])
+        !containsAny(normalizedPathname, ["/two-factor-auth"])
       ) {
         try {
           if (
@@ -210,7 +239,11 @@ function AppWrapper({ children }: { children: React.ReactNode }) {
         // clear token fragments
         if (
           pathname.includes("#access_token") &&
-          containsAny(pathname, ["/reset-password", "/choose-password"])
+          containsAny(normalizedPathname, [
+            "/reset-password",
+            "/choose-password",
+            "/choose-member-password",
+          ])
         ) {
           router.replace(pathname.split("#")[0]);
         }
@@ -222,7 +255,92 @@ function AppWrapper({ children }: { children: React.ReactNode }) {
         }
 
         // onboarding steps
-        if (
+        // Optimized flow for team members - handle everything in one place
+        if (isTeamMember) {
+          // Check if team member has completed onboarding (password set and customer exists)
+          const teamMemberCompleted =
+            passwordAdded &&
+            _customer?.STATUS &&
+            _customer.STATUS !== "SIGNED_UP";
+
+          if (!teamMemberCompleted) {
+            // Team member hasn't completed onboarding
+            if (
+              normalizedPathname === "/choose-member-password" ||
+              normalizedPathname === "/accept-invite"
+            ) {
+              // Allow them to stay on onboarding pages
+              redirectUrl = null;
+            } else if (!passwordAdded) {
+              // Password not set, redirect to choose-member-password
+              redirectUrl = "/choose-member-password";
+            } else {
+              // Password is set but not completed, redirect to accept-invite
+              redirectUrl = "/accept-invite";
+            }
+          } else {
+            // Team member has completed onboarding
+            if (
+              normalizedPathname === "/choose-member-password" ||
+              normalizedPathname === "/accept-invite"
+            ) {
+              // If on onboarding pages but completed, redirect to dashboard
+              redirectUrl = "/dashboard";
+            } else if (normalizedPathname === "/sign-out") {
+              // Allow sign out
+              redirectUrl = null;
+            } else if (
+              normalizedPathname.startsWith("/admin") ||
+              normalizedPathname.startsWith("/account-activation")
+            ) {
+              // Block admin or activation paths
+              redirectUrl = "/dashboard";
+            } else if (
+              !hasRolePermission(_customer, "ADMIN") &&
+              routes.dashboard.includes(normalizedPathname)
+            ) {
+              // Check restricted pages for non-admin team members
+              const restrictedPages = [
+                "/balance",
+                "/notifications",
+                "/cart",
+                "/settings",
+                "/team",
+                "/backlinks",
+                "/link-packages",
+                "/forumlinks",
+                "/managed-linkbuilding",
+                "/advertorial",
+                "/press-release",
+                "/premium-content",
+                "/disavow",
+              ];
+
+              if (
+                restrictedPages.some(
+                  (page) =>
+                    normalizedPathname === page ||
+                    normalizedPathname.startsWith(page + "/")
+                )
+              ) {
+                redirectUrl = "/dashboard";
+              } else {
+                // Allow access to other pages
+                redirectUrl = null;
+              }
+            } else if (
+              routes.auth.includes(normalizedPathname) &&
+              passwordAdded &&
+              _customer?.STATUS &&
+              _customer.STATUS !== "SIGNED_UP"
+            ) {
+              redirectUrl = "/dashboard";
+            } else {
+              // Admin team members can access all pages
+              redirectUrl = null;
+            }
+          }
+        } else if (
           !isInternalAccount &&
           (!passwordAdded ||
             !personalInformationAdded ||
@@ -274,17 +392,19 @@ function AppWrapper({ children }: { children: React.ReactNode }) {
             _customer?.STATUS !== "SIGNED_UP" &&
             typeof window !== "undefined" &&
             window?.innerWidth >= 500 &&
-            pathname.startsWith("/desktop-only")
+            normalizedPathname.startsWith("/desktop-only")
           ) {
             redirectUrl = "/dashboard";
           }
 
           // redirect internal user from auth pages
+          // Skip this check for team members on their specific pages
           else if (
-            routes.auth.includes(pathname) ||
+            routes.auth.includes(normalizedPathname) ||
             (passwordAdded &&
               personalInformationAdded &&
-              routes.verify.includes(pathname))
+              routes.verify.includes(normalizedPathname) &&
+              !isTeamMember) // Don't redirect team members from their verify pages
           ) {
             if (isInternalAccount) {
               const page = getFirstAccessiblePage(
@@ -315,13 +435,15 @@ function AppWrapper({ children }: { children: React.ReactNode }) {
           // client blocked from admin or activation paths
           else if (
             !isInternalAccount &&
-            (pathname.startsWith("/admin") ||
-              pathname.startsWith("/account-activation"))
+            (normalizedPathname.startsWith("/admin") ||
+              normalizedPathname.startsWith("/account-activation"))
           ) {
             redirectUrl = "/dashboard";
           }
         }
       }
+
+      // Note: Restricted pages check for team members is now handled in the team member flow above
 
       // // --- Load cart if applicable ---
       // if (["REGISTERED", "CUSTOMER"].includes(_customer?.STATUS)) {
@@ -329,13 +451,13 @@ function AppWrapper({ children }: { children: React.ReactNode }) {
       //   // console.log("fetchCart called");
       // }
 
-      if (pathname === "/sign-out") {
+      if (normalizedPathname === "/sign-out") {
         // no redirect
         redirectUrl = null;
       }
 
       // --- Apply redirect or finish loading ---
-      if (pathname !== redirectUrl && redirectUrl) {
+      if (normalizedPathname !== redirectUrl && redirectUrl) {
         router.push(redirectUrl);
       } else {
         setTimeout(() => setLoading(false), 500);
@@ -385,12 +507,25 @@ function AppWrapper({ children }: { children: React.ReactNode }) {
 
   const fetchCustomer = async (_user: User) => {
     try {
+      // For team members who haven't set password yet, the API might fail
+      // This is expected, so we return null gracefully
       let res = await Axios.get("/api/auth/get");
 
       if (res.data?.success && res.data?.data?.ID) {
         return res.data.data;
       }
-    } catch (error) {
+    } catch (error: any) {
+      // If it's a 401 and user is a team member, this might be expected
+      // Don't throw, just return null
+      if (error.response?.status === 401) {
+        const isTeamMember =
+          _user?.user_metadata?.isTeamMember === true &&
+          _user?.user_metadata?.teamId;
+        if (isTeamMember) {
+          // Team member without password - this is expected
+          return null;
+        }
+      }
       return null;
     }
   };
@@ -409,8 +544,12 @@ function AppWrapper({ children }: { children: React.ReactNode }) {
   };
 
   const refreshCart = async () => {
+    // Only fetch cart for admins (team members with MANAGER/VIEWER roles don't need cart)
+    if (!hasRolePermission(customer, "ADMIN")) {
+      return;
+    }
+
     let res = await Axios.get("/api/v2/cart/get");
-    // console.log({ res });
     if (res.data?.data?.ID) {
       setCart(res.data.data);
     }
@@ -517,9 +656,6 @@ function AppWrapper({ children }: { children: React.ReactNode }) {
       const { data } = await Axios.post("/api/super-admin/switch-user-mode", {
         MODE: mode,
       });
-      console.log({ mode });
-      console.log({ internalUser });
-      console.log({ data });
       message.success(`Switched to ${mode} mode`);
 
       const updatedUser = { ...internalUser, ACTIVE_MODE: mode };
@@ -543,7 +679,10 @@ function AppWrapper({ children }: { children: React.ReactNode }) {
   const checkParams = (callback: () => void) => {
     let runCallback = true;
 
-    if (pathname.includes("#error=unauthorized_client")) {
+    if (
+      normalizedPathname.includes("#error=unauthorized_client") ||
+      pathname.includes("#error=unauthorized_client")
+    ) {
       let params = extractHash(pathname);
 
       message.error(params.error_description);
@@ -558,7 +697,8 @@ function AppWrapper({ children }: { children: React.ReactNode }) {
     }
 
     if (
-      pathname?.includes("#access_token") &&
+      (normalizedPathname?.includes("#access_token") ||
+        pathname?.includes("#access_token")) &&
       pathname.includes("&expires_at")
     ) {
       let params = extractHash(pathname);
