@@ -315,19 +315,19 @@ const StatusTag = ({ commonStatus }: { commonStatus: string | undefined }) => {
   switch (commonStatus) {
     case "PLACED":
       bgColor = "bg-[#FFFAEB]";
-      textColor = "text-[#B54708]";
+      textColor = "text-[#ED7300]";
       text = "Action Required";
       icon = <WarningIcon />;
       break;
     case "CUSTOMIZED":
-      bgColor = "bg-[#F0F9FF]";
-      textColor = "text-[#026AA2]";
+      bgColor = "bg-[#D7F2FF]";
+      textColor = "text-[#198CFF]";
       text = "In Progress";
       icon = <InProgressIcon />;
       break;
     case "PROCEEDING":
-      bgColor = "bg-[#F0F9FF]";
-      textColor = "text-[#026AA2]";
+      bgColor = "bg-[#D7F2FF]";
+      textColor = "text-[#198CFF]";
       text = "In Progress";
       icon = <InProgressIcon />;
       break;
