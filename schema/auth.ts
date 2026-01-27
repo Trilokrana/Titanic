@@ -84,7 +84,14 @@ export const EditCustomerModalSchema = Yup.object({
 });
 
 export const ChangePhoneSchema = Yup.object({
-  phone: Yup.string().required("This field is mandatory"),
+  phone: Yup.string()
+    .required("This field is mandatory")
+    .matches(/^[0-9\s-]+$/, "Only digits are allowed")
+    .test("valid-length", "Enter a valid phone number", (value) => {
+      if (!value) return false;
+      const digitsOnly = value.replace(/\D/g, "");
+      return digitsOnly.length >= 6 && digitsOnly.length <= 15;
+    }),
   dial_code: Yup.string().required("This field is mandatory"),
   password: Yup.string().required("This field is mandatory"),
 });

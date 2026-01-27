@@ -127,7 +127,7 @@ export default function Settings() {
       return message.error(error.message);
     }
 
-    // setCustomer({ ...customer, PHONE: formattedPhone });
+    setCustomer({ ...customer, PHONE: formattedPhone || "" });
     message.success(t("PHONE_CHANGED"));
     resetForm();
   };
@@ -583,25 +583,13 @@ export default function Settings() {
                               {t("Current phone number")}
                             </div>
 
-                            <Space.Compact style={{ width: "500px" }}>
-                              <Select
-                                disabled
-                                value={values.dial_code}
-                                className="w-[90px] !h-[45px] opacity-70 cursor-not-allowed"
-                              >
-                                <Option value={values.dial_code}>
-                                  {values.dial_code}
-                                </Option>
-                              </Select>
-
-                              <Field
-                                disabled
-                                name="current_phone_display"
-                                value={customer?.PHONE || t("Not set")}
-                                placeholder={t("Not set")}
-                                className="h-[45px] text-14 w-full border border-outline-2 rounded-r-lg pl-3 bg-secondary text-gray-600 cursor-not-allowed !rounded-l-none"
-                              />
-                            </Space.Compact>
+                            <Field
+                              disabled
+                              name="current_phone_display"
+                              value={customer?.PHONE || t("Not set")}
+                              placeholder={t("Not set")}
+                              className="w-[500px] h-[45px] cursor-not-allowed text-14 pl-5 border bg-secondary border-outline-2 rounded-lg"
+                            />
                           </div>
 
                           <div className="my-5 flex items-center">
@@ -634,7 +622,7 @@ export default function Settings() {
                                 id="phone"
                                 name="phone"
                                 placeholder={t("New phone number")}
-                                className="h-[45px] text-14 w-full border border-outline-2 rounded-r-lg pl-3 focus:outline-none focus:border-blue-500 !rounded-l-none"
+                                className="h-[45px] text-14 w-full border border-outline-2 rounded-r-lg pl-3 focus:outline-none !rounded-l-none"
                               />
                             </Space.Compact>
 
