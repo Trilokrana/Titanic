@@ -21,7 +21,7 @@ const StyledCheckbox = styled(Checkbox)`
 `;
 
 let Columns = [
-  { name: "", key: "Select", colClass: "px-6 w-[80px]" },
+  { name: "", key: "Select", colClass: "px-6 w-[80px] text-center" },
   {
     name: "Date",
     key: "Date",
@@ -190,16 +190,17 @@ export default function InvoicesTable({
             {Columns.map((col) => (
               <th key={col.key} className={`py-3 ${col.colClass}`}>
                 {col.key === "Select" ? (
-                  <StyledCheckbox
-                    className="-ml-[16px]"
-                    onChange={(e: any) => {
-                      setSelectedInvoices(
-                        e.target.checked
-                          ? invoices.map((item) => item.SESSION_ID)
-                          : []
-                      );
-                    }}
-                  />
+                  <div className="flex items-center justify-center">
+                    <StyledCheckbox
+                      onChange={(e: any) => {
+                        setSelectedInvoices(
+                          e.target.checked
+                            ? invoices.map((item) => item.SESSION_ID)
+                            : []
+                        );
+                      }}
+                    />
+                  </div>
                 ) : (
                   <>{t(col.name)}</>
                 )}
@@ -216,13 +217,15 @@ export default function InvoicesTable({
                   "border-b": expandedIndex !== index && index < pageSize - 1,
                 })}
               >
-                <td className="py-3 px-6">
-                  <StyledCheckbox
-                    checked={selectedInvoices?.includes(item.SESSION_ID)}
-                    onChange={() => handleCheckboxChange(item.SESSION_ID)}
-                    onClick={(e) => e.stopPropagation()}
-                    disabled={!item.SESSION_ID}
-                  />
+                <td className="py-3 px-6 text-center align-middle">
+                  <div className="flex items-center justify-center">
+                    <StyledCheckbox
+                      checked={selectedInvoices?.includes(item.SESSION_ID)}
+                      onChange={() => handleCheckboxChange(item.SESSION_ID)}
+                      onClick={(e) => e.stopPropagation()}
+                      disabled={!item.SESSION_ID}
+                    />
+                  </div>
                 </td>
                 <td className="py-3 px-6 text-left">
                   {moment(item.CREATED_AT).format("DD.MM.YYYY")}

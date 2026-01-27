@@ -21,14 +21,13 @@ export const HeadCell = styled.th`
   font-weight: 500 !important;
   letter-spacing: 1.12px;
   color: #344054 !important;
-  padding-top: 12px !important;
-  padding-bottom: 12px !important;
   border-radius: 0px !important;
   border-top: 0px !important;
   border-bottom: 0px !important;
   text-transform: uppercase;
   white-space: nowrap;
-  padding: 0 24px !important;
+  padding: 12px 24px !important;
+  line-height: 1.2;
   &.head-compact {
     height: 36px;
     padding: 0 24px 2px !important;

@@ -520,6 +520,13 @@
     "complete_registration": "Registrierung abschließen!"
   },
   "Dashboard": {
+    "The link target was not accepted by the publisher": "Das Linkziel wurde vom Publisher nicht akzeptiert.",
+    "The anchor text was not accepted by the publisher": "Der Ankertext wurde vom Publisher nicht akzeptiert.",
+    "The topic contradicts the publisher's guidelines": "Das Thema widerspricht den Rahmenbedingungen des Publishers.",
+    "The publisher is absent": "Der Publisher ist abwesend.",
+    "The publisher is not currently accepting guest posts": "Der Publisher bietet derzeit keine Gastbeiträge an.",
+    "The publisher only offers no-follow links": "Der Publisher bietet nur No-Follow-Links an.",
+    "The publisher only publishes advertorials": "Der Publisher veröffentlicht nur Advertorials.",
     "Coming Soon": "Demnächst",
     "ComingSoonMessage": "Dashboard-Funktionen werden für Ihre Rolle vorbereitet. Bleiben Sie dran!",
     "Marketing": "Marketing",
@@ -3002,6 +3009,7 @@
     "YES_50_EXTRA": "Ja (+50€)"
   },
   "global": {
+    "of": "of",
     "Thank you for your feedback, We will proceed with your order": "Herzlichen Dank für dein Feedback. Wir werden mit deiner Bestellung fortfahren.",
     "Country": "Land",
     "Rating": "Bewertung",
