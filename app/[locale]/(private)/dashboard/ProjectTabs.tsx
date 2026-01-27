@@ -506,8 +506,8 @@ const CreateProjectTabContent = ({
 }) => {
   const [inputProject, setInputProject] = useState<string>("");
   return (
-    <div className="p-0 border border-t-0 border-[#E9EAEB] rounded-b-lg -mt-4 min-h-[534.15px]">
-      <div className="px-4 pt-4">
+    <div className="p-0 border border-t-0 border-[#E9EAEB] flex rounded-b-lg -mt-4 min-h-[534.15px]">
+      <div className="px-4 pt-4 flex-1 overflow-hidden">
         <div className="text-[16px] font-medium pb-1.5">
           <div className="relative">
             <span>SEO Insights & AI citations</span>
@@ -516,7 +516,13 @@ const CreateProjectTabContent = ({
         </div>
         <hr />
 
-        <div className="h-[400px] flex flex-col gap-[20px] items-center justify-center">
+        <div
+          className="h-[470px] mt-2 flex flex-col gap-[20px] pb-[30px] items-center justify-center bg-no-repeat bg-center bg-contain rounded-[20px]"
+          style={{
+            backgroundImage:
+              "linear-gradient(#F5F8FACC, #F5F8FACC), url(/assets/png/seo_data_3.png)",
+          }}
+        >
           <div className="text-center text-[#2B456B] text-[24px] font-medium leading-[120%]">
             Add your first project <br />
             to view your Statistics
