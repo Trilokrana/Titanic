@@ -4,6 +4,7 @@ import { useTranslations } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
 import { TrashButton } from "../Others/CustomHovers";
 import { Table } from "@/components/Customized/Table";
+import Pagination from "../Customized/Pagination";
 
 interface LinkProfilesTableProps {
   profiles: ILinkProfile[];
@@ -16,11 +17,12 @@ export default function LinkProfilesTable({
 }: LinkProfilesTableProps) {
   const t = useTranslations("global");
   const PAGE_SIZE = 25;
+  const totalProfiles = profiles?.length ?? 0;
   const [page, setPage] = useState(1);
 
   const pageCount = useMemo(
-    () => Math.max(1, Math.ceil((profiles?.length ?? 0) / PAGE_SIZE)),
-    [profiles?.length]
+    () => Math.max(1, Math.ceil(totalProfiles / PAGE_SIZE)),
+    [totalProfiles]
   );
 
   useEffect(() => {
@@ -34,8 +36,6 @@ export default function LinkProfilesTable({
     () => profiles.slice(start, start + PAGE_SIZE),
     [profiles, start]
   );
-  const hasPrev = page > 1;
-  const hasNext = page < pageCount;
 
   // Define table columns for Ant Design Table
   const tableColumns = [
@@ -84,33 +84,19 @@ export default function LinkProfilesTable({
         rowKey={(record: any) => record.DOMAIN}
         loading={false}
         scrollX={true}
+        pagination={false}
       />
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 px-[15px] py-3 text-14 text-content">
-        <span className="text-gray-600">
-          {profiles.length === 0
-            ? t("No records")
-            : t("Showing_range", {
-              from: start + 1,
-              to: Math.min(start + PAGE_SIZE, profiles.length),
-              total: profiles.length,
-            })}
+      <div className="flex items-center justify-between px-7 py-6">
+        <span>
+          {totalProfiles < PAGE_SIZE ? totalProfiles : PAGE_SIZE} {t("of")}{" "}
+          {totalProfiles}
         </span>
-        <div className="flex items-center gap-2">
-          <button
-            className="px-3 py-2 border rounded disabled:opacity-50"
-            disabled={!hasPrev}
-            onClick={() => setPage((p) => Math.max(1, p - 1))}
-          >
-            {t("Prev")}
-          </button>
-          <span className="px-2">{t("Page_of", { page, pageCount })}</span>
-          <button
-            className="px-3 py-2 border rounded disabled:opacity-50"
-            disabled={!hasNext}
-            onClick={() => setPage((p) => Math.min(pageCount, p + 1))}
-          >
-            {t("Next")}
-          </button>
+        <div className="flex items-center justify-end">
+          <Pagination
+            activePage={page}
+            maxPages={pageCount}
+            onPageChange={setPage}
+          />
         </div>
       </div>
     </div>

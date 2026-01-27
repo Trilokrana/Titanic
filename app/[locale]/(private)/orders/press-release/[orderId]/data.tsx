@@ -543,9 +543,9 @@ export default function OrderDetailsPage() {
                         !order.SESSION_ID?.length || order.STATUS == "CANCELLED"
                       }
                       target="_blank"
-                      href={`/api/v2/orders/get-invoice?sessionId=${order.SESSION_ID}&orderId=${order.ID}`}
+                      href={`${process.env.NEXT_PUBLIC_BACKEND_URL}/api/v2/orders/get-invoice?sessionId=${order.SESSION_ID}&orderId=${order.ID}`}
                       className={clsx(
-                        "text-primary text-14 p-[0!important] font-semibold !w-fit"
+                        "text-primary text-14 p-[0!important] font-semibold w-fit!"
                       )}
                     >
                       Download
