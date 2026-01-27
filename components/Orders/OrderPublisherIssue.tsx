@@ -405,7 +405,7 @@ export default function OrderPublisherIssue({
 
                 <p className="text-[#369F17] font-semibold mt-2">
                   {t(
-                    "Thank you for your feedback. We will proceed with your order."
+                    "Thank you for your feedback, We will proceed with your order"
                   )}
                 </p>
               </div>

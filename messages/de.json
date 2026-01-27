@@ -2840,6 +2840,8 @@
     "Upload link profile!": "Linkprofil hochladen!"
   },
   "Orders": {
+    "Thank you very much for your review! It's great that you took the time to provide feedback": "Herzlichen Dank für deine Bewertung! Es ist großartig, dass du dir die Zeit für ein Feedback genommen hast.",
+    "If you have any more suggestions or questions, don't hesitate to contact us": "Falls du noch weitere Anregungen oder Fragen hast, zögere nicht, uns zu kontaktieren.",
     "Your opinion is important to us and helps us to continuously improve our service": "Ihre Meinung ist uns wichtig und hilft uns, unseren Service kontinuierlich zu verbessern",
     "How satisfied are you with the order?": "Wie zufrieden sind Sie mit der Bestellung?",
     "Let us know how satisfied you were with your order here": "Lassen Sie uns hier wissen, wie zufrieden Sie mit Ihrer Bestellung waren.",
@@ -3000,6 +3002,7 @@
     "YES_50_EXTRA": "Ja (+50€)"
   },
   "global": {
+    "Thank you for your feedback, We will proceed with your order": "Herzlichen Dank für dein Feedback. Wir werden mit deiner Bestellung fortfahren.",
     "Country": "Land",
     "Rating": "Bewertung",
     "This field is mandatory": "Dieses Feld ist Pflicht",

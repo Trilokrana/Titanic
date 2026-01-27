@@ -2836,6 +2836,8 @@
     "Sync from Linkfinder": "Sync from Linkfinder"
   },
   "Orders": {
+    "Thank you very much for your review! It's great that you took the time to provide feedback": "Thank you very much for your review! It's great that you took the time to provide feedback.",
+    "If you have any more suggestions or questions, don't hesitate to contact us": "If you have any more suggestions or questions, don't hesitate to contact us.",
     "Your opinion is important to us and helps us to continuously improve our service": "Your opinion is important to us and helps us to continuously improve our service.",
     "How satisfied are you with the order?": "How satisfied are you with the order?",
     "please customize your order now": "To fulfill your order we need more informations, please <link>customize your order now</link>!",
@@ -2996,6 +2998,7 @@
     "Produkte": "Products"
   },
   "global": {
+    "Thank you for your feedback, We will proceed with your order": "Thank you for your feedback. We will proceed with your order.",
     "Country": "Country",
     "Rating": "Rating",
     "For which domain should the Disavow file be created?": "For which domain should the Disavow file be created?",
