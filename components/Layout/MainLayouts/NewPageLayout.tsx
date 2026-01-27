@@ -199,7 +199,6 @@ export default function NewPageLayout({
   //   };
 
   useEffect(() => {
-    console.log(customer, payment);
     if (!customer || !payment) return;
 
     switch (payment) {

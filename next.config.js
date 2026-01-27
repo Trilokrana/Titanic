@@ -30,6 +30,7 @@ const nextConfig = {
       },
     ],
   },
+  productionBrowserSourceMaps: false,
 };
 
 module.exports = withSentryConfig(withNextIntl(nextConfig), {

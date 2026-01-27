@@ -45,7 +45,8 @@ export default function AuthLayout({
 
   console.log(
     customer,
-    customer?.IS_INTERNAL && !!customer?.LINKED_INTERNAL_ACCOUNT
+    customer?.IS_INTERNAL,
+    !!customer?.LINKED_INTERNAL_ACCOUNT
   );
 
   return (
@@ -60,7 +61,7 @@ export default function AuthLayout({
             IF={customer?.IS_INTERNAL && !!customer?.LINKED_INTERNAL_ACCOUNT}
           >
             <Button
-              type="default"
+              type="primary"
               icon={<UserSwitchOutlined />}
               className="text-white! border-white/40 hover:border-white hover:text-[#E1FF00]"
               onClick={() => switchIntAccMode("INTERNAL")}

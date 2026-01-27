@@ -25,6 +25,8 @@ import styled from "styled-components";
 import Button from "../../Customized/Button";
 import ActivitiesPopover from "../../Orders/ActivitiesPopover";
 import { useTheme } from "@/components/theme-provider";
+import { hasRolePermission } from "@/utils/functions";
+import Show from "@/components/Others/Show";
 
 interface NavButtonProps extends React.HTMLAttributes<HTMLAnchorElement> {
   active?: boolean;
@@ -294,20 +296,24 @@ export default function Navbar({ glassmorphism = false }) {
             </Button>
           )}
 
-          <Link href="/balance" className="flex flex-col text-right">
-            <span className="transition-common dark:text-content text-[11px] text-[#515D6A]">
-              {t("Balance")}
-            </span>
-            <span className="text-14 font-bold text-content">
-              {addCurrency(
-                formatNumber(customer?.BALANCE ?? 0, lang, true),
-                lang
-              )}
-            </span>
-          </Link>
+          <Show IF={hasRolePermission(customer, "ADMIN")}>
+            <Link href="/balance" className="flex flex-col text-right">
+              <span className="transition-common dark:text-content text-[11px] text-[#515D6A]">
+                {t("Balance")}
+              </span>
+              <span className="text-14 font-bold text-content">
+                {addCurrency(
+                  formatNumber(customer?.BALANCE ?? 0, lang, true),
+                  lang
+                )}
+              </span>
+            </Link>
+          </Show>
 
           {/* <div className="transition-common h-[33px] w-[1px] bg-outline-1"></div> */}
-          <ActivitiesPopover />
+          <Show IF={hasRolePermission(customer, "ADMIN")}>
+            <ActivitiesPopover />
+          </Show>
 
           {lang === "de" && (
             <Link href="/learninghub">
@@ -320,35 +326,35 @@ export default function Navbar({ glassmorphism = false }) {
             </Link>
           )}
 
-          <Popover
-            placement="bottomRight"
-            className="relative"
-            content={cartPopoverContent}
-          >
-            <Link href="/cart">
-              <Button
-                icon={
-                  <CartIcon2 className="h-[22px] min-w-[22px] w-[22px] stroke-content" />
-                }
-                className="bg-transparent shadow-none h-[40px] w-[40px] flex justify-center items-center border !border-outline-2 hover:!border-white hover:!bg-white dark:hover:!bg-[#1E2844]"
-              ></Button>
-            </Link>
-            {cart.ITEMS?.length ? (
-              <span
-                className={cn(
-                  "text-10 absolute -top-[6px] -right-[6px] flex h-[16px] items-center justify-center rounded-full bg-[#369F17] font-extrabold text-white",
-                  {
-                    "w-[16px]": cart.ITEMS?.length <= 9,
-                    "min-w-[16px] px-[4px]": cart.ITEMS?.length > 9,
+          <Show IF={hasRolePermission(customer, "ADMIN")}>
+            <Popover
+              placement="bottomRight"
+              className="relative"
+              content={cartPopoverContent}
+            >
+              <Link href="/cart">
+                <Button
+                  icon={
+                    <CartIcon2 className="h-[22px] min-w-[22px] w-[22px] stroke-content" />
                   }
-                )}
-              >
-                {cart.ITEMS?.length}
-              </span>
-            ) : (
-              <></>
-            )}
-          </Popover>
+                  className="bg-transparent shadow-none h-[40px] w-[40px] flex justify-center items-center border !border-outline-2 hover:!border-white hover:!bg-white dark:hover:!bg-[#1E2844]"
+                ></Button>
+              </Link>
+              {cart.ITEMS?.length ? (
+                <span
+                  className={cn(
+                    "text-10 absolute -top-[6px] -right-[6px] flex h-[16px] items-center justify-center rounded-full bg-[#369F17] font-extrabold text-white",
+                    {
+                      "w-[16px]": cart.ITEMS?.length <= 9,
+                      "min-w-[16px] px-[4px]": cart.ITEMS?.length > 9,
+                    }
+                  )}
+                >
+                  {cart.ITEMS?.length > 9 ? "9+" : cart.ITEMS?.length}
+                </span>
+              ) : null}
+            </Popover>
+          </Show>
 
           {/* <Link href="/sign-out">
             <Button className="h-[40px] w-[40px] flex justify-between !border-outline-2 hover:bg-white dark:border-0">

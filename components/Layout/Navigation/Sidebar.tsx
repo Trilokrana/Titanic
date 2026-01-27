@@ -29,6 +29,7 @@ import {
   NewspaperIcon,
   PresentationChartBarIcon,
   ShieldCheckIcon,
+  UsersIcon,
 } from "@heroicons/react/24/outline";
 import { Badge, Divider } from "antd";
 import { useLocale, useTranslations } from "next-intl";
@@ -40,6 +41,7 @@ import Show from "@/components/Others/Show";
 import { UserSwitchOutlined } from "@ant-design/icons";
 import clsx from "clsx";
 import { useTheme } from "@/components/theme-provider";
+import { hasRolePermission } from "@/utils/functions";
 
 // Reusable Sidebar Link
 interface SidebarLinkProps {
@@ -78,14 +80,32 @@ const SidebarLink: React.FC<SidebarLinkProps> = React.memo(
           }
         )}
       >
-        <Icon
-          className={clsx(
-            "stroke-content transition-common h-[22px] w-[22px]",
-            {
-              "stroke-primary!": active,
-            }
+        <div className="relative">
+          <Icon
+            className={clsx(
+              "stroke-content transition-common h-[22px] w-[22px]",
+              {
+                "stroke-primary!": active,
+              }
+            )}
+          />
+          {badge && collapsed && (
+            <span
+              style={{
+                position: "absolute",
+                top: "-4px",
+                right: "-4px",
+                display: "inline-block",
+                width: "8px",
+                height: "8px",
+                borderRadius: "50%",
+                backgroundColor: "#3E4FEA",
+                border: "2px solid white",
+                boxShadow: "0 0 0 1px rgba(0, 0, 0, 0.1)",
+              }}
+            />
           )}
-        />
+        </div>
         <div
           className={clsx(
             "text-content relative text-[14px] font-medium transition-all duration-20",
@@ -107,7 +127,7 @@ const SidebarLink: React.FC<SidebarLinkProps> = React.memo(
         </div>
       </div>
     );
-    return badge ? (
+    return badge && !collapsed ? (
       <Badge.Ribbon text={badge}>
         <Link href={href} onClick={onClick}>
           {linkContent}
@@ -176,7 +196,25 @@ const SidebarCollapsePanel: React.FC<SidebarCollapsePanelProps> = React.memo(
               "justify-center": collapsed,
             })}
           >
-            <Icon className="h-[22px] w-[22px] stroke-[1.5] stroke-content transition-common" />
+            <div className="relative">
+              <Icon className="h-[22px] w-[22px] stroke-[1.5] stroke-content transition-common" />
+              {badge && collapsed && (
+                <span
+                  style={{
+                    position: "absolute",
+                    top: "-4px",
+                    right: "-4px",
+                    display: "inline-block",
+                    width: "8px",
+                    height: "8px",
+                    borderRadius: "50%",
+                    backgroundColor: "#3E4FEA",
+                    border: "2px solid white",
+                    boxShadow: "0 0 0 1px rgba(0, 0, 0, 0.1)",
+                  }}
+                />
+              )}
+            </div>
             {!collapsed && (
               <span className="text-[14px] text-content font-medium transition-common relative whitespace-nowrap">
                 {t(label)}
@@ -260,7 +298,7 @@ const SidebarCollapsePanel: React.FC<SidebarCollapsePanelProps> = React.memo(
       </div>
     );
 
-    return badge ? (
+    return badge && !collapsed ? (
       <Badge.Ribbon text={badge} className="bg-[#3E4FEA]! text-white!">
         {panelContent}
       </Badge.Ribbon>
@@ -313,80 +351,98 @@ const Sidebar = () => {
     setExtendedSidebar(false);
   }, [setExtendedSidebar]);
 
-  // Memoize sidebar links
-  const sidebarLinks = useMemo(
-    () => [
+  // Memoize sidebar links - filter based on role
+  const sidebarLinks = useMemo(() => {
+    const allLinks = [
       {
         href: "/dashboard",
         icon: Home2Icon,
         label: "Dashboard",
         active: isActive("/dashboard"),
+        requiredRole: "VIEWER" as const, // Everyone can access dashboard
       },
       {
         href: "/projects",
         icon: FoldersIcon,
         label: "Projects",
         active: isActive("/projects"),
+        requiredRole: "VIEWER" as const, // Manager and Viewer can access
       },
       {
         href: "/orders",
         icon: TaskSquareIcon,
         label: "Orders",
         active: isActive("/orders"),
+        requiredRole: "VIEWER" as const, // Manager and Viewer can access
       },
       {
         href: "/linkfinder-ai",
         icon: StarsIcon2,
         label: "Linkfinder",
         active: isActive("/linkfinder-ai"),
+        requiredRole: "VIEWER" as const, // Manager and Viewer can access
       },
-    ],
-    [isActive]
-  );
+    ];
 
-  const linkbuildingItems = useMemo(
-    () => [
+    // Filter links based on role permissions
+    return allLinks.filter((link) =>
+      hasRolePermission(customer, link.requiredRole)
+    );
+  }, [isActive, customer]);
+
+  const linkbuildingItems = useMemo(() => {
+    const allItems = [
       {
         href: "/backlinks",
         label: "Backlinks",
         active: isActive("/backlinks"),
         icon: LinkIcon,
+        requiredRole: "ADMIN" as const,
       },
       {
         href: "/link-packages",
         label: "Link Packages",
         active: isActive("/link-packages"),
         icon: SliderHorizontalIcon,
+        requiredRole: "ADMIN" as const,
       },
       {
         href: "/forumlinks",
         label: "Forumlinks",
         active: isActive("/forumlinks"),
         icon: ForenlinksIcon,
+        requiredRole: "ADMIN" as const,
       },
       {
         href: "/managed-linkbuilding",
         label: "Managed Linkbuilding",
         active: isActive("/managed-linkbuilding"),
         icon: BriefcaseIcon,
+        requiredRole: "ADMIN" as const,
       },
-    ],
-    [isActive]
-  );
+    ];
 
-  const digitalPRItems = useMemo(
-    () => [
+    // Filter items based on role permissions
+    return allItems.filter((item) =>
+      hasRolePermission(customer, item.requiredRole)
+    );
+  }, [isActive, customer]);
+
+  const digitalPRItems = useMemo(() => {
+    const allItems = [
       {
         href: "/advertorial",
         label: "Advertorials",
         active: isActive("/advertorial"),
         icon: NewspaperIcon,
+        requiredRole: "ADMIN" as const,
       },
       {
         href: "/press-release",
         label: "Press Releases",
         active: isActive("/press-release"),
         icon: PresentationChartBarIcon,
+        requiredRole: "ADMIN" as const,
       },
       //   {
       //     href: "/community-mentions",
@@ -402,27 +458,38 @@ const Sidebar = () => {
       //     icon: FavouriteChartIcon,
       //     badge: "true",
       //   },
-    ],
-    [isActive]
-  );
+    ];
 
-  const otherServicesItems = useMemo(
-    () => [
+    // Filter items based on role permissions
+    return allItems.filter((item) =>
+      hasRolePermission(customer, item.requiredRole)
+    );
+  }, [isActive, customer]);
+
+  const otherServicesItems = useMemo(() => {
+    const allItems = [
       {
         href: "/premium-content",
         label: "Content Writing",
         active: isActive("/premium-content"),
         icon: DocumentTextIcon,
+        requiredRole: "ADMIN" as const,
       },
       {
         href: "/disavow",
         label: "Disavow",
         active: isActive("/disavow"),
         icon: ShieldCheckIcon,
+        requiredRole: "ADMIN" as const,
       },
-    ],
-    [isActive]
-  );
+    ];
+
+    // Filter items based on role permissions
+    return allItems.filter((item) =>
+      hasRolePermission(customer, item.requiredRole)
+    );
+  }, [isActive, customer]);
+
   return (
     <div>
       <div
@@ -477,41 +544,49 @@ const Sidebar = () => {
                 onClick={handleLinkClick}
               />
             ))}
-            <Divider className="my-0.5! bg-foreground/30" />
-            <SidebarCollapsePanel
-              icon={LinkSquareIcon}
-              label="Linkbuilding"
-              items={linkbuildingItems}
-              collapsed={collapsed}
-              darkMode={darkMode}
-              isActive={isActive}
-              t={t}
-              activePanel={activePanel}
-              setActivePanel={setActivePanel}
-            />
-            <SidebarCollapsePanel
-              icon={AnnouncementIcon}
-              label="Digital PR"
-              items={digitalPRItems}
-              collapsed={collapsed}
-              darkMode={darkMode}
-              isActive={isActive}
-              t={t}
-              activePanel={activePanel}
-              setActivePanel={setActivePanel}
-              badge="New"
-            />
-            <SidebarCollapsePanel
-              icon={DocumentIcon}
-              label="SEO Services"
-              items={otherServicesItems}
-              collapsed={collapsed}
-              darkMode={darkMode}
-              isActive={isActive}
-              t={t}
-              activePanel={activePanel}
-              setActivePanel={setActivePanel}
-            />
+            {hasRolePermission(customer, "ADMIN") && (
+              <Divider className="my-0.5! bg-foreground/30" />
+            )}
+            {linkbuildingItems.length > 0 && (
+              <SidebarCollapsePanel
+                icon={LinkSquareIcon}
+                label="Linkbuilding"
+                items={linkbuildingItems}
+                collapsed={collapsed}
+                darkMode={darkMode}
+                isActive={isActive}
+                t={t}
+                activePanel={activePanel}
+                setActivePanel={setActivePanel}
+              />
+            )}
+            {digitalPRItems.length > 0 && (
+              <SidebarCollapsePanel
+                icon={AnnouncementIcon}
+                label="Digital PR"
+                items={digitalPRItems}
+                collapsed={collapsed}
+                darkMode={darkMode}
+                isActive={isActive}
+                t={t}
+                activePanel={activePanel}
+                setActivePanel={setActivePanel}
+              />
+            )}
+            {otherServicesItems.length > 0 && (
+              <SidebarCollapsePanel
+                icon={DocumentIcon}
+                label="SEO Services"
+                items={otherServicesItems}
+                collapsed={collapsed}
+                darkMode={darkMode}
+                isActive={isActive}
+                t={t}
+                activePanel={activePanel}
+                setActivePanel={setActivePanel}
+                badge="New"
+              />
+            )}
           </div>
           <div className="xxl:py-[24px] grid gap-[4px] overflow-hidden px-[16px] py-[8px]">
             <div className="xxl:h-[80px] ml-[2px] overflow-hidden px-[12px] transition-all">
@@ -528,6 +603,18 @@ const Sidebar = () => {
                 onClick={handleLinkClick}
                 hidden={lang !== "de"}
               />
+              <Show IF={hasRolePermission(customer, "ADMIN")}>
+                <SidebarLink
+                  href="/team"
+                  icon={UsersIcon}
+                  label="Team"
+                  active={isActive("/team")}
+                  collapsed={collapsed}
+                  darkMode={darkMode}
+                  onClick={handleLinkClick}
+                  badge="New"
+                />
+              </Show>
               <Link
                 href={"/support"}
                 onClick={(e) => {
@@ -566,65 +653,70 @@ const Sidebar = () => {
                   </span>
                 </div>
               </Link>
-              <div
-                className={clsx(
-                  "hover:bg-opacity-80 flex min-h-[40px] cursor-pointer items-center gap-3 rounded-[6px] px-[12px] transition-all hover:bg-[#ffffff80] dark:hover:bg-[#1E2844]"
-                )}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  handleLinkClick();
-                  setBecomePublisherModelOpen(true);
-                }}
-              >
-                <GlobeAltIcon
+              <Show IF={hasRolePermission(customer, "ADMIN")}>
+                <div
                   className={clsx(
-                    "stroke-content transition-common h-[22px] w-[22px] stroke-[1.5]"
+                    "hover:bg-opacity-80 flex min-h-[40px] cursor-pointer items-center gap-3 rounded-[6px] px-[12px] transition-all hover:bg-[#ffffff80] dark:hover:bg-[#1E2844]"
                   )}
-                />
-                <span
-                  className={clsx(
-                    "text-content transition-common relative text-[14px] font-medium whitespace-nowrap",
-                    { hidden: collapsed }
-                  )}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handleLinkClick();
+                    setBecomePublisherModelOpen(true);
+                  }}
                 >
-                  {t("Become publisher")}
-                </span>
-              </div>
-              <Link
-                href={"/settings"}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  handleLinkClick();
-                  setExtendedSidebar("settings");
-                }}
-                className={clsx(
-                  "hover:bg-opacity-80 flex min-h-[40px] cursor-pointer items-center gap-3 rounded-[6px] px-[12px] transition-all hover:bg-[#ffffff80] dark:hover:bg-[#1E2844]",
-                  {
-                    "bg-white": extendedSidebar === "settings" && !darkMode,
-                    "bg-[#1E2844]": extendedSidebar === "settings" && darkMode,
-                  }
-                )}
-              >
-                <Cog6ToothIcon
+                  <GlobeAltIcon
+                    className={clsx(
+                      "stroke-content transition-common h-[22px] w-[22px] stroke-[1.5]"
+                    )}
+                  />
+                  <span
+                    className={clsx(
+                      "text-content transition-common relative text-[14px] font-medium whitespace-nowrap",
+                      { hidden: collapsed }
+                    )}
+                  >
+                    {t("Become publisher")}
+                  </span>
+                </div>
+              </Show>
+              <Show IF={hasRolePermission(customer, "ADMIN")}>
+                <Link
+                  href={"/settings"}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handleLinkClick();
+                    setExtendedSidebar("settings");
+                  }}
                   className={clsx(
-                    "stroke-content transition-common h-[22px] w-[22px] stroke-[1.5]",
+                    "hover:bg-opacity-80 flex min-h-[40px] cursor-pointer items-center gap-3 rounded-[6px] px-[12px] transition-all hover:bg-[#ffffff80] dark:hover:bg-[#1E2844]",
                     {
-                      "stroke-primary!": extendedSidebar === "settings",
-                    }
-                  )}
-                />
-                <span
-                  className={clsx(
-                    "text-content transition-common relative text-[14px] font-medium",
-                    {
-                      hidden: collapsed,
-                      "text-primary!": extendedSidebar === "settings",
+                      "bg-white": extendedSidebar === "settings" && !darkMode,
+                      "bg-[#1E2844]":
+                        extendedSidebar === "settings" && darkMode,
                     }
                   )}
                 >
-                  {t("Settings")}
-                </span>
-              </Link>
+                  <Cog6ToothIcon
+                    className={clsx(
+                      "stroke-content transition-common h-[22px] w-[22px] stroke-[1.5]",
+                      {
+                        "stroke-primary!": extendedSidebar === "settings",
+                      }
+                    )}
+                  />
+                  <span
+                    className={clsx(
+                      "text-content transition-common relative text-[14px] font-medium",
+                      {
+                        hidden: collapsed,
+                        "text-primary!": extendedSidebar === "settings",
+                      }
+                    )}
+                  >
+                    {t("Settings")}
+                  </span>
+                </Link>
+              </Show>
             </div>
 
             <Show
@@ -637,13 +729,11 @@ const Sidebar = () => {
                 onClick={() => switchIntAccMode("INTERNAL")}
               >
                 <UserSwitchOutlined
+                  size={22}
                   style={{
-                    height: 22,
-                    width: 22,
+                    fontSize: 17,
                   }}
-                  className={clsx(
-                    "stroke-content transition-common h-[22px] w-[22px]"
-                  )}
+                  className={clsx("stroke-content transition-common")}
                 />
                 <div
                   className={clsx(
@@ -660,7 +750,11 @@ const Sidebar = () => {
 
             <div
               className={clsx(
-                "hover:bg-opacity-80 mt-2 flex min-h-12 items-center gap-3 rounded-md px-3 transition-all hover:bg-[#ffffff80] dark:hover:bg-[#1E2844]"
+                "hover:bg-opacity-80 mt-2 flex items-center gap-3 rounded-md px-3 transition-all hover:bg-[#ffffff80] dark:hover:bg-[#1E2844]",
+                {
+                  "min-h-12": !!!customer?.TEAM_NAME,
+                  "min-h-16": !!customer?.TEAM_NAME,
+                }
               )}
             >
               <Link href={"/sign-out"}>
@@ -679,12 +773,33 @@ const Sidebar = () => {
                   }
                 )}
               >
-                <div className="text-[#515D6A] dark:text-[#8A8D95] font-semibold">
-                  {customer?.FNAME + " " + customer?.LNAME}
-                </div>
-                <div className="font-medium text-[#515D6A] dark:text-[#8A8D95]">
-                  {customer?.EMAIL}
-                </div>
+                {(() => {
+                  // Use member info if available, otherwise fall back to customer info
+                  const fname = customer?.MEMBER_FNAME || customer?.FNAME;
+                  const lname = customer?.MEMBER_LNAME || customer?.LNAME;
+                  const email = customer?.MEMBER_EMAIL || customer?.EMAIL;
+                  const teamName = customer?.TEAM_NAME;
+
+                  return (
+                    <>
+                      {(fname || lname) && (
+                        <div className="text-[#515D6A] dark:text-[#8A8D95] font-semibold">
+                          {[fname, lname].filter(Boolean).join(" ")}
+                        </div>
+                      )}
+                      {teamName && (
+                        <div className="-mt-1 text-[12px] text-[#8A8D95] dark:text-[#6B6B6C] font-medium">
+                          {teamName}
+                        </div>
+                      )}
+                      {email && (
+                        <div className="font-medium text-[#515D6A] dark:text-[#8A8D95]">
+                          {email}
+                        </div>
+                      )}
+                    </>
+                  );
+                })()}
               </Link>
             </div>
           </div>

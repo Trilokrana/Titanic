@@ -122,6 +122,7 @@ export default function ProductExpandedRow({
   };
 
   const fetchTrafficData = React.useCallback(() => {
+    if (!record?.DOMAIN) return;
     setTrafficLoading(true);
     Axios.post("/api/v2/backlinks/get-traffic-history", {
       domain: record?.DOMAIN,
@@ -134,6 +135,7 @@ export default function ProductExpandedRow({
   }, [record?.DOMAIN, record?.ID, record?.PRICE]);
 
   const fetchSuggestions = React.useCallback(() => {
+    if (!record?.DOMAIN) return;
     setSuggestionsLoading(true);
     Axios.post("/api/v2/backlinks/suggestions", {
       product: record?.DOMAIN,

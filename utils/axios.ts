@@ -62,7 +62,9 @@ Axios.interceptors.response.use(
       const isOnSignInPage =
         isBrowser &&
         (window.location.pathname.endsWith("/sign-in") ||
-          window.location.pathname.endsWith("/choose-password"));
+          window.location.pathname.endsWith("/choose-password") ||
+          window.location.pathname.endsWith("/choose-member-password") ||
+          window.location.pathname.endsWith("/accept-invite"));
 
       if (isBrowser && !isOnSignInPage) {
         let signInPath = "/sign-in";

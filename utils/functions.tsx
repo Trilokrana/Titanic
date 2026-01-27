@@ -20,6 +20,65 @@ import chardet from "chardet";
 import { IInternalUser } from "@/types/internal-accounts";
 import { ICartItem } from "@/types/cart";
 
+/**
+ * Check if customer has required role permission
+ * Hierarchy: Owner > Admin > Manager > Viewer
+ *
+ * @param customer - Customer object with role information
+ * @param requiredRole - Required role: "OWNER" | "ADMIN" | "MANAGER" | "VIEWER"
+ * @param project - Optional project to check access for (required for MANAGER/VIEWER)
+ * @returns true if customer has required permission, false otherwise
+ */
+export const hasRolePermission = (
+  customer: ICustomer | null | undefined,
+  requiredRole: "OWNER" | "ADMIN" | "MANAGER" | "VIEWER",
+  project?: string
+): boolean => {
+  if (!customer) return false;
+
+  // If customer has TEAM_ID, they're a team member
+  // Otherwise, they're an owner (regular customer)
+  if (!customer.TEAM_ID) {
+    // Owner has all permissions
+    return true;
+  }
+
+  // Get actual role - check MEMBER_ROLE first, then ACTIVE_ORG_ROLE
+  const actualRole = customer.MEMBER_ROLE || customer.ACTIVE_ORG_ROLE;
+
+  if (!actualRole) {
+    // If no role is set but has TEAM_ID, default to viewer (most restrictive)
+    return requiredRole === "VIEWER";
+  }
+
+  const roleUpper = actualRole.toUpperCase();
+
+  // Role hierarchy values (higher number = more permissions)
+  const roleHierarchy: Record<string, number> = {
+    OWNER: 4,
+    ADMIN: 3,
+    MANAGER: 2,
+    VIEWER: 1,
+  };
+
+  const requiredLevel = roleHierarchy[requiredRole] || 0;
+  const actualLevel = roleHierarchy[roleUpper] || 0;
+
+  // If actual role level is >= required level, permission granted
+  if (actualLevel >= requiredLevel) {
+    // For MANAGER and VIEWER, also check project access
+    if ((requiredRole === "MANAGER" || requiredRole === "VIEWER") && project) {
+      const memberProjects = customer.MEMBER_PROJECTS || [];
+      // If no projects specified, they have access to all (shouldn't happen for MANAGER/VIEWER)
+      // If projects specified, check if the project is in the list
+      return memberProjects.length === 0 || memberProjects.includes(project);
+    }
+    return true;
+  }
+
+  return false;
+};
+
 export const resetFilter = (
   setState: React.Dispatch<React.SetStateAction<any[]>>
 ) => {
@@ -591,12 +650,15 @@ export const extractData = (
     internalUser.ACTIVE_MODE == "CLIENT";
 
   let isRegistered = ["REGISTERED", "CUSTOMER"].includes(customer?.STATUS);
+  let isTeamMember = user?.user_metadata?.isTeamMember == true;
 
   return {
     isInternalAccount,
     isInternalAccountClientMode,
     isDeactivated: customer?.STATUS === "DEACTIVATED",
-    passwordAdded: customer?.ID?.startsWith("LBC"),
+    passwordAdded: isTeamMember
+      ? customer?.MEMBER_ID?.includes("LBTM-")
+      : customer?.ID?.startsWith("LBC"),
     personalInformationAdded: customer?.FNAME?.length > 0,
     industryAdded: customer?.COMPANY_TYPE?.length > 0,
     customerIsPublisher: customer?.COMPANY_TYPE?.includes(
