@@ -44,6 +44,22 @@ import { hasRolePermission } from "@/utils/functions";
 import { EmptyIllustration } from "@/components/Customized/Illustrations";
 const inter = Inter({ subsets: ["latin"] });
 
+// Interfaces
+interface Project {
+  PROJECT: string;
+  THUMBNAIL: string | null;
+}
+
+interface LinkfinderItem {
+  ID: string | number;
+  PROJECT: string;
+}
+
+interface DealItem {
+  DOMAIN: string;
+  SALE: number;
+}
+
 const HeadingText = styled.div`
   font-size: 40px;
   font-weight: 700;
@@ -101,9 +117,11 @@ export default function dashboard() {
   const lang = useLocale();
 
   const [tab, setTab] = useState("DEALS");
-  const [projects, setProjects] = useState<Array<any>>([]);
-  const [linkfinderData, setLinkfinderData] = useState<any>(null);
-  const [dealsData, setDealsData] = useState<any>(null);
+  const [projects, setProjects] = useState<Project[]>([]);
+  const [linkfinderData, setLinkfinderData] = useState<LinkfinderItem[] | null>(
+    null
+  );
+  const [dealsData, setDealsData] = useState<DealItem[] | null>(null);
   const [loading, setLoading] = useState(false);
   const [loadingExtras, setLoadingExtras] = useState(false);
   const dealsRef = useRef<HTMLDivElement>(null);
@@ -392,18 +410,17 @@ export default function dashboard() {
                 <div className="left-8 bottom-8 absolute w-[68px] flex items-center gap-2">
                   {linkfinderData &&
                     linkfinderData?.map((item: any, index: number) => (
-                      <div
-                        className="flex flex-col items-center gap-2"
-                        key={index}
-                      >
-                        <Favicon
-                          target={item.PROJECT}
-                          className="h-[48px] w-[48px]  rounded-full z-10 text-content"
-                        />
-                        <div className="text-[#8A8D95] text-[11px] text-center whitespace-nowrap font-medium z-10">
-                          {truncate(extractDomain(item.PROJECT), 14)}
+                      <Link href={`/linkfinder-ai/${item.ID}`} key={index}>
+                        <div className="flex flex-col items-center gap-2">
+                          <Favicon
+                            target={item.PROJECT}
+                            className="h-[48px] w-[48px]  rounded-full z-10 text-content"
+                          />
+                          <div className="text-[#8A8D95] text-[11px] text-center whitespace-nowrap font-medium z-10">
+                            {truncate(extractDomain(item.PROJECT), 14)}
+                          </div>
                         </div>
-                      </div>
+                      </Link>
                     ))}
                 </div>
               </div>

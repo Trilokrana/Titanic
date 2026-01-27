@@ -2,7 +2,11 @@
 
 import { SearchOutlined, CaretDownOutlined } from "@ant-design/icons";
 import styled from "styled-components";
-import { ArrowRightIcon } from "@/components/Icons";
+import {
+  ArrowRightIcon,
+  FaceSmileIcon,
+  PlusCircleIcon,
+} from "@/components/Icons";
 import { Tooltip, Input, Dropdown, Spin } from "antd";
 import Button from "@/components/Customized/Button";
 import {
@@ -65,6 +69,34 @@ const statusColors: any = {
   PENDING: "#98A2B3",
 };
 
+const PRODUCTS = [
+  {
+    title: "Backlinks",
+    link: "/backlinks",
+  },
+  {
+    title: "Advertorial",
+    link: "/advertorial",
+  },
+  {
+    title: "Press Releases",
+    link: "/press-release",
+  },
+  {
+    title: "Link Packages",
+    link: "/link-packages",
+  },
+  {
+    title: "Forumlinks",
+    link: "/forumlinks",
+  },
+
+  {
+    title: "Managed Linkbuilding",
+    link: "/managed-linkbuilding",
+  },
+];
+
 const StyledTooltip = styled(Tooltip)`
   & .ant-tooltip-inner {
     font-family: "Euclid Circular A, sans-serif" !important;
@@ -90,27 +122,6 @@ const StyledTooltip = styled(Tooltip)`
 /**
  * Todos dropdown in the Todos header
  */
-function TodosDropdown() {
-  const items = [
-    { key: "latest", label: <span className="text-[#2B456B]">Latest</span> },
-    { key: "popular", label: <span className="text-[#2B456B]">Popular</span> },
-    {
-      key: "trending",
-      label: <span className="text-[#2B456B]">Trending</span>,
-    },
-  ];
-
-  return (
-    <Dropdown menu={{ items }} trigger={["click"]} placement="bottomRight">
-      <Button
-        type="default"
-        className="!rounded-full !bg-[#F5F8FA] !px-3 !py-[5px] !h-auto !text-[16px] !leading-6 !font-medium !text-[#2B456B] flex items-center gap-2"
-      >
-        <CaretDownOutlined /> Show all
-      </Button>
-    </Dropdown>
-  );
-}
 
 const ProductLogo = ({
   order,
@@ -427,7 +438,7 @@ const OrdersAndTodos = () => {
   return (
     <div className="grid grid-cols-3 !gap-x-[34px]">
       {/* ORDERS SECTION */}
-      <div className="col-span-2 rounded-[20px] bg-white p-8 min-h-[600px]">
+      <div className="col-span-2 rounded-[20px] bg-white p-8 min-h-[600px] overflow-hidden">
         {/* ORDERS HEADER */}
         <div className="flex items-center justify-between">
           <div className="font-medium text-[24px] leading-[100%] text-[#2B456B]">
@@ -537,7 +548,27 @@ const OrdersAndTodos = () => {
           </div>
         </Show>
         <Show IF={!loadingOrders && orders.length === 0}>
-          <div>No orders</div>
+          <div
+            className="h-[544px] flex flex-col gap-[20px] items-center justify-center bg-no-repeat bg-center bg-contain mt-[24px] rounded-[20px]"
+            style={{
+              backgroundImage:
+                "linear-gradient(#F5F8FACC, #F5F8FACC), url(/assets/png/order_blur_2.png)",
+            }}
+          >
+            <div className="text-center text-[#2B456B] text-[24px] font-medium leading-[120%]">
+              You have no orders yet. <br />
+              Search for a purchase
+            </div>
+            <div className="flex gap-[12px] max-w-[490px] flex-wrap justify-center">
+              {PRODUCTS.map((product, index) => (
+                <Link key={index} href={product.link}>
+                  <Button className="!rounded-[1000px] !px-6 !h-[42px] !bg-[#FFF] !border-0 !font-medium">
+                    {product.title}
+                  </Button>
+                </Link>
+              ))}
+            </div>
+          </div>
         </Show>
         <Show IF={loadingOrders}>
           <div className="flex justify-center items-center h-full">
@@ -553,9 +584,7 @@ const OrdersAndTodos = () => {
           <div className="font-medium text-[24px] leading-[100%] text-[#2B456B]">
             Todos
           </div>
-          {/* <TodosDropdown /> */}
         </div>
-
         {/* TODOS LIST */}
         <Show IF={!loadingTodos && todos.length > 0}>
           <div className="mt-6 divide-y divide-[#EAECF0]">
@@ -572,7 +601,7 @@ const OrdersAndTodos = () => {
                         {extractAcronymsFromURL(todo.PRODUCT)}
                       </div>
                       {!todo.SEEN && (
-                        <span className="absolute bottom-2 left-0 h-3 w-3 rounded-full bg-[#3E4FEA] ring-2 ring-white" />
+                        <span className="absolute bottom-2 left-0 h-[10px] w-[10px] rounded-full bg-[#3E4FEA] ring-2 ring-white" />
                       )}
                     </div>
 
@@ -608,7 +637,39 @@ const OrdersAndTodos = () => {
           </div>
         </Show>
         <Show IF={!loadingTodos && todos.length === 0}>
-          <div>No todos</div>
+          <div className="py-6">
+            <div className="flex items-start justify-between gap-4">
+              <div className="flex gap-4">
+                <div className="relative">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#F5F8FA] text-[14px] leading-6 font-semibold text-[#2B456B]">
+                    <FaceSmileIcon />
+                  </div>
+                  <span className="absolute bottom-2 left-0 h-[10px] w-[10px] rounded-full bg-[#3E4FEA] ring-2 ring-white" />
+                </div>
+
+                <div>
+                  <div className="text-[16px] font-semibold leading-6 text-[#2B456B]">
+                    You have no Todos yet.
+                  </div>
+                  <div className="text-[14px] leading-6 text-[#475467]">
+                    Make your first purchase for activity
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-3 text-[14px] leading-6 text-[#2B456B] mb-4">
+              <span>View our </span>
+              <Link href="/backlinks">
+                <span className={`inline-flex items-center gap-1 font-medium`}>
+                  product portfolio
+                  <ArrowUpRightSvg />
+                </span>
+              </Link>
+            </div>
+
+            <hr />
+          </div>
         </Show>
         <Show IF={loadingTodos}>
           <div className="flex justify-center items-center h-full">
