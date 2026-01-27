@@ -294,7 +294,11 @@ export default function ExpandableRow({
                 : " -"}
             </AntTooltip>
           </TableCell>
-          <TableCell className="whitespace-nowrap">
+          <TableCell className={clsx("whitespace-nowrap", {
+            "bg-red-100": order.EK > 0 && Math.round(
+              ((getPrice(order) - +order.EK) / getPrice(order)) * 100
+            ) < 20
+          })}>
             <AntTooltip
               className="w-[240px] whitespace-normal"
               open={order.AAD_PRICE > 0 && order.EK > 0 ? undefined : false}

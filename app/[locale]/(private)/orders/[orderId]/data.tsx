@@ -575,7 +575,7 @@ export default function OrderDetailsPage() {
                 <div className="mt-5">
                   <p className="text-[15px] leading-20 text-gray-700 font-semibold">
                     {t(
-                      "Thank you very much for your review! It's great that you took the time to provide feedback."
+                      "Thank you very much for your review! It's great that you took the time to provide feedback"
                     )}
                   </p>
 
@@ -1039,6 +1039,9 @@ export default function OrderDetailsPage() {
                           ? false
                           : undefined
                       }
+                      className={clsx(
+                        "text-primary text-14 p-[0!important] font-semibold !w-fit"
+                      )}
                     >
                       <Button
                         block
@@ -1049,9 +1052,9 @@ export default function OrderDetailsPage() {
                           order.COMMON_STATUS == "CANCELLED"
                         }
                         target="_blank"
-                        href={`/api/v2/orders/get-invoice?sessionId=${order.SESSION_ID}&orderId=${order.ID}`}
+                        href={`${process.env.NEXT_PUBLIC_BACKEND_URL}/api/v2/orders/get-invoice-by-session-id?sessionId=${order.SESSION_ID}`}
                         className={clsx(
-                          "text-primary text-14 p-[0!important] font-semibold !w-fit"
+                          "text-primary text-14 p-[0!important] font-semibold w-fit!"
                         )}
                       >
                         Download

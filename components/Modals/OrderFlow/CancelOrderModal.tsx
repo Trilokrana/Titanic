@@ -24,13 +24,13 @@ const validationSchema = Yup.object().shape({
 });
 
 const reasons = [
-  "The link target was not accepted by the publisher.",
-  "The anchor text was not accepted by the publisher.",
-  "The topic contradicts the publisher's guidelines.",
-  "The publisher is absent.",
-  "The publisher is not currently accepting guest posts.",
-  "The publisher only offers no-follow links.",
-  "The publisher only publishes advertorials.",
+  "The link target was not accepted by the publisher",
+  "The anchor text was not accepted by the publisher",
+  "The topic contradicts the publisher's guidelines",
+  "The publisher is absent",
+  "The publisher is not currently accepting guest posts",
+  "The publisher only offers no-follow links",
+  "The publisher only publishes advertorials",
 ];
 
 export default function CancelOrderModal({
