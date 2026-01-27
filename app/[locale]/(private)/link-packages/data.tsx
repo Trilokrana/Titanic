@@ -57,6 +57,16 @@ const StyledSliderContainer = styled.div`
   .ant-slider-mark {
     margin-top: 12px;
   }
+
+  .ant-slider .ant-slider-handle::after {
+    background-color: #3e4fea;
+  }
+
+  .ant-slider .ant-slider-handle:hover::after,
+  .ant-slider .ant-slider-handle:active::after,
+  .ant-slider .ant-slider-handle:focus-visible::after {
+    background-color: #3e4fea;
+  }
 `;
 
 interface IStyledAnsProps {
@@ -985,7 +995,7 @@ export default function LinkPackage() {
                       {formatNumber(
                         Math.round(
                           selectedEnterprisePackage?.PRICE *
-                            (1 - selectedEnterprisePackage?.SALE / 100)
+                          (1 - selectedEnterprisePackage?.SALE / 100)
                         ),
                         lang
                       )}
@@ -1043,7 +1053,7 @@ export default function LinkPackage() {
                   }}
                 >
                   {selectedEnterprisePackage &&
-                  isInCart(selectedEnterprisePackage) ? (
+                    isInCart(selectedEnterprisePackage) ? (
                     <div className="flex items-center justify-center">
                       <Button
                         type="text"
@@ -1064,9 +1074,9 @@ export default function LinkPackage() {
                       >
                         {selectedEnterprisePackage
                           ? cart.ITEMS?.filter(
-                              (i) =>
-                                i.OT_PRODUCT_ID == selectedEnterprisePackage.ID
-                            )?.length
+                            (i) =>
+                              i.OT_PRODUCT_ID == selectedEnterprisePackage.ID
+                          )?.length
                           : 0}
                       </span>
                       <Button

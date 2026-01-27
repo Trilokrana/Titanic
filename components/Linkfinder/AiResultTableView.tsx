@@ -256,8 +256,8 @@ const AiResultTableView = ({
                   const newLinks = e.target.checked
                     ? [...prev.COMPETITORS_LINK, item.DOMAIN]
                     : prev.COMPETITORS_LINK.filter(
-                      (domain) => domain !== item.DOMAIN
-                    );
+                        (domain) => domain !== item.DOMAIN
+                      );
 
                   const updated = {
                     ...prev,
@@ -658,7 +658,7 @@ const AiResultTableView = ({
 
             <Button
               className={clsx(
-                "group border h-[40px]!  text-14 dark:hover:!border-[#e1ff00] dark:hover:!text-[#e1ff00]",
+                "group border h-[40px]! w-[100px]! text-14 dark:hover:!border-[#e1ff00] dark:hover:!text-[#e1ff00]",
                 { "opacity-60": !productsCount }
               )}
               onClick={handleExport}
