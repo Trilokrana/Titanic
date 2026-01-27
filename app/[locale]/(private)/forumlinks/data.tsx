@@ -46,6 +46,17 @@ const StyledSliderContainer = styled.div`
   .ant-slider-mark {
     margin-top: 12px;
   }
+
+  /* Force filled thumb for normal state; keep hover/focus matching */
+  .ant-slider .ant-slider-handle::after {
+    background-color: #3e4fea;
+  }
+
+  .ant-slider .ant-slider-handle:hover::after,
+  .ant-slider .ant-slider-handle:active::after,
+  .ant-slider .ant-slider-handle:focus-visible::after {
+    background-color: #3e4fea;
+  }
 `;
 
 interface IStyledAnsProps {

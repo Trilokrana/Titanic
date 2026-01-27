@@ -821,11 +821,3 @@ select:focus {
 .picker-container .grid.grid-cols-7 button[class*="bg-primary-"] {
     color: white !important;
 } 
-
-.fulfillments-view .ant-tabs-nav::before {
-  border: 0px !important;
-}
-
-.fulfillments-view .ant-tabs-nav-list {
-  border-bottom: 1px solid #dee8f4;
-}
