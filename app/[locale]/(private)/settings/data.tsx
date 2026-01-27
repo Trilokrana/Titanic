@@ -567,10 +567,8 @@ export default function Settings() {
 
                     <Formik
                       initialValues={{
-                        dial_code: customer?.PHONE?.split(" ")?.[0] || "+49",
-                        phone:
-                          customer?.PHONE?.split(" ")?.slice(1)?.join(" ") ||
-                          "",
+                        dial_code: "+49",
+                        phone: "",
                         password: "",
                       }}
                       validationSchema={ChangePhoneSchema}
