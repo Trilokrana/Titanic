@@ -96,7 +96,7 @@ export default function AdminAuditLogsPage() {
                 : log.ACTION.includes("UPDATE")
                   ? "bg-yellow-50 text-yellow-600"
                   : "bg-green-50 text-green-600"
-            }`}
+          }`}
         >
           {log.ACTION}
         </span>
@@ -156,7 +156,7 @@ export default function AdminAuditLogsPage() {
             {t("emptyState")}
           </div>
         ) : (
-          <div className="relative pt-3">
+          <div className="relative">
             <div className="absolute w-full z-[2] top-0">
               <hr className="w-full absolute -top-[1px]" />
               <hr className="w-full absolute top-[42px] border-outline-2" />

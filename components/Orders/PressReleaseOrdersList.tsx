@@ -203,7 +203,7 @@ export default function PressReleaseOrdersList({
             <Spinner />
           </div>
         ) : (
-          <div className="relative pt-3">
+          <div className="relative">
             <div className="absolute w-full z-[2] top-0">
               <hr className="w-full absolute -top-[1px]" />
               <hr className="w-full absolute top-[44px]" />

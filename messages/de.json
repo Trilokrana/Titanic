@@ -2317,7 +2317,9 @@
     "Not set": "Nicht gesetzt",
     "Change phone number": "Telefonnummer ändern",
     "New phone number": "Neue Telefonnummer",
-    "Phone number": "Telefonnummer"
+    "Phone number": "Telefonnummer",
+    "Only digits are allowed": "Nur Ziffern sind erlaubt",
+    "Enter a valid phone number": "Geben Sie eine gültige Telefonnummer ein"
   },
   "billing": {
     "Billing": "Abrechnung",
