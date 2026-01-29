@@ -133,7 +133,6 @@ export type PermissionKey =
   // BATCH UPLOAD
   | "BATCH_UPLOAD-ALL-view"
   | "BATCH_UPLOAD-ALL-manage"
-  | "BATCHES-ALL-manage"
 
   // BALANCES
   | "BALANCES-ALL-view"

@@ -206,7 +206,7 @@ export default function AdminBatchSubmissionPage() {
                             </div>
                           ) : (
                             <IUProtected
-                              permissions={["BATCHES-ALL-manage"]}
+                              permissions={["SUBMISSIONS-ALL-manage"]}
                               fallback={
                                 <Tooltip title="You don’t have permission to mark this as read">
                                   <Button
