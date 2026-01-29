@@ -91,79 +91,45 @@ export default function NewOrdersTable({
               </TableCell>
               <TableCell>{getProductName(order)}</TableCell>
               <TableCell>{order.PROJECT ?? "-"}</TableCell>
-              {!!order.LAST_ORDER_ACTIVITY_TYPE ? (
-                <TableCell>
-                  <div
-                    className={cn(
-                      "whitespace-nowrap w-fit h-[22px] px-[14px] border rounded-[16px] capitalize text-center text-12 font-medium flex items-center justify-center",
-                      {
-                        "text-[#067647] border-[#ABEFC6] bg-[#ECFDF3]":
-                          order.COMMON_STATUS === "FINISHED" &&
-                          order.LAST_ORDER_ACTIVITY_TYPE === "ORDER_COMPLETED",
-                        "text-[#026AA2] border-[#B9E6FE] bg-[#F0F9FF]":
-                          (order.COMMON_STATUS === "PROCEEDING" ||
-                            order.COMMON_STATUS === "CUSTOMIZED" ||
-                            (order.COMMON_STATUS === "FINISHED" &&
-                              order.LAST_ORDER_ACTIVITY_TYPE !==
-                                "ORDER_COMPLETED")) &&
-                          order.LAST_ORDER_ACTIVITY_STATUS !==
-                            "ACTION_REQUIRED",
+              {(() => {
+                const isActionRequired =
+                  (order.TEXT_APPROVAL &&
+                    order.TEXT_APPROVAL_LINK?.length &&
+                    !order.TEXT_APPROVED) ||
+                  order.LAST_ORDER_ACTIVITY_STATUS === "ACTION_REQUIRED" ||
+                  order.AWAITING_CONTENT_APPROVAL;
+                const isFinished = order.COMMON_STATUS === "FINISHED";
+                const displayStatus = isActionRequired
+                  ? "action"
+                  : isFinished
+                    ? "FINISHED"
+                    : order.COMMON_STATUS;
 
-                        "!text-[#B54708] !border-[#FEDF89] !bg-[#FFFAEB]":
-                          order.COMMON_STATUS === "PLACED" ||
-                          (order.TEXT_APPROVAL &&
-                            order.TEXT_APPROVAL_LINK?.length &&
-                            !order.TEXT_APPROVED) ||
-                          order.LAST_ORDER_ACTIVITY_STATUS ===
-                            "ACTION_REQUIRED",
-                        "text-content border-outline-2 bg-[#F9FAFB]":
-                          order.COMMON_STATUS === "CANCELLED",
-                      }
-                    )}
-                  >
-                    {t(
-                      ((order.TEXT_APPROVAL &&
-                        order.TEXT_APPROVAL_LINK?.length &&
-                        !order.TEXT_APPROVED) ||
-                      order.LAST_ORDER_ACTIVITY_STATUS === "ACTION_REQUIRED"
-                        ? "action"
-                        : order.COMMON_STATUS === "FINISHED"
-                          ? order.LAST_ORDER_ACTIVITY_TYPE === "ORDER_COMPLETED"
-                            ? "FINISHED"
-                            : "PROCEEDING"
-                          : order.COMMON_STATUS
-                      )?.toLowerCase()
-                    )}
-                  </div>
-                </TableCell>
-              ) : (
-                <TableCell>
-                  <div
-                    className={cn(
-                      "whitespace-nowrap w-fit h-[22px] px-[14px] border rounded-[16px] capitalize text-center text-[12px] font-medium flex items-center justify-center",
-                      {
-                        "text-[#067647] border-[#ABEFC6] bg-[#ECFDF3]":
-                          order.COMMON_STATUS === "FINISHED",
-                        "text-[#026AA2] border-[#B9E6FE] bg-[#F0F9FF]":
-                          order.COMMON_STATUS === "PROCEEDING" ||
-                          (order.COMMON_STATUS === "CUSTOMIZED" &&
-                            !order.AWAITING_CONTENT_APPROVAL),
-                        "text-[#B54708] border-[#FEDF89] bg-[#FFFAEB]":
-                          order.COMMON_STATUS === "PLACED" ||
-                          order.AWAITING_CONTENT_APPROVAL,
-                        "text-content border-outline-2 bg-[#F9FAFB]":
-                          order.COMMON_STATUS === "CANCELLED",
-                      }
-                    )}
-                  >
-                    {t(
-                      order.AWAITING_CONTENT_APPROVAL
-                        ? "action"
-                        : order.COMMON_STATUS?.toLowerCase()
-                    )}
-                  </div>
-                </TableCell>
-              )}
+                return (
+                  <TableCell>
+                    <div
+                      className={cn(
+                        "whitespace-nowrap w-fit h-[22px] px-[14px] border rounded-[16px] capitalize text-center text-12 font-medium flex items-center justify-center",
+                        {
+                          "text-[#067647] border-[#ABEFC6] bg-[#ECFDF3]":
+                            isFinished && !isActionRequired,
+                          "text-[#026AA2] border-[#B9E6FE] bg-[#F0F9FF]":
+                            (order.COMMON_STATUS === "PROCEEDING" ||
+                              order.COMMON_STATUS === "CUSTOMIZED") &&
+                            !isActionRequired,
+                          "text-[#B54708]! border-[#FEDF89]! bg-[#FFFAEB]!":
+                            order.COMMON_STATUS === "PLACED" ||
+                            isActionRequired,
+                          "text-content border-outline-2 bg-[#F9FAFB]":
+                            order.COMMON_STATUS === "CANCELLED",
+                        }
+                      )}
+                    >
+                      {t(displayStatus?.toLowerCase())}
+                    </div>
+                  </TableCell>
+                );
+              })()}
             </TableRow>
           ))}
         </tbody>
