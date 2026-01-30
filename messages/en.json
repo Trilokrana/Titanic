@@ -522,13 +522,6 @@
     "complete_registration": "Complete registration!"
   },
   "Dashboard": {
-    "The link target was not accepted by the publisher": "The link target was not accepted by the publisher.",
-    "The anchor text was not accepted by the publisher": "The anchor text was not accepted by the publisher.",
-    "The topic contradicts the publisher's guidelines": "The topic contradicts the publisher's guidelines.",
-    "The publisher is absent": "The publisher is absent.",
-    "The publisher is not currently accepting guest posts": "The publisher is not currently accepting guest posts.",
-    "The publisher only offers no-follow links": "The publisher only offers no-follow links.",
-    "The publisher only publishes advertorials": "The publisher only publishes advertorials.",
     "Coming Soon": "Coming Soon",
     "ComingSoonMessage": "Dashboard features are being prepared for your role. Stay tuned!",
     "Web Search": "Web Search",
@@ -2311,7 +2304,7 @@
     "Phone number": "Phone number",
     "Only digits are allowed": "Only digits are allowed",
     "Enter a valid phone number": "Enter a valid phone number"
-    },
+  },
   "billing": {
     "Billing": "Billing",
     "Invalid email address": "Invalid email address",
@@ -2845,6 +2838,11 @@
     "Sync from Linkfinder": "Sync from Linkfinder"
   },
   "Orders": {
+    "Company": "Company",
+    "Address": "Address",
+    "City" : "City",
+    "Website" : "Website",
+    "Company Description" : "Company Description",
     "Thank you very much for your review! It's great that you took the time to provide feedback": "Thank you very much for your review! It's great that you took the time to provide feedback.",
     "If you have any more suggestions or questions, don't hesitate to contact us": "If you have any more suggestions or questions, don't hesitate to contact us.",
     "Your opinion is important to us and helps us to continuously improve our service": "Your opinion is important to us and helps us to continuously improve our service.",
@@ -3007,7 +3005,14 @@
     "Produkte": "Products"
   },
   "global": {
-    "of":"of",
+    "The link target was not accepted by the publisher": "The link target was not accepted by the publisher.",
+    "The anchor text was not accepted by the publisher": "The anchor text was not accepted by the publisher.",
+    "The topic contradicts the publisher's guidelines": "The topic contradicts the publisher's guidelines.",
+    "The publisher is absent": "The publisher is absent.",
+    "The publisher is not currently accepting guest posts": "The publisher is not currently accepting guest posts.",
+    "The publisher only offers no-follow links": "The publisher only offers no-follow links.",
+    "The publisher only publishes advertorials": "The publisher only publishes advertorials.",
+    "of": "of",
     "Thank you for your feedback, We will proceed with your order": "Thank you for your feedback. We will proceed with your order.",
     "Country": "Country",
     "Rating": "Rating",

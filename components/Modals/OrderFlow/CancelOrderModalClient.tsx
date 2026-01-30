@@ -27,20 +27,31 @@ export default function CancelOrderModalClient({
   const handleOk = () => setLoading(true);
 
   const handleCancelOrder = async () => {
-    const { data, error } = await Axios.post("/api/v2/orders/cancel-order", {
-      order_id: order.ID,
-      ...apiProps,
-    }).then((res) => res.data);
+    try {
+      const res = await Axios.post("/api/v2/orders/cancel-order", {
+        order_id: order.ID,
+        ...apiProps,
+      });
+      const { data, error } = res?.data ?? {};
 
-    if (!!error) {
-      message.error("SOMETHING_WRONG");
-      return console.log(error);
-    }
+      if (!!error) {
+        message.error("SOMETHING_WRONG");
+        return console.log(error);
+      }
 
-    if (data?.length) {
-      setCustomer({ ...customer, BALANCE: data?.[0]?.NEW_BALANCE });
+
+      const balancePayload = Array.isArray(data) ? data[0] : data;
+      const newBalance = balancePayload ? balancePayload.NEW_BALANCE : undefined;
+      if (newBalance != null) {
+        setCustomer({ ...customer, BALANCE: newBalance });
+      }
       message.success("Order cancelled successfully!");
       onCancelled();
+    } catch (err) {
+      console.error(err);
+      message.error("SOMETHING_WRONG");
+    } finally {
+      setLoading(false);
     }
   };
 
