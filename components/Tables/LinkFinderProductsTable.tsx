@@ -109,9 +109,7 @@ export default function LinkFinderProductsTable({
   const showActionsColumn = hasRolePermission(customer, "MANAGER");
 
   return (
-    <ProductsTable
-      className="table-auto w-full text-[#CECFD2]"
-    >
+    <ProductsTable className="table-auto w-full text-[#CECFD2]">
       <colgroup>
         <col className="w-[370px]" />
         <col className="w-[100px]" />
@@ -250,7 +248,17 @@ export default function LinkFinderProductsTable({
       <tbody>
         <Show IF={loading}>
           <tr className="text-content">
-            <td colSpan={showExplicitOnly ? (showActionsColumn ? 10 : 9) : (showActionsColumn ? 9 : 8)}>
+            <td
+              colSpan={
+                showExplicitOnly
+                  ? showActionsColumn
+                    ? 10
+                    : 9
+                  : showActionsColumn
+                    ? 9
+                    : 8
+              }
+            >
               <div className="h-[200px] flex items-center justify-center">
                 <Spinner />
               </div>
@@ -270,7 +278,17 @@ export default function LinkFinderProductsTable({
               ))
             ) : (
               <tr>
-                <td colSpan={showExplicitOnly ? (showActionsColumn ? 10 : 9) : (showActionsColumn ? 9 : 8)}>
+                <td
+                  colSpan={
+                    showExplicitOnly
+                      ? showActionsColumn
+                        ? 10
+                        : 9
+                      : showActionsColumn
+                        ? 9
+                        : 8
+                  }
+                >
                   <div className="h-[200px] flex items-center justify-center">
                     <div className="max-w-[500px] text-center text-[#94969C] text-14 leading-24">
                       {t("noResultsMessage")}

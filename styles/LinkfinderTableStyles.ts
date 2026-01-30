@@ -96,7 +96,7 @@ export const StyledCheckbox = styled(Checkbox)`
   }
 `;
 
-export const StyledSelect = styled(Select) <{
+export const StyledSelect = styled(Select)<{
   isHighlighted?: boolean;
 }>`
   & .ant-select-selector {
@@ -109,12 +109,11 @@ export const StyledSelect = styled(Select) <{
 
   // /* Center the placeholder text */
   & .ant-select-selection-placeholder {
-     display: flex !important;
-     align-items: center !important;
-     padding-inline-start: 0 !important;
-     color: "#000000" !important;
+    display: flex !important;
+    align-items: center !important;
+    padding-inline-start: 0 !important;
+    color: "#000000" !important;
   }
-
 
   & .ant-select-selector:hover {
     border-color: "#3D50EA" !important;

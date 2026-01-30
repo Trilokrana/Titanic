@@ -101,9 +101,7 @@ export default function LinkFinderProductsTableAdminNew({
   const t = useTranslations("global");
 
   return (
-    <ProductsTable
-      className="table-auto w-full text-[#CECFD2]"
-    >
+    <ProductsTable className="table-auto w-full text-[#CECFD2]">
       <colgroup>
         <col className="w-[370px]" />
         <col className="w-[100px]" />
