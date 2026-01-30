@@ -520,13 +520,6 @@
     "complete_registration": "Registrierung abschließen!"
   },
   "Dashboard": {
-    "The link target was not accepted by the publisher": "Das Linkziel wurde vom Publisher nicht akzeptiert.",
-    "The anchor text was not accepted by the publisher": "Der Ankertext wurde vom Publisher nicht akzeptiert.",
-    "The topic contradicts the publisher's guidelines": "Das Thema widerspricht den Rahmenbedingungen des Publishers.",
-    "The publisher is absent": "Der Publisher ist abwesend.",
-    "The publisher is not currently accepting guest posts": "Der Publisher bietet derzeit keine Gastbeiträge an.",
-    "The publisher only offers no-follow links": "Der Publisher bietet nur No-Follow-Links an.",
-    "The publisher only publishes advertorials": "Der Publisher veröffentlicht nur Advertorials.",
     "Coming Soon": "Demnächst",
     "ComingSoonMessage": "Dashboard-Funktionen werden für Ihre Rolle vorbereitet. Bleiben Sie dran!",
     "Marketing": "Marketing",
@@ -2849,6 +2842,12 @@
     "Upload link profile!": "Linkprofil hochladen!"
   },
   "Orders": {
+    "This field is mandatory": "Dieses Feld ist ein Pflichtfeld",
+    "Company": "Unternehmen",
+    "Address": "Adresse",
+    "City" : "Stadt",
+    "Website" : "Webseite",
+    "Company Description" : "Unternehmensbeschreibung",
     "Thank you very much for your review! It's great that you took the time to provide feedback": "Herzlichen Dank für deine Bewertung! Es ist großartig, dass du dir die Zeit für ein Feedback genommen hast.",
     "If you have any more suggestions or questions, don't hesitate to contact us": "Falls du noch weitere Anregungen oder Fragen hast, zögere nicht, uns zu kontaktieren.",
     "Your opinion is important to us and helps us to continuously improve our service": "Ihre Meinung ist uns wichtig und hilft uns, unseren Service kontinuierlich zu verbessern",
@@ -3011,6 +3010,13 @@
     "YES_50_EXTRA": "Ja (+50€)"
   },
   "global": {
+    "The link target was not accepted by the publisher": "Das Linkziel wurde vom Publisher nicht akzeptiert.",
+    "The anchor text was not accepted by the publisher": "Der Ankertext wurde vom Publisher nicht akzeptiert.",
+    "The topic contradicts the publisher's guidelines": "Das Thema widerspricht den Rahmenbedingungen des Publishers.",
+    "The publisher is absent": "Der Publisher ist abwesend.",
+    "The publisher is not currently accepting guest posts": "Der Publisher bietet derzeit keine Gastbeiträge an.",
+    "The publisher only offers no-follow links": "Der Publisher bietet nur No-Follow-Links an.",
+    "The publisher only publishes advertorials": "Der Publisher veröffentlicht nur Advertorials.",
     "of": "of",
     "Thank you for your feedback, We will proceed with your order": "Herzlichen Dank für dein Feedback. Wir werden mit deiner Bestellung fortfahren.",
     "Country": "Land",

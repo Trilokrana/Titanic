@@ -65,11 +65,15 @@ export default function DeliverLinkPackageOrderModal({
           ? "/api/admin/order/finish"
           : "/api/v2/fulfillment/deliver-order";
 
-      const resp = await Axios.post(url, {
+      const payload: Record<string, unknown> = {
         ...values,
         ORDER_ID: order.ID,
         DETAIL_ID: order.DETAIL_ID,
-      });
+      };
+      if (payload.EK !== undefined && payload.EK !== null && payload.EK !== "") {
+        payload.EK = Number(payload.EK);
+      }
+      const resp = await Axios.post(url, payload);
 
       const data = resp?.data;
 

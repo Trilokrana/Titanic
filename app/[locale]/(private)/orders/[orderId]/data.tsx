@@ -41,11 +41,10 @@ import copy from "copy-to-clipboard";
 import { ErrorMessage, Field, Form, Formik } from "formik";
 import moment from "moment";
 import { useLocale, useTranslations } from "next-intl";
-import { Link } from "@/i18n/routing";
+import { Link, useRouter } from "@/i18n/routing";
 import { useParams, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import styled from "styled-components";
-import { useRouter } from "@/i18n/routing";
 import CommunityMentionsOrderCustomizeModal from "@/components/Modals/OrderFlow/CommunityMentionsOrderCustomizeModal";
 import { useMessage } from "@/hooks/useMessage";
 import BrandMentionsOrderCustomizeModal from "@/components/Modals/OrderFlow/BrandMentionsOrderCustomizeModal";
@@ -207,6 +206,7 @@ export default function OrderDetailsPage() {
   const handleCancelled = () => {
     router.push("/balance");
     setCancelModalVisible(false);
+    fetchOrder();
   };
 
   const handleCancel = (reason: string) => {
