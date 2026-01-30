@@ -1,7 +1,7 @@
 "use client";
 import BasicMeta from "@/components/Others/BasicMeta";
 import ProductsTable from "@/components/Tables/ProductsTable";
-import { formatNumber } from "@/utils/functions";
+import { formatNumber, savePageVisitsLocalStorage } from "@/utils/functions";
 import {
   ArrowUpIcon,
   MinusCircleIcon,
@@ -10,7 +10,7 @@ import {
 import { ConfigProvider, Segmented, Tabs } from "antd";
 import { useTranslations, useLocale } from "next-intl";
 import Image from "next/image";
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import styled from "styled-components";
 import { Inter } from "next/font/google";
 const inter = Inter({ subsets: ["latin"] });
@@ -73,6 +73,7 @@ export default function Advertorial() {
   const lang = useLocale();
   const [showMore, setShowMore] = useState(null);
   const [tab, setTab] = useState("PR_MEDIA");
+  const hasTrackedVisit = useRef(false);
 
   const TabsList = [
     {
@@ -133,6 +134,13 @@ export default function Advertorial() {
       answer: <div className="text-[14px] leading-[24px]">{t("faq_a7")}</div>,
     },
   ];
+
+  useEffect(() => {
+    if (!hasTrackedVisit.current) {
+      savePageVisitsLocalStorage("ADVERTORIAL");
+      hasTrackedVisit.current = true;
+    }
+  }, []);
 
   return (
     <div className={inter.className}>

@@ -1472,3 +1472,74 @@ export const getPermissionTree = (permissions: string[] = []) => {
     })),
   }));
 };
+
+export const savePageVisitsLocalStorage = async (page: string) => {
+  let visits = localStorage.getItem("page_visits");
+  let visitsObj = visits ? JSON.parse(visits) : {};
+
+  // Get today's date in YYYY-MM-DD format
+  const today = moment().format("YYYY-MM-DD");
+
+  // Initialize page entry if it doesn't exist
+  if (!visitsObj[page]) {
+    visitsObj[page] = {};
+  }
+
+  // Increment today's count
+  visitsObj[page][today] = (visitsObj[page][today] || 0) + 1;
+
+  // Clean up data older than 7 days
+  const sevenDaysAgo = moment().subtract(7, "days").format("YYYY-MM-DD");
+
+  Object.keys(visitsObj).forEach((pageName) => {
+    if (typeof visitsObj[pageName] === "object") {
+      Object.keys(visitsObj[pageName]).forEach((date) => {
+        if (date < sevenDaysAgo) {
+          delete visitsObj[pageName][date];
+        }
+      });
+
+      // Remove page entry if no dates remain
+      if (Object.keys(visitsObj[pageName]).length === 0) {
+        delete visitsObj[pageName];
+      }
+    }
+  });
+
+  localStorage.setItem("page_visits", JSON.stringify(visitsObj));
+};
+
+export const getHighestVisitedPageLocalStorage = () => {
+  const visits = localStorage.getItem("page_visits");
+  const visitsObj = visits ? JSON.parse(visits) : {};
+
+  const sevenDaysAgo = moment().subtract(7, "days").format("YYYY-MM-DD");
+
+  let highestPage: string | null = null;
+  let highestCount = 0;
+
+  Object.keys(visitsObj).forEach((pageName) => {
+    const pageData = visitsObj[pageName];
+
+    if (typeof pageData === "object" && pageData !== null) {
+      const total = Object.entries(pageData).reduce((sum, [date, count]) => {
+        if (date >= sevenDaysAgo) {
+          return sum + (Number(count) || 0);
+        }
+        return sum;
+      }, 0);
+
+      if (total > highestCount) {
+        highestCount = total;
+        highestPage = pageName;
+      }
+    } else if (typeof pageData === "number") {
+      if (pageData > highestCount) {
+        highestCount = pageData;
+        highestPage = pageName;
+      }
+    }
+  });
+
+  return highestPage;
+};

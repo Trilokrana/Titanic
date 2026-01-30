@@ -38,10 +38,16 @@ import OrdersAndTodos from "./OrdersAndTodos";
 import DashboardLearningNews from "./DashboardLearningNews";
 import Axios from "@/utils/axios";
 import Favicon from "@/components/Customized/Favicon";
-import { extractDomain, truncate } from "@/utils/functions";
+import {
+  extractDomain,
+  getHighestVisitedPageLocalStorage,
+  truncate,
+} from "@/utils/functions";
 import { useShared } from "@/context/SharedContext";
 import { hasRolePermission } from "@/utils/functions";
 import { EmptyIllustration } from "@/components/Customized/Illustrations";
+import Linkfinder from "./Linkfinder";
+import Backlinks from "./Backlinks";
 const inter = Inter({ subsets: ["latin"] });
 
 // Interfaces
@@ -368,122 +374,11 @@ export default function dashboard() {
 
             <div className="grid grid-rows-[1fr_1fr] gap-8 h-full">
               {/* Linkfinder */}
-              <div className="p-8 rounded-[20px] bg-[#0C111D]  relative">
-                <div className="flex justify-between items-center">
-                  <div className="text-[#E1FF00] font-medium text-[24px] leading-[100%]">
-                    <div className="relative">
-                      <span className="mr-0.5">{"Linkfinder"}</span>
-                      <AiBadgeIcon
-                        darkMode
-                        className="absolute -right-[22px] top-[2px]"
-                      />
-                    </div>
-                  </div>
-                  <Link href={"/linkfinder-ai"}>
-                    <Button
-                      type="primary"
-                      shape="circle"
-                      $color="#E1FF00"
-                      className="w-[42px]! h-[42px]! flex items-center justify-center z-1"
-                      icon={<ArrowRightIcon className="w-3" />}
-                    />
-                  </Link>
-                </div>
-                <div className="text-[16px] leading-[120%] w-[242px] text-white mt-6">
-                  Best backlink recommendations in seconds
-                </div>
-                <Image
-                  width={316}
-                  height={272}
-                  src="/assets/svg/linkfinder-dashboard-illustration.svg"
-                  alt="illustration"
-                  className="absolute bottom-0 right-0"
-                />
-                <div
-                  style={{
-                    background:
-                      "radial-gradient(47.4% 47.4% at 50% 50%, rgba(62, 79, 234, 0.172) 50.22%, rgba(62, 79, 234, 0) 75.96%)",
-                  }}
-                  className="w-[642px] h-[578px] absolute -bottom-[142px] -right-[72px] rounded-full blur-[15px]"
-                ></div>
-
-                <div className="left-8 bottom-8 absolute w-[68px] flex items-center gap-2">
-                  {linkfinderData &&
-                    linkfinderData?.map((item: any, index: number) => (
-                      <Link href={`/linkfinder-ai/${item.ID}`} key={index}>
-                        <div className="flex flex-col items-center gap-2">
-                          <Favicon
-                            target={item.PROJECT}
-                            className="h-[48px] w-[48px]  rounded-full z-10 text-content"
-                          />
-                          <div className="text-[#8A8D95] text-[11px] text-center whitespace-nowrap font-medium z-10">
-                            {truncate(extractDomain(item.PROJECT), 14)}
-                          </div>
-                        </div>
-                      </Link>
-                    ))}
-                </div>
-              </div>
+              <Linkfinder linkfinderData={linkfinderData} />
 
               <div className="grid grid-cols-2 gap-8 ">
                 {/* Backlinks */}
-                <div className="bg-white p-8 rounded-[20px] h-full self-stretch">
-                  <div className="flex justify-between items-center">
-                    <div className="font-medium text-[24px] leading-[100%]">
-                      Backlinks
-                    </div>
-                    <Link href={"/backlinks"}>
-                      <Button
-                        type="primary"
-                        shape="circle"
-                        size="small"
-                        $color="#F5F8FA"
-                        icon={
-                          <ArrowRightIcon className="w-5 stroke-[#2B456B]!" />
-                        }
-                      />
-                    </Link>
-                  </div>
-                  <div className="mt-6 space-y-3">
-                    <div className="py-[5px] px-3 flex gap-[3px] bg-[#F5F8FA] rounded-[30px] max-w-min max-h-[34px]">
-                      <div className="text-[#2B456B] text-[12px] leading-6 font-medium whitespace-nowrap flex items-center">
-                        Gesamtes Portfolio
-                      </div>
-                    </div>
-
-                    <div className="flex gap-3">
-                      <div className="py-[5px] px-3 flex gap-[3px] bg-[#F5F8FA] rounded-[30px] max-w-min max-h-[34px]">
-                        <div className="text-[#2B456B] text-[12px] leading-6 font-medium whitespace-nowrap flex items-center">
-                          <PrimeIcon className="h-[17px] w-[50px]" />
-                        </div>
-                      </div>
-                      <div className="py-[5px] px-3 flex gap-[3px] bg-[#F5F8FA] rounded-[30px] max-w-min max-h-[34px]">
-                        <div className="text-[#2B456B] text-[12px] leading-6 font-medium whitespace-nowrap flex items-center">
-                          Deals
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="flex gap-3">
-                      <div className="py-[5px] px-3 flex gap-[3px] bg-[#F5F8FA] rounded-[30px] max-w-min max-h-[34px]">
-                        <div className="text-[#2B456B] text-[12px] leading-6 font-medium whitespace-nowrap flex items-center">
-                          New
-                        </div>
-                      </div>
-                      <div className="py-[5px] px-3 flex gap-[3px] bg-[#F5F8FA] rounded-[30px] max-w-min max-h-[34px]">
-                        <div className="text-[#2B456B] text-[12px] leading-6 font-medium whitespace-nowrap flex items-center">
-                          Special Topics
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="py-[5px] px-3 flex gap-[3px] bg-[#F5F8FA] rounded-[30px] max-w-min max-h-[34px]">
-                      <div className="text-[#2B456B] text-[12px] leading-6 font-medium whitespace-nowrap flex items-center">
-                        Nofollow
-                      </div>
-                    </div>
-                  </div>
-                </div>
+                <Backlinks />
                 {/* Deals */}
                 <div className="bg-white p-8 rounded-[20px] h-full">
                   <div className="flex justify-between items-center">
@@ -506,10 +401,18 @@ export default function dashboard() {
                       }}
                     />
                   </div>
-                  <div className="mt-6 space-y-3">
+                  <div
+                    className="mt-6 space-y-3"
+                    onClick={() => {
+                      dealsRef.current?.scrollIntoView({
+                        behavior: "smooth",
+                        block: "start",
+                      });
+                    }}
+                  >
                     {dealsData?.map((item: any, index: number) => (
                       <div
-                        className="py-[5px] px-3 flex gap-[4px] bg-[#F5F8FA] rounded-[30px] max-w-min max-h-[34px]"
+                        className="py-[5px] px-3 flex gap-[4px] bg-[#F5F8FA] rounded-[30px] max-w-min max-h-[34px] cursor-pointer"
                         key={index}
                       >
                         <div className="text-[#2B456B] text-[12px] leading-6 font-medium whitespace-nowrap">

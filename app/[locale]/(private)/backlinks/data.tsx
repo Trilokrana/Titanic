@@ -8,6 +8,7 @@ import ProductsTable from "@/components/Tables/ProductsTable";
 import { useMessage } from "@/hooks/useMessage";
 import { usePathname, useRouter } from "@/i18n/routing";
 import Axios from "@/utils/axios";
+import { savePageVisitsLocalStorage } from "@/utils/functions";
 import { ConfigProvider, Segmented, Tabs } from "antd";
 import clsx from "clsx";
 import { useLocale, useTranslations } from "next-intl";
@@ -109,6 +110,7 @@ export default function Backlinks() {
   const t = useTranslations("Backlinks");
   const lang = useLocale();
   const tableRef = useRef(null);
+  const hasTrackedVisit = useRef(false);
 
   const [tab, setTab] = useState("ALL");
   const [loading, setLoading] = useState(false);
@@ -243,6 +245,12 @@ export default function Backlinks() {
       isBannerHidden("DOMAIN_REQUEST_BANNER_HIDDEN_UNTIL")
     );
     setIsPrBannerHidden(isBannerHidden("PR_BANNER_HIDDEN_UNTIL"));
+
+    if (!hasTrackedVisit.current) {
+      savePageVisitsLocalStorage("BACKLINKS");
+      hasTrackedVisit.current = true;
+    }
+
     fetchData();
   }, []);
 
