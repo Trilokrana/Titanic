@@ -26,13 +26,12 @@ const TrafficChart = dynamic(() => import("@/components/Chart/TrafficChart"), {
 });
 
 export default function LinkfinderTableExpandedRow({
-  data: { record, expanded, section, darkMode = true },
+  data: { record, expanded, section },
 }: {
   data: {
     record: any;
     expanded: boolean;
     section: string;
-    darkMode: boolean;
   };
 }) {
   const t = useTranslations("global");
@@ -81,7 +80,7 @@ export default function LinkfinderTableExpandedRow({
           </div>
         </div>
         {!trafficLoading ? (
-          <TrafficChart data={trafficData} darkMode={darkMode} />
+          <TrafficChart data={trafficData} />
         ) : (
           <div className="h-[150px]">
             <Spin />

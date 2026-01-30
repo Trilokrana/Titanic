@@ -132,27 +132,21 @@ const ProductLogo = ({
 }) => {
   return (
     <div className="relative h-10 w-10 shrink-0">
-      {order.PRODUCT ? (
-        <div
-          className={clsx(
-            "flex h-full w-full items-center justify-center rounded-full bg-[#F5F8FA]",
-            {
-              "bg-[#FFFFFF]": isActive,
-            }
-          )}
-        >
-          <Favicon
-            target={order.PRODUCT}
-            className={clsx("h-[22px] w-[22px] bg-[#F5F8FA]", {
-              "bg-[#FFFFFF]": isActive,
-            })}
-          />
-        </div>
-      ) : (
-        <div className="flex h-full w-full items-center justify-center rounded-full bg-[#FFFFFF] font-semibold text-[#2B456B]">
-          {order.OT_PRODUCT_NAME ? order.OT_PRODUCT_NAME[0]?.toUpperCase() : ""}
-        </div>
-      )}
+      <div
+        className={clsx(
+          "flex h-full w-full items-center justify-center rounded-full bg-[#F5F8FA]",
+          {
+            "bg-[#FFFFFF]": isActive,
+          }
+        )}
+      >
+        <Favicon
+          target={order.PRODUCT ?? `linkbroker.de`}
+          className={clsx("h-[22px] w-[22px]", {
+            "rounded-full": order.PRODUCT === null,
+          })}
+        />
+      </div>
     </div>
   );
 };
@@ -318,7 +312,13 @@ const OrderProgress = ({ activeOrder }: { activeOrder: IOrder }) => {
   );
 };
 
-const StatusTag = ({ commonStatus }: { commonStatus: string | undefined }) => {
+const StatusTag = ({
+  order,
+  commonStatus,
+}: {
+  order: IOrder | null | undefined;
+  commonStatus: string | undefined;
+}) => {
   let bgColor = "";
   let textColor = "";
   let text = null;
@@ -357,14 +357,29 @@ const StatusTag = ({ commonStatus }: { commonStatus: string | undefined }) => {
     default:
       text = null;
   }
+  console.log("status order", order, commonStatus);
   return (
     <Show IF={text !== null}>
-      <div
-        className={`flex items-center gap-2 rounded-full ${bgColor} px-3 py-[5px] text-[14px] leading-6 font-medium ${textColor}`}
-      >
-        {icon}
-        <span>{text}</span>
-      </div>
+      <>
+        <Show IF={order?.COMMON_STATUS === "PLACED"}>
+          <Link href={`/orders/${order?.ID}?customize=true`}>
+            <button
+              className={`flex cursor-pointer items-center gap-2 rounded-full ${bgColor} px-3 py-[5px] text-[14px] leading-6 font-medium ${textColor}`}
+            >
+              {icon}
+              <span>{text}</span>
+            </button>
+          </Link>
+        </Show>
+        <Show IF={order?.COMMON_STATUS !== "PLACED"}>
+          <div
+            className={`flex items-center gap-2 rounded-full ${bgColor} px-3 py-[5px] text-[14px] leading-6 font-medium ${textColor}`}
+          >
+            {icon}
+            <span>{text}</span>
+          </div>
+        </Show>
+      </>
     </Show>
   );
 };
@@ -512,7 +527,10 @@ const OrdersAndTodos = () => {
                           />
                         </Link>
 
-                        <StatusTag commonStatus={activeOrder?.COMMON_STATUS} />
+                        <StatusTag
+                          order={activeOrder}
+                          commonStatus={activeOrder?.COMMON_STATUS}
+                        />
                       </div>
                     </div>
 
@@ -540,7 +558,10 @@ const OrdersAndTodos = () => {
                       </div>
                     </div>
 
-                    <StatusTag commonStatus={order.COMMON_STATUS} />
+                    <StatusTag
+                      order={order}
+                      commonStatus={order.COMMON_STATUS}
+                    />
                   </div>
                 </Show>
               </Fragment>

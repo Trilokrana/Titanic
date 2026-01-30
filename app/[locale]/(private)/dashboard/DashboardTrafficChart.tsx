@@ -10,11 +10,9 @@ interface ITrafficData {
 
 export default function DashboardTrafficChart({
   data,
-  darkMode = false,
   height = 220,
 }: {
   data: ITrafficData[];
-  darkMode?: boolean;
   height?: number;
 }) {
   const chartOptions = {
@@ -35,7 +33,7 @@ export default function DashboardTrafficChart({
     stroke: {
       curve: "smooth",
       width: 2, // Set stroke width to 2 px
-      colors: [darkMode ? "#FFFFFF" : "#0080FF"], // Set the line color to #0080FF
+      colors: ["#0080FF"], // Set the line color to #0080FF
     },
     fill: {
       type: "gradient",
@@ -43,12 +41,12 @@ export default function DashboardTrafficChart({
         colorStops: [
           {
             offset: 0,
-            color: darkMode ? "#FFFFFF" : "#0080FF",
-            opacity: 0.1,
+            color: "#0080FF",
+            opacity: 0.3,
           },
           {
             offset: 100,
-            color: darkMode ? "#FFFFFF" : "#0080FF",
+            color: "#0080FF",
             opacity: 0, // Completely fade out at the edge
           },
         ],
@@ -60,7 +58,7 @@ export default function DashboardTrafficChart({
         show: true,
         style: {
           fontSize: "10px",
-          colors: darkMode ? "#FFFFFFBF" : "#475467BF",
+          colors: "#475467BF",
         },
       },
       axisBorder: {
@@ -76,14 +74,14 @@ export default function DashboardTrafficChart({
         position: "back",
         opacity: 0.9,
         stroke: {
-          color: darkMode ? "#FFFFFF" : "#0080FF",
+          color: "#0080FF",
           dashArray: 4,
         },
       },
       tooltip: {
         enabled: false,
         style: {
-          background: darkMode ? "#000000" : "#ffffff",
+          background: "#ffffff",
         },
         // offsetY: 5, // Adjust the Y position of the tooltip for the label
       },
@@ -95,7 +93,7 @@ export default function DashboardTrafficChart({
       tickAmount: 4,
     },
     grid: {
-      borderColor: darkMode ? "#2D2D2D" : "#F2F4F7",
+      borderColor: "#F2F4F7",
       strokeDashArray: 1, // Solid lines, change to a higher number for dashed lines
       xaxis: { lines: { show: false } },
       yaxis: { lines: { show: true } },
@@ -133,7 +131,7 @@ export default function DashboardTrafficChart({
       marker: {
         show: false, // Disable the default marker
       },
-      theme: darkMode ? "dark" : "light",
+      theme: "light",
     },
     markers: {
       size: 0, // Remove default markers on the line

@@ -61,12 +61,12 @@ const MetricsFormattedNumber = (num: number) => {
   const sign = num < 0 ? "-" : "";
 
   if (absNum >= 1000000) {
-    return sign + (absNum / 1000000).toFixed(1).replace(/\.0$/, "") + "M";
+    return sign + (absNum / 1000000).toFixed(2).replace(/\.?0+$/, "") + "M";
   }
   if (absNum >= 1000) {
-    return sign + (absNum / 1000).toFixed(1).replace(/\.0$/, "") + "K";
+    return sign + (absNum / 1000).toFixed(2).replace(/\.?0+$/, "") + "K";
   }
-  return num?.toString();
+  return sign + absNum.toFixed(2).replace(/\.?0+$/, "");
 };
 
 const TabLabel = React.memo(({ project }: { project: Project }) => (
@@ -251,7 +251,6 @@ const TabContent = ({ activeKey }: { activeKey: string | undefined }) => {
                     <div className="h-[100px]">
                       <DashboardTrafficChart
                         data={trafficHistory}
-                        darkMode={false}
                         height={100}
                       />
                     </div>
@@ -501,8 +500,10 @@ const CreateProjectLabel = React.memo(() => (
 
 const CreateProjectTabContent = ({
   onCreateProject,
+  projects,
 }: {
   onCreateProject: (project: string) => void;
+  projects: Project[];
 }) => {
   const [inputProject, setInputProject] = useState<string>("");
   return (
@@ -524,8 +525,18 @@ const CreateProjectTabContent = ({
           }}
         >
           <div className="text-center text-[#2B456B] text-[24px] font-medium leading-[120%]">
-            Add your first project <br />
-            to view your Statistics
+            <Show IF={projects.length > 0}>
+              <span>
+                Add project <br />
+                to view your Statistics
+              </span>
+            </Show>
+            <Show IF={projects.length === 0}>
+              <span>
+                Add your first project <br />
+                to view your Statistics
+              </span>
+            </Show>
           </div>
           <Input
             placeholder="Your Website URL"
@@ -583,6 +594,7 @@ const ProjectTabs = ({
       children: (
         <CreateProjectTabContent
           onCreateProject={(project) => handleCreateProject(project)}
+          projects={projects}
         />
       ),
       key: "create",

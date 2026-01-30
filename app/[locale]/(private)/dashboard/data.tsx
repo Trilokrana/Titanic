@@ -33,21 +33,15 @@ import Image from "next/image";
 import BlackWeekBanner from "@/components/Others/BlackWeekBanner";
 import NewYearBonus from "@/components/Others/NewYearBonus";
 import ProjectTabs from "./ProjectTabs";
-import DashboardCards from "./DashboardCards";
 import OrdersAndTodos from "./OrdersAndTodos";
 import DashboardLearningNews from "./DashboardLearningNews";
 import Axios from "@/utils/axios";
-import Favicon from "@/components/Customized/Favicon";
-import {
-  extractDomain,
-  getHighestVisitedPageLocalStorage,
-  truncate,
-} from "@/utils/functions";
 import { useShared } from "@/context/SharedContext";
 import { hasRolePermission } from "@/utils/functions";
 import { EmptyIllustration } from "@/components/Customized/Illustrations";
 import Linkfinder from "./Linkfinder";
 import Backlinks from "./Backlinks";
+import DashboardBanners from "./DashboardBanners";
 const inter = Inter({ subsets: ["latin"] });
 
 // Interfaces
@@ -329,13 +323,22 @@ export default function dashboard() {
                 >
                   View Marketplace Tour
                 </Button>
-                <Button
-                  type="default"
-                  icon={<QuestionCircleOutlined />}
-                  className="rounded-[42px]! h-12! text-[16px]"
+                <Link
+                  target="_blank"
+                  href={
+                    lang === "de"
+                      ? "https://calendly.com/d/cpnv-wzq-ztc/personliches-beratungsgesprach"
+                      : "https://calendly.com/d/cqkv-txq-9p9/personal-consultation"
+                  }
                 >
-                  Book a call
-                </Button>
+                  <Button
+                    type="default"
+                    icon={<QuestionCircleOutlined />}
+                    className="rounded-[42px]! h-12! text-[16px]"
+                  >
+                    Book a call
+                  </Button>
+                </Link>
               </div>
             </div>
           </div>
@@ -430,7 +433,7 @@ export default function dashboard() {
           </div>
 
           <div className="col-span-12 mt-8">
-            <DashboardCards />
+            <DashboardBanners />
           </div>
 
           <div className="col-span-12 mt-8">

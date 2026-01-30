@@ -7,13 +7,54 @@ import {
   RightOutlined,
   CaretDownOutlined,
 } from "@ant-design/icons";
-import { Dropdown, Spin } from "antd";
+import { Select, Spin } from "antd";
 import Button from "@/components/Customized/Button";
 import { ArrowUpRightSvg } from "./icons";
 import Axios from "@/utils/axios";
 import { Link } from "@/i18n/routing";
 import { useShared } from "@/context/SharedContext";
 import Show from "@/components/Others/Show";
+import styled from "styled-components";
+
+const StyledSelect = styled(Select)`
+  &.ant-select {
+    height: 42px;
+
+    .ant-select-selector {
+      height: 42px !important;
+      width: 108px !important;
+      border-radius: 100px !important;
+      padding: 0 12px !important;
+      border: 1px solid #e4e7ec !important;
+      background: #f5f8fa !important;
+      display: flex;
+      align-items: center;
+      box-shadow: 0px 1px 2px 0px rgba(16, 24, 40, 0.05) !important;
+
+      &:hover {
+        border-color: #d0d5dd !important;
+      }
+    }
+
+    &.ant-select-focused .ant-select-selector {
+      border-color: #3e4fea !important;
+    }
+
+    .ant-select-selection-item {
+      display: flex;
+      align-items: center;
+      font-weight: 500;
+      font-size: 14px;
+      line-height: 20px;
+      color: #344054;
+    }
+
+    .ant-select-arrow {
+      color: #667085;
+      font-size: 12px;
+    }
+  }
+`;
 
 interface INews {
   id: string;
@@ -35,61 +76,13 @@ interface IVideo {
   thumbnail: string;
 }
 
-const LEARNING_LIST = [
-  {
-    id: 1,
-    image: "/assets/png/dashboard-learning1.png",
-    duration: "20 min",
-    title: "So haben wir AkkuShop auf Platz 1 bei Google gebracht",
-    platform: "YouTube",
-    avatar: "/assets/png/avatar1.png",
-  },
-  {
-    id: 2,
-    image: "/assets/png/dashboard-learning2.png",
-    duration: "20 min",
-    title: "So haben wir AkkuShop auf Platz 1 bei Google gebracht",
-    platform: "YouTube",
-    avatar: "/assets/png/avatar1.png",
-  },
-];
-
-// function ShowAllDropdown() {
-//   const [open, setOpen] = useState(false);
-
-//   const items = [
-//     { key: "latest", label: <span className="text-[#2B456B]">Latest</span> },
-//     { key: "popular", label: <span className="text-[#2B456B]">Popular</span> },
-//     {
-//       key: "trending",
-//       label: <span className="text-[#2B456B]">Trending</span>,
-//     },
-//   ];
-
-//   return (
-//     <Dropdown
-//       menu={{ items }}
-//       trigger={["click"]}
-//       placement="bottomRight"
-//       open={open}
-//       onOpenChange={setOpen}
-//     >
-//       <Button
-//         type="default"
-//         className="!rounded-full !bg-[#F5F8FA] !px-3 !py-[5px] !h-auto !text-[16px] !leading-6 !font-medium !text-[#2B456B] flex items-center gap-2"
-//       >
-//         <CaretDownOutlined /> Show all
-//       </Button>
-//     </Dropdown>
-//   );
-// }
-
 export default function DashboardLearningNews() {
   const { setBecomePublisherModelOpen, setFeatureRequestModelOpen } =
     useShared();
 
   const [news, setNews] = useState<INews[]>([]);
   const [loadingNews, setLoadingNews] = useState(false);
+  const [newsType, setNewsType] = useState("all");
 
   const [videos, setVideos] = useState<IVideo[]>([]);
   const [loadingVideos, setLoadingVideos] = useState(false);
@@ -144,10 +137,12 @@ export default function DashboardLearningNews() {
     }
   };
 
-  const fetchNews = async () => {
+  const fetchNews = async (type = "all") => {
     try {
       setLoadingNews(true);
-      const res = await Axios.get("/api/v2/dashboard/get-dashboard-news");
+      const res = await Axios.get("/api/v2/dashboard/get-dashboard-news", {
+        params: { type },
+      });
       setNews(res.data.news);
       console.log("Fetched news data:", res.data.news);
     } catch (error) {
@@ -175,8 +170,11 @@ export default function DashboardLearningNews() {
 
   useEffect(() => {
     fetchYoutubeData();
-    fetchNews();
   }, []);
+
+  useEffect(() => {
+    fetchNews(newsType);
+  }, [newsType]);
 
   return (
     <div className="grid grid-cols-3 !gap-x-[34px] items-start">
@@ -263,6 +261,25 @@ export default function DashboardLearningNews() {
           <div className="font-medium text-[24px] leading-[100%] text-[#2B456B]">
             News
           </div>
+          <StyledSelect
+            value={newsType}
+            // @ts-ignore
+            onChange={(value: string) => setNewsType(value)}
+            options={[
+              { value: "all", label: "Show all" },
+              { value: "blog", label: "Blog" },
+              { value: "news", label: "News" },
+            ]}
+            suffixIcon={null}
+            optionRender={(option) => <span>{option.label}</span>}
+            labelRender={({ label }) => (
+              <div className="flex items-center gap-2 w-full justify-center">
+                <CaretDownOutlined />
+                <span>{label}</span>
+              </div>
+            )}
+            popupMatchSelectWidth={130}
+          />
         </div>
 
         <Show IF={loadingNews}>

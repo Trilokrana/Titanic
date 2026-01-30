@@ -4,12 +4,15 @@ import React from "react";
 import Image from "next/image";
 import Button from "@/components/Customized/Button";
 import { DashboardCheckIcon, ArrowUpRightSvg } from "./icons";
+import { Link } from "@/i18n/routing";
+import { useLocale } from "next-intl";
 
 const Meetingbuchen = () => {
   alert("Meetingbuchen");
 };
 
-export default function DashboardCards() {
+export default function DashboardBanners() {
+  const lang = useLocale();
   return (
     <div className="w-full">
       <div className="relative overflow-hidden rounded-[20px] min-h-[340px]">
@@ -24,7 +27,7 @@ export default function DashboardCards() {
         <div className="pointer-events-none absolute inset-0">
           <div className="absolute left-[32%] top-1/2 -translate-y-1/2">
             <Image
-              src="/assets/png/dashboard-card3.png"
+              src="/assets/png/dashboard-card4.png"
               alt="Question mark illustration"
               width={467}
               height={467}
@@ -69,13 +72,22 @@ export default function DashboardCards() {
             </li>
           </ul>
 
-          <Button
-            type="primary"
-            onClick={Meetingbuchen}
-            className="mt-8 rounded-[42px]! h-12! px-6! text-base! flex items-center gap-2"
+          <Link
+            target="_blank"
+            href={
+              lang === "de"
+                ? "https://calendly.com/d/cpnv-wzq-ztc/personliches-beratungsgesprach"
+                : "https://calendly.com/d/cqkv-txq-9p9/personal-consultation"
+            }
           >
-            Meeting buchen <ArrowUpRightSvg />
-          </Button>
+            <Button
+              type="primary"
+              onClick={Meetingbuchen}
+              className="mt-8 rounded-[42px]! h-12! px-6! text-base! flex items-center gap-2"
+            >
+              Meeting buchen <ArrowUpRightSvg />
+            </Button>
+          </Link>
         </div>
       </div>
     </div>
@@ -97,7 +109,7 @@ export default function DashboardCards() {
 //   alert("Mehrerfahren");
 // };
 
-// export default function DashboardCards() {
+// export default function DashboardBanners() {
 //   return (
 //     <div className="grid grid-cols-2 gap-x-[34px]">
 //       {/* LEFT CARD */}

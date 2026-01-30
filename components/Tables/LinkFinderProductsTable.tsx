@@ -14,12 +14,10 @@ import clsx from "clsx";
 import { useShared } from "@/context/SharedContext";
 import { hasRolePermission } from "@/utils/functions";
 
-const ProductsTable = styled.table<{ $darkMode: boolean }>`
+const ProductsTable = styled.table`
   th {
-    border-top: ${({ $darkMode }) =>
-      $darkMode ? "1px solid #FFFFFF1A" : "1px solid #E5E7EB"};
-    border-bottom: ${({ $darkMode }) =>
-      $darkMode ? "1px solid #FFFFFF1A" : "1px solid #E5E7EB"};
+    border-top: "1px solid #E5E7EB";
+    border-bottom: "1px solid #E5E7EB";
   }
 `;
 
@@ -106,14 +104,12 @@ export default function LinkFinderProductsTable({
   sorting,
   onSort,
 }: LinkFinderProductsTableProps) {
-  const { darkMode } = useTheme();
   const { customer } = useShared();
   const t = useTranslations("LinkFinderProductsTable");
   const showActionsColumn = hasRolePermission(customer, "MANAGER");
 
   return (
     <ProductsTable
-      $darkMode={darkMode}
       className="table-auto w-full text-[#CECFD2]"
     >
       <colgroup>
