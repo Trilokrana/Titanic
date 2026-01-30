@@ -117,31 +117,38 @@ export default function PressReleaseOrdersList({
   };
 
   const fetchInitialData = async () => {
-    let { data, error, count } = await Axios.post(
-      "/api/admin/press-release/get-fulfillments",
-      {
-        search,
-        page,
-        pageSize,
-        status,
+    try {
+      let { data, error, count } = await Axios.post(
+        "/api/admin/press-release/get-fulfillments",
+        {
+          search,
+          page,
+          pageSize,
+          status,
+        }
+      ).then((res) => res.data);
+
+      if (!!error) {
+        console.log(error);
+        message.error(error.message);
+        return;
       }
-    ).then((res) => res.data);
 
-    if (!!error) {
-      console.log(error);
-      return message.error(error.message);
-    }
+      setCount(count ?? 0);
+      setPageCount(Math.ceil((count ?? 0) / pageSize) ?? 0);
+      // @ts-ignore
+      setOrders(data);
 
-    setCount(count ?? 0);
-    setPageCount(Math.ceil((count ?? 0) / pageSize) ?? 0);
-    // @ts-ignore
-    setOrders(data);
-    setLoading(false);
-
-    if (!enableFilters) {
-      setTimeout(() => {
-        setEnableFilters(true);
-      }, 1000);
+      if (!enableFilters) {
+        setTimeout(() => {
+          setEnableFilters(true);
+        }, 1000);
+      }
+    } catch (err) {
+      console.error(err);
+      message.error("An unexpected error occurred.");
+    } finally {
+      setLoading(false);
     }
   };
 
