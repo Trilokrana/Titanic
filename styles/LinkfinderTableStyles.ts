@@ -11,7 +11,9 @@ export const CustomCollapse = styled(Collapse)`
   }
 `;
 
-export const JointInputPrice = styled(Space)`
+export const JointInputPrice = styled(Space)<{
+  darkMode?: boolean;
+}>`
   & .ant-input-number {
     width: 100%;
     height: 40px;
@@ -19,27 +21,30 @@ export const JointInputPrice = styled(Space)`
     display: flex;
     justify-content: center;
     align-items: center;
-    background: "#fff";
-    border-color: "#ccc";
+    background: ${({ darkMode }) => (darkMode ? "#0C111D" : "#fff")};
+    border-color: ${({ darkMode }) => (darkMode ? "#333741" : "#ccc")};
   }
 
   & .ant-input-number-focused {
-    border-color: "#3D50EA" !important;
+    border-color: ${({ darkMode }) =>
+      darkMode ? "#e1ff00" : "#3D50EA"} !important;
   }
 
   & input {
     text-align: center !important;
     font-size: 12px !important;
-    color: "#000000";
+    color: ${({ darkMode }) => (darkMode ? "#ffffff" : "#000000")};
     background-color: transparent; // Optional if input inherits from parent
   }
 
   .ant-input-number-handler-wrap {
     .ant-input-number-handler {
+      color: ${({ darkMode }) => (darkMode ? "#ffffff" : "inherit")};
       &:hover {
         .ant-input-number-handler-up-inner,
         .ant-input-number-handler-down-inner {
-          color: "#3D50EA" !important;
+          color: ${({ darkMode }) =>
+            darkMode ? "#e1ff00" : "#3D50EA"} !important;
         }
       }
     }
@@ -50,7 +55,9 @@ export const JointInputPrice = styled(Space)`
     outline: none;
   }
 `;
-export const JointInput = styled(Space)`
+export const JointInput = styled(Space)<{
+  darkMode?: boolean;
+}>`
   width: 100%;
 
   .ant-input {
@@ -63,27 +70,32 @@ export const JointInput = styled(Space)`
     text-align: center !important;
     font-size: 12px !important;
     border-radius: 4px;
-    border-color: "#eaecf0";
-    background: "#fff";
-    color: "#000000";
+    border-color: ${({ darkMode }) => (darkMode ? "#333741" : "#eaecf0")};
+    background: ${({ darkMode }) => (darkMode ? "#0C111D" : "#fff")};
+    color: ${({ darkMode }) => (darkMode ? "#ffffff" : "#000000")};
   }
 
   .ant-input:focus,
   .ant-input-focused {
-    border-color: "#3d50ea" !important;
+    border-color: ${({ darkMode }) =>
+      darkMode ? "#e1ff00" : "#3d50ea"} !important;
     box-shadow: none !important;
     outline: none !important;
   }
 
   .ant-input::placeholder {
-    color: "#cfd0d1" !important;
+    color: ${({ darkMode }) => (darkMode ? "#ffffff40" : "#cfd0d1")} !important;
   }
 `;
 
-export const StyledCheckbox = styled(Checkbox)`
+export const StyledCheckbox = styled(Checkbox)<{
+  darkMode?: boolean;
+}>`
   .ant-checkbox-inner {
-    border-color: "#ccc" !important;
-    background-color: "#fff" !important;
+    border-color: ${({ darkMode }) =>
+      darkMode ? "#333741" : "#ccc"} !important;
+    background-color: ${({ darkMode }) =>
+      darkMode ? "#0C111D" : "#fff"} !important;
   }
 
   .ant-checkbox-inner:after {
@@ -91,20 +103,28 @@ export const StyledCheckbox = styled(Checkbox)`
   }
 
   .ant-checkbox-checked .ant-checkbox-inner {
-    border-color: "#3D50EA" !important;
-    background-color: "#3D50EA" !important;
+    border-color: ${({ darkMode }) =>
+      darkMode ? "#e1ff00" : "#3D50EA"} !important;
+    background-color: ${({ darkMode }) =>
+      darkMode ? "#e1ff00" : "#3D50EA"} !important;
+  }
+
+  .ant-checkbox-checked .ant-checkbox-inner:after {
+    border-color: ${({ darkMode }) => (darkMode ? "#222" : "#fff")} !important;
   }
 `;
 
 export const StyledSelect = styled(Select)<{
   isHighlighted?: boolean;
+  darkMode?: boolean;
 }>`
   & .ant-select-selector {
-    border-color: "#ccc" !important;
-    background: "#fff" !important;
+    border-color: ${({ darkMode }) =>
+      darkMode ? "#333741" : "#ccc"} !important;
+    background: ${({ darkMode }) => (darkMode ? "#0C111D" : "#fff")} !important;
     height: 40px !important;
     padding: 4px 4px;
-    color: "#000000" !important;
+    color: ${({ darkMode }) => (darkMode ? "#ffffff" : "#000000")} !important;
   }
 
   // /* Center the placeholder text */
@@ -112,73 +132,90 @@ export const StyledSelect = styled(Select)<{
     display: flex !important;
     align-items: center !important;
     padding-inline-start: 0 !important;
-    color: "#000000" !important;
+    color: ${({ darkMode }) => (darkMode ? "#ffffff40" : "#000000")} !important;
   }
 
   & .ant-select-selector:hover {
-    border-color: "#3D50EA" !important;
+    border-color: ${({ darkMode }) =>
+      darkMode ? "#e1ff00" : "#3D50EA"} !important;
   }
 
   .ant-select-selection-item {
     background: transparent !important;
-    border-color: "#ccc" !important;
+    border-color: ${({ darkMode }) =>
+      darkMode ? "#333741" : "#ccc"} !important;
+    color: ${({ darkMode }) => (darkMode ? "#ffffff" : "#000000")} !important;
   }
 
   input {
     box-shadow: none !important;
     font-size: 12px;
+    color: ${({ darkMode }) => (darkMode ? "#ffffff" : "#000000")} !important;
   }
 
   &:hover .ant-select-selection-placeholder {
-    color: "#3D50EA" !important;
+    color: ${({ darkMode }) => (darkMode ? "#e1ff00" : "#3D50EA")} !important;
   }
 
   &:hover .ant-select-arrow {
-    color: "#3D50EA" !important;
+    color: ${({ darkMode }) => (darkMode ? "#e1ff00" : "#3D50EA")} !important;
   }
 
-  ${({ isHighlighted }) =>
+  .ant-select-arrow {
+    color: ${({ darkMode }) => (darkMode ? "#ffffff" : "inherit")} !important;
+  }
+
+  ${({ isHighlighted, darkMode }) =>
     isHighlighted &&
     `
     .ant-select-selector {
-        border-color: "#3D50EA" !important;
+        border-color: ${darkMode ? "#e1ff00" : "#3D50EA"} !important;
     }
     .ant-select-selection-placeholder {
-      color: "#3D50EA" !important;
+      color: ${darkMode ? "#e1ff00" : "#3D50EA"} !important;
     }
     .ant-select-arrow {
-        color: "#3D50EA" !important;
+        color: ${darkMode ? "#e1ff00" : "#3D50EA"} !important;
     }
   `}
 `;
 
-export const StyledPagination = styled(Pagination)`
+export const StyledPagination = styled(Pagination)<{
+  darkMode?: boolean;
+}>`
   .ant-pagination-item,
   .ant-pagination-prev,
   .ant-pagination-next {
-    border: "1px solid #d9d9d9";
-    background-color: "inherit";
+    border: 1px solid ${({ darkMode }) => (darkMode ? "#333741" : "#d9d9d9")};
+    background-color: ${({ darkMode }) => (darkMode ? "#0C111D" : "inherit")};
+    color: ${({ darkMode }) => (darkMode ? "#ffffff" : "inherit")};
   }
 
   .ant-pagination-item a {
-    color: "inherit";
+    color: ${({ darkMode }) => (darkMode ? "#ffffff" : "inherit")};
+  }
+
+  .ant-pagination-disabled {
+    opacity: 0.4;
   }
 
   .ant-pagination-item-active {
-    background-color: "inherit";
-    border-color: "#1677ff";
-    color: "#1677ff";
+    background-color: ${({ darkMode }) => (darkMode ? "#333741" : "inherit")};
+    border-color: ${({ darkMode }) =>
+      darkMode ? "#e1ff00" : "#1677ff"} !important;
+    color: ${({ darkMode }) => (darkMode ? "#e1ff00" : "#1677ff")};
   }
 
   .ant-pagination-item-active:hover {
-    border-color: "#1677ff";
-    color: "#1677ff";
+    border-color: ${({ darkMode }) =>
+      darkMode ? "#e1ff00" : "#1677ff"} !important;
+    color: ${({ darkMode }) => (darkMode ? "#e1ff00" : "#1677ff")};
   }
 
   .ant-pagination-item-active a {
-    color: "#1677ff";
+    color: ${({ darkMode }) => (darkMode ? "#e1ff00" : "#1677ff")};
   }
   .ant-pagination-item-active:hover a {
-    color: "#1677ff";
+    color: ${({ darkMode }) => (darkMode ? "#e1ff00" : "#1677ff")};
   }
 `;

@@ -25,6 +25,7 @@ interface ThemeContextValue {
   themeKey: ThemeKey;
   setThemeKey: (value: ThemeKey) => void;
   options: ThemeOption[];
+  darkMode: boolean;
 }
 
 const ThemeContext = createContext<ThemeContextValue | null>(null);
@@ -99,7 +100,12 @@ export default function ThemeProvider({
 
   return (
     <ThemeContext.Provider
-      value={{ themeKey, setThemeKey, options: THEME_OPTIONS }}
+      value={{
+        themeKey,
+        setThemeKey,
+        options: THEME_OPTIONS,
+        darkMode: themeKey === "dark",
+      }}
     >
       <StyleProvider hashPriority="low">
         <ConfigProvider theme={mergedAntdTheme}>{children}</ConfigProvider>

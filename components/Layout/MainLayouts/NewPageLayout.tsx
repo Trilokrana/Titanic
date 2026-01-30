@@ -82,7 +82,8 @@ export default function NewPageLayout({
     becomePublisherModelOpen,
     setBecomePublisherModelOpen,
   } = useShared();
-  const { darkMode } = useTheme();
+  const { themeKey } = useTheme();
+  const darkMode = themeKey === "dark";
 
   const { refreshCart } = useShared();
 

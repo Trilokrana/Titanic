@@ -247,7 +247,6 @@ const AiResultTableView = ({
         label: (
           <div className="flex items-center gap-2">
             <StyledCheckbox
-              darkMode={darkMode}
               onClick={(e) => e.stopPropagation()}
               className="text-14 font-normal text-content"
               checked={isChecked}
@@ -281,7 +280,6 @@ const AiResultTableView = ({
       label: (
         <div className="flex items-center gap-2">
           <StyledCheckbox
-            darkMode={darkMode}
             onClick={(e) => e.stopPropagation()}
             className="text-14 font-normal text-content"
             checked={suggestionFilters.IS_LINKFINDER_SUGGESTION}
@@ -305,7 +303,6 @@ const AiResultTableView = ({
       label: (
         <div className="flex items-center gap-2">
           <StyledCheckbox
-            darkMode={darkMode}
             onClick={(e) => e.stopPropagation()}
             className="text-14 font-normal text-content"
             checked={suggestionFilters.IS_TOPIC_RELEVANT}
@@ -326,7 +323,6 @@ const AiResultTableView = ({
       label: (
         <div className="flex items-center gap-2">
           <StyledCheckbox
-            darkMode={darkMode}
             onClick={(e) => e.stopPropagation()}
             className="text-14 font-normal text-content"
             checked={suggestionFilters.IS_COMPETITOR_LINK}
@@ -731,10 +727,11 @@ const AiResultTableView = ({
                       </Dropdown>
 
                       <StyledSelect
-                        darkMode={darkMode}
                         isHighlighted={categories.length > 0}
                         allowClear
-                        popupClassName={darkMode ? "linkfinder-dropdown-dark" : ""}
+                        popupClassName={
+                          darkMode ? "linkfinder-dropdown-dark" : ""
+                        }
                         mode="multiple"
                         variant="filled"
                         placeholder={t("Categories")}
@@ -769,7 +766,7 @@ const AiResultTableView = ({
                         overlayStyle={{ border: "none" }}
                         content={
                           <div className="max-w-[240px]">
-                            <JointInputPrice darkMode={darkMode}>
+                            <JointInputPrice>
                               <InputNumber
                                 min={0}
                                 step={100}
@@ -845,7 +842,7 @@ const AiResultTableView = ({
                             </div>
                           </div>
 
-                          <JointInput darkMode={darkMode}>
+                          <JointInput>
                             <Input
                               placeholder={t("Min")}
                               value={statFilters[index]?.displayMinVal ?? ""}
@@ -1003,7 +1000,6 @@ const AiResultTableView = ({
                 total={productsCount}
                 pageSize={pageSize}
                 onChange={(page) => handlePageChange(page)}
-                darkMode={darkMode}
                 showSizeChanger={false}
               />
             </div>
