@@ -2838,6 +2838,7 @@
     "Sync from Linkfinder": "Sync from Linkfinder"
   },
   "Orders": {
+    "This field is mandatory": "This field is mandatory",
     "Company": "Company",
     "Address": "Address",
     "City" : "City",

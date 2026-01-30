@@ -2842,6 +2842,7 @@
     "Upload link profile!": "Linkprofil hochladen!"
   },
   "Orders": {
+    "This field is mandatory": "Dieses Feld ist ein Pflichtfeld",
     "Company": "Unternehmen",
     "Address": "Adresse",
     "City" : "Stadt",
