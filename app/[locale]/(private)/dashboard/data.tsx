@@ -316,13 +316,13 @@ export default function dashboard() {
               </div>
 
               <div className="flex gap-4">
-                <Button
+                {/* <Button
                   type="primary"
                   icon={<PlayCircleOutlined />}
                   className="rounded-[42px]! h-12! font-medium text-[16px]"
                 >
                   View Marketplace Tour
-                </Button>
+                </Button> */}
                 <Link
                   target="_blank"
                   href={
