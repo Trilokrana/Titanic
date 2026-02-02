@@ -31,6 +31,7 @@ import { ActivityConfigs } from "@/data/activities";
 import { IActivityLog } from "@/types/order";
 import clsx from "clsx";
 import { useRouter } from "@/i18n/routing";
+import { useTranslations } from "next-intl";
 
 interface IACTIVITIES {
   ACTIVITY_TYPE: string;
@@ -385,6 +386,7 @@ const StatusTag = ({
 };
 
 const OrdersAndTodos = () => {
+  const t = useTranslations("Dashboard_v2");
   const router = useRouter();
   const [orders, setOrders] = useState<IOrder[]>([]);
   const [loadingOrders, setLoadingOrders] = useState(false);
@@ -457,7 +459,7 @@ const OrdersAndTodos = () => {
         {/* ORDERS HEADER */}
         <div className="flex items-center justify-between">
           <div className="font-medium text-[24px] leading-[100%] text-[#2B456B]">
-            Orders
+            {t("ORDERS")}
           </div>
 
           <div className="flex items-center gap-3">
@@ -467,7 +469,7 @@ const OrdersAndTodos = () => {
               }
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search order/project"
+              placeholder={t("SEARCH_ORDER_PROJECT")}
               className="!w-[214px] !h-[42px] !rounded-[1000px] !bg-[#F5F8FA] !border-0"
               styles={{
                 input: {
@@ -577,8 +579,8 @@ const OrdersAndTodos = () => {
             }}
           >
             <div className="text-center text-[#2B456B] text-[24px] font-medium leading-[120%]">
-              You have no orders yet. <br />
-              Search for a purchase
+              {t("NO_ORDERS")} <br />
+              {t("SEARCH_PURCHASE")}
             </div>
             <div className="flex gap-[12px] max-w-[490px] flex-wrap justify-center">
               {PRODUCTS.map((product, index) => (

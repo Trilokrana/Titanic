@@ -1511,7 +1511,13 @@ export const savePageVisitsLocalStorage = async (page: string) => {
 
 export const getHighestVisitedPageLocalStorage = () => {
   const visits = localStorage.getItem("page_visits");
-  const visitsObj = visits ? JSON.parse(visits) : {};
+
+  // If no page_visits key exists in localStorage, return "BACKLINKS"
+  if (!visits) {
+    return "BACKLINKS";
+  }
+
+  const visitsObj = JSON.parse(visits);
 
   const sevenDaysAgo = moment().subtract(7, "days").format("YYYY-MM-DD");
 

@@ -5,7 +5,7 @@ import Image from "next/image";
 import Button from "@/components/Customized/Button";
 import { DashboardCheckIcon, ArrowUpRightSvg } from "./icons";
 import { Link } from "@/i18n/routing";
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 
 const Meetingbuchen = () => {
   alert("Meetingbuchen");
@@ -13,6 +13,7 @@ const Meetingbuchen = () => {
 
 export default function DashboardBanners() {
   const lang = useLocale();
+  const t = useTranslations("Dashboard_v2");
   return (
     <div className="w-full">
       <div className="relative overflow-hidden rounded-[20px] min-h-[340px]">
@@ -48,27 +49,25 @@ export default function DashboardBanners() {
 
         <div className="relative z-10 max-w-[520px] p-8">
           <h2 className="font-medium text-2xl leading-[100%] text-[#3E4FEA]">
-            Wir unterstützen dich gerne
+            {t("SUPPORT_BANNER_HEADING")}
           </h2>
 
-          <p className="mt-3 text-base leading-[24px] text-[#2B456B]">
-            um dein Vertrauen bei Kunden und
-            <br />
-            Suchmaschinen zu steigern
+          <p className="mt-3 text-base leading-[24px] text-[#2B456B] max-w-[300px]">
+            {t("SUPPORT_BANNER_TEXT")}
           </p>
 
           <ul className="mt-6 space-y-2">
             <li className="flex items-center gap-3 text-base text-[#2B456B]">
               <DashboardCheckIcon />
-              Entdecke neue Funktionen
+              {t("SUPPORT_BANNER_LIST_1")}
             </li>
             <li className="flex items-center gap-3 text-base text-[#2B456B]">
               <DashboardCheckIcon />
-              Stelle deine Fragen direkt im Call
+              {t("SUPPORT_BANNER_LIST_2")}
             </li>
             <li className="flex items-center gap-3 text-base text-[#2B456B]">
               <DashboardCheckIcon />
-              Unser Team ist für dich da
+              {t("SUPPORT_BANNER_LIST_3")}
             </li>
           </ul>
 
@@ -85,7 +84,7 @@ export default function DashboardBanners() {
               onClick={Meetingbuchen}
               className="mt-8 rounded-[42px]! h-12! px-6! text-base! flex items-center gap-2"
             >
-              Meeting buchen <ArrowUpRightSvg />
+              {t("BOOK_A_MEETING")} <ArrowUpRightSvg />
             </Button>
           </Link>
         </div>

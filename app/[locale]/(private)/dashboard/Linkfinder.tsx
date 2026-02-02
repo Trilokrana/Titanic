@@ -3,6 +3,7 @@ import Favicon from "@/components/Customized/Favicon";
 import { AiBadgeIcon, ArrowRightIcon } from "@/components/Icons";
 import { Link } from "@/i18n/routing";
 import { extractDomain, truncate } from "@/utils/functions";
+import { useTranslations } from "next-intl";
 import Image from "next/image";
 import React from "react";
 
@@ -16,6 +17,7 @@ interface LinkfinderProps {
 }
 
 const Linkfinder = ({ linkfinderData }: LinkfinderProps) => {
+  const t = useTranslations("Dashboard_v2");
   return (
     <div className="p-8 rounded-[20px] bg-[#0C111D] h-[338px] relative">
       <div className="flex justify-between items-center">
@@ -39,7 +41,7 @@ const Linkfinder = ({ linkfinderData }: LinkfinderProps) => {
         </Link>
       </div>
       <div className="text-[16px] leading-[120%] w-[242px] text-white mt-6">
-        Best backlink recommendations in seconds
+        {t("LINKFINDER_INTRO")}
       </div>
       <Image
         width={316}

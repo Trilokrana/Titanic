@@ -3,19 +3,23 @@ import { ArrowRightIcon, PrimeIcon } from "@/components/Icons";
 import Show from "@/components/Others/Show";
 import { Link } from "@/i18n/routing";
 import { getHighestVisitedPageLocalStorage } from "@/utils/functions";
+import { useTranslations } from "next-intl";
 import React from "react";
 
 const Backlinks = () => {
-  const HIGHEST_VISITED_PAGE = getHighestVisitedPageLocalStorage();
+  const t = useTranslations("Dashboard_v2");
+  const HIGHEST_VISITED_PAGE = getHighestVisitedPageLocalStorage() as
+    | string
+    | null;
   const backlinksRow: Array<Array<{ key: string; content: React.ReactNode }>> =
     [
-      [{ key: "portfolio", content: "Gesamtes Portfolio" }],
+      [{ key: "portfolio", content: t("BACKLINKS_PORTFOLIO") }],
       [
         { key: "prime", content: <PrimeIcon className="h-[17px] w-[50px]" /> },
         { key: "deals", content: "Deals" },
       ],
       [
-        { key: "new", content: "New" },
+        { key: "new", content: t("NEW") },
         { key: "special-topics", content: "Special Topics" },
       ],
       [{ key: "nofollow", content: "Nofollow" }],
@@ -60,8 +64,8 @@ const Backlinks = () => {
         </Link>
       </div>
       <div className="mt-6 space-y-3">
-        {computedRows.map((row: any, rowIndex) => {
-          const rowContent = row.map((item: any) => (
+        {computedRows.map((row, rowIndex) => {
+          const rowContent = row.map((item) => (
             <>
               <Show IF={HIGHEST_VISITED_PAGE === "ADVERTORIAL"}>
                 <Link href={`/${item.key}`}>

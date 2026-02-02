@@ -113,7 +113,7 @@ const StyledSegmented = styled(Segmented)`
 export default function dashboard() {
   const { customer } = useShared();
 
-  const t = useTranslations("Dashboard");
+  const t = useTranslations("Dashboard_v2");
   const lang = useLocale();
 
   const [tab, setTab] = useState("DEALS");
@@ -129,11 +129,11 @@ export default function dashboard() {
   const TabsList = [
     {
       value: "DEALS",
-      label: "Deals",
+      label: "DEALS",
     },
     {
       value: "EXPLICIT_DEALS",
-      label: "Special Topics Deals",
+      label: "EXPLICIT_DEALS",
     },
   ];
 
@@ -305,15 +305,10 @@ export default function dashboard() {
           {/* Welcome */}
           <div className="col-span-12 grid grid-cols-2 gap-8 py-8">
             <div className="font-medium text-[48px] leading-[120%] text-[#2B456B]">
-              Welcome {customer?.FNAME}! Enjoy buying backlinks, more
-              efficiently than ever.
+              {t("WELCOME")} {customer?.FNAME}! {t("WELCOME_MSG")}
             </div>
             <div className="p-8 space-y-6">
-              <div className="text-[16px]">
-                Eine neue Plattform kann überwältigend sein. Deshalb haben wir
-                ein Tour Video für dich aufgenommen. Oder buche dir jetzt ein
-                persönliches Einlaitungsgespräch.
-              </div>
+              <div className="text-[16px]">{t("DASHBOARD_INTRO")}</div>
 
               <div className="flex gap-4">
                 {/* <Button
@@ -321,7 +316,7 @@ export default function dashboard() {
                   icon={<PlayCircleOutlined />}
                   className="rounded-[42px]! h-12! font-medium text-[16px]"
                 >
-                  View Marketplace Tour
+                  {t("VIEW_MARKETPLACE_TOUR")}
                 </Button> */}
                 <Link
                   target="_blank"
@@ -336,14 +331,14 @@ export default function dashboard() {
                     icon={<QuestionCircleOutlined />}
                     className="rounded-[42px]! h-12! text-[16px]"
                   >
-                    Book a call
+                    {t("BOOK_A_CALL")}
                   </Button>
                 </Link>
               </div>
             </div>
           </div>
 
-          {/* Data */}
+          {/* Projects, linkfinder, backlinks, deals */}
           <div className="col-span-12 grid grid-cols-2 gap-8">
             {/* Projects */}
             <div className="p-8 rounded-[20px] bg-white space-y-4">
@@ -445,6 +440,7 @@ export default function dashboard() {
           </div>
         </div>
 
+        {/* Deals Table */}
         <div
           className="col-span-12 bg-white rounded-[8px] relative mt-[48px]"
           ref={dealsRef}
@@ -468,7 +464,7 @@ export default function dashboard() {
             items={[
               {
                 key: "DEALS",
-                label: "Deals",
+                label: t("DEALS"),
                 children: (
                   <ProductsTable
                     section="DEALS"
@@ -479,7 +475,7 @@ export default function dashboard() {
               },
               {
                 key: "EXPLICIT_DEALS",
-                label: "Explicit Deals",
+                label: t("EXPLICIT_DEALS"),
                 children: (
                   <ProductsTable
                     section="EXPLICIT_DEALS"

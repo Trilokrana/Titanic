@@ -15,6 +15,7 @@ import { Link } from "@/i18n/routing";
 import { useShared } from "@/context/SharedContext";
 import Show from "@/components/Others/Show";
 import styled from "styled-components";
+import { useTranslations } from "next-intl";
 
 const StyledSelect = styled(Select)`
   &.ant-select {
@@ -77,6 +78,7 @@ interface IVideo {
 }
 
 export default function DashboardLearningNews() {
+  const t = useTranslations("Dashboard_v2");
   const { setBecomePublisherModelOpen, setFeatureRequestModelOpen } =
     useShared();
 
@@ -90,36 +92,36 @@ export default function DashboardLearningNews() {
   const QUICK_ACTIONS = [
     {
       id: 1,
-      title: "Request Feature",
-      subtitle: "Share your ideas with us.",
+      title: t("REQUEST_FEATURE"),
+      subtitle: t("REQUEST_FEATURE_DESC"),
       icon: "/assets/png/dashboard-Shnellzugriff1.png",
       onClick: () => setFeatureRequestModelOpen(true),
     },
     {
       id: 2,
-      title: "Billing",
-      subtitle: "Manage your invoices.",
+      title: t("BILLING"),
+      subtitle: t("BILLING_DESC"),
       icon: "/assets/png/dashboard-Shnellzugriff2.png",
       href: "/billing",
     },
     {
       id: 3,
-      title: "Notifications",
-      subtitle: "Always stay up to date.",
+      title: t("NOTIFICATIONS"),
+      subtitle: t("NOTIFICATIONS_DESC"),
       icon: "/assets/png/dashboard-Shnellzugriff3.png",
       href: "/notifications",
     },
     {
       id: 4,
-      title: "Become a Publisher",
-      subtitle: "Publish your domains here.",
+      title: t("BECOME_A_PUBLISHER"),
+      subtitle: t("BECOME_A_PUBLISHER_DESC"),
       icon: "/assets/png/dashboard-Shnellzugriff4.png",
       onClick: () => setBecomePublisherModelOpen(true),
     },
     {
       id: 5,
-      title: "Support",
-      subtitle: "We're here to help.",
+      title: t("SUPPORT"),
+      subtitle: t("SUPPORT_DESC"),
       icon: "/assets/png/dashboard-Shnellzugriff5.png",
       href: "/support",
     },
@@ -194,7 +196,7 @@ export default function DashboardLearningNews() {
           </Show>
           <Show IF={!loadingVideos && videos.length > 0}>
             <div className="space-y-6">
-              {videos.map((item) => (
+              {videos.slice(0, 2).map((item) => (
                 <div key={item.videoId} className="w-full">
                   {/* YouTube Video */}
                   <div className="relative w-full h-[198px] overflow-hidden rounded-[18px]">

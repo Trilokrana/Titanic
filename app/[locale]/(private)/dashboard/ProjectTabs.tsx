@@ -1,7 +1,7 @@
 "use client";
 import SemiCircleProgressBar from "@/components/Customized/SemiCircleProgressBar";
 import { PlusCircleIcon } from "@/components/Icons";
-import { Input, message, Tabs, Spin, Button } from "antd";
+import { Input, message, Tabs, Spin, Button, Tooltip } from "antd";
 import dynamic from "next/dynamic";
 import React, { useState, useEffect, useMemo, useCallback } from "react";
 import styled from "styled-components";
@@ -18,6 +18,7 @@ import Image from "next/image";
 import Axios from "@/utils/axios";
 import clsx from "clsx";
 import Favicon from "@/components/Customized/Favicon";
+import { useTranslations } from "next-intl";
 const DashboardTrafficChart = dynamic(() => import("./DashboardTrafficChart"), {
   ssr: false,
 });
@@ -61,12 +62,12 @@ const MetricsFormattedNumber = (num: number) => {
   const sign = num < 0 ? "-" : "";
 
   if (absNum >= 1000000) {
-    return sign + (absNum / 1000000).toFixed(2).replace(/\.?0+$/, "") + "M";
+    return sign + (absNum / 1000000).toFixed(1).replace(/\.?0+$/, "") + "M";
   }
   if (absNum >= 1000) {
-    return sign + (absNum / 1000).toFixed(2).replace(/\.?0+$/, "") + "K";
+    return sign + (absNum / 1000).toFixed(1).replace(/\.?0+$/, "") + "K";
   }
-  return sign + absNum.toFixed(2).replace(/\.?0+$/, "");
+  return sign + absNum.toFixed(1).replace(/\.?0+$/, "");
 };
 
 const TabLabel = React.memo(({ project }: { project: Project }) => (
@@ -83,6 +84,8 @@ const TabLabel = React.memo(({ project }: { project: Project }) => (
 ));
 
 const TabContent = ({ activeKey }: { activeKey: string | undefined }) => {
+  const t = useTranslations("Dashboard_v2");
+
   const [metrics, setMetrics] = useState<ProjectMetrics | null>(null);
   const [oldMetrics, setOldMetrics] = useState<ProjectMetrics | null>(null);
   const [trafficHistory, setTrafficHistory] = useState<any[]>([]);
@@ -158,8 +161,10 @@ const TabContent = ({ activeKey }: { activeKey: string | undefined }) => {
         <div className="px-4 pt-4">
           <div className="text-[16px] font-medium pb-1.5">
             <div className="relative">
-              <span>SEO Insights</span>
-              <DashboardInfoIcon className="absolute left-[96px] top-0 w-4" />
+              <span>{t("SEO_INSIGHTS")}</span>
+              <Tooltip title={t("SEO_INSIGHTS_TOOLTIP")}>
+                <DashboardInfoIcon className="absolute left-[96px] top-0 w-4" />
+              </Tooltip>
             </div>
           </div>
           <hr />
@@ -168,7 +173,24 @@ const TabContent = ({ activeKey }: { activeKey: string | undefined }) => {
               <div className="pr-2.5 flex flex-col gap-2 relative">
                 <div className="relative">
                   <span className="leading-normal">Domain Rating (DR)</span>
-                  <DashboardInfoIcon className="absolute left-[132px] top-0 w-4" />
+                  <Tooltip
+                    title={
+                      <div>
+                        <div>
+                          <span className="font-medium">{t("INFO")}:</span>
+                        </div>
+                        <div>{t("DR_TOOLTIP_INFO")}</div>
+                        <div className="mt-2">
+                          <span className="font-medium">
+                            {t("EXPERT_TIP")}:
+                          </span>
+                        </div>
+                        <div>{t("DR_TOOLTIP_EXPERT_TIP")}</div>
+                      </div>
+                    }
+                  >
+                    <DashboardInfoIcon className="absolute left-[132px] top-0 w-4" />
+                  </Tooltip>
                 </div>
 
                 <div className="flex gap-2 -mt-1">
@@ -211,8 +233,19 @@ const TabContent = ({ activeKey }: { activeKey: string | undefined }) => {
             <div className="border-r">
               <div className="px-2.5 flex flex-col gap-2 relative">
                 <div className="relative">
-                  <span className="leading-normal">Organic traffic</span>
-                  <DashboardInfoIcon className="absolute left-[100px] top-0" />
+                  <span className="leading-normal">{t("ORGANIC_TRAFFIC")}</span>
+                  <Tooltip
+                    title={
+                      <div>
+                        <div>
+                          <span className="font-medium">{t("INFO")}:</span>
+                        </div>
+                        <div>{t("ORGANIC_TRAFFIC_TOOLTIP_INFO")}</div>
+                      </div>
+                    }
+                  >
+                    <DashboardInfoIcon className="absolute left-[102px] top-0" />
+                  </Tooltip>
                 </div>
 
                 <div className="flex gap-2 -mt-1">
@@ -263,7 +296,24 @@ const TabContent = ({ activeKey }: { activeKey: string | undefined }) => {
               <div className="pl-2.5 flex flex-col gap-2">
                 <div className="relative">
                   <span className="leading-normal">Keywords</span>
-                  <DashboardInfoIcon className="absolute left-[66px] top-0 w-4" />
+                  <Tooltip
+                    title={
+                      <div>
+                        <div>
+                          <span className="font-medium">{t("INFO")}:</span>
+                        </div>
+                        <div>{t("KEYWORDS_TOOLTIP_INFO")}</div>
+                        <div className="mt-2">
+                          <span className="font-medium">
+                            {t("EXPERT_TIP")}:
+                          </span>
+                        </div>
+                        <div>{t("KEYWORDS_TOOLTIP_EXPERT_TIP")}</div>
+                      </div>
+                    }
+                  >
+                    <DashboardInfoIcon className="absolute left-[66px] top-0 w-4" />
+                  </Tooltip>
                 </div>
 
                 <div className="flex gap-2 -mt-1">
@@ -297,8 +347,25 @@ const TabContent = ({ activeKey }: { activeKey: string | undefined }) => {
 
               <div className="pl-2.5 flex flex-col gap-2">
                 <div className="relative">
-                  <span>Referring Domains</span>
-                  <DashboardInfoIcon className="absolute left-[124px] top-0 w-4" />
+                  <span>{t("REFERRING_DOMAINS")}</span>
+                  <Tooltip
+                    title={
+                      <div>
+                        <div>
+                          <span className="font-medium">{t("INFO")}:</span>
+                        </div>
+                        <div>{t("REFERRING_DOMAINS_TOOLTIP_INFO")}</div>
+                        <div className="mt-2">
+                          <span className="font-medium">
+                            {t("EXPERT_TIP")}:
+                          </span>
+                        </div>
+                        <div>{t("REFERRING_DOMAINS_TOOLTIP_EXPERT_TIP")}</div>
+                      </div>
+                    }
+                  >
+                    <DashboardInfoIcon className="absolute left-[124px] top-0 w-4" />
+                  </Tooltip>
                 </div>
 
                 <div className="flex gap-2 -mt-1">
@@ -327,12 +394,27 @@ const TabContent = ({ activeKey }: { activeKey: string | undefined }) => {
         <div className="px-4 pt-4">
           <div className="text-[16px] font-medium pb-1.5">
             <div className="relative">
-              <span className="leading-normal">AI citations</span>
-              <DashboardInfoIcon className="absolute left-[90px] top-0 w-4" />
+              <span className="leading-normal">{t("AI_CITATIONS")}</span>
+              <Tooltip
+                title={
+                  <div>
+                    <div>
+                      <span className="font-medium">{t("INFO")}:</span>
+                    </div>
+                    <div>{t("AI_CITATIONS_TOOLTIP_INFO")}</div>
+                    <div className="mt-2">
+                      <span className="font-medium">{t("EXPERT_TIP")}:</span>
+                    </div>
+                    <div>{t("AI_CITATIONS_TOOLTIP_EXPERT_TIP")}</div>
+                  </div>
+                }
+              >
+                <DashboardInfoIcon className="absolute left-[90px] top-0 w-4" />
+              </Tooltip>
             </div>
           </div>
           <hr />
-          <div className="grid grid-cols-3 mt-4">
+          {/* <div className="grid grid-cols-3 mt-4">
             <div className="border-r">
               <div className="pr-2.5 flex flex-col gap-2">
                 <div className="flex items-center gap-2 text-sm ">
@@ -464,6 +546,14 @@ const TabContent = ({ activeKey }: { activeKey: string | undefined }) => {
                   </div>
                 </div>
               </div>
+            </div>
+          </div> */}
+          <div
+            style={{ backgroundImage: "url(/assets/png/ai_citation_blur.png)" }}
+            className="h-[230px] bg-no-repeat bg-center bg-contain rounded-[20px] flex justify-between items-center"
+          >
+            <div className="flex-1 text-center text-xl font-semibold text-content">
+              {t("AI_CITATIONS_COMING_SOON")}
             </div>
           </div>
         </div>
