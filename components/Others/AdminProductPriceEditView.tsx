@@ -203,7 +203,7 @@ const AdminProductPriceEditView: React.FC<{
                     onChange={handleChange}
                     suffix={
                       <div className="text-content">
-                        <span className="text-gray-400">Disounted Price:</span>{" "}
+                        <span className="text-gray-400">Discounted Price:</span>{" "}
                         {getDiscountedPrice(values?.PRICE, values?.SALE)}
                       </div>
                     }
@@ -254,7 +254,7 @@ const AdminProductPriceEditView: React.FC<{
                     onChange={handleChange}
                     suffix={
                       <div className="text-content">
-                        <span className="text-gray-400">Disounted Price:</span>{" "}
+                        <span className="text-gray-400">Discounted Price:</span>{" "}
                         {getDiscountedPrice(
                           values?.EXPLICIT_PRICE,
                           values?.EXPLICIT_SALE
@@ -278,13 +278,74 @@ const AdminProductPriceEditView: React.FC<{
                 </div>
               </Show>
 
+              {/* No publisher offers: show product buying price (EK) if it exists, else show warning */}
               <Show IF={!loading && !!!publishers.length}>
-                <div className="col-span-4">
-                  <Alert
-                    message="There is no buying price data available for this product as it is not linked to any publisher offers."
-                    type="warning"
-                    showIcon
-                  />
+                <div className="col-span-4 flex flex-col gap-3">
+                  {product?.EK != null ? (
+                    <>
+                      <Alert
+                        message="This product is not linked to any publisher offers. Buying price below is from the product."
+                        type="info"
+                        showIcon
+                      />
+                      <div className="mt-10">
+                        <div className="relative overflow-x-auto">
+                          <table className="w-full text-sm text-left border">
+                            <thead className="text-xs text-[#475467] border-b whitespace-nowrap">
+                              <tr>
+                                <th scope="col" className="px-6 py-3 font-normal">
+                                  Buying Price (Product)
+                                </th>
+                                <th scope="col" className="px-6 py-3 font-normal">
+                                  Sell Price
+                                </th>
+                                <th scope="col" className="px-6 py-3 font-normal">
+                                  Profit
+                                </th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              <tr className="bg-white border-b">
+                                <td className="px-6 py-2 whitespace-nowrap">
+                                  {formatNumber(Number(product.EK), "en")} €
+                                </td>
+                                <td className="px-6 py-2 whitespace-nowrap">
+                                  {product?.PRICE != null
+                                    ? `${formatNumber(Number(product.PRICE), "en")} €`
+                                    : "-"}
+                                </td>
+                                <td
+                                  className={cn("px-6 py-2 whitespace-nowrap", {
+                                    "text-[#34A853]":
+                                      product?.PRICE != null &&
+                                      product?.EK != null &&
+                                      product.PRICE - Number(product.EK) > 0,
+                                    "text-[#EF4444]":
+                                      product?.PRICE != null &&
+                                      product?.EK != null &&
+                                      product.PRICE - Number(product.EK) < 0,
+                                  })}
+                                >
+                                  {product?.PRICE != null && product?.EK != null
+                                    ? `${formatNumber(
+                                        product.PRICE - Number(product.EK),
+                                        "en"
+                                      )} €`
+                                    : "-"}
+                                </td>
+                              </tr>
+                            </tbody>
+                          </table>
+                        </div>
+                      </div>
+                    </>
+                  ) : (
+                    <Alert
+                      message="There is no buying price data available for this product as it is not linked to any publisher offers."
+                      type="warning"
+                      showIcon
+                    />
+                  )}
                 </div>
               </Show>
 
