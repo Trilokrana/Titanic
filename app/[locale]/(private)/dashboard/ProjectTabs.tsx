@@ -160,37 +160,41 @@ const TabContent = ({ activeKey }: { activeKey: string | undefined }) => {
       <div className="p-0 border border-t-0 border-[#E9EAEB] rounded-b-lg -mt-4">
         <div className="px-4 pt-4">
           <div className="text-[16px] font-medium pb-1.5">
-            <div className="relative">
-              <span>{t("SEO_INSIGHTS")}</span>
-              <Tooltip title={t("SEO_INSIGHTS_TOOLTIP")}>
-                <DashboardInfoIcon className="absolute left-[96px] top-0 w-4" />
-              </Tooltip>
+            <div className="flex gap-1">
+              <div>{t("SEO_INSIGHTS")}</div>
+              <div>
+                <Tooltip title={t("SEO_INSIGHTS_TOOLTIP")}>
+                  <DashboardInfoIcon />
+                </Tooltip>
+              </div>
             </div>
           </div>
           <hr />
           <div className="grid grid-cols-3 mt-4">
             <div className="border-r">
               <div className="pr-2.5 flex flex-col gap-2 relative">
-                <div className="relative">
-                  <span className="leading-normal">Domain Rating (DR)</span>
-                  <Tooltip
-                    title={
-                      <div>
+                <div className="flex gap-1">
+                  <div className="leading-normal">Domain Rating (DR)</div>
+                  <div>
+                    <Tooltip
+                      title={
                         <div>
-                          <span className="font-medium">{t("INFO")}:</span>
+                          <div>
+                            <span className="font-medium">{t("INFO")}:</span>
+                          </div>
+                          <div>{t("DR_TOOLTIP_INFO")}</div>
+                          <div className="mt-2">
+                            <span className="font-medium">
+                              {t("EXPERT_TIP")}:
+                            </span>
+                          </div>
+                          <div>{t("DR_TOOLTIP_EXPERT_TIP")}</div>
                         </div>
-                        <div>{t("DR_TOOLTIP_INFO")}</div>
-                        <div className="mt-2">
-                          <span className="font-medium">
-                            {t("EXPERT_TIP")}:
-                          </span>
-                        </div>
-                        <div>{t("DR_TOOLTIP_EXPERT_TIP")}</div>
-                      </div>
-                    }
-                  >
-                    <DashboardInfoIcon className="absolute left-[132px] top-0 w-4" />
-                  </Tooltip>
+                      }
+                    >
+                      <DashboardInfoIcon />
+                    </Tooltip>
+                  </div>
                 </div>
 
                 <div className="flex gap-2 -mt-1">
@@ -232,20 +236,22 @@ const TabContent = ({ activeKey }: { activeKey: string | undefined }) => {
 
             <div className="border-r">
               <div className="px-2.5 flex flex-col gap-2 relative">
-                <div className="relative">
-                  <span className="leading-normal">{t("ORGANIC_TRAFFIC")}</span>
-                  <Tooltip
-                    title={
-                      <div>
+                <div className="flex gap-1">
+                  <div className="leading-normal">{t("ORGANIC_TRAFFIC")}</div>
+                  <div>
+                    <Tooltip
+                      title={
                         <div>
-                          <span className="font-medium">{t("INFO")}:</span>
+                          <div>
+                            <span className="font-medium">{t("INFO")}:</span>
+                          </div>
+                          <div>{t("ORGANIC_TRAFFIC_TOOLTIP_INFO")}</div>
                         </div>
-                        <div>{t("ORGANIC_TRAFFIC_TOOLTIP_INFO")}</div>
-                      </div>
-                    }
-                  >
-                    <DashboardInfoIcon className="absolute left-[102px] top-0" />
-                  </Tooltip>
+                      }
+                    >
+                      <DashboardInfoIcon />
+                    </Tooltip>
+                  </div>
                 </div>
 
                 <div className="flex gap-2 -mt-1">
@@ -294,26 +300,28 @@ const TabContent = ({ activeKey }: { activeKey: string | undefined }) => {
 
             <div className="flex flex-col gap-[16px]">
               <div className="pl-2.5 flex flex-col gap-2">
-                <div className="relative">
-                  <span className="leading-normal">Keywords</span>
-                  <Tooltip
-                    title={
-                      <div>
+                <div className="flex gap-1">
+                  <div className="leading-normal">Keywords</div>
+                  <div>
+                    <Tooltip
+                      title={
                         <div>
-                          <span className="font-medium">{t("INFO")}:</span>
+                          <div>
+                            <span className="font-medium">{t("INFO")}:</span>
+                          </div>
+                          <div>{t("KEYWORDS_TOOLTIP_INFO")}</div>
+                          <div className="mt-2">
+                            <span className="font-medium">
+                              {t("EXPERT_TIP")}:
+                            </span>
+                          </div>
+                          <div>{t("KEYWORDS_TOOLTIP_EXPERT_TIP")}</div>
                         </div>
-                        <div>{t("KEYWORDS_TOOLTIP_INFO")}</div>
-                        <div className="mt-2">
-                          <span className="font-medium">
-                            {t("EXPERT_TIP")}:
-                          </span>
-                        </div>
-                        <div>{t("KEYWORDS_TOOLTIP_EXPERT_TIP")}</div>
-                      </div>
-                    }
-                  >
-                    <DashboardInfoIcon className="absolute left-[66px] top-0 w-4" />
-                  </Tooltip>
+                      }
+                    >
+                      <DashboardInfoIcon />
+                    </Tooltip>
+                  </div>
                 </div>
 
                 <div className="flex gap-2 -mt-1">
@@ -346,26 +354,28 @@ const TabContent = ({ activeKey }: { activeKey: string | undefined }) => {
               </div>
 
               <div className="pl-2.5 flex flex-col gap-2">
-                <div className="relative">
-                  <span>{t("REFERRING_DOMAINS")}</span>
-                  <Tooltip
-                    title={
-                      <div>
+                <div className="flex gap-1">
+                  <div>{t("REFERRING_DOMAINS")}</div>
+                  <div>
+                    <Tooltip
+                      title={
                         <div>
-                          <span className="font-medium">{t("INFO")}:</span>
+                          <div>
+                            <span className="font-medium">{t("INFO")}:</span>
+                          </div>
+                          <div>{t("REFERRING_DOMAINS_TOOLTIP_INFO")}</div>
+                          <div className="mt-2">
+                            <span className="font-medium">
+                              {t("EXPERT_TIP")}:
+                            </span>
+                          </div>
+                          <div>{t("REFERRING_DOMAINS_TOOLTIP_EXPERT_TIP")}</div>
                         </div>
-                        <div>{t("REFERRING_DOMAINS_TOOLTIP_INFO")}</div>
-                        <div className="mt-2">
-                          <span className="font-medium">
-                            {t("EXPERT_TIP")}:
-                          </span>
-                        </div>
-                        <div>{t("REFERRING_DOMAINS_TOOLTIP_EXPERT_TIP")}</div>
-                      </div>
-                    }
-                  >
-                    <DashboardInfoIcon className="absolute left-[124px] top-0 w-4" />
-                  </Tooltip>
+                      }
+                    >
+                      <DashboardInfoIcon />
+                    </Tooltip>
+                  </div>
                 </div>
 
                 <div className="flex gap-2 -mt-1">
@@ -393,24 +403,26 @@ const TabContent = ({ activeKey }: { activeKey: string | undefined }) => {
         </div>
         <div className="px-4 pt-4">
           <div className="text-[16px] font-medium pb-1.5">
-            <div className="relative">
-              <span className="leading-normal">{t("AI_CITATIONS")}</span>
-              <Tooltip
-                title={
-                  <div>
+            <div className="flex gap-1">
+              <div className="leading-normal">{t("AI_CITATIONS")}</div>
+              <div>
+                <Tooltip
+                  title={
                     <div>
-                      <span className="font-medium">{t("INFO")}:</span>
+                      <div>
+                        <span className="font-medium">{t("INFO")}:</span>
+                      </div>
+                      <div>{t("AI_CITATIONS_TOOLTIP_INFO")}</div>
+                      <div className="mt-2">
+                        <span className="font-medium">{t("EXPERT_TIP")}:</span>
+                      </div>
+                      <div>{t("AI_CITATIONS_TOOLTIP_EXPERT_TIP")}</div>
                     </div>
-                    <div>{t("AI_CITATIONS_TOOLTIP_INFO")}</div>
-                    <div className="mt-2">
-                      <span className="font-medium">{t("EXPERT_TIP")}:</span>
-                    </div>
-                    <div>{t("AI_CITATIONS_TOOLTIP_EXPERT_TIP")}</div>
-                  </div>
-                }
-              >
-                <DashboardInfoIcon className="absolute left-[90px] top-0 w-4" />
-              </Tooltip>
+                  }
+                >
+                  <DashboardInfoIcon />
+                </Tooltip>
+              </div>
             </div>
           </div>
           <hr />
@@ -562,22 +574,25 @@ const TabContent = ({ activeKey }: { activeKey: string | undefined }) => {
   }
 };
 
-const TabContentLoading = React.memo(() => (
-  <div className="p-0 border border-t-0 border-[#E9EAEB] rounded-b-lg -mt-4 min-h-[534.15px]">
-    <div className="px-4 pt-4">
-      <div className="text-[16px] font-medium pb-1.5">
-        <div className="relative">
-          <span>SEO Insights & AI citations</span>
-          <DashboardInfoIcon className="absolute left-[200px] top-0 w-4" />
+const TabContentLoading = React.memo(() => {
+  const t = useTranslations("Dashboard_v2");
+  return (
+    <div className="p-0 border border-t-0 border-[#E9EAEB] rounded-b-lg -mt-4 min-h-[534.15px]">
+      <div className="px-4 pt-4">
+        <div className="text-[16px] font-medium pb-1.5">
+          <div className="flex gap-1">
+            <div>{t("SEO_INSIGHTS_AND_AI_CITATIONS")}</div>
+            <DashboardInfoIcon />
+          </div>
+        </div>
+        <hr />
+        <div className="h-[400px] flex flex-col gap-[20px] items-center justify-center">
+          <Spin />
         </div>
       </div>
-      <hr />
-      <div className="h-[400px] flex flex-col gap-[20px] items-center justify-center">
-        <Spin />
-      </div>
     </div>
-  </div>
-));
+  );
+});
 
 const CreateProjectLabel = React.memo(() => (
   <div className="py-[5px] px-3 flex gap-1 bg-[#F5F8FA] rounded-[30px] max-w-min max-h-[34px] items-center cursor-pointer">
@@ -596,13 +611,14 @@ const CreateProjectTabContent = ({
   projects: Project[];
 }) => {
   const [inputProject, setInputProject] = useState<string>("");
+  const t = useTranslations("Dashboard_v2");
   return (
     <div className="p-0 border border-t-0 border-[#E9EAEB] flex rounded-b-lg -mt-4 min-h-[534.15px]">
       <div className="px-4 pt-4 flex-1 overflow-hidden">
         <div className="text-[16px] font-medium pb-1.5">
-          <div className="relative">
-            <span>SEO Insights & AI citations</span>
-            <DashboardInfoIcon className="absolute left-[200px] top-0 w-4" />
+          <div className="flex gap-1">
+            <div>{t("SEO_INSIGHTS_AND_AI_CITATIONS")}</div>
+            <DashboardInfoIcon />
           </div>
         </div>
         <hr />
@@ -616,20 +632,18 @@ const CreateProjectTabContent = ({
         >
           <div className="text-center text-[#2B456B] text-[24px] font-medium leading-[120%]">
             <Show IF={projects.length > 0}>
-              <span>
-                Add project <br />
-                to view your Statistics
-              </span>
+              <div className="max-w-[300px]">
+                {t("ADD_PROJECT_TO_VIEW_STATISTICS")}
+              </div>
             </Show>
             <Show IF={projects.length === 0}>
-              <span>
-                Add your first project <br />
-                to view your Statistics
-              </span>
+              <div className="max-w-[300px]">
+                {t("ADD_FIRST_PROJECT_TO_VIEW_STATISTICS")}
+              </div>
             </Show>
           </div>
           <Input
-            placeholder="Your Website URL"
+            placeholder={t("YOUR_WEBSITE_URL")}
             value={inputProject}
             onChange={(e) => {
               setInputProject(e.target.value);

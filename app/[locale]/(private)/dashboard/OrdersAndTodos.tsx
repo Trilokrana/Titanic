@@ -1,37 +1,22 @@
 "use client";
 
-import { SearchOutlined, CaretDownOutlined } from "@ant-design/icons";
+import { SearchOutlined } from "@ant-design/icons";
 import styled from "styled-components";
-import {
-  ArrowRightIcon,
-  FaceSmileIcon,
-  PlusCircleIcon,
-} from "@/components/Icons";
-import { Tooltip, Input, Dropdown, Spin } from "antd";
+import { ArrowRightIcon } from "@/components/Icons";
+import { Tooltip, Input, Spin } from "antd";
 import Button from "@/components/Customized/Button";
-import {
-  ArrowUpRightSvg,
-  InProgressIcon,
-  WarningIcon,
-  ErrorIcon,
-} from "./icons";
+import { InProgressIcon, WarningIcon, ErrorIcon } from "./icons";
 import { Fragment, useEffect, useState } from "react";
 import { useDebounce } from "@/hooks/use-debounce";
 import Axios from "@/utils/axios";
 import moment from "moment";
-import {
-  extractAcronymsFromURL,
-  getProductName,
-  howLongAgo,
-} from "@/utils/functions";
+import { getProductName } from "@/utils/functions";
 import Favicon from "@/components/Customized/Favicon";
 import Show from "@/components/Others/Show";
 import Link from "next/link";
-import { ActivityConfigs } from "@/data/activities";
-import { IActivityLog } from "@/types/order";
 import clsx from "clsx";
-import { useRouter } from "@/i18n/routing";
 import { useTranslations } from "next-intl";
+import Todos from "./Todos";
 
 interface IACTIVITIES {
   ACTIVITY_TYPE: string;
@@ -62,13 +47,6 @@ interface ITodo {
   ACTIVITY_REASON: string | null;
   PRODUCT: string;
 }
-
-const statusColors: any = {
-  COMPLETED: "#369F17",
-  IN_PROGRESS: "#198CFF",
-  ACTION_REQUIRED: "#F08700",
-  PENDING: "#98A2B3",
-};
 
 const PRODUCTS = [
   {
@@ -120,10 +98,6 @@ const StyledTooltip = styled(Tooltip)`
   }
 `;
 
-/**
- * Todos dropdown in the Todos header
- */
-
 const ProductLogo = ({
   order,
   isActive = false,
@@ -153,6 +127,7 @@ const ProductLogo = ({
 };
 
 const OrderProgress = ({ activeOrder }: { activeOrder: IOrder }) => {
+  const t = useTranslations("Dashboard_v2");
   const isPackage =
     activeOrder.IS_LINK_PACKAGE ||
     activeOrder.IS_FORENLINK ||
@@ -229,7 +204,7 @@ const OrderProgress = ({ activeOrder }: { activeOrder: IOrder }) => {
               return (
                 <StyledTooltip
                   key={idx}
-                  title={step}
+                  title={t(step)}
                   placement="top"
                   color="#2B456B"
                 >
@@ -255,7 +230,7 @@ const OrderProgress = ({ activeOrder }: { activeOrder: IOrder }) => {
                     </div>
 
                     <div className="text-[14px] leading-6 font-medium text-[#2B456B]">
-                      {s.value}
+                      {t(s.value!)}
                     </div>
                   </div>
                 </Show>
@@ -274,7 +249,7 @@ const OrderProgress = ({ activeOrder }: { activeOrder: IOrder }) => {
               return (
                 <StyledTooltip
                   key={idx}
-                  title={step}
+                  title={t(step)}
                   placement="top"
                   color="#2B456B"
                 >
@@ -300,7 +275,7 @@ const OrderProgress = ({ activeOrder }: { activeOrder: IOrder }) => {
                     </div>
 
                     <div className="text-[14px] leading-6 font-medium text-[#2B456B]">
-                      {s.value}
+                      {t(s.value!)}
                     </div>
                   </div>
                 </Show>
@@ -387,31 +362,11 @@ const StatusTag = ({
 
 const OrdersAndTodos = () => {
   const t = useTranslations("Dashboard_v2");
-  const router = useRouter();
   const [orders, setOrders] = useState<IOrder[]>([]);
   const [loadingOrders, setLoadingOrders] = useState(false);
   const [activeOrder, setActiveOrder] = useState<null | IOrder>(null);
   const [search, setSearch] = useState("");
   const debouncedSearch = useDebounce(search, 500);
-
-  // Todos state
-  const [todos, setTodos] = useState<ITodo[]>([]);
-  const [loadingTodos, setLoadingTodos] = useState(false);
-
-  const getConfigTitle = (activity: IActivityLog) => {
-    let title = activity.ACTIVITY_TYPE + "_" + activity.ACTIVITY_STATUS;
-    if (activity.ACTIVITY_REASON?.length) {
-      title += "_" + activity.ACTIVITY_REASON;
-    }
-    return title;
-  };
-
-  const handleTodoClick = (todo: ITodo) => {
-    Axios.post("/api/v2/customer/mark-activity-seen", {
-      activityId: todo.ID,
-    });
-    router.push(`/orders/${todo.ORDER_ID}`);
-  };
 
   const fetchOrders = async () => {
     try {
@@ -428,25 +383,6 @@ const OrdersAndTodos = () => {
       setLoadingOrders(false);
     }
   };
-
-  const fetchTodos = async () => {
-    try {
-      setLoadingTodos(true);
-      setTodos([]);
-      const res = await Axios.get(
-        `/api/v2/dashboard/get-dashboard-todos?search=${debouncedSearch}`
-      );
-      setTodos(res.data.todos);
-    } catch (error) {
-      console.error("Error fetching todos:", error);
-    } finally {
-      setLoadingTodos(false);
-    }
-  };
-
-  useEffect(() => {
-    fetchTodos();
-  }, []);
 
   useEffect(() => {
     fetchOrders();
@@ -601,105 +537,7 @@ const OrdersAndTodos = () => {
       </div>
 
       {/* TODOS SECTION */}
-      <div className="col-span-1 rounded-[20px] bg-white p-8 min-h-[600px]">
-        {/* TODOS HEADER */}
-        <div className="flex items-center justify-between">
-          <div className="font-medium text-[24px] leading-[100%] text-[#2B456B]">
-            Todos
-          </div>
-        </div>
-        {/* TODOS LIST */}
-        <Show IF={!loadingTodos && todos.length > 0}>
-          <div className="mt-6 divide-y divide-[#EAECF0]">
-            {todos.map((todo, i) => (
-              <div
-                key={i}
-                className="py-6 cursor-pointer"
-                onClick={() => handleTodoClick(todo)}
-              >
-                <div className="flex items-start justify-between gap-4">
-                  <div className="flex gap-4">
-                    <div className="relative">
-                      <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#F5F8FA] text-[14px] leading-6 font-semibold text-[#2B456B]">
-                        {extractAcronymsFromURL(todo.PRODUCT)}
-                      </div>
-                      {!todo.SEEN && (
-                        <span className="absolute bottom-2 left-0 h-[10px] w-[10px] rounded-full bg-[#3E4FEA] ring-2 ring-white" />
-                      )}
-                    </div>
-
-                    <div>
-                      <div className="text-[16px] font-semibold leading-6 text-[#2B456B]">
-                        {todo.PRODUCT}
-                      </div>
-                      <div className="text-[14px] leading-6 text-[#475467]">
-                        {todo.ORDER_ID}
-                      </div>
-                    </div>
-                  </div>
-
-                  <span className="h-4 leading-4 text-[16px] text-[#667085]">
-                    {howLongAgo(todo.CREATED_AT)}
-                  </span>
-                </div>
-
-                <div className="mt-3 text-[14px] leading-6 text-[#2B456B]">
-                  {/* @ts-ignore */}
-                  <span>{ActivityConfigs?.[getConfigTitle(todo)]?.title}</span>
-                  {": "}
-                  <span
-                    className={`inline-flex items-center gap-1 font-medium`}
-                    style={{ color: statusColors[todo.ACTIVITY_STATUS] }}
-                  >
-                    {todo.ACTIVITY_STATUS}
-                    <ArrowUpRightSvg />
-                  </span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </Show>
-        <Show IF={!loadingTodos && todos.length === 0}>
-          <div className="py-6">
-            <div className="flex items-start justify-between gap-4">
-              <div className="flex gap-4">
-                <div className="relative">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#F5F8FA] text-[14px] leading-6 font-semibold text-[#2B456B]">
-                    <FaceSmileIcon />
-                  </div>
-                  <span className="absolute bottom-2 left-0 h-[10px] w-[10px] rounded-full bg-[#3E4FEA] ring-2 ring-white" />
-                </div>
-
-                <div>
-                  <div className="text-[16px] font-semibold leading-6 text-[#2B456B]">
-                    You have no Todos yet.
-                  </div>
-                  <div className="text-[14px] leading-6 text-[#475467]">
-                    Make your first purchase for activity
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="mt-3 text-[14px] leading-6 text-[#2B456B] mb-4">
-              <span>View our </span>
-              <Link href="/backlinks">
-                <span className={`inline-flex items-center gap-1 font-medium`}>
-                  product portfolio
-                  <ArrowUpRightSvg />
-                </span>
-              </Link>
-            </div>
-
-            <hr />
-          </div>
-        </Show>
-        <Show IF={loadingTodos}>
-          <div className="flex justify-center items-center h-full">
-            <Spin />
-          </div>
-        </Show>
-      </div>
+      <Todos />
     </div>
   );
 };
