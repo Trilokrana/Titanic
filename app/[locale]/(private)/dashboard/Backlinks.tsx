@@ -66,7 +66,7 @@ const Backlinks = () => {
       <div className="mt-6 space-y-3">
         {computedRows.map((row, rowIndex) => {
           const rowContent = row.map((item) => (
-            <>
+            <div className="space-y-3">
               <Show IF={HIGHEST_VISITED_PAGE === "ADVERTORIAL"}>
                 <Link href={`/${item.key}`}>
                   <div
@@ -80,16 +80,18 @@ const Backlinks = () => {
                 </Link>
               </Show>
               <Show IF={HIGHEST_VISITED_PAGE === "BACKLINKS"}>
-                <div
-                  key={item.key}
-                  className="py-[5px] px-3 flex gap-[3px] bg-[#F5F8FA] rounded-[30px] max-w-min max-h-[34px]"
-                >
-                  <div className="text-[#2B456B] text-[12px] leading-6 font-medium whitespace-nowrap flex items-center">
-                    {item.content}
+                <Link href={`/backlinks`}>
+                  <div
+                    key={item.key}
+                    className="py-[5px] px-3 flex gap-[3px] bg-[#F5F8FA] rounded-[30px] max-w-min max-h-[34px]"
+                  >
+                    <div className="text-[#2B456B] text-[12px] leading-6 font-medium whitespace-nowrap flex items-center">
+                      {item.content}
+                    </div>
                   </div>
-                </div>
+                </Link>
               </Show>
-            </>
+            </div>
           ));
 
           return row.length === 1 ? (

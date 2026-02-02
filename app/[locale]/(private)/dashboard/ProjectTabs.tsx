@@ -562,7 +562,7 @@ const TabContent = ({ activeKey }: { activeKey: string | undefined }) => {
           </div> */}
           <div
             style={{ backgroundImage: "url(/assets/png/ai_citation_blur.png)" }}
-            className="h-[230px] bg-no-repeat bg-center bg-contain rounded-[20px] flex justify-between items-center"
+            className="min-h-[242px] bg-no-repeat bg-center bg-contain rounded-[20px] flex justify-between items-center"
           >
             <div className="flex-1 text-center text-xl font-semibold text-content">
               {t("AI_CITATIONS_COMING_SOON")}
