@@ -147,7 +147,13 @@ export const useSidebarLinks = (
       label: "Resource Hub",
       // permissions: ["RESOURCE_HUB-ALL-view"],
       active: isActive("/admin/resource-hub"),
-    }
+    },
+    {
+      href: "/admin/news",
+      icon: FileTextOutlined,
+      label: "News",
+      active: isActive("/admin/news"),
+    },
   ];
 
   // --- Catalog Group ---

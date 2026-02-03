@@ -14,12 +14,10 @@ import clsx from "clsx";
 import { useShared } from "@/context/SharedContext";
 import { hasRolePermission } from "@/utils/functions";
 
-const ProductsTable = styled.table<{ $darkMode: boolean }>`
+const ProductsTable = styled.table`
   th {
-    border-top: ${({ $darkMode }) =>
-      $darkMode ? "1px solid #FFFFFF1A" : "1px solid #E5E7EB"};
-    border-bottom: ${({ $darkMode }) =>
-      $darkMode ? "1px solid #FFFFFF1A" : "1px solid #E5E7EB"};
+    border-top: "1px solid #E5E7EB";
+    border-bottom: "1px solid #E5E7EB";
   }
 `;
 
@@ -106,16 +104,12 @@ export default function LinkFinderProductsTable({
   sorting,
   onSort,
 }: LinkFinderProductsTableProps) {
-  const { darkMode } = useTheme();
   const { customer } = useShared();
   const t = useTranslations("LinkFinderProductsTable");
   const showActionsColumn = hasRolePermission(customer, "MANAGER");
 
   return (
-    <ProductsTable
-      $darkMode={darkMode}
-      className="table-auto w-full text-[#CECFD2]"
-    >
+    <ProductsTable className="table-auto w-full text-[#CECFD2]">
       <colgroup>
         <col className="w-[370px]" />
         <col className="w-[100px]" />
@@ -254,7 +248,17 @@ export default function LinkFinderProductsTable({
       <tbody>
         <Show IF={loading}>
           <tr className="text-content">
-            <td colSpan={showExplicitOnly ? (showActionsColumn ? 10 : 9) : (showActionsColumn ? 9 : 8)}>
+            <td
+              colSpan={
+                showExplicitOnly
+                  ? showActionsColumn
+                    ? 10
+                    : 9
+                  : showActionsColumn
+                    ? 9
+                    : 8
+              }
+            >
               <div className="h-[200px] flex items-center justify-center">
                 <Spinner />
               </div>
@@ -274,7 +278,17 @@ export default function LinkFinderProductsTable({
               ))
             ) : (
               <tr>
-                <td colSpan={showExplicitOnly ? (showActionsColumn ? 10 : 9) : (showActionsColumn ? 9 : 8)}>
+                <td
+                  colSpan={
+                    showExplicitOnly
+                      ? showActionsColumn
+                        ? 10
+                        : 9
+                      : showActionsColumn
+                        ? 9
+                        : 8
+                  }
+                >
                   <div className="h-[200px] flex items-center justify-center">
                     <div className="max-w-[500px] text-center text-[#94969C] text-14 leading-24">
                       {t("noResultsMessage")}

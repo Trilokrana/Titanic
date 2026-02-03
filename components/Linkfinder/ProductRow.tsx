@@ -466,11 +466,19 @@ const ProductRow = ({
       </tr>
       <tr className={clsx({ hidden: !expanded })}>
         <td
-          colSpan={showExplicitOnly ? (showActionsColumn ? 10 : 9) : (showActionsColumn ? 9 : 8)}
+          colSpan={
+            showExplicitOnly
+              ? showActionsColumn
+                ? 10
+                : 9
+              : showActionsColumn
+                ? 9
+                : 8
+          }
           className="border-b border-[#E5E7EB] dark:border-[#FFFFFF1A] px-[32px] pb-[24px]"
         >
           <LinkfinderTableExpandedRow
-            data={{ record: p, expanded, section: "ALL", darkMode }}
+            data={{ record: p, expanded, section: "ALL" }}
           />
 
           <div className={clsx({ hidden: !p.COMPETITORS_MATCHED?.length })}>

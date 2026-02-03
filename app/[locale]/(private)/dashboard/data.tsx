@@ -4,29 +4,44 @@ import ErrorBanner from "@/components/Customized/ErrorBanner";
 import BasicMeta from "@/components/Others/BasicMeta";
 import ProductsTable from "@/components/Tables/ProductsTable";
 import { ConfigProvider, Segmented, Tabs } from "antd";
+import { PlayCircleOutlined, QuestionCircleOutlined } from "@ant-design/icons";
 import { useLocale, useTranslations } from "next-intl";
 import { Inter } from "next/font/google";
 import { Link } from "@/i18n/routing";
-import { useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import styled from "styled-components";
+import { ChevronDownIcon } from "@heroicons/react/24/outline";
+import { ArrowRightIcon } from "@/components/Icons";
 import BlackWeekBanner from "@/components/Others/BlackWeekBanner";
 import NewYearBonus from "@/components/Others/NewYearBonus";
+import ProjectTabs from "./ProjectTabs";
+import OrdersAndTodos from "./OrdersAndTodos";
+import DashboardLearningNews from "./DashboardLearningNews";
+import Axios from "@/utils/axios";
 import { useShared } from "@/context/SharedContext";
 import { hasRolePermission } from "@/utils/functions";
 import { EmptyIllustration } from "@/components/Customized/Illustrations";
+import Linkfinder from "./Linkfinder";
+import Backlinks from "./Backlinks";
+import DashboardBanners from "./DashboardBanners";
+import MarketPlaceTourModal from "./MarketPlaceTourModal";
 const inter = Inter({ subsets: ["latin"] });
 
-const HeadingText = styled.div`
-  font-size: 40px;
-  font-weight: 700;
-  line-height: 50px;
-  letter-spacing: -0.8px;
+// Interfaces
+interface Project {
+  PROJECT: string;
+  THUMBNAIL: string | null;
+}
 
-  background: linear-gradient(180deg, #f8f5ff 0%, #bcabf3 100%);
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-`;
+interface LinkfinderItem {
+  ID: string | number;
+  PROJECT: string;
+}
+
+interface DealItem {
+  DOMAIN: string;
+  SALE: number;
+}
 
 const StyledSegmented = styled(Segmented)`
   .ant-segmented-group {
@@ -67,22 +82,79 @@ const StyledSegmented = styled(Segmented)`
 `;
 
 export default function dashboard() {
-  const t = useTranslations("Dashboard");
-  const lang = useLocale();
   const { customer } = useShared();
 
+  const t = useTranslations("Dashboard_v2");
+  const lang = useLocale();
+
   const [tab, setTab] = useState("DEALS");
+  const [projects, setProjects] = useState<Project[]>([]);
+  const [linkfinderData, setLinkfinderData] = useState<LinkfinderItem[] | null>(
+    null
+  );
+  const [dealsData, setDealsData] = useState<DealItem[] | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [loadingExtras, setLoadingExtras] = useState(false);
+  const dealsRef = useRef<HTMLDivElement>(null);
+
+  const [marketPlaceTour, setMarketPlaceTour] = useState(false);
+
   const TabsList = [
     {
       value: "DEALS",
-      label: "Deals",
+      label: "DEALS",
     },
     {
       value: "EXPLICIT_DEALS",
-      label: "Special Topics Deals",
+      label: "EXPLICIT_DEALS",
     },
   ];
 
+  const fetchProjects = async () => {
+    try {
+      setLoading(true);
+      const res = await Axios.get("/api/v2/dashboard/get-dashboard-projects");
+      console.log("Projects:", res.data.data);
+      setProjects(res.data.data);
+    } catch (error) {
+      console.error("Error fetching projects:", error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const fetchExtras = async () => {
+    try {
+      setLoadingExtras(true);
+      const res = await Axios.get("/api/v2/dashboard/get-dashboard-extras");
+      setLinkfinderData(res.data.linkfinderData);
+      setDealsData(res.data.dealsData);
+    } catch (error) {
+      console.error("Error fetching extras:", error);
+    } finally {
+      setLoadingExtras(false);
+    }
+  };
+
+  const handleCreateProject = async (project: string) => {
+    try {
+      setLoading(true);
+      await Axios.post("/api/v2/dashboard/create-dashboard-project", {
+        project,
+      });
+      setProjects([]);
+      fetchProjects();
+    } catch (error) {
+      console.error("Error creating project:", error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchProjects();
+    fetchExtras();
+  }, []);
   // Show coming soon for non-admins
   if (!hasRolePermission(customer, "ADMIN")) {
     return (
@@ -160,7 +232,7 @@ export default function dashboard() {
           },
         }}
       >
-        <div className="grid grid-cols-12 gap-x-[34px] gap-y-[28px]">
+        <div className="grid grid-cols-12 gap-x-[34px]">
           <ErrorBanner
             containerProps={{
               className: "col-span-12 rounded-lg overflow-hidden",
@@ -171,66 +243,152 @@ export default function dashboard() {
 
           {/* <NewYearBonus /> */}
 
-          {/* <div className="col-span-12 bg-[#151E34] rounded-[8px] p-[35px] flex items-center justify-between gap-[32px] relative overflow-hidden">
-            <div>
-              <HeadingText>
-                {lang === "de" ? (
-                  <>
-                    Entdecke das Linkbuilding der
-                    <br />
-                    nächsten Generation.
-                  </>
-                ) : (
-                  <>
-                    Discover the next generation of <br /> link building.
-                  </>
-                )}
-              </HeadingText>
+          {/* Welcome */}
+          <div className="col-span-12 grid grid-cols-2 gap-8 py-8">
+            <div className="font-medium text-[48px] leading-[120%] text-[#2B456B]">
+              {t("WELCOME")} {customer?.FNAME}! {t("WELCOME_MSG")}
+            </div>
+            <div className="p-8 space-y-6">
+              <div className="text-[16px]">{t("DASHBOARD_INTRO")}</div>
 
-              <div className="w-[500px] mt-[30px] text-14 leading-5 text-[#E6E8EA]">
-                {t("hero_text")}
-                <br />
-                <br />
-                {t("our")}{" "}
-                <span className="font-bold">
-                  <span className="text-[#E1FF00]">Link</span>finder Ai
-                </span>{" "}
-                {t("automated_text")}
-              </div>
+              <div className="flex gap-4">
+                {/* <Button
+                  type="primary"
+                  icon={<PlayCircleOutlined />}
+                  className="rounded-[42px]! h-12! font-medium text-[16px]"
+                  onClick={() => setMarketPlaceTour(true)}
+                >
+                  {t("VIEW_MARKETPLACE_TOUR")}
+                </Button> */}
 
-              <div className="mt-[38px] flex items-center gap-[24px]">
-                <Link href="/linkfinder-ai">
+                <Link
+                  target="_blank"
+                  href={
+                    lang === "de"
+                      ? "https://calendly.com/d/cpnv-wzq-ztc/personliches-beratungsgesprach"
+                      : "https://calendly.com/d/cqkv-txq-9p9/personal-consultation"
+                  }
+                >
                   <Button
-                    $color="#E1FF00"
-                    className="w-[185px] h-[44px] text-[#1A2742] text-14 font-semibold border-0"
+                    type="default"
+                    icon={<QuestionCircleOutlined />}
+                    className="rounded-[42px]! h-12! text-[16px]"
                   >
-                    {t("Try it now!")}
+                    {t("BOOK_A_CALL")}
                   </Button>
                 </Link>
               </div>
             </div>
+          </div>
 
-            <div className="flex-1 w-full h-full relative">
-              <iframe
-                width={480}
-                height={270}
-                className="w-full rounded-[12px] absolute z-[2] top-[50%] translate-y-[-50%] left-0"
-                src="https://www.youtube.com/embed/qgfVxmVI7Hg?autoplay=0&controls=1&modestbranding=1&rel=0"
-                title="YouTube video player"
-                frameBorder={0}
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowFullScreen
+          {/* Projects, linkfinder, backlinks, deals */}
+          <div className="col-span-12 grid grid-cols-2 gap-8">
+            {/* Projects */}
+            <div className="p-8 rounded-[20px] bg-white space-y-4">
+              <div className="flex justify-between items-center">
+                <div className="font-medium text-[24px] leading-[100%]">
+                  <div className="relative">
+                    <span className="mr-0.5">{"Projects"}</span>
+                  </div>
+                </div>
+
+                <div className="flex gap-2">
+                  <Link href={"/projects"}>
+                    <Button
+                      type="primary"
+                      shape="circle"
+                      $color="#F5F8FA"
+                      className="w-[42px]! h-[42px]! flex items-center justify-center z-1"
+                      icon={<ArrowRightIcon className="w-3" />}
+                    />
+                  </Link>
+                </div>
+              </div>
+              <ProjectTabs
+                loading={loading}
+                projects={projects}
+                handleCreateProject={async (project: string) => {
+                  handleCreateProject(project);
+                }}
               />
             </div>
 
-            <img
-              src="/assets/svg/ai-search-bg.svg"
-              alt="background"
-              className="absolute -top-[80px] -right-[160px]"
-            />
-          </div> */}
+            <div className="grid grid-rows-[1fr_1fr] gap-8 h-full">
+              {/* Linkfinder */}
+              <Linkfinder linkfinderData={linkfinderData} />
 
-          <div className="col-span-12 bg-white min-h-[50px] px-[16px] py-[8px] rounded-[6px] flex items-center">
+              <div className="grid grid-cols-2 gap-8 ">
+                {/* Backlinks */}
+                <Backlinks />
+                {/* Deals */}
+                <div className="bg-white p-8 rounded-[20px] h-full">
+                  <div className="flex justify-between items-center">
+                    <div className="font-medium text-[24px] leading-[100%]">
+                      Deals
+                    </div>
+                    <Button
+                      type="primary"
+                      shape="circle"
+                      size="small"
+                      $color="#F5F8FA"
+                      icon={
+                        <ChevronDownIcon className="w-5 stroke-[#2B456B]!" />
+                      }
+                      onClick={() => {
+                        dealsRef.current?.scrollIntoView({
+                          behavior: "smooth",
+                          block: "start",
+                        });
+                      }}
+                    />
+                  </div>
+                  <div
+                    className="mt-6 space-y-3"
+                    onClick={() => {
+                      dealsRef.current?.scrollIntoView({
+                        behavior: "smooth",
+                        block: "start",
+                      });
+                    }}
+                  >
+                    {dealsData?.map((item: any, index: number) => (
+                      <div
+                        className="py-[5px] px-3 flex gap-[4px] bg-[#F5F8FA] rounded-[30px] max-w-min max-h-[34px] cursor-pointer"
+                        key={index}
+                      >
+                        <div className="text-[#2B456B] text-[12px] leading-6 font-medium whitespace-nowrap">
+                          {item.DOMAIN}
+                        </div>
+                        <div className="text-[#079455] text-[12px] leading-6 font-normal whitespace-nowrap">
+                          -{item.SALE}%
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="col-span-12 mt-8">
+            <DashboardBanners />
+          </div>
+
+          <div className="col-span-12 mt-8">
+            <OrdersAndTodos />
+          </div>
+
+          <div className="col-span-12 mt-8">
+            <DashboardLearningNews />
+          </div>
+        </div>
+
+        {/* Deals Table */}
+        <div
+          className="col-span-12 bg-white rounded-[8px] relative mt-[48px]"
+          ref={dealsRef}
+        >
+          <div className="py-5 px-6 text-16 font-semibold text-content">
             <StyledSegmented
               options={TabsList.map((i) => ({
                 ...i,
@@ -242,43 +400,42 @@ export default function dashboard() {
               }}
             />
           </div>
-
-          <div className="col-span-12 bg-white rounded-[8px] relative">
-            <div className="py-5 px-6 text-16 font-semibold text-content">
-              {t("Deals")}
-            </div>
-            <hr className="w-full border-gray-100" />
-            <Tabs
-              activeKey={tab}
-              tabBarStyle={{ display: "none" }}
-              items={[
-                {
-                  key: "DEALS",
-                  label: "Deals", // label is required but hidden by your style
-                  children: (
-                    <ProductsTable
-                      section="DEALS"
-                      hideFilters={true}
-                      hidePagination={false}
-                    />
-                  ),
-                },
-                {
-                  key: "EXPLICIT_DEALS",
-                  label: "Explicit Deals",
-                  children: (
-                    <ProductsTable
-                      section="EXPLICIT_DEALS"
-                      hideFilters={true}
-                      hidePagination={false}
-                    />
-                  ),
-                },
-              ]}
-            />
-          </div>
+          <hr className="w-full border-gray-100" />
+          <Tabs
+            activeKey={tab}
+            tabBarStyle={{ display: "none" }}
+            items={[
+              {
+                key: "DEALS",
+                label: t("DEALS"),
+                children: (
+                  <ProductsTable
+                    section="DEALS"
+                    hideFilters={true}
+                    hidePagination={false}
+                  />
+                ),
+              },
+              {
+                key: "EXPLICIT_DEALS",
+                label: t("EXPLICIT_DEALS"),
+                children: (
+                  <ProductsTable
+                    section="EXPLICIT_DEALS"
+                    hideFilters={true}
+                    hidePagination={false}
+                  />
+                ),
+              },
+            ]}
+          />
         </div>
       </ConfigProvider>
+
+      <MarketPlaceTourModal
+        isModalOpen={marketPlaceTour}
+        handleCancel={() => setMarketPlaceTour(false)}
+      />
     </div>
   );
 }

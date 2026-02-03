@@ -98,11 +98,14 @@ export default function ThemeProvider({
     };
   }, [antdThemeConfig]);
 
-  const darkMode = useMemo(() => themeKey === "dark", [themeKey]);
-
   return (
     <ThemeContext.Provider
-      value={{ themeKey, setThemeKey, options: THEME_OPTIONS, darkMode }}
+      value={{
+        themeKey,
+        setThemeKey,
+        options: THEME_OPTIONS,
+        darkMode: themeKey === "dark",
+      }}
     >
       <StyleProvider hashPriority="low">
         <ConfigProvider theme={mergedAntdTheme}>{children}</ConfigProvider>

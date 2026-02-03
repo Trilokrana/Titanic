@@ -706,3 +706,65 @@ export const FeaturedIcon2 = (props: any) => (
     />
   </svg>
 );
+
+export const ArrowRightIcon = (props: any) => (
+  <svg
+    width={22}
+    height={22}
+    viewBox="0 0 22 22"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    stroke="#2B456B"
+    strokeWidth="1.5"
+  >
+    <path
+      d="M4.66797 17.3322L17.333 4.66772"
+      stroke="inherit"
+      strokeWidth="inherit"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+    <path
+      d="M17.3337 16.1579V4.66797H5.84375"
+      stroke="inherit"
+      strokeWidth="inherit"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>
+);
+
+export const TrendUpIcon = (props: any) => (
+  <svg
+    width={20}
+    height={20}
+    viewBox="0 0 20 20"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    stroke="#2B456B"
+    strokeWidth="1.5"
+    {...props}
+  >
+    <path
+      d="M13.75 7.91669L10.25 11.4167L8.91667 9.41669L6.25 12.0834"
+      stroke="inherit"
+      strokeWidth="inherit"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+    <path
+      d="M12.082 7.91669H13.7487V9.58335"
+      stroke="inherit"
+      strokeWidth="inherit"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+    <path
+      d="M7.5013 18.3334H12.5013C16.668 18.3334 18.3346 16.6667 18.3346 12.5V7.50002C18.3346 3.33335 16.668 1.66669 12.5013 1.66669H7.5013C3.33464 1.66669 1.66797 3.33335 1.66797 7.50002V12.5C1.66797 16.6667 3.33464 18.3334 7.5013 18.3334Z"
+      stroke="inherit"
+      strokeWidth="inherit"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>
+);

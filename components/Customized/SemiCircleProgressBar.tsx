@@ -44,8 +44,8 @@ const SemiCircleProgressBar: React.FC<SemiCircleProgressBarProps> = ({
   const viewBox = `0 0 ${size} ${size / 2 + strokeWidth / 2}`;
   const pathD = `M ${strokeWidth / 2}, ${size / 2}
                  A ${radius} ${radius} 0 0 1 ${size - strokeWidth / 2} ${
-    size / 2
-  }`;
+                   size / 2
+                 }`;
 
   const circumference = Math.PI * radius;
   const strokeDasharray = circumference;
