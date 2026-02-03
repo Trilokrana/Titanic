@@ -10,7 +10,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { usePathname } from "@/i18n/routing";
 import { useSearchParams } from "next/navigation";
 import { useRouter } from "@/i18n/routing";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import styled from "styled-components";
 import ChooseIndustryModal from "../../Modals/Customer/ChooseIndustryModal";
 import OrderConfirmedModal from "../../Modals/OrderFlow/OrderConfirmedModal";
@@ -97,6 +97,7 @@ export default function NewPageLayout({
   const [superBanner, setSuperBanner] = useState(false);
   const [showFooter, setShowFooter] = useState(true);
   const [newyearBonus, setNewYearBonus] = useState(false);
+  const layoutBoxRef = useRef<HTMLDivElement | null>(null);
 
   const handleOrderConfirmedClose = () => {
     setOrderConfirmedModalVisible(false);
@@ -253,6 +254,7 @@ export default function NewPageLayout({
   }, [customer]);
 
   useEffect(() => {
+    layoutBoxRef.current?.scrollTo({ top: 0, behavior: "auto" });
     setShowFooter(!pathname?.startsWith("/linkfinder-ai"));
 
     if (
@@ -342,6 +344,7 @@ export default function NewPageLayout({
 
             <NewPageLayoutBox
               {...props}
+              ref={layoutBoxRef}
               onScroll={handleLayoutBoxScroll}
               className="bg-secondary h-screen w-full overflow-x-hidden overflow-y-auto"
             >

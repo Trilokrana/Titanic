@@ -188,73 +188,72 @@ export default function DashboardLearningNews() {
           </div>
         </div>
 
-        <div className="mt-4">
-          <Show IF={loadingVideos}>
-            <div className="flex items-center justify-center h-full">
-              <Spin />
-            </div>
-          </Show>
-          <Show IF={!loadingVideos && videos.length > 0}>
-            <div className="space-y-6">
-              {videos.slice(0, 2).map((item) => (
-                <div key={item.videoId} className="w-full">
-                  {/* YouTube Video */}
-                  <div className="relative w-full h-[198px] overflow-hidden rounded-[18px]">
-                    <iframe
-                      src={`https://www.youtube.com/embed/${item.videoId}`}
-                      title={item.title}
-                      className="w-full h-full rounded-[18px]"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                      allowFullScreen
-                    />
+        <Show IF={loadingVideos}>
+          <div className="flex items-center justify-center h-full">
+            <Spin />
+          </div>
+        </Show>
+
+        <Show IF={!loadingVideos && videos.length > 0}>
+          <div className="space-y-6 mt-4">
+            {videos.slice(0, 2).map((item) => (
+              <div key={item.videoId} className="w-full">
+                {/* YouTube Video */}
+                <div className="relative w-full h-[198px] overflow-hidden rounded-[18px]">
+                  <iframe
+                    src={`https://www.youtube.com/embed/${item.videoId}`}
+                    title={item.title}
+                    className="w-full h-full rounded-[18px]"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                  />
+                </div>
+
+                {/* Content area  */}
+                <div className="mt-2 w-full h-[64px] flex flex-col gap-2">
+                  {/* Title row */}
+                  <div className="flex items-start gap-2">
+                    <div className="relative h-9 w-9 shrink-0">
+                      <Image
+                        src={`/assets/png/channel_profile.png`}
+                        alt="Author"
+                        fill
+                        className="rounded-full object-cover"
+                      />
+                    </div>
+
+                    <div
+                      className="text-[#2B456B]"
+                      style={{
+                        fontWeight: 500,
+                        fontSize: "16px",
+                        lineHeight: "20px",
+                        letterSpacing: "0%",
+                      }}
+                    >
+                      {item.title}
+                    </div>
                   </div>
 
-                  {/* Content area  */}
-                  <div className="mt-2 w-full h-[64px] flex flex-col gap-2">
-                    {/* Title row */}
-                    <div className="flex items-start gap-2">
-                      <div className="relative h-9 w-9 shrink-0">
-                        <Image
-                          src={`/assets/png/channel_profile.png`}
-                          alt="Author"
-                          fill
-                          className="rounded-full object-cover"
-                        />
-                      </div>
-
-                      <div
-                        className="text-[#2B456B]"
-                        style={{
-                          fontWeight: 500,
-                          fontSize: "16px",
-                          lineHeight: "20px",
-                          letterSpacing: "0%",
-                        }}
-                      >
-                        {item.title}
-                      </div>
-                    </div>
-
-                    {/* Meta row */}
-                    <div className="pl-[44px] w-[346px] h-[20px] flex items-center gap-1 text-[14px] leading-5 text-[#2B456B]">
-                      <span>Watch Linkbroker on</span>
-                      <Link
-                        href={`https://www.youtube.com/@Linkbroker-SEO/videos`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        <span className="inline-flex items-center gap-1 font-medium text-[#3E4FEA] cursor-pointer">
-                          Youtube
-                          <ArrowUpRightSvg />
-                        </span>
-                      </Link>
-                    </div>
+                  {/* Meta row */}
+                  <div className="pl-[44px] w-[346px] h-[20px] flex items-center gap-1 text-[14px] leading-5 text-[#2B456B]">
+                    <span>Watch Linkbroker on</span>
+                    <Link
+                      href={`https://www.youtube.com/@Linkbroker-SEO/videos`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <span className="inline-flex items-center gap-1 font-medium text-[#3E4FEA] cursor-pointer">
+                        Youtube
+                        <ArrowUpRightSvg />
+                      </span>
+                    </Link>
                   </div>
                 </div>
-              ))}
-            </div>
-          </Show>
-        </div>
+              </div>
+            ))}
+          </div>
+        </Show>
       </div>
 
       {/* NEWS */}
@@ -422,12 +421,13 @@ export default function DashboardLearningNews() {
                 </>
               );
 
-              const className =
-                "flex items-center justify-between h-[104px] transition cursor-pointer mt-2";
-
               if ("href" in item && item.href) {
                 return (
-                  <Link key={item.id} href={item.href} className={className}>
+                  <Link
+                    key={item.id}
+                    href={item.href}
+                    className="flex items-center justify-between h-[104px] transition cursor-pointer mt-2"
+                  >
                     {content}
                   </Link>
                 );
@@ -436,7 +436,7 @@ export default function DashboardLearningNews() {
               return (
                 <div
                   key={item.id}
-                  className={className}
+                  className="flex items-center justify-between h-[104px] transition cursor-pointer mt-2"
                   onClick={"onClick" in item ? item.onClick : undefined}
                 >
                   {content}
