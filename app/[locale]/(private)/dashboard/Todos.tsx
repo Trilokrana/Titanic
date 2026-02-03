@@ -141,17 +141,17 @@ const Todos = () => {
 
               <div>
                 <div className="text-[16px] font-semibold leading-6 text-[#2B456B]">
-                  You have no Todos yet.
+                  {t("YOU_HAVE_NO_TODOS_YET")}
                 </div>
                 <div className="text-[14px] leading-6 text-[#475467]">
-                  Make your first purchase for activity
+                  {t("MAKE_YOUR_FIRST_PURCHASE_FOR_ACTIVITY")}
                 </div>
               </div>
             </div>
           </div>
 
           <div className="mt-3 text-[14px] leading-6 text-[#2B456B] mb-4">
-            <span>View our </span>
+            <span>{t("VIEW_OUR")} </span>
             <Link href="/backlinks">
               <span className={`inline-flex items-center gap-1 font-medium`}>
                 product portfolio

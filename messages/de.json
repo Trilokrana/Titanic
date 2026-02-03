@@ -3420,7 +3420,10 @@
     "Our link packages in detail:": "Unsere Linkpakete im Detail:",
     "Maximum visibility": "<0>Maximale Sichtbarkeit</0>: Unsere Linkpakete bündeln starke Metriken mit maximaler Themenrelevanz und sind in Sachen Preis-Leistung einfach unschlagbar!",
     "Customized content": "<0>Individuell angefertigter Content</0>: Für jeden Backlink, den wir setzen, erstellen wir einen maßgeschneiderten Artikel. Dieser wird dann bei sorgfältig ausgewählten Publishern veröffentlicht, um sicherzustellen, dass er die bestmögliche Wirkung erzielt.",
-    "Full personalization": "<0>Vollständige Personalisierung</0>: Nachdem du dein Linkpaket gebucht hast, kannst du es nach deinen Wünschen anpassen. Wähle deine Linkziele, Ankertexte und das Veröffentlichungsdatum, und unser Team setzt deine Anforderungen präzise um."
+    "Full personalization": "<0>Vollständige Personalisierung</0>: Nachdem du dein Linkpaket gebucht hast, kannst du es nach deinen Wünschen anpassen. Wähle deine Linkziele, Ankertexte und das Veröffentlichungsdatum, und unser Team setzt deine Anforderungen präzise um.",
+    "YOU_HAVE_NO_TODOS_YET": "Du hast noch keine Todos.",
+    "MAKE_YOUR_FIRST_PURCHASE_FOR_ACTIVITY": "Tätige deinen ersten Kauf für Aktivität",
+    "VIEW_OUR": "Sieh dir unsere"
   },
   "BecomePublisher": {
     "CSV-Datei ist erforderlich": "CSV file is required",

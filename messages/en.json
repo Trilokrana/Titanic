@@ -3419,7 +3419,10 @@
     "Customized content": "<0>Customized content:</0> For every backlink we place, we create a custom article. This is then published with carefully selected publishers to ensure it gets the best possible impact.",
     "Full personalization": "<0>Full personalization:</0> after you book your link package, you can customize it to your liking. Choose your link targets, anchor texts and publication date, and our team will precisely implement your requirements.",
     "Transparent report": "<0>Transparent report:</0> As soon as all backlinks from your package are live, we will send you a detailed link report. So you can track the success of your investment.",
-    "Explicit Topics": "Explicit Topics"
+    "Explicit Topics": "Explicit Topics",
+    "YOU_HAVE_NO_TODOS_YET": "You have no Todos yet.",
+    "MAKE_YOUR_FIRST_PURCHASE_FOR_ACTIVITY": "Make your first purchase for activity",
+    "VIEW_OUR": "View our"
   },
   "BecomePublisher": {
     "CSV-Datei ist erforderlich": "CSV file is required",
