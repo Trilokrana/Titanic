@@ -3,33 +3,15 @@ import Button from "@/components/Customized/Button";
 import ErrorBanner from "@/components/Customized/ErrorBanner";
 import BasicMeta from "@/components/Others/BasicMeta";
 import ProductsTable from "@/components/Tables/ProductsTable";
-import { Alert, ConfigProvider, Segmented, Tabs } from "antd";
-import {
-  CaretDownOutlined,
-  CloseOutlined,
-  PlayCircleOutlined,
-  QuestionCircleOutlined,
-} from "@ant-design/icons";
+import { ConfigProvider, Segmented, Tabs } from "antd";
+import { PlayCircleOutlined, QuestionCircleOutlined } from "@ant-design/icons";
 import { useLocale, useTranslations } from "next-intl";
 import { Inter } from "next/font/google";
 import { Link } from "@/i18n/routing";
 import { useEffect, useState, useRef } from "react";
 import styled from "styled-components";
-import {
-  ArrowDownIcon,
-  ArrowUpRightIcon,
-  ChevronDownIcon,
-} from "@heroicons/react/24/outline";
-import {
-  AiBadgeIcon,
-  ArrowRightIcon,
-  ExportIcon,
-  ExportIcon2,
-  PlusCircleIcon,
-  PrimeIcon,
-  TrendUpIcon,
-} from "@/components/Icons";
-import Image from "next/image";
+import { ChevronDownIcon } from "@heroicons/react/24/outline";
+import { ArrowRightIcon } from "@/components/Icons";
 import BlackWeekBanner from "@/components/Others/BlackWeekBanner";
 import NewYearBonus from "@/components/Others/NewYearBonus";
 import ProjectTabs from "./ProjectTabs";
@@ -42,6 +24,7 @@ import { EmptyIllustration } from "@/components/Customized/Illustrations";
 import Linkfinder from "./Linkfinder";
 import Backlinks from "./Backlinks";
 import DashboardBanners from "./DashboardBanners";
+import MarketPlaceTourModal from "./MarketPlaceTourModal";
 const inter = Inter({ subsets: ["latin"] });
 
 // Interfaces
@@ -59,18 +42,6 @@ interface DealItem {
   DOMAIN: string;
   SALE: number;
 }
-
-const HeadingText = styled.div`
-  font-size: 40px;
-  font-weight: 700;
-  line-height: 50px;
-  letter-spacing: -0.8px;
-
-  background: linear-gradient(180deg, #f8f5ff 0%, #bcabf3 100%);
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-`;
 
 const StyledSegmented = styled(Segmented)`
   .ant-segmented-group {
@@ -125,6 +96,8 @@ export default function dashboard() {
   const [loading, setLoading] = useState(false);
   const [loadingExtras, setLoadingExtras] = useState(false);
   const dealsRef = useRef<HTMLDivElement>(null);
+
+  const [marketPlaceTour, setMarketPlaceTour] = useState(false);
 
   const TabsList = [
     {
@@ -270,38 +243,6 @@ export default function dashboard() {
 
           {/* <NewYearBonus /> */}
 
-          {/* CTA */}
-          {/* <div className="col-span-12">
-            <Alert
-              message={
-                <div className="">
-                  <div className="text-[#3E4FEA] font-semibold leading-6 text-[16px]">
-                    {"Stay up to date with the latest news and updates"}
-                  </div>
-                  <div className="font-normal text-[#2B456B] leading-6 text-[16px]">
-                    {
-                      "Lorem ipsum dolor sit amet consectetur odio nunc adipiscing viverra."
-                    }
-                  </div>
-                </div>
-              }
-              type="success"
-              className="w-full border-[#3E4FEA]! bg-white! px-8! py-3! rounded-[100px]!"
-              action={
-                <Button
-                  type="primary"
-                  className="rounded-[42px]! h-12! text-[16px]"
-                >
-                  Call to action
-                </Button>
-              }
-              closeIcon={
-                <CloseOutlined className="text-[20px] pl-2! text-[#2B456B]!" />
-              }
-              closable
-            />
-          </div> */}
-
           {/* Welcome */}
           <div className="col-span-12 grid grid-cols-2 gap-8 py-8">
             <div className="font-medium text-[48px] leading-[120%] text-[#2B456B]">
@@ -315,9 +256,11 @@ export default function dashboard() {
                   type="primary"
                   icon={<PlayCircleOutlined />}
                   className="rounded-[42px]! h-12! font-medium text-[16px]"
+                  onClick={() => setMarketPlaceTour(true)}
                 >
                   {t("VIEW_MARKETPLACE_TOUR")}
                 </Button> */}
+
                 <Link
                   target="_blank"
                   href={
@@ -488,6 +431,11 @@ export default function dashboard() {
           />
         </div>
       </ConfigProvider>
+
+      <MarketPlaceTourModal
+        isModalOpen={marketPlaceTour}
+        handleCancel={() => setMarketPlaceTour(false)}
+      />
     </div>
   );
 }

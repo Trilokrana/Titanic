@@ -384,6 +384,14 @@ const OrdersAndTodos = () => {
     }
   };
 
+  const toggleActiveOrder = (order: IOrder) => {
+    if (activeOrder && activeOrder?.ID === order?.ID) {
+      setActiveOrder(null);
+    } else {
+      setActiveOrder(order);
+    }
+  };
+
   useEffect(() => {
     fetchOrders();
   }, [debouncedSearch]);
@@ -434,11 +442,22 @@ const OrdersAndTodos = () => {
         {/* ORDERS LIST */}
         <Show IF={!loadingOrders && orders.length > 0}>
           <div className="space-y-[24px] mt-[24px]">
-            {orders.map((order) => (
+            {(() => {
+              const isLastOrderActive =
+                activeOrder &&
+                orders.length > 0 &&
+                activeOrder.ID === orders[orders.length - 1]?.ID;
+              const startIndex = isLastOrderActive && orders.length > 1 ? 1 : 0;
+              const endIndex = activeOrder ? (isLastOrderActive ? 5 : 4) : 5;
+              return orders.slice(startIndex, endIndex);
+            })().map((order) => (
               <Fragment key={order.ID}>
                 {/* ACTIVE ORDER */}
                 <Show IF={activeOrder?.ID === order?.ID}>
-                  <div className="mt-6 rounded-[16px] bg-[#F5F8FA] p-6">
+                  <div
+                    className="mt-6 rounded-[16px] bg-[#F5F8FA] p-[20px] cursor-pointer"
+                    onClick={() => toggleActiveOrder(order)}
+                  >
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-4">
                         <ProductLogo order={order} isActive={true} />
@@ -479,7 +498,7 @@ const OrdersAndTodos = () => {
                 <Show IF={activeOrder?.ID !== order?.ID}>
                   <div
                     key={order.ID}
-                    onClick={() => setActiveOrder(order)}
+                    onClick={() => toggleActiveOrder(order)}
                     className="flex items-center justify-between rounded-[12px] px-2 py-4 transition hover:bg-[#FAFBFC] cursor-pointer"
                   >
                     <div className="flex items-center gap-4">
