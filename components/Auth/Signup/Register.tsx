@@ -5,7 +5,7 @@ import Axios from "@/utils/axios";
 import { getLink } from "@/utils/functions";
 import supabase from "@/utils/supabase";
 import config from "@/utils/config";
-import { Divider } from "antd";
+import { Divider, Checkbox } from "antd";
 import { Field, Form, Formik } from "formik";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
@@ -115,9 +115,8 @@ export default function Register() {
             </div>
 
             <div className="my-6 mb-8 flex items-start">
-              <input
-                type="checkbox"
-                className="border-gray-300 rounded !mt-1"
+              <Checkbox
+                className="!mt-1"
                 onChange={(e) => setEnableSubmit(e.target.checked)}
               />
               <span className="text-12 leading-5 font-medium pl-3 text-content">

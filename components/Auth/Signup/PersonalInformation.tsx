@@ -405,7 +405,7 @@ export default function PersonalInformation() {
                     htmlFor="A_DDRESS"
                     className="text-14 font-semibold text-gray-700"
                   >
-                    {t("Street and number")}
+                    {t("Street and number")}*
                   </label>
                 </div>
                 <Field

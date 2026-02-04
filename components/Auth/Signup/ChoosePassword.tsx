@@ -11,6 +11,7 @@ import { useRouter } from "@/i18n/routing";
 import { useState } from "react";
 import FormButton from "../../Customized/FormButton";
 import { useMessage } from "@/hooks/useMessage";
+import { Checkbox } from "antd";
 
 export default function ChoosePassword() {
   const t = useTranslations("Register");
@@ -177,9 +178,8 @@ export default function ChoosePassword() {
             </div>
 
             <div className="mt-8 mb-6 flex items-start">
-              <input
-                type="checkbox"
-                className="!mt-1 ml-0.5 rounded border-gray-300"
+              <Checkbox
+                className="!mt-1 ml-0.5"
                 checked={emailConsent}
                 onChange={(e) => setEmailConsent(e.target.checked)}
               />
