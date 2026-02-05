@@ -62,8 +62,78 @@ export default function AdminFulfillmentsPage() {
   const fetchOrdersCount = async () => {
     try {
       setLoading(true);
-      const { data } = await Axios.get(`/api/admin/order/get-new-orders-count`);
-      setOrdersCount(data);
+
+      // Fetch active Links orders count (exclude FINISHED and CANCELLED)
+      const linksStatuses = [
+        "CUSTOMIZED",
+        "CONTENT APPROVED",
+        "REJECTED",
+        "NOT RESPONDING",
+        "ALTERNATIVES",
+        "PROCEEDING",
+      ];
+      let activeLinksCount = 0;
+
+      for (const status of linksStatuses) {
+        try {
+          const { count } = await Axios.post("/api/admin/get-fulfillments", {
+            status,
+            page: 1,
+            pageSize: 1,
+            orderType: "", // All order types
+          }).then((res) => res.data);
+          activeLinksCount += count || 0;
+        } catch (err) {
+          console.error(`Error fetching Links count for status ${status}:`, err);
+        }
+      }
+
+      // Fetch active Disavow orders count (only CUSTOMIZED)
+      let activeDisavowCount = 0;
+      try {
+        const { count } = await Axios.post("/api/admin/disavow/get-fulfillments", {
+          status: "CUSTOMIZED",
+          page: 1,
+          pageSize: 1,
+        }).then((res) => res.data);
+        activeDisavowCount = count || 0;
+      } catch (err) {
+        console.error("Error fetching Disavow count:", err);
+      }
+
+      // Fetch active Press Release orders count (exclude FINISHED)
+      const pressReleaseStatuses = [
+        "CUSTOMIZED",
+        "AWAITING APPROVAL",
+        "CONTENT APPROVED",
+      ];
+      let activePressReleaseCount = 0;
+
+      for (const status of pressReleaseStatuses) {
+        try {
+          const { count } = await Axios.post(
+            "/api/admin/press-release/get-fulfillments",
+            {
+              status,
+              page: 1,
+              pageSize: 1,
+            }
+          ).then((res) => res.data);
+          activePressReleaseCount += count || 0;
+        } catch (err) {
+          console.error(
+            `Error fetching Press Release count for status ${status}:`,
+            err
+          );
+        }
+      }
+
+      setOrdersCount({
+        contentlinks_count: activeLinksCount,
+        disavow_count: activeDisavowCount,
+        press_release_count: activePressReleaseCount,
+        digital_pr_count: 0,
+      });
     } catch (error: any) {
       // eslint-disable-next-line no-console
       console.error(error);
